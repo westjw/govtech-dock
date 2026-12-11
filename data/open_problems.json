@@ -316,14 +316,17 @@
     "next": "Once the Console limit is raised, resume from the round's saved scripts and page records in the owner's backup folder writeup-retry-2026-12-08: reader then record check on the 60, then write, read and check the 90 (about $5-6). The crawled page records are other companies' text and are never committed.",
     "filed_by": "agent:session-2026-12-08",
     "filed_on": "2026-12-08",
-    "status": "open",
+    "status": "resolved",
     "kind": "pile",
     "count": 150,
     "evidence": [
       "scripts/write_profiles.py",
       "scripts/promote_profiles.py"
     ],
-    "work_in": "profiles"
+    "work_in": "profiles",
+    "resolved_on": "2026-12-11",
+    "resolved_by": "agent:writeup-retry-2026-12-11",
+    "resolved_why": "Resumed on API credit after the Console limit was raised: 2026-12-09 landed 121 (382069c7, 0addd953); 2026-12-11 re-asked the 34 near misses and refused drafts, read 11 sites never crawled, landed 17 more. What is left is on co-no-writeup: drafts the writer marks unsure, identity holds for a person, and sites that give no text."
   },
   {
     "id": "co-writeup-sentence-fixes",

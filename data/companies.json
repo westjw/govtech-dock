@@ -80992,7 +80992,84 @@
     "researched": false,
     "competitors": [],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "profile": {
+      "paragraphs": [
+        "BAND is a group communication app built as a central hub for teams, schools, and organizations. The app combines posts, announcements, and calendars so members see updates and get notified on their phones. It also supports instant messaging and private sharing of files, photos, and videos within a group. Admins can run polls, attendance, and sign-ups instead of using email to gather responses.",
+        "Group leaders can create separate chat rooms to keep a main feed focused and can livestream events or hold meetings through the app. Admins can also remove members, delete content, and adjust permissions for posting, commenting, and chatting. Users quoted on the site include a high school principal, an athletic director, a performing arts director, and a soccer association program manager describing how they use BAND to coordinate schedules and events."
+      ],
+      "quote": null,
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.band.us/about",
+          "quote": "Manage Groups Easier with BAND,"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.band.us/about/intro",
+          "quote": "Everyone sees the latest calendar and gets notified on their phones."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.band.us/about/intro",
+          "quote": "Share files, photos, and videos privately all in one place."
+        },
+        {
+          "p": 0,
+          "s": 3,
+          "url": "https://www.band.us/about/intro",
+          "quote": "Ditch email - get consensus, take attendance, and collect sign-ups."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.band.us/about",
+          "quote": "Create subgroup chats to keep your main feed clutter-free and focused."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.band.us/about",
+          "quote": "As Admin, remove members, delete content, and adjust posting, commenting, and chatting permissions."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.band.us/about/intro",
+          "quote": "I want my students and coaches to be safe, so I had my coaches all use the BAND app."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.band.us/about/intro",
+          "sha": "2b56671edbbdfb0d",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.band.us/about",
+          "sha": "437857d7a92eba6b",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.band.us/about/features",
+          "sha": "08488c18f76d1349",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.band.us/about/features/post",
+          "sha": "94ae26f9e62c51f6",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-11",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-11",
+      "ruled_on": "2026-12-11"
+    }
   },
   {
     "id": "black-spirit-software-solutions-llc",
@@ -100594,7 +100671,75 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "VUEWorks is a web-enabled, GIS-integrated asset management solution built to track asset conditions, reduce failures, and manage budgets across infrastructure such as pipes, pavement, buildings, and equipment. The platform supports the full asset lifecycle, including capital budget forecasting, work order management, condition tracking, and labor and inventory management. It includes a complete asset registry covering horizontal, vertical, and fleet assets along with native Esri GIS integration.",
+        "AtkinsR\u00e9alis also provides implementation services, including discovery, configuration, data migration, training, and go-live support for VUEWorks deployments. The transportation solution supports DOT workflows and regulatory requirements while enabling field crews to access data through mobile tools."
+      ],
+      "quote": {
+        "text": "VUEWorks\u00ae is the web-enabled, GIS-integrated asset management solution that puts you in control.",
+        "url": "https://www.vueworks.com/solutions/vueworks-overview"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.vueworks.com/solutions/vueworks-overview",
+          "quote": "VUEWorks\u00ae is the web-enabled, GIS-integrated asset management solution that puts you in control."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.vueworks.com/solutions/vueworks-overview",
+          "quote": "Forecast capital budget needs, Create and manage capital projects, Analyze different tactics using \u201cwhat-if\u201d scenarios"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.vueworks.com/solutions/vueworks-overview",
+          "quote": "Complete Asset Registry: Manage horizontal (pipes, roads), vertical (buildings, facilities), and fleet assets in one place."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.vueworks.com/solutions/implementation-services",
+          "quote": "We start by listening, working with you to understand your specific goals, workflows, and data requirements."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.vueworks.com/solutions/vueworks-transportation",
+          "quote": "Designed with transportation in mind, it supports DOT workflows and regulatory requirements, ensuring compliance and efficiency."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.vueworks.com/home",
+          "sha": "246c890284702f08",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.vueworks.com/solutions/vueworks-overview",
+          "sha": "b5e0bae24dd47d65",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.vueworks.com/solutions/implementation-services",
+          "sha": "7fccad4b1ac254d7",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.vueworks.com/solutions/vueworks-transportation",
+          "sha": "d6313f72e591e638",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-11",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-11",
+      "ruled_on": "2026-12-11"
+    }
   },
   {
     "id": "veritypay",
@@ -120675,7 +120820,66 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Shakespeare makes composite products for the utility industry, including light poles and crossarms for utility poles. Their product line includes round tapered poles, decorative poles and shrouds, breakaway safety poles, sports lighting poles, and composite pole base solutions, arms and brackets. They also offer utility poles and accessories, polecrete mounting foam, and substation perimeter fencing described as protecting people and utility assets.",
+        "Street and area lighting products are offered using composite Tuff-Pole products for lighting applications. Decorative pole designs are described as serving community aesthetics with contemporary and historical styles. The composite crossarms for utility poles are described as precision engineered with triple-UV protection."
+      ],
+      "quote": {
+        "text": "A pioneer in developing composite products for the utility industry",
+        "url": "https://www.shakespearecomposites.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.shakespearecomposites.com",
+          "quote": "A pioneer in developing composite products for the utility industry"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.shakespearecomposites.com",
+          "quote": "Composite Pole Base Solutions"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.shakespearecomposites.com",
+          "quote": "protect people and utility assets."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.shakespearecomposites.com",
+          "quote": "Composite Tuff-Pole products for lighting applications."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.shakespearecomposites.com",
+          "quote": "Contemporary and historical designs for a distinctive sense of community."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.shakespearecomposites.com",
+          "quote": "Remarkably durable composite crossarms are triple-UV protected."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.shakespearecomposites.com",
+          "sha": "43c096b686e08ccb",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-11",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-11",
+      "ruled_on": "2026-12-11"
+    }
   },
   {
     "id": "sabre-industries",
@@ -211785,7 +211989,71 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Saavor is a platform built for food service operations in K-12, collegiate, and institutional settings, covering everything from tray tracking to transaction processing. The platform is described as vertically integrated and designed to automate dining operations, including real-time tray tracking and federal compliance reporting. The system also includes compliance reporting tied to national school lunch program rules, with changes reviewed by a compliance officer on the team.",
+        "The about page states the company's mission is built around helping K-12 schools, colleges, and institutions run their dining programs. The platform is positioned to scale across multiple sites, consolidating operations for different cafeterias, kitchens, and campuses into a single dashboard. The company also states it is designed to integrate with a buyer's existing point-of-sale or student information system rather than replace it outright."
+      ],
+      "quote": {
+        "text": "The AI-powered platform built for K-12, collegiate, and institutional food service \u2014 from tray to transaction.",
+        "url": "https://www.saavor.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.saavor.com/",
+          "quote": "The AI-powered platform built for K-12, collegiate, and institutional food service \u2014 from tray to transaction."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.saavor.com/",
+          "quote": "Saavor is a vertically integrated, AI-powered platform designed to fully automate dining operations, from real-time tray tracking to federal compliance reporting."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.saavor.com/",
+          "quote": "The NSLP USDA compliance guidelines have been embedded into our algorithm on the backend that helps automate national school lunch program and federal/ state compliance checks at every transaction point, generating complete audit trails so your program is always inspection-ready."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.saavor.com/about/",
+          "quote": "We're a vertically integrated AI-powered company on a mission to replace fragmented, outdated technology with one intelligent platform \u2014 helping K-12 schools, colleges, and institutions run leaner, smarter dining programs that truly serve their communities."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.saavor.com/",
+          "quote": "Absolutely. Saavor is built to scale \u2014 consolidating operations across multiple cafeterias, kitchens, and campuses into a single dashboard."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.saavor.com/",
+          "quote": "Yes. Saavor is designed to integrate with your current systems and processes, minimizing disruption during implementation."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.saavor.com/",
+          "sha": "18883b48cb45dc8e",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.saavor.com/about/",
+          "sha": "c777f465be40b885",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-11",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-11",
+      "ruled_on": "2026-12-11"
+    }
   },
   {
     "id": "builterra",
@@ -243668,7 +243936,60 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "NewsBank describes itself as a provider of research resources used across libraries worldwide. The company highlights colleges and universities as a named audience for its offerings on its homepage. NewsBank states that it works with publishers around the world to supply content to libraries.",
+        "The site presents a historical mapping feature covering local history in the United States over a long span of time. NewsBank also promotes support resources such as tutorials and social media help for users of its library-facing products."
+      ],
+      "quote": {
+        "text": "NewsBank's acclaimed resources are used in libraries across the globe",
+        "url": "https://www.newsbank.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.newsbank.com",
+          "quote": "NewsBank's acclaimed resources are used in libraries across the globe"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.newsbank.com",
+          "quote": "Colleges & Universities"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.newsbank.com",
+          "quote": "NewsBank partners with publishers worldwide to provide unrivaled research content to libraries."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.newsbank.com",
+          "quote": "See how local history has shaped the United States over the past 250 years."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.newsbank.com",
+          "quote": "Discover videos, tutorials, social media support,"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.newsbank.com",
+          "sha": "9708ba1a593a3f22",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-11",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-11",
+      "ruled_on": "2026-12-11"
+    }
   },
   {
     "id": "quipu-group",
@@ -265985,7 +266306,65 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "simpldiscipline is a behavior referral and discipline management system built to make discipline reporting, management, and oversight easier for schools. simpldismissal streamlines afternoon dismissal, letting students be dismissed from an interactive dismissal board directly from their classroom. School staff describe simpldiscipline as reducing data validation errors and easing administrative work for teachers and administrators.",
+        "simpledu builds dismissal and discipline systems designed for automatic rostering, Single Sign-On access, and interoperability that reduces workloads for schools, districts, and states. The company supports schools across fourteen states, and its flagship product simpldiscipline serves over half of school districts in South Carolina."
+      ],
+      "quote": {
+        "text": "Making school dismissal simple .",
+        "url": "https://www.simpledu.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.simpledu.com",
+          "quote": "simpldiscipline is an innovative behavior referral and discipline management system purpose built to make discipline reporting, management, and oversight easier for schools."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.simpledu.com",
+          "quote": "simpldismissal streamlines afternoon dismissal for schools. Students are dismissed from an interactive dismissal board, direct from their classroom, increasing accountability, safety, and simplifying operations."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.simpledu.com",
+          "quote": "We went from hundreds of data validation errors\u2026 to six, maybe seven. The integration was simple, the program is simple, and their team is always a phone call away."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.simpledu.com/company/",
+          "quote": "building dismissal and discipline systems designed for automatic rostering that adapts to each school\u2019s unique setup, seamless Single Sign-On access, true interoperability that reduces workloads, and flexible solutions that scale to meet school, district, and state requirements"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.simpledu.com/company/",
+          "quote": "Today, simpledu supports schools across 14 states and counting. Our flagship product, simpldiscipline, now serves over 50% of school districts in South Carolina"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.simpledu.com",
+          "sha": "82d8ae8974999f02",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.simpledu.com/company/",
+          "sha": "93584c7f6e94a671",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-11",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-11",
+      "ruled_on": "2026-12-11"
+    }
   },
   {
     "id": "siteimprove",
@@ -275084,7 +275463,65 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: NSBA 2026",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "Reportwell offers a software platform aimed at addressing compliance and operational complexity for schools, agencies, authorizers, counties, and districts. The platform consolidates workflows, documents, and processes into one system rather than requiring separate tools. Two distinct products are offered, one for operational workflows and one for legal and regulatory intelligence.",
+        "The company was founded by people with backgrounds as education agency leaders and school founders, who built the software to address problems they experienced firsthand. The leadership team includes former school leaders, state agency board members, copyeditors, and policy experts."
+      ],
+      "quote": {
+        "text": "Consolidate your workflows, documents, and processes into a single, integrated platform that works together.",
+        "url": "https://www.reportwell.io/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.reportwell.io/",
+          "quote": "The endless tasks associated with agencies, districts, authorizers, counties, and schools can seem daunting."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.reportwell.io/",
+          "quote": "Consolidate your workflows, documents, and processes into a single, integrated platform that works together."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.reportwell.io/",
+          "quote": "Explore Drive for complex operational workflows or Docket for legal and regulatory intelligence."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.reportwell.io/company",
+          "quote": "As former education agency leaders and school founders, we\u2019ve taken the tough parts of the job and made them simpler\u2014because we know students and families deserve better."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.reportwell.io/company",
+          "quote": "Reportwell is headed by a team of former school leaders, state agency board members, copyeditors, and policy experts who knew there must be a better way, so they built the solution they always needed."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.reportwell.io/",
+          "sha": "8fd449077c1f63a2",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.reportwell.io/company",
+          "sha": "00713584372fd675",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-11",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-11",
+      "ruled_on": "2026-12-11"
+    }
   },
   {
     "id": "sparq-data-solutions-inc",
@@ -287063,7 +287500,65 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "HomeBoost sells a DIY home energy assessment kit that homeowners order to scan their own homes for energy leaks, missing insulation, and inefficient appliances. The kit includes lent professional-grade tools, a prepaid return envelope, and unlimited access to the HomeBoost app to scan appliances, HVAC, and water heaters. Submitted scans are reviewed by BPI-Certified Home Energy professionals who produce a personalized report with DIY fixes and contractor recommendations.",
+        "Beyond the consumer kit, HomeBoost offers software aimed at professional auditors to automate reports and scale their crews. HomeBoost also pitches a program to modernize energy efficiency offerings for organizations seeking to increase customer engagement at scale."
+      ],
+      "quote": {
+        "text": "Save 10% or more on your home energy bills",
+        "url": "https://www.homeboost.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.homeboost.com/",
+          "quote": "Our DIY energy assessment identifies costly issues like leaky windows, missing insulation, and inefficient appliances"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.homeboost.com/products/boostbox",
+          "quote": "Your Home Energy Assessment kit comes packed with all the essentials in one box:"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.homeboost.com/products/boostbox",
+          "quote": "our team of real Energy Professionals will get to work on your personalized Home Energy Report"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.homeboost.com/",
+          "quote": "The #1 home energy assessment software. Automate reports, scale your crew, and serve 3x more homeowners per day."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.homeboost.com/",
+          "quote": "Modernize your energy efficiency programs. Increase customer engagement and deliver measurable savings at scale."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.homeboost.com/",
+          "sha": "42937152db102d9a",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.homeboost.com/products/boostbox",
+          "sha": "df4049a5463f85f6",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-11",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-11",
+      "ruled_on": "2026-12-11"
+    }
   },
   {
     "id": "irth",
@@ -295426,7 +295921,69 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-01",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "SonicWall sells firewalls designed for businesses of every size, from small offices to large enterprises. The firewall lineup spans the TZ Series for small to mid-size business or branch offices, the NSa Series, the NSsp Series for large distributed enterprises and data centers, and the NSv virtual firewall series for hybrid and multi-cloud environments.",
+        "SonicWall positions its products for SMBs, managed service providers, and IT teams managing hybrid environments. A centralized console called SonicWall Unified Management lets IT teams and MSPs manage firewalls, switches, endpoints, and access points from one place."
+      ],
+      "quote": {
+        "text": "SonicWall is a partner-first unified cybersecurity portfolio that helps SMBs, MSPs, and IT teams consolidate network, endpoint, cloud, and threat response across hybrid environments",
+        "url": "https://www.sonicwall.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.sonicwall.com/products/firewalls",
+          "quote": "SonicWall offers firewall models for businesses of every size"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.sonicwall.com/products/firewalls",
+          "quote": "A virtual firewall series that provides next-generation cloud security for hybrid and multi-cloud environments."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.sonicwall.com/",
+          "quote": "SonicWall is a partner-first unified cybersecurity portfolio that helps SMBs, MSPs, and IT teams consolidate network, endpoint, cloud, and threat response across hybrid environments to improve visibility, accelerate response, and reduce risk."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.sonicwall.com/products/sonicwall-unified-management",
+          "quote": "From firewalls and switches to endpoints and Cloud Secure Edge, SonicWall Unified Management gives IT teams and MSPs a single console to manage, monitor, and respond."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sonicwall.com/",
+          "sha": "c7cfaec21e864c28",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.sonicwall.com/products/sonicwall-unified-management",
+          "sha": "66363e88db8f8a8b",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.sonicwall.com/products/firewalls",
+          "sha": "2a459fe0cc847813",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.sonicwall.com/solutions/use-cases/hybrid-mesh-firewall",
+          "sha": "64cc90c79ff5cbe4",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-11",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-11",
+      "ruled_on": "2026-12-11"
+    }
   },
   {
     "id": "deepmatrix",
@@ -298009,7 +298566,81 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-04",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Carnegie Learning provides K-12 education technology, curriculum, and professional learning solutions for schools. Its Clear family of solutions covers math, literacy, and world languages, aligned to academic standards for classroom use. A services team supports classrooms with tutoring and professional growth offerings alongside the curriculum products.",
+        "The company originated from learning science research and has built software including MATHia and Fast ForWord over time. It later expanded into K-12 literacy, ELA, and world languages through a merger and acquisitions. It also acquired Scientific Learning, known for its Fast ForWord reading and language software program."
+      ],
+      "quote": {
+        "text": "Aligned to your standards, Clear K-12 curriculum solutions help students develop the conceptual understanding they need to succeed now and in the future.",
+        "url": "https://www.carnegielearning.com/solutions"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.carnegielearning.com/company/",
+          "quote": "We are a leading provider of K-12 education technology, curriculum, and professional learning solutions."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.carnegielearning.com/solutions",
+          "quote": "Aligned to your standards, Clear K-12 curriculum solutions help students develop the conceptual understanding they need to succeed now and in the future."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.carnegielearning.com/solutions",
+          "quote": "Tap into our services team for classroom support, high-dosage tutoring, and professional growth."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.carnegielearning.com/company/",
+          "quote": "math educators at Pittsburgh Public Schools to launch a high school math learning technology, Cognitive Tutor\u00ae"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.carnegielearning.com/company/",
+          "quote": "The company expands offerings to include K-12 literacy and ELA, world languages, and more after a major investment results in a strategic merger with EMC School & Mondo Publishing."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.carnegielearning.com/company/",
+          "quote": "Carnegie Learning acquires Scientific Learning\u00ae, a leading evidence-based online reading and language software provider known for its innovative Fast ForWord\u00ae program."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.carnegielearning.com",
+          "sha": "73e9fa52a4210d75",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.carnegielearning.com/solutions",
+          "sha": "2d8ff9c11be40538",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.carnegielearning.com/why-cl/case-studies/",
+          "sha": "917b0bffff67f70a",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.carnegielearning.com/company/",
+          "sha": "4a2adbe0354aa01a",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-11",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-11",
+      "ruled_on": "2026-12-11"
+    }
   },
   {
     "id": "class-technologies",
@@ -299017,7 +299648,59 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-02",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Xello is a K-12 student readiness system intended to help educators, schools, and districts understand every student, prepare them for the choices ahead, and help them take meaningful action. The system covers age-appropriate exploration activities, career and program discovery, course and goal planning, and tools like applications, requests, and work-based learning to turn plans into progress. It also gives educators and district leaders insight tools to identify students needing help and to follow engagement, progress, gaps, and outcomes across schools, grades, pathways, and student groups.",
+        "Distinct product lines are offered for different grade bands, including Xello Elementary, Xello Middle School, and Xello High School, alongside Work-based Learning and Connect for Higher Ed for students considering college."
+      ],
+      "quote": {
+        "text": "Xello is the research-based K\u201312 student readiness system that helps educators, schools, and districts understand every student, prepare them for the choices ahead, and help them take meaningful action.",
+        "url": "https://xello.world"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://xello.world",
+          "quote": "Xello is the research-based K\u201312 student readiness system that helps educators, schools, and districts understand every student, prepare them for the choices ahead, and help them take meaningful action."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://xello.world",
+          "quote": "Students discover careers, programs, pathways, and real-world experiences without being steered toward a single definition of success."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://xello.world",
+          "quote": "District leaders can follow engagement, progress, gaps, and outcomes across schools, grades, pathways, and student groups."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://xello.world",
+          "quote": "Explore Xello Elementary"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://xello.world",
+          "sha": "4694d48378ef8963",
+          "fetched_on": null
+        },
+        {
+          "url": "https://xello.world/en/about/",
+          "sha": "21471465197f9cf7",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-11",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-11",
+      "ruled_on": "2026-12-11"
+    }
   },
   {
     "id": "xsight-systems",
@@ -302654,7 +303337,76 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: 2026 GovTech Market Map (Commonweal)",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "Apaluma maintains a single live record per site for major energy and infrastructure projects, covering the span from initial application through ongoing operations. The record draws together permits, environmental studies, map layers and monitoring reports, each cited to its source. Real-time environmental monitoring from a site is transmitted directly to regulators as part of this record.",
+        "The platform is built on ArcGIS technology from Esri and pulls in public records from sources such as county assessors, HIFLD, FEMA, EPA, USFWS, USGS and state environment departments. The company states the platform is currently live with state environmental and regulatory agencies. It describes the shared record as a common source of evidence for developers, regulators and communities."
+      ],
+      "quote": {
+        "text": "Apaluma maintains a single live record per site, with every permit, environmental study, map layer, and monitoring report cited to its source.",
+        "url": "https://www.apaluma.com/about"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.apaluma.com/",
+          "quote": "For major energy and infrastructure projects, Apaluma maintains a single live record per site, from initial application through ongoing operations."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.apaluma.com/platform",
+          "quote": "Every permit, environmental study, map layer and monitoring report is cited to its source."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.apaluma.com/platform",
+          "quote": "Real-time environmental monitoring is transmitted directly to regulators."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.apaluma.com/",
+          "quote": "Public records: county assessor, HIFLD, FEMA, EPA, USFWS, USGS, and the state environment department. Base map: Esri, HERE, Garmin, and OpenStreetMap contributors. Powered by Esri."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.apaluma.com/about",
+          "quote": "The platform is currently live with state environmental and regulatory agencies."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.apaluma.com/platform",
+          "quote": "Public data gives developers, regulators and communities a common source of evidence."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.apaluma.com/",
+          "sha": "44ffd5d7b86078fd",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.apaluma.com/about",
+          "sha": "d764e9f51b2faea9",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.apaluma.com/platform",
+          "sha": "4cb37916b9c8eeda",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-11",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-11",
+      "ruled_on": "2026-12-11"
+    }
   },
   {
     "id": "reconero",
@@ -302678,7 +303430,60 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: 2026 GovTech Market Map (Commonweal)",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "Reconero makes AI-native public safety software described as built officer-first. The product handles compliance tasks including encryption, audit trails, and jurisdiction-aligned hosting to keep evidence intact. It validates incidents against NIBRS coding as reports are written so that state submissions go out clean.",
+        "Data handling commitments include keeping jurisdiction data local, not training outside models on it, and allowing full export in open formats. The company offers migration of legacy records management systems, computer-aided dispatch exports, spreadsheets, and scanned PDFs so existing cases are available from the start."
+      ],
+      "quote": {
+        "text": "AI-native public safety software",
+        "url": "https://reconero.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://reconero.com/",
+          "quote": "AI-native public safety software"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://reconero.com/",
+          "quote": "End-to-end encryption, a granular audit trail, and CJIS-aligned hosting keep the evidence chain intact."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://reconero.com/",
+          "quote": "Incidents are NIBRS-coded and validated as they are written, so state submissions go out clean."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://reconero.com/",
+          "quote": "No data leaves your jurisdiction"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://reconero.com/",
+          "quote": "We migrate your legacy RMS, CAD exports, spreadsheets, and scanned PDFs so day one starts with every case you already have."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://reconero.com/",
+          "sha": "90e2b2cf9a4ed58e",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-11",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-11",
+      "ruled_on": "2026-12-11"
+    }
   },
   {
     "id": "closure",
@@ -302702,7 +303507,59 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: 2026 GovTech Market Map (Commonweal)",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "Closure provides software that lets investigators securely analyze case evidence such as bodycam footage, phone extractions, and jail calls after uploading it to the platform. The platform turns scattered data points like ALPR hits, cell site records, and points of interest into a timeline, and it transcribes and translates audio and video evidence for search and review. It also supports drafting warrants from case facts and redacting documents, images, audio, and video before a case is shared.",
+        "Closure is built with a zero access architecture so that only the uploading entity, such as a police agency, can see its own data."
+      ],
+      "quote": {
+        "text": "The Digital Analyst for Law Enforcement",
+        "url": "https://www.closure-intel.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.closure-intel.com/",
+          "quote": "Ingest any case evidence directly into Closure, via drag & drop or integration"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.closure-intel.com/",
+          "quote": "Turn ALPR hits, CDRs, and points of interest into a clear, verifiable timeline of events, in minutes"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.closure-intel.com/",
+          "quote": "Redact documents, images, audio and video, and blur what shouldn\u2019t be seen, before you share a case."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.closure-intel.com/",
+          "quote": "Closure employees cannot access customer data by default; support access requires explicit customer authorization of cleared personnel"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.closure-intel.com/",
+          "sha": "7ae02974273ad488",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.closure-intel.com/company",
+          "sha": "9111b112b9bfdbaf",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-11",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-11",
+      "ruled_on": "2026-12-11"
+    }
   },
   {
     "id": "em1",
@@ -302726,7 +303583,81 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: 2026 GovTech Market Map (Commonweal)",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "EM1 provides an agentic AI assistant that builds a to-do list and works through planning tasks step by step. The assistant grounds its answers in a knowledge base, an EM1 library, and vetted web sites. EM1 also maintains a doctrine and lessons-learned library with standards, examples, and templates for the field.",
+        "The platform offers AI-assisted plan reviews and compliance checks against pre-built crosswalks for emergency operations plans, hazard mitigation plans, school safety, and Tier 2 reporting. Reviews keep a human in the loop, allowing status adjustments and notes, with exports to PDF for sharing or meeting statutory audit requirements. Union County's emergency management director used the crosswalk feature to compare municipal plans against county templates in seconds rather than hours."
+      ],
+      "quote": {
+        "text": "The go-to\u00a0place to find doctrine, standards, examples, and templates.",
+        "url": "https://em1.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://em1.com/",
+          "quote": "EM1\u2019s agentic assistant thinks about how to best accomplish your task using the assets at its fingertips."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://em1.com/",
+          "quote": "EM1 grounds every answer in vetted sources: the Knowledge Base, EM1 Library, and Trusted Web Sites"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://em1.com/",
+          "quote": "The go-to\u00a0place to find doctrine, standards, examples, and templates."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://em1.com/",
+          "quote": "Assess against pre-built crosswalks for EOPs, HMPs, School Safety, Tier 2, and more."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://em1.com/",
+          "quote": "EM1\u2019s tools allow for human intervention to adjust status and add notes."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://em1.com/customers/union-county-plan-modernization-2",
+          "quote": "planner Kathy uses the crosswalk feature to compare municipal plans against county templates in seconds rather than reviewing documents side by side for hours"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://em1.com/",
+          "sha": "d841df65f7da45f6",
+          "fetched_on": null
+        },
+        {
+          "url": "https://em1.com/customers",
+          "sha": "399621717af54776",
+          "fetched_on": null
+        },
+        {
+          "url": "https://em1.com/about",
+          "sha": "a233e4646e8d481e",
+          "fetched_on": null
+        },
+        {
+          "url": "https://em1.com/customers/union-county-plan-modernization-2",
+          "sha": "cde500494ab3c1a7",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-11",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-11",
+      "ruled_on": "2026-12-11"
+    }
   },
   {
     "id": "appellate",
@@ -302750,7 +303681,65 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: 2026 GovTech Market Map (Commonweal)",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "Appellate provides a system called Astro that replaces outdated workflows in police towing operations with automation intended to save time, ensure compliance, and protect communities. The platform covers dispatch, compliance, tracking, release workflows, officer accountability, and vendor audits, aiming to cut administrative work significantly. Specific features include digital tow reports sent instantly, online document upload for vehicle owners to reclaim vehicles without station visits, real-time tow tracking with timestamps and officer IDs, and monitoring of vendor licenses, pricing, and insurance.",
+        "Appellate was founded to modernize and improve the towing management process for law enforcement agencies. The company describes ASTRO, its Automated System for Towing and Recovery Operations, as providing real-time data insights so officers can conduct searches and collect accurate identification and inventory data."
+      ],
+      "quote": {
+        "text": "Built for law enforcement, Astro replaces outdated workflows with automation to save time, ensure compliance, and protect your community.",
+        "url": "https://www.appellatetech.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.appellatetech.com/",
+          "quote": "Built for law enforcement, Astro replaces outdated workflows with automation to save time, ensure compliance, and protect your community."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.appellatetech.com/",
+          "quote": "Digital dispatch, automated compliance, real-time vehicle tracking, rapid release workflows, officer accountability, vendor audits."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.appellatetech.com/",
+          "quote": "Ditch carbon-copy forms. Auto-fill and send digital tow reports instantly to all parties."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.appellatetech.com/about-us",
+          "quote": "Appellate was founded with a vision to modernize and improve the towing management process for law enforcement agencies."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.appellatetech.com/about-us",
+          "quote": "Our Automated System for Towing & Recovery Operations (ASTRO) is designed to provide real-time data insights, ensuring officers have the necessary information to conduct searches and collect accurate identification and inventory data."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.appellatetech.com/",
+          "sha": "dc473834ab0878f7",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.appellatetech.com/about-us",
+          "sha": "6f7204bb2ef28064",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-11",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-11",
+      "ruled_on": "2026-12-11"
+    }
   },
   {
     "id": "govify",
@@ -302798,6 +303787,65 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: 2026 GovTech Market Map (Commonweal)",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "GovGuard builds AI agents that automate government workflows, starting with public records requests under FOIA. The platform is described as being for FOIA discovery and response, moving a request from intake to a redacted release. Each request is routed automatically to the right department based on type, records, and prior handling, and agents find responsive records across email, documents, and shared systems before ranking them by relevance.",
+        "The system flags personal and sensitive details and ties each one to a statutory exemption, then drafts a response letter in the agency's own templates with exemptions cited for staff review. The FAQ explains that the system connects securely to a city's archives, and when a request comes in, agents pinpoint relevant documents, auto-flag sensitive information, and draft the response letter for city staff. Records can be ingested from a wide variety of file types including emails and email archives, PDFs, documents and spreadsheets, uploaded directly or pulled from Microsoft 365."
+      ],
+      "quote": {
+        "text": "The platform for FOIA discovery and response.",
+        "url": "https://www.govguard.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.govguard.com/",
+          "quote": "GovGuard is building AI agents that automate government workflows, starting with FOIA. We help agencies find responsive records, redact sensitive information, and draft responses."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.govguard.com/",
+          "quote": "The platform for FOIA discovery and response."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.govguard.com/",
+          "quote": "Every request is routed to the right department by type, records, and prior handling automatically."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.govguard.com/",
+          "quote": "AI agents flag personal and sensitive details and tie each one to a statutory exemption."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.govguard.com/",
+          "quote": "Our system connects securely to your city's archives. When a request comes in, our agents pinpoint relevant documents, auto-flag sensitive information, and draft the response letter for city staff."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.govguard.com/",
+          "quote": "We ingest a wide variety of file types including emails and email archives, PDFs, documents and spreadsheets. Records can be uploaded directly or pulled from Microsoft 365 (SharePoint, OneDrive and Exchange)."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.govguard.com/",
+          "sha": "294fd97a22c844ce",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-11",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-11",
+      "ruled_on": "2026-12-11"
+    }
   }
 ]
