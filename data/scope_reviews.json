@@ -15162,9 +15162,9 @@
   "by": "agent:role-review-ci-2026-12-10"
  },
  "skydio::View & Apply for Sales Director, Utilities at US Remote": {
-  "verdict": "MIXED",
-  "why": "The ad calls utilities Skydio's largest commercial segment and names investor-owned utilities, but many US utilities are public or municipal entities and the role's territory is utilities broadly, not explicitly limited to investor-owned ones; still, the role's own words emphasize 'commercial segment' and 'investor-owned' as the biggest programs, which weighs toward private buyers but the sector itself spans public utility commissions and municipal utilities too, making this genuinely unclear rather than a clean B2B call.",
-  "quote": null,
+  "verdict": "UNCLEAR",
+  "why": "The role's own words explicitly label utilities as Skydio's 'largest commercial segment' and emphasize 'biggest investor-owned utilities' which are private companies, not public buyers; no quote shows a public-sector utility territory for this specific role.",
+  "quote": "Utilities are Skydio's largest commercial segment, carrying about 40% of the Commercial plan.",
   "on": "2026-12-10",
   "by": "agent:role-review-ci-2026-12-10"
  },

@@ -28013,5 +28013,28 @@
   ],
   "read_on": "2026-12-10",
   "by": "agent:role-review-ci-2026-12-10"
+ },
+ "van-dyk-recycling-solutions": {
+  "does": "Sells and services recycling and material recovery facility (MRF) equipment and systems (balers, optical sorters, screens, depackagers, odor control, AI sorting tech) to recyclers and waste processors across North America",
+  "buyers_why": "The pages describe selling equipment to 'recyclers and waste processors' and reference over 340 MRFs installed, without distinguishing municipal government-run facilities from private recycling companies. No explicit mention of government, municipal, or public-sector customers, nor of commercial/private-sector framing beyond generic industry terms.",
+  "generic_title_rule": "A generic title like 'Account Executive' would most likely refer to equipment sales to recycling facility operators (private companies or municipalities operating MRFs), not a government-specific or business-specific seat, since the pages do not segment sales roles by buyer type.",
+  "buyers": "mixed",
+  "confidence": "low",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://vdrs.com/",
+    "quote": "Van Dyk Recycling Solutions offers world-class systems for the recycling and sorting of single stream, commercial waste, construction and demolition debris, plastics, e-waste, municipal solid waste and much more."
+   },
+   {
+    "url": "https://vdrs.com/",
+    "quote": "VAN DYK Recycling Solutions leads the North American market with over 340 MRFs and 2,400 recycling and sorting systems installed to date."
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
  }
 }
