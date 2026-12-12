@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-11",
    "headline": "How much of the integration lands on your IT team?",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-08",
    "headline": "Interstate licensure compacts: PSYPACT, Counseling, Social Work, and IMLC",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-04",
    "headline": "Doxy.me Free vs. Premium: Which plan do you need?",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-08",
    "headline": "How much does telehealth software cost in 2027?",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-24",
    "headline": "EHR telehealth vs. a dedicated platform: Which fits your practice?",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-19",
    "headline": "Why your telehealth claims are being denied",
    "kind": "press",

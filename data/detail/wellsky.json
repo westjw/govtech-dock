@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "time",
+   "first_seen": "2026-10-13",
+   "headline": "Proving the ROI of human services",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wellsky.com/resources/on-demand-webinars/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "time",
+   "first_seen": "2026-12-12",
+   "headline": "Proving the ROI of human services",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wellsky.com/resources/human-services/"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "time",
    "first_seen": "2026-12-11",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://wellsky.com/resources/home-health/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Time back for clinicians, room to grow for agencies: Real-world results from home health agencies using the WellSky Point of Care app",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://wellsky.com/blog/time-back-for-clinicians-room-to-grow-for-agencies-real-world-results-from-home-health-agencies-using-the-wellsky-point-of-care-app/"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "What is outsourced revenue cycle management for DME?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://wellsky.com/blog/what-is-outsourced-revenue-cycle-management-for-dme/"
   }
  ],
  "profile": {

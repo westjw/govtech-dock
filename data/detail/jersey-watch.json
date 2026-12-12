@@ -30,7 +30,16 @@
   {
    "date": "2026-12-01",
    "date_source": "index-text",
-   "first_seen": "2026-12-04",
+   "first_seen": "2026-12-08",
+   "headline": "How to Run a Youth Sports Background Check",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jerseywatch.com/blog/guide-to-youth-sports-background-checks"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-12",
    "headline": "Getting Started with Jersey Watch: Sports League Management Software Setup Guide",
    "kind": "press",
    "kind_rule": null,
@@ -39,11 +48,11 @@
   {
    "date": "2026-11-18",
    "date_source": "index-text",
-   "first_seen": "2026-12-08",
-   "headline": "How to Run a Youth Sports Background Check",
+   "first_seen": "2026-12-12",
+   "headline": "How to Build a Youth Sports Website in 2026: 6 Steps and the Tools to Get Started",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.jerseywatch.com/blog/guide-to-youth-sports-background-checks"
+   "url": "https://www.jerseywatch.com/blog/build-youth-sports-website"
   },
   {
    "date": "2026-11-11",
@@ -75,7 +84,7 @@
   {
    "date": "2026-11-04",
    "date_source": "index-text",
-   "first_seen": "2026-12-04",
+   "first_seen": "2026-12-12",
    "headline": "Baseball Sponsorship Form: What to Include and How to Collect Payments",
    "kind": "press",
    "kind_rule": null,
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jerseywatch.com/blog/start-a-cheerleading-team"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "index-text",
-   "first_seen": "2026-11-12",
-   "headline": "Youth Sports Refund Policy: What to Include and Enforce",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jerseywatch.com/blog/youth-sports-refund-policy"
   }
  ],
  "profile": {

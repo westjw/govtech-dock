@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-11",
+   "headline": "How a lean Parks & Rec team runs the Holiday season without burning out",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.amilia.com/blog/podcast-blog-recap-2026-holiday-planning-parks-and-recreation"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "index-text",
    "first_seen": "2026-12-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.amilia.com/blog/meet-the-amilia-smartrec-connector-your-ai-tool-connected-to-your-live-program-data"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "index-text",
-   "first_seen": "2026-11-13",
-   "headline": "Better Together \u2013 Amilia Award Winner: The YMCA of Muncie",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.amilia.com/blog/better-together-amilia-award-winners-muncie-ymca"
   }
  ],
  "profile": {

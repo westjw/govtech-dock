@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "Cybersecurity For Manufacturing: Why Human Exposure Is A Growing Operational Risk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vanishid.com/resources/blog/cybersecurity-for-manufacturing/"
+  },
+  {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Inside the External Identity Attack Surface Series: Former Xcel Energy Deputy CSO Jim Somborovich on the Evolution of Identity Risk",
    "kind": "press",
@@ -10,8 +19,8 @@
    "url": "https://vanishid.com/resources/blog/inside-the-external-identity-attack-surface-series-jim-somborovich/"
   },
   {
-   "date": "2026-12-02",
-   "date_source": "index-text",
+   "date": "2026-12-01",
+   "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Cybersecurity For Healthcare Protects More Than Patient Records",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://vanishid.com/resources/blog/help-desk-impersonation-why-this-call-works/"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "VanishID Delivers the Missing Control for AI-Fueled Help Desk Impersonation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://vanishid.com/resources/press-releases/vanishid-delivers-the-missing-control-for-ai-fueled-help-desk-impersonation/"
   }
  ],
  "profile": {

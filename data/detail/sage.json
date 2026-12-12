@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "Comparing healthcare finance system quotes like for like",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sage.com/en-us/blog/comparing-healthcare-finance-system-quotes/"
+  },
+  {
    "date": "2026-12-10",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "EHR to general ledger reconciliation for behavioral health",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "Healthcare finance system readiness: reporting, process, or software?",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sage.com/en-us/blog/2027-physician-fee-schedule-primary-care-revenue-forecast/"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "card-date",
-   "first_seen": "2026-11-23",
-   "headline": "Performance Improvement Plan (PIP): How to write one that works, with a free template",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sage.com/en-us/blog/performance-improvement-plan/"
   }
  ]
 }

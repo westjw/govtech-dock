@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "time",
+   "first_seen": "2026-12-11",
+   "headline": "Former DOJ Cybercrime Prosecutor Jessica Peck Joins TRM Labs as Mission Director",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trmlabs.com/resources/blog/former-doj-cybercrime-prosecutor-jessica-peck-joins-trm-labs-as-mission-director"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "time",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trmlabs.com/resources/reports-and-whitepapers"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "time",
-   "first_seen": "2026-11-12",
-   "headline": "TRM Labs Launches Beacon Concierge to Help Law Enforcement Worldwide Interdict and Seize Illicit Crypto Funds On Any Chain In Any Asset",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://www.trmlabs.com/resources/blog/trm-labs-launches-beacon-concierge-to-help-law-enforcement-worldwide-interdict-and-seize-illicit-crypto-funds-on-any-chain-in-any-asset"
   }
  ],
  "profile": {

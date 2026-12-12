@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "How to Improve Your Case Management Workflow",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/how-to-improve-your-case-management-workflow/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "Data Management and Collection for Nonprofit Organizations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/data-management-and-collection-for-nonprofit-organizations/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "Nonprofit Case Management Software: The Key to Smarter, More Impactful Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/nonprofit-case-management-software-the-key-to-smarter-more-impactful-operations/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "7 Ways Collaborative Case Management Improves Social Service Outcomes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/7-ways-collaborative-case-management-improves-social-service-outcomes/"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.casebook.net/blog/10-features-to-look-for-in-case-management-systems-for-human-services/"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "Nonprofit Intake Forms: What to Include and How to Streamline the Process",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/nonprofit-intake-forms-what-to-include-and-how-to-streamline-the-process/"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "A Guide to Workflow Automation in Case Management Software",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/a-guide-to-workflow-automation-in-case-management-software/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "8 Bonterra Apricot Alternatives for Case Management Software",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/8-bonterra-apricot-alternatives-for-case-management-software/"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Audit Readiness for Human Services: A Compliance Checklist",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/audit-readiness-for-human-services-a-compliance-checklist/"
   }
  ],
  "profile": {

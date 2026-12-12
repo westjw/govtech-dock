@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-12",
+   "headline": "Planned Security Updates for 2027",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://samegoal.com/iep/g/company/blog/pqc-2026"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "index-text",
    "first_seen": "2026-11-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://samegoal.com/iep/g/company/blog/guardian-field-highlights-2026"
-  },
-  {
-   "date": "2026-09-04",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Document Audit Reports Coming Soon",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://samegoal.com/iep/g/company/blog/document-audit-reports-2026"
   }
  ],
  "profile": {

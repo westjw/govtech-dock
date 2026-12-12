@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "CLM Software: 8 Features to Look For and 7 Questions to Ask",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jaggaer.com/blog/clm-software"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "15 Procurement KPIs to Report in 2027 (With Formulas)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jaggaer.com/blog/important-areas-to-track-procurement-kpis"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "10 Supplier Risk Signals to Watch in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jaggaer.com/blog/supplier-risk-management-signals"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Public Procurement in 2027: 6 Changes for UK, US, EU Buyers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jaggaer.com/blog/public-procurement-trends"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jaggaer.com/blog/off-contract-buying-in-higher-education"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "MRO Spend Analysis with AI for Manufacturers: Control Spend",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jaggaer.com/blog/mro-spend-analysis-with-ai"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "AI Guardrails for Procurement: Permissions and Human Approval",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jaggaer.com/blog/ai-guardrails-for-procurement"
-  },
-  {
-   "date": "2026-11-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-01",
-   "headline": "AI Intake for Procurement: How It Works and What to Look For",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jaggaer.com/blog/ai-intake-for-procurement"
-  },
-  {
-   "date": "2026-11-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-01",
-   "headline": "Procurement Orchestration: Definition, Examples and How to Get Started",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jaggaer.com/blog/procurement-orchestration-definition-examples"
   }
  ],
  "profile": {

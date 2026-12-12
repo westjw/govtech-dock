@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-11-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-03",
    "headline": "Imprivata Wins 2026 Top InfoSec Innovator Award for AI Security and Governance",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-10-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-26",
    "headline": "Imprivata Recognized for the First Time in the Gartner\u00ae Magic Quadrant\u2122 for Privileged Access Management",
    "kind": "press",

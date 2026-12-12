@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "time",
+   "first_seen": "2026-12-11",
+   "headline": "Diesel prices are volatile. Your fuel spend controls shouldn\u2019t be.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gomotive.com/blog/blog-fuel-fraud-detection/"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "time",
    "first_seen": "2026-12-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomotive.com/blog/motive-card-reduce-fuel-theft/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "time",
-   "first_seen": "2026-11-17",
-   "headline": "Condition-based maintenance for fleets: Reduce downtime and repairs",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gomotive.com/blog/blog-condition-based-maintenance/"
   }
  ],
  "profile": {

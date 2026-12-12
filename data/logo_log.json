@@ -9902,5 +9902,60 @@
   "via": "declared-icon",
   "url": "https://divotassets.com/wp-content/uploads/2024/11/cropped-DA-Logo-Mark-in-BoxPNG-192x192.png",
   "sha256": "e92bf45088d8dd3d4ea6f34c208536af0b8ade14c3c64703369034f69cc75dc0"
+ },
+ "govhost": {
+  "ok": true,
+  "note": "https://static.wixstatic.com/media/8ff3a2_ec1fa480cb0d47709d036004087f2bfc%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_",
+  "site": "https://www.govhost.com/",
+  "on": "2026-12-12",
+  "via": "declared-icon",
+  "url": "https://static.wixstatic.com/media/8ff3a2_ec1fa480cb0d47709d036004087f2bfc%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/8ff3a2_ec1fa480cb0d47709d036004087f2bfc%7Emv2.png",
+  "sha256": "2e9ef786e7bd9d1b881a964e669b85ea60bfaaf6665af30827640d9b6de003e2"
+ },
+ "darwin-ai": {
+  "ok": true,
+  "note": "https://cdn.prod.website-files.com/674988313ec1e57f3bac35bc/67d17fe948b3b5bfceb9df75_Horizontal%20logo.png",
+  "site": "https://www.darwingov.com",
+  "on": "2026-12-12",
+  "via": "apple-touch-icon",
+  "url": "https://cdn.prod.website-files.com/674988313ec1e57f3bac35bc/67d17fe948b3b5bfceb9df75_Horizontal%20logo.png",
+  "sha256": "eb5df1ed1c76866c6e7e32de6f2ca64f239df3b0fac3dd8859d47796c4808e53"
+ },
+ "altumint-inc": {
+  "ok": true,
+  "note": "https://altumint.com/wp-content/uploads/2026/10/cropped-favicon-192x192.png",
+  "site": "https://altumint.com/",
+  "on": "2026-12-12",
+  "via": "declared-icon",
+  "url": "https://altumint.com/wp-content/uploads/2026/10/cropped-favicon-192x192.png",
+  "sha256": "d234650aeb4e2d3429e22dd3266e1a9b0767bdb41edfa0803a16ba54faae079b"
+ },
+ "gomeddo": {
+  "ok": true,
+  "note": "https://cdn.prod.website-files.com/6388a6ecc1788c1206821c5f/63d7a6bd5d360c0a7e2cbac3_favicon-gomeddo-256x256.png",
+  "site": "https://www.gomeddo.com/",
+  "on": "2026-12-12",
+  "via": "apple-touch-icon",
+  "url": "https://cdn.prod.website-files.com/6388a6ecc1788c1206821c5f/63d7a6bd5d360c0a7e2cbac3_favicon-gomeddo-256x256.png",
+  "sha256": "0697ccffcf05e4ddad98e050fca274ab51be7621927e3cf37268d5d91cae1bfd"
+ },
+ "adsystech": {
+  "ok": true,
+  "note": "https://www.adsystech.com/wp-content/uploads/2018/04/cropped-adsystechfavicon-1-192x192.jpg",
+  "site": "https://www.adsystech.com",
+  "on": "2026-12-12",
+  "via": "declared-icon",
+  "url": "https://www.adsystech.com/wp-content/uploads/2018/04/cropped-adsystechfavicon-1-192x192.jpg",
+  "sha256": "6fd414f983754ae2951a6c771d240302976410a3b89beaf9b69422dd30fdd713"
+ },
+ "firescape-inc": {
+  "ok": true,
+  "note": "https://www.firescape.ai/icons/firescape-logo.png",
+  "site": "https://www.firescape.ai",
+  "on": "2026-12-12",
+  "via": "markup-logo",
+  "url": "https://www.firescape.ai/icons/firescape-logo.png",
+  "sha256": "a01da4c872cfaddffe58edfd0c43a92abdecda927d9fac1acd1a920720aab235",
+  "review": true
  }
 }

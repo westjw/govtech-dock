@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "When Seconds Become Evidence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://3aminnovations.com/post/when-seconds-become-evidence/"
+  },
+  {
    "date": "2026-10-28",
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
@@ -55,8 +64,8 @@
    "url": "https://3aminnovations.com/post/florian-for-planned-events/"
   },
   {
-   "date": "2026-06-09",
-   "date_source": "index-text",
+   "date": "2026-06-08",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "3AM Innovations Integrates BK Technologies Radios into FLORIAN Platform",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://3aminnovations.com/post/t-mobile-and-3am-innovations/"
-  },
-  {
-   "date": "2025-04-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Buckskin Fire Department Awarded Grant to Upgrade Technology",
-   "kind": "contract",
-   "kind_rule": "Awarded Grant",
-   "url": "https://3aminnovations.com/post/buckskin-fire-department-awarded-grant-to-upgrade-technology/"
   }
  ],
  "profile": {

@@ -1,97 +1,153 @@
 {
-  "date": "2026-12-11",
-  "previous": "2026-12-10",
+  "date": "2026-12-12",
+  "previous": "2026-12-11",
   "changes": [
-    {
-      "company": "Accela",
-      "id": "accela",
-      "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Account Director only"
-    },
     {
       "company": "Partage",
       "id": "partage",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Zencity",
+      "id": "zencity",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.co answered HTT"
+    },
+    {
+      "company": "SwiftGov (Swiftbuild.ai)",
+      "id": "swiftgov",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "sales roles, none AE"
+    },
+    {
+      "company": "Cellebrite",
+      "id": "cellebrite",
       "from": "Yes",
       "to": "Unknown",
-      "note": "network error: HTTPSConnectionPool(host="
+      "note": "robots.txt on www.comeet.co answered HTT"
     },
     {
-      "company": "BS&A Software",
-      "id": "bs-a-software",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "T2 Systems",
-      "id": "t2-systems",
+      "company": "Cognyte",
+      "id": "cognyte",
       "from": "Yes",
-      "to": "None found",
-      "note": ""
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.co answered HTT"
     },
     {
-      "company": "Hazel (hazelai.com)",
-      "id": "hazel",
+      "company": "Penlink",
+      "id": "penlink",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.co answered HTT"
+    },
+    {
+      "company": "Imagry",
+      "id": "imagry",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.co answered HTT"
+    },
+    {
+      "company": "Octave",
+      "id": "octave",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Sales Director - CAD (Remote - US) (Remote; Madison, A)"
+    },
+    {
+      "company": "Lytx",
+      "id": "lytx",
+      "from": "None found",
+      "to": "Yes",
+      "note": "Mid-Market Account Executive (Remote - USA)"
+    },
+    {
+      "company": "UVeye",
+      "id": "uveye",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.co answered HTT"
+    },
+    {
+      "company": "Bond Sports",
+      "id": "bond-sports",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.co answered HTT"
+    },
+    {
+      "company": "Electro Scan",
+      "id": "electro-scan",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "McNeilus",
+      "id": "mcneilus",
       "from": "Unknown",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "March Networks",
-      "id": "march-networks",
-      "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Sales Engineer - Mexico only"
-    },
-    {
-      "company": "Octave",
-      "id": "octave",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "https://careers.octave.com: 3 of the pos"
-    },
-    {
-      "company": "Transoft Solutions",
-      "id": "transoft-solutions",
-      "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Customer Success Representative only"
-    },
-    {
-      "company": "WellSky",
-      "id": "wellsky",
+      "company": "Tax Management Associates",
+      "id": "tax-management-associates",
       "from": "Sales (non-AE)",
-      "to": "Yes",
-      "note": "Account Executive IV - Home Health (2 Locations)"
+      "to": "None found",
+      "note": ""
     },
     {
-      "company": "McNeilus",
-      "id": "mcneilus",
+      "company": "SuperCom",
+      "id": "supercom",
       "from": "None found",
       "to": "Unknown",
-      "note": "network error: HTTPConnectionPool(host='"
-    },
-    {
-      "company": "Radicle Health",
-      "id": "radicle-health",
-      "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Customer Success Manager only"
+      "note": "robots.txt on www.comeet.co answered HTT"
     },
     {
       "company": "GIS WebTech",
       "id": "gis-webtech",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "network error: robots.txt on giswebtech."
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
     },
     {
-      "company": "Wasabi Technologies",
-      "id": "wasabi-technologies",
+      "company": "Huntress",
+      "id": "huntress",
       "from": "Sales (non-AE)",
       "to": "Yes",
-      "note": "Commercial Account Executive, New  (United Kingdom)"
+      "note": "Account Executive II, Mid-Market (United States of A)"
+    },
+    {
+      "company": "Kaltura Inc",
+      "id": "kaltura-inc",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.co answered HTT"
+    },
+    {
+      "company": "SysAid",
+      "id": "sysaid",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.co answered HTT"
+    },
+    {
+      "company": "Claroty",
+      "id": "claroty",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.co answered HTT"
+    },
+    {
+      "company": "Exodigo",
+      "id": "exodigo",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.co answered HTT"
     }
   ]
 }

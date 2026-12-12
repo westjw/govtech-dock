@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-11",
    "headline": "AI Skills Test for Data Analysts: Scenarios and Scoring",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-11",
    "headline": "AI Skills Test for Software Engineers: Scenarios and Scoring",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-11",
    "headline": "What Is a Skills Assessment? Types, Examples and How to Run One",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-11",
    "headline": "Construct Validity in Hiring Assessments, Explained Simply",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-11",
    "headline": "AI Skills Assessment for Students: What to Measure and How",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-11",
    "headline": "AI Capability Assessment Template: Task, Questions and Rubric",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-12-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-11",
    "headline": "AI Skills Test for Marketing Roles: Scenarios and Scoring",
    "kind": "press",

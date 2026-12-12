@@ -19,6 +19,15 @@
    "url": "https://www.instructure.com/resources/blog/how-to-support-your-closing-college-or-university"
   },
   {
+   "date": "2026-12-07",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-12",
+   "headline": "Before the first question: how SMOWL builds trust in Canvas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.instructure.com/resources/blog/first-question-how-smowl-builds-trust-canvas"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "near-h1",
    "first_seen": "2026-12-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.instructure.com/resources/blog/lms-accessibility-compliance-higher-ed-guide-0"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-10",
-   "headline": "Why Transfer and Dual-Enrollment Students Lose Credits",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.instructure.com/resources/blog/why-transfer-and-dual-enrollment-students-lose-credits"
   }
  ],
  "profile": {

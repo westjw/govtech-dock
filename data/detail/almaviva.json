@@ -82,6 +82,15 @@
    "url": "https://www.almaviva.it/it/chi-siamo/media/news/giornata-internazionale-delle-persone-con-disabilita"
   },
   {
+   "date": "2026-03-12",
+   "date_source": "index-text",
+   "first_seen": "2026-12-11",
+   "headline": "Osservatorio Omnichannel Customer Experience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.almaviva.it/it/chi-siamo/media/news/osservatorio-omnichannel-customer-experience"
+  },
+  {
    "date": "2026-03-11",
    "date_source": "index-text",
    "first_seen": "2026-11-20",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.almaviva.it/it/chi-siamo/media/news/almaviva-fra-le-piazze-ail"
-  },
-  {
-   "date": "2026-01-12",
-   "date_source": "index-text",
-   "first_seen": "2026-12-02",
-   "headline": "Roberto Scaramella su MF",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.almaviva.it/it/chi-siamo/media/news/roberto-scaramella-su-mf"
   }
  ],
  "profile": {

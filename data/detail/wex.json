@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-12",
+   "headline": "What are best practices for fueling your ICE vehicles and charging your EVs?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wexinc.com/resources/blog/what-time-of-day-is-best-for-buying-fuel-or-charging-your-ev/"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "index-text",
    "first_seen": "2026-12-11",
@@ -8,6 +17,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wexinc.com/resources/blog/what-is-a-dependent-care-fsa/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-12",
+   "headline": "Fuel prices are up 43%: What the WEX CEO told Bloomberg about how fleets are adapting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wexinc.com/resources/blog/fuel-prices-are-up-43-what-the-wex-ceo-told-bloomberg-about-how-fleets-are-adapting/"
   },
   {
    "date": "2026-12-08",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wexinc.com/resources/blog/ai-in-employee-benefits/"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "index-text",
-   "first_seen": "2026-11-23",
-   "headline": "What's the best coolant for my truck?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wexinc.com/resources/blog/choosing-the-right-antifreeze-coolant-in-cold-weather/"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "index-text",
-   "first_seen": "2026-11-24",
-   "headline": "WEX earns three 2026 MarCom awards, including platinum, for social media and influencer marketing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wexinc.com/resources/blog/wex-earns-three-2026-marcom-awards-including-platinum-for-social-media-and-influencer-marketing/"
   }
  ],
  "profile": {

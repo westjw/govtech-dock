@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-12",
+   "headline": "The Holiday Economy: How Christmas Towns Create Lasting Value",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zartico.com/blog/start-with-data-end-with-data-inside-destination-madisons-approach-to-strategic-planning"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "index-text",
    "first_seen": "2026-12-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zartico.com/blog/from-clicks-to-crowds-roost"
-  },
-  {
-   "date": "2025-09-17",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "A Predictable Victory: How Data-Intelligence Helped Bring the NFL Draft to Green Bay",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.zartico.com/blog/the-right-varietal-of-visitors"
   }
  ],
  "profile": {

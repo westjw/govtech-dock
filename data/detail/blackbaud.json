@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "Blackbaud Marketing: Early Adopters Program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blackbaud.com/industry-insights/resources/blackbaud-marketing-early-adopters-program"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "Why Hospital Foundations Need Fund Accounting Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blackbaud.com/industry-insights/resources/why-hospital-foundations-need-fund-accounting-software"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.blackbaud.com/industry-insights/resources/from-grant-compliance-to-grant-confidence"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "Streamline Gift Reconciliation with Deposit Connect\u2122",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.blackbaud.com/industry-insights/resources/streamline-gift-reconciliation-with-deposit-connect"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "2026 Blackbaud Cloud Operations for Blackbaud CRM Datasheet",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.blackbaud.com/industry-insights/resources/2026-blackbaud-cloud-operations-for-blackbaud-crm-datasheet"
   }
  ]
 }

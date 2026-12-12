@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-11",
+   "headline": "How to Track Mobile Mechanic Labor Hours and Costs by Work Order",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://whiparound.com/blog/track-mobile-mechanic-labor-hours/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "index-text",
    "first_seen": "2026-12-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://whiparound.com/blog/hours-of-service-rules/"
-  },
-  {
-   "date": "2026-11-13",
-   "date_source": "index-text",
-   "first_seen": "2026-11-13",
-   "headline": "DOT Safety Ratings Explained: Satisfactory, Conditional, and Unsatisfactory",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://whiparound.com/blog/dot-safety-rating/"
   }
  ],
  "profile": {

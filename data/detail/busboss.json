@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "Best School Bus Routing Tools for Private Schools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/best-school-bus-routing-tools-for-private-schools"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/best-school-routing-software-for-it-heavy-districts"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-25",
-   "headline": "Data Integration in School Routing Software for 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/data-integration-in-school-routing-software-for-2026"
   }
  ],
  "profile": {

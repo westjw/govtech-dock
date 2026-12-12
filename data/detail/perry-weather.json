@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-09-28",
+   "headline": "El Ni\u00f1o 2026 Winter Forecast: White Christmas Outlook and Map",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://perryweather.com/resources/el-nino-2026-winter-forecast/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "index-text",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://perryweather.com/resources/lightning-delay-rules/"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-20",
-   "headline": "What It Takes To Run a PGA Jr. League Tournament",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://perryweather.com/resources/how-the-pga-jr-league-plans-for-unexpected-weather/"
   }
  ],
  "profile": {

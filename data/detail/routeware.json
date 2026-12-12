@@ -1,8 +1,26 @@
 {
  "news": [
   {
-   "date": "2026-12-04",
+   "date": "2026-12-11",
    "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Routeware Canada registers with Canoe Procurement Group of Canada",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://routeware.com/resources/news/routeware-canada-registers-with-canoe-procurement-group-of-canada/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "The Circular Economy\u2019s Data Gap Starts at the Curb",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://routeware.com/resources/news/the-circular-economys-data-gap-starts-at-the-curb/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "index-text",
    "first_seen": "2026-12-07",
    "headline": "Food Waste Collection Rounds Only Pay Off When the Caddies Come Out",
    "kind": "press",
@@ -11,7 +29,7 @@
   },
   {
    "date": "2026-11-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-30",
    "headline": "Waste Management Dispatch Software Puts the Whole Day on One Live Board",
    "kind": "press",
@@ -20,7 +38,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-30",
    "headline": "Route Dispatching in Waste Collection: How Live Tracking and AI Analytics Help Dispatchers",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://routeware.com/blog/digital-waste-tracking-uk/"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "How AI Contamination Detection Works on Garbage Truck Cameras",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://routeware.com/blog/garbage-truck-cameras-contamination-detection/"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-05",
-   "headline": "Smart Technologies Help Municipalities Optimize Waste Collection Routes and Reduce Costs.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://routeware.com/resources/news/smart-technologies-help-municipalities-optimize-waste-collection-routes-and-reduce-costs/"
   }
  ],
  "profile": {

@@ -1,6 +1,78 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Public Defender Services of Lane County brings on JusticeText for more efficient discovery review",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://justicetext.com/blog/lane-county"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Santa Cruz County Public Defender's Office implements JusticeText for AI-driven evidence review",
+   "kind": "contract",
+   "kind_rule": "County Public Defender's Office implements",
+   "url": "https://justicetext.com/blog/santa-cruz-public-defenders"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Sarpy County Public Defender begins leveraging AI software for body cam review",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://justicetext.com/blog/sarpy-county"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "The Orleans Public Defenders office partners with JusticeText to leverage AI-powered discovery review in defense of their clients",
+   "kind": "contract",
+   "kind_rule": "Public Defenders office partners with",
+   "url": "https://justicetext.com/blog/orleans-public-defenders"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Siskiyou County Public Defender partners with JusticeText to better leverage body camera footage in defense of their clients",
+   "kind": "contract",
+   "kind_rule": "County Public Defender partners with",
+   "url": "https://justicetext.com/blog/siskiyou-county"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Nevada County Public Defender adopts JusticeText to manage high volumes of video evidence",
+   "kind": "contract",
+   "kind_rule": "adopts",
+   "url": "https://justicetext.com/blog/nevada-county"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Announcing JusticeText\u2019s $2.2M raise to increase accountability in the criminal justice system",
+   "kind": "funding",
+   "kind_rule": "$2.2M raise",
+   "url": "https://justicetext.com/blog/seed-round-announcement"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Law Office of Joel Chorny: A modern defense practice takes on digital discovery",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://justicetext.com/blog/joel-chorny"
+  },
+  {
    "date": "2026-05-20",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -22,24 +94,6 @@
    "date": "2026-05-20",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "Public Defender Services of Lane County brings on JusticeText for more efficient discovery review",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://justicetext.com/blog/lane-county"
-  },
-  {
-   "date": "2026-05-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Santa Cruz County Public Defender's Office implements JusticeText for AI-driven evidence review",
-   "kind": "contract",
-   "kind_rule": "County Public Defender's Office implements",
-   "url": "https://justicetext.com/blog/santa-cruz-public-defenders"
-  },
-  {
-   "date": "2026-05-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
    "headline": "Reflections from our first-ever team retreat in Mexico City as a fully remote startup",
    "kind": "press",
    "kind_rule": null,
@@ -49,64 +103,10 @@
    "date": "2026-05-20",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "Sarpy County Public Defender begins leveraging AI software for body cam review",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://justicetext.com/blog/sarpy-county"
-  },
-  {
-   "date": "2026-05-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Orleans Public Defenders office partners with JusticeText to leverage AI-powered discovery review in defense of their clients",
-   "kind": "contract",
-   "kind_rule": "Public Defenders office partners with",
-   "url": "https://justicetext.com/blog/orleans-public-defenders"
-  },
-  {
-   "date": "2026-05-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Siskiyou County Public Defender partners with JusticeText to better leverage body camera footage in defense of their clients",
-   "kind": "contract",
-   "kind_rule": "County Public Defender partners with",
-   "url": "https://justicetext.com/blog/siskiyou-county"
-  },
-  {
-   "date": "2026-05-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Nevada County Public Defender adopts JusticeText to manage high volumes of video evidence",
-   "kind": "contract",
-   "kind_rule": "adopts",
-   "url": "https://justicetext.com/blog/nevada-county"
-  },
-  {
-   "date": "2026-05-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
    "headline": "DuPage County Public Defender adopts high-tech solution for video evidence review",
    "kind": "contract",
    "kind_rule": "adopts",
    "url": "https://justicetext.com/blog/dupage-county"
-  },
-  {
-   "date": "2026-05-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Announcing JusticeText\u2019s $2.2M raise to increase accountability in the criminal justice system",
-   "kind": "funding",
-   "kind_rule": "$2.2M raise",
-   "url": "https://justicetext.com/blog/seed-round-announcement"
-  },
-  {
-   "date": "2026-05-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Reflection: Our experience attending the 2021 NACDL annual conference",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://justicetext.com/blog/nacdl-milwaukee-2021"
   }
  ],
  "profile": {

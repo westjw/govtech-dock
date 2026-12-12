@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "Integrate Blitzz with NICE CXone: Add Live Video Support to Your Contact Center Workflow",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/integrate-blitzz-with-nice-cxone-add-live-video-support-to-your-contact-center-workflow"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "Holiday Truck Roll Freeze: Resolving Router and Modem Issues Without a Technician Visit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/holiday-truck-roll-freeze-resolving-router-and-modem-issues-without-a-technician-visit"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "AI-Guided AR Annotation: How AI Marks Up the Live Camera For Faster Issue Resolution",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/ai-guided-ar-annotation-how-ai-marks-up-the-live-camera-for-faster-issue-resolution"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "Agentic AI for Field Service: Fewer Dispatches and Faster First-Visit Fixes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/agentic-ai-for-field-service-fewer-dispatches-and-faster-first-visit-fixes"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/agentic-ai-for-utility-telecom-and-equipment-inspections-use-cases-by-industry"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-04",
-   "headline": "Launching Blitzz AI Video Support From Salesforce: A Guide for Telecom Contact Centers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/launching-video-support-from-salesforce-a-guide-for-telecom-contact-centers"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "Blitzz and ServiceNow Integration: Faster Network Issue Resolution for Telecom",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/blitzz-and-servicenow-integration-faster-network-issue-resolution-for-telecom"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "How to Roll Out Agentic AI Across Your Inspection Team Without Disrupting Workflows",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/how-to-roll-out-agentic-ai-across-your-inspection-team-without-disrupting-workflows"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "How Insurance Adjusters Use Agentic AI to Close Claims Faster",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/how-insurance-adjusters-use-agentic-ai-to-close-claims-faster"
   }
  ],
  "profile": {

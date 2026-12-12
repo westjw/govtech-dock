@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "ImageTrend Carelytics Wins 2026 EMS World Innovation Award for Showing EMS What Happens After the Handoff",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imagetrend.com/press-releases/carelytics-2026-emsworld-innovation/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.imagetrend.com/blog/connecting-fire-ems-data-insights/"
-  },
-  {
-   "date": "2026-10-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-16",
-   "headline": "The Hidden Cost of Compliance Gaps in Ontario EMS",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.imagetrend.com/blog/compliance-gaps-ontario-ems/"
   }
  ],
  "profile": {

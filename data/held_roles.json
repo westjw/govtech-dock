@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "roles": [
   {
    "id": "2getthere::Team Lead IV&V \u2013 Autonomous Transport Systems::bc15d94c",
@@ -993,21 +993,6 @@
    "source": "ats"
   },
   {
-   "id": "adobe::2027 University Graduate - Sales Development Representative::26914f15",
-   "opening_id": "adobe::2027 University Graduate - Sales Development Representative",
-   "company": "Adobe",
-   "company_id": "adobe",
-   "title": "2027 University Graduate - Sales Development Representative",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": true,
-   "location": "San Jose, California, United States of America; Denver, Colorado, United States of America; San Francisco, California, United States of America; Lehi, Utah, United States of America; and 1 more",
-   "url": "https://careers.adobe.com/us/en/job/R172082/2027-University-Graduate-Sales-Development-Representative",
-   "first_seen": "2026-12-09",
-   "source": "ats"
-  },
-  {
    "id": "adobe::2027 University Graduate - Sales Strategy & Operations Manager::90857feb",
    "opening_id": "adobe::2027 University Graduate - Sales Strategy & Operations Manager",
    "company": "Adobe",
@@ -1035,21 +1020,6 @@
    "location": "San Jose, California, United States of America; Austin, Texas, United States of America; San Francisco, California, United States of America; Lehi, Utah, United States of America; and 2 more",
    "url": "https://careers.adobe.com/us/en/job/R172083/2027-University-Graduate-Software-Engineer",
    "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
-   "id": "adobe::2027 University Graduate - Technical Support Consultant::4124fc32",
-   "opening_id": "adobe::2027 University Graduate - Technical Support Consultant",
-   "company": "Adobe",
-   "company_id": "adobe",
-   "title": "2027 University Graduate - Technical Support Consultant",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": true,
-   "location": "San Jose, California, United States of America",
-   "url": "https://careers.adobe.com/us/en/job/R172785/2027-University-Graduate-Technical-Support-Consultant",
-   "first_seen": "2026-12-10",
    "source": "ats"
   },
   {
@@ -1634,21 +1604,6 @@
    "is_us": true,
    "location": "Seattle, Washington, United States of America; Remote, California, United States of America; Remote, Oregon, United States of America",
    "url": "https://careers.adobe.com/us/en/job/R173701/Global-Alliance-Director-AWS",
-   "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
-   "id": "adobe::Global Alliance Director, Microsoft::5cd22669",
-   "opening_id": "adobe::Global Alliance Director, Microsoft",
-   "company": "Adobe",
-   "company_id": "adobe",
-   "title": "Global Alliance Director, Microsoft",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Seattle, Washington, United States of America; Remote, Washington, United States of America; San Francisco, California, United States of America; and 4 more",
-   "url": "https://careers.adobe.com/us/en/job/R173430/Global-Alliance-Director-Microsoft",
    "first_seen": "2026-12-03",
    "source": "ats"
   },
@@ -2265,21 +2220,6 @@
    "location": "Bangalore, Karn\u0101taka, India",
    "url": "https://careers.adobe.com/us/en/job/R173775/Professional-Services-Sales-PSSi-Middle-East",
    "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
-   "id": "adobe::Program Manager (IT) 3::006df068",
-   "opening_id": "adobe::Program Manager (IT) 3",
-   "company": "Adobe",
-   "company_id": "adobe",
-   "title": "Program Manager (IT) 3",
-   "family": "ops",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": false,
-   "location": "Bangalore, Karn\u0101taka, India",
-   "url": "https://careers.adobe.com/us/en/job/R173944/Program-Manager-IT-3",
-   "first_seen": "2026-12-11",
    "source": "ats"
   },
   {
@@ -3603,18 +3543,18 @@
    "source": "ats"
   },
   {
-   "id": "adp::Senior Full Stack Developer::cc461efe",
-   "opening_id": "adp::Senior Full Stack Developer",
+   "id": "adp::Talent Consultant::a2427600",
+   "opening_id": "adp::Talent Consultant",
    "company": "ADP",
    "company_id": "adp",
-   "title": "Senior Full Stack Developer",
-   "family": "engineering",
+   "title": "Talent Consultant",
+   "family": "field",
    "quota_carrying": false,
-   "seniority": "senior",
+   "seniority": "mid",
    "is_us": null,
    "location": "",
-   "url": "https://jobs.adp.com/en/jobs/282627/senior-full-stack-developer/",
-   "first_seen": "2026-12-11",
+   "url": "https://jobs.adp.com/en/jobs/282460/talent-consultant/",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -4972,7 +4912,7 @@
    "source": "ats"
   },
   {
-   "id": "alteryx-inc::Customer Success Manager::30009ed6",
+   "id": "alteryx-inc::Customer Success Manager::92b843a5",
    "opening_id": "alteryx-inc::Customer Success Manager",
    "company": "Alteryx, Inc",
    "company_id": "alteryx-inc",
@@ -4980,9 +4920,9 @@
    "family": "cs",
    "quota_carrying": false,
    "seniority": "mid",
-   "is_us": true,
-   "location": "US - Remote",
-   "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/US---Remote/Customer-Success-Manager_R12643-1",
+   "is_us": false,
+   "location": "Bangalore, India",
+   "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Bangalore-India/Customer-Success-Manager_R12570-1",
    "first_seen": "2026-10-30",
    "source": "ats"
   },
@@ -5014,21 +4954,6 @@
    "location": "Irvine, California",
    "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Irvine-California/Director--Deal-Desk_R12632",
    "first_seen": "2026-11-26",
-   "source": "ats"
-  },
-  {
-   "id": "alteryx-inc::Director, Product Management (AI)::e4cd977b",
-   "opening_id": "alteryx-inc::Director, Product Management (AI)",
-   "company": "Alteryx, Inc",
-   "company_id": "alteryx-inc",
-   "title": "Director, Product Management (AI)",
-   "family": "product",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "US - Remote",
-   "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/US---Remote/Director--Product-Management--AI-_R12526",
-   "first_seen": "2026-12-03",
    "source": "ats"
   },
   {
@@ -5269,6 +5194,21 @@
    "location": "Sydney, Australia",
    "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Sydney-Australia/Senior-Technical-Trainer_R12559",
    "first_seen": "2026-10-26",
+   "source": "ats"
+  },
+  {
+   "id": "alteryx-inc::Sr. Director, Product Management (AI)::e4cd977b",
+   "opening_id": "alteryx-inc::Sr. Director, Product Management (AI)",
+   "company": "Alteryx, Inc",
+   "company_id": "alteryx-inc",
+   "title": "Sr. Director, Product Management (AI)",
+   "family": "product",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "US - Remote",
+   "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/US---Remote/Director--Product-Management--AI-_R12526",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -7117,6 +7057,36 @@
    "source": "ats"
   },
   {
+   "id": "anterix::Executive Administrative Assistant::b54dc378",
+   "opening_id": "anterix::Executive Administrative Assistant",
+   "company": "Anterix",
+   "company_id": "anterix",
+   "title": "Executive Administrative Assistant",
+   "family": "ga",
+   "quota_carrying": false,
+   "seniority": "junior",
+   "is_us": true,
+   "location": "Anterix Inc., McLean, VA, US",
+   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=7912437d-5602-48f6-a505-5a752a62d985&ccId=19000101_000001&jobId=9201661836286_30&lang=en_US",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
+   "id": "anterix::Manager, SEC Reporting::c9f06056",
+   "opening_id": "anterix::Manager, SEC Reporting",
+   "company": "Anterix",
+   "company_id": "anterix",
+   "title": "Manager, SEC Reporting",
+   "family": "other",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Woodland Park, NJ, US",
+   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=7912437d-5602-48f6-a505-5a752a62d985&ccId=19000101_000001&jobId=9201661836286_1&lang=en_US",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "archistar::Sales Development Representative - North America::18a55589",
    "opening_id": "archistar::Sales Development Representative - North America",
    "company": "Archistar",
@@ -8147,6 +8117,21 @@
    "source": "ats"
   },
   {
+   "id": "aveva-software-llc::Business Development Manager - Engineering::f1302e06",
+   "opening_id": "aveva-software-llc::Business Development Manager - Engineering",
+   "company": "AVEVA Software, LLC",
+   "company_id": "aveva-software-llc",
+   "title": "Business Development Manager - Engineering",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "2 Locations",
+   "url": "https://aveva.wd3.myworkdayjobs.com/en-US/AVEVA_careers/job/Houston-Texas-United-States-of-America/Business-Development-Manager---Engineering_R015810-1",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "aveva-software-llc::Channel Account Manager, Japan::ee86c19f",
    "opening_id": "aveva-software-llc::Channel Account Manager, Japan",
    "company": "AVEVA Software, LLC",
@@ -8294,21 +8279,6 @@
    "location": "Cambridge, United Kingdom",
    "url": "https://aveva.wd3.myworkdayjobs.com/en-US/AVEVA_careers/job/Cambridge-United-Kingdom/Finance-Associate--Procure-to-Pay_R004441",
    "first_seen": "2026-11-03",
-   "source": "ats"
-  },
-  {
-   "id": "aveva-software-llc::Finance Systems Delivery Lead::209f8839",
-   "opening_id": "aveva-software-llc::Finance Systems Delivery Lead",
-   "company": "AVEVA Software, LLC",
-   "company_id": "aveva-software-llc",
-   "title": "Finance Systems Delivery Lead",
-   "family": "ga",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "2 Locations",
-   "url": "https://aveva.wd3.myworkdayjobs.com/en-US/AVEVA_careers/job/London-Cannon-Street/Finance-Systems-Delivery-Lead_R013745",
-   "first_seen": "2026-11-01",
    "source": "ats"
   },
   {
@@ -9002,21 +8972,6 @@
    "source": "ats"
   },
   {
-   "id": "aveva-software-llc::Software Development Engineer::5724ad54",
-   "opening_id": "aveva-software-llc::Software Development Engineer",
-   "company": "AVEVA Software, LLC",
-   "company_id": "aveva-software-llc",
-   "title": "Software Development Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Houston, Texas, United States of America",
-   "url": "https://aveva.wd3.myworkdayjobs.com/en-US/AVEVA_careers/job/Houston-Texas-United-States-of-America/Software-Development-Engineer_R015198-1",
-   "first_seen": "2026-11-01",
-   "source": "ats"
-  },
-  {
    "id": "aveva-software-llc::Systems Control Analyst::dd7d0c39",
    "opening_id": "aveva-software-llc::Systems Control Analyst",
    "company": "AVEVA Software, LLC",
@@ -9029,21 +8984,6 @@
    "location": "2 Locations",
    "url": "https://aveva.wd3.myworkdayjobs.com/en-US/AVEVA_careers/job/Cambridge-United-Kingdom/Systems-Control-Analyst_R015403",
    "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
-   "id": "aveva-software-llc::Talent & Learning Enablement Team Leader::c37ff932",
-   "opening_id": "aveva-software-llc::Talent & Learning Enablement Team Leader",
-   "company": "AVEVA Software, LLC",
-   "company_id": "aveva-software-llc",
-   "title": "Talent & Learning Enablement Team Leader",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": false,
-   "location": "Hyderabad, India",
-   "url": "https://aveva.wd3.myworkdayjobs.com/en-US/AVEVA_careers/job/Hyderabad-India/Talent---Learning-Enablement-Team-Leader_R015973",
-   "first_seen": "2026-11-01",
    "source": "ats"
   },
   {
@@ -11463,6 +11403,21 @@
    "source": "ats"
   },
   {
+   "id": "boldyn-networks::Associate Client Services Manager::ba3260f3",
+   "opening_id": "boldyn-networks::Associate Client Services Manager",
+   "company": "Boldyn Networks",
+   "company_id": "boldyn-networks",
+   "title": "Associate Client Services Manager",
+   "family": "cs",
+   "quota_carrying": false,
+   "seniority": "junior",
+   "is_us": true,
+   "location": "Atlanta - Peachtree Street",
+   "url": "https://baicommunications.wd3.myworkdayjobs.com/en-US/External/job/Atlanta---Peachtree-Street/Associate-Client-Services-Manager_JR1619",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "boldyn-networks::Convention Service Sales Representative::cb096737",
    "opening_id": "boldyn-networks::Convention Service Sales Representative",
    "company": "Boldyn Networks",
@@ -11625,21 +11580,6 @@
    "location": "Tel Aviv, Israel",
    "url": "https://www.comeet.com/jobs/bondsports/F7.009/senior-backend-engineer-core-platform/3D.37D",
    "first_seen": "2026-11-24",
-   "source": "ats"
-  },
-  {
-   "id": "bonterra::Billing Accountant::3e9c21d2",
-   "opening_id": "bonterra::Billing Accountant",
-   "company": "Bonterra",
-   "company_id": "bonterra",
-   "title": "Billing Accountant",
-   "family": "ga",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": false,
-   "location": "Remote - Mexico",
-   "url": "https://bonterra.wd1.myworkdayjobs.com/en-US/bonterratech/job/Remote---Mexico/Billing-Accountant_R2026-0435",
-   "first_seen": "2026-11-30",
    "source": "ats"
   },
   {
@@ -12693,6 +12633,21 @@
    "source": "ats"
   },
   {
+   "id": "boston-dynamics::Staff Strategic Field Application Engineer::5b154934",
+   "opening_id": "boston-dynamics::Staff Strategic Field Application Engineer",
+   "company": "Boston Dynamics",
+   "company_id": "boston-dynamics",
+   "title": "Staff Strategic Field Application Engineer",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "Waltham, MA",
+   "url": "https://bostondynamics.wd1.myworkdayjobs.com/en-US/Boston_Dynamics/job/Waltham-MA/Staff-Strategic-Field-Application-Engineer_R3278",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "boston-dynamics::Staff Technical Program Manager::1bf8bedd",
    "opening_id": "boston-dynamics::Staff Technical Program Manager",
    "company": "Boston Dynamics",
@@ -12750,21 +12705,6 @@
    "location": "Waltham Office (POST)",
    "url": "https://bostondynamics.wd1.myworkdayjobs.com/en-US/Boston_Dynamics/job/Waltham-Office-POST/Senior-Technical-Support-Engineer_R2903",
    "first_seen": "2026-12-10",
-   "source": "ats"
-  },
-  {
-   "id": "boston-dynamics::Test Technician III, Logistics Robotics Test Operations, 2nd Shift::63de4534",
-   "opening_id": "boston-dynamics::Test Technician III, Logistics Robotics Test Operations, 2nd Shift",
-   "company": "Boston Dynamics",
-   "company_id": "boston-dynamics",
-   "title": "Test Technician III, Logistics Robotics Test Operations, 2nd Shift",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "Billerica (MA)",
-   "url": "https://bostondynamics.wd1.myworkdayjobs.com/en-US/Boston_Dynamics/job/Billerica-MA/Robotics-Test-Specialist_R3222",
-   "first_seen": "2026-10-29",
    "source": "ats"
   },
   {
@@ -21065,21 +21005,6 @@
    "source": "ats"
   },
   {
-   "id": "classdojo::IT Lead::1e3b6192",
-   "opening_id": "classdojo::IT Lead",
-   "company": "ClassDojo",
-   "company_id": "classdojo",
-   "title": "IT Lead",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Remote",
-   "url": "https://jobs.ashbyhq.com/ClassDojo/00c6d85f-8794-4a43-862f-351f07252888",
-   "first_seen": "2026-09-27",
-   "source": "ats"
-  },
-  {
    "id": "classdojo::Monetization Growth Product Manager::3dd021d9",
    "opening_id": "classdojo::Monetization Growth Product Manager",
    "company": "ClassDojo",
@@ -22190,21 +22115,6 @@
    "source": "ats"
   },
   {
-   "id": "cloudera::Infrastructure Operations Engineer - Private Cloud::4c2af08b",
-   "opening_id": "cloudera::Infrastructure Operations Engineer - Private Cloud",
-   "company": "Cloudera",
-   "company_id": "cloudera",
-   "title": "Infrastructure Operations Engineer - Private Cloud",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "Czech Republic > Remote",
-   "url": "https://cloudera.wd5.myworkdayjobs.com/en-US/External_Career/job/Czech-Republic--Remote/Private-Cloud---Infrastructure-Operations-Engineer_261050-1",
-   "first_seen": "2026-11-18",
-   "source": "ats"
-  },
-  {
    "id": "cloudera::Junior IT Services Technician::0ae44282",
    "opening_id": "cloudera::Junior IT Services Technician",
    "company": "Cloudera",
@@ -22490,48 +22400,63 @@
    "source": "ats"
   },
   {
-   "id": "cloudflare::Revenue Operations Support Manager (opens in a new tab) Sales \u00b7 , Austin, TX Today Date posted:::b9a295d9",
-   "opening_id": "cloudflare::Revenue Operations Support Manager (opens in a new tab) Sales \u00b7 , Austin, TX Today Date posted:",
+   "id": "cloudflare::Revenue Operations Support Manager (opens in a new tab) Sales \u00b7 , Austin, TX Yesterday Date posted:::b9a295d9",
+   "opening_id": "cloudflare::Revenue Operations Support Manager (opens in a new tab) Sales \u00b7 , Austin, TX Yesterday Date posted:",
    "company": "Cloudflare",
    "company_id": "cloudflare",
-   "title": "Revenue Operations Support Manager (opens in a new tab) Sales \u00b7 , Austin, TX Today Date posted:",
+   "title": "Revenue Operations Support Manager (opens in a new tab) Sales \u00b7 , Austin, TX Yesterday Date posted:",
    "family": "ops",
    "quota_carrying": false,
    "seniority": "mid",
    "is_us": true,
    "location": "December 11, 2026",
    "url": "https://boards.greenhouse.io/cloudflare/jobs/8477140?gh_jid=8477140",
-   "first_seen": "2026-12-11",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
-   "id": "cloudflare::Senior Customer Engineer (based in New Zealand) (opens in a new tab) Sales \u00b7 , New Zealand Today Date posted:::17e9e176",
-   "opening_id": "cloudflare::Senior Customer Engineer (based in New Zealand) (opens in a new tab) Sales \u00b7 , New Zealand Today Date posted:",
+   "id": "cloudflare::Senior Named Account Executive, Melbourne (opens in a new tab) Sales \u00b7 , Australia Yesterday Date posted:::b341eddf",
+   "opening_id": "cloudflare::Senior Named Account Executive, Melbourne (opens in a new tab) Sales \u00b7 , Australia Yesterday Date posted:",
    "company": "Cloudflare",
    "company_id": "cloudflare",
-   "title": "Senior Customer Engineer (based in New Zealand) (opens in a new tab) Sales \u00b7 , New Zealand Today Date posted:",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": false,
-   "location": "December 11, 2026",
-   "url": "https://boards.greenhouse.io/cloudflare/jobs/8466464?gh_jid=8466464",
-   "first_seen": "2026-12-11",
-   "source": "ats"
-  },
-  {
-   "id": "cloudflare::Senior Named Account Executive, Melbourne (opens in a new tab) Sales \u00b7 , Australia Today Date posted:::b341eddf",
-   "opening_id": "cloudflare::Senior Named Account Executive, Melbourne (opens in a new tab) Sales \u00b7 , Australia Today Date posted:",
-   "company": "Cloudflare",
-   "company_id": "cloudflare",
-   "title": "Senior Named Account Executive, Melbourne (opens in a new tab) Sales \u00b7 , Australia Today Date posted:",
+   "title": "Senior Named Account Executive, Melbourne (opens in a new tab) Sales \u00b7 , Australia Yesterday Date posted:",
    "family": "gtm",
    "quota_carrying": true,
    "seniority": "senior",
    "is_us": false,
    "location": "December 11, 2026",
    "url": "https://boards.greenhouse.io/cloudflare/jobs/8436667?gh_jid=8436667",
-   "first_seen": "2026-12-11",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
+   "id": "cloudflare::Senior Systems Engineer, AI Search (opens in a new tab) Engineering \u00b7 , Lisbon, Portugal Yesterday Date posted:::7cbd841c",
+   "opening_id": "cloudflare::Senior Systems Engineer, AI Search (opens in a new tab) Engineering \u00b7 , Lisbon, Portugal Yesterday Date posted:",
+   "company": "Cloudflare",
+   "company_id": "cloudflare",
+   "title": "Senior Systems Engineer, AI Search (opens in a new tab) Engineering \u00b7 , Lisbon, Portugal Yesterday Date posted:",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "December 11, 2026",
+   "url": "https://boards.greenhouse.io/cloudflare/jobs/8476086?gh_jid=8476086",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
+   "id": "cloudflare::Systems Engineer (opens in a new tab) Information Technology \u00b7 , Austin, US Yesterday Date posted:::8e7c98ab",
+   "opening_id": "cloudflare::Systems Engineer (opens in a new tab) Information Technology \u00b7 , Austin, US Yesterday Date posted:",
+   "company": "Cloudflare",
+   "company_id": "cloudflare",
+   "title": "Systems Engineer (opens in a new tab) Information Technology \u00b7 , Austin, US Yesterday Date posted:",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "December 11, 2026",
+   "url": "https://boards.greenhouse.io/cloudflare/jobs/8472062?gh_jid=8472062",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -23577,7 +23502,7 @@
    "source": "ats"
   },
   {
-   "id": "conduent::Accounting Services Analyst II::21235c78",
+   "id": "conduent::Accounting Services Analyst II::7da369a4",
    "opening_id": "conduent::Accounting Services Analyst II",
    "company": "Conduent",
    "company_id": "conduent",
@@ -23586,8 +23511,8 @@
    "quota_carrying": false,
    "seniority": "mid",
    "is_us": false,
-   "location": "Pasay City, National Capital Region, Philippines",
-   "url": "https://careers.conduent.com/us/en/job/27588/Accounting-Services-Analyst-II",
+   "location": "Bangalore, Karnataka, India",
+   "url": "https://careers.conduent.com/us/en/job/27589/Accounting-Services-Analyst-II",
    "first_seen": "2026-11-28",
    "source": "ats"
   },
@@ -24054,6 +23979,21 @@
    "location": "Los Angeles, California, United States",
    "url": "https://careers.conduent.com/us/en/job/27329/Lockbox-Operations-Specialist",
    "first_seen": "2026-11-28",
+   "source": "ats"
+  },
+  {
+   "id": "conduent::Medicaid Service Delivery Director::11e6fcfb",
+   "opening_id": "conduent::Medicaid Service Delivery Director",
+   "company": "Conduent",
+   "company_id": "conduent",
+   "title": "Medicaid Service Delivery Director",
+   "family": "ops",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "United States",
+   "url": "https://careers.conduent.com/us/en/job/27968/Medicaid-Service-Delivery-Director",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -26209,6 +26149,21 @@
    "source": "ats"
   },
   {
+   "id": "crowdstrike::Director, Product Design::69cab138",
+   "opening_id": "crowdstrike::Director, Product Design",
+   "company": "CrowdStrike",
+   "company_id": "crowdstrike",
+   "title": "Director, Product Design",
+   "family": "product",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "2 Locations",
+   "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/USA---New-York-NY/Director--Product-Design_R31218",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "crowdstrike::Director, Product Management-Hybrid::73a4a206",
    "opening_id": "crowdstrike::Director, Product Management-Hybrid",
    "company": "CrowdStrike",
@@ -26254,6 +26209,21 @@
    "source": "ats"
   },
   {
+   "id": "crowdstrike::Enterprise Renewals Specialist (Remote, BRA)::1d3e4b02",
+   "opening_id": "crowdstrike::Enterprise Renewals Specialist (Remote, BRA)",
+   "company": "CrowdStrike",
+   "company_id": "crowdstrike",
+   "title": "Enterprise Renewals Specialist (Remote, BRA)",
+   "family": "cs",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "Brazil - Remote",
+   "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/Brazil---Remote/Enterprise-Renewals-Specialist--Remote--BRA-_R31212",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "crowdstrike::Europe GSI and Cloud Alliances Marketing Manager (Remote)::eece2fd2",
    "opening_id": "crowdstrike::Europe GSI and Cloud Alliances Marketing Manager (Remote)",
    "company": "CrowdStrike",
@@ -26269,18 +26239,18 @@
    "source": "ats"
   },
   {
-   "id": "crowdstrike::Finance Intern (Summer 2027)::45f6c69a",
-   "opening_id": "crowdstrike::Finance Intern (Summer 2027)",
+   "id": "crowdstrike::Executive Assistant (Remote)::85072a33",
+   "opening_id": "crowdstrike::Executive Assistant (Remote)",
    "company": "CrowdStrike",
    "company_id": "crowdstrike",
-   "title": "Finance Intern (Summer 2027)",
+   "title": "Executive Assistant (Remote)",
    "family": "ga",
    "quota_carrying": false,
    "seniority": "junior",
    "is_us": true,
-   "location": "USA - Sunnyvale, CA",
-   "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/USA---Sunnyvale-CA/Finance-Intern--Summer-2027-_R31283",
-   "first_seen": "2026-12-11",
+   "location": "USA - Remote",
+   "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/USA---Remote/Executive-Assistant--Remote-_R31220",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -26449,6 +26419,21 @@
    "source": "ats"
   },
   {
+   "id": "crowdstrike::Manager, Services Delivery Programs (Remote)::0be3c317",
+   "opening_id": "crowdstrike::Manager, Services Delivery Programs (Remote)",
+   "company": "CrowdStrike",
+   "company_id": "crowdstrike",
+   "title": "Manager, Services Delivery Programs (Remote)",
+   "family": "other",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "USA - Remote",
+   "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/USA---Remote/Manager--Services-Delivery-Programs--Remote-_R31280",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "crowdstrike::Manager, Training Delivery (Remote)::44c657f4",
    "opening_id": "crowdstrike::Manager, Training Delivery (Remote)",
    "company": "CrowdStrike",
@@ -26551,21 +26536,6 @@
    "location": "7 Locations",
    "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/Australia---Remote-NW/Platform-Services-Solutions-Architect--Remote--Aus-_R31242",
    "first_seen": "2026-12-11",
-   "source": "ats"
-  },
-  {
-   "id": "crowdstrike::Principal Product Manager - Threat Detection Engine and Content (Hybrid)::426099d4",
-   "opening_id": "crowdstrike::Principal Product Manager - Threat Detection Engine and Content (Hybrid)",
-   "company": "CrowdStrike",
-   "company_id": "crowdstrike",
-   "title": "Principal Product Manager - Threat Detection Engine and Content (Hybrid)",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "5 Locations",
-   "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/USA---Arlington-VA/Principal-Product-Manager---Threat-Detection-Engine-and-Content--Hybrid-_R28372",
-   "first_seen": "2026-10-20",
    "source": "ats"
   },
   {
@@ -27349,6 +27319,21 @@
    "source": "ats"
   },
   {
+   "id": "crowdstrike::Regional Sales Manager, Existing Accounts (Remote, BRA)::c176bfc4",
+   "opening_id": "crowdstrike::Regional Sales Manager, Existing Accounts (Remote, BRA)",
+   "company": "CrowdStrike",
+   "company_id": "crowdstrike",
+   "title": "Regional Sales Manager, Existing Accounts (Remote, BRA)",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "Brazil - Remote",
+   "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/Brazil---Remote/Regional-Sales-Manager--Existing-Accounts--Remote--BRA-_R30937",
+   "first_seen": "2026-12-01",
+   "source": "ats"
+  },
+  {
    "id": "crowdstrike::Regional Sales Manager, Existing Accounts (Remote, DEU)::922bdb25",
    "opening_id": "crowdstrike::Regional Sales Manager, Existing Accounts (Remote, DEU)",
    "company": "CrowdStrike",
@@ -27634,6 +27619,66 @@
    "source": "ats"
   },
   {
+   "id": "crowdstrike::Senior Intelligence Analyst, Recon+ (Remote, US East)::7cf5daf2",
+   "opening_id": "crowdstrike::Senior Intelligence Analyst, Recon+ (Remote, US East)",
+   "company": "CrowdStrike",
+   "company_id": "crowdstrike",
+   "title": "Senior Intelligence Analyst, Recon+ (Remote, US East)",
+   "family": "other",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "USA - Remote, VA",
+   "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/USA---Remote-VA/Senior-Intelligence-Analyst--Recon---Remote--US-East-_R31258",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
+   "id": "crowdstrike::Senior Threat Hunting Intelligence Analyst - CAO Elite (Remote \u2013 US East / Central)::5f4f7bb1",
+   "opening_id": "crowdstrike::Senior Threat Hunting Intelligence Analyst - CAO Elite (Remote \u2013 US East / Central)",
+   "company": "CrowdStrike",
+   "company_id": "crowdstrike",
+   "title": "Senior Threat Hunting Intelligence Analyst - CAO Elite (Remote \u2013 US East / Central)",
+   "family": "other",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "2 Locations",
+   "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/USA---Remote-TX/Senior-Threat-Hunting-Intelligence-Analyst---CAO-Elite---Remote---US-East---Central-_R31252",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
+   "id": "crowdstrike::Senior Threat Hunting Intelligence Analyst - West (Remote)::2e24031b",
+   "opening_id": "crowdstrike::Senior Threat Hunting Intelligence Analyst - West (Remote)",
+   "company": "CrowdStrike",
+   "company_id": "crowdstrike",
+   "title": "Senior Threat Hunting Intelligence Analyst - West (Remote)",
+   "family": "other",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "8 Locations",
+   "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/USA---Remote-CA/Senior-Threat-Hunting-Intelligence-Analyst---West--Remote-_R31251",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
+   "id": "crowdstrike::Senior Threat Hunting Intelligence Analyst II, CAO Elite (Remote, US EST/CST)::6f328545",
+   "opening_id": "crowdstrike::Senior Threat Hunting Intelligence Analyst II, CAO Elite (Remote, US EST/CST)",
+   "company": "CrowdStrike",
+   "company_id": "crowdstrike",
+   "title": "Senior Threat Hunting Intelligence Analyst II, CAO Elite (Remote, US EST/CST)",
+   "family": "other",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "USA - Remote, VA",
+   "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/USA---Remote-VA/Senior-Threat-Hunting-Intelligence-Analyst-II--CAO-Elite--Remote--US-EST-CST-_R31259-1",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "crowdstrike::Senior/Named, Corporate Account Manager::ab79029a",
    "opening_id": "crowdstrike::Senior/Named, Corporate Account Manager",
    "company": "CrowdStrike",
@@ -27721,6 +27766,21 @@
    "location": "USA - Remote",
    "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/USA---Remote/Sr-Analyst-Relations-Manager--Remote-_R31090",
    "first_seen": "2026-12-04",
+   "source": "ats"
+  },
+  {
+   "id": "crowdstrike::Sr. Business Tech Engineer II (Remote)::0a281201",
+   "opening_id": "crowdstrike::Sr. Business Tech Engineer II (Remote)",
+   "company": "CrowdStrike",
+   "company_id": "crowdstrike",
+   "title": "Sr. Business Tech Engineer II (Remote)",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "USA - Remote, CA",
+   "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/USA---Remote-CA/Sr-Business-Tech-Engineer-II--Remote-_R31158",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -27889,6 +27949,21 @@
    "source": "ats"
   },
   {
+   "id": "crowdstrike::Sr. Lead Counsel, Commercial (Remote)::38a9f3d9",
+   "opening_id": "crowdstrike::Sr. Lead Counsel, Commercial (Remote)",
+   "company": "CrowdStrike",
+   "company_id": "crowdstrike",
+   "title": "Sr. Lead Counsel, Commercial (Remote)",
+   "family": "ga",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "USA - Remote",
+   "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/USA---Remote/Sr-Lead-Counsel--Commercial--Remote-_R31093",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "crowdstrike::Sr. Manager, Business Resilience \u2014 Response Operations (Remote)::ec8503e1",
    "opening_id": "crowdstrike::Sr. Manager, Business Resilience \u2014 Response Operations (Remote)",
    "company": "CrowdStrike",
@@ -27964,6 +28039,21 @@
    "source": "ats"
   },
   {
+   "id": "crowdstrike::Sr. Professional Services Operations Analyst (Remote)::2104b6da",
+   "opening_id": "crowdstrike::Sr. Professional Services Operations Analyst (Remote)",
+   "company": "CrowdStrike",
+   "company_id": "crowdstrike",
+   "title": "Sr. Professional Services Operations Analyst (Remote)",
+   "family": "field",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "USA - Remote",
+   "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/USA---Remote/Sr-Professional-Services-Operations-Analyst--Remote-_R31279-1",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "crowdstrike::Sr. Software Engineer - Cloud, Identity Protection (Hybrid, ISR)::bf86cd18",
    "opening_id": "crowdstrike::Sr. Software Engineer - Cloud, Identity Protection (Hybrid, ISR)",
    "company": "CrowdStrike",
@@ -28009,6 +28099,21 @@
    "source": "ats"
   },
   {
+   "id": "crowdstrike::Sr. Software Engineer, MarTech (Remote)::3b7a5016",
+   "opening_id": "crowdstrike::Sr. Software Engineer, MarTech (Remote)",
+   "company": "CrowdStrike",
+   "company_id": "crowdstrike",
+   "title": "Sr. Software Engineer, MarTech (Remote)",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "USA - Remote",
+   "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/USA---Remote/Sr-Data-Engineer---CDP--Remote-_R25100",
+   "first_seen": "2026-10-20",
+   "source": "ats"
+  },
+  {
    "id": "crowdstrike::Sr. Technical Account Manager (Remote)::bcd4115c",
    "opening_id": "crowdstrike::Sr. Technical Account Manager (Remote)",
    "company": "CrowdStrike",
@@ -28036,6 +28141,21 @@
    "location": "South Korea - Remote",
    "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/South-Korea---Remote/Sr-Technical-Account-Manager--Remote-_R31043",
    "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "crowdstrike::Sr. Threat Hunting Intelligence Analyst - CAO Elite (Remote)::7037dcb1",
+   "opening_id": "crowdstrike::Sr. Threat Hunting Intelligence Analyst - CAO Elite (Remote)",
+   "company": "CrowdStrike",
+   "company_id": "crowdstrike",
+   "title": "Sr. Threat Hunting Intelligence Analyst - CAO Elite (Remote)",
+   "family": "other",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "USA - Remote, VA",
+   "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/USA---Remote-VA/Sr-Threat-Hunting-Intelligence-Analyst---CAO-Elite--Remote-_R31253-1",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -28486,6 +28606,21 @@
    "location": "Ashburn, Virginia",
    "url": "https://cubic.wd1.myworkdayjobs.com/en-US/cubic_USA_careers/job/Ashburn-Virginia/Site-Engagement-Lead_REQ_49715",
    "first_seen": "2026-08-23",
+   "source": "ats"
+  },
+  {
+   "id": "cubic-transportation-systems::Site Engagement Lead (SkillBridge Program)::dca9a049",
+   "opening_id": "cubic-transportation-systems::Site Engagement Lead (SkillBridge Program)",
+   "company": "Cubic Transportation Systems",
+   "company_id": "cubic-transportation-systems",
+   "title": "Site Engagement Lead (SkillBridge Program)",
+   "family": "other",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "Ashburn, Virginia",
+   "url": "https://cubic.wd1.myworkdayjobs.com/en-US/cubic_USA_careers/job/Ashburn-Virginia/Site-Engagement-Lead_REQ_50447",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -29510,6 +29645,21 @@
    "source": "ats"
   },
   {
+   "id": "dataminr::Partner Integration Sales Engineer::6d5ba155",
+   "opening_id": "dataminr::Partner Integration Sales Engineer",
+   "company": "Dataminr",
+   "company_id": "dataminr",
+   "title": "Partner Integration Sales Engineer",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "2 Locations",
+   "url": "https://dataminr.wd12.myworkdayjobs.com/en-US/Dataminr/job/New-York-NY/Partner-Integration-Sales-Engineer_JR2163-1",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "dataminr::Product Manager III, Cybersecurity Integrations::4f7a55bc",
    "opening_id": "dataminr::Product Manager III, Cybersecurity Integrations",
    "company": "Dataminr",
@@ -29959,6 +30109,21 @@
    "location": "Home Office (New York)",
    "url": "https://jobs.ashbyhq.com/delinea/f566d0e6-5553-4687-b121-f137987f7687",
    "first_seen": "2026-11-16",
+   "source": "ats"
+  },
+  {
+   "id": "delinea::Regional Partner Sales Manager ( Central)::e646f244",
+   "opening_id": "delinea::Regional Partner Sales Manager ( Central)",
+   "company": "Delinea",
+   "company_id": "delinea",
+   "title": "Regional Partner Sales Manager ( Central)",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Home Office (Texas)",
+   "url": "https://jobs.ashbyhq.com/delinea/4d1729b9-f6a1-4fd4-b53b-dcd5a505a58b",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -30439,6 +30604,21 @@
    "location": "U.S. Remote",
    "url": "https://jobs.ashbyhq.com/delinea/2711837e-36f8-4491-a9ad-6adf8b46c5e3",
    "first_seen": "2026-12-10",
+   "source": "ats"
+  },
+  {
+   "id": "delinea::Staff Software Development Engineer::e81b1743",
+   "opening_id": "delinea::Staff Software Development Engineer",
+   "company": "Delinea",
+   "company_id": "delinea",
+   "title": "Staff Software Development Engineer",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "U.S. Remote",
+   "url": "https://jobs.ashbyhq.com/delinea/0745afb3-8956-4a44-9dbe-a1a3048e688f",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -31109,21 +31289,6 @@
    "source": "ats"
   },
   {
-   "id": "diligent::Senior Commercial Operations Manager::e19735f6",
-   "opening_id": "diligent::Senior Commercial Operations Manager",
-   "company": "Diligent (BoardDocs)",
-   "company_id": "diligent",
-   "title": "Senior Commercial Operations Manager",
-   "family": "ops",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "2 Locations",
-   "url": "https://diligent.wd115.myworkdayjobs.com/en-US/Diligent_Careers/job/Office--New-York-City/Senior-Commercial-Operations-Manager_R-100285",
-   "first_seen": "2026-11-30",
-   "source": "ats"
-  },
-  {
    "id": "diligent::Senior Customer Success Manager::74823c30",
    "opening_id": "diligent::Senior Customer Success Manager",
    "company": "Diligent (BoardDocs)",
@@ -31151,6 +31316,21 @@
    "location": "2 Locations",
    "url": "https://diligent.wd115.myworkdayjobs.com/en-US/Diligent_Careers/job/Office--Sydney/Senior-DIrector--Sales_R-100599",
    "first_seen": "2026-12-11",
+   "source": "ats"
+  },
+  {
+   "id": "diligent::Senior FP&A Manager::804910b5",
+   "opening_id": "diligent::Senior FP&A Manager",
+   "company": "Diligent (BoardDocs)",
+   "company_id": "diligent",
+   "title": "Senior FP&A Manager",
+   "family": "ga",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "3 Locations",
+   "url": "https://diligent.wd115.myworkdayjobs.com/en-US/Diligent_Careers/job/Office--Washington-DC/Senior-FP-A-Manager_R-100571",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -31195,6 +31375,21 @@
    "is_us": false,
    "location": "Office: London",
    "url": "https://diligent.wd115.myworkdayjobs.com/en-US/Diligent_Careers/job/Office--London/Senior-Product-Manager_R-100181",
+   "first_seen": "2026-11-30",
+   "source": "ats"
+  },
+  {
+   "id": "diligent::Solution Sales Director - Risk & Audit::4735656f",
+   "opening_id": "diligent::Solution Sales Director - Risk & Audit",
+   "company": "Diligent (BoardDocs)",
+   "company_id": "diligent",
+   "title": "Solution Sales Director - Risk & Audit",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "Office: London",
+   "url": "https://diligent.wd115.myworkdayjobs.com/en-US/Diligent_Careers/job/Office--London/Solution-Sales-Director_R-100091",
    "first_seen": "2026-11-30",
    "source": "ats"
   },
@@ -33494,7 +33689,7 @@
    "source": "ats"
   },
   {
-   "id": "docusign-inc::Senior Technical Account Manager::5eb3a9f5",
+   "id": "docusign-inc::Senior Technical Account Manager::1032ca51",
    "opening_id": "docusign-inc::Senior Technical Account Manager",
    "company": "Docusign Inc.",
    "company_id": "docusign-inc",
@@ -33503,8 +33698,8 @@
    "quota_carrying": false,
    "seniority": "senior",
    "is_us": true,
-   "location": "United States; New York, United States",
-   "url": "https://uscareers-docusign.icims.com/jobs/33405/login",
+   "location": "United States",
+   "url": "https://uscareers-docusign.icims.com/jobs/33933/login",
    "first_seen": "2026-11-28",
    "source": "ats"
   },
@@ -34286,6 +34481,21 @@
    "location": "Singapore",
    "url": "https://job-boards.greenhouse.io/dragos/jobs/5397764008",
    "first_seen": "2026-11-01",
+   "source": "ats"
+  },
+  {
+   "id": "dragos::Country Manager - Sales::417266de",
+   "opening_id": "dragos::Country Manager - Sales",
+   "company": "Dragos",
+   "company_id": "dragos",
+   "title": "Country Manager - Sales",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "India",
+   "url": "https://job-boards.greenhouse.io/dragos/jobs/5481083008",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -35338,6 +35548,21 @@
    "location": "United Kingdom - Remote",
    "url": "https://dtn.wd1.myworkdayjobs.com/en-US/DTN_Careers/job/United-Kingdom---Remote/SaaS-Account-Executive---Weather_R-003180",
    "first_seen": "2026-10-28",
+   "source": "ats"
+  },
+  {
+   "id": "dtn::Sales Engineer - Energy and Refined Fuels::3ab3220c",
+   "opening_id": "dtn::Sales Engineer - Energy and Refined Fuels",
+   "company": "DTN",
+   "company_id": "dtn",
+   "title": "Sales Engineer - Energy and Refined Fuels",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "2 Locations",
+   "url": "https://dtn.wd1.myworkdayjobs.com/en-US/DTN_Careers/job/Dallas-TX/Sales-Engineer---Energy-and-Refined-Fuels_R-003136",
+   "first_seen": "2026-10-09",
    "source": "ats"
   },
   {
@@ -37157,21 +37382,6 @@
    "source": "ats"
   },
   {
-   "id": "echodyne::Principal PCB/A Materials & Process Engineer::2d61bb45",
-   "opening_id": "echodyne::Principal PCB/A Materials & Process Engineer",
-   "company": "Echodyne",
-   "company_id": "echodyne",
-   "title": "Principal PCB/A Materials & Process Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Kirkland, WA",
-   "url": "https://job-boards.greenhouse.io/echodynecorp/jobs/4712055006",
-   "first_seen": "2026-10-09",
-   "source": "ats"
-  },
-  {
    "id": "echodyne::Principal RF Design Engineer::10ede5cd",
    "opening_id": "echodyne::Principal RF Design Engineer",
    "company": "Echodyne",
@@ -37334,21 +37544,6 @@
    "location": "Abu Dhabi",
    "url": "https://job-boards.greenhouse.io/echodynecorp/jobs/4731953006",
    "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
-   "id": "echodyne::Sales Commissions Analyst::bd1d979d",
-   "opening_id": "echodyne::Sales Commissions Analyst",
-   "company": "Echodyne",
-   "company_id": "echodyne",
-   "title": "Sales Commissions Analyst",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Remote - US",
-   "url": "https://job-boards.greenhouse.io/echodynecorp/jobs/4727350006",
-   "first_seen": "2026-11-10",
    "source": "ats"
   },
   {
@@ -37829,21 +38024,6 @@
    "location": "Kirkland, WA",
    "url": "https://job-boards.greenhouse.io/echodynecorp/jobs/4721644006",
    "first_seen": "2026-10-14",
-   "source": "ats"
-  },
-  {
-   "id": "echodyne::Sr. PCB Design Engineer::8966179f",
-   "opening_id": "echodyne::Sr. PCB Design Engineer",
-   "company": "Echodyne",
-   "company_id": "echodyne",
-   "title": "Sr. PCB Design Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Kirkland, WA",
-   "url": "https://job-boards.greenhouse.io/echodynecorp/jobs/4726846006",
-   "first_seen": "2026-11-04",
    "source": "ats"
   },
   {
@@ -39524,18 +39704,18 @@
    "source": "ats"
   },
   {
-   "id": "epic-io::Market Product Manager - Visual Intelligence::669f51cf",
-   "opening_id": "epic-io::Market Product Manager - Visual Intelligence",
+   "id": "epic-io::Product Marketing Manager::669f51cf",
+   "opening_id": "epic-io::Product Marketing Manager",
    "company": "EPIC iO",
    "company_id": "epic-io",
-   "title": "Market Product Manager - Visual Intelligence",
-   "family": "product",
+   "title": "Product Marketing Manager",
+   "family": "gtm",
    "quota_carrying": false,
    "seniority": "mid",
    "is_us": null,
    "location": "",
    "url": "https://ats.rippling.com/epicio/jobs",
-   "first_seen": "2026-12-08",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -40121,6 +40301,21 @@
    "location": "3 Locations",
    "url": "https://eset.wd3.myworkdayjobs.com/en-US/ESET_External/job/Bratislava/Senior-Manager-of-Incident-Response-Services_JR-04143",
    "first_seen": "2026-12-04",
+   "source": "ats"
+  },
+  {
+   "id": "esri::Account Manager - Construction::2c5097d7",
+   "opening_id": "esri::Account Manager - Construction",
+   "company": "Esri",
+   "company_id": "esri",
+   "title": "Account Manager - Construction",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Philadelphia, PA",
+   "url": "https://www.esri.com/careers/5321072007?gh_jid=5321072007",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -42326,7 +42521,7 @@
    "read_by": "page-reader"
   },
   {
-   "id": "fido-tech::Leak Detection Technician (USA)::d97b13aa",
+   "id": "fido-tech::Leak Detection Technician (USA)::f3991874",
    "opening_id": "fido-tech::Leak Detection Technician (USA)",
    "company": "FIDO Tech",
    "company_id": "fido-tech",
@@ -42336,13 +42531,13 @@
    "seniority": "mid",
    "is_us": true,
    "location": "",
-   "url": "https://fido.tech/careers/",
+   "url": "https://fido.tech/careers",
    "first_seen": "2026-12-11",
    "source": "ats",
    "read_by": "page-reader"
   },
   {
-   "id": "filevine::Business Development Onboarding & Training Specialist \u203a::94ba277e",
+   "id": "filevine::Business Development Onboarding & Training Specialist \u203a::dd418a0e",
    "opening_id": "filevine::Business Development Onboarding & Training Specialist \u203a",
    "company": "Filevine",
    "company_id": "filevine",
@@ -42351,8 +42546,8 @@
    "quota_carrying": false,
    "seniority": "mid",
    "is_us": true,
-   "location": "Chicago, IL",
-   "url": "https://www.filevine.com/jobs/1720de58-fd44-4ef5-a10e-c2f2bbeadfd5/",
+   "location": "Salt Lake City, Utah",
+   "url": "https://www.filevine.com/jobs/493fa0f7-1579-4e70-9f6f-cea6a9f6a96e/",
    "first_seen": "2026-10-20",
    "source": "ats"
   },
@@ -43903,21 +44098,6 @@
    "source": "ats"
   },
   {
-   "id": "fiserv::Inside Sales Professional::bb909d67",
-   "opening_id": "fiserv::Inside Sales Professional",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "Inside Sales Professional",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Coral Springs, Florida, United States of America",
-   "url": "https://careers.fiserv.com/us/en/job/R-10408346/Inside-Sales-Professional",
-   "first_seen": "2026-12-11",
-   "source": "ats"
-  },
-  {
    "id": "fiserv::Inside Sales Specialist (m/w/d)::2b1ded7d",
    "opening_id": "fiserv::Inside Sales Specialist (m/w/d)",
    "company": "Fiserv",
@@ -45253,6 +45433,21 @@
    "source": "ats"
   },
   {
+   "id": "flash::Manager, Quality Automation Engineer::461b5980",
+   "opening_id": "flash::Manager, Quality Automation Engineer",
+   "company": "FLASH",
+   "company_id": "flash",
+   "title": "Manager, Quality Automation Engineer",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "Santo Domingo, Dominican Republic",
+   "url": "https://job-boards.greenhouse.io/flash/jobs/5499551008",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "flash::People Business Partner::249f3d56",
    "opening_id": "flash::People Business Partner",
    "company": "FLASH",
@@ -45280,6 +45475,21 @@
    "location": "Santo Domingo, Dominican Republic",
    "url": "https://job-boards.greenhouse.io/flash/jobs/5499531008",
    "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "flash::Senior Quality Automation Engineer::60cdb3dd",
+   "opening_id": "flash::Senior Quality Automation Engineer",
+   "company": "FLASH",
+   "company_id": "flash",
+   "title": "Senior Quality Automation Engineer",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "Santo Domingo, Dominican Republic",
+   "url": "https://job-boards.greenhouse.io/flash/jobs/5499545008",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -45760,51 +45970,6 @@
    "location": "Remote - USA",
    "url": "https://jobs.ashbyhq.com/Flock%20Safety/f82bdd54-2061-414c-abdd-6bf721fe7dfd",
    "first_seen": "2026-12-11",
-   "source": "ats"
-  },
-  {
-   "id": "fluxx::Principal Engineer::114127a3",
-   "opening_id": "fluxx::Principal Engineer",
-   "company": "Fluxx",
-   "company_id": "fluxx",
-   "title": "Principal Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "Remote",
-   "url": "https://job-boards.greenhouse.io/fluxx/jobs/4688509006",
-   "first_seen": "2026-08-23",
-   "source": "ats"
-  },
-  {
-   "id": "fluxx::Senior Infrastructure Engineer::b144c9fa",
-   "opening_id": "fluxx::Senior Infrastructure Engineer",
-   "company": "Fluxx",
-   "company_id": "fluxx",
-   "title": "Senior Infrastructure Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "Remote",
-   "url": "https://job-boards.greenhouse.io/fluxx/jobs/4265189006",
-   "first_seen": "2026-10-23",
-   "source": "ats"
-  },
-  {
-   "id": "fluxx::Senior Product Manager, Grantseeker::36c78327",
-   "opening_id": "fluxx::Senior Product Manager, Grantseeker",
-   "company": "Fluxx",
-   "company_id": "fluxx",
-   "title": "Senior Product Manager, Grantseeker",
-   "family": "product",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "United States",
-   "url": "https://job-boards.greenhouse.io/fluxx/jobs/4700036006",
-   "first_seen": "2026-10-10",
    "source": "ats"
   },
   {
@@ -46565,6 +46730,21 @@
    "source": "ats"
   },
   {
+   "id": "ge-vernova::Counsel - GE Vernova Ventures::22104888",
+   "opening_id": "ge-vernova::Counsel - GE Vernova Ventures",
+   "company": "GE Vernova",
+   "company_id": "ge-vernova",
+   "title": "Counsel - GE Vernova Ventures",
+   "family": "ga",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.gevernova.com/counsel-ge-vernova-ventures/job/R5061514",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "ge-vernova::Facilities & Maintenance Manager::3c004f9d",
    "opening_id": "ge-vernova::Facilities & Maintenance Manager",
    "company": "GE Vernova",
@@ -46580,18 +46760,18 @@
    "source": "ats"
   },
   {
-   "id": "ge-vernova::Field Service Engineer - Datacenters MMC::1ffc98b0",
-   "opening_id": "ge-vernova::Field Service Engineer - Datacenters MMC",
+   "id": "ge-vernova::Field Service Engineer - Datacenters BESS::19863422",
+   "opening_id": "ge-vernova::Field Service Engineer - Datacenters BESS",
    "company": "GE Vernova",
    "company_id": "ge-vernova",
-   "title": "Field Service Engineer - Datacenters MMC",
+   "title": "Field Service Engineer - Datacenters BESS",
    "family": "field",
    "quota_carrying": false,
    "seniority": "mid",
    "is_us": null,
    "location": "",
-   "url": "https://www.gevernova.com/field-service-engineer-datacenters-mmc/job/R5061714",
-   "first_seen": "2026-12-11",
+   "url": "https://www.gevernova.com/field-service-engineer-datacenters-bess/job/R5061847",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -46685,21 +46865,6 @@
    "source": "ats"
   },
   {
-   "id": "ge-vernova::Product Sales Specialist::8da95679",
-   "opening_id": "ge-vernova::Product Sales Specialist",
-   "company": "GE Vernova",
-   "company_id": "ge-vernova",
-   "title": "Product Sales Specialist",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.gevernova.com/product-sales-specialist/job/R5061711",
-   "first_seen": "2026-12-11",
-   "source": "ats"
-  },
-  {
    "id": "genesis-educational-services::Payroll & Budgetary Accounting Systems Support \u2013 Call Center::bf8d83d4",
    "opening_id": "genesis-educational-services::Payroll & Budgetary Accounting Systems Support \u2013 Call Center",
    "company": "Genesis Educational Services",
@@ -46743,6 +46908,21 @@
    "location": "3 Locations",
    "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Sydney-Flexible/AI-Forward-Deployed-Engineer_JR113136",
    "first_seen": "2026-11-30",
+   "source": "ats"
+  },
+  {
+   "id": "genesys::AI Sales Director::06e1e660",
+   "opening_id": "genesys::AI Sales Director",
+   "company": "GENESYS",
+   "company_id": "genesys",
+   "title": "AI Sales Director",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "Italy",
+   "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Italy/AI-Sales-Director_JR113294-1",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -47166,21 +47346,6 @@
    "source": "ats"
   },
   {
-   "id": "genesys::Manager, Global Sales Effectiveness::2be228ec",
-   "opening_id": "genesys::Manager, Global Sales Effectiveness",
-   "company": "GENESYS",
-   "company_id": "genesys",
-   "title": "Manager, Global Sales Effectiveness",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Indiana, USA",
-   "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Indiana-USA/Manager--Global-Sales-Effectiveness_JR113339",
-   "first_seen": "2026-12-11",
-   "source": "ats"
-  },
-  {
    "id": "genesys::Order Management Analyst::370e939b",
    "opening_id": "genesys::Order Management Analyst",
    "company": "GENESYS",
@@ -47481,21 +47646,6 @@
    "source": "ats"
   },
   {
-   "id": "genesys::Senior Business Development Representative::5663a033",
-   "opening_id": "genesys::Senior Business Development Representative",
-   "company": "GENESYS",
-   "company_id": "genesys",
-   "title": "Senior Business Development Representative",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "2 Locations",
-   "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Sao-Paulo-Flexible/Business-Development-Representative_JR112059-1",
-   "first_seen": "2026-11-30",
-   "source": "ats"
-  },
-  {
    "id": "genesys::Senior Commercialization and Readiness Manager, Sales::815eacf9",
    "opening_id": "genesys::Senior Commercialization and Readiness Manager, Sales",
    "company": "GENESYS",
@@ -47721,7 +47871,7 @@
    "source": "ats"
   },
   {
-   "id": "genesys::Senior Partner Sales Manager::717f9f90",
+   "id": "genesys::Senior Partner Sales Manager::8fe3c88a",
    "opening_id": "genesys::Senior Partner Sales Manager",
    "company": "GENESYS",
    "company_id": "genesys",
@@ -47729,9 +47879,9 @@
    "family": "gtm",
    "quota_carrying": true,
    "seniority": "senior",
-   "is_us": false,
-   "location": "Stockholm, Sweden",
-   "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Stockholm-Sweden/Senior-Partner-Sales-Manager_JR112153",
+   "is_us": null,
+   "location": "2 Locations",
+   "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Illinois-USA/Senior-Partner-Sales-Manager_JR112978",
    "first_seen": "2026-11-30",
    "source": "ats"
   },
@@ -47886,6 +48036,21 @@
    "source": "ats"
   },
   {
+   "id": "genesys::Senior Strategic Account Executive::aa7e2abf",
+   "opening_id": "genesys::Senior Strategic Account Executive",
+   "company": "GENESYS",
+   "company_id": "genesys",
+   "title": "Senior Strategic Account Executive",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "2 Locations",
+   "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Madrid-Flexible/Senior-Strategic-Account-Executive_JR112894-1",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "genesys::Senior Technical Account Manager::4f386027",
    "opening_id": "genesys::Senior Technical Account Manager",
    "company": "GENESYS",
@@ -47973,6 +48138,21 @@
    "location": "4 Locations",
    "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Indiana-USA/Sr-Product-Manager--Cloud-Voice-and-Media_JR113132-1",
    "first_seen": "2026-11-30",
+   "source": "ats"
+  },
+  {
+   "id": "genesys::Sr. Account Executive::367d2daf",
+   "opening_id": "genesys::Sr. Account Executive",
+   "company": "GENESYS",
+   "company_id": "genesys",
+   "title": "Sr. Account Executive",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "Madrid (Flexible)",
+   "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Madrid-Flexible/Sr-Account-Executive-Commercial_JR113327",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -58921,6 +59101,101 @@
    "source": "ats"
   },
   {
+   "id": "hqe-systems::Electronic Security Systems Engineer::4847d7bf",
+   "opening_id": "hqe-systems::Electronic Security Systems Engineer",
+   "company": "HQE Systems",
+   "company_id": "hqe-systems",
+   "title": "Electronic Security Systems Engineer",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://hqesystems.com/careers",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "hqe-systems::Electronics Technician \u2014 DLA Anniston::4847d7bf",
+   "opening_id": "hqe-systems::Electronics Technician \u2014 DLA Anniston",
+   "company": "HQE Systems",
+   "company_id": "hqe-systems",
+   "title": "Electronics Technician \u2014 DLA Anniston",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://hqesystems.com/careers",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "hqe-systems::Electronics Technician \u2014 DLA Columbus::4847d7bf",
+   "opening_id": "hqe-systems::Electronics Technician \u2014 DLA Columbus",
+   "company": "HQE Systems",
+   "company_id": "hqe-systems",
+   "title": "Electronics Technician \u2014 DLA Columbus",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://hqesystems.com/careers",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "hqe-systems::Electronics Technician \u2014 DLA Corpus Christi::4847d7bf",
+   "opening_id": "hqe-systems::Electronics Technician \u2014 DLA Corpus Christi",
+   "company": "HQE Systems",
+   "company_id": "hqe-systems",
+   "title": "Electronics Technician \u2014 DLA Corpus Christi",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://hqesystems.com/careers",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "hqe-systems::Electronics Technician \u2014 DLA Norfolk::4847d7bf",
+   "opening_id": "hqe-systems::Electronics Technician \u2014 DLA Norfolk",
+   "company": "HQE Systems",
+   "company_id": "hqe-systems",
+   "title": "Electronics Technician \u2014 DLA Norfolk",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://hqesystems.com/careers",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "huntress::Account Executive II, Mid-Market::45201b09",
+   "opening_id": "huntress::Account Executive II, Mid-Market",
+   "company": "Huntress",
+   "company_id": "huntress",
+   "title": "Account Executive II, Mid-Market",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "United States of America",
+   "url": "https://job-boards.greenhouse.io/huntress/jobs/8232833003",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "huntress::Channel Account Manager I::e5e1a30c",
    "opening_id": "huntress::Channel Account Manager I",
    "company": "Huntress",
@@ -64336,21 +64611,6 @@
    "source": "ats"
   },
   {
-   "id": "ifs::FP&A Analyst \u2013 GTM Finance::e90157df",
-   "opening_id": "ifs::FP&A Analyst \u2013 GTM Finance",
-   "company": "IFS (Ultimo)",
-   "company_id": "ifs",
-   "title": "FP&A Analyst \u2013 GTM Finance",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": false,
-   "location": "Staines-upon-Thames, England",
-   "url": "https://jobs.smartrecruiters.com/IFS1/744000165938992",
-   "first_seen": "2026-12-08",
-   "source": "ats"
-  },
-  {
    "id": "ifs::Forward Deployed AI Engineer::894ffbc0",
    "opening_id": "ifs::Forward Deployed AI Engineer",
    "company": "IFS (Ultimo)",
@@ -65626,21 +65886,6 @@
    "source": "ats"
   },
   {
-   "id": "ifs::Senior FP&A Analyst \u2013 GTM Finance::cb3ea83e",
-   "opening_id": "ifs::Senior FP&A Analyst \u2013 GTM Finance",
-   "company": "IFS (Ultimo)",
-   "company_id": "ifs",
-   "title": "Senior FP&A Analyst \u2013 GTM Finance",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": false,
-   "location": "Staines-upon-Thames, England",
-   "url": "https://jobs.smartrecruiters.com/IFS1/744000157494079",
-   "first_seen": "2026-10-24",
-   "source": "ats"
-  },
-  {
    "id": "ifs::Senior FP&A Business Partner, North America (Remote, US)::b764c907",
    "opening_id": "ifs::Senior FP&A Business Partner, North America (Remote, US)",
    "company": "IFS (Ultimo)",
@@ -66346,6 +66591,86 @@
    "source": "ats"
   },
   {
+   "id": "ikegps::Backend Engineer (Broomfield, CO)::c44298f6",
+   "opening_id": "ikegps::Backend Engineer (Broomfield, CO)",
+   "company": "ikeGPS",
+   "company_id": "ikegps",
+   "title": "Backend Engineer (Broomfield, CO)",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "",
+   "url": "https://ikegps.com/careers/",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "ikegps::Senior Full Stack Engineer (Wellington, NZ)::c44298f6",
+   "opening_id": "ikegps::Senior Full Stack Engineer (Wellington, NZ)",
+   "company": "ikeGPS",
+   "company_id": "ikegps",
+   "title": "Senior Full Stack Engineer (Wellington, NZ)",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "",
+   "url": "https://ikegps.com/careers/",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "ikegps::Site Reliability Engineer (Broomfield, CO)::c44298f6",
+   "opening_id": "ikegps::Site Reliability Engineer (Broomfield, CO)",
+   "company": "ikeGPS",
+   "company_id": "ikegps",
+   "title": "Site Reliability Engineer (Broomfield, CO)",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "",
+   "url": "https://ikegps.com/careers/",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "ikegps::Structural Engineer (Broomfield, CO)::c44298f6",
+   "opening_id": "ikegps::Structural Engineer (Broomfield, CO)",
+   "company": "ikeGPS",
+   "company_id": "ikegps",
+   "title": "Structural Engineer (Broomfield, CO)",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "",
+   "url": "https://ikegps.com/careers/",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "ikegps::Structural Engineer (Chelsea, AL)::c44298f6",
+   "opening_id": "ikegps::Structural Engineer (Chelsea, AL)",
+   "company": "ikeGPS",
+   "company_id": "ikegps",
+   "title": "Structural Engineer (Chelsea, AL)",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "",
+   "url": "https://ikegps.com/careers/",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
    "id": "iloq::BI Engineer::249613f9",
    "opening_id": "iloq::BI Engineer",
    "company": "iLOQ",
@@ -66781,6 +67106,22 @@
    "source": "ats"
   },
   {
+   "id": "infax-inc::Software and Implementation Engineer::d17b67bd",
+   "opening_id": "infax-inc::Software and Implementation Engineer",
+   "company": "Infax, Inc.",
+   "company_id": "infax-inc",
+   "title": "Software and Implementation Engineer",
+   "family": "field",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Alpharetta, GA",
+   "url": "https://www.linkedin.com/jobs/view/4048253739/?eBP=NON_CHARGEABLE_CHANNEL&refId=vkUIay2jXvFUh3Y4tg6o9Q%3D%3D&trackingId=oCCNqbZxoebs3LQSUsDAvQ%3D%3D&trk=flagship3_search_srp_jobs",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
    "id": "infobase::Manager, Growth & Partnerships - Vault Law::e6c4bd85",
    "opening_id": "infobase::Manager, Growth & Partnerships - Vault Law",
    "company": "Infobase",
@@ -66824,6 +67165,22 @@
    "url": "https://jobs.lever.co/infobase/f546e0c4-8b2b-49de-977a-73fb5de55a2d",
    "first_seen": "2026-11-20",
    "source": "ats"
+  },
+  {
+   "id": "infoready::Full Stack Software Engineer::6b455d2c",
+   "opening_id": "infoready::Full Stack Software Engineer",
+   "company": "InfoReady",
+   "company_id": "infoready",
+   "title": "Full Stack Software Engineer",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://inforeadycorp.com/hubfs/Full%20Stack%20Software%20Engineer-1.pdf?hsLang=en",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
   },
   {
    "id": "initlive::Account Executive::ce18b186",
@@ -67921,6 +68278,54 @@
    "source": "ats"
   },
   {
+   "id": "inrix::Data Solutions Engineer::6f59aee6",
+   "opening_id": "inrix::Data Solutions Engineer",
+   "company": "INRIX",
+   "company_id": "inrix",
+   "title": "Data Solutions Engineer",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "EU - Birmingham",
+   "url": "https://app.jobvite.com/j?cj=ocVbwfwy&s=Career_Site",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "inrix::Traffic Information Editor Full-Time::dce3e256",
+   "opening_id": "inrix::Traffic Information Editor Full-Time",
+   "company": "INRIX",
+   "company_id": "inrix",
+   "title": "Traffic Information Editor Full-Time",
+   "family": "other",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "EU - Birmingham",
+   "url": "https://app.jobvite.com/j?cj=osSYzfwB&s=Career_Site",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "inrix::Traffic Information Editor Part-Time::d30969f1",
+   "opening_id": "inrix::Traffic Information Editor Part-Time",
+   "company": "INRIX",
+   "company_id": "inrix",
+   "title": "Traffic Information Editor Part-Time",
+   "family": "other",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "EU - Birmingham",
+   "url": "https://app.jobvite.com/j?cj=o1SYzfwa&s=Career_Site",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
    "id": "intellicene::HR Manager::69064d3b",
    "opening_id": "intellicene::HR Manager",
    "company": "Intellicene",
@@ -67949,6 +68354,102 @@
    "url": "https://intellinetics.bamboohr.com/careers/24",
    "first_seen": "2026-11-15",
    "source": "ats"
+  },
+  {
+   "id": "interloc-solutions::Functional Consultant::bf5db7d1",
+   "opening_id": "interloc-solutions::Functional Consultant",
+   "company": "Interloc Solutions",
+   "company_id": "interloc-solutions",
+   "title": "Functional Consultant",
+   "family": "field",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.interlocsolutions.com/interloc-careers",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "interloc-solutions::Maximo Functional Consultant (DC AREA)::bf5db7d1",
+   "opening_id": "interloc-solutions::Maximo Functional Consultant (DC AREA)",
+   "company": "Interloc Solutions",
+   "company_id": "interloc-solutions",
+   "title": "Maximo Functional Consultant (DC AREA)",
+   "family": "field",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.interlocsolutions.com/interloc-careers",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "interloc-solutions::Maximo Technical Consultant::bf5db7d1",
+   "opening_id": "interloc-solutions::Maximo Technical Consultant",
+   "company": "Interloc Solutions",
+   "company_id": "interloc-solutions",
+   "title": "Maximo Technical Consultant",
+   "family": "field",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.interlocsolutions.com/interloc-careers",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "interloc-solutions::Project Manager::bf5db7d1",
+   "opening_id": "interloc-solutions::Project Manager",
+   "company": "Interloc Solutions",
+   "company_id": "interloc-solutions",
+   "title": "Project Manager",
+   "family": "field",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.interlocsolutions.com/interloc-careers",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "interloc-solutions::Red Hat OpenShift Deployment Consultant::bf5db7d1",
+   "opening_id": "interloc-solutions::Red Hat OpenShift Deployment Consultant",
+   "company": "Interloc Solutions",
+   "company_id": "interloc-solutions",
+   "title": "Red Hat OpenShift Deployment Consultant",
+   "family": "field",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.interlocsolutions.com/interloc-careers",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "intertalk::SENIOR ELECTRONICS TECHNICIAN::28544a9d",
+   "opening_id": "intertalk::SENIOR ELECTRONICS TECHNICIAN",
+   "company": "InterTalk",
+   "company_id": "intertalk",
+   "title": "SENIOR ELECTRONICS TECHNICIAN",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "",
+   "url": "https://ca.indeed.com/job/senior-electronics-technician-4bf0720c8ed30341",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
   },
   {
    "id": "intrado-life-safety::Content Creator::35f25614",
@@ -68594,6 +69095,22 @@
    "url": "https://iqgeo.bamboohr.com/careers/465",
    "first_seen": "2026-12-09",
    "source": "ats"
+  },
+  {
+   "id": "iris-id-systems::Microsoft Software Engineer::db47c842",
+   "opening_id": "iris-id-systems::Microsoft Software Engineer",
+   "company": "Iris ID Systems",
+   "company_id": "iris-id-systems",
+   "title": "Microsoft Software Engineer",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://irisid.com/microsoft-software-engineer/",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
   },
   {
    "id": "irth::Account Manager (APAC)::5060e129",
@@ -69374,6 +69891,22 @@
    "url": "https://www.island.io/positions/position-40_460",
    "first_seen": "2026-11-13",
    "source": "ats"
+  },
+  {
+   "id": "ito-health::Lead Software Engineer::d02a28b5",
+   "opening_id": "ito-health::Lead Software Engineer",
+   "company": "ITO Health",
+   "company_id": "ito-health",
+   "title": "Lead Software Engineer",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "",
+   "url": "https://itohealth.org/careers/lead-software-engineer",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
   },
   {
    "id": "itron::AI Manufacturing Engineer::9ca4c96e",
@@ -70786,6 +71319,22 @@
    "source": "ats"
   },
   {
+   "id": "justice-av-solutions::Senior Hardware Engineer::78db3bf0",
+   "opening_id": "justice-av-solutions::Senior Hardware Engineer",
+   "company": "Justice AV Solutions (JAVS)",
+   "company_id": "justice-av-solutions",
+   "title": "Senior Hardware Engineer",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.indeed.com/viewjob?jk=46a7e333621287c4&from=shareddesktop_copy",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
    "id": "juvare::Product Owner::0004d116",
    "opening_id": "juvare::Product Owner",
    "company": "Juvare",
@@ -71324,6 +71873,22 @@
    "url": "https://www.comeet.com/jobs/kaltura/E2.00D/video-editor--ai-video-creator/C4.57C",
    "first_seen": "2026-11-30",
    "source": "ats"
+  },
+  {
+   "id": "kisters::CAD Visualization Application Specialist (f/m/d)::fe709a72",
+   "opening_id": "kisters::CAD Visualization Application Specialist (f/m/d)",
+   "company": "KISTERS",
+   "company_id": "kisters",
+   "title": "CAD Visualization Application Specialist (f/m/d)",
+   "family": "cs",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "",
+   "url": "https://www.kisters.net/job-vacancy/cad-visualization-application-specialist-f-m-d/",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
   },
   {
    "id": "kloudgin::DevOps Architect::2ec65a15",
@@ -72406,6 +72971,22 @@
    "source": "ats"
   },
   {
+   "id": "kynd::Solutions Consultant vacancy::515e8c57",
+   "opening_id": "kynd::Solutions Consultant vacancy",
+   "company": "KYND",
+   "company_id": "kynd",
+   "title": "Solutions Consultant vacancy",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.kynd.io/news/solutions-consultant/",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
    "id": "kyriba::Business Development Representative::bba5f572",
    "opening_id": "kyriba::Business Development Representative",
    "company": "KYRIBA",
@@ -72539,6 +73120,134 @@
    "url": "https://kyriba.wd5.myworkdayjobs.com/en-US/Kyriba-Careers/job/Warsaw/SrDirector--Platform-Engineering_R-06478",
    "first_seen": "2026-11-10",
    "source": "ats"
+  },
+  {
+   "id": "labrie-group::310T Technician (Heavy Truck Mechanic) \u2013 Labrie Group Solutions::6e936995",
+   "opening_id": "labrie-group::310T Technician (Heavy Truck Mechanic) \u2013 Labrie Group Solutions",
+   "company": "Labrie Group",
+   "company_id": "labrie-group",
+   "title": "310T Technician (Heavy Truck Mechanic) \u2013 Labrie Group Solutions",
+   "family": "field",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "Shop, Barrie - Ontario",
+   "url": "https://labriegroup.com/careers/service-technician-labrie-group-solutions",
+   "first_seen": "2026-09-03",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "labrie-group::Assembler::07dcfab1",
+   "opening_id": "labrie-group::Assembler",
+   "company": "Labrie Group",
+   "company_id": "labrie-group",
+   "title": "Assembler",
+   "family": "field",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Shop - Lafayette, Georgia, US",
+   "url": "https://labriegroup.com/careers/assembler",
+   "first_seen": "2026-09-03",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "labrie-group::Business Analyst & Solution Architect::39f0584a",
+   "opening_id": "labrie-group::Business Analyst & Solution Architect",
+   "company": "Labrie Group",
+   "company_id": "labrie-group",
+   "title": "Business Analyst & Solution Architect",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "Lafayette",
+   "url": "https://labriegroup.com/careers/business-analyst-solution-architect",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "labrie-group::Paint Prep::c94a129d",
+   "opening_id": "labrie-group::Paint Prep",
+   "company": "Labrie Group",
+   "company_id": "labrie-group",
+   "title": "Paint Prep",
+   "family": "field",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Shop - Lafayette, Georgia, US",
+   "url": "https://labriegroup.com/careers/paint-prep",
+   "first_seen": "2026-09-03",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "labrie-group::Parts Support Associate::43e949e3",
+   "opening_id": "labrie-group::Parts Support Associate",
+   "company": "Labrie Group",
+   "company_id": "labrie-group",
+   "title": "Parts Support Associate",
+   "family": "other",
+   "quota_carrying": false,
+   "seniority": "junior",
+   "is_us": false,
+   "location": "Shop, Barrie - Ontario",
+   "url": "https://labriegroup.com/careers/parts-support-associate",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "labrie-group::Road Service Technician 310T \u2013 Labrie Group Solutions::4ad83dff",
+   "opening_id": "labrie-group::Road Service Technician 310T \u2013 Labrie Group Solutions",
+   "company": "Labrie Group",
+   "company_id": "labrie-group",
+   "title": "Road Service Technician 310T \u2013 Labrie Group Solutions",
+   "family": "field",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "On Road - Ontario",
+   "url": "https://labriegroup.com/careers/road-service-technician-310t-labrie-group-solutions",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "labrie-group::Warehouse Order Picker for Work Orders::ac9da659",
+   "opening_id": "labrie-group::Warehouse Order Picker for Work Orders",
+   "company": "Labrie Group",
+   "company_id": "labrie-group",
+   "title": "Warehouse Order Picker for Work Orders",
+   "family": "ga",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Shop - Lafayette, Georgia, US",
+   "url": "https://labriegroup.com/careers/warehouse-order-picker-for-work-orders",
+   "first_seen": "2026-09-03",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "labrie-group::Welder::9ec6dbfb",
+   "opening_id": "labrie-group::Welder",
+   "company": "Labrie Group",
+   "company_id": "labrie-group",
+   "title": "Welder",
+   "family": "field",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Shop - Lafayette, Georgia, US",
+   "url": "https://labriegroup.com/careers/welder",
+   "first_seen": "2026-09-03",
+   "source": "ats",
+   "read_by": "page-reader"
   },
   {
    "id": "landis-gyr::Analista Desenvolvimento PL/SQL::1aa3de89",
@@ -73411,6 +74120,54 @@
    "source": "ats"
   },
   {
+   "id": "learnwise-ai::Business Development Representative - UK/IE::7f247220",
+   "opening_id": "learnwise-ai::Business Development Representative - UK/IE",
+   "company": "LearnWise AI",
+   "company_id": "learnwise-ai",
+   "title": "Business Development Representative - UK/IE",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "junior",
+   "is_us": false,
+   "location": "",
+   "url": "https://join.learnwise.ai/business-development-representative-uk-ie",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "learnwise-ai::Marketing Intern::1380f954",
+   "opening_id": "learnwise-ai::Marketing Intern",
+   "company": "LearnWise AI",
+   "company_id": "learnwise-ai",
+   "title": "Marketing Intern",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "junior",
+   "is_us": null,
+   "location": "",
+   "url": "https://join.learnwise.ai/marketing-intern",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "learnwise-ai::Senior AI Engineer::d81ddea4",
+   "opening_id": "learnwise-ai::Senior AI Engineer",
+   "company": "LearnWise AI",
+   "company_id": "learnwise-ai",
+   "title": "Senior AI Engineer",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "",
+   "url": "https://join.learnwise.ai/senior-ai-engineer",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
    "id": "lightcast::Account Executive - 1114::249464e4",
    "opening_id": "lightcast::Account Executive - 1114",
    "company": "Lightcast",
@@ -73591,18 +74348,18 @@
    "source": "ats"
   },
   {
-   "id": "linevision::Client Engagement Manager::be08d5f4",
-   "opening_id": "linevision::Client Engagement Manager",
+   "id": "linevision::Client Engagement Manager, Grid Solutions::be08d5f4",
+   "opening_id": "linevision::Client Engagement Manager, Grid Solutions",
    "company": "LineVision",
    "company_id": "linevision",
-   "title": "Client Engagement Manager",
+   "title": "Client Engagement Manager, Grid Solutions",
    "family": "other",
    "quota_carrying": false,
    "seniority": "mid",
    "is_us": true,
    "location": "BOSTON OFFICE",
    "url": "https://recruiting.paylocity.com/recruiting/jobs/All/e85e8980-8325-4e41-9404-be920804d97d/LineVision-Inc",
-   "first_seen": "2026-12-10",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -74206,21 +74963,6 @@
    "source": "ats"
   },
   {
-   "id": "logicmonitor::Lead AI/ML Engineer::f07ed24a",
-   "opening_id": "logicmonitor::Lead AI/ML Engineer",
-   "company": "LogicMonitor",
-   "company_id": "logicmonitor",
-   "title": "Lead AI/ML Engineer",
-   "family": "data",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "San Francisco, CA",
-   "url": "https://www.logicmonitor.com/careers/?gh_jid=8464480",
-   "first_seen": "2026-12-11",
-   "source": "ats"
-  },
-  {
    "id": "logicmonitor::Manager, Customer Experience::72c09282",
    "opening_id": "logicmonitor::Manager, Customer Experience",
    "company": "LogicMonitor",
@@ -74503,6 +75245,21 @@
    "location": "Pune, India",
    "url": "https://www.logicmonitor.com/careers/?gh_jid=8418571",
    "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "logicmonitor::Vice President, Technical Architecture::cdd1cbbc",
+   "opening_id": "logicmonitor::Vice President, Technical Architecture",
+   "company": "LogicMonitor",
+   "company_id": "logicmonitor",
+   "title": "Vice President, Technical Architecture",
+   "family": "exec",
+   "quota_carrying": false,
+   "seniority": "leadership",
+   "is_us": true,
+   "location": "Austin, TX",
+   "url": "https://www.logicmonitor.com/careers/?gh_jid=8447686",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -74836,6 +75593,22 @@
    "source": "ats"
   },
   {
+   "id": "lyssn::Qualitative Coder or Annotator::037b3c6d",
+   "opening_id": "lyssn::Qualitative Coder or Annotator",
+   "company": "Lyssn",
+   "company_id": "lyssn",
+   "title": "Qualitative Coder or Annotator",
+   "family": "other",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.lyssn.io/about-us/careers/qualitative-coder-or-annotator/",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
    "id": "lytx::Client Onboarding Manager II::0cba8679",
    "opening_id": "lytx::Client Onboarding Manager II",
    "company": "Lytx",
@@ -74863,6 +75636,21 @@
    "location": "Office - San Diego, CA",
    "url": "https://lytx.wd1.myworkdayjobs.com/en-US/Lytx/job/Office---San-Diego-CA/Demand-Generation-Manager_R-4302",
    "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "lytx::Mid-Market Account Executive::9881c01a",
+   "opening_id": "lytx::Mid-Market Account Executive",
+   "company": "Lytx",
+   "company_id": "lytx",
+   "title": "Mid-Market Account Executive",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Remote - USA",
+   "url": "https://lytx.wd1.myworkdayjobs.com/en-US/Lytx/job/Remote---USA/Mid-Market-Account-Executive_R-4304",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -77881,21 +78669,6 @@
    "source": "ats"
   },
   {
-   "id": "merative::Sr. Consultant, Quality & Compliance::465ab172",
-   "opening_id": "merative::Sr. Consultant, Quality & Compliance",
-   "company": "Merative",
-   "company_id": "merative",
-   "title": "Sr. Consultant, Quality & Compliance",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Remote \u2013 United States",
-   "url": "https://merative.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/Remote--United-States/Sr-Consultant--Quality---Compliance_JR01795",
-   "first_seen": "2026-12-01",
-   "source": "ats"
-  },
-  {
    "id": "merative::Sr. Manager Imaging- Service Delivery::526b9fea",
    "opening_id": "merative::Sr. Manager Imaging- Service Delivery",
    "company": "Merative",
@@ -79171,21 +79944,6 @@
    "source": "ats"
   },
   {
-   "id": "millerbernd-manufacturing::Welder II::ccb28080",
-   "opening_id": "millerbernd-manufacturing::Welder II",
-   "company": "Millerbernd Manufacturing",
-   "company_id": "millerbernd-manufacturing",
-   "title": "Welder II",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Sauk Rapids, MN, US",
-   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=abf58c45-a620-4bbe-ba8e-f3afd9ee8077&ccId=19000101_000001&jobId=9205234058300_120&lang=en_US",
-   "first_seen": "2026-12-04",
-   "source": "ats"
-  },
-  {
    "id": "milsoft-utility-solutions::Director of Human Resources::74e3c74f",
    "opening_id": "milsoft-utility-solutions::Director of Human Resources",
    "company": "Milsoft Utility Solutions",
@@ -79708,6 +80466,21 @@
    "location": "Bangalore (NXT)",
    "url": "https://mitel.wd3.myworkdayjobs.com/en-US/mitelcareers/job/Bangalore-NXT/Senior-SAP-BW-Developer_R012360",
    "first_seen": "2026-10-06",
+   "source": "ats"
+  },
+  {
+   "id": "mitel::Senior/Lead SAP MM Analyst::919fdac4",
+   "opening_id": "mitel::Senior/Lead SAP MM Analyst",
+   "company": "Mitel",
+   "company_id": "mitel",
+   "title": "Senior/Lead SAP MM Analyst",
+   "family": "other",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "Athens (Hybrid)",
+   "url": "https://mitel.wd3.myworkdayjobs.com/en-US/mitelcareers/job/Athens-Hybrid/Senior-Lead-SAP-MM-Analyst_R012742",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -87361,21 +88134,6 @@
    "source": "ats"
   },
   {
-   "id": "mri-software::Senior Financial Analyst::104f518f",
-   "opening_id": "mri-software::Senior Financial Analyst",
-   "company": "MRI Software",
-   "company_id": "mri-software",
-   "title": "Senior Financial Analyst",
-   "family": "ga",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "2 Locations",
-   "url": "https://mrisoftware.wd501.myworkdayjobs.com/en-US/External_CareerSite/job/Cleveland-Ohio-Office/Senior-Financial-Analyst_R-109887",
-   "first_seen": "2026-12-10",
-   "source": "ats"
-  },
-  {
    "id": "mri-software::Senior Product Manager::b73bbddc",
    "opening_id": "mri-software::Senior Product Manager",
    "company": "MRI Software",
@@ -87403,6 +88161,21 @@
    "location": "London, UK Office",
    "url": "https://mrisoftware.wd501.myworkdayjobs.com/en-US/External_CareerSite/job/London-UK-Office/Senior-Project-Manager_R-109818",
    "first_seen": "2026-12-03",
+   "source": "ats"
+  },
+  {
+   "id": "mri-software::Strategic Account Manager::ca8ae21c",
+   "opening_id": "mri-software::Strategic Account Manager",
+   "company": "MRI Software",
+   "company_id": "mri-software",
+   "title": "Strategic Account Manager",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "2 Locations",
+   "url": "https://mrisoftware.wd501.myworkdayjobs.com/en-US/External_CareerSite/job/US-Remote/Strategic-Account-Manager_R-109976",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -89851,21 +90624,6 @@
    "source": "ats"
   },
   {
-   "id": "nelnet-campus-commerce::Director of Public School Strategy \u2013 Scholarship Services::e3f21922",
-   "opening_id": "nelnet-campus-commerce::Director of Public School Strategy \u2013 Scholarship Services",
-   "company": "Nelnet Campus Commerce",
-   "company_id": "nelnet-campus-commerce",
-   "title": "Director of Public School Strategy \u2013 Scholarship Services",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "Remote",
-   "url": "https://nelnet.wd1.myworkdayjobs.com/en-US/MyNelnet/job/Remote/Director-of-Public-School-Strategy---Scholarship-Services_R23257",
-   "first_seen": "2026-10-25",
-   "source": "ats"
-  },
-  {
    "id": "nelnet-campus-commerce::Director, Business Operations::b6211e29",
    "opening_id": "nelnet-campus-commerce::Director, Business Operations",
    "company": "Nelnet Campus Commerce",
@@ -89923,21 +90681,6 @@
    "location": "Remote",
    "url": "https://nelnet.wd1.myworkdayjobs.com/en-US/MyNelnet/job/Remote/Group-Product-Manager--NextGen_R23291-1",
    "first_seen": "2026-10-31",
-   "source": "ats"
-  },
-  {
-   "id": "nelnet-campus-commerce::Managing Director, Data & Analytics::b101d983",
-   "opening_id": "nelnet-campus-commerce::Managing Director, Data & Analytics",
-   "company": "Nelnet Campus Commerce",
-   "company_id": "nelnet-campus-commerce",
-   "title": "Managing Director, Data & Analytics",
-   "family": "data",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "2 Locations",
-   "url": "https://nelnet.wd1.myworkdayjobs.com/en-US/MyNelnet/job/Draper-UT/Managing-Director--Data---Analytics_R23422",
-   "first_seen": "2026-12-03",
    "source": "ats"
   },
   {
@@ -91186,21 +91929,6 @@
    "source": "ats"
   },
   {
-   "id": "netskope::Software Development Engineer in Test, SASE::9a4321d2",
-   "opening_id": "netskope::Software Development Engineer in Test, SASE",
-   "company": "Netskope",
-   "company_id": "netskope",
-   "title": "Software Development Engineer in Test, SASE",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": false,
-   "location": "Bengaluru, Karnataka, India",
-   "url": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8264291",
-   "first_seen": "2026-11-20",
-   "source": "ats"
-  },
-  {
    "id": "netskope::Solutions Engineer::22bb9c6c",
    "opening_id": "netskope::Solutions Engineer",
    "company": "Netskope",
@@ -92427,21 +93155,6 @@
    "is_us": true,
    "location": "Tampa, Florida, United States",
    "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4483109009",
-   "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
-   "id": "ninjaone::Cyber Threat Hunter::205a8143",
-   "opening_id": "ninjaone::Cyber Threat Hunter",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Cyber Threat Hunter",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Austin, Texas, United States; California, USA; Colorado, USA; Connecticut, USA; Florida, USA; Georgia, USA; Illinois, USA; Kansas, USA; Maine, USA; Maryland, USA; Massachusetts, USA; and 10 more",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4479008009",
    "first_seen": "2026-12-03",
    "source": "ats"
   },
@@ -93871,6 +94584,21 @@
    "source": "ats"
   },
   {
+   "id": "ninjaone::Staff Software Engineer | Emerging Products::91ac3e8c",
+   "opening_id": "ninjaone::Staff Software Engineer | Emerging Products",
+   "company": "NinjaOne",
+   "company_id": "ninjaone",
+   "title": "Staff Software Engineer | Emerging Products",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "Austin, Texas, United States",
+   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4459194009",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "ninjaone::Staff Software Engineer, Backend Java::b59cf266",
    "opening_id": "ninjaone::Staff Software Engineer, Backend Java",
    "company": "NinjaOne",
@@ -95086,21 +95814,6 @@
    "source": "ats"
   },
   {
-   "id": "oclc::Senior Manager, Program Delivery::7f37b4a6",
-   "opening_id": "oclc::Senior Manager, Program Delivery",
-   "company": "OCLC",
-   "company_id": "oclc",
-   "title": "Senior Manager, Program Delivery",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Dublin, OH / Hybrid",
-   "url": "https://oclc.wd1.myworkdayjobs.com/en-US/OCLC_Careers/job/Dublin-OH--Hybrid/Senior-Manager--Program-Delivery_R0003968",
-   "first_seen": "2026-11-12",
-   "source": "ats"
-  },
-  {
    "id": "oclc::Senior Product Operations Manager::e16eb768",
    "opening_id": "oclc::Senior Product Operations Manager",
    "company": "OCLC",
@@ -95131,21 +95844,6 @@
    "source": "ats"
   },
   {
-   "id": "octave::(Senior) Projektingenieur/in Geomatik - Amtliche Vermessung 80-100%::1d06cbf9",
-   "opening_id": "octave::(Senior) Projektingenieur/in Geomatik - Amtliche Vermessung 80-100%",
-   "company": "Octave",
-   "company_id": "octave",
-   "title": "(Senior) Projektingenieur/in Geomatik - Amtliche Vermessung 80-100%",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": false,
-   "location": "Zurich, Switzerland",
-   "url": "https://careers.octave.com/job/Zurich-%28Senior%29-Projektingenieurin-Geomatik-Amtliche-Vermessung-80-100-8048/1376795133/",
-   "first_seen": "2026-11-23",
-   "source": "ats"
-  },
-  {
    "id": "octave::(Senior) Software Developer 80-100% (M/W/D)::40c924b1",
    "opening_id": "octave::(Senior) Software Developer 80-100% (M/W/D)",
    "company": "Octave",
@@ -95173,6 +95871,21 @@
    "location": "Dubai, United Arab Emirates",
    "url": "https://careers.octave.com/job/Dubai-Account-Development-Representative-DU-500641/1442408633/",
    "first_seen": "2026-11-23",
+   "source": "ats"
+  },
+  {
+   "id": "octave::Account Development Representative - French Speaking::d36df557",
+   "opening_id": "octave::Account Development Representative - French Speaking",
+   "company": "Octave",
+   "company_id": "octave",
+   "title": "Account Development Representative - French Speaking",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "Barcelona, Spain; Hoofddorp, Netherlands",
+   "url": "https://careers.octave.com/job/Barcelona-Account-Development-Representative-French-Speaking-08029/1464164933/",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -96301,7 +97014,7 @@
    "source": "ats"
   },
   {
-   "id": "octave::Senior Proposals Management Administrator::29667638",
+   "id": "octave::Senior Proposals Management Administrator::d3c83017",
    "opening_id": "octave::Senior Proposals Management Administrator",
    "company": "Octave",
    "company_id": "octave",
@@ -96309,9 +97022,9 @@
    "family": "gtm",
    "quota_carrying": false,
    "seniority": "senior",
-   "is_us": true,
-   "location": "Remote; Calgary, Alberta-CAN; Houston, Texas-USA; Madison, Alabama-USA",
-   "url": "https://careers.octave.com/job/Madison-Senior-Proposals-Management-Administrator-AL-35758/1456038333/",
+   "is_us": false,
+   "location": "Remote; Buenos Aires, Argentina; Santiago, Chile",
+   "url": "https://careers.octave.com/job/Buenos-Aires-Senior-Proposals-Management-Administrator-B/1444480833/",
    "first_seen": "2026-11-23",
    "source": "ats"
   },
@@ -98308,21 +99021,6 @@
    "location": "LONDON, United Kingdom",
    "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/351307",
    "first_seen": "2026-12-09",
-   "source": "ats"
-  },
-  {
-   "id": "oracle::Account Executive \u2013 Startups & High Tech Mexico::bdee2f29",
-   "opening_id": "oracle::Account Executive \u2013 Startups & High Tech Mexico",
-   "company": "Oracle",
-   "company_id": "oracle",
-   "title": "Account Executive \u2013 Startups & High Tech Mexico",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": false,
-   "location": "CIUDAD DE MEXICO, Mexico",
-   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/348712",
-   "first_seen": "2026-12-10",
    "source": "ats"
   },
   {
@@ -102616,21 +103314,6 @@
    "source": "ats"
   },
   {
-   "id": "pantheon::Senior Customer Success Manager::21619451",
-   "opening_id": "pantheon::Senior Customer Success Manager",
-   "company": "Pantheon",
-   "company_id": "pantheon",
-   "title": "Senior Customer Success Manager",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "United States (Remote)",
-   "url": "https://pantheon.io/about/careers/detail?gh_jid=8414759",
-   "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
    "id": "pantheon::Senior Engineering Manager, Customer Runtimes::2e158b87",
    "opening_id": "pantheon::Senior Engineering Manager, Customer Runtimes",
    "company": "Pantheon",
@@ -103726,7 +104409,7 @@
    "source": "ats"
   },
   {
-   "id": "planet-labs::Employment Counsel::e95c246a",
+   "id": "planet-labs::Employment Counsel::0c456104",
    "opening_id": "planet-labs::Employment Counsel",
    "company": "Planet Labs",
    "company_id": "planet-labs",
@@ -103735,7 +104418,7 @@
    "quota_carrying": false,
    "seniority": "mid",
    "is_us": true,
-   "location": "San Francisco, CA",
+   "location": "San Francisco, CA; Arlington, VA",
    "url": "https://job-boards.greenhouse.io/planetlabs/jobs/8407489",
    "first_seen": "2026-12-09",
    "source": "ats"
@@ -103843,21 +104526,6 @@
    "location": "San Francisco, CA",
    "url": "https://job-boards.greenhouse.io/planetlabs/jobs/8458233",
    "first_seen": "2026-12-09",
-   "source": "ats"
-  },
-  {
-   "id": "planet-labs::Intern, Software Engineer - Enterprise AI::bf576d68",
-   "opening_id": "planet-labs::Intern, Software Engineer - Enterprise AI",
-   "company": "Planet Labs",
-   "company_id": "planet-labs",
-   "title": "Intern, Software Engineer - Enterprise AI",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "San Francisco, CA",
-   "url": "https://job-boards.greenhouse.io/planetlabs/jobs/8448489",
-   "first_seen": "2026-12-11",
    "source": "ats"
   },
   {
@@ -104938,21 +105606,6 @@
    "location": "Remote - USA",
    "url": "https://pluralsight.wd1.myworkdayjobs.com/en-US/Careers/job/Remote---USA/Principal-Solutions-Portfolio-Lead--AI_R0014425",
    "first_seen": "2026-10-20",
-   "source": "ats"
-  },
-  {
-   "id": "pluralsight::Project Manager::978adfcd",
-   "opening_id": "pluralsight::Project Manager",
-   "company": "Pluralsight",
-   "company_id": "pluralsight",
-   "title": "Project Manager",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": false,
-   "location": "Hybrid - Ireland (Dublin)",
-   "url": "https://pluralsight.wd1.myworkdayjobs.com/en-US/Careers/job/Hybrid---Ireland-Dublin/Project-Manager_R0014432-1",
-   "first_seen": "2026-10-24",
    "source": "ats"
   },
   {
@@ -107251,6 +107904,21 @@
    "source": "ats"
   },
   {
+   "id": "proofpoint-inc::Staff Site Reliability Engineer::40a2a176",
+   "opening_id": "proofpoint-inc::Staff Site Reliability Engineer",
+   "company": "Proofpoint Inc",
+   "company_id": "proofpoint-inc",
+   "title": "Staff Site Reliability Engineer",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "Toronto, Canada",
+   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Toronto-Canada/Staff-Site-Reliability-Engineer_R15119-1",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "proofpoint-inc::Strategic Finance & Business Strategy Manager::9f19d170",
    "opening_id": "proofpoint-inc::Strategic Finance & Business Strategy Manager",
    "company": "Proofpoint Inc",
@@ -107278,6 +107946,21 @@
    "location": "5 Locations",
    "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Colorado/Strategy---Business-Analysis-Senior-Manager--Customer-Office_R14944",
    "first_seen": "2026-12-04",
+   "source": "ats"
+  },
+  {
+   "id": "proofpoint-inc::Support Enablement Intern::7ed6646d",
+   "opening_id": "proofpoint-inc::Support Enablement Intern",
+   "company": "Proofpoint Inc",
+   "company_id": "proofpoint-inc",
+   "title": "Support Enablement Intern",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "junior",
+   "is_us": null,
+   "location": "2 Locations",
+   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Pittsburgh-PA/Support-Enablement-Intern_R15109",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -108376,6 +109059,21 @@
    "source": "ats"
   },
   {
+   "id": "qualtrics::Director, Global Financial Operations::8f989de3",
+   "opening_id": "qualtrics::Director, Global Financial Operations",
+   "company": "Qualtrics",
+   "company_id": "qualtrics",
+   "title": "Director, Global Financial Operations",
+   "family": "other",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "Dallas, Texas, United States",
+   "url": "https://www.qualtrics.com/careers/us/en/job/8480126/Director-Global-Financial-Operations",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "qualtrics::Director, Public Policy::e039feeb",
    "opening_id": "qualtrics::Director, Public Policy",
    "company": "Qualtrics",
@@ -108658,6 +109356,21 @@
    "location": "Seattle, Washington, United States",
    "url": "https://www.qualtrics.com/careers/us/en/job/8283648/GTM-Enablement-Program-Manager-Solutions-Product",
    "first_seen": "2026-11-29",
+   "source": "ats"
+  },
+  {
+   "id": "qualtrics::Health Plan Sales Leader::f6dca650",
+   "opening_id": "qualtrics::Health Plan Sales Leader",
+   "company": "Qualtrics",
+   "company_id": "qualtrics",
+   "title": "Health Plan Sales Leader",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "United States (Remote)",
+   "url": "https://www.qualtrics.com/careers/us/en/job/8475706/Health-Plan-Sales-Leader",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -109306,21 +110019,6 @@
    "source": "ats"
   },
   {
-   "id": "qualtrics::Senior Analyst, Technical Escalation Engineering::28978479",
-   "opening_id": "qualtrics::Senior Analyst, Technical Escalation Engineering",
-   "company": "Qualtrics",
-   "company_id": "qualtrics",
-   "title": "Senior Analyst, Technical Escalation Engineering",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Provo, Utah, United States",
-   "url": "https://www.qualtrics.com/careers/us/en/job/8461746/Senior-Analyst-Technical-Escalation-Engineering",
-   "first_seen": "2026-12-09",
-   "source": "ats"
-  },
-  {
    "id": "qualtrics::Senior Healthcare Proposal Manager::583aaef7",
    "opening_id": "qualtrics::Senior Healthcare Proposal Manager",
    "company": "Qualtrics",
@@ -109513,6 +110211,66 @@
    "location": "United States (Remote)",
    "url": "https://www.qualtrics.com/careers/us/en/job/8460704/Senior-Product-Marketing-Manager-Health-Plans",
    "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "qualtrics::Senior Product Marketing Manager, Life Sciences::e98e296d",
+   "opening_id": "qualtrics::Senior Product Marketing Manager, Life Sciences",
+   "company": "Qualtrics",
+   "company_id": "qualtrics",
+   "title": "Senior Product Marketing Manager, Life Sciences",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "United States (Remote)",
+   "url": "https://www.qualtrics.com/careers/us/en/job/8477885/Senior-Product-Marketing-Manager-Life-Sciences",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
+   "id": "qualtrics::Senior Product Marketing Manager, Retail::7756ed99",
+   "opening_id": "qualtrics::Senior Product Marketing Manager, Retail",
+   "company": "Qualtrics",
+   "company_id": "qualtrics",
+   "title": "Senior Product Marketing Manager, Retail",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "United States (Remote)",
+   "url": "https://www.qualtrics.com/careers/us/en/job/8477844/Senior-Product-Marketing-Manager-Retail",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
+   "id": "qualtrics::Senior Product Marketing Manager, Sports, Media & Entertainment::8fc61e9d",
+   "opening_id": "qualtrics::Senior Product Marketing Manager, Sports, Media & Entertainment",
+   "company": "Qualtrics",
+   "company_id": "qualtrics",
+   "title": "Senior Product Marketing Manager, Sports, Media & Entertainment",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "United States (Remote)",
+   "url": "https://www.qualtrics.com/careers/us/en/job/8477853/Senior-Product-Marketing-Manager-Sports-Media-Entertainment",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
+   "id": "qualtrics::Senior Product Marketing Manager, Technology & Telecommunications::d6b0377c",
+   "opening_id": "qualtrics::Senior Product Marketing Manager, Technology & Telecommunications",
+   "company": "Qualtrics",
+   "company_id": "qualtrics",
+   "title": "Senior Product Marketing Manager, Technology & Telecommunications",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "United States (Remote)",
+   "url": "https://www.qualtrics.com/careers/us/en/job/8477859/Senior-Product-Marketing-Manager-Technology-Telecommunications",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -111721,7 +112479,7 @@
    "source": "ats"
   },
   {
-   "id": "repay::Product Owner::25507769",
+   "id": "repay::Product Owner::38a1650a",
    "opening_id": "repay::Product Owner",
    "company": "REPAY",
    "company_id": "repay",
@@ -111731,7 +112489,7 @@
    "seniority": "mid",
    "is_us": null,
    "location": "2 Locations",
-   "url": "https://repay.wd115.myworkdayjobs.com/en-US/REPAYCareers/job/Remote---US/Product-Owner_JR708",
+   "url": "https://repay.wd115.myworkdayjobs.com/en-US/REPAYCareers/job/Remote---US/Product-Owner_JR712",
    "first_seen": "2026-12-04",
    "source": "ats"
   },
@@ -112651,7 +113409,7 @@
    "source": "ats"
   },
   {
-   "id": "samsara::Account Development Representative - Canada::a17da48f",
+   "id": "samsara::Account Development Representative - Canada::ab935450",
    "opening_id": "samsara::Account Development Representative - Canada",
    "company": "Samsara",
    "company_id": "samsara",
@@ -112661,7 +113419,7 @@
    "seniority": "mid",
    "is_us": false,
    "location": "",
-   "url": "https://www.samsara.com/company/careers/roles/8332753?gh_jid=8332753&gh_board=samsara",
+   "url": "https://www.samsara.com/company/careers/roles/8207928?gh_jid=8207928&gh_board=samsara",
    "first_seen": "2026-11-18",
    "source": "ats"
   },
@@ -112858,6 +113616,21 @@
    "location": "",
    "url": "https://www.samsara.com/company/careers/roles/8393354?gh_jid=8393354&gh_board=samsara",
    "first_seen": "2026-11-19",
+   "source": "ats"
+  },
+  {
+   "id": "samsara::Business Technology Support Specialist::ea2a578a",
+   "opening_id": "samsara::Business Technology Support Specialist",
+   "company": "Samsara",
+   "company_id": "samsara",
+   "title": "Business Technology Support Specialist",
+   "family": "cs",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "London, England, United Kingdom",
+   "url": "https://www.samsara.com/company/careers/roles/8337515?gh_jid=8337515&gh_board=samsara",
+   "first_seen": "2026-11-03",
    "source": "ats"
   },
   {
@@ -113176,21 +113949,6 @@
    "source": "ats"
   },
   {
-   "id": "samsara::Director, Mid-Market Sales - Canada::9591dbe5",
-   "opening_id": "samsara::Director, Mid-Market Sales - Canada",
-   "company": "Samsara",
-   "company_id": "samsara",
-   "title": "Director, Mid-Market Sales - Canada",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": false,
-   "location": "Remote - Canada",
-   "url": "https://www.samsara.com/company/careers/roles/7547204?gh_jid=7547204&gh_board=samsara",
-   "first_seen": "2026-09-01",
-   "source": "ats"
-  },
-  {
    "id": "samsara::Director, Product Design::0e3b884a",
    "opening_id": "samsara::Director, Product Design",
    "company": "Samsara",
@@ -113488,6 +114246,21 @@
    "location": "",
    "url": "https://www.samsara.com/company/careers/roles/8392967?gh_jid=8392967&gh_board=samsara",
    "first_seen": "2026-11-20",
+   "source": "ats"
+  },
+  {
+   "id": "samsara::Installation Coordinator::5b8f960e",
+   "opening_id": "samsara::Installation Coordinator",
+   "company": "Samsara",
+   "company_id": "samsara",
+   "title": "Installation Coordinator",
+   "family": "field",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "Remote - Mexico",
+   "url": "https://www.samsara.com/company/careers/roles/8263226?gh_jid=8263226&gh_board=samsara",
+   "first_seen": "2026-10-14",
    "source": "ats"
   },
   {
@@ -113863,21 +114636,6 @@
    "location": "Remote - UK",
    "url": "https://www.samsara.com/company/careers/roles/8433469?gh_jid=8433469&gh_board=samsara",
    "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
-   "id": "samsara::Order Management Specialist::03012c36",
-   "opening_id": "samsara::Order Management Specialist",
-   "company": "Samsara",
-   "company_id": "samsara",
-   "title": "Order Management Specialist",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.samsara.com/company/careers/roles/8366056?gh_jid=8366056&gh_board=samsara",
-   "first_seen": "2026-11-14",
    "source": "ats"
   },
   {
@@ -114481,6 +115239,36 @@
    "source": "ats"
   },
   {
+   "id": "samsara::Senior Sales Engineer, DACH::30310433",
+   "opening_id": "samsara::Senior Sales Engineer, DACH",
+   "company": "Samsara",
+   "company_id": "samsara",
+   "title": "Senior Sales Engineer, DACH",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "Remote - Germany",
+   "url": "https://www.samsara.com/company/careers/roles/8359152?gh_jid=8359152&gh_board=samsara",
+   "first_seen": "2026-11-16",
+   "source": "ats"
+  },
+  {
+   "id": "samsara::Senior Sales Engineer, France::dae6a0b0",
+   "opening_id": "samsara::Senior Sales Engineer, France",
+   "company": "Samsara",
+   "company_id": "samsara",
+   "title": "Senior Sales Engineer, France",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "Remote - France",
+   "url": "https://www.samsara.com/company/careers/roles/8382746?gh_jid=8382746&gh_board=samsara",
+   "first_seen": "2026-11-16",
+   "source": "ats"
+  },
+  {
    "id": "samsara::Senior Sales Operations Analyst::97e9e8c0",
    "opening_id": "samsara::Senior Sales Operations Analyst",
    "company": "Samsara",
@@ -114613,21 +115401,6 @@
    "location": "Remote - US",
    "url": "https://www.samsara.com/company/careers/roles/8237134?gh_jid=8237134&gh_board=samsara",
    "first_seen": "2026-10-21",
-   "source": "ats"
-  },
-  {
-   "id": "samsara::Senior Software Engineer, Agentic Customer Platform (Poland, Remote, B2B)::4b5d0085",
-   "opening_id": "samsara::Senior Software Engineer, Agentic Customer Platform (Poland, Remote, B2B)",
-   "company": "Samsara",
-   "company_id": "samsara",
-   "title": "Senior Software Engineer, Agentic Customer Platform (Poland, Remote, B2B)",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": false,
-   "location": "Remote - Poland",
-   "url": "https://www.samsara.com/company/careers/roles/8052685?gh_jid=8052685&gh_board=samsara",
-   "first_seen": "2026-09-25",
    "source": "ats"
   },
   {
@@ -115381,7 +116154,7 @@
    "source": "ats"
   },
   {
-   "id": "samsara::Technical Account Manager::b8d5daa8",
+   "id": "samsara::Technical Account Manager::a724d9c5",
    "opening_id": "samsara::Technical Account Manager",
    "company": "Samsara",
    "company_id": "samsara",
@@ -115389,9 +116162,9 @@
    "family": "gtm",
    "quota_carrying": false,
    "seniority": "mid",
-   "is_us": true,
-   "location": "Remote - US; USA",
-   "url": "https://www.samsara.com/company/careers/roles/8281716?gh_jid=8281716&gh_board=samsara",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.samsara.com/company/careers/roles/8282635?gh_jid=8282635&gh_board=samsara",
    "first_seen": "2026-10-24",
    "source": "ats"
   },
@@ -115861,21 +116634,6 @@
    "source": "ats"
   },
   {
-   "id": "sap-concur::Engineering Manager, Search Platform::36fe80ce",
-   "opening_id": "sap-concur::Engineering Manager, Search Platform",
-   "company": "SAP Concur",
-   "company_id": "sap-concur",
-   "title": "Engineering Manager, Search Platform",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://jobs.sap.com/en/jobs/744000166708089/engineering-manager-search-platform/",
-   "first_seen": "2026-12-11",
-   "source": "ats"
-  },
-  {
    "id": "sap-concur::Expert Adoption Strategy Manager - AI Expertise::5a10e787",
    "opening_id": "sap-concur::Expert Adoption Strategy Manager - AI Expertise",
    "company": "SAP Concur",
@@ -115891,18 +116649,48 @@
    "source": "ats"
   },
   {
-   "id": "sap-concur::Project Manager (PM) - SAP Next Gen - Academy for Services & Adoption - Brazil (Hybrid)::d6d764eb",
-   "opening_id": "sap-concur::Project Manager (PM) - SAP Next Gen - Academy for Services & Adoption - Brazil (Hybrid)",
+   "id": "sap-concur::IT Architecture Senior Specialist (Multiple Positions Available)::1694b64f",
+   "opening_id": "sap-concur::IT Architecture Senior Specialist (Multiple Positions Available)",
    "company": "SAP Concur",
    "company_id": "sap-concur",
-   "title": "Project Manager (PM) - SAP Next Gen - Academy for Services & Adoption - Brazil (Hybrid)",
-   "family": "field",
+   "title": "IT Architecture Senior Specialist (Multiple Positions Available)",
+   "family": "other",
    "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": false,
+   "seniority": "senior",
+   "is_us": null,
    "location": "",
-   "url": "https://jobs.sap.com/en/jobs/744000166707298/project-manager-pm-sap-next-gen-academy-for-services-adoption-brazil-hybrid/",
-   "first_seen": "2026-12-11",
+   "url": "https://jobs.sap.com/en/jobs/744000166752359/it-architecture-senior-specialist-multiple-positions-available/",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
+   "id": "sap-concur::IT Technology Services Senior Specialist (Multiple Positions Available)::404047d9",
+   "opening_id": "sap-concur::IT Technology Services Senior Specialist (Multiple Positions Available)",
+   "company": "SAP Concur",
+   "company_id": "sap-concur",
+   "title": "IT Technology Services Senior Specialist (Multiple Positions Available)",
+   "family": "other",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "",
+   "url": "https://jobs.sap.com/en/jobs/744000166752999/it-technology-services-senior-specialist-multiple-positions-available/",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
+   "id": "sap-concur::Principal Machine Learning Engineer, Supply Chain Management Autonomous Suite, Palo Alto::bf7aa66f",
+   "opening_id": "sap-concur::Principal Machine Learning Engineer, Supply Chain Management Autonomous Suite, Palo Alto",
+   "company": "SAP Concur",
+   "company_id": "sap-concur",
+   "title": "Principal Machine Learning Engineer, Supply Chain Management Autonomous Suite, Palo Alto",
+   "family": "data",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "",
+   "url": "https://jobs.sap.com/en/jobs/744000166781069/principal-machine-learning-engineer-supply-chain-management-autonomous-suite-palo-alto/",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -115951,33 +116739,18 @@
    "source": "ats"
   },
   {
-   "id": "sap-concur::Senior Adoption Strategy Manager - AI Expertise::11eddef8",
-   "opening_id": "sap-concur::Senior Adoption Strategy Manager - AI Expertise",
+   "id": "sap-concur::Solution Support Engineer (Multiple Positions Available)::b6d32fad",
+   "opening_id": "sap-concur::Solution Support Engineer (Multiple Positions Available)",
    "company": "SAP Concur",
    "company_id": "sap-concur",
-   "title": "Senior Adoption Strategy Manager - AI Expertise",
-   "family": "ops",
+   "title": "Solution Support Engineer (Multiple Positions Available)",
+   "family": "cs",
    "quota_carrying": false,
-   "seniority": "senior",
+   "seniority": "mid",
    "is_us": null,
    "location": "",
-   "url": "https://jobs.sap.com/en/jobs/744000166707599/senior-adoption-strategy-manager-ai-expertise/",
-   "first_seen": "2026-12-11",
-   "source": "ats"
-  },
-  {
-   "id": "sap-concur::Senior Compliance and Obligation Project Advisor (f/m/d) (Limited Position)::6982e0fc",
-   "opening_id": "sap-concur::Senior Compliance and Obligation Project Advisor (f/m/d) (Limited Position)",
-   "company": "SAP Concur",
-   "company_id": "sap-concur",
-   "title": "Senior Compliance and Obligation Project Advisor (f/m/d) (Limited Position)",
-   "family": "ga",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": false,
-   "location": "",
-   "url": "https://jobs.sap.com/en/jobs/744000166685980/senior-compliance-and-obligation-project-advisor-fmd-limited-position/",
-   "first_seen": "2026-12-11",
+   "url": "https://jobs.sap.com/en/jobs/744000166751459/solution-support-engineer-multiple-positions-available/",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -120826,21 +121599,6 @@
    "source": "ats"
   },
   {
-   "id": "snowflake::Deal Desk Manager::b7fcdffa",
-   "opening_id": "snowflake::Deal Desk Manager",
-   "company": "Snowflake",
-   "company_id": "snowflake",
-   "title": "Deal Desk Manager",
-   "family": "ops",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Dublin, California, United States; New York, New York, United States",
-   "url": "https://careers.snowflake.com/us/en/job/SNCOUS8D1FFA5FE5E54129A950935D0FA1C37DEXTERNALENUSFBE9833CF1484F4593ADF34895A85B0A/Deal-Desk-Manager",
-   "first_seen": "2026-11-29",
-   "source": "ats"
-  },
-  {
    "id": "snowflake::Director of Engineering, AI Functions::458c6c51",
    "opening_id": "snowflake::Director of Engineering, AI Functions",
    "company": "Snowflake",
@@ -121726,6 +122484,21 @@
    "source": "ats"
   },
   {
+   "id": "snowflake::Principal Research Scientist::7684d875",
+   "opening_id": "snowflake::Principal Research Scientist",
+   "company": "Snowflake",
+   "company_id": "snowflake",
+   "title": "Principal Research Scientist",
+   "family": "data",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "Menlo Park, California, United States",
+   "url": "https://careers.snowflake.com/us/en/job/SNCOUSB389520FE462487E98D1E96730098FABEXTERNALENUSE3D103A17D444F2C9E5F81983D12C44A/Principal-Research-Scientist",
+   "first_seen": "2026-11-29",
+   "source": "ats"
+  },
+  {
    "id": "snowflake::Principal Security Architect, Applied Field Engineering::d7013fcc",
    "opening_id": "snowflake::Principal Security Architect, Applied Field Engineering",
    "company": "Snowflake",
@@ -122562,21 +123335,6 @@
    "is_us": false,
    "location": "Paris, France",
    "url": "https://careers.snowflake.com/us/en/job/SNCOUSBC36DD767335472B95E0BDBA2CC6DE2FEXTERNALENUS9DFE3597A9304AAE8B3CACD2863DF01F/Senior-Executive-Assistant",
-   "first_seen": "2026-11-29",
-   "source": "ats"
-  },
-  {
-   "id": "snowflake::Senior FP&A Manager - Partnerships & Investments::991b23e9",
-   "opening_id": "snowflake::Senior FP&A Manager - Partnerships & Investments",
-   "company": "Snowflake",
-   "company_id": "snowflake",
-   "title": "Senior FP&A Manager - Partnerships & Investments",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Bellevue, Washington, United States; Menlo Park, California, United States; Dublin, California, United States",
-   "url": "https://careers.snowflake.com/us/en/job/SNCOUS860DC387373D49838840BC21CCC0B39BEXTERNALENUSDA2D8C935D334FDC851008126D3DF5EB/Senior-FP-A-Manager-Partnerships-Investments",
    "first_seen": "2026-11-29",
    "source": "ats"
   },
@@ -123466,6 +124224,21 @@
    "source": "ats"
   },
   {
+   "id": "snowflake::Senior Solution Engineer, Manufacturing::51e38598",
+   "opening_id": "snowflake::Senior Solution Engineer, Manufacturing",
+   "company": "Snowflake",
+   "company_id": "snowflake",
+   "title": "Senior Solution Engineer, Manufacturing",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "Seoul, South Korea",
+   "url": "https://careers.snowflake.com/us/en/job/SNCOUSC8A5C992F05141AB9BA43FC0278ED4AFEXTERNALENUSB3D235998CD248B48607ADA1648010FB/Senior-Solution-Engineer-Manufacturing",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "snowflake::Senior Solution Engineer, Observe::25b45e4c",
    "opening_id": "snowflake::Senior Solution Engineer, Observe",
    "company": "Snowflake",
@@ -124077,21 +124850,6 @@
    "is_us": true,
    "location": "Menlo Park, California, United States",
    "url": "https://careers.snowflake.com/us/en/job/SNCOUSB0AD4A46EC53449EB6C3EC7C7B32A9B0EXTERNALENUS4ACD9663EEBA41D18BD96EE6A94E1BF4/Staff-Frontend-Software-Engineer-AI-Product-Observe-by-Snowflake",
-   "first_seen": "2026-11-29",
-   "source": "ats"
-  },
-  {
-   "id": "snowflake::Staff Research Scientist::1f9449c1",
-   "opening_id": "snowflake::Staff Research Scientist",
-   "company": "Snowflake",
-   "company_id": "snowflake",
-   "title": "Staff Research Scientist",
-   "family": "data",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Menlo Park, California, United States",
-   "url": "https://careers.snowflake.com/us/en/job/SNCOUSB389520FE462487E98D1E96730098FABEXTERNALENUSE3D103A17D444F2C9E5F81983D12C44A/Staff-Research-Scientist",
    "first_seen": "2026-11-29",
    "source": "ats"
   },
@@ -128026,6 +128784,21 @@
    "source": "ats"
   },
   {
+   "id": "tanium::Sales Development Representative - FED::52dbb5ee",
+   "opening_id": "tanium::Sales Development Representative - FED",
+   "company": "Tanium",
+   "company_id": "tanium",
+   "title": "Sales Development Representative - FED",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "junior",
+   "is_us": true,
+   "location": "Addison, TX",
+   "url": "https://job-boards.greenhouse.io/tanium/jobs/8369411",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "tanium::Sales Development Representative with Dutch::84d896c1",
    "opening_id": "tanium::Sales Development Representative with Dutch",
    "company": "Tanium",
@@ -128352,21 +129125,6 @@
    "is_us": true,
    "location": "Addison, TX (Hybrid); Bellevue, WA (Hybrid); Durham, NC (Hybrid); Walnut Creek, CA (Hybrid)",
    "url": "https://job-boards.greenhouse.io/tanium/jobs/8407483",
-   "first_seen": "2026-12-01",
-   "source": "ats"
-  },
-  {
-   "id": "tanium::Staff Identity and Access Management Engineer::f3f0e16b",
-   "opening_id": "tanium::Staff Identity and Access Management Engineer",
-   "company": "Tanium",
-   "company_id": "tanium",
-   "title": "Staff Identity and Access Management Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Addison, TX (Hybrid); Bellevue, WA (Hybrid); Durham, NC (Hybrid); Reston, VA (Hybrid); Walnut Creek, CA (Hybrid)",
-   "url": "https://job-boards.greenhouse.io/tanium/jobs/8126772",
    "first_seen": "2026-12-01",
    "source": "ats"
   },
@@ -128911,21 +129669,6 @@
    "source": "ats"
   },
   {
-   "id": "teledyne-flir::Contractor - Order Entry Service Representative::91ececa6",
-   "opening_id": "teledyne-flir::Contractor - Order Entry Service Representative",
-   "company": "Teledyne FLIR",
-   "company_id": "teledyne-flir",
-   "title": "Contractor - Order Entry Service Representative",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": true,
-   "location": "US - Chestnut Ridge, NY",
-   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---Chestnut-Ridge-NY/Order-Entry-Service-Representative_REQ38265",
-   "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
    "id": "teledyne-flir::Contracts Administrator::84678223",
    "opening_id": "teledyne-flir::Contracts Administrator",
    "company": "Teledyne FLIR",
@@ -129151,7 +129894,7 @@
    "source": "ats"
   },
   {
-   "id": "teledyne-flir::E Commerce Specialist::c8345770",
+   "id": "teledyne-flir::E Commerce Specialist::e1de70ec",
    "opening_id": "teledyne-flir::E Commerce Specialist",
    "company": "Teledyne FLIR",
    "company_id": "teledyne-flir",
@@ -129159,8 +129902,8 @@
    "family": "other",
    "quota_carrying": false,
    "seniority": "mid",
-   "is_us": true,
-   "location": "US - Lincoln, NE",
+   "is_us": null,
+   "location": "2 Locations",
    "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---Lincoln-NE/E-Commerce-Specialist_REQ38235",
    "first_seen": "2026-12-09",
    "source": "ats"
@@ -130171,21 +130914,6 @@
    "source": "ats"
   },
   {
-   "id": "teledyne-flir::Senior Customer Service Executive::6a414915",
-   "opening_id": "teledyne-flir::Senior Customer Service Executive",
-   "company": "Teledyne FLIR",
-   "company_id": "teledyne-flir",
-   "title": "Senior Customer Service Executive",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": false,
-   "location": "UK - Chelmsford (TDY)",
-   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/UK---Chelmsford-TDY/Senior-Customer-Service-Executive_REQ36752-1",
-   "first_seen": "2026-11-15",
-   "source": "ats"
-  },
-  {
    "id": "teledyne-flir::Senior IT Support Engineer::cfb37375",
    "opening_id": "teledyne-flir::Senior IT Support Engineer",
    "company": "Teledyne FLIR",
@@ -130393,6 +131121,21 @@
    "location": "US - Marion, MA",
    "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---Marion-MA/Shipping-Specialist_REQ37836-1",
    "first_seen": "2026-12-01",
+   "source": "ats"
+  },
+  {
+   "id": "teledyne-flir::Shipping/Receiving Clerk::400943db",
+   "opening_id": "teledyne-flir::Shipping/Receiving Clerk",
+   "company": "Teledyne FLIR",
+   "company_id": "teledyne-flir",
+   "title": "Shipping/Receiving Clerk",
+   "family": "ga",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "US - San Diego, CA",
+   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---San-Diego-CA/Shipping-Receiving-Clerk_REQ38636-3",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -131071,6 +131814,36 @@
    "source": "ats"
   },
   {
+   "id": "thales::Business Group Lead - Radio Products::dbdb1aa5",
+   "opening_id": "thales::Business Group Lead - Radio Products",
+   "company": "Thales",
+   "company_id": "thales",
+   "title": "Business Group Lead - Radio Products",
+   "family": "other",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "Tubize",
+   "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Tubize/Business-Group-Lead---Radio-Products_R0349276",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
+   "id": "thales::Business Group Leader - Platform and System Integration::6bfb4708",
+   "opening_id": "thales::Business Group Leader - Platform and System Integration",
+   "company": "Thales",
+   "company_id": "thales",
+   "title": "Business Group Leader - Platform and System Integration",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "Tubize",
+   "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Tubize/Business-Group-Leader---Platform-and-System-Integration_R0349271",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "thales::Business Intelligence Specialist::ea4d2e51",
    "opening_id": "thales::Business Intelligence Specialist",
    "company": "Thales",
@@ -131083,21 +131856,6 @@
    "location": "Hengelo",
    "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Hengelo/BI-Specialist_R0327318",
    "first_seen": "2026-12-11",
-   "source": "ats"
-  },
-  {
-   "id": "thales::Business Owner CBRN (Open also to Protected Categories, Law 68/99)::84667d68",
-   "opening_id": "thales::Business Owner CBRN (Open also to Protected Categories, Law 68/99)",
-   "company": "Thales",
-   "company_id": "thales",
-   "title": "Business Owner CBRN (Open also to Protected Categories, Law 68/99)",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": false,
-   "location": "Roma",
-   "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Roma/Business-Owner-CBRN--Open-also-to-Protected-Categories--Law-68-99-_R0346727-1",
-   "first_seen": "2026-10-31",
    "source": "ats"
   },
   {
@@ -131521,6 +132279,36 @@
    "source": "ats"
   },
   {
+   "id": "thales::Customer Support Representative::097e087f",
+   "opening_id": "thales::Customer Support Representative",
+   "company": "Thales",
+   "company_id": "thales",
+   "title": "Customer Support Representative",
+   "family": "cs",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Orlando",
+   "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Orlando/Customer-Support-Representative_R0331598-2",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
+   "id": "thales::Customs & Supplier Data Specialist (French)::20214509",
+   "opening_id": "thales::Customs & Supplier Data Specialist (French)",
+   "company": "Thales",
+   "company_id": "thales",
+   "title": "Customs & Supplier Data Specialist (French)",
+   "family": "other",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "Pa\u00e7o de Arcos - Q45",
+   "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Pao-de-Arcos---Q45/Supplier-Risk-Management-Assistant--French-_R0349751",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "thales::Customs & Trade Compliance Analyst::a7686259",
    "opening_id": "thales::Customs & Trade Compliance Analyst",
    "company": "Thales",
@@ -131938,21 +132726,6 @@
    "location": "Vancouver - Burrard St",
    "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Vancouver---Burrard-St/Field-Service-Specialist_R0335648-1",
    "first_seen": "2026-09-27",
-   "source": "ats"
-  },
-  {
-   "id": "thales::Field Support Technician::31df776e",
-   "opening_id": "thales::Field Support Technician",
-   "company": "Thales",
-   "company_id": "thales",
-   "title": "Field Support Technician",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Virginia Beach",
-   "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Virginia-Beach/Field-Support-Technician_R0338760-1",
-   "first_seen": "2026-10-09",
    "source": "ats"
   },
   {
@@ -134506,21 +135279,6 @@
    "source": "ats"
   },
   {
-   "id": "thales::Senior Software Engineer (Java)::c5f164b2",
-   "opening_id": "thales::Senior Software Engineer (Java)",
-   "company": "Thales",
-   "company_id": "thales",
-   "title": "Senior Software Engineer (Java)",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "Pa\u00e7o de Arcos - Q45",
-   "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Pao-de-Arcos---Q45/Senior-Software-Engineer--Java-_R0346729",
-   "first_seen": "2026-11-05",
-   "source": "ats"
-  },
-  {
    "id": "thales::Senior System Integration Engineer::43265afc",
    "opening_id": "thales::Senior System Integration Engineer",
    "company": "Thales",
@@ -134656,21 +135414,6 @@
    "source": "ats"
   },
   {
-   "id": "thales::Service Desk Technician::98850f3f",
-   "opening_id": "thales::Service Desk Technician",
-   "company": "Thales",
-   "company_id": "thales",
-   "title": "Service Desk Technician",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": false,
-   "location": "Montreal",
-   "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Montreal/Service-Desk-Technician_R0347828-2",
-   "first_seen": "2026-12-11",
-   "source": "ats"
-  },
-  {
    "id": "thales::Service delivery manager::f3246af9",
    "opening_id": "thales::Service delivery manager",
    "company": "Thales",
@@ -134683,21 +135426,6 @@
    "location": "Singapore",
    "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Singapore/Service-delivery-manager_R0337530",
    "first_seen": "2026-09-27",
-   "source": "ats"
-  },
-  {
-   "id": "thales::Ship Maintenance Lead::33b3e6eb",
-   "opening_id": "thales::Ship Maintenance Lead",
-   "company": "Thales",
-   "company_id": "thales",
-   "title": "Ship Maintenance Lead",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "Halifax - Wilkinson",
-   "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Halifax---Wilkinson/Ship-Maintenance-Lead_R0346620-1",
-   "first_seen": "2026-11-14",
    "source": "ats"
   },
   {
@@ -136156,6 +136884,21 @@
    "source": "ats"
   },
   {
+   "id": "thomson-reuters::Account Executive, Firm Sales::21388e65",
+   "opening_id": "thomson-reuters::Account Executive, Firm Sales",
+   "company": "Thomson Reuters",
+   "company_id": "thomson-reuters",
+   "title": "Account Executive, Firm Sales",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/United-States-of-America-Eagan-Minnesota/Account-Executive--Firm-Sales_JREQ206407",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "thomson-reuters::Account Executive, Risk/Fraud::375fb28d",
    "opening_id": "thomson-reuters::Account Executive, Risk/Fraud",
    "company": "Thomson Reuters",
@@ -136183,21 +136926,6 @@
    "location": "",
    "url": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/United-Kingdom-London/Associate-Account-Executive--AAE-_JREQ205649",
    "first_seen": "2026-12-04",
-   "source": "ats"
-  },
-  {
-   "id": "thomson-reuters::Associate Sales Executive::6c450a69",
-   "opening_id": "thomson-reuters::Associate Sales Executive",
-   "company": "Thomson Reuters",
-   "company_id": "thomson-reuters",
-   "title": "Associate Sales Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "junior",
-   "is_us": null,
-   "location": "",
-   "url": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/Argentina-Buenos-Aires/Associate-Sales-Executive--Legal-_JREQ205000",
-   "first_seen": "2026-12-11",
    "source": "ats"
   },
   {
@@ -136288,21 +137016,6 @@
    "location": "",
    "url": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/United-Kingdom-London/Partnership-Sales-Manager_JREQ204740-1",
    "first_seen": "2026-11-30",
-   "source": "ats"
-  },
-  {
-   "id": "thomson-reuters::Regional Sales Manager - SLF::c48462cc",
-   "opening_id": "thomson-reuters::Regional Sales Manager - SLF",
-   "company": "Thomson Reuters",
-   "company_id": "thomson-reuters",
-   "title": "Regional Sales Manager - SLF",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/United-States-of-America-Frisco-Texas/Regional-Sales-Manager---SLF_JREQ206197",
-   "first_seen": "2026-12-04",
    "source": "ats"
   },
   {
@@ -136993,21 +137706,6 @@
    "location": "PH - Manila",
    "url": "https://tricentis.wd1.myworkdayjobs.com/en-US/Tricentis_Careers/job/PH---Manila/Customer-Value-Consultant_JR106010",
    "first_seen": "2026-11-10",
-   "source": "ats"
-  },
-  {
-   "id": "tricentis::Director Security Governance, Risk and Compliance::2cb35e5a",
-   "opening_id": "tricentis::Director Security Governance, Risk and Compliance",
-   "company": "Tricentis",
-   "company_id": "tricentis",
-   "title": "Director Security Governance, Risk and Compliance",
-   "family": "ga",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "2 Locations",
-   "url": "https://tricentis.wd1.myworkdayjobs.com/en-US/Tricentis_Careers/job/Austin-Texas/Director--Security-Governance--Risk-and-Compliance_JR105901",
-   "first_seen": "2026-12-04",
    "source": "ats"
   },
   {
@@ -137818,36 +138516,6 @@
    "location": "Washington D.C.",
    "url": "https://jobs.ashbyhq.com/trm-labs/3c4ca467-1f38-4dae-870c-3afdae2336a7",
    "first_seen": "2026-12-05",
-   "source": "ats"
-  },
-  {
-   "id": "trm-labs::Business Recruiter - International Sales (UK/EMEA)::7a91c19a",
-   "opening_id": "trm-labs::Business Recruiter - International Sales (UK/EMEA)",
-   "company": "TRM Labs",
-   "company_id": "trm-labs",
-   "title": "Business Recruiter - International Sales (UK/EMEA)",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": false,
-   "location": "London, United Kingdom",
-   "url": "https://jobs.ashbyhq.com/trm-labs/b6994b6a-0b46-4311-b0f6-3b71d9b5ded9",
-   "first_seen": "2026-11-05",
-   "source": "ats"
-  },
-  {
-   "id": "trm-labs::Business Recruiter - Sales (United States)::0aa6abd3",
-   "opening_id": "trm-labs::Business Recruiter - Sales (United States)",
-   "company": "TRM Labs",
-   "company_id": "trm-labs",
-   "title": "Business Recruiter - Sales (United States)",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "United States",
-   "url": "https://jobs.ashbyhq.com/trm-labs/05e0bd56-3b47-41b8-85fe-b883c1b62d2d",
-   "first_seen": "2026-11-05",
    "source": "ats"
   },
   {
@@ -138883,36 +139551,6 @@
    "location": "North America",
    "url": "https://jobs.ashbyhq.com/trm-labs/051d74a6-983e-4cec-81f6-840f6d057de1",
    "first_seen": "2026-10-09",
-   "source": "ats"
-  },
-  {
-   "id": "trm-labs::Technical Recruiter - Product (United States)::b799ca17",
-   "opening_id": "trm-labs::Technical Recruiter - Product (United States)",
-   "company": "TRM Labs",
-   "company_id": "trm-labs",
-   "title": "Technical Recruiter - Product (United States)",
-   "family": "ga",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "United States",
-   "url": "https://jobs.ashbyhq.com/trm-labs/d3621ca9-cf02-43dc-8695-2a71c3a089ee",
-   "first_seen": "2026-11-05",
-   "source": "ats"
-  },
-  {
-   "id": "trm-labs::Technical Recruiter \u2013 Security::ed6b592d",
-   "opening_id": "trm-labs::Technical Recruiter \u2013 Security",
-   "company": "TRM Labs",
-   "company_id": "trm-labs",
-   "title": "Technical Recruiter \u2013 Security",
-   "family": "ga",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "United States",
-   "url": "https://jobs.ashbyhq.com/trm-labs/45166a6e-6337-4132-9429-930cde7fd499",
-   "first_seen": "2026-11-14",
    "source": "ats"
   },
   {
@@ -142456,6 +143094,21 @@
    "source": "ats"
   },
   {
+   "id": "upkeep::Sales Development Representative::9128e043",
+   "opening_id": "upkeep::Sales Development Representative",
+   "company": "UpKeep",
+   "company_id": "upkeep",
+   "title": "Sales Development Representative",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "junior",
+   "is_us": true,
+   "location": "Los Angeles / Hybrid",
+   "url": "https://job-boards.greenhouse.io/upkeep/jobs/5506695008",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "upkeep::Solutions Engineer::45f5e9ff",
    "opening_id": "upkeep::Solutions Engineer",
    "company": "UpKeep",
@@ -143356,21 +144009,6 @@
    "source": "ats"
   },
   {
-   "id": "valmont-industries::Director, Enterprise Cybersecurity::9088a345",
-   "opening_id": "valmont-industries::Director, Enterprise Cybersecurity",
-   "company": "Valmont Industries",
-   "company_id": "valmont-industries",
-   "title": "Director, Enterprise Cybersecurity",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "2 Locations",
-   "url": "https://valmont.wd1.myworkdayjobs.com/en-US/ValmontCareers/job/Omaha-NE---Valmont-Plaza/Director--Enterprise-Cybersecurity_R28923",
-   "first_seen": "2026-12-04",
-   "source": "ats"
-  },
-  {
    "id": "valmont-industries::Director, Global SIOP::0d40f192",
    "opening_id": "valmont-industries::Director, Global SIOP",
    "company": "Valmont Industries",
@@ -143623,6 +144261,21 @@
    "location": "7 Locations",
    "url": "https://valmont.wd1.myworkdayjobs.com/en-US/ValmontCareers/job/Valley-NE---Main-Campus/OEE-Coach-Leader_R29696",
    "first_seen": "2026-12-11",
+   "source": "ats"
+  },
+  {
+   "id": "valmont-industries::Operations Manager::8e0d9f64",
+   "opening_id": "valmont-industries::Operations Manager",
+   "company": "Valmont Industries",
+   "company_id": "valmont-industries",
+   "title": "Operations Manager",
+   "family": "ops",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "Valley Irrigation",
+   "url": "https://valmont.wd1.myworkdayjobs.com/en-US/ValmontCareers/job/Valley-Irrigation/Operations-Manager_R29627",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -144241,21 +144894,6 @@
    "source": "ats"
   },
   {
-   "id": "vanderlande::Internship: Design and Analysis of Timber Structures for Industrial Platforms::9fec7954",
-   "opening_id": "vanderlande::Internship: Design and Analysis of Timber Structures for Industrial Platforms",
-   "company": "Vanderlande",
-   "company_id": "vanderlande",
-   "title": "Internship: Design and Analysis of Timber Structures for Industrial Platforms",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "Veghel",
-   "url": "https://vanderlande.wd3.myworkdayjobs.com/en-US/careers/job/Veghel/Internship--Design-and-Analysis-of-Timber-Structures-for-Industrial-Platforms_JR38295",
-   "first_seen": "2026-12-04",
-   "source": "ats"
-  },
-  {
    "id": "vanderlande::Internship: Integrated financial & sustainability analytics::6143a632",
    "opening_id": "vanderlande::Internship: Integrated financial & sustainability analytics",
    "company": "Vanderlande",
@@ -144433,6 +145071,21 @@
    "location": "Birmingham",
    "url": "https://vanderlande.wd3.myworkdayjobs.com/en-US/careers/job/Birmingham/Sales-Engineer_JR37838-7",
    "first_seen": "2026-12-04",
+   "source": "ats"
+  },
+  {
+   "id": "vanderlande::Sales Engineer - Brownfield Solutions (RMR)::6e09e34f",
+   "opening_id": "vanderlande::Sales Engineer - Brownfield Solutions (RMR)",
+   "company": "Vanderlande",
+   "company_id": "vanderlande",
+   "title": "Sales Engineer - Brownfield Solutions (RMR)",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Marietta, GA USA",
+   "url": "https://vanderlande.wd3.myworkdayjobs.com/en-US/careers/job/Marietta-GA-USA/Sales-Engineer---Brownfield-Solutions--RMR-_JR38990-1",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -149791,6 +150444,21 @@
    "source": "ats"
   },
   {
+   "id": "vertigis::Aff\u00e4rsdriven s\u00e4ljare::c419d323",
+   "opening_id": "vertigis::Aff\u00e4rsdriven s\u00e4ljare",
+   "company": "VertiGIS",
+   "company_id": "vertigis",
+   "title": "Aff\u00e4rsdriven s\u00e4ljare",
+   "family": "other",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "Staffanstorp, Sk\u00e5ne l\u00e4n, Schweden",
+   "url": "https://vertigis.recruitee.com/o/affarsdriven-saljare",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "vertigis::Cloud Engineer (m/w/x) \u2013 Cloud-Betrieb von SaaS-L\u00f6sungen::873a2a36",
    "opening_id": "vertigis::Cloud Engineer (m/w/x) \u2013 Cloud-Betrieb von SaaS-L\u00f6sungen",
    "company": "VertiGIS",
@@ -151036,6 +151704,21 @@
    "source": "ats"
   },
   {
+   "id": "workday::(Sr.) Account Executive - Existing Clients - Switzerland::35fdff45",
+   "opening_id": "workday::(Sr.) Account Executive - Existing Clients - Switzerland",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "(Sr.) Account Executive - Existing Clients - Switzerland",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "2 Locations",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Switzerland-Zurich/Job-Posting-Title--Sr--Account-Executive-Medium-Enterprise---Existing-Clients---Switzerland_JR-0111653",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "workday::(Sr.) Account Executive Medium Enterprise - Existing Clients - Germany::a42a0446",
    "opening_id": "workday::(Sr.) Account Executive Medium Enterprise - Existing Clients - Germany",
    "company": "Workday",
@@ -151048,21 +151731,6 @@
    "location": "3 Locations",
    "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Germany-Munich/XMLNAME--Sr--Account-Executive-Medium-Enterprise---Existing-Clients---Germany_JR-0111143",
    "first_seen": "2026-10-30",
-   "source": "ats"
-  },
-  {
-   "id": "workday::(Sr.) Account Executive Medium Enterprise - Existing Clients - Switzerland::35fdff45",
-   "opening_id": "workday::(Sr.) Account Executive Medium Enterprise - Existing Clients - Switzerland",
-   "company": "Workday",
-   "company_id": "workday",
-   "title": "(Sr.) Account Executive Medium Enterprise - Existing Clients - Switzerland",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "is_us": false,
-   "location": "2 Locations",
-   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Switzerland-Zurich/Job-Posting-Title--Sr--Account-Executive-Medium-Enterprise---Existing-Clients---Switzerland_JR-0111653",
-   "first_seen": "2026-11-17",
    "source": "ats"
   },
   {
@@ -151381,6 +152049,21 @@
    "source": "ats"
   },
   {
+   "id": "workday::Associate General Counsel::94530192",
+   "opening_id": "workday::Associate General Counsel",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Associate General Counsel",
+   "family": "ga",
+   "quota_carrying": false,
+   "seniority": "junior",
+   "is_us": null,
+   "location": "8 Locations",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-AZ-Scottsdale/Associate-General-Counsel_JR-0109272",
+   "first_seen": "2026-10-05",
+   "source": "ats"
+  },
+  {
    "id": "workday::Business Development Representative - Hong Kong::647a8731",
    "opening_id": "workday::Business Development Representative - Hong Kong",
    "company": "Workday",
@@ -151438,6 +152121,21 @@
    "location": "2 Locations",
    "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-NY-New-York-City/Sana-Learn-Customer-Success-Manager_JR-0108353",
    "first_seen": "2026-10-13",
+   "source": "ats"
+  },
+  {
+   "id": "workday::Director, Product Marketing, Data Platform::fec37dec",
+   "opening_id": "workday::Director, Product Marketing, Data Platform",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Director, Product Marketing, Data Platform",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "USA, CA, Pleasanton",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Director--Product-Marketing--Data-Platform_JR-0112077",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -151876,6 +152574,21 @@
    "source": "ats"
   },
   {
+   "id": "workday::Large Enterprise | Customer Base | Account Executive | TM & PS::117a2e3e",
+   "opening_id": "workday::Large Enterprise | Customer Base | Account Executive | TM & PS",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Large Enterprise | Customer Base | Account Executive | TM & PS",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "3 Locations",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Large-Enterprise---Customer-Base---Account-Executive---TM---PS_JR-0112357",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "workday::Machine Learning Engineer::16ee0f1c",
    "opening_id": "workday::Machine Learning Engineer",
    "company": "Workday",
@@ -152041,6 +152754,36 @@
    "source": "ats"
   },
   {
+   "id": "workday::Medium Enterprise | Account Executive | FSI::dc5d02e3",
+   "opening_id": "workday::Medium Enterprise | Account Executive | FSI",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Medium Enterprise | Account Executive | FSI",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "5 Locations",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-WA-Seattle/Medium-Enterprise---Account-Executive---FSI_JR-0112212",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
+   "id": "workday::Partner Development Manager \u2013 DACH::92a6f5bb",
+   "opening_id": "workday::Partner Development Manager \u2013 DACH",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Partner Development Manager \u2013 DACH",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "2 Locations",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Germany-Munich/Partner-Development-Manager---DACH_JR-0112383",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "workday::Principal & Senior Forward Deployed Engineer (FDE), Software Development::d2a5f480",
    "opening_id": "workday::Principal & Senior Forward Deployed Engineer (FDE), Software Development",
    "company": "Workday",
@@ -152083,6 +152826,21 @@
    "location": "2 Locations",
    "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Principal-Forward-Deployed-Engineer_JR-0111467-1",
    "first_seen": "2026-11-07",
+   "source": "ats"
+  },
+  {
+   "id": "workday::Principal Forward Deployed Engineer - Data Cloud::cd1045df",
+   "opening_id": "workday::Principal Forward Deployed Engineer - Data Cloud",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Principal Forward Deployed Engineer - Data Cloud",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "USA, CA, Pleasanton",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Principal-Forward-Deployed-Engineer_JR-0111334",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -152206,6 +152964,21 @@
    "source": "ats"
   },
   {
+   "id": "workday::Principal, Software Development Engineer::84a8f1be",
+   "opening_id": "workday::Principal, Software Development Engineer",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Principal, Software Development Engineer",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "USA, CA, Pleasanton",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Principal--Software-Development-Engineer_JR-0111943",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "workday::Principal, Workday Finance Technical Architect::a5cb8e29",
    "opening_id": "workday::Principal, Workday Finance Technical Architect",
    "company": "Workday",
@@ -152281,6 +153054,21 @@
    "source": "ats"
   },
   {
+   "id": "workday::Product Marketing Manager, Data Platform::7bfbcf95",
+   "opening_id": "workday::Product Marketing Manager, Data Platform",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Product Marketing Manager, Data Platform",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "USA, CA, Pleasanton",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Product-Marketing-Manager--Data-Platform_JR-0112083",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "workday::Product Specialist::a2558842",
    "opening_id": "workday::Product Specialist",
    "company": "Workday",
@@ -152311,6 +153099,21 @@
    "source": "ats"
   },
   {
+   "id": "workday::Regional Sales Director, Medium Enterprise - FSI::8cc9bd7e",
+   "opening_id": "workday::Regional Sales Director, Medium Enterprise - FSI",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Regional Sales Director, Medium Enterprise - FSI",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "USA, IL, Chicago",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-IL-Chicago/Regional-Sales-Director--Medium-Enterprise---FSI_JR-0112460",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "workday::Regional Sales Director, Medium Enterprise Customer Base - FSI::dcb13c3f",
    "opening_id": "workday::Regional Sales Director, Medium Enterprise Customer Base - FSI",
    "company": "Workday",
@@ -152323,6 +153126,21 @@
    "location": "2 Locations",
    "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-IL-Chicago/Regional-Sales-Director--FSI_JR-0111140",
    "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "workday::Regional Sales Director, Platform::b0ee8d0c",
+   "opening_id": "workday::Regional Sales Director, Platform",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Regional Sales Director, Platform",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "13 Locations",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Regional-Sales-Director--Platform---Healthcare_JR-0111010",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -152446,6 +153264,21 @@
    "source": "ats"
   },
   {
+   "id": "workday::Senior Credit & Revenue Operations Analyst::c1d6671b",
+   "opening_id": "workday::Senior Credit & Revenue Operations Analyst",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Senior Credit & Revenue Operations Analyst",
+   "family": "ops",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "Ireland, Dublin",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Ireland-Dublin/Senior-Credit---Revenue-Operations-Analyst_JR-0111917",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "workday::Senior Customer Success Manager::2fb5bddd",
    "opening_id": "workday::Senior Customer Success Manager",
    "company": "Workday",
@@ -152551,18 +153384,18 @@
    "source": "ats"
   },
   {
-   "id": "workday::Senior Forward Deployed Engineer (FDE)::f5f14218",
-   "opening_id": "workday::Senior Forward Deployed Engineer (FDE)",
+   "id": "workday::Senior Forward Deployed Engineer (FDE) - Data Cloud::f5f14218",
+   "opening_id": "workday::Senior Forward Deployed Engineer (FDE) - Data Cloud",
    "company": "Workday",
    "company_id": "workday",
-   "title": "Senior Forward Deployed Engineer (FDE)",
+   "title": "Senior Forward Deployed Engineer (FDE) - Data Cloud",
    "family": "engineering",
    "quota_carrying": false,
    "seniority": "senior",
    "is_us": true,
    "location": "USA, CA, Pleasanton",
    "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Senior-Forward-Deployed-Engineer--FDE----Developer-Platform_JR-0111490",
-   "first_seen": "2026-11-07",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -152686,6 +153519,21 @@
    "source": "ats"
   },
   {
+   "id": "workday::Senior Partner Account Manager::244868be",
+   "opening_id": "workday::Senior Partner Account Manager",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Senior Partner Account Manager",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "2 Locations",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-TX-Austin/Senior-Partner-Account-Manager_JR-0112512",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "workday::Senior Partner Sales::8215bc4f",
    "opening_id": "workday::Senior Partner Sales",
    "company": "Workday",
@@ -152698,6 +153546,21 @@
    "location": "19 Locations",
    "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-IL-Chicago/Senior-Partner-Sales_JR-0111146",
    "first_seen": "2026-11-25",
+   "source": "ats"
+  },
+  {
+   "id": "workday::Senior Partner Sales Executive::46708bef",
+   "opening_id": "workday::Senior Partner Sales Executive",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Senior Partner Sales Executive",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "Switzerland, Zurich",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Switzerland-Zurich/Senior-Partner-Sales-Executive_JR-0112380",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -152761,21 +153624,6 @@
    "source": "ats"
   },
   {
-   "id": "workday::Senior Product Marketing Manager, Platform GTM::20a64714",
-   "opening_id": "workday::Senior Product Marketing Manager, Platform GTM",
-   "company": "Workday",
-   "company_id": "workday",
-   "title": "Senior Product Marketing Manager, Platform GTM",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "2 Locations",
-   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CO-Boulder/Senior-Product-Marketing-Manager--Platform-GTM_JR-0109782",
-   "first_seen": "2026-09-19",
-   "source": "ats"
-  },
-  {
    "id": "workday::Senior Project Manager, WSP Delivery::2a8b8f5f",
    "opening_id": "workday::Senior Project Manager, WSP Delivery",
    "company": "Workday",
@@ -152791,7 +153639,7 @@
    "source": "ats"
   },
   {
-   "id": "workday::Senior Revenue Analyst::6807232b",
+   "id": "workday::Senior Revenue Analyst::fb7473ad",
    "opening_id": "workday::Senior Revenue Analyst",
    "company": "Workday",
    "company_id": "workday",
@@ -152799,8 +153647,8 @@
    "family": "gtm",
    "quota_carrying": false,
    "seniority": "senior",
-   "is_us": true,
-   "location": "USA, UT, Salt Lake City",
+   "is_us": null,
+   "location": "2 Locations",
    "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-UT-Salt-Lake-City/Senior-Revenue-Analyst_JR-0111672-1",
    "first_seen": "2026-12-01",
    "source": "ats"
@@ -152818,6 +153666,21 @@
    "location": "Norway, Oslo",
    "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Norway-Oslo/Senior-Strategic-Account-Executive---Enterprise-AI--ERP---HCM_JR-0111805-1",
    "first_seen": "2026-11-26",
+   "source": "ats"
+  },
+  {
+   "id": "workday::Senior Technical Account Manager::29ec8236",
+   "opening_id": "workday::Senior Technical Account Manager",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Senior Technical Account Manager",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "Costa Rica",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Costa-Rica/Senior-Technical-Account-Manager_JR-0111680",
+   "first_seen": "2026-11-19",
    "source": "ats"
   },
   {
@@ -153046,6 +153909,36 @@
    "source": "ats"
   },
   {
+   "id": "workday::Sr Manager, Software Development Engineering::25479761",
+   "opening_id": "workday::Sr Manager, Software Development Engineering",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Sr Manager, Software Development Engineering",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "Ireland, Dublin",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Ireland-Dublin/Sr-Manager--Software-Development-Engineering_JR-0111354-1",
+   "first_seen": "2026-11-11",
+   "source": "ats"
+  },
+  {
+   "id": "workday::Sr Manager, Software Development Engineering (DevOps) - Evisort::7661b8f5",
+   "opening_id": "workday::Sr Manager, Software Development Engineering (DevOps) - Evisort",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Sr Manager, Software Development Engineering (DevOps) - Evisort",
+   "family": "engineering",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "2 Locations",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-GA-Atlanta/Sr-Manager--Software-Development-Engineering--DevOps----Evisort_JR-0112033",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "workday::Sr Partner Manager::d4b6a477",
    "opening_id": "workday::Sr Partner Manager",
    "company": "Workday",
@@ -153073,6 +153966,21 @@
    "location": "Singapore",
    "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Singapore/Sr-Partner-Manager--Regional-System-Integrators_JR-0112013",
    "first_seen": "2026-12-04",
+   "source": "ats"
+  },
+  {
+   "id": "workday::Sr Platform Product Marketing Manager::239b3753",
+   "opening_id": "workday::Sr Platform Product Marketing Manager",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Sr Platform Product Marketing Manager",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "3 Locations",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CO-Boulder/Platform-Product-Marketing-Manager_JR-0109687",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -153811,21 +154719,6 @@
    "source": "ats"
   },
   {
-   "id": "workiva::Senior Product Marketing Manager- GRC::7fe4c730",
-   "opening_id": "workiva::Senior Product Marketing Manager- GRC",
-   "company": "Workiva",
-   "company_id": "workiva",
-   "title": "Senior Product Marketing Manager- GRC",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "USA - Remote",
-   "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/USA---Remote/Senior-Product-Marketing-Manager--GRC_R12778",
-   "first_seen": "2026-11-13",
-   "source": "ats"
-  },
-  {
    "id": "workiva::Senior Sales Manager - GRC APAC::29d70b85",
    "opening_id": "workiva::Senior Sales Manager - GRC APAC",
    "company": "Workiva",
@@ -154561,6 +155454,21 @@
    "source": "ats"
   },
   {
+   "id": "xylem::Aftermarket Account Specialist::927a870f",
+   "opening_id": "xylem::Aftermarket Account Specialist",
+   "company": "Xylem",
+   "company_id": "xylem",
+   "title": "Aftermarket Account Specialist",
+   "family": "other",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Morrisville, North Carolina (Office)",
+   "url": "https://xylem.wd5.myworkdayjobs.com/en-US/xylem-careers/job/Morrisville-North-Carolina-Office/Aftermarket-Account-Specialist_R52004-1",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "xylem::Aftermarket Sales Account Specialist::34b16658",
    "opening_id": "xylem::Aftermarket Sales Account Specialist",
    "company": "Xylem",
@@ -155281,6 +156189,21 @@
    "source": "ats"
   },
   {
+   "id": "xylem::Flygt Industrial Sales Representative::68bf7cdb",
+   "opening_id": "xylem::Flygt Industrial Sales Representative",
+   "company": "Xylem",
+   "company_id": "xylem",
+   "title": "Flygt Industrial Sales Representative",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Mokena, Illinois",
+   "url": "https://xylem.wd5.myworkdayjobs.com/en-US/xylem-careers/job/Mokena-Illinois/Flygt-Industrial-Sales-Representative_R51810",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "xylem::GET / PGET - Power Electronics Engineer::88dcc98b",
    "opening_id": "xylem::GET / PGET - Power Electronics Engineer",
    "company": "Xylem",
@@ -155428,21 +156351,6 @@
    "location": "2 Locations",
    "url": "https://xylem.wd5.myworkdayjobs.com/en-US/xylem-careers/job/Nottingham/Key-Accounts-Manager_R51090",
    "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
-   "id": "xylem::Key Accounts Manager \u2013 Mining::b1501dea",
-   "opening_id": "xylem::Key Accounts Manager \u2013 Mining",
-   "company": "Xylem",
-   "company_id": "xylem",
-   "title": "Key Accounts Manager \u2013 Mining",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "5 Locations",
-   "url": "https://xylem.wd5.myworkdayjobs.com/en-US/xylem-careers/job/Salt-Lake-City-Utah/Key-Accounts-Manager---Mining_R51448",
-   "first_seen": "2026-10-28",
    "source": "ats"
   },
   {
@@ -156016,6 +156924,21 @@
    "source": "ats"
   },
   {
+   "id": "xylem::Sales Support & Channel Admin Specialist - AW NSEA::3f52a16d",
+   "opening_id": "xylem::Sales Support & Channel Admin Specialist - AW NSEA",
+   "company": "Xylem",
+   "company_id": "xylem",
+   "title": "Sales Support & Channel Admin Specialist - AW NSEA",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "Singapore ICON",
+   "url": "https://xylem.wd5.myworkdayjobs.com/en-US/xylem-careers/job/Singapore-ICON/Sales-Support---Channel-Admin-Specialist---AW-NSEA_R51899",
+   "first_seen": "2026-12-12",
+   "source": "ats"
+  },
+  {
    "id": "xylem::Senior Accounting Manager::1be3139e",
    "opening_id": "xylem::Senior Accounting Manager",
    "company": "Xylem",
@@ -156238,21 +157161,6 @@
    "location": "Bangalore",
    "url": "https://xylem.wd5.myworkdayjobs.com/en-US/xylem-careers/job/Bangalore/Senior-Manager---SAP-S-4HANA-Data-Conversion---Migration--Non-SAP-to-SAP-_R51128",
    "first_seen": "2026-11-10",
-   "source": "ats"
-  },
-  {
-   "id": "xylem::Senior Manager, Product Portfolio & Lifecycle Management,::284fcdee",
-   "opening_id": "xylem::Senior Manager, Product Portfolio & Lifecycle Management,",
-   "company": "Xylem",
-   "company_id": "xylem",
-   "title": "Senior Manager, Product Portfolio & Lifecycle Management,",
-   "family": "product",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Charlotte, North Carolina",
-   "url": "https://xylem.wd5.myworkdayjobs.com/en-US/xylem-careers/job/Charlotte-North-Carolina/Sr-Product-Lifecycle-Excellence-Manager_R51021",
-   "first_seen": "2026-10-23",
    "source": "ats"
   },
   {
@@ -157201,21 +158109,6 @@
    "source": "ats"
   },
   {
-   "id": "zoll-medical::Account Coordinator-- Part Time 5-9pm ET, M-F-- Remote::53816c5f",
-   "opening_id": "zoll-medical::Account Coordinator-- Part Time 5-9pm ET, M-F-- Remote",
-   "company": "ZOLL Medical",
-   "company_id": "zoll-medical",
-   "title": "Account Coordinator-- Part Time 5-9pm ET, M-F-- Remote",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "9 Locations",
-   "url": "https://zoll.wd5.myworkdayjobs.com/en-US/ZOLLMedicalCorp/job/US-PA-Pittsburgh-Anchor/Account-Coordinator---Part-Time-5-9pm-ET--M-F---Remote_R20950",
-   "first_seen": "2026-12-08",
-   "source": "ats"
-  },
-  {
    "id": "zoll-medical::Account Manager Medizintechnik (m/w/d) \u2013 Respiratory Care | Baden-W\u00fcrttemberg::5307023d",
    "opening_id": "zoll-medical::Account Manager Medizintechnik (m/w/d) \u2013 Respiratory Care | Baden-W\u00fcrttemberg",
    "company": "ZOLL Medical",
@@ -157648,6 +158541,21 @@
    "location": "2 Locations",
    "url": "https://zoll.wd5.myworkdayjobs.com/en-US/ZOLLMedicalCorp/job/Minnetonka-MN/Senior-Manager--Clinical-Operations_R19534",
    "first_seen": "2026-10-15",
+   "source": "ats"
+  },
+  {
+   "id": "zoll-medical::Director, Corporate Events::e4abc8e5",
+   "opening_id": "zoll-medical::Director, Corporate Events",
+   "company": "ZOLL Medical",
+   "company_id": "zoll-medical",
+   "title": "Director, Corporate Events",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "Chelmsford, MA",
+   "url": "https://zoll.wd5.myworkdayjobs.com/en-US/ZOLLMedicalCorp/job/Chelmsford-MA/Director--Corporate-Events_R21038",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -160246,21 +161154,6 @@
    "source": "ats"
   },
   {
-   "id": "zscaler::Senior Enterprise Platforms & AI Systems Engineer::23e2706c",
-   "opening_id": "zscaler::Senior Enterprise Platforms & AI Systems Engineer",
-   "company": "Zscaler",
-   "company_id": "zscaler",
-   "title": "Senior Enterprise Platforms & AI Systems Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Denver, Colorado, USA; Santa Clara, California, USA",
-   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5167475007",
-   "first_seen": "2026-11-20",
-   "source": "ats"
-  },
-  {
    "id": "zscaler::Senior Executive Assistant (Administration Manager)::a50f58fb",
    "opening_id": "zscaler::Senior Executive Assistant (Administration Manager)",
    "company": "Zscaler",
@@ -160332,21 +161225,6 @@
    "is_us": false,
    "location": "Bangalore, IND; Bangalore, IND; Mohali, IND",
    "url": "https://job-boards.greenhouse.io/zscaler/jobs/5227677007",
-   "first_seen": "2026-11-20",
-   "source": "ats"
-  },
-  {
-   "id": "zscaler::Senior Manager, Sales Engineering - Majors, PacNW::748c67e8",
-   "opening_id": "zscaler::Senior Manager, Sales Engineering - Majors, PacNW",
-   "company": "Zscaler",
-   "company_id": "zscaler",
-   "title": "Senior Manager, Sales Engineering - Majors, PacNW",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Remote - Oregon, USA; Remote - Washington, USA",
-   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5198898007",
    "first_seen": "2026-11-20",
    "source": "ats"
   },
@@ -160498,6 +161376,21 @@
    "location": "Zagreb, HRV",
    "url": "https://job-boards.greenhouse.io/zscaler/jobs/5267169007",
    "first_seen": "2026-11-20",
+   "source": "ats"
+  },
+  {
+   "id": "zscaler::Senior Product Marketing Manager - AI Security::ef8af1ca",
+   "opening_id": "zscaler::Senior Product Marketing Manager - AI Security",
+   "company": "Zscaler",
+   "company_id": "zscaler",
+   "title": "Senior Product Marketing Manager - AI Security",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "Santa Clara, California, USA",
+   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5313896007",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -160993,21 +161886,6 @@
    "location": "Singapore, SGP",
    "url": "https://job-boards.greenhouse.io/zscaler/jobs/5196205007",
    "first_seen": "2026-11-20",
-   "source": "ats"
-  },
-  {
-   "id": "zscaler::Senior Specialist Sales Engineer, Data Security::4d49696a",
-   "opening_id": "zscaler::Senior Specialist Sales Engineer, Data Security",
-   "company": "Zscaler",
-   "company_id": "zscaler",
-   "title": "Senior Specialist Sales Engineer, Data Security",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": false,
-   "location": "Remote - Ontario, Canada; Remote - Quebec, Canada",
-   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5241331007",
-   "first_seen": "2026-12-01",
    "source": "ats"
   },
   {
@@ -162168,54 +163046,6 @@
  ],
  "let_in": [
   {
-   "id": "eproval::Implementation Consultant::18d87f75",
-   "opening_id": "eproval::Implementation Consultant",
-   "company_id": "eproval",
-   "title": "Implementation Consultant",
-   "url": "https://www.eproval.com/careers/",
-   "first_seen": "2026-12-11"
-  },
-  {
-   "id": "gogov::Product Manager::ed55f01e",
-   "opening_id": "gogov::Product Manager",
-   "company_id": "gogov",
-   "title": "Product Manager",
-   "url": "https://www.linkedin.com/jobs/view/4490779709/",
-   "first_seen": "2026-12-11"
-  },
-  {
-   "id": "gogov::Sales Development Rep (Entry Level)::e218b7d3",
-   "opening_id": "gogov::Sales Development Rep (Entry Level)",
-   "company_id": "gogov",
-   "title": "Sales Development Rep (Entry Level)",
-   "url": "https://www.linkedin.com/jobs/view/4482755372/",
-   "first_seen": "2026-12-11"
-  },
-  {
-   "id": "gogov::Software Engineer::98ef3b4a",
-   "opening_id": "gogov::Software Engineer",
-   "company_id": "gogov",
-   "title": "Software Engineer",
-   "url": "https://www.linkedin.com/jobs/view/4496659490/",
-   "first_seen": "2026-12-11"
-  },
-  {
-   "id": "govhost::Vice President Of Sales::a7962d4d",
-   "opening_id": "govhost::Vice President Of Sales",
-   "company_id": "govhost",
-   "title": "Vice President Of Sales",
-   "url": "https://www.govhost.com/careers",
-   "first_seen": "2026-12-11"
-  },
-  {
-   "id": "govsense::NetSuite Consultant::e1f42105",
-   "opening_id": "govsense::NetSuite Consultant",
-   "company_id": "govsense",
-   "title": "NetSuite Consultant",
-   "url": "https://govsense.com/careers-2/",
-   "first_seen": "2026-12-11"
-  },
-  {
    "id": "kev-group::Business Development Representative::52a1e9d9",
    "opening_id": "kev-group::Business Development Representative",
    "company_id": "kev-group",
@@ -162342,22 +163172,6 @@
    "title": "Vice President, Payments",
    "url": "https://kevgroup.com/open-positions/?gh_jid=5319157007",
    "first_seen": "2026-12-08"
-  },
-  {
-   "id": "verkada::Enterprise Account Executive (Dallas-Fort Worth - Education)::47568336",
-   "opening_id": "verkada::Enterprise Account Executive (Dallas-Fort Worth - Education)",
-   "company_id": "verkada",
-   "title": "Enterprise Account Executive (Dallas-Fort Worth - Education)",
-   "url": "https://job-boards.greenhouse.io/verkada/jobs/5282307007",
-   "first_seen": "2026-12-11"
-  },
-  {
-   "id": "verkada::Enterprise Account Executive (Rio Grande Valley - LED)::5894b187",
-   "opening_id": "verkada::Enterprise Account Executive (Rio Grande Valley - LED)",
-   "company_id": "verkada",
-   "title": "Enterprise Account Executive (Rio Grande Valley - LED)",
-   "url": "https://job-boards.greenhouse.io/verkada/jobs/5309868007",
-   "first_seen": "2026-12-11"
   }
  ]
 }

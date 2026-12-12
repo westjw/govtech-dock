@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "time",
+   "first_seen": "2026-12-12",
+   "headline": "PSI Report Format: What Courts Require vs. What You Decide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cognisen.com/blog/psi-report-format"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "time",
    "first_seen": "2026-12-05",

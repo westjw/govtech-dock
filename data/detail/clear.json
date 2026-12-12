@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "CLEAR Travel Tips: How to Make a Tight Flight Connection",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/how-to-make-a-tight-flight-connection"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/thanksgiving-travel-checklist"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "card-date",
-   "first_seen": "2026-11-24",
-   "headline": "Can You Bring Food Through TSA?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/can-you-bring-food-through-tsa"
   }
  ],
  "profile": {

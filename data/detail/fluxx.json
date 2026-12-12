@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "Six Lessons from Leading AI Change in Philanthropy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fluxx.io/blog/six-lessons-from-leading-ai-change-in-philanthropy"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fluxx.io/blog/nonprofit-technology-strategy"
-  },
-  {
-   "date": "2026-09-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Donor Advised Fund vs Private Foundation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.fluxx.io/blog/donor-advised-fund-vs-private-foundation"
   }
  ],
  "profile": {

@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "card-date",
+   "first_seen": "2026-12-11",
+   "headline": "Stop Racing the Patch. Start Managing Exposure.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tanium.com/blog/stop-racing-the-patch-start-managing-exposure"
+  },
+  {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-11",
    "headline": "Fighting AI with AI: What ARTEX Taught Us About Machine-Speed Attacks",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-11",
    "headline": "Real time, at real scale.",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-10",
    "headline": "NemesIIS (CVE-2026-142748): Tanium Is Tracking Closely, and Helping You Find Every Exposed IIS Server",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-08",
    "headline": "Gartner IOCS 2026: The New IT Operations Playbook for the Agentic Era",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-03",
    "headline": "The post-quantum clock just sped up. Start with what you have.",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "og:published",
+   "date_source": "card-date",
    "first_seen": "2026-11-25",
    "headline": "Tanium Converge 2026 Defined a New Era for IT and Security: Real-time Visibility. Agentic Defense.",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "og:published",
+   "date_source": "card-date",
    "first_seen": "2026-11-17",
    "headline": "Tanium Honors Top Global Partners for Growth and Innovation at Converge 2026",
    "kind": "press",
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-17",
    "headline": "Java4Shell (CVE-2026-114938): Tanium Is Tracking Closely, and Helping You Find Every Java Runtime",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tanium.com/blog/java4shell-cve-2026-114938-find-every-java-runtime"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "og:published",
-   "first_seen": "2026-11-17",
-   "headline": "Tanium Launches AgentSight to Observe and Govern AI Across Endpoints",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://www.tanium.com/press-releases/tanium-launches-agentsight-to-observe-and-govern-ai-across-endpoints"
   }
  ],
  "profile": {

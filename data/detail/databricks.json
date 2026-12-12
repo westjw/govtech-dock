@@ -1,8 +1,35 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "How Traackr built AI-native creator marketing on Databricks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/how-traackr-built-ai-native-creator-marketing-databricks"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "Bosch and Databricks: Shaping the intelligent manufacturing value chain",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/bosch-and-databricks-shaping-intelligent-manufacturing-value-chain"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "Instructed-Retriever-2: frontier-quality search across enterprise data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data"
+  },
+  {
    "date": "2026-12-10",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Genie for Financial Services brings proven AI to banks, insurers and capital markets firms, grounded in their own governed data.",
    "kind": "press",
@@ -11,7 +38,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Turn usage signals into answers with Computer, by DevRev, in Genie One",
    "kind": "press",
@@ -20,7 +47,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Power Genie Agents with SNOMED CT and other industry ontologies",
    "kind": "press",
@@ -29,7 +56,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Genie Code CLI is Generally Available: A local coding agent for data and AI",
    "kind": "press",
@@ -38,7 +65,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Surface and govern cloud secrets with Unity Catalog",
    "kind": "press",
@@ -65,7 +92,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router",
    "kind": "press",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.databricks.com/blog/spark-now-best-engine-batch-and-real-time-processing"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-08",
-   "headline": "Your Next Growth Channel: Bring Your App to Databricks Marketplace",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/your-next-growth-channel-bring-your-app-databricks-marketplace"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "index-text",
-   "first_seen": "2026-12-09",
-   "headline": "SQL: The Supply Chain Scanner Gets a Sequel",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/sql-supply-chain-scanner-gets-sequel"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "index-text",
-   "first_seen": "2026-12-09",
-   "headline": "Databricks Expands Middle East Presence with New Office in the UAE",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/databricks-expands-middle-east-presence-new-office-uae"
   }
  ],
  "profile": {

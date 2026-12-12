@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Transit payment providers are not all equal",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://littlepay.com/resource-hub/blog/articles/transit-payment-providers-are-not-all-equal/"
+  },
+  {
    "date": "2026-11-26",
    "date_source": "json-ld",
    "first_seen": "2026-11-26",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://littlepay.com/resource-hub/blog/articles/littlepay-and-modeshift-establish-reusable-model-for-deploying-open-loop-transit-payments-across-europe/"
-  },
-  {
-   "date": "2026-07-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "What Andy Burnham\u2019s government could mean for UK transport",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://littlepay.com/resource-hub/blog/articles/what-andy-burnhams-government-could-mean-for-uk-transport/"
   }
  ],
  "profile": {

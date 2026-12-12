@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "How Socure\u2019s real time alert helped prevent an estimated $4.4 million in fraud losses",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.socure.com/blog/how-socure-alert-helped-prevent-an-estimated-usd4-million-in-fraud-losses"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.socure.com/blog/fincen-digital-id-cip-guidance"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "Introducing DocV Omega: Verify the identity, not just the ID.",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://www.socure.com/blog/docv-omega-contextual-document-verification"
   }
  ],
  "profile": {

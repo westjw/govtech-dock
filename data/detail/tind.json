@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-12",
+   "headline": "Utah State University selects TIND Institutional Repository and TIND Research Data Management",
+   "kind": "contract",
+   "kind_rule": "selects",
+   "url": "https://blog.tind.io/press/utah-state-university-selects-tind-ir-and-tind-da"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "index-text",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "selects",
    "url": "https://blog.tind.io/press/scranton"
-  },
-  {
-   "date": "2026-05-15",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Rocky Vista University goes live on TIND Institutional Repository",
-   "kind": "contract",
-   "kind_rule": "goes live on",
-   "url": "https://blog.tind.io/press/rvu-tind-ir"
   }
  ],
  "profile": {

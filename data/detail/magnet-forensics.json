@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "S3:E4 // Living off the land: Investigating attacks that leave no malware behind",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.magnetforensics.com/resources/s3e4-living-off-the-land-investigating-attacks-that-leave-no-malware-behind/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -22,7 +31,7 @@
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
-   "headline": "S3:E1 // Are you DF, IR, or both? Navigating the overlap between forensics and incident response",
+   "headline": "S3:E1 // Are you DF, IR, or both? Navigating\u2026",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.magnetforensics.com/resources/cyber-unpacked-are-you-df-ir-or-both-navigating-the-overlap-between-forensics-and-incident-response/"
@@ -31,7 +40,7 @@
    "date": "2026-11-13",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
-   "headline": "Preparing video for review and court with Enhancement Filters in Magnet Witness 2.0",
+   "headline": "Preparing video for review and court with En\u2026",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.magnetforensics.com/resources/preparing-video-for-review-and-court-with-enhancement-filters-in-magnet-witness-2-0/"
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.magnetforensics.com/resources/clearing-the-path-to-justice-overcoming-barriers-to-digital-evidence/"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Expanding the capabilities of mobile investi\u2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.magnetforensics.com/resources/expanding-the-capabilities-of-mobile-investigations-with-magnet-graykey-2/"
   }
  ],
  "profile": {

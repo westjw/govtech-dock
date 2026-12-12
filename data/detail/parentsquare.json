@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Sell Exactly as Many Tickets, Spots, and Shirts as You Have With ParentSquare Pay",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.parentsquare.com/blog/parentsquare-pay-available-quantities/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -46,7 +55,7 @@
    "url": "https://www.parentsquare.com/blog/parentsquare-hanover-research-parent-communication-survey/"
   },
   {
-   "date": "2026-10-20",
+   "date": "2026-10-21",
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "What 1,000+ parents say about school communication",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.parentsquare.com/blog/family-engagement-attendance-webinar/"
-  },
-  {
-   "date": "2026-09-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "6 Roles to Include on Your School Attendance Team",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.parentsquare.com/blog/school-attendance-team-roles/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "From Adoption to Accountability: The Law Enforcement AI Survey",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.penlink.com/blog/from-adoption-to-accountability-the-law-enforcement-ai-survey/"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.penlink.com/blog/seguridad-centros-datos/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "Data Center Security: Why It\u2019s an Intelligence Problem First",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.penlink.com/blog/data-center-security-intelligence-problem/"
   }
  ],
  "profile": {
