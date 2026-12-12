@@ -59101,6 +59101,22 @@
    "source": "ats"
   },
   {
+   "id": "higherground-inc::Central Regional Sales Manager::128e689a",
+   "opening_id": "higherground-inc::Central Regional Sales Manager",
+   "company": "HigherGround, Inc.",
+   "company_id": "higherground-inc",
+   "title": "Central Regional Sales Manager",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.higherground.com/careers/",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
    "id": "hqe-systems::Electronic Security Systems Engineer::4847d7bf",
    "opening_id": "hqe-systems::Electronic Security Systems Engineer",
    "company": "HQE Systems",
@@ -59764,6 +59780,22 @@
    "url": "https://job-boards.greenhouse.io/huntress/jobs/8002767003",
    "first_seen": "2026-10-20",
    "source": "ats"
+  },
+  {
+   "id": "hydropoint-data-systems::Regional Sales Manager Florida::864f3e1d",
+   "opening_id": "hydropoint-data-systems::Regional Sales Manager Florida",
+   "company": "HydroPoint Data Systems",
+   "company_id": "hydropoint-data-systems",
+   "title": "Regional Sales Manager Florida",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "",
+   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=84c42138-0941-462f-8d99-45fc2dbb3768&ccId=19000101_000001&lang=en_US&jobId=9201271397921_1&&source=EN",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
   },
   {
    "id": "hyland::Account Executive::fc3b0e91",
@@ -69891,6 +69923,22 @@
    "url": "https://www.island.io/positions/position-40_460",
    "first_seen": "2026-11-13",
    "source": "ats"
+  },
+  {
+   "id": "ito-health::Account Manager::fd486e7f",
+   "opening_id": "ito-health::Account Manager",
+   "company": "ITO Health",
+   "company_id": "ito-health",
+   "title": "Account Manager",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://itohealth.org/careers/account-manager",
+   "first_seen": "2026-12-12",
+   "source": "ats",
+   "read_by": "page-reader"
   },
   {
    "id": "ito-health::Lead Software Engineer::d02a28b5",

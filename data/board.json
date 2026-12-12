@@ -4037,8 +4037,8 @@
    "state": null,
    "approx_count": 250,
    "companies": 62,
-   "hiring": 19,
-   "open_roles": 247
+   "hiring": 18,
+   "open_roles": 246
   },
   {
    "tag": "Illinois Chapter of APCO 2026",
@@ -4059,8 +4059,8 @@
    "state": "Illinois",
    "approx_count": null,
    "companies": 23,
-   "hiring": 10,
-   "open_roles": 182
+   "hiring": 9,
+   "open_roles": 181
   },
   {
    "tag": "NENA 2026",
@@ -4392,8 +4392,8 @@
    "state": null,
    "approx_count": null,
    "companies": 53,
-   "hiring": 5,
-   "open_roles": 11
+   "hiring": 4,
+   "open_roles": 10
   },
   {
    "tag": "Broadband Communities Summit 2026",
@@ -9410,15 +9410,15 @@
  "manual_postings": 115,
  "manual_already_fetched": 3,
  "totals": {
-  "postings": 3468,
-  "quota_carrying_postings": 859,
-  "openings": 3016,
-  "quota_carrying": 716,
-  "us": 1857,
+  "postings": 3465,
+  "quota_carrying_postings": 856,
+  "openings": 3013,
+  "quota_carrying": 713,
+  "us": 1856,
   "non_us": 479,
   "families": {
    "engineering": 538,
-   "gtm": 1111,
+   "gtm": 1108,
    "ops": 75,
    "field": 279,
    "ga": 162,
@@ -9430,16 +9430,16 @@
    "exec": 51
   },
   "sectors": {
-   "Public Safety": 497,
+   "Public Safety": 496,
    "Public Works": 229,
    "Transit & Parking": 337,
    "General Gov": 803,
-   "Parks & Rec": 37,
+   "Parks & Rec": 36,
    "K-12 Schools": 320,
    "Utilities & Energy": 36,
    "Courts & Justice": 20,
    "Airports & Aviation": 72,
-   "Health & Human Services": 422,
+   "Health & Human Services": 421,
    "Higher Education": 233,
    "Housing & Community Dev": 10
   },
@@ -9450,7 +9450,7 @@
    "text": 516
   },
   "jd_read_postings": 1768,
-  "jd_unread_postings": 1700
+  "jd_unread_postings": 1697
  },
  "claim_at": null,
  "hq_post_at": "https://hq.sledjobs.com/recruit",
@@ -89051,18 +89051,16 @@
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
    "conference": null,
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "too few openings to read",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": null,
+   "offtopic_dropped": 1,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -89087,7 +89085,8 @@
     "kind": "listings",
     "on": "2026-12-12"
    },
-   "seller_debut": true
+   "unread_waiting": 1,
+   "phase_unlisted": 1
   },
   {
    "id": "baseline-irrigation-solutions",
@@ -159117,18 +159116,16 @@
     "NatCon 2026"
    ],
    "conference": "NatCon 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "too few openings to read",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 1,
+   "offtopic_dropped": 2,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -159146,9 +159143,11 @@
     "kind": "listings",
     "on": "2026-12-12"
    },
-   "seller_debut": true,
-   "unread_waiting": 1,
-   "phase_unlisted": 1
+   "unread_waiting": 2,
+   "unlisted": {
+    "b2b": 1
+   },
+   "phase_unlisted": 2
   },
   {
    "id": "psyrin",
@@ -171958,18 +171957,16 @@
     "Illinois Chapter of APCO 2026"
    ],
    "conference": "APCO 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "too few openings to read",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": null,
+   "offtopic_dropped": 1,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -171987,7 +171984,8 @@
     "kind": "listings",
     "on": "2026-12-12"
    },
-   "seller_debut": true
+   "unread_waiting": 1,
+   "phase_unlisted": 1
   },
   {
    "id": "hiplink-software",
@@ -178140,6 +178138,9 @@
    },
    "seller_debut": true,
    "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 5
+   },
    "phase_unlisted": 5
   },
   {
@@ -264018,42 +264019,6 @@
    "opening_locations": 0
   },
   {
-   "id": "hydropoint-data-systems::Regional Sales Manager Florida::864f3e1d",
-   "opening_id": "hydropoint-data-systems::Regional Sales Manager Florida",
-   "company": "HydroPoint Data Systems",
-   "company_id": "hydropoint-data-systems",
-   "title": "Regional Sales Manager Florida",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [
-     "FL"
-    ],
-    "region": "Southeast",
-    "stated": true
-   },
-   "office": null,
-   "states": [
-    "FL"
-   ],
-   "region": "Southeast",
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=84c42138-0941-462f-8d99-45fc2dbb3768&ccId=19000101_000001&lang=en_US&jobId=9201271397921_1&&source=EN",
-   "sector": "Parks & Rec",
-   "category": "Grounds, Irrigation & Turf",
-   "also": null,
-   "first_seen": "2026-12-12",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
    "id": "banyan-water::Enterprise Sales Director::21352bf1",
    "opening_id": "banyan-water::Enterprise Sales Director",
    "company": "Banyan Water",
@@ -304301,38 +304266,6 @@
    "opening_locations": 0
   },
   {
-   "id": "ito-health::Account Manager::fd486e7f",
-   "opening_id": "ito-health::Account Manager",
-   "company": "ITO Health",
-   "company_id": "ito-health",
-   "title": "Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://itohealth.org/careers/account-manager",
-   "sector": "Health & Human Services",
-   "category": "Benefits & Medicaid Systems",
-   "also": null,
-   "first_seen": "2026-12-12",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
    "id": "am::Regional Sales Manager, West::d3cc1985",
    "opening_id": "am::Regional Sales Manager, West",
    "company": "AM",
@@ -309076,38 +309009,6 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
-  },
-  {
-   "id": "higherground-inc::Central Regional Sales Manager::128e689a",
-   "opening_id": "higherground-inc::Central Regional Sales Manager",
-   "company": "HigherGround, Inc.",
-   "company_id": "higherground-inc",
-   "title": "Central Regional Sales Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://www.higherground.com/careers/",
-   "sector": "Public Safety",
-   "category": "Emergency Mgmt",
-   "also": null,
-   "first_seen": "2026-12-12",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 0
   },
   {
    "id": "iloq::Sales Manager, Paris, \u00cele-de-France::67f2777e",
@@ -322333,5 +322234,9 @@
   "page read": 95,
   "blocked": 192,
   "unchecked": 114
+ },
+ "redrawn": {
+  "at": "2026-12-12T22:24:50Z",
+  "inputs": "d30ef33b56cdcc0ee8e5d60fd6e04c7628fad2009ffa1ed9aa1fd913eddce70e"
  }
 }

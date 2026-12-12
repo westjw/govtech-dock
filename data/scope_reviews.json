@@ -8751,10 +8751,10 @@
  },
  "boomi::Partner Sales Director": {
   "verdict": "UNCLEAR",
-  "why": "Agree. The ad names partners (ISVs, SIs, resellers, OEMs), Boomi's direct sellers and 'Boomi's most strategic accounts' in North America, but never the buyers. The separately titled SLED Partner Sales Director suggests this is the non-SLED channel seat, but the ad does not say so, and it could also cover federal or every segment. No quote settles it, so it stays on the board and goes on the owner's list.",
+  "why": "The ad describes a channel sales role working with ISVs and SIs across North America but never names the end buyers or any SLED/public sector focus.",
   "quote": null,
-  "on": "2026-11-28",
-  "by": "agent:scope-review-2026-11-28"
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
  },
  "boomi::SLED Partner Sales Director": {
   "verdict": "SLED",
@@ -8968,10 +8968,10 @@
  },
  "implan::Regional Sales Manager Q22024": {
   "verdict": "UNCLEAR",
-  "why": "Agree. I read the Paylocity posting once and got the same unsupported-browser page. The ad is a 110-character fragment that names no buyer. IMPLAN serves governments, economic development groups and other industries, so a generic regional title cannot be settled.",
+  "why": "No ad text could be read and the title names no buyer; IMPLAN is held until read and sells to mixed public/private customers, so a generic title cannot settle it.",
   "quote": null,
-  "on": "2026-11-28",
-  "by": "agent:scope-review-2026-11-28"
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
  },
  "instructure::Account Executive - Canvas - BizGov": {
   "verdict": "MIXED",
@@ -9094,10 +9094,10 @@
  },
  "pantheon::Enterprise Account Executive": {
   "verdict": "UNCLEAR",
-  "why": "CHANGED from B2B. The quote is in the ad but does not name the buyers. 'mid-market accounts' is a size band, not a buyer type, as ruled on 11-19 for Absolute and Island, on 11-21 for Netskope and on 11-22 for UKG. The rest of the ad names only personas (CTOs, CIOs, CMOs), which public bodies have too, and 'MarTech SaaS sales' is the hire's experience. Pantheon sells to government agencies and schools (it exhibited at 3CMA), and the ad's own customer list includes Princeton and the United Nations. No Pantheon public-sector sales posting is on the board to show a split. Leans B2B.",
+  "why": "This is a generic enterprise/mid-market hunter role targeting technical and C-suite personas with no public-sector qualifier, and Pantheon is held until read with no quote naming government or education buyers.",
   "quote": null,
-  "on": "2026-11-28",
-  "by": "agent:scope-review-2026-11-28"
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
  },
  "precisely::Account Executive": {
   "verdict": "B2B",
@@ -9108,17 +9108,17 @@
  },
  "precisely::Enterprise Account Executive": {
   "verdict": "UNCLEAR",
-  "why": "Agree. The ad defines its Enterprise accounts only by size ('organizations comprising the top 20% of our customer base') and names no sector. I read the whole ad, which ends in the impersonation notice, and nothing settles it. Precisely sells to state and local agencies too (it exhibited at NASCIO).",
+  "why": "The ad defines Enterprise accounts only by size tier (top 20% of customer base) and names no sector or buyer type, public or private.",
   "quote": null,
-  "on": "2026-11-28",
-  "by": "agent:scope-review-2026-11-28"
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
  },
  "precisely::Senior Account Executive - IBM Mainframe Software": {
   "verdict": "UNCLEAR",
-  "why": "CHANGED from B2B. Both quote fragments are in the ad, but neither names the seat's buyers. 'named enterprise customers' is Precisely's size tier, which its own Enterprise AE ad defines as the top 20% of the customer base. 'Experience selling into, Financial Services and Healthcare' is a preferred background for the hire, not the territory, as ruled on 11-19 for Perry Weather. The seat covers named enterprise mainframe customers plus a geographic territory in the Americas (East or Central). State agencies are major IBM mainframe users, Precisely sells to them (NASCIO), and healthcare can includ",
+  "why": "The ad targets named enterprise mainframe customers with no sector named; 'enterprise' here is a size tier, not evidence of public or private buyers.",
   "quote": null,
-  "on": "2026-11-28",
-  "by": "agent:scope-review-2026-11-28"
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
  },
  "precisely::Senior Commercial Account Executive": {
   "verdict": "B2B",
@@ -9192,38 +9192,38 @@
  },
  "ukg::Account Executive 3": {
   "verdict": "UNCLEAR",
-  "why": "Agree. This is UKG's generic net-new mid-market template and names no buyer sector. I read a second of the opening's three postings at its position_details address: same generic template ('mid-market and enterprise space'). Nothing settles it.",
+  "why": "Generic net-new mid-market template with no buyer sector named.",
   "quote": null,
-  "on": "2026-11-28",
-  "by": "agent:scope-review-2026-11-28"
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
  },
  "ukg::Account Executive 4": {
   "verdict": "UNCLEAR",
-  "why": "Agree. It is the generic 'mid-market and enterprise space' template. In this chunk UKG staffs both of those tiers with public sector (SLED) seats, and the ad names no buyer sector.",
+  "why": "Generic mid-market/enterprise template naming no buyer sector; UKG's generic titles stay unclear absent Public Sector or SLED language.",
   "quote": null,
-  "on": "2026-11-28",
-  "by": "agent:scope-review-2026-11-28"
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
  },
  "ukg::Account Executive, SMB, Net New Sales": {
   "verdict": "UNCLEAR",
-  "why": "Against B2B. The only buyer word is the segment label 'SMB'. At UKG, segment labels are size tiers that cross sectors: in this chunk UKG puts public sector (SLED) seats under 'Mid-market' and 'Enterprise', one 'Net New Account Executive - SMB' posting carries a mid-market template, and the first reader itself held that SMB does not settle the Net New SMB titles. The 'business-to-business sales' line is a preferred candidate background, not the buyers. position_details gives only department 'Sales'. No public buyer is named either, so UNCLEAR.",
+  "why": "SMB net-new role naming no buyer sector; SMB is a size tier at UKG, not a sector marker, so it stays unclear.",
   "quote": null,
-  "on": "2026-11-28",
-  "by": "agent:scope-review-2026-11-28"
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
  },
  "ukg::Enterprise Account Executive": {
   "verdict": "UNCLEAR",
-  "why": "Agree. The ad names only 'enterprise organizations' and C-suite buyers. UKG runs a Public Sector Enterprise tier (the East and West seats in this chunk), so 'enterprise' does not name a sector.",
+  "why": "Generic enterprise AE role with no mention of Public Sector, State and Local, or Government buyers; at UKG this stays unclear since enterprise spans both commercial and public sector tiers.",
   "quote": null,
-  "on": "2026-11-28",
-  "by": "agent:scope-review-2026-11-28"
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
  },
  "ukg::HCM Specialty Sales Executive (Enterprise)": {
   "verdict": "UNCLEAR",
-  "why": "Agree. This is an overlay for 2,500-10,000 employee organizations on a team that 'operates across verticals'. Global payroll and multi-geography deals lean commercial, but no buyer sector is named and the ad does not settle it.",
+  "why": "Enterprise overlay role operating 'across verticals' with global payroll focus, but no buyer sector named to settle it either way.",
   "quote": null,
-  "on": "2026-11-28",
-  "by": "agent:scope-review-2026-11-28"
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
  },
  "ukg::Install Base Account Executive - Enterprise": {
   "verdict": "B2B",
@@ -9234,10 +9234,10 @@
  },
  "ukg::Install Base Account Executive - SMB": {
   "verdict": "UNCLEAR",
-  "why": "Against B2B. The quote only restates the segment label 'SMB', and the rest of the ad names no buyer of any kind. UKG uses segment labels as size tiers across sectors (its Mid-market and Enterprise seats in this chunk include public sector ones), so 'SMB' alone does not name private buyers. Same reasoning as the other UKG SMB seats, so UNCLEAR.",
+  "why": "SMB expansion role naming no buyer sector; SMB is a UKG size tier that spans both commercial and public sector.",
   "quote": null,
-  "on": "2026-11-28",
-  "by": "agent:scope-review-2026-11-28"
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
  },
  "ukg::Net New Account Executive - Mid-market": {
   "verdict": "SLED",
@@ -9248,10 +9248,10 @@
  },
  "ukg::Net New Account Executive - SMB": {
   "verdict": "UNCLEAR",
-  "why": "Agree. The ad is generic boilerplate. I read another of the opening's six postings (893398397909) at its position_details address. Despite the SMB title, it is the 'mid-market space' template, so UKG's labels are loosely applied. No buyer is named either way.",
+  "why": "Generic SMB boilerplate with no named buyer sector; SMB at UKG is a size tier, not a sector marker.",
   "quote": null,
-  "on": "2026-11-28",
-  "by": "agent:scope-review-2026-11-28"
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
  },
  "ukg::Net New Account Executive 2 MM": {
   "verdict": "SLED",
@@ -9262,10 +9262,10 @@
  },
  "ukg::Net New Account Executive 3 SMB": {
   "verdict": "UNCLEAR",
-  "why": "Agree. The ad is identical to the Net New Account Executive - SMB boilerplate. Only the title's SMB label speaks to buyers, and at UKG that is a size tier.",
+  "why": "Identical generic SMB boilerplate naming no buyer sector at all.",
   "quote": null,
-  "on": "2026-11-28",
-  "by": "agent:scope-review-2026-11-28"
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
  },
  "ukg::Public Sector Account Executive, Enterprise - East": {
   "verdict": "SLED",
@@ -9283,10 +9283,10 @@
  },
  "ukg::SR SALES EXECUTIVE": {
   "verdict": "UNCLEAR",
-  "why": "Agree. It names only 'the mid-market and enterprise space', and UKG staffs both tiers with public sector (SLED) seats. No buyer sector is named.",
+  "why": "Names only mid-market and enterprise space with no buyer sector mentioned, and UKG staffs public sector roles across these size tiers too.",
   "quote": null,
-  "on": "2026-11-28",
-  "by": "agent:scope-review-2026-11-28"
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
  },
  "vaisala::Account Manager, Data Centers": {
   "verdict": "B2B",
@@ -9318,10 +9318,10 @@
  },
  "vitruvi-software::Senior Account Executive": {
   "verdict": "UNCLEAR",
-  "why": "Against B2B. 'Our customers' telecom deployments' names the kind of project, not who the buyers are. Municipal broadband networks and public power utilities also run telecom deployments, and the board's own record lists Vitruvi as a GovTech vendor for 'fiber and municipal infrastructure builds'. The title is generic and the rest of the ad names no buyer. I read the second posting (220) at its detail address: it carries the same ad. With no quote that names private buyers, UNCLEAR.",
+  "why": "The ad describes a generic enterprise SaaS sales role focused on telecom deployments without naming government agencies, municipalities, or public-sector buyers; the company is held until read and this does not settle to SLED or MIXED.",
   "quote": null,
-  "on": "2026-11-28",
-  "by": "agent:scope-review-2026-11-28"
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
  },
  "workday::Account Executive Large Enterprise Diversified Industries": {
   "verdict": "B2B",
@@ -15615,5 +15615,145 @@
   "quote": null,
   "on": "2026-12-11",
   "by": "agent:role-review-ci-2026-12-11"
+ },
+ "genesys::Senior Partner Sales Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Partner/Alliances titles are a named commercial marker at Genesys, but with no ad to confirm, and company is held until read; no quote names a public-sector buyer.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "genesys::Senior Strategic Account Executive": {
+  "verdict": "UNCLEAR",
+  "why": "Generic Strategic Account Executive title with no ad text, held-until-read company requires a quote naming public-sector buyers which is absent here.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "delinea::Regional Partner Sales Manager ( Central)": {
+  "verdict": "UNCLEAR",
+  "why": "A channel/partner sales role with no mention of SLED, education, or public sector buyers; targets general IT/security partners and end-customers broadly, so it waits unread at this held-until-read company.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "esri::Account Manager - Construction": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: The ad explicitly places this role on Esri's AEC team, which the company profile lists as a commercial, non-government segment (construction industry customers), not state/local government.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "higherground-inc::Central Regional Sales Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text is available and the generic title gives no indication of whether it maps to the public safety/911 line or the commercial contact center line at this mixed-buyer company.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "hqe-systems::Regional Sales Executive \u2014 GovTech Solutions (Southeast)": {
+  "verdict": "UNCLEAR",
+  "why": "The title's 'GovTech' qualifier does not specifically name state/local or education buyers per the company's own profile rule, which distinguishes federal from state/local/education lines, and no ad text clarifies which buyers this territory covers.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "huntress::Account Executive II, Mid-Market": {
+  "verdict": "UNCLEAR",
+  "why": "This is a generic Mid-Market AE role selling to mid-sized businesses via VARs, with no mention of state and local government, SLED, or education in the ad itself.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "hydropoint-data-systems::Regional Sales Manager Florida": {
+  "verdict": "UNCLEAR",
+  "why": "Generic regional sales title with no ad text; company is held until read and sells to mixed government and commercial buyers, so no quote establishes a public-sector buyer for this role.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "ito-health::Account Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Held-until-read company with a mixed buyer base; no ad or posting page text exists to tie this generic title to government buyers, so there is no quote to support SLED or MIXED.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "liberty-defense::Sales Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting page text exists for this opening beyond the bare title; the profile alone cannot supply the required quote from the role's own words naming public-sector buyers.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "locususa::Regional Sales Manager (Full-Time)": {
+  "verdict": "SLED",
+  "why": "LocusUSA is not held-until-read and its deployed customer base is overwhelmingly state and local public safety agencies, so a generic sales title there follows that government-first pattern per the profile's generic_title_rule.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "lytx::Mid-Market Account Executive": {
+  "verdict": "UNCLEAR",
+  "why": "Only a generic title and no ad; profile says generic titles there most likely mean commercial fleet sales but company is held until read and needs a quote naming public-sector buyers, which is absent.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "mri-software::Strategic Account Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Generic title with no ad text; at this mixed-buyer company a role must be paired with affordable/public housing wording to be marked SLED, and none is present.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "thomson-reuters::Account Executive, Firm Sales": {
+  "verdict": "UNCLEAR",
+  "why": "A generic 'Firm Sales' title suggests law-firm sales but has no government marker, and this company is held until read with no quote available to confirm either way.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "workday::Large Enterprise | Customer Base | Account Executive | TM & PS": {
+  "verdict": "UNCLEAR",
+  "why": "No vertical or segment marker naming a public-sector or commercial buyer is present, and no ad could be read, so this stays unclear at a held-until-read company.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "workday::Medium Enterprise | Account Executive | FSI": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: FSI is listed as a commercial vertical marker in the company profile (financial services industry), and the title contains no SLED/gov marker.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "workday::Regional Sales Director, Medium Enterprise - FSI": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: FSI is a commercial vertical marker per the profile; the title has no Local/State Government or Public Sector marker.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "workday::Regional Sales Director, Platform": {
+  "verdict": "UNCLEAR",
+  "why": "Title names no segment or vertical that settles public vs private buyers, and no ad text is available to clarify.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "workday::Senior Partner Account Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Generic partner management title with no vertical, segment, or ad text to indicate SLED or commercial buyers.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "xylem::Flygt Industrial Sales Representative": {
+  "verdict": "UNCLEAR",
+  "why": "Title explicitly says Industrial, which the profile marks as a non-gov signal, but with no ad to confirm the buyer mix this held-until-read company role cannot be placed on the board.",
+  "quote": null,
+  "on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
  }
 }

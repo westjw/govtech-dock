@@ -28287,5 +28287,269 @@
   ],
   "read_on": "2026-12-11",
   "by": "agent:role-review-ci-2026-12-11"
+ },
+ "higherground-inc": {
+  "does": "Sells call recording, live 911 call streaming, and quality assurance software (Capture911, Live911, Calibre) that captures, stores, and retrieves voice and omnichannel data, used by public safety communications centers (dispatch/911) and also contact centers for quality assurance.",
+  "buyers_why": "The core product line (Capture911, Live911) is built explicitly for public safety dispatch centers and features a county sheriff's 911 center as a case study, showing deep state/local government use. However, the Calibre product and company descriptions also reference general 'contact center quality assurance' and commercial customer retention, indicating a real non-government contact center business line alongside public safety.",
+  "generic_title_rule": "A generic title like 'Account Executive' likely maps to either the public safety/911 dispatch center line (government buyers) or the contact center quality assurance line (commercial buyers) depending on territory or product assignment; the pages do not clarify a consistent split.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "public safety communications centers",
+   "emergency dispatch communications"
+  ],
+  "gov_markers": [
+   "public safety",
+   "911",
+   "dispatch",
+   "sheriff",
+   "municipalities",
+   "first responders"
+  ],
+  "non_gov_markers": [
+   "contact center",
+   "customer satisfaction",
+   "profitability",
+   "quality assurance"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.higherground.com/",
+    "quote": "Multi-channel interaction recording, incident playback and assessment for public safety communications centers."
+   },
+   {
+    "url": "https://www.higherground.com/",
+    "quote": "Deploying patented Live911 technology across 28 municipalities"
+   },
+   {
+    "url": "https://www.higherground.com/about-us/",
+    "quote": "make our solutions the preferred choice for mission-critical emergency dispatch communications and   contact center quality assurance"
+   }
+  ],
+  "read_on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "hqe-systems": {
+  "does": "Designs and manufactures mass-notification software (SiSA), AI-powered outdoor warning sirens, indoor alerting hardware, electronic security systems and a unified QRM operating system for emergency management and critical communications, sold to federal agencies, state/local governments, schools and universities, plus some hospitals, airports, utilities and corporate enterprises.",
+  "buyers_why": "Pages emphasize GovTech, federal certifications (FEMA, DoD, SAM) alongside municipalities, education, and counties, but also explicitly list corporate enterprises, hospitals, oil & gas, hospitality, airports, venues and faith-based organizations as served industries, indicating both government and commercial buyers are real lines of business.",
+  "generic_title_rule": "A generic title like 'Account Executive' likely covers both government/education and commercial/enterprise accounts unless paired with a buyer-specific qualifier (e.g., 'Federal', 'State & Local', 'Education', 'Enterprise'), since the company sells across both sectors.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Municipalities & Cities",
+   "Education K-12 & Universities"
+  ],
+  "gov_markers": [
+   "Municipalities",
+   "Cities",
+   "Education K-12 & Universities",
+   "county emergency managers",
+   "states",
+   "schools"
+  ],
+  "non_gov_markers": [
+   "Corporate Enterprise",
+   "Oil & Gas",
+   "Hospitality",
+   "Faith-Based Organizations",
+   "Event & Sport Venues"
+  ],
+  "federal_markers": [
+   "Federal Government & Military",
+   "DoD & FEMA certified",
+   "SAM / WAWF ACTIVE",
+   "FEMA IPAWS Certified",
+   "military bases"
+  ],
+  "sources": [
+   {
+    "url": "https://hqesystems.com/",
+    "quote": "Federal Government & Military\nMunicipalities & Cities\nEducation K-12 & Universities\nHealthcare & Hospitals\nOil & Gas"
+   },
+   {
+    "url": "https://hqesystems.com/",
+    "quote": "Government agencies and corporate enterprises rely on us to integrate, upgrade, maintain, and unify their daily operations"
+   },
+   {
+    "url": "https://hqesystems.com/",
+    "quote": "From the DoD & Secret Service to county emergency managers, hospitals & universities."
+   }
+  ],
+  "read_on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "hydropoint-data-systems": {
+  "does": "Sells smart irrigation and water management hardware/software (WeatherTRAK, Baseline brands) and leak detection analytics to organizations managing large landscape and building water portfolios, including government agencies, retail chains, and commercial property portfolios.",
+  "buyers_why": "The homepage shows commercial customers like retail stores (939 stores) and sports field portfolios, with no buyer segment emphasized over others. A dedicated government customers page highlights municipalities, cities, Caltrans, and a military base (Fort Carson) as a distinct, significant customer segment, but the company clearly also sells to commercial property, retail, and HOA-type sites, making government one of several verticals rather than the overwhelming majority.",
+  "generic_title_rule": "A generic title like 'Account Executive' likely covers general territory or vertical sales without specifying buyer type; government-specific roles would likely be labeled with 'Government,' 'Public Sector,' or 'Municipal' in the title given the existence of a distinct government-focused customer page.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Government",
+   "Municipalities and Government Agencies"
+  ],
+  "gov_markers": [
+   "municipalities",
+   "government agencies",
+   "cities",
+   "public-serving entities",
+   "Caltrans District",
+   "City Parks Department",
+   "Fort Carson"
+  ],
+  "non_gov_markers": [
+   "stores",
+   "portfolio",
+   "sports field maintenance",
+   "green roofs and nurseries",
+   "maintainers managing multiple sites"
+  ],
+  "federal_markers": [
+   "Fort Carson"
+  ],
+  "sources": [
+   {
+    "url": "https://www.hydropoint.com/",
+    "quote": "Reduced Water Use & Carbon Footprint across 939 stores"
+   },
+   {
+    "url": "https://www.hydropoint.com/weathertrak/customers-weathertrak/government/",
+    "quote": "As public-serving entities, municipalities and government agencies strive to reduce water and energy usage, lower operating costs, and minimize liability and risk for workers and citizens."
+   }
+  ],
+  "read_on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "ito-health": {
+  "does": "Sells Medicaid eligibility screening, benefits enrollment, recertification and social care coordination software (HealthBase, HealthWorks) used by state human services agencies, eligibility teams, FQHCs, health systems, payers and employers to screen and enroll people in SNAP, Medicaid, child care and other benefit programs.",
+  "buyers_why": "A flagship case study is a state human services department deploying HealthBase across its partner network for SNAP/Medicaid/cash assistance enrollment, and products are marketed 'for Eligibility Teams' and 'government agencies' and 'health system'. But other product lines target FQHCs, employers/HR teams, and payers - clearly non-government commercial and nonprofit buyers - so government is a major but not exclusive buyer segment.",
+  "generic_title_rule": "A generic title like 'Account Executive' is not tied to a buyer segment by default; it could sell to state/local government agencies (per the HealthBase case study), FQHCs/health systems, payers, or employers, depending on the product line and team.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "For Eligibility Teams: Medicaid eligibility verification and decision support fo",
+   "Government HealthBase"
+  ],
+  "gov_markers": [
+   "government agency",
+   "state agency",
+   "state human services department",
+   "eligibility technicians",
+   "government"
+  ],
+  "non_gov_markers": [
+   "Employer",
+   "Employers & HR Teams",
+   "Health System",
+   "payers",
+   "FQHC"
+  ],
+  "federal_markers": [
+   "Federally Qualified Health Center"
+  ],
+  "sources": [
+   {
+    "url": "https://itohealth.org/",
+    "quote": "Medicaid eligibility verification and decision support for eligibility technicians and government agencies."
+   },
+   {
+    "url": "https://itohealth.org/case-studies",
+    "quote": "See how FQHCs, state agencies, and health systems use ITO Health products to improve eligibility decisions, enrollment processing, and care coordination."
+   },
+   {
+    "url": "https://itohealth.org/case-studies/state-benefit-enrollment",
+    "quote": "A state human services department partnered with ITO Health to expand access to critical safety net programs."
+   }
+  ],
+  "read_on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "liberty-defense": {
+  "does": "Makes HEXWAVE, a walk-through millimeter-wave scanner that detects metallic and non-metallic weapons and contraband on people, sold to airports, courts, corrections facilities and other public venues for worker and visitor screening.",
+  "buyers_why": "Named use cases are airports (aviation worker screening tied to TSA/DHS rules), state courts, state corrections departments (Washington State DOC pilot cited), and public venues. Product is TAA/Buy American Act compliant, signaling government procurement. No commercial/retail customer segment is described; partners/integrators and investors are mentioned but not as end buyers.",
+  "generic_title_rule": "A generic title like 'Account Executive' here most likely targets airport authorities, court systems, corrections departments or other public-sector/public-venue security buyers, since those are the only named customer types; treat it as a government-facing seat unless the ad names a private commercial vertical.",
+  "buyers": "government-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Industries: Aviation Worker Screening",
+   "Industries: Courts and Corrections"
+  ],
+  "gov_markers": [
+   "airport",
+   "TSA",
+   "aviation worker screening",
+   "courts",
+   "corrections",
+   "Department of Corrections",
+   "public access points",
+   "state courts"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [
+   "TSA",
+   "National Amendment 23-02",
+   "Buy American Act",
+   "TAA compliant"
+  ],
+  "sources": [
+   {
+    "url": "https://libertydefense.com/industries/aviation-worker-screening/",
+    "quote": "Airports are being asked to screen their own workers into secure areas."
+   },
+   {
+    "url": "https://libertydefense.com/industries/courts-and-corrections/",
+    "quote": "Millimeter Wave was the preferred option to scan employees, contractors, visitors, etc., at public access points."
+   },
+   {
+    "url": "https://libertydefense.com/",
+    "quote": "TAA and Buy American Act compliant"
+   }
+  ],
+  "read_on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
+ },
+ "locususa": {
+  "does": "Makes DiagnostX, an over-the-air radio waveform analyzer and software that monitors two-way radio health and performance for public safety and military agencies operating land mobile radio systems.",
+  "buyers_why": "Deployed customer list is almost entirely US cities, counties, states, and regional transit/airport authorities (plus Royal Canadian Mounted Police), and the featured case study is Cobb County Government's Department of Public Safety. The about page states it serves public safety and military agencies, and it holds a TIPS/Texas cooperative contract and CAGE code, both signs of a government-focused vendor.",
+  "generic_title_rule": "A generic title like Account Executive at LocusUSA almost certainly sells DiagnostX to state and local government public safety agencies (police, fire, 911 centers, county/city radio systems), since that is nearly the entire deployed customer base shown.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "DiagnostX by LocusUSA",
+   "deployed diagnostx systems"
+  ],
+  "gov_markers": [
+   "county",
+   "city of",
+   "state of",
+   "department of public safety",
+   "public safety",
+   "911",
+   "municipality",
+   "transit authority"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [
+   "military agencies",
+   "CAGE CODE",
+   "Royal Canadian Mounted Police"
+  ],
+  "sources": [
+   {
+    "url": "https://locususa.com/about/",
+    "quote": "LocusUSA delivers radio frequency (RF) diagnostics and analysis for public safety and military agencies."
+   },
+   {
+    "url": "https://locususa.com/case-study/",
+    "quote": "DiagnostX Deemed Essential Radio Maintenance Solution for Cobb County\u2019s Two-Way Radios"
+   },
+   {
+    "url": "https://locususa.com/about/",
+    "quote": "City of Atlanta, GA"
+   }
+  ],
+  "read_on": "2026-12-12",
+  "by": "agent:role-review-ci-2026-12-12"
  }
 }
