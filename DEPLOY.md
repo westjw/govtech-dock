@@ -520,10 +520,14 @@ sends as it always has and the morning job does a dry run.
    wrong", and no issue.
 
 **To hand it back to the nightly:** delete the variable, or set it to
-anything but `1`. **If morning-digests goes red:** "sent by the fallback
-schedule" means the mail went out late and the Worker did not ask GitHub
-that morning (its token expires: README step 1 again); "COULD NOT CLAIM"
-means nothing was sent, and those roles go out in the next digest. **The
+anything but `1`. Do it in the evening, after that day's nightly has run, or
+at the weekend: on a weekday the morning has already sent, a nightly that
+cannot settle the day's claim with GitHub after three tries sends anyway once
+the switch is off, so on a rare day a second digest can go out. **If
+morning-digests goes red:** "sent by the fallback schedule" means the mail
+went out late and the Worker did not ask GitHub that morning (its token
+expires: README step 1 again); "COULD NOT CLAIM" means nothing was sent, and
+those roles go out in the next digest. **The
 nightly never goes red over the digests' claim** (the role review runs only
 after a nightly that succeeded): it says so in a warning and in one issue
 assigned to you, "The alert digests need a look". "The nightly did" there

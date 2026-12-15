@@ -16366,6 +16366,13 @@ def check_the_digest_switch_has_one_sender() -> int:
                 "06:30 to 09:00" not in steps_.get(switch_, ""):
             errors += fail("DEPLOY.md §3g's switch step does not name the window that costs a "
                            "day (a weekday between 06:30 and 09:00 New York time)")
+        # AND THE WAY BACK HAS ONE TOO (review, 2026-12-14): switched off on a weekday the
+        # morning has sent, a nightly whose claim GitHub leaves unsettled sends anyway
+        back = " ".join(m.group(0).split()).partition("**To hand it back to the nightly:**")[2][:600]
+        if not back or "evening" not in back or "weekend" not in back or "second digest" not in back:
+            errors += fail("DEPLOY.md §3g's way back to the nightly does not say to switch back in the "
+                           "evening or at the weekend: on a weekday the morning has sent, a nightly that "
+                           "cannot settle the day's claim sends a second digest")
     # ONE §3g, AND IT IS THIS (review, 2026-12-14: two launch branches each added a
     # "## 3g.", so a backup error pointing at §3g could send the owner to the
     # morning digests). Sections are numbered once; §3g is "Morning digests"; and
