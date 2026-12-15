@@ -33661,8 +33661,8 @@ def check_a_buyer_quote_is_tested_in_the_ads_own_capitals_and_holds_no_phone() -
     a capital only the model wrote names nothing, while the ad's own "SNAP" does whatever
     case the model copied it in. And the reads are kept in a PUBLIC file: clean() takes a
     phone number out however it is written ("(614)555-1234", "6145551234"), and a quote that
-    still holds a phone's run of seven digits or more ("555-1234") is voided, while
-    "1,200,000 residents" is not a phone."""
+    still holds a phone number's shape ("555-1234") is voided, while "1,200,000 residents"
+    is not a phone (check_a_buyer_quote_voids_a_phone_shape_and_never_a_year_or_a_count)."""
     import placements
     import review_roles as rr
     errors = 0
@@ -33766,6 +33766,41 @@ def check_a_buyer_quote_is_tested_in_the_ads_spelling_soft_hyphen_ligature_and_w
     if re.sub(r"\s+", " ", rr._spelled(odd)).strip().casefold() != page_reader._norm(odd):
         errors += fail(f"review_roles._spelled gives {rr._spelled(odd)!r} of {odd!r}: page_reader's spelling "
                        f"(its _norm) but for case and spaces, NORM_TABLE its table")
+    return errors
+
+
+def check_a_buyer_quote_voids_a_phone_shape_and_never_a_year_or_a_count() -> int:
+    """A KEPT BUYER QUOTE HOLDS NO PHONE, AND A YEAR IS NO PHONE (blind review, 2026-12-15).
+
+    data/buyer_reads.json is public, so a quote that, cleaned, still holds a phone number is
+    voided (review_roles._phone_like). It voided ANY run of seven digits joined by spaces,
+    dashes, slashes or dots: "the 2025-2026 school year", "2025/2026", "since 2019 2024"
+    and "1 200 000 students" were voided as phones. Now only a phone's SHAPE is: _PHONE's
+    ten digits ("(614)555-1234", "6145551234", "614.555.1234", "+1 (614) 555-1234") and the
+    local three and four with a separator ("555-1234"). Through check_buyer_quote too."""
+    import placements
+    import review_roles as rr
+    errors = 0
+    for text, phone in (("call (614)555-1234 today", True), ("call 6145551234 today", True),
+                        ("call 614.555.1234 today", True), ("call +1 (614) 555-1234 today", True),
+                        ("call 614-555-1234 today", True), ("call 555-1234 today", True),
+                        ("call 555 1234 today", True),
+                        ("serving school district in the 2025-2026 school year", False),
+                        ("for the 2025/2026 school year", False), ("since 2019 2024", False),
+                        ("with 1 200 000 students", False), ("1,200,000 residents", False),
+                        ("in 2020-2024", False), ("K-12 and 911 centers", False)):
+        if rr._phone_like(text) is not phone:
+            errors += fail(f"_phone_like({text!r}) is {rr._phone_like(text)}: "
+                           f"{'a phone number, however written' if phone else 'a year, a span or a count, no phone'}")
+    pats = placements.buyer_patterns(_placement_schema())
+    sent = ("Account Executive\nServing every school district in the 2025-2026 school year. Call 555-1234 about "
+            "every school district.")
+    for quote, want in (("Serving every school district in the 2025-2026 school year", ""),
+                        ("Call 555-1234 about every school district", "holds a phone number")):
+        got = rr.check_buyer_quote(quote, "Fixture Schools", sent, pats)
+        if got != want:
+            errors += fail(f"check_buyer_quote({quote!r}) says {got!r}, not {want!r}: a school year is kept, a "
+                           f"phone number voided")
     return errors
 
 
@@ -111895,6 +111930,7 @@ def main() -> int:
     errors += check_the_buyer_read_trial_asks_the_phases_question_and_prints_the_disagreements()
     errors += check_a_buyer_quote_is_tested_in_the_ads_own_capitals_and_holds_no_phone()
     errors += check_a_buyer_quote_is_tested_in_the_ads_spelling_soft_hyphen_ligature_and_wide_letters()
+    errors += check_a_buyer_quote_voids_a_phone_shape_and_never_a_year_or_a_count()
     errors += check_a_detail_only_ad_is_read_again_when_it_changes()
     errors += check_a_buyer_answer_cut_off_is_asked_again_in_halves_without_a_try()
     errors += check_the_buyer_reads_fetch_nothing_with_no_share_and_always_say_it()

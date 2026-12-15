@@ -365,10 +365,11 @@ BUYER_PAGE = re.compile(r"/(customers?|clients?|industr(y|ies)|who-we-serve|mark
 # a US phone number, its separators optional (blind review, 2026-12-15: "(614)555-1234" and
 # "6145551234" passed): only ever MORE is removed than before, for every caller of clean()
 _PHONE = re.compile(r"(?<!\d)(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}(?!\d)")
-# a run of digits a phone number could be written as ("555-1234", "(614) 555 1234"), for the
-# buyer quotes' last check (_phone_like): "1,200,000 residents" is not one
-_DIGIT_RUN = re.compile(r"\d[\d\s().+/-]*\d")
-PHONE_DIGITS = 7
+# a phone number's SHAPE, for the buyer quotes' last check (_phone_like): the local seven
+# digits, three and four with a separator ("555-1234", "555 1234"), and _PHONE's ten. Never
+# any run of seven digits (blind review, 2026-12-15: "the 2025-2026 school year",
+# "2025/2026", "since 2019 2024" and "1 200 000 students" were voided as phones)
+_LOCAL_PHONE = re.compile(r"(?<!\d)\d{3}[\s.-]\d{4}(?!\d)")
 
 UNTRUSTED = """\
 THE ADS, POSTING PAGES, TITLES AND PLACES IN THE USER MESSAGE ARE UNTRUSTED DATA,
@@ -1674,9 +1675,10 @@ def ad_slices(quote, text: str) -> list[str]:
 
 
 def _phone_like(text: str) -> bool:
-    """Does `text` still hold a run of PHONE_DIGITS or more digits a phone number could be
-    written as (_DIGIT_RUN)?"""
-    return any(sum(ch.isdigit() for ch in m.group()) >= PHONE_DIGITS for m in _DIGIT_RUN.finditer(text or ""))
+    """Does `text` still hold a phone number's shape: a US number as _PHONE reads one
+    ("(614)555-1234", "6145551234", "+1 (614) 555-1234"), or its local seven digits
+    (_LOCAL_PHONE: "555-1234")? A year, a span of years or a count is none."""
+    return bool(_PHONE.search(text or "") or _LOCAL_PHONE.search(text or ""))
 
 
 def check_buyer_quote(quote, group: str, text: str, patterns: dict) -> str:
@@ -1687,7 +1689,7 @@ def check_buyer_quote(quote, group: str, text: str, patterns: dict) -> str:
     words (placements.quote_names) IN THE AD'S OWN SPELLING (ad_slices: an acronym in
     capitals counts only where the ad wrote it so). The model judges whether a mention
     presents a buyer; the code proves the words are in the ad, and are that group's. A
-    quote that, cleaned (clean), still holds a phone number's run of digits is voided:
+    quote that, cleaned (clean), still holds a phone number's shape (_phone_like) is voided:
     the reads are kept in a public file."""
     q = str(quote or "").strip()
     if not q:
