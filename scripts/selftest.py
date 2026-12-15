@@ -15545,8 +15545,16 @@ def check_groups_proposed_is_well_formed() -> int:
             s.update(name="Clerk & Records") for s in d["sectors"] if s["name"] == "Clerk, Records & Elections"],
         "a 'says' of two sentences": lambda d: first.update(says="One. Two."),
         "a catch-all as a destination": lambda d: first.update(name=pg.CATCH_ALL),
-        "the cap widened": lambda d: d["cap"].update(extras=3),
+        "a cap of its own, beside placement_suites.json's": lambda d: d.update(cap={"extras": 3}),
+        # The migration's renamed map and redirects come from 'from': a misspelt
+        # pair must fail even while other sub-groups still draw from the real one,
+        # so the coverage rule above cannot see it (review 2026-12-15).
+        "a 'from' pair misspelt where another still draws from the real one": lambda d: [
+            g["from"].__setitem__(g["from"].index(shared), shared.replace(" / ", "s / ", 1))
+            for g in [next(g for s in d["sectors"] for g in s["subgroups"] if shared in g["from"])]],
     }
+    shared = next(f for f, n in collections.Counter(
+        f for s in doc["sectors"] for g in s["subgroups"] for f in g["from"]).items() if n > 1)
     for what, breaks in broken.items():
         d = copy.deepcopy(doc)
         first = d["sectors"][0]["subgroups"][0]
@@ -15556,10 +15564,53 @@ def check_groups_proposed_is_well_formed() -> int:
     return errors
 
 
-def _groups_world():
+def check_group_placer_cap_has_one_source() -> int:
+    """The placement pass caps extras by the numbers the desk enforces, never a copy.
+
+    The owner's cap ("Main group plus 2, and up to 5 for big multi-line suites you
+    name") lives in admin.MAX_PLACEMENTS and data/placement_suites.json; admin.validate()
+    refuses a fourth filing by them. A second copy in groups_proposed.json could drift,
+    and the pass would then propose extras the desk refuses, or tell the readers a cap
+    the owner never gave. So: groups_proposed.json holds no cap, the pass reads both
+    sources when asked (a changed number moves the prompt, the reads' cap and the
+    sheet's warning with it), and the prompt quotes his words from the ruling file.
+    """
+    import admin
+    import place_groups as pg
+    import placements
+    errors = 0
+    doc = pg.load_scheme()
+    rule = placements.suites()
+    if "cap" in doc:
+        errors += fail("groups_proposed.json carries a cap of its own beside placement_suites.json's")
+    want = (admin.MAX_PLACEMENTS - 1, rule["max"] - 1, set(rule["companies"]))
+    if pg.cap_of() != want:
+        errors += fail(f"the placement pass's cap {pg.cap_of()} is not the desk's {want}")
+    if pg.cap_words() != rule["ruled"]["said"] or rule["ruled"]["said"] not in pg.system_prompt(doc):
+        errors += fail("the readers are not told the owner's words on the cap from placement_suites.json")
+    keep = admin.MAX_PLACEMENTS
+    try:
+        admin.MAX_PLACEMENTS = keep + 1
+        moved = pg.cap_of({"max": rule["max"] + 1, "companies": ["fx-a"]})
+        said = pg.system_prompt(doc)
+    finally:
+        admin.MAX_PLACEMENTS = keep
+    if moved != (keep, rule["max"], {"fx-a"}) or f"at most {keep} more codes" not in said:
+        errors += fail(f"the placement pass keeps its own cap when the desk's moves: {moved}")
+    return errors
+
+
+def _groups_world(more: bool = False):
     """A small world for scripts/place_groups.py: the real proposed scheme, five
     made-up companies (one of them a suite, by id), and what each blind read says
-    about each. Nothing here is a real company's words."""
+    about each. Nothing here is a real company's words.
+
+    `more` adds the companies the review sheet's defaults turn on (review 2026-12-15):
+    both reads naming one extra with only one quote real (fx-half), a schools label
+    one read found on an agreed company (fx-label), an extra on file confirmed and one
+    split (fx-also), a school group plus the schools label (fx-k12), a main the reads
+    split on with an extra both found (fx-split2), and a schools label both found on
+    a horizontal product (fx-cloud)."""
     import place_groups as pg
     doc = pg.load_scheme()
     groups = pg.groups_of(doc)
@@ -15571,6 +15622,17 @@ def _groups_world():
     X, Y, Z, W, V, U = pick[:6]
     old = next(f for f in groups[X]["from"] if not any(f in groups[c]["from"] for c in (Y, Z, W, V, U)))
     osec, ocat = old.split(" / ")
+    targets = pg.old_targets(groups, doc)
+    # Two old pairs each drawing into two or more sub-groups, none of them Y or Z (the
+    # mains of fx-label and fx-also) or a school group: one is confirmed, the other
+    # split. Q must not draw into P's T1, or fx-also's T1 would confirm Q too.
+    fan = [(f, sorted(cs)) for f, cs in targets.items()
+           if not cs & {Y, Z} and f.split(" / ")[1] != pg.CATCH_ALL
+           and not any(groups[c]["sector"] in pg.SCHOOL_SECTORS for c in cs) and len(cs) >= 2]
+    P, T1 = fan[0][0], fan[0][1][0]
+    Q, (S1, S2) = next((f, cs[:2]) for f, cs in fan[1:] if T1 not in cs)
+    K = next(c for c, g in groups.items() if g["sector"] in pg.SCHOOL_SECTORS)
+    wpair = groups[W]["from"][0]
 
     def co(cid, name, lines, **kw):
         site = f"https://{cid}.example.org/"
@@ -15595,11 +15657,27 @@ def _groups_world():
         co("fx-schools", "Learnsafe Cloud", ["Cloud security for agencies",
                                              "Trusted by 400 school districts and universities"]),
     ]
+    if more:
+        cos += [
+            co("fx-half", "Halfway Systems", ["Records for agencies", "County clerks file every record with Halfway"]),
+            co("fx-label", "Labelled Cloud", ["Backup for agencies", "School districts and colleges back up with us"],
+               also=[{"sector": P.split(" / ")[0], "category": P.split(" / ")[1]}]),
+            co("fx-also", "Alsoware", ["Field software for agencies", "Crews in every department log their work in it"],
+               also=[{"sector": P.split(" / ")[0], "category": P.split(" / ")[1]},
+                     {"sector": Q.split(" / ")[0], "category": Q.split(" / ")[1]}]),
+            co("fx-k12", "Classroom Kit", ["Lesson software", "Teachers in school districts plan lessons with it"]),
+            co("fx-split2", "Twoways", ["Asset software", "Water utilities and transit agencies track assets with it"],
+               also=[{"sector": wpair.split(" / ")[0], "category": wpair.split(" / ")[1]}]),
+            co("fx-cloud", "Cloudward", ["Cloud hosting for agencies", "Public school districts host their sites with us"]),
+        ]
     q = {c["id"]: c["profile"]["provenance"][0]["quote"] for c in cos}
     u = {c["id"]: c["website"] + "who-we-serve" for c in cos}
 
     def ex(cid, *codes, quote=None):
         return [{"g": g, "q": quote or q[cid], "u": u[cid]} for g in codes]
+
+    def sch(cid):
+        return {"q": q[cid], "u": u[cid]}
 
     say = {
         ("A", "fx-agree"): {"main": X, "extra": ex("fx-agree", Y), "schools": None},
@@ -15614,16 +15692,34 @@ def _groups_world():
         ("B", "fx-schools"): {"main": U, "extra": [],
                               "schools": {"q": "Software Learnsafe Cloud sells to agencies", "u": "our description"}},
     }
+    if more:
+        say.update({
+            ("A", "fx-half"): {"main": X, "extra": ex("fx-half", Y), "schools": None},
+            ("B", "fx-half"): {"main": X, "extra": ex("fx-half", Y, quote="county clerks everywhere love Halfway"),
+                               "schools": None},
+            ("A", "fx-label"): {"main": Y, "extra": ex("fx-label", T1), "schools": sch("fx-label")},
+            ("B", "fx-label"): {"main": Y, "extra": [], "schools": None},
+            ("A", "fx-also"): {"main": Z, "extra": ex("fx-also", T1, S1), "schools": None},
+            ("B", "fx-also"): {"main": Z, "extra": ex("fx-also", T1, S2), "schools": None},
+            ("A", "fx-k12"): {"main": K, "extra": [], "schools": sch("fx-k12")},
+            ("B", "fx-k12"): {"main": K, "extra": [], "schools": sch("fx-k12")},
+            ("A", "fx-split2"): {"main": Y, "extra": ex("fx-split2", W), "schools": None},
+            ("B", "fx-split2"): {"main": Z, "extra": ex("fx-split2", W), "schools": None},
+            ("A", "fx-cloud"): {"main": V, "extra": [], "schools": sch("fx-cloud")},
+            ("B", "fx-cloud"): {"main": V, "extra": [], "schools": sch("fx-cloud")},
+        })
     return types.SimpleNamespace(pg=pg, doc=doc, groups=groups, cos=cos, say=say, old=old,
-                                 X=X, Y=Y, Z=Z, W=W, V=V, U=U, q=q, u=u)
+                                 X=X, Y=Y, Z=Z, W=W, V=V, U=U, q=q, u=u,
+                                 P=P, Q=Q, T1=T1, S1=S1, S2=S2, K=K, wpair=wpair)
 
 
 @contextlib.contextmanager
-def _groups_fake_model(w, usd=0.01, broken=(), billed_none=True):
+def _groups_fake_model(w, usd=0.01, broken=(), billed_none=True, skip=(), loose_k=False):
     """llm.ask replaced by w.say: each call bills `usd` (under any call's ceiling, as a
     real call's bill is); a batch holding a company in
     `broken` comes back unreadable (billed, like a real garbled answer) or, with
-    billed_none False, comes back with nothing and bills nothing (no key)."""
+    billed_none False, comes back with nothing and bills nothing (no key). A company in
+    `skip` is left out of every answer (a short answer); `loose_k` writes "c1" for "c01"."""
     import llm
     calls = []
     keep = (llm.ask, llm._calls, llm._spent, w.pg.BATCH)
@@ -15643,8 +15739,9 @@ def _groups_fake_model(w, usd=0.01, broken=(), billed_none=True):
             return None
         llm._calls += 1
         llm._spent += usd
-        return {"companies": [dict({"k": r["k"], "why": "a fixture's reason"}, **w.say[(read, i)])
-                              for r, i in zip(rows, ids)]}
+        return {"companies": [dict({"k": f"c{int(r['k'][1:])}" if loose_k else r["k"], "why": "a fixture's reason"},
+                                   **w.say[(read, i)])
+                              for r, i in zip(rows, ids) if i not in skip]}
     llm.ask = ask
     try:
         yield calls
@@ -15675,11 +15772,20 @@ def check_group_placer_believes_only_quotes_it_finds() -> int:
         ("sells to libraries across the state", "our write-up", False, "our own note quoted back"),
         ("ab", "https://a.example.org/", False, "two letters"),
         ("x" * 500, "https://a.example.org/", False, "a whole page pasted"),
+        # One word on the page names no buyer of anything ("courts" sits in any line
+        # that lists markets): an extra needs 3 words or 15 characters (review 2026-12-15).
+        ("courts", "https://a.example.org/", False, "one word that is on the page"),
+        ("Our second", "https://a.example.org/", False, "two words under 15 characters"),
+        ("and courts in", "https://a.example.org/", True, "three short words"),
+        ("Law Enforcement", "https://b.example.org/", True, "a two-word segment label of 15 characters"),
     ]
+    srcs.append({"url": "https://b.example.org/", "by": "company", "lines": ["Law Enforcement"]})
     for quote, url, ok, what in cases:
         got = pg.check_quote(quote, url, srcs)
         if got["ok"] != ok:
             errors += fail(f"place_groups' quote check got {what} wrong: {got}")
+    if f"one continuous run of at least {pg.QUOTE_MIN_WORDS} words" not in pg.system_prompt(pg.load_scheme()):
+        errors += fail("the readers are not told an extra's quote needs at least three words")
     moved = pg.check_quote("Transit agencies ride on it", "https://a.example.org/", srcs)
     if not moved["ok"] or moved["u"] != "https://a.example.org/about" \
             or moved.get("u_given") != "https://a.example.org/":
@@ -15716,6 +15822,50 @@ def check_group_placer_believes_only_quotes_it_finds() -> int:
                    for ln in s["lines"])
         if not 600 < sent <= 800:
             errors += fail(f"a company with plenty to say was sent {sent} characters on a budget of 800")
+    # THE HOMEPAGE'S SEGMENT LABELS ARE EVIDENCE: "Law Enforcement" is two words, but in
+    # the top block of a homepage it is a "who we serve" segment, the prompt's rule for
+    # the main group. Kept once, from the homepage's top only; menu chrome still goes.
+    with tempfile.TemporaryDirectory() as td:
+        nav = "Products\nSolutions Overview\nLaw Enforcement\nFire Departments\nContact Us\nLog in\n"
+        (pathlib.Path(td) / "seg.json").write_text(json.dumps({"about": [
+            {"url": "https://seg.example.org/", "text": nav + "Cloud dispatch for every agency.\nCourts\nAgencies served"},
+            {"url": "https://seg.example.org/x", "text": nav + "Parks Departments\nWe also serve parks and recreation."}]}))
+        seg = pg.site_pages("seg", pathlib.Path(td))
+    flat = [ln for p_ in seg for ln in p_["lines"]]
+    if flat.count("Law Enforcement") != 1 or "Fire Departments" not in flat \
+            or {"Products", "Solutions Overview", "Contact Us", "Log in", "Courts", "Agencies served",
+                "Parks Departments"} & set(flat):
+        errors += fail(f"the homepage's segment labels were not kept once, or chrome was: {flat}")
+    # THE COMPANY'S VERIFIED QUOTES COME BEFORE ITS RAW PAGES, and our own notes cannot
+    # crowd out either: with a long write-up and long pages, every quote our profiles
+    # carry still goes, so does the scope note, and the pages keep their share.
+    many = [f"Clerks in county number {i} file their records with us" for i in range(6)]
+    rich = dict(c, description=words, buyer=words, profile={
+        "paragraphs": [words * 3], "quote": {"text": many[0], "url": "https://fx.example.org/q"},
+        "provenance": [{"url": "https://fx.example.org/q", "quote": x} for x in many[1:]]})
+    long_pages = [{"url": f"https://fx.example.org/p{i}", "lines": [words]} for i in range(3)]
+    ev = pg.evidence(rich, {"does": words, "gov_line": ["Clerk records"]}, long_pages)
+    got = {s["url"]: s for s in ev}
+    on_pages = sum(len(ln) for s in ev if s["url"].startswith("https://fx.example.org/p") for ln in s["lines"])
+    if got.get("https://fx.example.org/q", {}).get("lines") != many or "our scope note" not in got \
+            or on_pages < pg.BUDGET * pg.PAGE_SHARE - pg.CUT_MIN \
+            or sum(len(ln) for s in ev for ln in s["lines"]) > pg.BUDGET:
+        errors += fail(f"the verified quotes, the scope note or the pages lost their room: "
+                       f"{[(s['url'], sum(map(len, s['lines']))) for s in ev]}")
+    # THE SIX SUITES SELL TO THE MOST DEPARTMENTS, and may hold the most extras: they
+    # get SUITE_SCALE budgets to show the readers each department's words.
+    w = _groups_world()
+    loud = [dict(x, description=words, buyer=words, profile=dict(x["profile"], paragraphs=[words * 3]))
+            for x in w.cos]
+    with tempfile.TemporaryDirectory() as td:
+        for x in loud:
+            (pathlib.Path(td) / f"{x['id']}.json").write_text(json.dumps(
+                {"about": [{"url": x["website"], "text": "\n".join([words] * 4)}]}))
+        sent = pg.plan(loud, {}, w.doc, pathlib.Path(td))["sent"]
+    size = {i: sum(len(ln) for s in ev_ for ln in s["lines"]) for i, ev_ in sent.items()}
+    if not (pg.BUDGET < size["tyler-technologies"] <= pg.BUDGET * pg.SUITE_SCALE) \
+            or size["fx-plain"] > pg.BUDGET:
+        errors += fail(f"a suite was not given the larger budget, or another company was: {size}")
     return errors
 
 
@@ -15728,9 +15878,9 @@ def check_group_placer_agrees_only_where_both_reads_do() -> int:
     the company in a sub-group drawing from that old one.
     """
     errors = 0
-    w = _groups_world()
+    w = _groups_world(more=True)
     pg = w.pg
-    cap, suite_cap, _ = pg.cap_of(w.doc)
+    cap, suite_cap, _ = pg.cap_of()
     src = {c["id"]: pg.evidence(c, None, []) for c in w.cos}
     reads = {(r, i): pg.check_read(dict(w.say[(r, i)], why="x"), src[i], i == "tyler-technologies",
                                    w.groups, cap, suite_cap) for r, i in w.say}
@@ -15761,12 +15911,48 @@ def check_group_placer_agrees_only_where_both_reads_do() -> int:
     t = pg.old_targets(w.groups, w.doc)
     if w.X not in t.get(w.old, set()):
         errors += fail(f"the old pair {w.old} does not lead to {w.X}, which draws from it")
+    # AN EXTRA ON FILE IS CONFIRMED ONLY BY ONE NEW HOME BOTH READS NAME AS A CHECKED
+    # EXTRA (review 2026-12-15). fx-agree's old pair is where both reads put its MAIN
+    # group: kept, it would file the company twice in one place.
     also = pg.confirm_also(w.cos[0], reads[("A", "fx-agree")], reads[("B", "fx-agree")], t)
-    if [e["status"] for e in also] != ["confirmed", "not confirmed"]:
-        errors += fail(f"the extras on file were not confirmed only where both reads agree: {also}")
+    if [e["status"] for e in also] != ["collapses into the main", "not confirmed"]:
+        errors += fail(f"an extra on file that both reads made the main group was not set apart: {also}")
     one = pg.confirm_also(w.cos[0], reads[("A", "fx-agree")], reads[("B", "fx-split")], t)
     if one[0]["status"] != "one read":
         errors += fail(f"an extra on file only one read confirmed was called {one[0]['status']}")
+    fx_also = next(c for c in w.cos if c["id"] == "fx-also")
+    two = pg.confirm_also(fx_also, reads[("A", "fx-also")], reads[("B", "fx-also")], t)
+    if [(e["status"], e["code"]) for e in two] != [("confirmed", w.T1), ("split", None)]:
+        errors += fail(f"an extra on file was confirmed by two different new homes, or without its code: {two}")
+    # BOTH READS NAME EXTRA Y, ONLY ONE QUOTE IS REAL: Y is one read's, not agreed.
+    if v["fx-half"]["extras"] or [(x["g"], x["read"]) for x in v["fx-half"]["one_read"]] != [(w.Y, "A")] \
+            or not v["fx-half"]["needs_pick"]:
+        errors += fail(f"an extra both reads named, one quote failing, counted as agreed: {v['fx-half']}")
+    # A SCHOOL GROUP AND THE SCHOOLS LABEL: the owner's ("keep the school groups for
+    # school products"), never landed together by default.
+    if not v["fx-k12"]["needs_pick"] or v["fx-k12"]["schools"] != "agree" or not v["fx-k12"]["schools_conflict"]:
+        errors += fail(f"a company in a school group AND given the schools label was not his to settle: {v['fx-k12']}")
+
+    def row(i):
+        a, b = reads.get(("A", i)), reads.get(("B", i))
+        c = next(x for x in w.cos if x["id"] == i)
+        return {"v": v[i], "also": pg.confirm_also(c, a, b, t)}
+    d = {i: pg.defaults(row(i)) for i in v}
+    want_d = {
+        "fx-agree": {"main": w.X, "extra": {w.Y: True}, "schools": False,
+                     "also": {w.old: False, "Nowhere / Gone": False}},
+        # NOTHING OF A HELD COMPANY STARTS TICKED, not even an extra both found.
+        "fx-split2": {"main": None, "extra": {w.W: False}, "schools": False, "also": {w.wpair: False}},
+        "fx-k12": {"main": w.K, "extra": {}, "schools": False, "also": {}},
+        "fx-half": {"main": w.X, "extra": {w.Y: False}, "schools": False, "also": {}},
+        "fx-also": {"main": w.Z, "extra": {w.T1: True, w.S1: False, w.S2: False}, "schools": False,
+                    "also": {w.P: True, w.Q: False}},
+    }
+    for i, want in want_d.items():
+        if d[i] != want:
+            errors += fail(f"{i}: what lands by default is {d[i]}, not {want}")
+    if pg.defaults({"v": pg.agree(None, None), "also": []}) is not None:
+        errors += fail("a company no read answered for has defaults: the migration would move it unread")
     return errors
 
 
@@ -15782,6 +15968,7 @@ def check_group_placer_spends_only_what_it_may() -> int:
     Every call states thinking off and the house model, and no read is shown the
     company's current filing or the other read's answer.
     """
+    import copy
     import llm
     errors = 0
     w = _groups_world()
@@ -15797,12 +15984,26 @@ def check_group_placer_spends_only_what_it_may() -> int:
     with tempfile.TemporaryDirectory() as td:
         out = pathlib.Path(td) / "out"
         with _groups_fake_model(w) as calls:
-            inside = ROOT / "out" / f"groups-selftest-{os.getpid()}"     # /out is ignored by git
-            made_out = not inside.parent.exists()
+            # --OUT IN ANY GIT CHECKOUT THAT DOES NOT IGNORE IT IS REFUSED: this one's
+            # tracked folders, another checkout (the admin one is one `git add -A` from
+            # the public history), a worktree's .git file. Its ignored /out is fine.
+            inside = ROOT / f"groups-selftest-{os.getpid()}"             # not ignored by git
+            other = pathlib.Path(td) / "other-checkout"
+            (other / "kept").mkdir(parents=True)
+            subprocess.run(["git", "init", "-q", str(other)], capture_output=True, env=dict(
+                os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_TERMINAL_PROMPT="0"))
+            (other / ".gitignore").write_text("/ignored/\n")
+            tree = pathlib.Path(td) / "worktree-like"
+            tree.mkdir()
+            (tree / ".git").write_text("gitdir: /nowhere\n")
             try:
                 for argv in (["--run", "--max-usd", "17", "--out", str(out)],
                              ["--run", "--out", str(out)],
-                             ["--run", "--max-usd", "5", "--out", str(inside)],
+                             # (a git-archive copy of the repo is no checkout: nothing to refuse there)
+                             *([["--run", "--max-usd", "5", "--out", str(inside)]] if (ROOT / ".git").exists() else []),
+                             ["--run", "--max-usd", "5", "--out", str(other / "kept" / "groups")],
+                             ["--run", "--max-usd", "5", "--out", str(other)],
+                             ["--run", "--max-usd", "5", "--out", str(tree / "groups")],
                              ["--run", "--max-usd", "nan", "--out", str(out)]):
                     try:
                         with contextlib.redirect_stderr(io.StringIO()), \
@@ -15811,8 +16012,12 @@ def check_group_placer_spends_only_what_it_may() -> int:
                         errors += fail(f"place_groups ran with {argv}")
                     except SystemExit:
                         pass
+                for ok_out in (other / "ignored" / "groups", ROOT / "out" / "groups-selftest", out):
+                    if pg.out_problem(ok_out):
+                        errors += fail(f"--out {ok_out} was refused though no checkout keeps it: "
+                                       f"{pg.out_problem(ok_out)}")
             finally:
-                shutil.rmtree(inside.parent if made_out else inside, ignore_errors=True)
+                shutil.rmtree(inside, ignore_errors=True)
                 shutil.rmtree(out, ignore_errors=True)
             if calls:
                 errors += fail(f"a refused --run still asked the model ({len(calls)} calls)")
@@ -15831,6 +16036,20 @@ def check_group_placer_spends_only_what_it_may() -> int:
                                f" or crossed its cap: {said}")
             if abs(pg.ledger_total(out) - 0.04) > 1e-9:
                 errors += fail(f"the ledger under --out did not keep what was spent: {pg.ledger_total(out)}")
+            # A STOPPED RUN STILL SHOWS EVERY COMPANY IT PLANNED: the ones it never
+            # reached are "not read", with why, in the counts, the headline and a
+            # section of their own; --sheet-only keeps why it stopped (review 2026-12-15).
+            res = json.loads((out / "results.json").read_text())
+            page = (out / "review.html").read_text()
+            unread = [r["id"] for r in res["companies"] if r["v"]["status"] == "not read"]
+            if len(res["companies"]) != 5 or not unread or res["summary"].get("not_read") != len(unread) \
+                    or any("stopped" not in r["unread"] for r in res["companies"] if r["id"] in unread) \
+                    or f"of {len(w.cos)} companies placed" not in page or 'id="unread"' not in page:
+                errors += fail(f"a stopped run left the companies it never read off its results or sheet: "
+                               f"{[(r['id'], r['v']['status']) for r in res['companies']]}")
+            pg.run_pass(w.cos, scope, w.doc, out=out, mode="sheet", say=lambda s_: None)
+            if "STOPPED" in said and not json.loads((out / "results.json").read_text())["stopped"]:
+                errors += fail("--sheet-only forgot that the run it rebuilt from had stopped")
             rc, said = run(out, mode="run", max_usd=cap)
             if len(calls) != 4:
                 errors += fail(f"a second run into the same --out forgot what the first spent "
@@ -15873,6 +16092,65 @@ def check_group_placer_spends_only_what_it_may() -> int:
             rc, said = run(pathlib.Path(td3), mode="run", max_usd=5)
             if len(calls) != 1 or "nothing was billed" not in said:
                 errors += fail(f"an empty, unbilled answer (no key) did not stop the pass: {len(calls)} calls")
+        # A SHORT ANSWER IS NOT AN ANSWER for the companies it leaves out (review
+        # 2026-12-15): counted against the batch's keys, asked once more for only those,
+        # then reported, the rest cached; --sheet-only keeps the report; the next run
+        # asks only for the missing. A key written "c1" for "c01" is still that company.
+        with tempfile.TemporaryDirectory() as td4:
+            out4 = pathlib.Path(td4)
+            with _groups_fake_model(w, skip={"fx-plain"}) as calls:
+                pg.BATCH = 5
+                rc, said = run(out4, mode="run", max_usd=5)
+                res = json.loads((out4 / "results.json").read_text())
+                plain = next((r for r in res["companies"] if r["id"] == "fx-plain"), {})
+                short = [f for f in res["failed_batches"] if f.get("missing") == ["fx-plain"]]
+                again = [c["names"] for c in calls if len(c["names"]) == 1]
+                if rc == 0 or len(calls) != 4 or len(short) != 2 or again != [["Plainview"]] * 2 \
+                        or (plain.get("v") or {}).get("status") != "not read" \
+                        or "fx-plain" in json.dumps([r["v"]["extras"] for r in res["companies"]]):
+                    errors += fail(f"a batch answered short was not asked again for the rest, then reported "
+                                   f"with its unread company on the sheet ({len(calls)} calls, rc {rc}, "
+                                   f"{res['failed_batches']}, {plain.get('v', {}).get('status')})")
+                pg.run_pass(w.cos, scope, w.doc, out=out4, mode="sheet", say=lambda s_: None)
+                if json.loads((out4 / "results.json").read_text())["failed_batches"] != res["failed_batches"]:
+                    errors += fail("--sheet-only dropped the record of the batches that came back short")
+            with _groups_fake_model(w, loose_k=True) as calls:
+                rc, said = run(out4, mode="run", max_usd=5)
+                res = json.loads((out4 / "results.json").read_text())
+                if rc != 0 or [c["names"] for c in calls] != [["Plainview"]] * 2 \
+                        or res["summary"].get("not_read", 0) or res["failed_batches"]:
+                    errors += fail(f"the next run did not ask only for the companies left out, or misread "
+                                   f"'c1' as no company ({[c['names'] for c in calls]}, rc {rc})")
+        # THE FIRST RUN FREEZES THE PLAN: a company added, a description edited or a
+        # new batch size since cannot re-shuffle and re-price finished batches; and an
+        # answer given under another version of the groups is set aside, never re-mapped
+        # onto whatever sub-group holds its code now (review 2026-12-15).
+        with tempfile.TemporaryDirectory() as td5, _groups_fake_model(w) as calls:
+            out5 = pathlib.Path(td5)
+            pg.BATCH = 2
+            run(out5, mode="run", max_usd=5)
+            n0 = len(calls)
+            later = [dict(c, buyer=c["buyer"] + ", and more since") for c in w.cos] + \
+                [dict(w.cos[3], id="fx-new", name="Newcomer")]
+            pg.BATCH = 3
+            said = []
+            rc = pg.run_pass(later, scope, w.doc, out=out5, mode="run", max_usd=5, say=said.append)
+            res = json.loads((out5 / "results.json").read_text())
+            new = next((r for r in res["companies"] if r["id"] == "fx-new"), {})
+            if n0 != 6 or len(calls) != n0 or rc != 0 or "added" not in str(new.get("unread")):
+                errors += fail(f"a company added or edited after the plan was frozen re-priced finished "
+                               f"batches ({n0} then {len(calls)} calls) or was not shown as not in the plan: {new}")
+            doc2 = copy.deepcopy(w.doc)
+            sec = next(s for s in doc2["sectors"] if any(g["code"] == w.X for g in s["subgroups"]))
+            a_, b_ = sec["subgroups"][0], sec["subgroups"][1]
+            a_["code"], b_["code"] = b_["code"], a_["code"]          # the codes now mean other sub-groups
+            said = []
+            pg.run_pass(w.cos, scope, doc2, out=out5, mode="sheet", say=said.append)
+            res = json.loads((out5 / "results.json").read_text())
+            if res["summary"].get("set_aside_batches") != n0 or res["summary"].get("read", 0) \
+                    or "set aside" not in " ".join(said):
+                errors += fail(f"answers given under another version of the groups were re-mapped, not set "
+                               f"aside: {res['summary']}")
     after = {f.name: f.stat().st_mtime_ns for f in DATA.iterdir() if f.is_file()}
     if after != stamp:
         errors += fail("the placement pass wrote into data/: "
@@ -15884,7 +16162,7 @@ _GROUPS_SHEET_HARNESS = r"""
 const fs = require('fs');
 const {code, inputs, others, overs, meta} = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const els = inputs.map((a) => ({tagName: 'INPUT', type: a.type, value: a.value || 'on', checked: 'checked' in a,
-  dataset: {a: a['data-a'], k: a['data-k'], d: a['data-d']}}));
+  dataset: {a: a['data-a'], k: a['data-k'], d: a['data-d'], g: a['data-g']}}));
 const span = (k, key) => ({dataset: {[key]: k}, hidden: true, querySelector: () => null, appendChild() {}});
 const otherEls = others.map((k) => span(k, 'other')), overEls = overs.map((k) => span(k, 'over'));
 const byId = {meta: {textContent: JSON.stringify(meta)}, out: {value: ''}, tally: {textContent: ''},
@@ -15910,9 +16188,12 @@ ex.checked = false; fire(ex); res.untick = read(); res.untick_k = ex.dataset.k;
 ex.checked = true; fire(ex); res.back = read();
 const r = els.find((e) => e.dataset.a === 'pick' && !['hold', 'other'].includes(e.value));
 r.checked = true; fire(r); res.pick = read(); res.pick_k = r.dataset.k; res.pick_v = r.value;
-const box = (k) => ({checked: true, dataset: {k}});
+const box = (k, a = 'extra', g = k.split('|')[1], on = true) => ({checked: on, dataset: {k, a, g}});
 res.over = groupsSheet.overCap(meta, [box('fx-plain|A'), box('fx-plain|B'), box('fx-plain|C')]);
 res.suite = groupsSheet.overCap(meta, ['A', 'B', 'C', 'D'].map((g) => box('tyler-technologies|' + g)));
+res.with_also = groupsSheet.overCap(meta, [box('fx-plain|A'), box('fx-plain|B'), box('fx-plain|Old / Pair', 'also', 'C')]);
+res.same_g = groupsSheet.overCap(meta, [box('fx-plain|A'), box('fx-plain|B'), box('fx-plain|Old / Pair', 'also', 'B')]);
+res.also_off = groupsSheet.overCap(meta, [box('fx-plain|A'), box('fx-plain|B'), box('fx-plain|Old / Pair', 'also', 'C', false)]);
 res.tally = byId.tally.textContent;
 console.log(JSON.stringify(res));
 """
@@ -15931,7 +16212,7 @@ def check_group_placer_review_sheet() -> int:
     """
     import html.parser
     errors = 0
-    w = _groups_world()
+    w = _groups_world(more=True)
     pg = w.pg
     with tempfile.TemporaryDirectory() as td, _groups_fake_model(w):
         out = pathlib.Path(td)
@@ -15942,6 +16223,7 @@ def check_group_placer_review_sheet() -> int:
         res = json.loads((out / "results.json").read_text())
     if rc != 0 or not page:
         return fail("--sheet-only did not rebuild the review sheet from the cached reads")
+    errors += _groups_sheet_defaults_pinned(page, res)
     if not page.startswith("<title>"):
         errors += fail("the review sheet does not open with its <title>")
     if re.search(r"<\s*(!doctype|html|head|body)\b", page, re.I):
@@ -15958,7 +16240,7 @@ def check_group_placer_review_sheet() -> int:
     if "<script>alert(1)" in page or "Docketly &lt;script&gt;alert(1)&lt;/script&gt;" not in page:
         errors += fail("a company's name reached the review sheet as markup, not text")
     marks = [page.find(m) for m in ('class="nums"', 'id="pick"', 'id="one"', 'id="agreed"', 'id="also"',
-                                    'id="schools"', 'id="answers"')]
+                                    'id="schools"', 'id="unread"', 'id="answers"')]
     if -1 in marks or marks != sorted(marks):
         errors += fail(f"the review sheet's sections are missing or out of order: {marks}")
     shown = []
@@ -16018,6 +16300,103 @@ def check_group_placer_review_sheet() -> int:
         errors += fail("the copied answers are not compact JSON")
     if got["over"] != ["fx-plain"] or got["suite"] != []:
         errors += fail(f"the sheet's cap warning is wrong (plain {got['over']}, suite {got['suite']})")
+    # A KEPT EXTRA ON FILE IS A FILING TOO: main + 2 ticked extras + a kept 'also' is
+    # over the cap; one naming the same sub-group as a ticked extra counts once.
+    if got["with_also"] != ["fx-plain"] or got["same_g"] != [] or got["also_off"] != []:
+        errors += fail(f"the sheet's cap warning does not count the extras on file kept "
+                       f"({got['with_also']}, {got['same_g']}, {got['also_off']})")
+    return errors
+
+
+def _groups_sheet_defaults_pinned(page: str, res: dict) -> int:
+    """EVERY TICK THE SHEET STARTS WITH, pinned against the reads (review 2026-12-15).
+
+    "Copy my answers" carries only his changes from the defaults, so a default IS a
+    ruling: a box that starts ticked lands with no line in his answers. Worked out here
+    from the reads themselves, not from place_groups.defaults(), so a change there that
+    lets an unagreed or unquoted placement land fails here:
+      hold:id         the main both reads agree on
+      extra:id|G      both reads found G, BOTH quotes checked, and the main is agreed
+      schools:id      both reads quoted the label, neither put it in a school group,
+                      and the main is agreed
+      also:id|OLD     both reads named the same new home for it as a checked extra,
+                      and the main is agreed
+    Everything else starts unticked: one read's extras and labels, extras on file not
+    confirmed, a held company's everything. A split main starts on Hold. A quote that
+    failed has no ticked box. Every box is on the page once, its tick is its data-d,
+    and results.json's `defaults` (the migration's starting point) says the same."""
+    import html.parser
+    errors = 0
+
+    class Boxes(html.parser.HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.boxes, self.radios = [], []
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if tag != "input" or "data-a" not in a:
+                return
+            if a.get("type") == "radio":
+                self.radios.append(a)
+            else:
+                self.boxes.append(a)
+    p = Boxes()
+    p.feed(page)
+    on_page = collections.Counter((b["data-a"], b["data-k"]) for b in p.boxes)
+    twice = [k for k, n in on_page.items() if n > 1]
+    if twice:
+        errors += fail(f"the review sheet shows one choice in two boxes: {twice[:3]}")
+    for b in p.boxes:
+        if ("checked" in b) != (b.get("data-d") == "1"):
+            errors += fail(f"a box's tick is not its default: {b}")
+    want: dict = {}
+    for r in res["companies"]:
+        v, cid = r["v"], r["id"]
+        if v["status"] == "not read":
+            if r.get("defaults") is not None:
+                errors += fail(f"{cid} was not read but carries defaults the migration would apply")
+            continue
+        main = bool(v["main"])
+        if main:
+            want[("hold", cid)] = "1"
+        for x in v["extras"]:
+            if not (x["a"]["ok"] and x["b"]["ok"]):
+                errors += fail(f"{cid}: extra {x['g']} counts as found by both reads with a quote that failed")
+            want[("extra", f"{cid}|{x['g']}")] = "1" if main and x["a"]["ok"] and x["b"]["ok"] else "0"
+        for x in v["one_read"]:
+            want[("extra", f"{cid}|{x['g']}")] = "0"
+        if v["schools"]:
+            want[("schools", cid)] = "1" if main and v["schools"] == "agree" and not v["schools_conflict"] else "0"
+        for e in r["also"]:
+            want[("also", f"{cid}|{e['old']}")] = "1" if main and e["status"] == "confirmed" and e["code"] else "0"
+        d = r["defaults"]
+        mirror = {("hold", cid): "1"} if d["main"] else {}
+        mirror.update({("extra", f"{cid}|{g}"): "1" if on else "0" for g, on in d["extra"].items()})
+        if v["schools"]:
+            mirror[("schools", cid)] = "1" if d["schools"] else "0"
+        mirror.update({("also", f"{cid}|{o}"): "1" if on else "0" for o, on in d["also"].items()})
+        if mirror != {k: x for k, x in want.items() if k[1] == cid or k[1].startswith(cid + "|")}:
+            errors += fail(f"{cid}: results.json's defaults are not the sheet's ticks: {d}")
+        for f_ in v["failed"]:
+            k = ("extra", f"{cid}|{f_['g']}") if f_["what"] == "extra" else ("schools", cid)
+            if want.get(k) == "1":
+                errors += fail(f"{cid}: a placement whose quote failed starts ticked: {f_}")
+    got = {(b["data-a"], b["data-k"]): b.get("data-d") for b in p.boxes}
+    for k in sorted(set(want) | set(got)):
+        if want.get(k) != got.get(k):
+            errors += fail(f"the review sheet's default for {k} is {got.get(k)!r}, not {want.get(k)!r}")
+    picked = [r for r in p.radios if "checked" in r and r.get("value") != "hold"]
+    if picked or not p.radios:
+        errors += fail(f"a main the reads split on starts on a group, not on Hold: {picked}")
+    statuses = {r["v"]["status"] for r in res["companies"]} | \
+        {e["status"] for r in res["companies"] for e in r["also"]}
+    for need in ("agree", "disagree", "confirmed", "split", "collapses into the main", "one read", "not confirmed"):
+        if need not in statuses:
+            errors += fail(f"the review sheet's fixture has no {need!r} case, so its default goes unchecked")
+    for kind in ("hold", "extra", "schools", "also"):
+        if {d for (a, _), d in want.items() if a == kind} != ({"1"} if kind == "hold" else {"0", "1"}):
+            errors += fail(f"the review sheet's fixture does not show a {kind} box both ticked and unticked")
     return errors
 
 
@@ -103039,6 +103418,7 @@ def main() -> int:
     errors += check_conference_counts_reach_both_events()
     errors += check_no_model_call_inherits_a_costly_default()
     errors += check_groups_proposed_is_well_formed()
+    errors += check_group_placer_cap_has_one_source()
     errors += check_group_placer_believes_only_quotes_it_finds()
     errors += check_group_placer_agrees_only_where_both_reads_do()
     errors += check_group_placer_spends_only_what_it_may()

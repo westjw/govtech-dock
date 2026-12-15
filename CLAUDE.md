@@ -3034,14 +3034,19 @@ company with two blind reads on API credit (~$12, range $9-16)" with
   each sub-group draws from (the migration's redirects come from those).
   `check_groups_proposed_is_well_formed` keeps every live pair accounted for.
 - **`scripts/place_groups.py` is the council rule run at scale**: two reads
-  that never see each other or the current filing, every quote found by code
-  in the company's own words or the placement is void, agreement decided by
-  code. A dry run is the default; `--run` needs `--max-usd` (16 at most,
-  counted across runs into one `--out`) and `--out` outside the repo, since
-  the cache holds other companies' page text. Run a `--limit` trial first.
+  that never see each other or the current filing, every quote (3 words or
+  more) found by code in the company's own words or the placement is void,
+  agreement decided by code. The cap is `admin.MAX_PLACEMENTS` and
+  `data/placement_suites.json`, never a copy in `groups_proposed.json`. A dry
+  run is the default; `--run` needs `--max-usd` (16 at most, counted across
+  runs into one `--out`) and an `--out` no git checkout keeps (any checkout,
+  the admin one included), since the cache holds other companies' page text.
+  The first run freezes `--out/plan.json`; cached answers count only under
+  the prompt they were asked under. Run a `--limit` trial first.
 - **Nothing it writes lands.** The owner ticks `review.html` (a private
-  artifact) and pastes "Copy my answers" back; the migration applies only
-  that, and only then do the new groups reach `schema.json`.
+  artifact) and pastes "Copy my answers" back; the migration starts from each
+  company's `defaults` in `results.json` (None: not read, leave it as it is),
+  applies only his changes, and only then do the new groups reach `schema.json`.
 
 ## The 2026-09-02 review, and what it found about the guards
 

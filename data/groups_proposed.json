@@ -1,19 +1,6 @@
 {
- "about": "The proposed groups (sectors) and sub-groups (categories) shown to the owner on 2026-12-15, cleaned for the placement pass (scripts/place_groups.py) and its review sheet. NOTHING READS THIS FILE BUT THAT PASS: data/schema.json stays the live scheme until the owner OKs the review sheet and the migration writes the new names. Each sub-group carries a short code the model answers with, one neutral sentence saying what belongs there, and `from`: the old 'Sector / Category' pairs whose companies it draws from, for the migration's renamed map. `retired` lists the old catch-alls that end with no single home. Sub-groups whose action was 'remove' (the catch-alls, Corrections, Streets, Elections, Libraries, Permitting & Licensing) and the old categories that only split or merge away are not destinations and are left out.",
+ "about": "The proposed groups (sectors) and sub-groups (categories) shown to the owner on 2026-12-15, cleaned for the placement pass (scripts/place_groups.py) and its review sheet. NOTHING READS THIS FILE BUT THAT PASS: data/schema.json stays the live scheme until the owner OKs the review sheet and the migration writes the new names. Each sub-group carries a short code the model answers with, one neutral sentence saying what belongs there, and `from`: the old 'Sector / Category' pairs whose companies it draws from, for the migration's renamed map. `retired` lists the old catch-alls that end with no single home. Sub-groups whose action was 'remove' (the catch-alls, Corrections, Streets, Elections, Libraries, Permitting & Licensing) and the old categories that only split or merge away are not destinations and are left out. The cap is not here: admin.MAX_PLACEMENTS and data/placement_suites.json hold it (its numbers, its six suites and the owner's words), the one source the pass and the desk both read.",
  "decided_on": "2026-12-15",
- "cap": {
-  "rule": "Main group plus 2, and up to 5 for big multi-line suites you name (Tyler, Esri, Axon, CentralSquare, Conduent, Granicus)",
-  "extras": 2,
-  "suite_extras": 4,
-  "suites": [
-   "tyler-technologies",
-   "esri",
-   "axon",
-   "centralsquare-technologies",
-   "conduent",
-   "granicus"
-  ]
- },
  "sectors": [
   {
    "name": "Public Safety",
