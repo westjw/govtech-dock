@@ -148,6 +148,28 @@ def is_old(sector, category=None, renamed: dict | None = None) -> str | None:
     return None
 
 
+def category_went(sector: str, category: str, renamed: dict) -> str | None:
+    """Where `renamed` sends a category itself (renamed, moved, merged, split
+    or removed): a "Sector / Category" or the "Sector" a split opens. None
+    when it holds no entry for that category, whatever its sector became.
+
+    Its sector may have been renamed before the category's own move or after
+    it, so the category's entry is under the sector's name then: the name
+    given, the one it became, or any other that became it. A category merged
+    and its sector renamed after, in one run or two, is under the old sector
+    name, where is_old(new sector name, category) does not look (review,
+    2026-12-15, round 4: SLED HQ's key for it read as lost)."""
+    if not isinstance(sector, str) or not isinstance(category, str):
+        return None
+    now = renamed.get(sector) if isinstance(renamed.get(sector), str) else sector
+    for s in dict.fromkeys([sector, now] + sorted(
+            o for o, v in renamed.items() if isinstance(o, str) and SEP not in o and v == now)):
+        t = renamed.get(join(s, category))
+        if isinstance(t, str):
+            return t
+    return None
+
+
 def resolve_record(rec: dict, renamed: dict | None = None) -> dict:
     """A company or posting record with its primary filing and each `also`
     under the names they carry now. A filing whose old name was SPLIT keeps

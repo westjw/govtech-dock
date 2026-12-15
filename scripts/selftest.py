@@ -97096,7 +97096,9 @@ def check_suppliers_land_in_the_govtech_categories() -> int:
       - junk and duplicates keep their step 1 status, a duplicate of a board
         company names kind "company";
       - no address in any quote; sector keys are fixed and never removed, and
-        so are the slugs of the industries suppliers are filed under.
+        so are the slugs of the industries suppliers are filed under - unless
+        a regroup sent the category on (schema.json `renamed`): then a note
+        says to re-file its suppliers until the export is rebuilt.
     """
     import shutil
     import tempfile
@@ -97392,6 +97394,28 @@ def check_suppliers_land_in_the_govtech_categories() -> int:
     slugs = [SC.category_key(n, c) for n, cats in pairs.items() if n in SC.SECTOR_KEYS for c in cats]
     if len(slugs) != len(set(slugs)):
         errors += fail("two categories share an industry slug")
+    # A KEY HQ FILES SUPPLIERS UNDER, SENT ON BY A REGROUP, IS A NOTE (review,
+    # 2026-12-15, round 4): merged into a live category (after its sector was
+    # renamed, or before), or split to a sector - each said with the step
+    # that re-files its suppliers. One schema.json `renamed` sends nowhere,
+    # or nowhere live, FAILS.
+    names = ("kept", "merged", "split", "early", "gone", "ghost")
+    probe = {"industries": [{"slug": f"probe/{x}", "name": x.title(), "sector": "probe"} for x in names],
+             "assignments": [{"supplier_id": f"s{i}", "industry": f"probe/{x}"}
+                             for i, x in enumerate(names + ("merged",))]}
+    moved = {"Probe": "Probe Now", "Probe Now / Merged": "Probe Now / Kept", "Probe Now / Split": "Other",
+             "Probe / Early": "Probe Now / Kept", "Probe Now / Ghost": "Other / Nowhere"}
+    lost, said = _hq_filed_keys_lost(probe, {("Probe Now", "Kept"): "probe/kept", ("Other", "Here"): "other/here"},
+                                     {"Probe Now": "probe", "Other": "other"}, moved,
+                                     {"Probe Now": ["Kept"], "Other": ["Here"]})
+    noted = [x for x in names if any(f"probe/{x} into " in line for line in said)]
+    failed = [x for x in names if any(f"probe/{x}'" in line for line in lost)]
+    if (failed, noted) != (["gone", "ghost"], ["merged", "split", "early"]) or len(lost) > 1 \
+            or not all("4 supplier(s)" in line and "run supplier_categories.py --write on the machine "
+                       "with the page caches" in line for line in said):
+        errors += fail(f"industry keys SLED HQ files suppliers under, no category carrying them now: FAILED "
+                       f"{failed} and noted for re-filing {noted} ({said}), not FAILED the two schema.json "
+                       f"`renamed` sends nowhere live and noted the 4 suppliers of the three it sends on")
     out = DATA / "supplier_categories.json"
     if out.exists():
         doc = json.loads(out.read_text())
@@ -97399,12 +97423,17 @@ def check_suppliers_land_in_the_govtech_categories() -> int:
         gone = shipped - set(SC.SECTOR_KEYS.values())
         if gone:
             errors += fail(f"sector key(s) SLED HQ joins on were removed: {sorted(gone)}")
-        # an industry HQ files suppliers under keeps its slug; an empty one may go
-        filed = {x.get("industry") for x in doc.get("assignments") or []}
-        lost = filed - set(SC.CATEGORY_KEYS.values())
-        if lost:
-            errors += fail(f"industry slug(s) SLED HQ files suppliers under were removed "
-                           f"or renamed: {sorted(lost)[:5]}")
+        # an industry HQ files suppliers under keeps its slug; an empty one may
+        # go, and one a regroup sent on (schema.json `renamed`) is a note with
+        # the step that re-files its suppliers (_hq_filed_keys_lost)
+        import group_names as G
+        lost, refile = _hq_filed_keys_lost(doc, SC.CATEGORY_KEYS, SC.SECTOR_KEYS,
+                                           G.renamed_of(json.loads((DATA / "schema.json").read_text())),
+                                           pairs)
+        for line in lost:
+            errors += fail(line)
+        for line in refile:
+            note(line)
         known = {x["slug"] for x in doc.get("industries") or []}
         bad = [x for x in doc.get("assignments") or [] if x.get("industry") not in known]
         if bad:
@@ -97593,6 +97622,52 @@ def _say_industries_hq_loses(doc: dict, keys: dict, sector_keys: dict, renamed: 
     for line in refile:
         note(line)
     return errors
+
+
+def _hq_now(sector_key, name, sector_keys: dict, renamed: dict) -> str | None:
+    """Where schema.json `renamed` sends the category an SLED HQ export knows
+    by its sector key and name (group_names.category_went, under the name
+    that sector carries now): None when it sends it nowhere."""
+    import group_names as G
+    s = next((n for n, k in sector_keys.items() if k == sector_key), None)
+    return G.category_went(s, name, renamed) if s is not None else None
+
+
+def _hq_filed_keys_lost(doc: dict, keys: dict, sector_keys: dict, renamed: dict,
+                        pairs: dict) -> tuple[list[str], list[str]]:
+    """The industry keys SLED HQ files suppliers under (the export's
+    `assignments`) that no category carries now: (FAIL lines, note lines).
+
+    A KEY A REGROUP SENT ON IS A NOTE (review, 2026-12-15, round 4): a
+    category merged, split or removed takes its key with it, and its
+    suppliers stay filed under that key until data/supplier_categories.json
+    is rebuilt, which needs the supplier page caches CI does not have - a
+    FAIL here kept the nightly red after every such regroup, until the
+    owner's machine re-exported. Where schema.json `renamed` sends the
+    category HQ knows that key by to a live group, it is said with the step
+    that re-files its suppliers. A key `renamed` sends nowhere live was
+    removed or renamed away: a FAIL. Which key the group it went to carries
+    is check_every_category_keeps_its_industry_key's to hold."""
+    import collections
+    import group_names as G
+    filed = collections.Counter(a.get("industry") for a in doc.get("assignments") or []
+                                if isinstance(a, dict))
+    head = {i.get("slug"): i for i in doc.get("industries") or [] if isinstance(i, dict)}
+    went, unsent = {}, []
+    for slug in sorted(set(filed) - set(keys.values()), key=str):
+        i = head.get(slug) or {}
+        now = _hq_now(i.get("sector"), i.get("name"), sector_keys, renamed)
+        s, c = G.split(now) if now is not None else (None, None)
+        if s in pairs and (c is None or c in pairs[s]):
+            went[slug] = now
+        else:
+            unsent.append(slug)
+    fails = [f"industry slug(s) SLED HQ files suppliers under were removed or renamed, and schema.json "
+             f"`renamed` sends none of them to a live group: {unsent[:5]}"] if unsent else []
+    notes = [f"SLED HQ: {sum(filed[x] for x in went)} supplier(s) filed under industry key(s) a regroup "
+             f"sent on ({'; '.join(f'{x} into {went[x]}' for x in sorted(went))}) need re-filing: run "
+             f"supplier_categories.py --write on the machine with the page caches"] if went else []
+    return fails, notes
 
 
 def _industries_hq_loses(doc: dict, keys: dict, sector_keys: dict, renamed: dict,
