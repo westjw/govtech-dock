@@ -2593,17 +2593,28 @@ rulings on those counts:
     skeptic silent on it) is written UNCLEAR with its ad's `ad_sha` and `tries`
     (`review_roles.read_company`'s `unread`); `scope_review.retry_due` reads it once more
     the next night, and after `STAFF_TRIES` (2) paid reads of that ad only for a changed ad.
+    WHAT CI CAN NEVER BUY AGAIN WAITS FOR NOTHING (review, 2026-12-14): a role read before on
+    a Workday board (a one more try too: `staff_phase` never reads Workday again) and a
+    page-read role's second look (no feed gives it an ad to change) are
+    `scope_review.no_new_words`; `staff_pending`, given the companies, leaves them out and
+    `staff_never_again` counts them (`never`), so they are not "due" for ever.
   - THE SITE: `build_board.no_read_why` gives such a role None (it waits to be read) and
     "abroad" when it is placed outside the US; business-first stays "b2b". The board's
     `unlisted` changes on the next crawl or redraw.
-  - The summary has its own lines (waiting, read, share spent, unchanged, grounding) and
-    lists those read in and those read B2B or federal (kept waiting, no ruling), never the
-    unclear (most corporate roles); the commit message's "N off (B2B/federal)" counts
-    sellers only and adds "; N of them not sellers', K let in".
+  - The summary has its own lines and lists those read in and those read B2B or federal
+    (kept waiting, no ruling), never the unclear (most corporate roles); the commit
+    message's "N off (B2B/federal)" counts sellers only and adds "; N of them not sellers',
+    K let in". THE COUNTS NAME WHAT HAPPENS (review, 2026-12-14): "waiting to be read" is
+    the roles never read or due their one more try; "read before and still waiting, offered
+    again only for a changed ad" the second looks, with how many were checked that night
+    and unchanged; the roles CI can never buy again are said apart; and a read paid for that
+    gave no verdict is "paid, no answer" (`review_roles.no_answer`), never one of the "N
+    read" (summary, commit message, `scope_review.apply`'s line and journal reason).
   `check_the_ci_role_review_reads_a_mixed_companys_other_roles_and_lets_the_sled_ones_in`,
   `check_the_ci_role_review_reads_other_roles_out_of_their_own_share_after_the_sellers`,
   `check_the_ci_role_review_reads_an_other_roles_ad_once_unless_it_changes`,
   `check_a_paid_read_of_an_other_role_with_no_verdict_is_not_bought_again_for_the_same_ad`,
+  `check_the_staff_read_counts_only_what_it_can_buy_and_a_paid_read_with_no_answer_apart`,
   `check_a_government_first_companys_other_roles_are_untouched_by_the_staff_read`, and the
   third round of `check_a_waiting_role_is_promised_only_the_read_it_gets` (24 of 24
   mutations caught).

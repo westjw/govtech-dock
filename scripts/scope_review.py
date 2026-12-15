@@ -284,7 +284,8 @@ def pending(board: dict, scope: dict, reviews: dict, waiting=frozenset(), today:
 # skeptic silent on it) is recorded UNCLEAR with the digest of that ad and `tries`, the
 # paid reads of THAT ad that gave nothing (review_roles.read_company). It is read once more
 # the next night (retry_due), and after STAFF_TRIES such reads only for a changed ad: the
-# same ad is never bought night after night.
+# same ad is never bought night after night. Not on a Workday board, which the review never
+# reads again: there nothing is due (no_new_words).
 STAFF_TRIES = 2
 
 
@@ -307,18 +308,65 @@ def staff_second_look(review: dict, today: str) -> bool:
     return second_look(review, today)
 
 
+def workday_url(url) -> bool:
+    """Is this a Workday address? Workday is read on the owner's Mac only
+    (ats.WORKDAY_SNAPSHOT; owner, 2026-11-17): the nightly review's runners are refused there."""
+    import urllib.parse
+    try:
+        host = (urllib.parse.urlsplit(url or "").hostname or "").lower()
+    except ValueError:
+        return True
+    return "workday" in host
+
+
+def on_workday(co, url) -> bool:
+    """Is a role on a Workday board: its company's feed, or its own link?"""
+    return ((co or {}).get("ats") or {}).get("type") == "workday" or workday_url(url)
+
+
+def no_new_words(review, rs: list, co) -> bool:
+    """Is a read on file of a role that is NOT a seller's one the nightly review can never
+    buy again (review, 2026-12-14)? Then it is no second look and nothing waits for it:
+      - a role on a WORKDAY board, whatever the read (a one more try too): the review never
+        reads Workday, so no new words can reach the role (review_roles.staff_phase skips
+        every earlier read there; the owner's machine reads Workday);
+      - a role the PAGE READER read off a careers page, for a second look: no feed gives it
+        an ad, so its ad can never change (review_roles.ad_changed), and only a changed ad
+        buys a second look. Its one more try (retry_due) is still bought."""
+    p = (rs or [{}])[0]
+    if on_workday(co, p.get("url")):
+        return True
+    return p.get("read_by") == "page-reader" and not retry_due(review)
+
+
 def staff_pending(board: dict, scope: dict, reviews: dict, profiles, waiting=frozenset(),
-                  today: str | None = None) -> dict:
+                  today: str | None = None, cos: dict | None = None) -> dict:
     """The staff_set openings that WAIT (one on the board shows already: its title placed it,
     a reader read it in, or a person captured it) and that nobody has ruled on, nobody has
     read, or whose read is due a second look (staff_second_look). review_roles reads a second
     look again only when the role's ad has changed since (its `ad_sha`): an ad already
-    read is never paid for twice."""
+    read is never paid for twice.
+
+    With `cos` ({company_id: company}), what the review can NEVER buy again is left out
+    (no_new_words: a role on a Workday board read before, a page-read role's second look),
+    so it is not counted night after night as waiting for a read that never comes (review,
+    2026-12-14); `staff_never_again` counts it instead."""
     today = today or dt.date.today().isoformat()
     waiting = frozenset(waiting or ())
     return {k: rs for k, rs in staff_set(board, profiles).items()
             if k in waiting and not ruled(k, rs, scope)
-            and (k not in reviews or staff_second_look(reviews[k], today))}
+            and (k not in reviews or (staff_second_look(reviews[k], today)
+                                      and not (cos is not None
+                                               and no_new_words(reviews[k], rs, cos.get(rs[0].get("company_id"))))))}
+
+
+def staff_never_again(board: dict, scope: dict, reviews: dict, profiles, waiting, cos: dict,
+                      today: str | None = None) -> dict:
+    """The waiting roles that are not sellers' whose read on file would be due again but that
+    the review can never buy again (no_new_words): what staff_pending leaves out given `cos`."""
+    every = staff_pending(board, scope, reviews, profiles, waiting, today)
+    buy = staff_pending(board, scope, reviews, profiles, waiting, today, cos=cos)
+    return {k: rs for k, rs in every.items() if k not in buy}
 
 
 def ads_for(want: dict, companies: dict) -> dict:
@@ -546,9 +594,14 @@ def apply(verdicts: list, write: bool, by: str) -> int:
         # (staff_second_look; review, 2026-12-14)
         off = [r for r in ok if r["verdict"] in OFF and not r.get("staff")]
         kept_waiting = [r for r in ok if r["verdict"] in OFF and r.get("staff")]
-        counts = collections.Counter(r["verdict"] for r in ok)
+        # a read PAID FOR THAT GAVE NO VERDICT (UNCLEAR with `tries`) is kept, and said as
+        # "paid, no answer", never counted as a read (review, 2026-12-14)
+        no_answer = [r for r in ok if "tries" in r]
+        answered = [r for r in ok if "tries" not in r]
+        counts = collections.Counter(r["verdict"] for r in answered)
         read_in = sum(1 for r in ok if r["verdict"] in ("SLED", "MIXED") and r["opening_id"] in waiting)
-        print(f"read {len(ok)}: " + ", ".join(f"{n} {v}" for v, n in sorted(counts.items()))
+        print(f"read {len(answered)}: " + ", ".join(f"{n} {v}" for v, n in sorted(counts.items()))
+              + (f"; {len(no_answer)} paid, no answer (kept UNCLEAR with the ad's digest)" if no_answer else "")
               + f"; {len(off)} come off the board"
               + (f"; {len(kept_waiting)} not a seller's read B2B or federal, kept waiting with no ruling"
                  if kept_waiting else "")
@@ -574,8 +627,9 @@ def apply(verdicts: list, write: bool, by: str) -> int:
                                         "quote": r["quote"][:400] or None, "on": today, "by": by,
                                         **({"ad_sha": r["ad_sha"]} if "ad_sha" in r else {}),
                                         **({"tries": r["tries"]} if "tries" in r else {})}
-        why = (f"daily scope review, {today}: {len(ok)} new roles read (a reader and a skeptic); "
-               f"{len(off)} B2B or federal off, per the owner's 2026-10-27 ruling"
+        why = (f"daily scope review, {today}: {len(answered)} new roles read (a reader and a skeptic); "
+               + (f"{len(no_answer)} paid, no answer, kept UNCLEAR with the ad's digest; " if no_answer else "")
+               + f"{len(off)} B2B or federal off, per the owner's 2026-10-27 ruling"
                + (f"; {len(kept_waiting)} not sellers' read B2B or federal, kept waiting (no ruling)"
                   if kept_waiting else ""))
         # force: the count was printed above and the run's summary names

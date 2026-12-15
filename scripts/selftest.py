@@ -19081,11 +19081,15 @@ def check_the_ci_role_review_reads_an_other_roles_ad_once_unless_it_changes() ->
     if reviews.get(f"{_RR_ACME}::Integration Engineer", {}).get("verdict") != "B2B" or scope:
         errors += fail(f"a held B2B read whose ad has not changed was rewritten, or a ruling was written "
                        f"({sorted(scope)}): it waits, read again only for a changed ad")
-    if asked != want or rep["staff"]["unchanged"] != 4 or rep["staff"]["again"] != 7:
+    # the counts (review, 2026-12-14): the Workday technician is no second look at all
+    # (scope_review.no_new_words), so it is neither due nor unchanged but `never`
+    if asked != want or rep["staff"]["unchanged"] != 3 or rep["staff"]["again"] != 6 \
+            or rep["staff"].get("never") != 1 or rep["staff"]["pending"] != 1:
         errors += fail(f"the review read {sorted(asked)} again ({rep['staff']['unchanged']} left unchanged, "
-                       f"{rep['staff']['again']} due): wanted {sorted(want)}: a changed ad, a read with no digest "
-                       f"and a role nobody read; never the same ad, an ad the feed did not give, a Workday role, "
-                       f"or a read too recent for a second look")
+                       f"{rep['staff']['again']} due a second look, {rep['staff'].get('never')} never again, "
+                       f"{rep['staff']['pending']} waiting): wanted {sorted(want)}: a changed ad, a read with no "
+                       f"digest and a role nobody read; never the same ad, an ad the feed did not give, a Workday "
+                       f"role, or a read too recent for a second look")
     if reviews.get(_RR_IMPL, {}).get("ad_sha") != rr.ad_digest(_RR_STAFF_ADS[_RR_IMPL]) \
             or reviews.get(_RR_PAYROLL, {}).get("on") != "2026-10-01":
         errors += fail("a role read again does not keep its new ad's digest, or one not read again was rewritten")
@@ -19185,6 +19189,126 @@ def check_a_paid_read_of_an_other_role_with_no_verdict_is_not_bought_again_for_t
     if sr.retry_due({"tries": True}) or sr.retry_due({"tries": sr.STAFF_TRIES}) or not sr.retry_due({"tries": 1}) \
             or sr.retry_due({}):
         errors += fail("retry_due: one more try after a first read with nothing to show, never after STAFF_TRIES")
+    return errors
+
+
+def check_the_staff_read_counts_only_what_it_can_buy_and_a_paid_read_with_no_answer_apart() -> int:
+    """The read of the roles that are not sellers' waits on, and counts, only what it can buy;
+    a read paid for that gave no verdict is "paid, no answer", never a read.
+
+    Review, 2026-12-14: a paid read with no verdict (tries 1) is due the next night
+    (scope_review.retry_due), but review_roles.staff_phase never reads a Workday role again,
+    so one on a Workday board stayed "due" for ever; a page-read role's second look can never
+    be bought either (no feed gives it an ad to change); a held B2B read a fortnight old
+    whose ad has not changed is checked, not read. They were counted night after night as
+    waiting (pending), due (again) and unchanged, and the commit message's "N read" and the
+    staff "read today" counted a paid read with no verdict as a read. Now staff_pending,
+    given the companies, leaves out what this job can never buy (no_new_words, counted as
+    `never` and said apart), `pending` is what waits for a read (never read, or one more
+    try), `again` the reads offered only for a changed ad, and every count names "paid, no
+    answer" apart: the summary, the commit message (still the review's own to the
+    watchdog) and scope_review.apply's line."""
+    import review_roles as rr
+    import scope_review as sr
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import watchdog
+    errors = 0
+    today = dt.date.today()
+    yday = (today - dt.timedelta(days=1)).isoformat()
+    old = {"verdict": "UNCLEAR", "why": "no buyer named", "quote": None, "on": "2026-10-01", "by": "agent:x"}
+    paid = dict(old, why="paid for, no usable verdict", on=yday, ad_sha="", tries=1)
+    wd_url = "https://acme.wd1.myworkdayjobs.com/en-US/acme/job/Columbus/Field-Engineer_R1"
+    k_wd = f"{_RR_ACME}::Field Engineer"                # its own link on Workday, a paid read with no verdict
+    k_cco = f"{_RR_CCO}::Field Technician"              # a Workday company, an UNCLEAR a fortnight old
+    k_page_old = f"{_RR_ACME}::Office Manager"          # read off a careers page, a second look
+    k_page_try = f"{_RR_ACME}::Receptionist"            # read off a careers page, its one more try
+    k_b2b = f"{_RR_ACME}::Integration Engineer"         # held B2B a fortnight old, the same ad tonight
+    reviews = {k_wd: paid, k_cco: dict(old, ad_sha=""), k_page_old: dict(old, ad_sha=""),
+               k_page_try: dict(paid, ad_sha=""),
+               k_b2b: dict(old, verdict="B2B", why="banks", quote="our commercial banking customers",
+                           ad_sha=rr.ad_digest("Integrate banks."))}
+    files = _rr_staff_files(reviews=reviews)
+    files["held_roles.json"]["roles"] += [
+        dict(_rr_staff_note(_RR_ACME, "Field Engineer", "2026-09-01"), url=wd_url),
+        _rr_staff_note(_RR_CCO, "Field Technician", "2026-09-02"),
+        dict(_rr_staff_note(_RR_ACME, "Office Manager", "2026-09-03"), read_by="page-reader"),
+        dict(_rr_staff_note(_RR_ACME, "Receptionist", "2026-09-04"), read_by="page-reader"),
+        _rr_staff_note(_RR_ACME, "Integration Engineer", "2026-09-05")]
+    files["scope_profiles.json"][_RR_CCO] = _RR_PROFILE
+    for c in files["companies.json"]:
+        if c["id"] == _RR_CCO:
+            c["ats"] = {"type": "workday", "ref": "cco.wd1.myworkdayjobs.com/cco"}
+    notes = files["held_roles.json"]["roles"]
+    if any(n["quota_carrying"] for n in notes):
+        errors += fail("a fixture role meant not to be a seller's is classified as one")
+    board = sr.with_held(files["board.json"], notes)
+    waiting = {n["opening_id"] for n in notes}
+    cos = {c["id"]: c for c in files["companies.json"]}
+    profiles = files["scope_profiles.json"]
+    never = {k_wd, k_cco, k_page_old}
+    every = set(sr.staff_pending(board, {}, files["scope_reviews.json"], profiles, waiting))
+    try:
+        buy = set(sr.staff_pending(board, {}, files["scope_reviews.json"], profiles, waiting, cos=cos))
+        left = set(sr.staff_never_again(board, {}, files["scope_reviews.json"], profiles, waiting, cos))
+    except (TypeError, AttributeError) as exc:
+        errors += fail(f"staff_pending cannot leave out what the review can never buy again ({exc})")
+        buy, left = every, set()
+    if not never <= every or buy & never or left != never or not {k_page_try, k_b2b, _RR_IMPL} <= buy:
+        errors += fail(f"staff_pending given the companies keeps {sorted(buy & never)} and staff_never_again "
+                       f"names {sorted(left)}: a Workday role read before (a one more try too) and a page-read "
+                       f"role's second look are never bought again, so nothing waits for them; a page-read "
+                       f"role's one more try and a held read that a changed ad would buy stay offered")
+    nnw = getattr(sr, "no_new_words", None)
+    if nnw is None or not nnw({"tries": 1}, [{"url": wd_url}], cos[_RR_ACME]) \
+            or nnw({"tries": 1}, [{"url": "https://x.example.invalid/1", "read_by": "page-reader"}], {}) \
+            or not nnw({"verdict": "UNCLEAR"}, [{"url": "https://x.example.invalid/1", "read_by": "page-reader"}], {}) \
+            or nnw({"verdict": "B2B"}, [{"url": "https://x.example.invalid/1"}], cos[_RR_ACME]):
+        errors += fail("no_new_words: a Workday role is never bought again, a page-read role only for its one "
+                       "more try, a role whose feed can give a changed ad is")
+
+    def answer(system, user, kind):
+        got = _rr_staff_answer(system, user, kind)
+        if kind == rr.KIND_STAFF:              # the reader leaves the payroll specialist out: paid, no answer
+            got = {"verdicts": [v for v in got["verdicts"] if v["opening_id"] != _RR_PAYROLL]}
+        return got
+    ads = {**_RR_ADS, **_RR_STAFF_ADS, k_b2b: "Integrate banks."}
+    with _rr_world(files, answer, ads=ads) as w:
+        out, msg = w.tmp / "summary.md", w.tmp / "commit.txt"
+        rc = rr.main(["--max-usd", "5", "--max-profiles", "0", "--summary", str(out), "--commit-message", str(msg)])
+        said, commit = out.read_text(), msg.read_text()
+        printed = w.out.getvalue()
+        asked = {k for kind, user in w.asks if kind == rr.KIND_STAFF for k in _rr_openings(user)}
+        got = json.loads((w.tmp / "scope_reviews.json").read_text())
+    st_want = {"pending": 4, "again": 1, "unchanged": 1, "never": 3}
+    # the counts are recomputed from the summary's own words below; the asks first
+    if rc != 0 or asked != {_RR_IMPL, _RR_PAYROLL, _RR_DATA, k_page_try}:
+        errors += fail(f"the review (exit {rc}) asked about {sorted(asked)}: wanted the three never read and the "
+                       f"page-read role's one more try; never a Workday role read before, a page-read role's "
+                       f"second look or a held read whose ad has not changed")
+    if (got.get(_RR_PAYROLL) or {}).get("tries") != 1 or got.get(k_wd) != paid:
+        errors += fail(f"the payroll specialist's paid read with no verdict was not kept ({got.get(_RR_PAYROLL)}), "
+                       f"or the Workday role's record was touched ({got.get(k_wd)})")
+    line = next((ln for ln in said.splitlines() if ln.startswith("- Not sellers'")), "")
+    want_bits = (f"{st_want['pending']} waiting to be read; read today 3 (1 B2B, 1 SLED, 1 UNCLEAR)",
+                 "; 1 paid, no answer",
+                 f"; {st_want['again']} read before and still waiting, offered again only for a changed ad "
+                 f"({st_want['unchanged']} of them checked tonight, unchanged, not read again)",
+                 f"; {st_want['never']} read before on a Workday board or off a careers page, not read again")
+    if any(b not in line for b in want_bits) or "due a second look" in line:
+        errors += fail(f"the summary's line for the roles that are not sellers' is {line!r}: it says "
+                       f"{st_want['pending']} waiting to be read, 3 read and 1 paid with no answer, the "
+                       f"held read offered again only for a changed ad, and the {st_want['never']} this job can "
+                       f"never buy again apart, never as waiting or unchanged")
+    ok_rows = sum(1 for v in got.values() if v.get("on") == today.isoformat() and "tries" not in v)
+    if not watchdog.ROLE_REVIEW_COMMIT.search(commit) or not commit.startswith(
+            f"Role review {today.isoformat()}: {ok_rows} read,") or "3 of them not sellers'" not in commit \
+            or "; 1 paid, no answer" not in commit:
+        errors += fail(f"the commit message {commit!r} counts a paid read with no verdict as a read ({ok_rows} "
+                       f"read today), does not name it as paid, no answer, or no longer reads as the review's "
+                       f"own to the watchdog")
+    if "1 paid, no answer (kept UNCLEAR with the ad's digest)" not in printed:
+        errors += fail("scope_review.apply's line counts a paid read with no verdict as a read instead of naming "
+                       "it as paid, no answer")
     return errors
 
 
@@ -94384,6 +94508,7 @@ def main() -> int:
     errors += check_the_ci_role_review_reads_other_roles_out_of_their_own_share_after_the_sellers()
     errors += check_the_ci_role_review_reads_an_other_roles_ad_once_unless_it_changes()
     errors += check_a_paid_read_of_an_other_role_with_no_verdict_is_not_bought_again_for_the_same_ad()
+    errors += check_the_staff_read_counts_only_what_it_can_buy_and_a_paid_read_with_no_answer_apart()
     errors += check_a_government_first_companys_other_roles_are_untouched_by_the_staff_read()
     errors += check_a_ruling_on_one_requisition_covers_the_role()
     errors += check_the_role_review_workflow_follows_the_refresh_and_holds_the_key()
