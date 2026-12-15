@@ -2134,12 +2134,15 @@ const ADD_FALLBACK="https://github.com/westjw/govtech-dock/issues/new?template=a
      boards are open anyone can open this form, but /api/submit keeps its
      sign-in, so the gate answers 403 {"error":"not_signed_in"} with no
      message: the dialog printed the bare word and offered the PUBLIC GitHub
-     issue, the one route where the private note is not private. The submit
-     endpoint never answers 403 itself, so any 403 is the gate. Ask for the
+     issue, the one route where the private note is not private. Ask for the
      sign-in instead, back to this page with ?add=1, which opens this form
      again; GitHub stays the way round only when the form is not wired up or
-     did not reach us. */
-  if((r && r.status===403) || (j && j.error==="not_signed_in")){
+     did not reach us. THE WORD, NOT THE STATUS: the gate's refusal of /api/*
+     is always that JSON, while a 403 whose body is not JSON is somebody
+     else's (a Cloudflare firewall or bot rule), and reading it as "sign in"
+     told a member who IS signed in to sign in, with no way forward. It takes
+     the ordinary path below: the message and the GitHub route. */
+  if(j && j.error==="not_signed_in"){
     const back=new URL(location.href); back.searchParams.set("add","1");
     const signin=safeUrl("/signin?to="+encodeURIComponent(back.pathname+back.search));
     msg.style.color="var(--ink)";
@@ -10317,7 +10320,12 @@ function paintRating(box,d){
          open a signed-out reader sees these buttons, but /api/rate keeps its
          sign-in: the gate answers 403 not_signed_in (rate.js never answers
          403 itself), and the row said "That did not save. Try again later.",
-         which no later try mends. Ask for the sign-in, back to this page. */
+         which no later try mends. Ask for the sign-in, back to this page.
+         THE WORD, NOT THE STATUS: the gate's refusal of /api/* is always that
+         JSON, while a 403 whose body is not JSON is somebody else's (a
+         Cloudflare firewall or bot rule), and reading it as "sign in" told a
+         member who IS signed in to sign in, with no way forward. It did not
+         save, and the row says so. */
       const signInToRate=()=>{
         const to=safeUrl("/signin?to="+encodeURIComponent(location.pathname+location.search));
         votes.innerHTML=`<a href="${esc(to)}">Sign in to rate</a>`;
@@ -10332,7 +10340,7 @@ function paintRating(box,d){
         const j=await r.json();
         if(j&&j.ok){ rememberRating(box.dataset.rate,v); rememberFresh(box.dataset.rate,j);
                      paintRating(box,j); }
-        else if(r.status===403||(j&&j.error==="not_signed_in")) signInToRate();
+        else if(j&&j.error==="not_signed_in") signInToRate();
         else{
           /* Say what went wrong in the row itself. A silent failure here
              reads as "my vote counted" and it did not. */
@@ -10341,9 +10349,11 @@ function paintRating(box,d){
           stars.querySelectorAll("button").forEach(x=>x.disabled=false);
         }
       }catch{
-        // a 403 whose body is not JSON (a sign-in page) is the same door
-        if(r&&r.status===403){ signInToRate(); return; }
-        votes.textContent="No connection \u2014 your rating was not saved.";
+        /* an answer whose body is not JSON (a firewall's 403 page, the
+           platform's error page) did arrive: it did not save. No answer at
+           all is no connection. */
+        votes.textContent=r?"That did not save. Try again later."
+                           :"No connection \u2014 your rating was not saved.";
         votes.className="cfthin";
         stars.querySelectorAll("button").forEach(x=>x.disabled=false);
       }

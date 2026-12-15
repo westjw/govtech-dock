@@ -7360,7 +7360,7 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
         # ...and the other door is public in full: whenever the form hands the
         # visitor to GitHub, it says so before they type anything there
         public = "There, everything you type is public, and a person looks at it."
-        for k in ("not_configured", "full", "offline"):
+        for k in ("not_configured", "full", "offline", "signed_out_page"):
             if public not in said.get(k, "") or "Submit it on GitHub instead" not in said.get(k, ""):
                 errors += fail(f"the form sends a visitor to GitHub ({k}) without saying "
                                f"everything typed there is public: {said.get(k, '')[:200]!r}")
@@ -7371,12 +7371,19 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
         # followed with the GitHub route, where the private note is public.
         # The way back is this page with ?add=1, which opens the form again.
         back = 'href="/signin?to=%2F%3Ftab%3Dcompanies%26co%3Dacme%26add%3D1"'
-        for k in ("signed_out", "signed_out_page"):
-            v = said.get(k, "")
-            if ("Sign in (free) to send this privately" not in v or back not in v
-                    or "github" in v.lower() or "not_signed_in" in v):
-                errors += fail(f"a signed-out Submit ({k}) is not asked to sign in and come back to the "
-                               f"form, or is offered the public GitHub issue: {v[:300]!r}")
+        v = said.get("signed_out", "")
+        if ("Sign in (free) to send this privately" not in v or back not in v
+                or "github" in v.lower() or "not_signed_in" in v):
+            errors += fail(f"a signed-out Submit is not asked to sign in and come back to the "
+                           f"form, or is offered the public GitHub issue: {v[:300]!r}")
+        # ...and only the gate's word means signed out (2026-12-14): a 403
+        # whose body is not JSON is a Cloudflare firewall or bot rule, and
+        # asking a member who IS signed in to sign in left them no way
+        # forward. It takes the ordinary path: the message, and GitHub.
+        v = said.get("signed_out_page", "")
+        if "Sign in" in v or "That did not reach us" not in v:
+            errors += fail(f"a 403 whose body is not JSON (a firewall's page, not the gate's "
+                           f"not_signed_in) asks for a sign-in, or loses the ordinary message: {v[:300]!r}")
         if 'PENDING_URL.get("add")==="1"' not in site or "openAdd({preventDefault(){}})" not in site:
             errors += fail("index.html no longer opens the add-a-company form on ?add=1, so the "
                            "sign-in a signed-out Submit asks for does not come back to it")
@@ -48853,10 +48860,13 @@ def check_a_signed_out_vote_is_asked_to_sign_in() -> int:
     the Yes / No buttons, but /api/rate keeps its sign-in: the gate answers
     403 not_signed_in (rate.js never answers 403 itself), and the row said
     "That did not save. Try again later.", which no later try mends. Run here
-    as written (paintRating, its page stubbed): a 403, with the gate's JSON
-    or a body that is not JSON, reads "Sign in to rate", a link to
-    /signin?to= this page, with the buttons back; any other refusal still
-    says it did not save, and a request that never arrived still says so.
+    as written (paintRating, its page stubbed): the gate's JSON 403
+    not_signed_in reads "Sign in to rate", a link to /signin?to= this page,
+    with the buttons back. ONLY THAT WORD (2026-12-14): a 403 whose body is
+    not JSON is a Cloudflare firewall or bot rule, and asked a member who IS
+    signed in to sign in, with no way forward; it, a 403 with another word,
+    any other refusal and an error page that is not JSON say it did not save,
+    and a request that never arrived still says so.
     """
     errors = 0
     if not shutil.which("node"):
@@ -48883,6 +48893,8 @@ def check_a_signed_out_vote_is_asked_to_sign_in() -> int:
         "  const answers = {\n"
         "    signed_out: async () => ({status: 403, json: async () => ({error: 'not_signed_in'})}),\n"
         "    signed_out_page: async () => ({status: 403, json: async () => { throw new SyntaxError('x'); }}),\n"
+        "    forbidden: async () => ({status: 403, json: async () => ({error: 'not_allowed'})}),\n"
+        "    error_page: async () => ({status: 502, json: async () => { throw new SyntaxError('x'); }}),\n"
         "    refused: async () => ({status: 400, json: async () => ({error: 'bad_tag'})}),\n"
         "    offline: async () => { throw new TypeError('network'); },\n"
         "  };\n"
@@ -48902,15 +48914,20 @@ def check_a_signed_out_vote_is_asked_to_sign_in() -> int:
     except (ValueError, IndexError):
         return fail(f"paintRating could not be run on a vote: {r.stderr.strip()[:300]!r}")
     link = '<a href="/signin?to=%2F%3Ftab%3Dconferences">Sign in to rate</a>'
-    for k in ("signed_out", "signed_out_page"):
+    c = said.get("signed_out") or {}
+    if link not in c.get("html", "") or "Try again" in c.get("html", "") + c.get("text", "") \
+            or not c.get("enabled"):
+        errors += fail(f"a signed-out vote is not asked to sign in and come back to this page, "
+                       f"with the buttons back: {c}")
+    for k, what in (("signed_out_page", "a 403 whose body is not JSON (a firewall's page, not the gate's)"),
+                    ("forbidden", "a 403 with another word than not_signed_in"),
+                    ("error_page", "an error page that is not JSON (an answer did arrive)"),
+                    ("refused", "a vote the endpoint refused")):
         c = said.get(k) or {}
-        if link not in c.get("html", "") or "Try again" in c.get("html", "") + c.get("text", "") \
+        if "That did not save. Try again later." not in c.get("text", "") or "Sign in" in c.get("html", "") \
                 or not c.get("enabled"):
-            errors += fail(f"a signed-out vote ({k}) is not asked to sign in and come back to this page, "
-                           f"with the buttons back: {c}")
-    c = said.get("refused") or {}
-    if "That did not save. Try again later." not in c.get("text", "") or "Sign in" in c.get("html", ""):
-        errors += fail(f"a vote the endpoint refused no longer says it did not save, or asks for a sign-in: {c}")
+            errors += fail(f"{what} no longer says it did not save, with the buttons back, or asks for a "
+                           f"sign-in: {c}")
     c = said.get("offline") or {}
     if "No connection" not in c.get("text", "") or "Sign in" in c.get("html", ""):
         errors += fail(f"a vote that never arrived no longer says so, or asks for a sign-in: {c}")

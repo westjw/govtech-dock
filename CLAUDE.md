@@ -1336,9 +1336,14 @@ subscribe", and anyone may sign in, free (email and one-time code).
   real files alone the open side went unchecked until launch day, and the
   bot check's harness died on it, asking for the card at the open board).
   The board's own calls to a door that keeps its sign-in read the gate's
-  403 as a sign-in to ask for, back to the page: Add a company's Submit
-  (`sendAdd`, with `?add=1`) and a conference vote (`paintRating`, "Sign in
-  to rate"; `check_a_signed_out_vote_is_asked_to_sign_in`).
+  403 `not_signed_in` as a sign-in to ask for, back to the page: Add a
+  company's Submit (`sendAdd`, with `?add=1`) and a conference vote
+  (`paintRating`, "Sign in to rate"; `check_a_signed_out_vote_is_asked_to_sign_in`).
+  THE WORD, NOT THE STATUS (2026-12-14): the gate's `refuse()` always
+  answers `/api/*` with that JSON, while a 403 whose body is not JSON is a
+  Cloudflare firewall or bot rule, which told a member who IS signed in to
+  sign in, with no way forward; it takes each one's ordinary failure (the
+  message and the GitHub route; "That did not save. Try again later.").
   DEPLOY.md §5 is the owner's order and rollback; it carries §3a steps 8
   (after Workers Paid) and 7 before the flip, and §5b and §2b as any-time
   items (`check_the_launch_order_carries_the_sign_in_steps`).
@@ -9259,9 +9264,10 @@ key is added).
   review, 2026-12-14). With the boards open anyone can open the form, but
   `/api/submit` keeps its sign-in, so the gate answers a bare 403
   `not_signed_in` (the endpoint never answers 403 itself). `sendAdd` reads
-  any 403, or that word, as "Sign in (free) to send this privately", a link
-  to `/signin?to=` this page with `?add=1`, which opens the form again; the
-  GitHub route stays for not configured, the day full and the request lost.
+  that word, and only that word, as "Sign in (free) to send this privately",
+  a link to `/signin?to=` this page with `?add=1`, which opens the form
+  again; the GitHub route stays for not configured, the day full, the
+  request lost and a 403 whose body is not JSON (a firewall's, not ours).
   **What was typed comes back with the form** (2026-12-14; the `?add=1`
   reopened it empty): as that link is followed (`keepAddDraft`, on its
   click), the form's fields are kept in that tab's sessionStorage, never
