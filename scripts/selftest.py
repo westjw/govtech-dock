@@ -4785,6 +4785,59 @@ def check_the_build_follows_the_launch_switch() -> int:
     return errors
 
 
+def check_the_launch_order_carries_the_sign_in_steps() -> int:
+    """DEPLOY.md §5, the owner's launch order, carries the sign-in steps he
+    approved, each where it can be done (final review, 2026-12-14).
+
+    §5 listed Workers Paid and the flip but not what Workers Paid unlocks:
+    §3a step 8 (Resend Pro, SIGNIN_MAILS_PER_DAY 500), which must come after
+    it (three KV writes an email), and §3a step 7 (the bot check), both owner
+    picks of 2026-12-11 and both before the flip, which is what brings the
+    strangers who sign in. §5b (visitor counts) and §2b (the old name's mail
+    lock) wait on nothing and are said to. And §3a's own afterwards check
+    expected 403 at the board and board.json with no word that the flip
+    makes both 200, so a run of it after launch read as a fault.
+    """
+    errors = 0
+    doc = (ROOT / "DEPLOY.md").read_text()
+    sec = re.search(r"(?ms)^## 5\. Going public.*?(?=^## )", doc)
+    if not sec:
+        return fail("DEPLOY.md has no '## 5. Going public' section")
+    five = sec.group(0)
+    order = five[five.find("**In this order:**"):]
+    steps = {int(n): " ".join(t.split()) for n, t in
+             re.findall(r"(?ms)^(\d+)\. (.*?)(?=^\d+\. |^\*\*|^```|\Z)", order)}
+
+    def at(what):
+        return next((n for n, t in sorted(steps.items()) if what in t), None)
+    paid, mails, bot, flip = (at("Workers Paid"), at("§3a step 8"), at("§3a step 7"),
+                              at("**Flip the line**"))
+    if None in (paid, mails, bot, flip):
+        errors += fail(f"DEPLOY.md §5's order lacks Workers Paid, §3a step 8, §3a step 7 or the flip: "
+                       f"{paid}, {mails}, {bot}, {flip}")
+    elif not (paid < mails < flip and bot < flip):
+        errors += fail(f"DEPLOY.md §5 puts §3a step 8 (step {mails}) before Workers Paid (step {paid}) "
+                       f"or after the flip (step {flip}), or the bot check (step {bot}) after the flip")
+    if mails and ("Resend" not in steps.get(mails, "") or "500" not in steps.get(mails, "")):
+        errors += fail("DEPLOY.md §5's §3a step 8 does not say Resend Pro and 500 a day")
+    if sorted(steps) != list(range(1, len(steps) + 1)):
+        errors += fail(f"DEPLOY.md §5's steps are not numbered 1 to {len(steps)}: {sorted(steps)}")
+    anytime = re.search(r"(?ms)^\*\*Any time, before or after the flip\*\*.*?(?=^\*\*Rollback)", five)
+    if not anytime or "§5b" not in anytime.group(0) or "§2b" not in anytime.group(0):
+        errors += fail("DEPLOY.md §5 no longer lists §5b (visitor counts) and §2b (the old name's mail "
+                       "lock) as things to do any time")
+    a3 = re.search(r"(?ms)^## 3a\..*?(?=^## )", doc)
+    after = a3.group(0)[a3.group(0).find("**Check it afterwards**"):] if a3 else ""
+    flat = " ".join(after.split())
+    for curl in ('`curl -sI "https://sledjobs.com/?tab=jobs"` → `403` (the sign-in card) until §5 (launch); '
+                 '`200` after',
+                 "`curl -sI https://sledjobs.com/data/board.json` → `403` until §5 (launch); `200` after"):
+        if curl not in flat:
+            errors += fail(f"DEPLOY.md §3a's afterwards check no longer says a 403 there holds only until "
+                           f"launch: {curl[:60]!r}")
+    return errors
+
+
 def check_launch_opens_the_boards_and_nothing_else() -> int:
     """Launch is option C, one switch, and selftest is green on both sides of it.
 
@@ -99220,6 +99273,7 @@ def main() -> int:
     errors += check_the_site_is_signed_in_only_until_launch()
     errors += check_launch_opens_the_boards_and_nothing_else()
     errors += check_the_build_follows_the_launch_switch()
+    errors += check_the_launch_order_carries_the_sign_in_steps()
     errors += check_a_phone_ruling_stays_ruled()
     errors += check_a_phone_session_cannot_kill_the_nightly_run()
     errors += check_the_desk_admin_says_what_it_did()

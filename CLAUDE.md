@@ -1339,7 +1339,9 @@ subscribe", and anyone may sign in, free (email and one-time code).
   403 as a sign-in to ask for, back to the page: Add a company's Submit
   (`sendAdd`, with `?add=1`) and a conference vote (`paintRating`, "Sign in
   to rate"; `check_a_signed_out_vote_is_asked_to_sign_in`).
-  DEPLOY.md §5 is the owner's order and rollback.
+  DEPLOY.md §5 is the owner's order and rollback; it carries §3a steps 8
+  (after Workers Paid) and 7 before the flip, and §5b and §2b as any-time
+  items (`check_the_launch_order_carries_the_sign_in_steps`).
   `csp.py` has a `landing` kind with no script; the landing served at `/` gets
   the holding policy, which allows no script.
 - Guards: `check_the_front_page_is_whole_and_public` (shipped, no script, no
