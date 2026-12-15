@@ -19096,6 +19096,98 @@ def check_the_ci_role_review_reads_an_other_roles_ad_once_unless_it_changes() ->
     return errors
 
 
+def check_a_paid_read_of_an_other_role_with_no_verdict_is_not_bought_again_for_the_same_ad() -> int:
+    """A role that is not a seller's whose read was paid for but gave no usable verdict is
+    kept, with its ad's digest, so the same ad is not bought night after night.
+
+    Review, 2026-12-14: ad_sha was kept only on rows that survived merge, ground and plan,
+    so a row the reader left out, an answer that was no list, or a skeptic silent on its
+    calls was paid for and then dropped, and the next night bought the same ad again. Now
+    each such opening is an UNCLEAR read with the digest of the ad it was sent with and
+    `tries` (review_roles.read_company's unread): read ONCE more the next night
+    (scope_review.retry_due, STAFF_TRIES), then only for a changed ad. Three nights in
+    the sandbox, each a fortnight on: the reader leaves the data engineer out twice (tries
+    1, then 2), the third night the same ad is not asked about, the fourth a changed ad
+    is, and its B2B read replaces the record with no `tries`. An unusable reader answer
+    and a silent skeptic record every opening of the chunk the same way."""
+    import review_roles as rr
+    import scope_review as sr
+    errors = 0
+    staff3 = {_RR_IMPL, _RR_PAYROLL, _RR_DATA}
+
+    def stub(drop=frozenset(), reader=None, skeptic=None):
+        def answer(system, user, kind):
+            if kind == rr.KIND_STAFF and reader is not None:
+                return reader
+            if kind == rr.KIND_STAFF_SKEPTIC and skeptic is not None:
+                return skeptic
+            got = _rr_staff_answer(system, user, kind)
+            if kind == rr.KIND_STAFF:
+                got = {"verdicts": [v for v in got["verdicts"] if v["opening_id"] not in drop]}
+            return got
+        return answer
+
+    def night(reviews, answer, ads=None):
+        with _rr_world(_rr_staff_files(reviews=reviews), answer, ads=ads or _RR_STAFF_ADS) as w:
+            rep_ = rr.run(budget=rr.Budget(max_usd=5, max_profiles=0), dry_run=False,
+                          by="agent:role-review-ci-selftest")
+            asked_ = {k for kind, user in w.asks if kind == rr.KIND_STAFF for k in _rr_openings(user)}
+            got = json.loads((w.tmp / "scope_reviews.json").read_text())
+            scope_ = json.loads((w.tmp / "scope_decisions.json").read_text())
+        return rep_, asked_, got, scope_
+
+    def aged(reviews):
+        """the reads a fortnight and more old, as on a later night"""
+        return {k: dict(v, on="2026-10-01") for k, v in reviews.items()}
+
+    sha = rr.ad_digest(_RR_STAFF_ADS[_RR_DATA])
+    # NIGHT 1: the reader leaves the data engineer out
+    rep1, asked1, rv1, scope1 = night(None, stub(drop={_RR_DATA}))
+    d1 = rv1.get(_RR_DATA) or {}
+    if asked1 != staff3 or d1.get("verdict") != "UNCLEAR" or d1.get("ad_sha") != sha or d1.get("tries") != 1 \
+            or scope1:
+        errors += fail(f"a role the reader left out, its ad paid for, left {d1 or 'no read'} (asked {sorted(asked1)}, "
+                       f"rulings {sorted(scope1)}): it is kept UNCLEAR with the digest of the ad it was sent "
+                       f"with and tries 1, so the same ad is not bought night after night")
+    if (rep1.get("staff") or {}).get("no_verdict") != 1:
+        errors += fail(f"the staff report counts {(rep1.get('staff') or {}).get('no_verdict')} paid reads with no "
+                       f"verdict, wanted 1")
+    # NIGHT 2: one more try for the same ad; it is left out again
+    rep2, asked2, rv2, _ = night(aged(rv1), stub(drop={_RR_DATA}))
+    d2 = rv2.get(_RR_DATA) or {}
+    if _RR_DATA not in asked2 or d2.get("tries") != 2 or d2.get("ad_sha") != sha:
+        errors += fail(f"the next night the role whose read gave nothing was {'asked' if _RR_DATA in asked2 else 'not asked'}"
+                       f" about and left {d2}: it is read once more (retry_due), then tries is 2")
+    # NIGHT 3: the same ad again: not bought
+    rep3, asked3, rv3, _ = night(aged(rv2), stub(drop={_RR_DATA}))
+    if _RR_DATA in asked3 or (rv3.get(_RR_DATA) or {}).get("tries") != 2 \
+            or not (rep3.get("staff") or {}).get("unchanged"):
+        errors += fail(f"after {sr.STAFF_TRIES} paid reads of the same ad with nothing to show, the role was asked "
+                       f"about again ({sorted(asked3)}): the same ad is never bought night after night")
+    # NIGHT 4: a changed ad is read, and a verdict replaces the record
+    ads4 = dict(_RR_STAFF_ADS, **{_RR_DATA: _RR_STAFF_ADS[_RR_DATA] + " Now hiring in Columbus."})
+    _, asked4, rv4, scope4 = night(aged(rv3), stub(), ads=ads4)
+    d4 = rv4.get(_RR_DATA) or {}
+    if _RR_DATA not in asked4 or d4.get("verdict") != "B2B" or "tries" in d4 \
+            or d4.get("ad_sha") != rr.ad_digest(ads4[_RR_DATA]) or scope4:
+        errors += fail(f"a changed ad was {'read' if _RR_DATA in asked4 else 'not read'} and left {d4}: a new ad is "
+                       f"read, and its verdict replaces the record (no tries; a non-seller's B2B is no ruling)")
+    # AN UNUSABLE ANSWER, A SILENT SKEPTIC: every opening of the chunk, paid for, is kept
+    for what, answer in (("an answer that is no list", stub(reader="not a list of verdicts")),
+                         ("a skeptic silent on every call", stub(skeptic={"verdicts": []}))):
+        _, asked_, rv_, _ = night(None, answer)
+        kept = {k for k in staff3 if (rv_.get(k) or {}).get("tries") == 1
+                and (rv_.get(k) or {}).get("verdict") == "UNCLEAR"
+                and (rv_.get(k) or {}).get("ad_sha") == rr.ad_digest(_RR_STAFF_ADS[k])}
+        if asked_ != staff3 or kept != staff3:
+            errors += fail(f"after {what} the paid-for openings kept with their ad's digest are {sorted(kept)}, "
+                           f"wanted all of {sorted(staff3)}")
+    if sr.retry_due({"tries": True}) or sr.retry_due({"tries": sr.STAFF_TRIES}) or not sr.retry_due({"tries": 1}) \
+            or sr.retry_due({}):
+        errors += fail("retry_due: one more try after a first read with nothing to show, never after STAFF_TRIES")
+    return errors
+
+
 def check_a_government_first_companys_other_roles_are_untouched_by_the_staff_read() -> int:
     """Reading the roles that are not sellers' at mixed companies changes nothing for a
     government-first company's, nor a business-first one's.
@@ -94291,6 +94383,7 @@ def main() -> int:
     errors += check_the_ci_role_review_reads_a_mixed_companys_other_roles_and_lets_the_sled_ones_in()
     errors += check_the_ci_role_review_reads_other_roles_out_of_their_own_share_after_the_sellers()
     errors += check_the_ci_role_review_reads_an_other_roles_ad_once_unless_it_changes()
+    errors += check_a_paid_read_of_an_other_role_with_no_verdict_is_not_bought_again_for_the_same_ad()
     errors += check_a_government_first_companys_other_roles_are_untouched_by_the_staff_read()
     errors += check_a_ruling_on_one_requisition_covers_the_role()
     errors += check_the_role_review_workflow_follows_the_refresh_and_holds_the_key()

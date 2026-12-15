@@ -279,11 +279,29 @@ def pending(board: dict, scope: dict, reviews: dict, waiting=frozenset(), today:
                                             or (k in waiting and second_look(reviews[k], today)))}
 
 
+# PAID FOR, NO VERDICT (review, 2026-12-14). A role that is not a seller's whose ad was sent
+# and paid for but that came back with no usable verdict (no row, an unusable answer, a
+# skeptic silent on it) is recorded UNCLEAR with the digest of that ad and `tries`, the
+# paid reads of THAT ad that gave nothing (review_roles.read_company). It is read once more
+# the next night (retry_due), and after STAFF_TRIES such reads only for a changed ad: the
+# same ad is never bought night after night.
+STAFF_TRIES = 2
+
+
+def retry_due(review) -> bool:
+    """Is a read that gave no usable verdict due its one more try (STAFF_TRIES)?"""
+    t = (review or {}).get("tries")
+    return isinstance(t, int) and not isinstance(t, bool) and 0 < t < STAFF_TRIES
+
+
 def staff_second_look(review: dict, today: str) -> bool:
     """second_look, for a role that is NOT a seller's. Its B2B or FEDERAL read is no ruling
     (the owner's ruling out is a seller's; review, 2026-12-14): the role keeps waiting, so
     that read is offered again as an UNCLEAR one is, a fortnight on, and review_roles buys
-    it only when the role's ad has changed since (ad_changed)."""
+    it only when the role's ad has changed since (ad_changed). A read paid for that gave no
+    verdict is offered the next night, once (retry_due)."""
+    if retry_due(review):
+        return True
     if review.get("verdict") in OFF:
         return second_look(dict(review, verdict="UNCLEAR"), today)
     return second_look(review, today)
@@ -368,7 +386,10 @@ def brief(board: dict, companies: list, scope: dict, reviews: dict, fetch: bool 
                                         # the ad it was read with (a role that is not a seller's,
                                         # 2026-12-11): read again only when its ad has changed
                                         **({"ad_sha": reviews[k]["ad_sha"]}
-                                           if isinstance(reviews[k].get("ad_sha"), str) else {})}
+                                           if isinstance(reviews[k].get("ad_sha"), str) else {}),
+                                        # paid reads of that ad that gave no verdict (STAFF_TRIES)
+                                        **({"tries": reviews[k]["tries"]}
+                                           if isinstance(reviews[k].get("tries"), int) else {})}
                                        if k in reviews else None),
                       "ad": ads.get(k),
                       **({"read_by": "page-reader", "no_ad": PAGE_READ}
@@ -501,6 +522,9 @@ def plan(verdicts: list, board: dict, scope: dict, reviews: dict, held=frozenset
                    "title": on_board[k][0]["title"], "company": on_board[k][0].get("company"),
                    # the ad a role that is not a seller's was read with (review_roles.ad_digest)
                    **({"ad_sha": v["ad_sha"]} if isinstance(v.get("ad_sha"), str) else {}),
+                   # paid reads of that ad that gave no verdict (STAFF_TRIES, review_roles.unread)
+                   **({"tries": v["tries"]} if isinstance(v.get("tries"), int)
+                      and not isinstance(v.get("tries"), bool) else {}),
                    **({"staff": True} if k not in sellers else {})})
     return ok, bad
 
@@ -548,7 +572,8 @@ def apply(verdicts: list, write: bool, by: str) -> int:
         for r in ok:
             reviews[r["opening_id"]] = {"verdict": r["verdict"], "why": r["why"][:600],
                                         "quote": r["quote"][:400] or None, "on": today, "by": by,
-                                        **({"ad_sha": r["ad_sha"]} if "ad_sha" in r else {})}
+                                        **({"ad_sha": r["ad_sha"]} if "ad_sha" in r else {}),
+                                        **({"tries": r["tries"]} if "tries" in r else {})}
         why = (f"daily scope review, {today}: {len(ok)} new roles read (a reader and a skeptic); "
                f"{len(off)} B2B or federal off, per the owner's 2026-10-27 ruling"
                + (f"; {len(kept_waiting)} not sellers' read B2B or federal, kept waiting (no ruling)"

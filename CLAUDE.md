@@ -2588,6 +2588,11 @@ rulings on those counts:
     old) reaches the model only when the feed now gives an ad whose digest differs
     (`ad_changed`): never the same ad, never one the feed did not give that night, never a
     Workday role (CI reads no Workday ad); a read with no digest on file is read once more.
+    A READ PAID FOR WITH NO VERDICT IS KEPT TOO (review, 2026-12-14): an opening sent to the
+    model whose answer gave it no usable verdict (left out, an answer that is no list, a
+    skeptic silent on it) is written UNCLEAR with its ad's `ad_sha` and `tries`
+    (`review_roles.read_company`'s `unread`); `scope_review.retry_due` reads it once more
+    the next night, and after `STAFF_TRIES` (2) paid reads of that ad only for a changed ad.
   - THE SITE: `build_board.no_read_why` gives such a role None (it waits to be read) and
     "abroad" when it is placed outside the US; business-first stays "b2b". The board's
     `unlisted` changes on the next crawl or redraw.
@@ -2598,6 +2603,7 @@ rulings on those counts:
   `check_the_ci_role_review_reads_a_mixed_companys_other_roles_and_lets_the_sled_ones_in`,
   `check_the_ci_role_review_reads_other_roles_out_of_their_own_share_after_the_sellers`,
   `check_the_ci_role_review_reads_an_other_roles_ad_once_unless_it_changes`,
+  `check_a_paid_read_of_an_other_role_with_no_verdict_is_not_bought_again_for_the_same_ad`,
   `check_a_government_first_companys_other_roles_are_untouched_by_the_staff_read`, and the
   third round of `check_a_waiting_role_is_promised_only_the_read_it_gets` (24 of 24
   mutations caught).

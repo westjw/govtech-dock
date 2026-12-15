@@ -1125,7 +1125,11 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
 
     `staff` (2026-12-11): the roles are not sellers': their own rules and kinds, a second
     look only for a changed ad (ad_changed), the company's own words set aside
-    (boilerplate), and each row keeps the digest of the ad it was read with (`ad_sha`)."""
+    (boilerplate), and each row keeps the digest of the ad it was read with (`ad_sha`).
+    An opening whose read was PAID FOR but gave no usable verdict (an unusable answer, no
+    row, a skeptic silent on it) is not dropped: it is an UNCLEAR row carrying that digest
+    and `tries` (unread), so the same ad is read once more and then only when it changes
+    (scope_review.STAFF_TRIES; review, 2026-12-14)."""
     reader_sys, skeptic_sys = (STAFF_READER_SYSTEM, STAFF_SKEPTIC_SYSTEM) if staff else (READER_SYSTEM,
                                                                                          SKEPTIC_SYSTEM)
     kind_read, kind_skeptic = (KIND_STAFF, KIND_STAFF_SKEPTIC) if staff else (KIND_READ, KIND_SKEPTIC)
@@ -1145,10 +1149,30 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
         # A SECOND LOOK IS BOUGHT ONLY FOR NEW WORDS: an ad already read is never read again
         # unless it changed (the owner's ~$0.35 a night is for roles nobody has read)
         fresh = [it for it in items if not it.get("earlier_read")
-                 or ad_changed(it["earlier_read"], sent_ads.get(it["opening_id"]))]
+                 or ad_changed(it["earlier_read"], sent_ads.get(it["opening_id"]))
+                 or sr.retry_due(it["earlier_read"])]
         report["unchanged"] += len(items) - len(fresh)
         items = fresh
         boiler = boilerplate(sent_ads, {it["opening_id"]: it.get("title") or "" for it in items})
+
+    def unread(chunk_: list, why_: str) -> list:
+        """(staff only) UNCLEAR rows for the openings of a chunk whose read was PAID FOR and
+        gave no usable verdict, each with the digest of the ad it was sent with and `tries`,
+        that ad's paid reads with nothing to show (one more than before when the ad is the
+        same): so the same ad is never bought night after night (review, 2026-12-14)."""
+        if not staff:
+            return []
+        rows_ = []
+        for it in chunk_:
+            sha = ad_digest(it.get("ad"))
+            er = it.get("earlier_read") or {}
+            before = er.get("tries") if isinstance(er.get("tries"), int) and er.get("ad_sha") == sha else 0
+            rows_.append({"opening_id": it["opening_id"], "verdict": "UNCLEAR", "quote": "",
+                          "why": f"paid for, no usable verdict ({why_}): read again only "
+                                 f"{'once more' if before + 1 < sr.STAFF_TRIES else 'for a changed ad'}",
+                          "ad_sha": sha, "tries": before + 1})
+        report["no_verdict"] = report.get("no_verdict", 0) + len(rows_)
+        return rows_
     out = []
     for i in range(0, len(items), CHUNK):
         if budget.stopped:
@@ -1182,6 +1206,7 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
                 report["unanswered"] += len(chunk)
                 _say(report, f"  {co.get('name') or cid}: the reader's answer was not usable; "
                              f"{len(chunk)} opening(s) left for the next run")
+                out += unread(chunk, "the reader's answer was not usable")
             if budget.stopped:
                 break
             continue
@@ -1205,6 +1230,7 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
                         else "the skeptic's answer was not usable")
                 _say(report, f"  {co.get('name') or cid}: {said}; "
                              f"{len(chunk)} opening(s) left for the next run")
+                out += unread(chunk, said)
                 if budget.stopped:
                     break
                 continue
@@ -1215,6 +1241,7 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
                 report["unanswered"] += len(chunk)
                 _say(report, f"  {co.get('name') or cid}: the skeptic answered none of the {len(refute)} "
                              f"call(s) it was handed; {len(chunk)} opening(s) left for the next run")
+                out += unread(chunk, "the skeptic answered none of its calls")
                 continue
         final = merge(rows, skeptic, asked)
         report["skeptic_changed"] += sum(
@@ -1228,6 +1255,9 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
         report["grounding"].update(counts)
         report["skipped"] += len(chunk) - len(kept)
         out += kept
+        got = {r["opening_id"] for r in kept}
+        out += unread([it for it in chunk if it["opening_id"] not in got],
+                      "no row, or no usable verdict, from the reader or the skeptic")
         _say(report, f"  {co.get('name') or cid}: {len(kept)} of {len(chunk)} read "
                      f"({', '.join(f'{n} {v}' for v, n in sorted(collections.Counter(r['verdict'] for r in kept).items()))})")
     return out
@@ -1256,7 +1286,7 @@ def staff_order(items: list) -> list:
 def _staff_report(log: list) -> dict:
     return {"log": log, "grounding": collections.Counter(), "with_ad": 0, "with_page": 0, "unanswered": 0,
             "skipped": 0, "skeptic_changed": 0, "listing_skipped": 0, "unchanged": 0, "pending": 0,
-            "again": 0, "ids": set(), "usd": 0.0, "share": 0.0, "stopped": ""}
+            "again": 0, "ids": set(), "usd": 0.0, "share": 0.0, "stopped": "", "no_verdict": 0}
 
 
 def staff_phase(items: list, cos: dict, profiles: dict, held: set, budget: Budget, report: dict,
@@ -1518,7 +1548,10 @@ def summary(report: dict, budget: Budget, today: str) -> str:
                      + (" (" + ", ".join(f"{n} {v}" for v, n in sorted(sc.items())) + ")" if staff_ok else "")
                      + f", ${st['usd']:.2f} of their ${st['share']:.2f} share"
                      + (f"; {st['unchanged']} read before whose ad has not changed, not read again" if st["unchanged"]
-                        else "") + ".")
+                        else "")
+                     + (f"; {st['no_verdict']} paid for with no usable verdict, kept UNCLEAR with their ad's "
+                        f"digest (read once more, then only for a changed ad)" if st.get("no_verdict") else "")
+                     + ".")
         if st["stopped"]:
             lines.append(f"- Not sellers' stopped: {st['stopped']}. The rest are read on the next run.")
         for why, n in sorted(st["grounding"].items()):
