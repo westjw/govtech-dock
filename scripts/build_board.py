@@ -92,14 +92,17 @@ def file_roles(postings: list[dict]) -> None:
     groups get a role only when the job ad names that buyer".
 
     Every row arrives stamped with its company's whole `also` (a crawl, a
-    redraw's restamp, a capture, an HQ job). Here each keeps only the extras
+    redraw's restamp, an HQ job). Here each keeps only the extras
     its own text names the buyer of: the groups the crawl read off its title
     and description (`buyers_in_ad`, kept on rows of companies with an extra
     group, since a redraw no longer has the description), and its title read
     again now - the whole text for an HQ job or a row read before the crawl
     kept the list. A second sub-group of the main group stays, because the
     main group gets every role. `also` leaves here as {sector, category}
-    only: the evidence on a company's extras never rides on a posting.
+    only: the evidence on a company's extras never rides on a posting. A
+    HAND CAPTURE takes none: it keeps no ad text (manual_row drops it), so no
+    ad of its names a buyer, and it leaves here with `also` None however it
+    arrived (merge_manual draws it with none).
 
     The board's sector filter (index.html inSector) and the alert digest
     (digest.matches) both read this `also`, so a group's view and its email
@@ -108,6 +111,9 @@ def file_roles(postings: list[dict]) -> None:
     pats = None
     for p in postings:
         if not isinstance(p, dict) or not p.get("also"):
+            continue
+        if p.get("source") == "manual":
+            p["also"] = None
             continue
         if pats is None:
             pats = buyer_patterns()
@@ -122,15 +128,15 @@ TIER = {"General Gov": 1, "Public Works": 1, "Parks & Rec": 1,
         # Municipal utilities and airports are public-sector buyers with the same
         # procurement motion, one step further from the city-hall relationship.
         "Utilities & Energy": 2, "Airports & Aviation": 2,
-        # FOUR SECTORS HAD NO ENTRY (2026-12-15), so 368 companies printed no
-        # tier and sorted last on the desk's worklists. Courts, human services
-        # and colleges buy at a county, a state or a campus: adjacent. Housing
-        # & Community Dev is city hall's planning and development office, and
-        # the owner's ruling of 2026-12-15 moves Permitting (tier 1 under
-        # General Gov) into it.
-        # selftest holds a key for every sector schema.json names.
-        "Courts & Justice": 2, "Health & Human Services": 2, "Higher Education": 2,
-        "Housing & Community Dev": 1}
+        # NO TIER PRINTED, AS BEFORE (2026-12-15): the owner has not ruled on a
+        # tier for these, and a tier is printed on every company page
+        # (build_site, index.html), so None until he does. A sector schema.json
+        # adds gets a key here too, None until he rules: selftest holds a key
+        # for every sector it names, each 1, 2 or None, and the sectors with a
+        # tier to the eight that had one before 2026-12-15
+        # (check_the_sector_maps_follow_the_schema).
+        "Courts & Justice": None, "Health & Human Services": None,
+        "Higher Education": None, "Housing & Community Dev": None}
 
 # Which applicant-tracking systems actually rank applicants. A resume seeded with
 # exact keywords helps on the first two and does close to nothing on the third.
@@ -2377,17 +2383,24 @@ def merge_manual(postings: list[dict], man: dict | None,
     sled_only, exactly as main() asks it of a fetched row.
 
     A CAPTURE IS FILED WHERE ITS COMPANY IS FILED TONIGHT (2026-12-15). The
-    name, sector, category and `also` stamped into manual.json are the
-    company's as they stood the day it was captured, and nothing restamped
-    them: six greehill captures published under "Parks & Rec / Park Ops &
-    Safety Tech", a category schema.json no longer holds, and three of
-    CourtReserve's sat under the category it had left. Each takes its
-    organization's, as a crawled row takes its company's (the crawl's
-    stamping; quick_rebuild.STAMPED), so a desk move or a rename reaches a
-    capture on the next build. A capture whose company has no organization
-    tonight keeps what it was stamped with.
+    name, sector and category stamped into manual.json are the company's as
+    they stood the day it was captured, and nothing restamped them: six
+    greehill captures published under "Parks & Rec / Park Ops & Safety Tech",
+    a category schema.json no longer holds, and three of CourtReserve's sat
+    under the category it had left. Each takes its organization's name,
+    sector and category, as a crawled row takes its company's, so a desk move
+    or a rename reaches a capture on the next build. IT TAKES NO EXTRA GROUP:
+    the owner's role rule (2026-12-15, file_roles) gives a role another group
+    only when its job ad names that buyer, and a capture keeps no ad text
+    (manual_row drops it), so its `also` is None, as it always was.
+
+    A CAPTURE WHOSE COMPANY HAS NO ORGANIZATION TONIGHT IS LEFT OFF, as a
+    ruled-out company's are (ruled_out): it would publish under a company the
+    board has no card for, filed where nobody restamps it. A desk merge
+    re-points the dropped twin's captures to the survivor (admin.act_merge);
+    any still left are counted and said.
     """
-    manual_count = manual_dupes = retired = scoped = cut = elsewhere = 0
+    manual_count = manual_dupes = retired = scoped = cut = elsewhere = unfiled = 0
     sled = {o["id"] for o in orgs or [] if o.get("sled_only")}
     filed = {o["id"]: o for o in orgs or []}
     seen_ids = {p["id"] for p in postings}
@@ -2397,6 +2410,10 @@ def merge_manual(postings: list[dict], man: dict | None,
     for mp in man.get("postings", []):
         if mp.get("company_id") in full:
             retired += 1
+            continue
+        o = filed.get(mp.get("company_id"))
+        if o is None:
+            unfiled += 1
             continue
         # manual.py keys a hand-captured row company::title, which names
         # the opening rather than the requisition. Re-key it the same way
@@ -2412,15 +2429,15 @@ def merge_manual(postings: list[dict], man: dict | None,
         # A capture is filtered when it lands (admin.act_capture), but only by
         # the rule as it stood that day: "Exciting opportunities await you."
         # and "Aira Tech Corp." were captured 2026-09-15 and published for
-        # three weeks. So the build asks again, with today's rule.
-        if roles.not_a_listing(mp.get("title") or "", mp.get("company")):
+        # three weeks. So the build asks again, with today's rule - and with
+        # the company's name tonight as well as the one stamped that day, as a
+        # crawled row is asked with its company's (DebtBook is Monetary now).
+        if roles.not_a_listing(mp.get("title") or "", o.get("name"), mp.get("company")):
             continue
         row = manual_row(mp)
-        o = filed.get(row.get("company_id"))
-        if o is not None and o.get("sector"):
-            row["company"] = o.get("name") or row.get("company")
-            row["sector"], row["category"] = o["sector"], o.get("category")
-            row["also"] = o.get("also") or None
+        row["company"] = o.get("name") or row.get("company")
+        row["sector"], row["category"] = o.get("sector"), o.get("category")
+        row["also"] = None
         # (A hand capture is exempt from HOLD UNTIL READ: a person looked at the page and
         # captured it, which is a reading of its own.)
         if scope is not None and out_of_scope(row["title"], row["id"], row["opening_id"],
@@ -2456,6 +2473,9 @@ def merge_manual(postings: list[dict], man: dict | None,
     if retired:
         print(f"  {retired} captured posting(s) left off: their company's own feed "
               f"was read in full and does not list them")
+    if unfiled:
+        print(f"  {unfiled} captured posting(s) left off: their company is not on this "
+              f"board (merged away, removed, or not drawn tonight)")
     if scoped:
         print(f"  {scoped} captured posting(s) left off: out of scope (federal, "
               f"sled_only, or a scope ruling)")

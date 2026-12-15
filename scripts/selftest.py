@@ -14462,6 +14462,82 @@ def check_merge_repoints_competitor_edges() -> int:
     return errors
 
 
+def check_merge_repoints_hand_captures() -> int:
+    """A merge moves the dropped twin's hand captures to the survivor.
+
+    build_board.merge_manual leaves off a capture whose company has no
+    organization (2026-12-15), so a desk merge that left manual.json's
+    captures under the dropped id would take them off the board. Driven
+    through the real act_merge in a sandbox: each capture of the dropped id
+    is filed under the survivor and keyed as act_capture keys one (a title
+    the survivor already uses takes the link-and-place hash), one the
+    survivor already holds (same title, link and place) is not doubled,
+    another company's are untouched, the build then draws every one under
+    the survivor, and a merge whose twin has no capture writes nothing.
+    """
+    import admin
+    import build_board as bb
+    base = {"sector": "Public Safety", "category": "Police", "description": "x",
+            "govtech": True, "vendor_type": "product",
+            "ats": {"type": "unknown", "ref": None},
+            "hiring": {"status": "Unknown", "roles": [], "checked": None}}
+    companies = [dict(base, id="keep", name="Keep", website="https://keep.example"),
+                 dict(base, id="drop", name="Drop", website="https://drop.example"),
+                 dict(base, id="other", name="Other", website="https://other.example"),
+                 dict(base, id="keep2", name="Keep2", website="https://keep2.example"),
+                 dict(base, id="drop2", name="Drop2", website="https://drop2.example")]
+
+    def cap(cid, name, title, n, loc="Austin, TX", pid=None):
+        return {"id": pid or f"{cid}::{title}", "company": name, "company_id": cid, "title": title,
+                "url": f"https://{cid}.example/j/{n}", "location": loc,
+                "sector": "Public Safety", "category": "Police", "first_seen": "2026-12-01"}
+    held = dict(cap("drop", "Drop", "Account Manager", 3), url="https://keep.example/j/3")
+    man = {"checks": {}, "postings": [
+        cap("keep", "Keep", "Sales Engineer", 9, loc="Denver, CO"),
+        dict(cap("keep", "Keep", "Account Manager", 3), url="https://keep.example/j/3"),
+        cap("drop", "Drop", "Account Executive", 1),
+        cap("drop", "Drop", "Sales Engineer", 2),
+        held,
+        cap("other", "Other", "Account Executive", 4)]}
+    schema = json.loads((ROOT / "data" / "schema.json").read_text())
+    errors = 0
+    with _sandbox_admin({"companies.json": companies, "schema.json": schema,
+                         "manual.json": man}) as tmp:
+        r = admin.act_merge({"keep": "keep", "drop": "drop", "why": "fixture", "by": "owner"})
+        if r.get("error") or r.get("warning"):
+            return fail(f"the merge itself failed: {r}")
+        after = json.loads((tmp / "manual.json").read_text())
+        before2 = (tmp / "manual.json").read_bytes()
+        r2 = admin.act_merge({"keep": "keep2", "drop": "drop2", "why": "fixture", "by": "owner"})
+        if r2.get("error") or (tmp / "manual.json").read_bytes() != before2:
+            errors += fail(f"a merge whose twin has no hand capture rewrote manual.json: {r2}")
+    posts = after["postings"]
+    if any(p.get("company_id") == "drop" or str(p.get("id")).startswith("drop::") for p in posts):
+        errors += fail(f"a hand capture still names the dropped id after the merge, so the build "
+                       f"leaves it off: {[p['id'] for p in posts if 'drop' in p['id']]}")
+    want = {("keep::Sales Engineer", "keep", "Keep"), ("keep::Account Manager", "keep", "Keep"),
+            ("keep::Account Executive", "keep", "Keep"),
+            ("keep::Sales Engineer::" + hashlib.sha1(b"https://drop.example/j/2|Austin, TX")
+             .hexdigest()[:8], "keep", "Keep"),
+            ("other::Account Executive", "other", "Other")}
+    got = {(p.get("id"), p.get("company_id"), p.get("company")) for p in posts}
+    if got != want or len(posts) != len(want):
+        errors += fail(f"after the merge manual.json holds {sorted(got)}; each of the twin's "
+                       f"captures under the survivor, keyed as act_capture keys one, the one the "
+                       f"survivor already held once, another company's untouched: {sorted(want)}")
+    if "moved 2 hand capture(s) (1 the survivor already held)" not in (r.get("message") or ""):
+        errors += fail(f"the merge does not say what it did with the captures: {r.get('message')!r}")
+    rows: list = []
+    with contextlib.redirect_stdout(io.StringIO()):
+        bb.merge_manual(rows, after, [{"id": "keep", "name": "Keep", "sector": "Public Safety",
+                                       "category": "Police"}])
+    if sorted(r["title"] for r in rows) != ["Account Executive", "Account Manager",
+                                             "Sales Engineer", "Sales Engineer"]:
+        errors += fail(f"the build draws {sorted(r['title'] for r in rows)} under the survivor; "
+                       f"its two captures and the twin's two it did not hold")
+    return errors
+
+
 def check_users_board_never_stores_an_address() -> int:
     """The owner grants access by typing an email once; the file keeps a
     hash and a handle. Executed in a sandbox through the real actions: no
@@ -24635,7 +24711,8 @@ def check_a_capture_answers_to_the_scope_rulings() -> int:
                              for i, t in enumerate(titles)]}
     def merged(man, scope, orgs=None):
         out = []
-        bb.merge_manual(out, man, orgs or [], scope)
+        # the company is on the board (a capture of one that is not is left off)
+        bb.merge_manual(out, man, orgs or [{"id": "capco", "name": "Cap Co"}], scope)
         return sorted(p["title"] for p in out)
     man = caps("Account Executive, SMB", "Account Executive, SLED")
     ruled = {"capco::Account Executive, SMB": {"in_scope": False}}
@@ -31718,7 +31795,8 @@ def check_no_listing_is_a_non_job() -> int:
         {"id": "acme::Exciting opportunities await you.", "company": "Acme", "company_id": "acme",
          "title": "Exciting opportunities await you."},
         {"id": "acme::Account Executive", "title": "Account Executive", "company": "Acme",
-         "company_id": "acme", "url": "https://acme.test/j/2"}]})
+         "company_id": "acme", "url": "https://acme.test/j/2"}]},
+        [{"id": "acme", "name": "Acme"}])
     if [r["title"] for r in rows] != ["Account Executive"]:
         errors += fail(f"merge_manual published {[r['title'] for r in rows]}; a capture "
                        f"made before today's rule must be filtered by it")
@@ -46378,14 +46456,22 @@ def check_every_posting_is_filed_under_a_live_category() -> int:
     left (2026-12-15). build_board.merge_manual restamps each capture from its
     organization now, in the crawl and the redraw alike.
 
-    1. THE RESTAMP: a capture stamped with a dead category, a company name
-       since changed and no `also` takes its organization's four; one whose
-       company has no organization keeps what it was stamped with.
+    1. THE RESTAMP: a capture stamped with a dead category and a company name
+       since changed takes its organization's name, sector and category, and
+       NO extra group, though its title names an extra's buyer: the owner's
+       role rule gives a role another group only when its job ad names that
+       buyer, and a capture keeps no ad text. file_roles agrees (a capture
+       handed to it with an `also` leaves with None; a crawled row with the
+       same title keeps the extra its title names). A capture whose title is
+       the company's name TONIGHT is no listing (roles.not_a_listing asked
+       with the organization's name, not only the one stamped that day). A
+       capture whose company has no organization is left off, and said.
     2. THE REAL INPUTS: quick_rebuild.redraw() draws the board from the
        committed data/ in a sandbox (the crawl's own merge, filters and
        stamping, without the fetch), and every posting's pair and every
-       `also` pair must be in schema.json; every capture must carry its
-       company's filing. Never asserted against the committed board.json:
+       `also` pair must be in schema.json; every capture must name a company
+       on file and on the board, carry its name and filing, and no `also`.
+       Never asserted against the committed board.json:
        the nightly runs this suite BEFORE the crawl that redraws it, so a
        category renamed at the desk today would stop the very build that
        carries the rename onto the board (see the golden's docstring).
@@ -46396,22 +46482,41 @@ def check_every_posting_is_filed_under_a_live_category() -> int:
     also = [{"sector": "K-12 Schools", "category": "Operations & SIS"}]
     org = {"id": "acme", "name": "Acme Now", "ats": "html", "enumerable": False,
            "sector": "Parks & Rec", "category": "Recreation Management", "also": also}
-    stamped = {"company": "Acme Then", "title": "Account Executive", "location": "Austin, TX",
+    stamped = {"company": "Acme Then", "title": "Account Executive, K-12", "location": "Austin, TX",
                "sector": "Parks & Rec", "category": "Park Ops & Safety Tech"}
     man = {"postings": [dict(stamped, company_id="acme", url="https://acme.test/j/1"),
+                        dict(stamped, company_id="acme", title="Acme Now",
+                             url="https://acme.test/careers"),
                         dict(stamped, company_id="gone-co", url="https://gone.test/j/1")]}
     rows: list = []
-    with contextlib.redirect_stdout(io.StringIO()):
+    said = io.StringIO()
+    with contextlib.redirect_stdout(said):
         bb.merge_manual(rows, man, [org], {})
-    got = {r["company_id"]: (r.get("company"), r.get("sector"), r.get("category"), r.get("also"))
+    got = {(r["company_id"], r["title"]): (r.get("company"), r.get("sector"), r.get("category"),
+                                           r.get("also"))
            for r in rows}
-    if got.get("acme") != ("Acme Now", "Parks & Rec", "Recreation Management", also):
-        errors += fail(f"a capture published as {got.get('acme')}, the name and filing manual.json "
-                       f"stamped the day it was captured; it takes its company's as they stand "
-                       f"tonight (build_board.merge_manual)")
-    if got.get("gone-co") != ("Acme Then", "Parks & Rec", "Park Ops & Safety Tech", None):
-        errors += fail(f"a capture whose company has no organization tonight published as "
-                       f"{got.get('gone-co')}; with nothing to take, it keeps its own stamp")
+    if got.get(("acme", "Account Executive, K-12")) != \
+            ("Acme Now", "Parks & Rec", "Recreation Management", None):
+        errors += fail(f"a capture published as {got.get(('acme', 'Account Executive, K-12'))}; it "
+                       f"takes its company's name and filing as they stand tonight, and no extra "
+                       f"group: a capture keeps no ad text to name that buyer "
+                       f"(build_board.merge_manual)")
+    if ("acme", "Acme Now") in got:
+        errors += fail("a capture titled with its company's name tonight was published; "
+                       "roles.not_a_listing is asked with the organization's name, not only the "
+                       "name stamped the day it was captured")
+    if any(cid == "gone-co" for cid, _t in got) or \
+            "1 captured posting(s) left off: their company is not on this board" not in said.getvalue():
+        errors += fail(f"a capture whose company has no organization tonight was published as "
+                       f"{got.get(('gone-co', 'Account Executive, K-12'))}, or left off unsaid; it "
+                       f"is left off as a ruled-out company's are, and counted")
+    twin = {"title": "Account Executive, K-12", "sector": "Parks & Rec", "also": also}
+    filed = [dict(twin, source="manual"), dict(twin, source="ats")]
+    bb.file_roles(filed)
+    if [r.get("also") for r in filed] != [None, also]:
+        errors += fail(f"file_roles filed a capture and a crawled row with one title as "
+                       f"{[r.get('also') for r in filed]}; the crawled row keeps the extra its "
+                       f"title names, the capture takes none (it keeps no ad text)")
 
     schema = json.loads((DATA / "schema.json").read_text())
     pairs = {(s["name"], c) for s in schema["sectors"] for c in s["categories"]}
@@ -46421,32 +46526,41 @@ def check_every_posting_is_filed_under_a_live_category() -> int:
     with _board_sandbox(files):
         try:
             with contextlib.redirect_stdout(io.StringIO()), qr.no_network():
-                postings = qr.redraw()["payload"]["postings"]
+                payload = qr.redraw()["payload"]
+                postings = payload["postings"]
         except Exception as exc:  # noqa: BLE001 - a crash is a failure to report
             return errors + fail(f"quick_rebuild.redraw() could not draw the board from the "
                                  f"committed inputs: {type(exc).__name__}: {exc}")
     if not postings:
         return errors + fail("the redraw of the committed inputs drew no posting, so nothing "
                              "was checked against schema.json")
+    drawn = {o.get("id") for o in payload.get("organizations") or []}
     dead: collections.Counter = collections.Counter()
     stale: collections.Counter = collections.Counter()
+    unfiled: collections.Counter = collections.Counter()
     for p in postings:
         for s, c in [(p.get("sector"), p.get("category"))] + \
                 [(a.get("sector"), a.get("category")) for a in p.get("also") or []]:
             if (s, c) not in pairs:
                 dead[f"{p.get('source')} {p.get('company_id')}: {s} / {c}"] += 1
+        if p.get("source") != "manual":
+            continue
         rec = record.get(p.get("company_id"))
-        if p.get("source") == "manual" and rec is not None and \
-                (p.get("sector"), p.get("category"), p.get("also") or None) != \
-                (rec["sector"], rec["category"], rec.get("also") or None):
+        if rec is None or p.get("company_id") not in drawn:
+            unfiled[p.get("company_id")] += 1
+        elif (p.get("company"), p.get("sector"), p.get("category"), p.get("also")) != \
+                (rec["name"], rec["sector"], rec["category"], None):
             stale[p.get("company_id")] += 1
     if dead:
         errors += fail(f"{sum(dead.values())} posting(s) the next build draws are filed under a "
                        f"pair data/schema.json does not hold, so no filter, shelf or alert finds "
                        f"them: {dict(dead.most_common(5))}")
     if stale:
-        errors += fail(f"capture(s) the next build draws are not filed where their company is "
-                       f"now: {dict(stale.most_common(5))}")
+        errors += fail(f"capture(s) the next build draws do not carry their company's name and "
+                       f"filing now, or carry an extra group: {dict(stale.most_common(5))}")
+    if unfiled:
+        errors += fail(f"capture(s) the next build draws name a company not on file or not on "
+                       f"the board: {dict(unfiled.most_common(5))}")
     return errors
 
 
@@ -46462,7 +46576,9 @@ def check_the_workbook_category_dropdowns_read_a_hidden_list() -> int:
     read back: every tab's one list validation must name a range on the
     hidden LISTS sheet holding exactly its categories in schema order, cover
     the Category column past its last row, and keep each string under
-    Excel's limits (formula 255, error message 225, its title 32)."""
+    Excel's limits (formula 255, error message 225, its title 32). Its error
+    shows, as a warning: openpyxl's default hid it, so a typed category off
+    the list went in without a word."""
     import export_xlsx
     import openpyxl
     from openpyxl.utils.cell import range_boundaries
@@ -46510,6 +46626,14 @@ def check_the_workbook_category_dropdowns_read_a_hidden_list() -> int:
         if not any(a == 4 == c and b <= 2 and d >= ws.max_row for a, b, c, d in cover):
             errors += fail(f"the {sec['name']} tab's dropdown covers {dv.sqref}, short of its "
                            f"Category column's {ws.max_row} rows")
+        # Excel shows the error text only when showErrorMessage is on (openpyxl's
+        # default is off); a warning, so a typed category off the list is
+        # flagged and may still be kept
+        if dv.showErrorMessage is not True or dv.errorStyle != "warning":
+            errors += fail(f"the {sec['name']} tab's dropdown has showErrorMessage "
+                           f"{dv.showErrorMessage!r} and errorStyle {dv.errorStyle!r}; Excel "
+                           f"says nothing of a typed category off the list unless it is True "
+                           f"and 'warning'")
         for what, s, most in (("formula", f, 255), ("error message", dv.error or "", 225),
                               ("error title", dv.errorTitle or "", 32)):
             if len(s) > most:
@@ -46523,24 +46647,40 @@ def check_the_sector_maps_follow_the_schema() -> int:
     names, and nothing else; and no page types a count of them.
 
     build_board.TIER had no entry for Courts & Justice, Health & Human
-    Services, Higher Education or Housing & Community Dev, so 368 companies
-    printed no tier and sorted last on the desk's worklists; companyStory's
+    Services, Higher Education or Housing & Community Dev; companyStory's
     buyers clause in index.html ("sells into X - <who buys>") had no guard
     at all. A sector added or renamed in schema.json left both silently
     short. And the Companies tab said "12 sectors and 69 categories" while
     the map it describes reached 77; it counts them off the map now
-    (2026-12-15)."""
+    (2026-12-15).
+
+    TIER holds a key for every sector, each 1, 2 or None, so a new sector
+    cannot slip by; but the tier is printed on every company page and the
+    owner has not ruled on one for any sector that had none, so those four
+    and any sector added since are None (no tier printed, as before) and
+    the sectors with a tier are exactly the eight that had one before
+    2026-12-15, at their values. A tier for another sector is his ruling:
+    record it here when he makes it."""
     import build_board as bb
     errors = 0
     schema = json.loads((DATA / "schema.json").read_text())
     names = {s["name"] for s in schema["sectors"]}
     if set(bb.TIER) != names:
-        errors += fail(f"build_board.TIER and schema.json differ: no tier for "
-                       f"{sorted(names - set(bb.TIER))}, a tier for no sector "
+        errors += fail(f"build_board.TIER and schema.json differ: no key for "
+                       f"{sorted(names - set(bb.TIER))}, a key for no sector "
                        f"{sorted(set(bb.TIER) - names)}")
-    odd = {k: v for k, v in bb.TIER.items() if v not in (1, 2)}
+    odd = {k: v for k, v in bb.TIER.items() if v not in (1, 2, None)}
     if odd:
-        errors += fail(f"build_board.TIER holds {odd}; a tier is 1 (municipal) or 2 (adjacent)")
+        errors += fail(f"build_board.TIER holds {odd}; a tier is 1 (municipal), 2 (adjacent) "
+                       f"or None (no tier printed)")
+    ruled = {"General Gov": 1, "Public Works": 1, "Parks & Rec": 1, "Public Safety": 2,
+             "Transit & Parking": 2, "K-12 Schools": 2, "Utilities & Energy": 2,
+             "Airports & Aviation": 2}
+    tiered = {k: v for k, v in bb.TIER.items() if v is not None}
+    if tiered != ruled:
+        errors += fail(f"build_board.TIER prints a tier the owner never ruled on, or changed "
+                       f"one: {sorted(set(tiered.items()) ^ set(ruled.items()))}; a sector "
+                       f"with no ruling is None (no tier printed, as before 2026-12-15)")
     page = (ROOT / "index.html").read_text()
     m = re.search(r"function companyStory\(.*?const buyers=\{(.*?)\}\[o\.sector\]", page, re.S)
     if not m:
@@ -95859,6 +95999,32 @@ def _industries_hq_loses(doc: dict, keys: dict, sector_keys: dict, renamed: dict
                        f"no category carries that key now")
     return out
 
+
+def check_the_hq_doc_reads_a_slug_as_an_opaque_id() -> int:
+    """docs/hq-supplier-export.md, the contract SLED HQ reads, never tells HQ
+    to read an industry's sector off its slug.
+
+    Since 2026-12-15 a slug is fixed (supplier_categories.CATEGORY_KEYS): a
+    category moved to another sector keeps its slug, so after the owner's
+    Corrections move public-safety/corrections is filed under courts-justice.
+    The doc still said "An industry's slug is <sector key>/<category slug>",
+    and an HQ reader taking the sector from that would file every Corrections
+    supplier under Public Safety. It says a slug is an opaque fixed id and
+    the sector comes only from industries[].sector. `v` stays 1: SLED HQ is
+    told before the first rename or move ships."""
+    doc = " ".join((ROOT / "docs" / "hq-supplier-export.md").read_text().split())
+    errors = 0
+    if re.search(r"slug`? is `?<sector key>/<category slug>", doc):
+        errors += fail("docs/hq-supplier-export.md says an industry's slug is <sector key>/"
+                       "<category slug>; a moved category keeps its slug, so HQ must never take "
+                       "the sector from it")
+    for need in ("An industry's `slug` is an opaque, fixed id",
+                 "take an industry's sector only from `industries[].sector`, never from the slug"):
+        if need not in doc:
+            errors += fail(f"docs/hq-supplier-export.md no longer says {need!r}")
+    return errors
+
+
 def check_one_supplier_is_one_record_and_an_agency_is_none() -> int:
     """merge_supplier_records (owner, 2026-10-23: merge the duplicates and pull
     the agencies) and the bare-host re-read:
@@ -103141,6 +103307,7 @@ def main() -> int:
     errors += check_who_each_supplier_is()
     errors += check_suppliers_land_in_the_govtech_categories()
     errors += check_every_category_keeps_its_industry_key()
+    errors += check_the_hq_doc_reads_a_slug_as_an_opaque_id()
     errors += check_one_supplier_is_one_record_and_an_agency_is_none()
     errors += check_a_person_can_release_a_held_supplier()
     errors += check_the_belt_says_when_nothing_publishes()
@@ -103406,6 +103573,7 @@ def main() -> int:
     errors += check_a_listed_giant_is_read_sales_roles_only()
     errors += check_a_workable_job_in_two_countries_is_two_postings()
     errors += check_merge_repoints_competitor_edges()
+    errors += check_merge_repoints_hand_captures()
     errors += check_claiming_holds_the_domain_line()
     errors += check_ask_proposes_and_never_writes()
     errors += check_warm_leads_can_be_accepted()

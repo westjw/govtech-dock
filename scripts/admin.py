@@ -610,6 +610,7 @@ def q_websites(companies, board) -> list:
                                      for o in (has_site or twins)] or None,
                     "proposed": proposed.get(c["id"]),
                     "finding": None if c["id"] in proposed else finding.get(c["id"]),
+                    # NOT build_board.TIER (known divergence): TIER-None sectors are 2 here
                     "tier": 1 if c["sector"] in ("General Gov", "Public Works", "Parks & Rec")
                             else 2})
     return out
@@ -4012,6 +4013,7 @@ def q_leads(companies, board) -> list:
                     "board": (c.get("ats") or {}).get("ref"),
                     "note": h.get("note") or "",
                     "checked": h.get("checked"),
+                    # NOT build_board.TIER (known divergence): Public Safety 1 here, TIER-None sectors 2
                     "tier": 1 if c["sector"] in ("General Gov", "Public Safety",
                                                  "Public Works", "Parks & Rec") else 2})
     out.sort(key=lambda r: (r["tier"], r["name"].lower()))
@@ -4750,9 +4752,61 @@ def act_merge(body: dict) -> dict:
                          by=(body.get("by") or "owner"))
     if bad:
         return {"error": bad}
-    return {"ok": True, "message": f"merged {drop['name']} into {keep['name']}"
-                                   + (f", inherited {', '.join(sorted(set(filled)))}"
-                                      if filled else "")}
+    msg = f"merged {drop['name']} into {keep['name']}" + (
+        f", inherited {', '.join(sorted(set(filled)))}" if filled else "")
+    moved, same, bad = _repoint_captures(drop_id, keep, why=(body.get("why") or ""),
+                                         by=(body.get("by") or "owner"))
+    if bad:
+        return {"ok": True, "warning": bad,
+                "message": f"{msg} - but its hand captures stay under {drop_id}, which "
+                           f"the build leaves off: {bad}"}
+    if moved or same:
+        msg += f", moved {moved} hand capture(s)" + (
+            f" ({same} the survivor already held)" if same else "")
+    return {"ok": True, "message": msg}
+
+
+def _repoint_captures(drop_id: str, keep: dict, why: str, by: str) -> tuple[int, int, str | None]:
+    """THE DROPPED TWIN'S HAND CAPTURES FOLLOW THE SURVIVOR (2026-12-15).
+    build_board.merge_manual leaves off a capture whose company has no
+    organization, so a merge that left them under the dropped id took them
+    off the board. Each is filed under the survivor and keyed the way
+    act_capture keys one; one the survivor already holds (same title, link
+    and place) is the same posting and goes. Returns (moved, already held,
+    refusal); manual.json is written only when a capture names the drop."""
+    man = read("manual.json", {"checks": {}, "postings": []})
+    posts = man.get("postings") or []
+    if not any(p.get("company_id") == drop_id for p in posts):
+        return 0, 0, None
+    kid = keep["id"]
+
+    def sig(p):
+        return (p.get("title"), (p.get("url") or "").strip(), (p.get("location") or "").strip())
+    held = {sig(p) for p in posts if p.get("company_id") == kid}
+    ids = {p.get("id") for p in posts if p.get("company_id") != drop_id}
+    out, moved, same = [], 0, 0
+    for p in posts:
+        if p.get("company_id") != drop_id:
+            out.append(p)
+            continue
+        title, url, loc = sig(p)
+        pid = f"{kid}::{title}"
+        if pid in ids:
+            pid += "::" + hashlib.sha1(f"{url}|{loc}".encode()).hexdigest()[:8]
+        if sig(p) in held or pid in ids:
+            same += 1
+            continue
+        held.add(sig(p))
+        ids.add(pid)
+        out.append({**p, "id": pid, "company_id": kid, "company": keep["name"],
+                    "sector": keep.get("sector"), "category": keep.get("category")})
+        moved += 1
+    man["postings"] = out
+    # FORCE, as act_capture does: the count is the merge's, which a person
+    # chose; each re-keyed capture is two records to the journal (old id
+    # out, new id in), so BLAST would refuse a twin with 13. RUNAWAY stands.
+    bad = save_decisions("manual.json", man, "merge", why=why, by=by, force=True)
+    return (0, 0, bad) if bad else (moved, same, None)
 
 
 def act_patch(body: dict) -> dict:
