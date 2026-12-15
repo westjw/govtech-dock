@@ -23,8 +23,10 @@ stored or linked name resolves through it (the regroup the owner approved on
 
 A key and a value are each a sector name or "Sector / Category". A renamed,
 moved or merged group aliases to its new name. A SPLIT or REMOVED category
-aliases to its parent SECTOR: an old link then opens the whole sector, a
-wider list than it used to, rather than one of the children picked for it.
+aliases to where its companies went, as rename_group.py's "to" names it (a
+sector, or one category), and to its parent SECTOR when no "to" is given: an
+old link then opens a wider list than it used to, rather than one of the
+children picked for it.
 A sector key renames every category under it that keeps its name; a
 "Sector / Category" key, when there is one, wins over its sector's key.
 

@@ -58717,9 +58717,11 @@ def check_old_group_names_open_what_they_became() -> int:
       - the Python readers resolve: digest matching and the link it mails,
         the proposals and miscategorized queues, an undo of a move made
         before the rename; board.json carries the map only when it holds one;
-      - the page (oldGroup, ?sec=, ?csec=/&ccat=, saved rows) and the
-        Functions (an alert's settings, saved rows) do, run in node by
-        scripts/group_alias_harness.mjs - and do nothing with today's map;
+      - the page (oldGroup, ?sec=, ?csec=/&ccat=, saved rows, saved
+        searches in localStorage) and the Functions (an alert's settings,
+        saved rows, a signed-in person's saved roles in D1 read by GET
+        /api/saved) do, run in node by scripts/group_alias_harness.mjs - and
+        do nothing with today's map;
       - functions/_renamed.js restates schema.json's map exactly.
     """
     import copy

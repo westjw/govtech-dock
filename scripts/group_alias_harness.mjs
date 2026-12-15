@@ -223,7 +223,7 @@ try {
     out.funcs.d1 = { status: got.status, saved: (got.body.saved || [])
       .sort((a, b) => String(a.id).localeCompare(String(b.id)))
       .map(r => [r.sector, r.category ?? null]),
-      stored: db.prepare("SELECT item FROM saved_roles WHERE id = 'role-0'").get().item };
+      stored: (db.prepare("SELECT item FROM saved_roles WHERE id = 'role-0'").get() || {}).item ?? null };
   }
 } catch (e) {
   out.errors.push(`functions: ${e && e.stack}`);
