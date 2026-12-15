@@ -28,7 +28,7 @@ name: morning-digests
 # will not create a tag that exists, so of two overlapping runs one sends and
 # the other says the day is taken. Each subscriber's last_sent is the night
 # of the board they were sent, so a board is never sent to anybody twice.
-# A weekday this job has not claimed by noon, the nightly stands in for, with
+# A weekday this job has not claimed by 09:00, the nightly stands in for, with
 # what this job would have sent (send_digests.role_of), and says so loudly.
 #
 # Every secret is optional, as in refresh.yml: with none set the step says

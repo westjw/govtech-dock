@@ -492,12 +492,16 @@ sends as it always has and the morning job does a dry run.
    would be mailed (a dry run). If none came, the Worker's Logs say why.
 4. **Hand sending to the morning.** GitHub → the repository → Settings →
    Secrets and variables → Actions → **Variables** tab → New repository
-   variable: name `MORNING_DIGESTS`, value `1`. Any day, any time: whichever
-   job sends on that day claims it first (the tag `digests/<date>`), so
-   nobody is mailed twice, and from noon on the nightly stands in for a
-   weekday the morning has not sent, so nobody loses their day. Expect one
-   weekday with no digest for daily subscribers: the evening digest carried
-   that night's roles, and the next one is the following morning's.
+   variable: name `MORNING_DIGESTS`, value `1`. **Any time except 06:30 to
+   09:00 New York time on a weekday** (an evening is simplest). Whichever job
+   sends on a day claims it first (the tag `digests/<date>`), so nobody is
+   mailed twice, and from 09:00, once the morning window has passed, the
+   nightly stands in for a weekday the morning has not sent. Flipped between
+   06:30 and 09:00, the morning may already have done its dry runs and the
+   nightly, if GitHub reaches its send step before 09:00, does one too:
+   nobody is mailed that day. Expect one weekday with no digest for daily
+   subscribers: the evening digest carried that night's roles, and the next
+   one is the following morning's.
 5. If a repository ruleset covers tags (Settings → Rules → Rulesets), let
    GitHub Actions create tags matching `digests/*`, or the claim cannot be
    made and nothing is sent (the run fails and says so). With no tag

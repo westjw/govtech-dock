@@ -16139,12 +16139,14 @@ def check_the_digest_switch_has_one_sender() -> int:
     except ValueError:
         pass
 
-    # ---- the stand-in: the nightly, from noon, when the morning has the turn ----
+    # ---- the stand-in: the nightly, from 09:00 (the morning window has passed),
+    # when the morning has the turn. Not from noon: a nightly sending at 10 or 11
+    # on the day the switch moved after a dry morning sent nothing (review, 12-14)
     for v in (None, "", "1", "true"):
-        for hour in (0, 3, 6, 11, 12, 18, 23):
+        for hour in (0, 3, 6, 8, 9, 10, 11, 12, 18, 23):
             m, n = sd.role_of("morning", v, hour), sd.role_of("nightly", v, hour)
             want_m = "send" if sd.morning_is_live(v) else "dry"
-            want_n = ("dry" if hour < 12 else "stand-in") if sd.morning_is_live(v) else "send"
+            want_n = ("dry" if hour < 9 else "stand-in") if sd.morning_is_live(v) else "send"
             if (m, n) != (want_m, want_n):
                 errors += fail(f"MORNING_DIGESTS={v!r} at {hour}:00: the morning would {m} and the "
                                f"nightly {n}; {want_m} and {want_n} are due")
@@ -16203,6 +16205,25 @@ def check_the_digest_switch_has_one_sender() -> int:
                         w.events.index(("claim", "2026-12-15")) > min(
                             (i for i, e in enumerate(w.events) if e[0] == "mail"), default=99):
                     errors += fail(f"{what}: the day was not claimed before the first mail: {w.events}")
+    # ---- the switch flipped at 09:00, after a dry morning and its dry fallback:
+    # the nightly reaching its send step at 10 or 11 stands in (it did a dry run
+    # of its own when the stand-in began at noon, and nobody sent that weekday)
+    for hour in (10, 11):
+        with _digest_world(subs, board) as w:
+            outfile = w.root / "out.txt"
+            outfile.write_text("")
+            said = [w.run("morning", "2026-12-15", None, hour=6),      # the Worker's run, dry
+                    w.run("morning", "2026-12-15", None, hour=8),      # the fallback, dry
+                    w.run("nightly", "2026-12-15", "1", hour=hour, output=outfile)]
+            what = f"the switch flipped at 09:00 and the nightly sending at {hour}:30"
+            if [m["sender"] for m in w.mailed] != ["nightly"] or \
+                    sorted(w.mailed[0]["roles"]) != ["r1"]:
+                errors += fail(f"{what}: mailed {[(m['sender'], m['roles']) for m in w.mailed]}; "
+                               f"one digest from the nightly standing in, last night's r1, is due "
+                               f"- or nobody is sent that weekday")
+            if any(rc for rc, _, _ in said) or outfile.read_text().split() != ["claimed=1", "stood_in=1"]:
+                errors += fail(f"{what}: exits {[rc for rc, _, _ in said]}, told its workflow "
+                               f"{outfile.read_text().split()}")
     # ---- a weekend: nothing can go out, so nothing is claimed -----------------
     with _digest_world(subs, board) as w:
         for sender, hour in (("morning", 6), ("nightly", 18)):

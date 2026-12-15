@@ -399,10 +399,11 @@ jobs:
       # value can make both send or neither, and each claims the day with the
       # tag digests/<Eastern date> before the first mail, so a switch flipped
       # between this evening and tomorrow morning cannot send twice in a day.
-      # And once the morning sends, this step from noon on STANDS IN for a
-      # weekday no morning run claimed, sending only what that morning would
-      # have (the roles through last night), so a switch flipped at noon or a
-      # morning that never ran costs nobody their digest.
+      # And once the morning sends, this step from 09:00 New York time on (the
+      # morning window has passed) STANDS IN for a weekday no morning run
+      # claimed, sending only what that morning would have (the roles through
+      # last night), so a switch flipped after a dry morning or a morning that
+      # never ran costs nobody their digest.
       - name: Send alert digests
         id: digests
         env:

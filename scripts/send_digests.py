@@ -49,8 +49,9 @@ Three rules that keep this from becoming a spam cannon:
      the other sends nothing (claim_day).
   6. NOT ZERO EITHER. Once the morning sends, the nightly STANDS IN for a
      weekday the morning never claimed (its trigger broken and its fallback
-     not run, or the switch flipped at noon, after a dry morning and before
-     the evening's send): from noon New York time it claims the day itself
+     not run, or the switch flipped after a dry morning and before the
+     nightly's send): from 09:00 New York time, once the morning window has
+     passed, it claims the day itself
      and sends exactly what that morning would have sent, the roles through
      LAST night, so the next morning sends tonight's and nothing is mailed
      twice (role_of). Without it, a Wednesday on which neither ran cost a
@@ -113,18 +114,27 @@ def whose_turn(sender: str, value: "str | None") -> bool:
     return morning_is_live(value) == (sender == "morning")
 
 
-# From this hour in New York a morning that has not claimed the day has
-# failed, and the nightly stands in for it (role_of). Before it, an on-time
-# nightly (GitHub does start it on time some nights, at 00:23) leaves the day
-# to the 06:30 run.
-STAND_IN_FROM_HOUR = 12
+# From this hour in New York the morning window has passed: a weekday no
+# morning run has claimed by now is one the morning missed, and the nightly
+# stands in for it (role_of). The window is the Worker's 06:30 run and the
+# fallback schedule's (07:17 EST / 08:17 EDT when GitHub starts it on time).
+# Before 09:00 an on-time nightly (GitHub does start it on time some nights,
+# at 00:23) leaves the day to the morning.
+#
+# NOT NOON, WHICH IT WAS (review, 2026-12-14). The nightly reaches its send
+# step at whatever hour GitHub started it plus about 2.5 hours; on a day the
+# switch was flipped after a dry morning, a nightly sending at 10 or 11 did a
+# dry run of its own and nobody sent that weekday. The morning has claimed the
+# day by 09:00 on any morning it ran, so standing in from then on costs nothing
+# but the stand-in's claim, which a late morning run then finds taken.
+STAND_IN_FROM_HOUR = 9
 
 
 def role_of(sender: str, value: "str | None", hour: int) -> str:
     """What a scheduled run does: "send" on its turn; "stand-in" for the
-    nightly from noon when the morning has the turn (it sends only if it can
-    claim the day, which the morning has done by then on any morning it ran);
-    "dry" otherwise - the plan, no claim, no mail."""
+    nightly from 09:00 New York time when the morning has the turn (it sends
+    only if it can claim the day, which the morning has done by then on any
+    morning it ran); "dry" otherwise - the plan, no claim, no mail."""
     if whose_turn(sender, value):
         return "send"
     if sender == "nightly" and hour >= STAND_IN_FROM_HOUR:

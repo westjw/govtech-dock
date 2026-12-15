@@ -3937,12 +3937,18 @@ starts, the 12-10 digest at 22:21 UTC). What holds now:
   roles to the next digest; never two is the side it fails on. No claim at
   a weekend (no cadence runs).
 - **Not zero either: the stand-in.** With the morning live, the nightly's
-  send step from noon New York time claims a weekday no morning run claimed
-  (the Worker's token expired and GitHub dropped the fallback; the switch
-  flipped at noon after a dry morning) and sends what that morning would
-  have, the roles through LAST night (`role_of`); its next step then fails
+  send step from 09:00 New York time (`STAND_IN_FROM_HOUR`, once the morning
+  window has passed) claims a weekday no morning run claimed (the Worker's
+  token expired and GitHub dropped the fallback; the switch flipped after a
+  dry morning) and sends what that morning would have, the roles through
+  LAST night (`role_of`); its next step then fails
   the run so the owner hears. Without it a Wednesday flip cost a weekly
-  subscriber a week.
+  subscriber a week. It began at noon until review 2026-12-14: a nightly
+  reaching its send step at 10 or 11 on the day the switch moved after a dry
+  morning did a dry run too, and nobody was sent that weekday. A switch
+  flipped between 06:30 and 09:00 on a weekday can still cost that day when
+  GitHub reaches the nightly's send step before 09:00, so DEPLOY.md §3g says
+  not to flip it then.
 - **A window is nights, not days.** `last_sent` is the night of the board
   that was sent (`digest.board_through` = board.json `generated`), and a
   digest carries first_seen from the night after `last_sent` through that
