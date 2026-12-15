@@ -15328,7 +15328,7 @@ def check_group_placer_believes_only_quotes_it_finds() -> int:
         "paragraphs": [words * 3], "quote": {"text": many[0], "url": "https://fx.example.org/q"},
         "provenance": [{"url": "https://fx.example.org/q", "quote": x} for x in many[1:]]})
     long_pages = [{"url": f"https://fx.example.org/p{i}", "lines": [words]} for i in range(3)]
-    ev = pg.evidence(rich, {"does": "It files county records.", "gov_line": ["Clerk records"]}, long_pages)
+    ev = pg.evidence(rich, {"does": words, "gov_line": ["Clerk records"]}, long_pages)
     got = {s["url"]: s for s in ev}
     on_pages = sum(len(ln) for s in ev if s["url"].startswith("https://fx.example.org/p") for ln in s["lines"])
     if got.get("https://fx.example.org/q", {}).get("lines") != many or "our scope note" not in got \
@@ -15483,7 +15483,8 @@ def check_group_placer_spends_only_what_it_may() -> int:
             try:
                 for argv in (["--run", "--max-usd", "17", "--out", str(out)],
                              ["--run", "--out", str(out)],
-                             ["--run", "--max-usd", "5", "--out", str(inside)],
+                             # (a git-archive copy of the repo is no checkout: nothing to refuse there)
+                             *([["--run", "--max-usd", "5", "--out", str(inside)]] if (ROOT / ".git").exists() else []),
                              ["--run", "--max-usd", "5", "--out", str(other / "kept" / "groups")],
                              ["--run", "--max-usd", "5", "--out", str(other)],
                              ["--run", "--max-usd", "5", "--out", str(tree / "groups")],
