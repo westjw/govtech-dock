@@ -757,6 +757,11 @@ BOILERPLATE_OWN = (
      r"|university|scholarship) partnerships? (?:with|at)\b" + _NPS +
      r"|\bpartner(?:s|ed|ing)? with\b" + _NP + r" to hire (?:[\w-]+ ){0,2}?(?:apprentices|interns"
      r"|graduates|grads|students|veterans)\b"
+     # ... or to recruit ("We partner with workforce development programs to
+     # recruit apprentices", eighth review) - though students are an
+     # enrollment product's to recruit
+     r"|\bpartner(?:s|ed|ing)? with\b" + _NPS + r" to recruit (?:[\w-]+ ){0,2}?(?:apprentices"
+     r"|interns|graduates|grads|veterans)\b"
      # where its people come from and once worked ("our people come from
      # police departments, hospitals and city governments", "many of our
      # engineers previously worked at airports, transit agencies and
@@ -784,7 +789,11 @@ BOILERPLATE_OWN = (
      r"|fingerprint|driving|motor vehicle|mvr|credit|sex offender|police|security) checks?)"
      r" (?:of|against)\b" + _NPS),
     ("a volunteering programme",
-     r"\b(?:paid )?volunteer(?:ing)? (?:time(?: off)?|days?|hours|opportunit\w*|events?|leave)\b"
+     # a seat its people volunteer on ("Our Product Manager for Transit
+     # volunteers on her city's public transit advisory board", eighth review)
+     r"\bvolunteers?\s+(?:on|for)\s+(?:her|his|their|a|an|the|our|its)\s+(?:[\w'-]+\s+){0,4}?"
+     r"(?:boards?|councils?|commissions?|committees?|task forces?)\b"
+     r"|\b(?:paid )?volunteer(?:ing)? (?:time(?: off)?|days?|hours|opportunit\w*|events?|leave)\b"
      r"(?: (?:a|per|each|every) (?:year|month|quarter|week))?"
      r"(?: to (?:serve|volunteer|help|support|give back|work)(?: (?:in|at|with|for)\b)?"
      + _NPS +
@@ -820,13 +829,17 @@ BOILERPLATE_OWN = (
      # raises money for ("online fundraising campaigns for school districts
      # and PTAs")
      r"|\b(?:giving|donation|fundraising|charity) (?:campaigns?|programs?|drives?|days?|events?"
-     r"|matches)\b(?:\s+(?:supports?|benefits?|helps?|raises? (?:money|funds) for|for|to)\b"
+     r"|matches|committees?)\b"
+     r"(?:\s+(?:supports?|benefits?|helps?|raises? (?:money|funds) for|for|to)\b"
      + _NOT_ORGS + _NPS + r")?"
      # ... or the company's own campaign, named as its own ("Holiday toy
      # drive benefiting child welfare and foster care organizations", "an
      # annual giving campaign supporting public schools", "blood drives
      # hosted in partnership with the public health department")
      r"|\b(?:(?:employee|annual|holiday|workplace|corporate|company|internal) )+" + _GIVING +
+     # ... hosted by it ("Company-hosted blood drives in partnership with the
+     # American Red Cross and local EMS", eighth review)
+     r"|\b(?:company|employee|team|staff)-(?:hosted|run|organi[sz]ed|sponsored|led) " + _GIVING +
      r"|\b" + _GIVING_HOSTED +
      r"|\b(?:charitable (?:giving|donations?|contributions?|match\w*)|match(?:es|ing)? (?:your |our |"
      r"employees'? |employee )?(?:charitable )?(?:donations?|gifts?|contributions?))\b"
@@ -989,11 +1002,21 @@ BOILERPLATE_OWN_VOICE = (
      # nonprofits", "we donate to public schools")
      r"\bdonat(?:e|es|ed|ing) (?:(?!(?:" + _PRODUCT_NOUNS + r")\b)[\w$%.,-]+ ){0,4}?"
      r"(?:to|toward|towards)\b" + _NPS +
+     # ... and whom its time helps ("Our engineers donate time to help public
+     # libraries with digital literacy classes", eighth review) - not the
+     # hours a team gives a customer ("Our team donates implementation hours
+     # to help public libraries go live on our catalog system")
+     r"|\bdonat(?:e|es|ed|ing)\s+(?:(?:their|our|his|her|its|some|free|spare)\s+)?time\s+to\s+"
+     r"(?:help|support|serve|teach|tutor|mentor|coach)\b" + _NPS +
      # the scholarships it funds ("We sponsor a scholarship for students at
      # community colleges", seventh review)
      r"|\b(?:sponsor|fund|endow|award|offer)(?:s|ed|ing)?\s+"
      r"(?:(?:an?|our|the|annual|two|three)\s+)*(?:[\w-]+\s+){0,2}?scholarships?\b"
      r"(?:\s+(?:for|at|to|with|through)\b" + _NPS + r")?"
+     # the volunteer hours its people put toward a cause ("Employees use
+     # their volunteer hours toward school district events", eighth review)
+     r"|\b(?:paid\s+)?volunteer(?:ing)?\s+(?:time(?: off)?|days?|hours)\s+(?:toward|towards)\b"
+     + _NPS +
      # a giving budget, and what it supports ("Each team gets a giving
      # budget to support public schools", seventh review); pro bono work, and
      # for whom ("pro bono projects for public health departments"); and
@@ -1062,7 +1085,14 @@ BOILERPLATE_CLAUSES = (
      r"|regardless)\b|\bqualified (?:applicants|candidates) with (?:arrest|criminal|conviction)"
      r"|\b(?:does|do|will) not discriminate\b)" + _AS_PRODUCT),
     ("an invitation to apply",
-     r"\b(?:encouraged|invited|welcome|welcomed) to apply\b|\bwelcome\W*$"),
+     r"\b(?:encouraged|invited|welcome|welcomed) to apply\b|\bwelcome\W*$"
+     # ... and whom it welcomes ("We welcome applicants from courts,
+     # prosecutor offices and legal aid organizations", eighth review)
+     r"|\bwe\s+(?:also\s+|especially\s+)?(?:welcome|encourage)\s+(?:applicants|candidates)\b"),
+    # where it finds its people ("Hiring sources: we post roles with
+    # veterans' organizations, universities and workforce development boards",
+    # eighth review)
+    ("its hiring", r"^\W*(?:hiring|candidate|talent|recruiting) sources?\s*:"),
 )
 _BOILER = tuple((what, re.compile(src, re.I)) for what, src in BOILERPLATE)
 _BOILER_OWN = tuple((what, re.compile(src, re.I)) for what, src in BOILERPLATE_OWN)
@@ -1168,6 +1198,12 @@ _IS_HEAD = re.compile(r"\s(?:is|are)$", re.I)
 _PERK_PRODUCT = re.compile(r"\W*(?:[\w'&.-]+\s+){0,3}?(?:benefits?|perks?|wellness|volunteer\w*"
                            r"|commuter)\s+(?:" + _PRODUCT_NOUNS + r")\b", re.I)
 _IS_OWN = re.compile(r"(?:\s+[\w'-]+){0,2}?\s+(?:we|you)\b", re.I)
+# a feature, named as built into every product it ships ("Discounted passes
+# for public transit riders are built into every fare system we ship", eighth
+# review) - a product line, though nothing heads it
+_BUILT_IN = re.compile(r"\b(?:is|are)\s+(?:built|baked)\s+(?:in|into)\s+(?:every|each)\s+"
+                       r"(?:(?!(?:benefits?|perks?|wellness|commuter)\b)[\w-]+\s+){0,2}?"
+                       r"(?:" + _PRODUCT_NOUNS + r")\b", re.I)
 # Where the object of a product verb ends: at a clause mark, or at a word
 # that starts an adjunct or the next thought - so "through our mobile
 # checkout", "on behalf of our agency customers", "without a trip to the
@@ -1262,7 +1298,9 @@ def _voice(clause: str) -> tuple[str | None, int, int, bool]:
     """The clause's voice - "product", "own" or None - with where its
     product head ends and where that verb's object ends (-1 for none), and
     whether the head is an imperative (see _OWN_VOICE). Only the object is
-    asked for the company's own people and things (_OWN_OBJECT)."""
+    asked for the company's own people and things (_OWN_OBJECT). A clause
+    nothing heads is a product line where it names a feature built into
+    every product the company ships (_BUILT_IN, eighth review)."""
     m = _HEAD_IMPERATIVE.match(clause)
     imperative = bool(m)
     m = m or _HEAD_PRODUCT.match(clause)
@@ -1274,7 +1312,9 @@ def _voice(clause: str) -> tuple[str | None, int, int, bool]:
         end = stop.start() if stop else len(clause)
         if not _OWN_OBJECT.search(clause, m.end(), end):
             return "product", m.end(), end, imperative
-    return ("own" if _OWN_VOICE.search(clause) else None), -1, -1, False
+    if _OWN_VOICE.search(clause):
+        return "own", -1, -1, False
+    return ("product" if _BUILT_IN.search(clause) else None), -1, -1, False
 
 
 def _governed(a: int, what: str, head: int, end: int, imperative: bool) -> bool:
