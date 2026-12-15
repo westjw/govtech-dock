@@ -48,6 +48,7 @@ import add_company    # noqa: E402
 import discover_ats   # noqa: E402
 import find_websites  # noqa: E402
 import coverage       # noqa: E402
+import placements     # noqa: E402
 import roles          # noqa: E402
 import salary         # noqa: E402
 
@@ -60,8 +61,11 @@ DATA = ROOT / "data"
 # type is legal exactly when something can read it, plus "unknown", which
 # means nothing has looked yet.
 ATS_TYPES = set(ats.FETCHERS) | {"unknown"}
-# A company's primary shelf plus at most one more. Owner's ruling, 2026-09-03.
-MAX_PLACEMENTS = 2
+# A company's main group plus at most two more (owner, 2026-12-15: "Main group
+# plus 2, and up to 5 for big multi-line suites you name"). The suites, and
+# their own number, are data: data/placement_suites.json (placements.cap_for).
+# It was two, primary included, from 2026-09-03.
+MAX_PLACEMENTS = 3
 STATUSES = {"Yes", "Sales (non-AE)", "None found", "Unknown"}
 
 # A company id is a filename in every direction it travels: assets/logos/<id>.png
@@ -256,6 +260,7 @@ def validate(companies: list) -> str | None:
     cats = {s["name"]: set(s["categories"]) for s in schema["sectors"]}
     seen = set()
     this_year = dt.date.today().year
+    suites = placements.suites(read)
     for c in companies:
         who = c.get("name", "?")
         # AN INTEGER OR NOTHING. Two appliers once wrote str(year); validate()
@@ -295,28 +300,45 @@ def validate(companies: list) -> str | None:
         # other two. sector/category stay the PRIMARY home - the xlsx puts
         # each company on exactly one tab, and a canonical answer to "where
         # does this live" is worth keeping - and `also` carries the rest.
-        placements = {(c["sector"], c["category"])}
+        filed = {(c["sector"], c["category"])}
+        if c.get("also") is not None and not isinstance(c.get("also"), list):
+            return f"{who}: also must be a list of extra groups"
         for extra in c.get("also") or []:
+            # THE EVIDENCE'S SHAPE, where it is present (placements.also_problem):
+            # a new extra carries {quote, url, by, on}; the 167 filed before the
+            # 2026-12-15 ruling carry none and stay valid.
+            bad = placements.also_problem(extra)
+            if bad:
+                return f"{who}: also: {bad}"
             s2, c2 = extra.get("sector"), extra.get("category")
             if s2 not in cats:
                 return f"{who}: also names unknown sector {s2}"
             if c2 not in cats[s2]:
                 return f"{who}: also: {c2} is not a category of {s2}"
-            if (s2, c2) in placements:
+            if (s2, c2) in filed:
                 return f"{who}: filed twice under {s2} / {c2}"
-            placements.add((s2, c2))
-        # TWO SHELVES, NOT A CATALOGUE. A vendor really can sell into more
+            filed.add((s2, c2))
+        # A FEW SHELVES, NOT A CATALOGUE. A vendor really can sell into more
         # than one department and filing it under one hides it from the
-        # others - that is why `also` exists. But a company on four shelves
+        # others - that is why `also` exists. But a company on every shelf
         # is on none of them: the value of a placement is that somebody
         # browsing that category expected to find them there, and a record
         # that answers every filter tells a reader nothing about who it is
-        # for. The owner's ruling is two, primary included.
-        if len(placements) > MAX_PLACEMENTS:
-            shelves = ", ".join(f"{s} / {k}" for s, k in sorted(placements))
-            return (f"{who}: filed on {len(placements)} shelves ({shelves}); "
-                    f"a company may sit on {MAX_PLACEMENTS}, its primary and "
-                    f"one more. Drop one before adding another")
+        # for. The owner's ruling (2026-12-15) is the main group plus two,
+        # and five in all for the suites he named (placement_suites.json).
+        cap = placements.cap_for(c["id"], suites, MAX_PLACEMENTS)
+        if len(filed) > cap:
+            shelves = ", ".join(f"{s} / {k}" for s, k in sorted(filed))
+            return (f"{who}: filed on {len(filed)} shelves ({shelves}); "
+                    f"a company may sit on {cap}, its main group and "
+                    f"{cap - 1} more. Drop one before adding another")
+        # "SELLS TO: SCHOOLS" IS A LABEL, NOT A FILING (owner, 2026-12-15: "keep
+        # the school groups for school products"). It is checked for its
+        # evidence and never counted above.
+        if placements.SCHOOLS_LABEL in c and c[placements.SCHOOLS_LABEL] is not None:
+            bad = placements.schools_label_problem(c[placements.SCHOOLS_LABEL])
+            if bad:
+                return f"{who}: {bad}"
         if (c.get("ats") or {}).get("type") not in ATS_TYPES:
             return f"{who}: bad ats type {(c.get('ats') or {}).get('type')}"
         if (c.get("hiring") or {}).get("status") not in STATUSES:
@@ -961,13 +983,18 @@ def q_placement(companies, board) -> list:
         # question is whether the sector it is filed under scores anywhere: if
         # the description contains no vocabulary from its own sector but plenty
         # from another, the filing is the thing to doubt.
-        if not sec or sec == c["sector"] or conf == "low":
+        # EVERY GROUP IT IS FILED UNDER, not the main one alone: a company
+        # already also filed under the guessed sector has been placed there,
+        # and asking again re-opened a question somebody had answered.
+        secs = placements.filing_sectors(c)
+        if not sec or sec in secs or conf == "low":
             continue
-        if any(line.startswith(c["sector"] + " /") for line in (why or [])):
+        if any(line.startswith(s + " /") for s in secs for line in (why or [])):
             continue
         out.append({"id": c["id"], "name": c["name"], "description": desc,
                     "current": {"sector": c["sector"], "category": c["category"]},
                     "suggested": {"sector": sec, "category": cat},
+                    "also": list(c.get("also") or []),
                     "why": why})
     return out
 
@@ -2667,7 +2694,8 @@ JOURNAL_RULINGS = {
     "identity-ruling": "review", "resolve-submission": "submissions",
     "set-board": "boards", "retry-board": "boards", "posts-at": "boards",
     "save-website": "websites", "merge": "duplicates",
-    "also": "placement", "move": "placement",
+    "also": "placement", "also-remove": "placement", "also-promote": "placement",
+    "move": "placement",
     # A SITTING SPENT ACCEPTING WRITE-UPS COUNTED AS NOTHING. Proposal rulings
     # were journalled under these actions and none was in this map, so 32 of
     # the owner's rulings reached no sitting count, receipt, best or meter.
@@ -3374,10 +3402,10 @@ def q_miscategorized(companies, board) -> list:
             # several departments - "Tyler under Courts is not Tyler leaving
             # General Gov" is act_also's own rule - and this row never carried
             # them, so a person ruling saw one home while the record held two.
-            # It matters twice: act_also is an add/remove TOGGLE, so if the
-            # proposal ever matches an entry already here, "Also file here"
-            # REMOVES it rather than adding it. No row is in that state today;
-            # nothing was stopping one.
+            # (act_also was an add/remove TOGGLE until 2026-12-15, so a
+            # proposal matching an entry here REMOVED it; adding, removing and
+            # promoting are three actions now, and the row draws each extra
+            # with its own Remove and Make main, and its quote where it has one.)
             "also": list(c.get("also") or []),
             "confidence": conf, "evidence": why})
     # Hiring first: a wrong bucket on a company with 100 open roles is seen by
@@ -3462,13 +3490,9 @@ def _vkey(name: str) -> str:
     return slug(name)
 
 
-def act_also(body: dict) -> dict:
-    """Add or drop an extra department for a company.
-
-    Moving is the wrong verb for a vendor that genuinely sells into several:
-    Tyler under Courts is not Tyler leaving General Gov. The primary stays
-    put and this adds alongside it, so a filter on either finds them.
-    """
+def _extra_target(body: dict):
+    """(companies, company, sector, category) for an extra-group action, or
+    an {"error"} dict saying what is missing."""
     cid, sector, category = body.get("id"), body.get("sector"), body.get("category")
     if not cid or not sector or not category:
         return {"error": "need a company, a sector and a category"}
@@ -3476,38 +3500,132 @@ def act_also(body: dict) -> dict:
     c = next((x for x in companies if x["id"] == cid), None)
     if c is None:
         return {"error": "no such company"}
-    also = [a for a in (c.get("also") or [])
-            if not (a.get("sector") == sector and a.get("category") == category)]
-    dropped = len(also) != len(c.get("also") or [])
-    if not dropped:
-        if (c["sector"], c["category"]) == (sector, category):
-            return {"error": "that is already its primary home"}
-        # THE ACTION KNOWS WHAT YOU TRIED TO DO; validate() only knows the
-        # file is wrong. Its message reads "filed on 3 shelves ... drop one
-        # before adding another", which is true, unhelpful, and looks like
-        # the record is already broken rather than the add being refused.
-        # Name the two it has and say how to remove one - clicking a shelf it
-        # already sits on is what drops it, and nothing else here says so.
-        if len(also) + 1 > MAX_PLACEMENTS - 1:
-            shelves = [f"{c['sector']} / {c['category']}"] + [
-                f"{a['sector']} / {a['category']}" for a in also]
-            return {"error": f"{c['name']} already sits on {' and '.join(shelves)}. "
-                             f"A company may hold {MAX_PLACEMENTS}: drop one first by "
-                             f"clicking the shelf it is on, then add this one."}
-        also.append({"sector": sector, "category": category})
-    c["also"] = also or None
-    if c["also"] is None:
+    return companies, c, sector, category
+
+
+def _shelves(c: dict) -> list[str]:
+    return [f"{f['sector']} / {f['category']}" for f in placements.filings(c)]
+
+
+def _save_extra(companies: list, c: dict, action: str, body: dict, message: str) -> dict:
+    """validate(), journal, write - the one way every extra-group action lands."""
+    if not c.get("also"):
         c.pop("also", None)
     err = validate(companies)
     if err:
         return {"error": err}
-    bad = save_companies(companies, "also", why=(body.get("why") or ""),
+    bad = save_companies(companies, action, why=(body.get("why") or ""),
                          by=(body.get("by") or "owner"))
     if bad:
         return {"error": bad}
-    verb = "no longer also in" if dropped else "also filed under"
-    return {"ok": True, "message": f"{c['name']} {verb} {sector} / {category}",
-            "also": c.get("also") or []}
+    return {"ok": True, "message": message, "sector": c["sector"],
+            "category": c["category"], "also": c.get("also") or []}
+
+
+def act_also(body: dict) -> dict:
+    """ADD an extra group for a company, beside its main one. Never removes.
+
+    Moving is the wrong verb for a vendor that genuinely sells into several:
+    Tyler under Courts is not Tyler leaving General Gov. The main group stays
+    put and this adds alongside it, so a filter on either finds them.
+
+    IT USED TO BE A TOGGLE: the same click removed an entry already there, so a
+    double-click added and then took it away, and the row looked the same
+    either way. Removing is act_also_remove now, and making an extra the main
+    group is act_also_promote; this only ever adds, and says so when the
+    company is already filed there.
+
+    A NEW EXTRA CARRIES ITS EVIDENCE (owner, 2026-12-15: each extra group
+    "needs a quote from the company's own site naming that buyer"): `quote`
+    and `url` are required, and the entry keeps them with who filed it and
+    the day. The board never carries them (build_board strips `also`).
+    """
+    got = _extra_target(body)
+    if isinstance(got, dict):
+        return got
+    companies, c, sector, category = got
+    if (c["sector"], c["category"]) == (sector, category):
+        return {"error": "that is already its main group"}
+    if any((a.get("sector"), a.get("category")) == (sector, category)
+           for a in c.get("also") or []):
+        return {"error": f"{c['name']} is already also filed under {sector} / "
+                         f"{category}; nothing to add (Remove takes it off)"}
+    quote = (body.get("quote") or "").strip() if isinstance(body.get("quote"), str) else ""
+    url = (body.get("url") or "").strip() if isinstance(body.get("url"), str) else ""
+    if not quote or not url:
+        return {"error": f"an extra group needs the words from {c['name']}'s own site "
+                         f"that name {sector} as a buyer, and the link to that page"}
+    if not placements.is_web_address(url):
+        return {"error": f"the link must be an http(s) address, got {url!r}"}
+    # THE ACTION KNOWS WHAT YOU TRIED TO DO; validate() only knows the
+    # file is wrong. Its message reads "filed on 4 shelves ... drop one
+    # before adding another", which is true, unhelpful, and looks like
+    # the record is already broken rather than the add being refused.
+    # Name the shelves it has and say how to remove one.
+    also = list(c.get("also") or [])
+    cap = placements.cap_for(c["id"], placements.suites(read), MAX_PLACEMENTS)
+    if len(also) + 2 > cap:
+        return {"error": f"{c['name']} already sits on {' and '.join(_shelves(c))}. "
+                         f"A company may hold {cap}, its main group and {cap - 1} more: "
+                         f"remove one first with its Remove button, then add this one."}
+    also.append({"sector": sector, "category": category, "quote": quote, "url": url,
+                 "by": (body.get("by") or "owner"), "on": dt.date.today().isoformat()})
+    c["also"] = also
+    return _save_extra(companies, c, "also", body,
+                       f"{c['name']} also filed under {sector} / {category}")
+
+
+def act_also_remove(body: dict) -> dict:
+    """Take one extra group off a company. Never adds; the main group is not an
+    extra and is never removed here (move it, or promote an extra first)."""
+    got = _extra_target(body)
+    if isinstance(got, dict):
+        return got
+    companies, c, sector, category = got
+    also = [a for a in (c.get("also") or [])
+            if (a.get("sector"), a.get("category")) != (sector, category)]
+    if len(also) == len(c.get("also") or []):
+        if (c["sector"], c["category"]) == (sector, category):
+            return {"error": f"{sector} / {category} is {c['name']}'s main group, not "
+                             f"an extra; move it, or make an extra the main group first"}
+        return {"error": f"{c['name']} is not also filed under {sector} / {category}; "
+                         f"nothing to remove"}
+    c["also"] = also
+    return _save_extra(companies, c, "also-remove", body,
+                       f"{c['name']} no longer also in {sector} / {category}")
+
+
+def act_also_promote(body: dict) -> dict:
+    """Make one of a company's extra groups its main group, and the main group
+    an extra: a swap, so the company sits on the same shelves after it.
+
+    The verb act_move could not be: moving the main group onto a pair already
+    in `also` was refused as "filed twice", and there was no other way to say
+    "this one is what they lead with". The old main group keeps its place as
+    an extra, marked who moved it and when; it carries no quote because it was
+    never filed on one. The promoted entry's quote and url leave with it - the
+    main group carries no evidence keys - and the journal's before-image keeps
+    them."""
+    got = _extra_target(body)
+    if isinstance(got, dict):
+        return got
+    companies, c, sector, category = got
+    also = list(c.get("also") or [])
+    i = next((k for k, a in enumerate(also)
+              if (a.get("sector"), a.get("category")) == (sector, category)), None)
+    if i is None:
+        if (c["sector"], c["category"]) == (sector, category):
+            return {"error": "that is already its main group"}
+        return {"error": f"{c['name']} is not also filed under {sector} / {category}: "
+                         f"add it as an extra first, or move the main group there"}
+    was = f"{c['sector']} / {c['category']}"
+    also[i] = {"sector": c["sector"], "category": c["category"],
+               "by": (body.get("by") or "owner"), "on": dt.date.today().isoformat()}
+    c["sector"], c["category"] = sector, category
+    c["also"] = also
+    return _save_extra(companies, c, "also-promote", body,
+                       f"{c['name']}: main group is now {sector} / {category}; "
+                       f"{was} stays as an extra")
 
 
 def act_place(body: dict) -> dict:
@@ -4496,7 +4614,8 @@ def act_merge(body: dict) -> dict:
         if pair in have or not all(pair):
             continue
         have.add(pair)
-        merged_also.append({"sector": a["sector"], "category": a["category"]})
+        # its evidence travels with it (quote, url, by, on), where it has any
+        merged_also.append({k: a[k] for k in placements.ALSO_KEYS if k in a})
         filled.append("also")
     if merged_also:
         keep["also"] = merged_also
@@ -5798,6 +5917,11 @@ def act_move(body: dict, action: str = "move") -> dict:
               else cats[sec][0]
     if cat not in cats[sec]:
         return {"error": f"{cat} is not a category of {sec}"}
+    # ONTO ONE OF ITS OWN EXTRAS is a promote, not a move: validate() would
+    # refuse it as "filed twice" and name no way out.
+    if any((a.get("sector"), a.get("category")) == (sec, cat) for a in c.get("also") or []):
+        return {"error": f"{c['name']} is already also filed under {sec} / {cat}: "
+                         f"Make main swaps it with the main group"}
     was = f"{c['sector']} / {c['category']}"
     c["sector"], c["category"] = sec, cat
     err = validate(companies)
@@ -5824,15 +5948,29 @@ def sort_companies(sector: str) -> dict:
     # them here means the board shows its own suggestions instead of hiding them
     # in another tab.
     flagged = {i["id"]: i["suggested"] for i in q_placement(companies, board)}
-    rows = [{"id": c["id"], "name": c["name"], "category": c["category"],
-             "description": c.get("description"), "website": c.get("website"),
-             "location": c.get("location"),
-             "year_founded": c.get("year_founded"),
-             "events": _events(c.get("description")),
-             "ats": (c.get("ats") or {}).get("type"),
-             "postings": posts.get(c["id"], 0),
-             "suggested": flagged.get(c["id"])}
-            for c in companies if c["sector"] == sector]
+    def row(c, category, extra):
+        return {"id": c["id"], "name": c["name"], "category": category,
+                "description": c.get("description"), "website": c.get("website"),
+                "location": c.get("location"),
+                "year_founded": c.get("year_founded"),
+                "events": _events(c.get("description")),
+                "ats": (c.get("ats") or {}).get("type"),
+                "postings": posts.get(c["id"], 0),
+                "suggested": flagged.get(c["id"]),
+                # AN EXTRA GROUP IS ON THE BOARD TOO, badged: a company filed
+                # here through `also` was invisible on the board of the group
+                # it is filed in. Its card names its main group, and a drag
+                # of it would move the main group, so the page does not drag it.
+                **({"also": True, "main": f"{c['sector']} / {c['category']}"}
+                   if extra else {})}
+    rows = [row(c, c["category"], False) for c in companies if c["sector"] == sector]
+    rows += [row(c, a.get("category"), True) for c in companies
+             if c["sector"] != sector
+             for a in c.get("also") or [] if a.get("sector") == sector]
+    rows += [row(c, a.get("category"), True) for c in companies
+             if c["sector"] == sector
+             for a in c.get("also") or []
+             if a.get("sector") == sector and a.get("category") != c["category"]]
     rows.sort(key=lambda r: (-r["postings"], r["name"].lower()))
     return {"sector": sector, "sectors": list(cats), "categories": cats[sector],
             "companies": rows}
@@ -6590,7 +6728,8 @@ ACTIONS = {"merge": act_merge, "patch": act_patch, "move": act_move,
            "scope": act_scope, "scope-all": act_scope_all,
            "vendor-scope": act_vendor_scope,
            "vendor-scope-all": act_vendor_scope_all,
-           "also": act_also, "retry-board": act_retry_board, "save-website": act_save_website, "posts-at": act_posts_at, "suggest": act_suggest, "board-proposal": act_board_proposal, "acquisition-ruling": act_acquisition_ruling, "conference-date": act_conference_date, "set-founded": act_set_founded, "identity-ruling": act_identity_ruling, "place": act_place,
+           "also": act_also, "also-remove": act_also_remove,
+           "also-promote": act_also_promote, "retry-board": act_retry_board, "save-website": act_save_website, "posts-at": act_posts_at, "suggest": act_suggest, "board-proposal": act_board_proposal, "acquisition-ruling": act_acquisition_ruling, "conference-date": act_conference_date, "set-founded": act_set_founded, "identity-ruling": act_identity_ruling, "place": act_place,
            "submit": act_submit, "resolve-submission": act_resolve_submission,
            "inspect-submission": act_inspect_submission,
            "confirm-founded": act_confirm_founded,

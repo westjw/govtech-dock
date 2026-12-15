@@ -478,6 +478,9 @@ def redraw() -> dict:
             p["company"] = c["name"]
             p["sector"], p["category"] = c["sector"], c["category"]
             p["also"] = c.get("also") or None
+            # filed by the role rule now, as board_payload will, so a row whose
+            # groups did not change is not counted as re-stamped
+            bb.file_roles([p])
             restamped += before != [p.get(k) for k in STAMPED]
             # A PAY BLOCK WITH NO PERIOD, which the crawl now refuses
             # (build_board.COMP_PERIODS, 2026-10-23): dropped here too, or a

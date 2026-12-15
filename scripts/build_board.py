@@ -48,6 +48,7 @@ import ats            # noqa: E402
 import board_proposals  # noqa: E402
 import roles          # noqa: E402
 import news           # noqa: E402
+import placements     # noqa: E402
 import salary         # noqa: E402
 import tags           # noqa: E402
 import hq_employers   # noqa: E402
@@ -65,6 +66,54 @@ except ImportError:                                # pragma: no cover
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 HISTORY = DATA / "history"
+
+# {DATA as a string: {sector: [pattern]}}, schema.json's buyer_words compiled
+# once per data directory (see buyer_patterns).
+_BUYER_PATTERNS: dict = {}
+
+
+def buyer_patterns() -> dict:
+    """The role rule's words: {sector: [pattern]} from each sector's
+    `buyer_words` in schema.json (placements.buyer_patterns), read once per
+    run. Keyed by DATA so a check pointing the build at a copy reads its own."""
+    key = str(DATA)
+    if key not in _BUYER_PATTERNS:
+        try:
+            schema = json.loads((DATA / "schema.json").read_text())
+        except (OSError, json.JSONDecodeError):
+            schema = {}
+        _BUYER_PATTERNS[key] = placements.buyer_patterns(schema)
+    return _BUYER_PATTERNS[key]
+
+
+def file_roles(postings: list[dict]) -> None:
+    """THE ROLE RULE (owner, 2026-12-15): "Its main group gets all roles; other
+    groups get a role only when the job ad names that buyer".
+
+    Every row arrives stamped with its company's whole `also` (a crawl, a
+    redraw's restamp, a capture, an HQ job). Here each keeps only the extras
+    its own text names the buyer of: the groups the crawl read off its title
+    and description (`buyers_in_ad`, kept on rows of companies with an extra
+    group, since a redraw no longer has the description), and its title read
+    again now - the whole text for an HQ job or a row read before the crawl
+    kept the list. A second sub-group of the main group stays, because the
+    main group gets every role. `also` leaves here as {sector, category}
+    only: the evidence on a company's extras never rides on a posting.
+
+    The board's sector filter (index.html inSector) and the alert digest
+    (digest.matches) both read this `also`, so a group's view and its email
+    follow the one rule. Idempotent: a board_payload of a board_payload is
+    the same board."""
+    pats = None
+    for p in postings:
+        if not isinstance(p, dict) or not p.get("also"):
+            continue
+        if pats is None:
+            pats = buyer_patterns()
+        named = set(p.get(placements.AD_NAMES) or ())
+        named |= set(placements.buyers_named(p.get("title") or "", pats))
+        p["also"] = placements.role_also(p["also"], p.get("sector"), named)
+
 
 # sector -> buyer motion tier. 1 = municipal SaaS full-cycle, 2 = adjacent.
 TIER = {"General Gov": 1, "Public Works": 1, "Parks & Rec": 1,
@@ -1248,6 +1297,14 @@ def manual_row(mp: dict) -> dict:
     `jd_read` marker; derived() has already taken the two facts worth keeping
     off them."""
     row = {**mp, "source": "manual", **derived(mp)}
+    # and the groups its text names the buyer of, for file_roles(): a third
+    # fact off the text, which goes in the bin with the rest below. Only on a
+    # row with an extra group for it to decide, as on a crawled row.
+    named = placements.buyers_named(" ".join(
+        mp[k] for k in ("title", "jd", "jd_text") if isinstance(mp.get(k), str)),
+        buyer_patterns()) if mp.get("also") else []
+    if named:
+        row[placements.AD_NAMES] = named
     for k in ("jd", "jd_text", "pay_text", "jd_read"):
         row.pop(k, None)
     row["title"] = ats.plain(mp.get("title") or "")
@@ -1678,7 +1735,9 @@ def org_record(c: dict, companies: list, ctx: dict, crawl: dict) -> dict:
     _news_items, _news_state, _news_on = news_for_board(c, ctx["news"])
     o = {
         "id": c["id"], "name": c["name"], "sector": c["sector"],
-        "category": c["category"], "also": c.get("also") or None,
+        # the extra groups as {sector, category}: their quotes and links stay
+        # in companies.json, or every organization would carry them
+        "category": c["category"], "also": placements.also_pairs(c.get("also")),
         "location": c.get("location"),
         "year_founded": c.get("year_founded"), "description": c.get("description"),
         "website": None if c.get("website") in ctx.get("hidden_links", ()) else c.get("website"),
@@ -1865,6 +1924,12 @@ def org_record(c: dict, companies: list, ctx: dict, crawl: dict) -> dict:
     # filter dropped them. A key only where there is one.
     if crawl.get("on_giants_board"):
         o["on_giants_board"] = crawl["on_giants_board"]
+    # "SELLS TO: SCHOOLS" (owner, 2026-12-15), a label and never a filing: the
+    # company stays out of the school groups. Its quote and link ride along so
+    # the page can say where it comes from. A key only where there is one.
+    lab = c.get(placements.SCHOOLS_LABEL)
+    if isinstance(lab, dict) and not placements.schools_label_problem(lab):
+        o[placements.SCHOOLS_LABEL] = {"quote": lab["quote"][:300], "url": lab["url"]}
     return o
 
 
@@ -2926,8 +2991,15 @@ def board_totals(postings: list[dict], groups: dict) -> dict:
     # sentence that makes 470 checkable.
     fam_totals = collections.Counter(rows[0].get("family") or "other"
                                      for rows in groups.values())
-    sector_totals = collections.Counter(rows[0].get("sector")
-                                        for rows in groups.values())
+    # EVERY GROUP AN OPENING IS FILED UNDER, as the board's own sector filter
+    # and home's department cards count it (inSector): its main group, and an
+    # extra group where its ad names that buyer (file_roles). An opening can
+    # count in two, so these add up to more than `openings` and must never be
+    # printed as a split of it. Counting the main group alone showed one
+    # number here and another on the department card for the same sector.
+    sector_totals = collections.Counter(
+        sec for rows in groups.values()
+        for sec in dict.fromkeys(s for p in rows for s in placements.filing_sectors(p)))
     # Where the pay numbers came from. "ats" is the board's own field, "text" is
     # salary.py reading it out of the description - a weaker claim, and the site
     # should be able to say which it is showing rather than presenting both as
@@ -2983,6 +3055,9 @@ def board_payload(generated: str, orgs: list[dict], postings: list[dict],
     for p in postings:
         if isinstance(p, dict) and isinstance(p.get("location"), str):
             p["location"] = published_location(p["location"])
+    # each row's groups, by the owner's role rule - here, where the crawl and
+    # a redraw both hand their rows, and before the totals count them
+    file_roles(postings)
     return {
         "generated": generated,
         "logos": logos_manifest(),
@@ -3663,6 +3738,15 @@ def main() -> int:
                 # who read this row off the page, where it was not a board's
                 # own feed or links: the role review reads this
                 postings[-1]["read_by"] = j["read_by"]
+            # THE GROUPS THIS AD NAMES THE BUYER OF, read off its title and
+            # description while the description is still here (it never leaves
+            # this loop), for file_roles(). Only where the company has an extra
+            # group for it to decide, so the board grows by these rows alone.
+            if c.get("also"):
+                jd = j.get("jd") if isinstance(j.get("jd"), str) else ""
+                named = placements.buyers_named(f"{title}\n{jd}", buyer_patterns())
+                if named:
+                    postings[-1][placements.AD_NAMES] = named
             if isinstance(j.get("_ef_card"), str):
                 cards[rid] = j["_ef_card"]
 
