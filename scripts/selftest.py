@@ -44370,6 +44370,89 @@ def check_manual_merge_never_doubles_a_fetched_row() -> int:
     return errors
 
 
+def check_every_posting_is_filed_under_a_live_category() -> int:
+    """Every posting the next build draws is filed under a (sector, category)
+    data/schema.json holds, and a hand capture under its company's filing now.
+
+    A capture kept the name, sector and category manual.json stamped the day
+    it was captured, and nothing restamped it: six greehill postings were
+    published under "Parks & Rec / Park Ops & Safety Tech", a category the
+    schema had dropped, and three of CourtReserve's under the category it had
+    left (2026-12-15). build_board.merge_manual restamps each capture from its
+    organization now, in the crawl and the redraw alike.
+
+    1. THE RESTAMP: a capture stamped with a dead category, a company name
+       since changed and no `also` takes its organization's four; one whose
+       company has no organization keeps what it was stamped with.
+    2. THE REAL INPUTS: quick_rebuild.redraw() draws the board from the
+       committed data/ in a sandbox (the crawl's own merge, filters and
+       stamping, without the fetch), and every posting's pair and every
+       `also` pair must be in schema.json; every capture must carry its
+       company's filing. Never asserted against the committed board.json:
+       the nightly runs this suite BEFORE the crawl that redraws it, so a
+       category renamed at the desk today would stop the very build that
+       carries the rename onto the board (see the golden's docstring).
+    """
+    import build_board as bb
+    import quick_rebuild as qr
+    errors = 0
+    also = [{"sector": "K-12 Schools", "category": "Operations & SIS"}]
+    org = {"id": "acme", "name": "Acme Now", "ats": "html", "enumerable": False,
+           "sector": "Parks & Rec", "category": "Recreation Management", "also": also}
+    stamped = {"company": "Acme Then", "title": "Account Executive", "location": "Austin, TX",
+               "sector": "Parks & Rec", "category": "Park Ops & Safety Tech"}
+    man = {"postings": [dict(stamped, company_id="acme", url="https://acme.test/j/1"),
+                        dict(stamped, company_id="gone-co", url="https://gone.test/j/1")]}
+    rows: list = []
+    with contextlib.redirect_stdout(io.StringIO()):
+        bb.merge_manual(rows, man, [org], {})
+    got = {r["company_id"]: (r.get("company"), r.get("sector"), r.get("category"), r.get("also"))
+           for r in rows}
+    if got.get("acme") != ("Acme Now", "Parks & Rec", "Recreation Management", also):
+        errors += fail(f"a capture published as {got.get('acme')}, the name and filing manual.json "
+                       f"stamped the day it was captured; it takes its company's as they stand "
+                       f"tonight (build_board.merge_manual)")
+    if got.get("gone-co") != ("Acme Then", "Parks & Rec", "Park Ops & Safety Tech", None):
+        errors += fail(f"a capture whose company has no organization tonight published as "
+                       f"{got.get('gone-co')}; with nothing to take, it keeps its own stamp")
+
+    schema = json.loads((DATA / "schema.json").read_text())
+    pairs = {(s["name"], c) for s in schema["sectors"] for c in s["categories"]}
+    record = {c["id"]: c for c in json.loads((DATA / "companies.json").read_text())}
+    files = {name: None for name in _BOARD_INPUTS}
+    files.update({"hq_jobs.json": None, "link_health.json": None})
+    with _board_sandbox(files):
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), qr.no_network():
+                postings = qr.redraw()["payload"]["postings"]
+        except Exception as exc:  # noqa: BLE001 - a crash is a failure to report
+            return errors + fail(f"quick_rebuild.redraw() could not draw the board from the "
+                                 f"committed inputs: {type(exc).__name__}: {exc}")
+    if not postings:
+        return errors + fail("the redraw of the committed inputs drew no posting, so nothing "
+                             "was checked against schema.json")
+    dead: collections.Counter = collections.Counter()
+    stale: collections.Counter = collections.Counter()
+    for p in postings:
+        for s, c in [(p.get("sector"), p.get("category"))] + \
+                [(a.get("sector"), a.get("category")) for a in p.get("also") or []]:
+            if (s, c) not in pairs:
+                dead[f"{p.get('source')} {p.get('company_id')}: {s} / {c}"] += 1
+        rec = record.get(p.get("company_id"))
+        if p.get("source") == "manual" and rec is not None and \
+                (p.get("sector"), p.get("category"), p.get("also") or None) != \
+                (rec["sector"], rec["category"], rec.get("also") or None):
+            stale[p.get("company_id")] += 1
+    if dead:
+        errors += fail(f"{sum(dead.values())} posting(s) the next build draws are filed under a "
+                       f"pair data/schema.json does not hold, so no filter, shelf or alert finds "
+                       f"them: {dict(dead.most_common(5))}")
+    if stale:
+        errors += fail(f"capture(s) the next build draws are not filed where their company is "
+                       f"now: {dict(stale.most_common(5))}")
+    return errors
+
+
 # --- quick_rebuild: a redraw is the crawl without the fetch ----------------
 
 # The inputs a board is drawn from. detail/ is copied separately.
@@ -99741,6 +99824,7 @@ def main() -> int:
                 f"ats.card_fields({lines!r}) = {(title, loc, pay)!r}, "
                 f"expected {(w_title, w_loc, w_pay)!r}")
     errors += check_manual_merge_never_doubles_a_fetched_row()
+    errors += check_every_posting_is_filed_under_a_live_category()
     errors += check_a_redraw_is_the_crawl_without_the_fetch()
     errors += check_a_board_taken_over_hands_over_its_waiting_roles()
     errors += check_a_role_shown_after_a_takeover_is_mailed_once()

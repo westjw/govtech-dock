@@ -2308,9 +2308,21 @@ def merge_manual(postings: list[dict], man: dict | None,
     2026-10-27 SLED review ruled both B2B, because both were captured by
     hand. out_of_scope() is asked of every capture now, with its company's
     sled_only, exactly as main() asks it of a fetched row.
+
+    A CAPTURE IS FILED WHERE ITS COMPANY IS FILED TONIGHT (2026-12-15). The
+    name, sector, category and `also` stamped into manual.json are the
+    company's as they stood the day it was captured, and nothing restamped
+    them: six greehill captures published under "Parks & Rec / Park Ops &
+    Safety Tech", a category schema.json no longer holds, and three of
+    CourtReserve's sat under the category it had left. Each takes its
+    organization's, as a crawled row takes its company's (the crawl's
+    stamping; quick_rebuild.STAMPED), so a desk move or a rename reaches a
+    capture on the next build. A capture whose company has no organization
+    tonight keeps what it was stamped with.
     """
     manual_count = manual_dupes = retired = scoped = cut = elsewhere = 0
     sled = {o["id"] for o in orgs or [] if o.get("sled_only")}
+    filed = {o["id"]: o for o in orgs or []}
     seen_ids = {p["id"] for p in postings}
     if man is None:
         return manual_count, manual_dupes
@@ -2337,6 +2349,11 @@ def merge_manual(postings: list[dict], man: dict | None,
         if roles.not_a_listing(mp.get("title") or "", mp.get("company")):
             continue
         row = manual_row(mp)
+        o = filed.get(row.get("company_id"))
+        if o is not None and o.get("sector"):
+            row["company"] = o.get("name") or row.get("company")
+            row["sector"], row["category"] = o["sector"], o.get("category")
+            row["also"] = o.get("also") or None
         # (A hand capture is exempt from HOLD UNTIL READ: a person looked at the page and
         # captured it, which is a reading of its own.)
         if scope is not None and out_of_scope(row["title"], row["id"], row["opening_id"],
