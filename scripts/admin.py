@@ -6301,21 +6301,30 @@ def sort_companies(sector: str) -> dict:
     # 2026-12-15): it showed the company's whole posting count, so a card on
     # a board whose buyer none of its ads name sorted to the top on roles
     # that board never sees. The role rule (placements.role_also) is applied
-    # here as build_board.file_roles applies it - the ad's buyers_in_ad and
-    # its title - so a board drawn before the rule counts the same.
+    # here as build_board.file_roles applies it - by placements.ad_names, the
+    # model's buyer read of the role where one applies, else the ad's
+    # buyers_in_ad and its title - so a board drawn before the rule counts the
+    # same, and the desk and the board cannot disagree.
     pats = None
+    reads = read(placements.BUYER_READS_FILE, {})
+    renamed = group_names.renamed_of(schema)
     filed = collections.Counter()
+    # EACH ROLE AN EXTRA IN ANOTHER GROUP FILES THERE, and why (the model's
+    # read: its quote and the day; else the matcher), for the card to list
+    why_filed: dict = collections.defaultdict(dict)
     for p in board.get("postings", []):
         if not any(isinstance(a, dict) and a.get("sector") == sector
                    for a in p.get("also") or []):
             continue
         if pats is None:
             pats = placements.buyer_patterns(schema)
-        named = set(p.get(placements.AD_NAMES) or ())
-        named |= set(placements.buyers_named(p.get("title") or "", pats))
-        for a in placements.role_also(p["also"], p.get("sector"), named) or []:
+        f = placements.ad_filing(p, reads, pats, renamed)
+        for a in placements.role_also(p["also"], p.get("sector"), f["named"]) or []:
             if a["sector"] == sector:
                 filed[(p["company_id"], a["category"])] += 1
+                if sector != p.get("sector"):
+                    why_filed[(p["company_id"], a["category"])].setdefault(
+                        p.get("opening_id") or p.get("id"), _filed_why(p, f, sector))
 
     def row(c, category, extra):
         return {"id": c["id"], "name": c["name"], "category": category,
@@ -6326,6 +6335,11 @@ def sort_companies(sector: str) -> dict:
                 "ats": (c.get("ats") or {}).get("type"),
                 "postings": (filed.get((c["id"], category), 0) if extra
                              else posts.get(c["id"], 0)),
+                # the roles the rule files on an extra in another group, each with
+                # its quote and 'read <date>' or the matcher's word (2026-12-15)
+                **({"roles": sorted(why_filed[(c["id"], category)].values(),
+                                    key=lambda r: (r["title"].lower(), r["opening_id"]))}
+                   if extra and c["sector"] != sector else {}),
                 "suggested": flagged.get(c["id"]),
                 # AN EXTRA GROUP IS ON THE BOARD TOO, badged: a company filed
                 # here through `also` was invisible on the board of the group
@@ -6343,7 +6357,62 @@ def sort_companies(sector: str) -> dict:
              if a.get("sector") == sector and a.get("category") != c["category"]]
     rows.sort(key=lambda r: (-r["postings"], r["name"].lower()))
     return {"sector": sector, "sectors": list(cats), "categories": cats[sector],
-            "companies": rows}
+            "companies": rows,
+            "buyer_reads": buyer_read_check(companies, board, reads, schema,
+                                            pats or placements.buyer_patterns(schema))}
+
+
+def _filed_why(p: dict, f: dict, sector: str) -> dict:
+    """Why the role rule files one posting under an extra group (`sector`, not its
+    main one): {title, opening_id, by, on, quote, title_names}. `by` is "read" when
+    the model's read of its ad was asked about the group (`on` its day, `quote` its
+    words when the model named it), else "matcher" (no read yet, or none of this
+    group); `title_names` when the title alone names the buyer."""
+    r = f.get("read")
+    by_read = bool(r) and sector in r["asked"]
+    return {"title": p.get("title") or "", "opening_id": p.get("opening_id") or p.get("id") or "",
+            "by": "read" if by_read else "matcher", "on": r["on"] if by_read else None,
+            "quote": (r["named"].get(sector) or None) if by_read else None,
+            "title_names": sector in f["title"]}
+
+
+def buyer_read_check(companies: list, board: dict, reads: dict, schema: dict, pats: dict) -> dict:
+    """THE MODEL AGAINST THE MATCHER, for a person to spot-check (owner, 2026-12-15:
+    the desk "lists every role where the model and the matcher disagree"). Over every
+    opening on the board at a company with an extra in another group
+    (placements.cross_groups, from companies.json): `read` openings a buyer read applies
+    to, `fallback` openings the matcher files (no read yet, an ad changed since, a
+    Workday role, a hand capture, a group the read was not asked about), and
+    `disagree`, each opening with a read whose extras the model files differently from
+    the matcher: {company, title, opening_id, on, model: [groups], matcher: [groups],
+    quotes: {group: quote}}. The matcher is computed anyway, so this is a free,
+    ongoing measure of both."""
+    renamed = group_names.renamed_of(schema)
+    cos = {c["id"]: c for c in companies if placements.cross_groups(c)}
+    seen: set = set()
+    n_read = n_fall = 0
+    disagree = []
+    for p in board.get("postings", []):
+        c = cos.get(p.get("company_id"))
+        oid = p.get("opening_id") or p.get("id")
+        if not c or oid in seen:
+            continue
+        seen.add(oid)
+        extras = set(placements.cross_groups(c))
+        f = placements.ad_filing(p, reads, pats, renamed)
+        r = f["read"]
+        if not r or not extras <= r["asked"]:
+            n_fall += 1
+            continue
+        n_read += 1
+        model = sorted(extras & f["named"])
+        matcher = sorted(extras & (f["title"] | f["matcher"]))
+        if model != matcher:
+            disagree.append({"company": c.get("name") or c["id"], "title": p.get("title") or "",
+                             "opening_id": oid, "on": r["on"], "model": model, "matcher": matcher,
+                             "quotes": {g: q for g, q in sorted(r["named"].items()) if g in extras}})
+    disagree.sort(key=lambda d: (d["company"].lower(), d["title"].lower(), d["opening_id"]))
+    return {"read": n_read, "fallback": n_fall, "disagree": disagree}
 
 
 def sort_roles() -> dict:

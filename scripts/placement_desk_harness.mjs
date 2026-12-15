@@ -313,16 +313,33 @@ async function sortBoard() {
       { id: "acme", name: "Acme", category: "Fire", postings: 2, ats: "greenhouse",
         also: true, main: "Public Safety / Police" },
       { id: "tyler", name: "Tyler", category: "Fire", postings: 9, ats: "workday",
-        also: true, main: "General Gov / Finance & ERP" } ] }] });
+        also: true, main: "General Gov / Finance & ERP",
+        // the roles the rule files on an extra in another group, and why (2026-12-15)
+        roles: [
+          { title: "Account Executive", opening_id: "tyler::Account Executive", by: "read", on: "2026-12-16",
+            quote: "serving fire departments <b>across</b> Texas", title_names: false },
+          { title: "Fire Records Specialist", opening_id: "tyler::Fire Records Specialist", by: "read",
+            on: "2026-12-16", quote: null, title_names: true },
+          { title: "Sales Engineer", opening_id: "tyler::Sales Engineer", by: "matcher", on: null,
+            quote: null, title_names: false } ] } ],
+    buyer_reads: { read: 7, fallback: 3, disagree: [
+      { company: "Tyler", title: "Account Executive", opening_id: "tyler::Account Executive", on: "2026-12-16",
+        model: ["Public Safety"], matcher: [], quotes: { "Public Safety": "serving fire departments <b>across</b> Texas" } } ] } }] });
   const host = S.ctx.document.createElement("div"), bar = S.ctx.document.createElement("div");
   let threw = null;
   const p = S.ctx.drawCompanies(host, bar).catch(e => { threw = String(e && e.stack); });
   await S.drain(); await p;
   if (threw) return { threw };
   const cards = host.querySelectorAll(".cd");
+  const reads = bar.querySelector(".buyerreads");
   return {
     count: (bar.querySelector(".count") || {}).textContent,
-    cards: cards.map(c => ({ text: c.textContent, draggable: c.draggable })),
+    cards: cards.map(c => ({ text: c.textContent, draggable: c.draggable,
+                             why: c.querySelectorAll(".why").map(w => w.textContent),
+                             markup: c.querySelectorAll("b").length })),
+    reads: reads ? reads.textContent : null,
+    reads_lines: reads ? reads.querySelectorAll(".dis").map(x => x.textContent) : [],
+    reads_markup: reads ? reads.querySelectorAll("b").length : 0,
   };
 }
 
