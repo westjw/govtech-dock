@@ -9225,6 +9225,15 @@ key is added).
   "There, everything you type is public, and a person looks at it." before
   they type anything there; the issue form says the same at its top, and
   that the check never runs on an issue a stranger opens there.
+- **A signed-out Submit is asked to sign in, never sent to GitHub** (final
+  review, 2026-12-14). With the boards open anyone can open the form, but
+  `/api/submit` keeps its sign-in, so the gate answers a bare 403
+  `not_signed_in` (the endpoint never answers 403 itself). `sendAdd` reads
+  any 403, or that word, as "Sign in (free) to send this privately", a link
+  to `/signin?to=` this page with `?add=1`, which opens the form again; the
+  GitHub route stays for not configured, the day full and the request lost.
+  Held in `check_what_people_type_stays_out_of_the_public_repo` (sendAdd
+  run).
 - **Everything a claimant types stays in KV until a person accepts it**
   (owner, 2026-11-25, on a question card: "Private until reviewed"; it had
   crossed at the next nightly refresh, reviewed or not, and claim.html said

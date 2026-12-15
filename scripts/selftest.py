@@ -7233,6 +7233,7 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
             " setAttribute(k, v) { this.attrs[k] = String(v); },"
             " removeAttribute(k) { delete this.attrs[k]; }});\n"
             "const document = {getElementById: mk};\n"
+            "globalThis.location = {href: 'https://board.example/?tab=companies&co=acme'};\n"
             "const esc = (s) => String(s == null ? '' : s); const safeUrl = (u) => u;\n"
             + site[i:j + 2] + "\n"
             "(async () => { const out = {};\n"
@@ -7246,7 +7247,10 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
             " ['full', async () => ({json: async () => ({error: 'too_many', message:"
             " 'The form has taken all the submissions it can today.',"
             " fallback: 'https://github.test/new'})})],"
-            " ['offline', async () => { throw new Error('offline'); }]]) {\n"
+            " ['offline', async () => { throw new Error('offline'); }],"
+            " ['signed_out', async () => ({status: 403, json: async () => ({error: 'not_signed_in'})})],"
+            " ['signed_out_page', async () => ({status: 403, json: async () => {"
+            " throw new SyntaxError('not JSON'); }})]]) {\n"
             "    for (const e of Object.keys(els)) delete els[e];\n"
             "    globalThis.fetch = answer; await sendAdd(); out[k] = els['add-msg'].innerHTML; }\n"
             "  console.log(JSON.stringify(out)); })();")
@@ -7267,6 +7271,22 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
             if public not in said.get(k, "") or "Submit it on GitHub instead" not in said.get(k, ""):
                 errors += fail(f"the form sends a visitor to GitHub ({k}) without saying "
                                f"everything typed there is public: {said.get(k, '')[:200]!r}")
+        # ...but a visitor who is not signed in is asked to sign in, never sent
+        # to the public issue (final review, 2026-12-14): with the boards open
+        # anyone can open the form, and the gate answers /api/submit with a
+        # bare 403 not_signed_in, which the dialog printed as the word and
+        # followed with the GitHub route, where the private note is public.
+        # The way back is this page with ?add=1, which opens the form again.
+        back = 'href="/signin?to=%2F%3Ftab%3Dcompanies%26co%3Dacme%26add%3D1"'
+        for k in ("signed_out", "signed_out_page"):
+            v = said.get(k, "")
+            if ("Sign in (free) to send this privately" not in v or back not in v
+                    or "github" in v.lower() or "not_signed_in" in v):
+                errors += fail(f"a signed-out Submit ({k}) is not asked to sign in and come back to the "
+                               f"form, or is offered the public GitHub issue: {v[:300]!r}")
+        if 'PENDING_URL.get("add")==="1"' not in site or "openAdd({preventDefault(){}})" not in site:
+            errors += fail("index.html no longer opens the add-a-company form on ?add=1, so the "
+                           "sign-in a signed-out Submit asks for does not come back to it")
 
     # 7. THE CLAIM PAGE SAYS WHAT GOES PUBLIC BEFORE IT IS SENT (privacy 7;
     # owner, 2026-11-25): what is written for the page stays private until it
