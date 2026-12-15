@@ -13946,6 +13946,82 @@ def check_merge_repoints_competitor_edges() -> int:
     return errors
 
 
+def check_merge_repoints_hand_captures() -> int:
+    """A merge moves the dropped twin's hand captures to the survivor.
+
+    build_board.merge_manual leaves off a capture whose company has no
+    organization (2026-12-15), so a desk merge that left manual.json's
+    captures under the dropped id would take them off the board. Driven
+    through the real act_merge in a sandbox: each capture of the dropped id
+    is filed under the survivor and keyed as act_capture keys one (a title
+    the survivor already uses takes the link-and-place hash), one the
+    survivor already holds (same title, link and place) is not doubled,
+    another company's are untouched, the build then draws every one under
+    the survivor, and a merge whose twin has no capture writes nothing.
+    """
+    import admin
+    import build_board as bb
+    base = {"sector": "Public Safety", "category": "Police", "description": "x",
+            "govtech": True, "vendor_type": "product",
+            "ats": {"type": "unknown", "ref": None},
+            "hiring": {"status": "Unknown", "roles": [], "checked": None}}
+    companies = [dict(base, id="keep", name="Keep", website="https://keep.example"),
+                 dict(base, id="drop", name="Drop", website="https://drop.example"),
+                 dict(base, id="other", name="Other", website="https://other.example"),
+                 dict(base, id="keep2", name="Keep2", website="https://keep2.example"),
+                 dict(base, id="drop2", name="Drop2", website="https://drop2.example")]
+
+    def cap(cid, name, title, n, loc="Austin, TX", pid=None):
+        return {"id": pid or f"{cid}::{title}", "company": name, "company_id": cid, "title": title,
+                "url": f"https://{cid}.example/j/{n}", "location": loc,
+                "sector": "Public Safety", "category": "Police", "first_seen": "2026-12-01"}
+    held = dict(cap("drop", "Drop", "Account Manager", 3), url="https://keep.example/j/3")
+    man = {"checks": {}, "postings": [
+        cap("keep", "Keep", "Sales Engineer", 9, loc="Denver, CO"),
+        dict(cap("keep", "Keep", "Account Manager", 3), url="https://keep.example/j/3"),
+        cap("drop", "Drop", "Account Executive", 1),
+        cap("drop", "Drop", "Sales Engineer", 2),
+        held,
+        cap("other", "Other", "Account Executive", 4)]}
+    schema = json.loads((ROOT / "data" / "schema.json").read_text())
+    errors = 0
+    with _sandbox_admin({"companies.json": companies, "schema.json": schema,
+                         "manual.json": man}) as tmp:
+        r = admin.act_merge({"keep": "keep", "drop": "drop", "why": "fixture", "by": "owner"})
+        if r.get("error") or r.get("warning"):
+            return fail(f"the merge itself failed: {r}")
+        after = json.loads((tmp / "manual.json").read_text())
+        before2 = (tmp / "manual.json").read_bytes()
+        r2 = admin.act_merge({"keep": "keep2", "drop": "drop2", "why": "fixture", "by": "owner"})
+        if r2.get("error") or (tmp / "manual.json").read_bytes() != before2:
+            errors += fail(f"a merge whose twin has no hand capture rewrote manual.json: {r2}")
+    posts = after["postings"]
+    if any(p.get("company_id") == "drop" or str(p.get("id")).startswith("drop::") for p in posts):
+        errors += fail(f"a hand capture still names the dropped id after the merge, so the build "
+                       f"leaves it off: {[p['id'] for p in posts if 'drop' in p['id']]}")
+    want = {("keep::Sales Engineer", "keep", "Keep"), ("keep::Account Manager", "keep", "Keep"),
+            ("keep::Account Executive", "keep", "Keep"),
+            ("keep::Sales Engineer::" + hashlib.sha1(b"https://drop.example/j/2|Austin, TX")
+             .hexdigest()[:8], "keep", "Keep"),
+            ("other::Account Executive", "other", "Other")}
+    got = {(p.get("id"), p.get("company_id"), p.get("company")) for p in posts}
+    if got != want or len(posts) != len(want):
+        errors += fail(f"after the merge manual.json holds {sorted(got)}; each of the twin's "
+                       f"captures under the survivor, keyed as act_capture keys one, the one the "
+                       f"survivor already held once, another company's untouched: {sorted(want)}")
+    if "moved 2 hand capture(s) (1 the survivor already held)" not in (r.get("message") or ""):
+        errors += fail(f"the merge does not say what it did with the captures: {r.get('message')!r}")
+    rows: list = []
+    with contextlib.redirect_stdout(io.StringIO()):
+        bb.merge_manual(rows, after, [{"id": "keep", "name": "Keep", "sector": "Public Safety",
+                                       "category": "Police"}])
+    if sorted(r["title"] for r in rows) != ["Account Executive", "Account Manager",
+                                             "Sales Engineer", "Sales Engineer"]:
+        errors += fail(f"the build draws {sorted(r['title'] for r in rows)} under the survivor; "
+                       f"its two captures and the twin's two it did not hold")
+    return errors
+
+
 def check_users_board_never_stores_an_address() -> int:
     """The owner grants access by typing an email once; the file keeps a
     hash and a handle. Executed in a sandbox through the real actions: no
@@ -102176,6 +102252,7 @@ def main() -> int:
     errors += check_a_listed_giant_is_read_sales_roles_only()
     errors += check_a_workable_job_in_two_countries_is_two_postings()
     errors += check_merge_repoints_competitor_edges()
+    errors += check_merge_repoints_hand_captures()
     errors += check_claiming_holds_the_domain_line()
     errors += check_ask_proposes_and_never_writes()
     errors += check_warm_leads_can_be_accepted()
