@@ -57370,6 +57370,18 @@ def check_queues_do_not_propose_deleted_categories() -> int:
     return errors
 
 
+def _alias_sandbox(files: dict):
+    """_sandbox_admin, and the throwaway directory removed afterwards."""
+    @contextlib.contextmanager
+    def swap():
+        with _sandbox_admin(files) as tmp:
+            try:
+                yield tmp
+            finally:
+                shutil.rmtree(tmp, ignore_errors=True)
+    return swap()
+
+
 def _alias_sample(schema: dict) -> tuple[dict, dict]:
     """A sample regroup on a copy of the schema, whatever its names are today:
     one sector renamed, one category moved into it from another sector, one
@@ -57460,7 +57472,7 @@ def check_old_group_names_open_what_they_became() -> int:
     co = copy.deepcopy(next(c for c in admin.read("companies.json", []) if isinstance(c, dict)))
     co["also"] = []
     co.update(sector=n["b"], category=n["stay"])
-    with _sandbox_admin({"schema.json": sample, "companies.json": [co]}) as tmp:
+    with _alias_sandbox({"schema.json": sample, "companies.json": [co]}) as tmp:
         if admin.validate([co]):
             errors += fail(f"validate() refuses a company under live names: {admin.validate([co])}")
         old = dict(co, sector=n["old"], category=n["a_cat"])
@@ -57478,7 +57490,7 @@ def check_old_group_names_open_what_they_became() -> int:
                                    "why": "t", "sector": n["b"], "category": n["moved"]},
              f"bucket:{co['id']}:2": {"kind": "bucket", "id": co["id"], "status": "pending", "confidence": "high",
                                      "why": "t", "sector": n["b"], "category": n["split"]}}
-    with _sandbox_admin({"schema.json": sample, "companies.json": [co], "agent_proposals.json": props}) as tmp:
+    with _alias_sandbox({"schema.json": sample, "companies.json": [co], "agent_proposals.json": props}) as tmp:
         got = {r.get("key"): (r.get("proposed_sector"), r.get("proposed_category"))
                for r in admin.q_proposals([co], {})}
         k1 = f"bucket:{co['id']}"
@@ -57516,7 +57528,7 @@ def check_old_group_names_open_what_they_became() -> int:
 
     # 4. an undo of a move made before the rename comes back under the new name
     mover = dict(co, category=n["moved"])
-    with _sandbox_admin({"schema.json": schema, "companies.json": [mover]}) as tmp:
+    with _alias_sandbox({"schema.json": schema, "companies.json": [mover]}) as tmp:
         before = admin.read_companies()
         after = copy.deepcopy(before)
         after[0]["category"] = n["stay"]
@@ -57533,7 +57545,7 @@ def check_old_group_names_open_what_they_became() -> int:
     import admin_undo
     import desk
     for how in ("admin_undo", "batch"):
-        with _sandbox_admin({"schema.json": schema, "companies.json": [mover]}) as tmp:
+        with _alias_sandbox({"schema.json": schema, "companies.json": [mover]}) as tmp:
             keep_au = admin_undo.DATA
             admin_undo.DATA = tmp
             try:
@@ -57827,7 +57839,7 @@ def check_rename_group_moves_every_stored_name() -> int:
         "exhibitors_Sample_2026.json": {"exhibitors": [{"name": "X", "sector": n["old"]}]},
         ".profiles_read": {n["moved"]: "2026-12-01T00:00:00-05:00", n["stay"]: "2026-12-02T00:00:00-05:00"},
     }
-    with _sandbox_admin(files) as tmp:
+    with _alias_sandbox(files) as tmp:
         (tmp / "conference_intake" / "placements").mkdir(parents=True)
         one_per_line = ('{"placements": [\n' + json.dumps({"id": "alpha", "proposed_sector": n["b"],
                         "proposed_category": n["moved"]}, separators=(",", ":")) + "\n]}\n")
