@@ -250,6 +250,154 @@ your sign-in". Save a role, then open the board signed in on another browser
 whoever signs in after you never sees your list: it is set aside for you
 until you sign in there again. The list itself stays with the sign-in.
 
+## 3g. The private backup on your Mac (2026-12-14, ~10 minutes)
+
+Your answer: "Your Mac (nightly export, never in the public repo)".
+`scripts/backup_private.py` copies the alert subscriptions and claims (the
+ALERTS KV namespace) and the saved roles (the `sledjobs` D1 database) onto
+this Mac every night. KV has no undo. D1's Time Travel goes back 30 days on
+Workers Paid (7 on Free) and rolls back the whole database. This copy
+outlives both.
+
+**Where it goes:** `~/Library/Application Support/sledjobs-private-backup/`,
+one folder a night, named by date. Folders are 700, files 600, and it keeps
+the last 14 nights. It does not use `~/Documents`, because iCloud's "Desktop &
+Documents" syncs that folder on this Mac, so a copy there would leave the Mac
+(Job Hunter's backups moved out of it for the same reason). Time Machine, if
+it is on, copies Application Support to a disk you hold. The script refuses
+any folder inside a git repository or a synced folder, and `.gitignore`
+ignores its files as a second lock.
+
+**What it never does:** print a record (its log has counts only), write
+anything when a read fails (it exits non-zero, keeps the last good nights and
+says why), or hold a token that can write.
+
+**Your steps:**
+1. **Its own copy of the code**, which nothing else edits:
+   ```
+   git -C ~/govtech-dock fetch origin
+   git -C ~/govtech-dock worktree add --detach ~/govtech-dock-backup origin/main
+   ```
+2. **A read-only API token.** Cloudflare → your profile icon → **My Profile →
+   API Tokens → Create Token → Create Custom Token**. Name it
+   `sledjobs-private-backup`. Give it exactly two permission rows and nothing
+   else:
+   - **Account · Workers KV Storage · Read**
+   - **Account · D1 · Read**
+
+   Account Resources: **Include · your account** (this one only). Leave Client
+   IP Address Filtering empty. TTL: no end date, or one a year out with a
+   reminder in your calendar (an expired token stops the backup, and only its
+   log says so). **Continue to summary → Create Token**, then **Copy** (it is
+   shown once).
+3. **Save it from the clipboard**, so it is never typed or shown:
+   ```
+   python3 ~/govtech-dock-backup/scripts/backup_private.py --save-token
+   ```
+   It writes `~/.config/sledjobs/cf_backup_token`, readable by you alone.
+   Then copy something else, so the clipboard no longer holds the token.
+4. **The three ids** (none of them secret) in `~/.config/sledjobs/cf_backup.json`:
+   - the account id: **Workers & Pages** → the Account ID in the right-hand column;
+   - the KV namespace id: **Storage & databases → Workers KV** → the namespace
+     the `solesource` project binds as `ALERTS` (Workers & Pages → `solesource`
+     → Settings → Bindings names it) → its ID;
+   - the D1 database id: **Storage & databases → D1 SQL database → `sledjobs`**
+     → its Database ID.
+   ```
+   cat > ~/.config/sledjobs/cf_backup.json <<'EOF'
+   {"account_id": "PASTE", "kv_namespace_id": "PASTE", "d1_database_id": "PASTE"}
+   EOF
+   ```
+5. **Check it** (reads one page of keys and the table list; writes nothing):
+   ```
+   python3 ~/govtech-dock-backup/scripts/backup_private.py --check
+   ```
+   Two lines, "KV: the token can read..." and "D1: the token can read...". If
+   the D1 line is a refusal (HTTP 403) while KV reads, see "If the D1 read is
+   refused" below.
+6. **The nightly job** (03:30 on this Mac's clock; a Mac asleep then runs it
+   when it wakes):
+   ```
+   sed -e "s#__HOME__#$HOME#g" -e "s#__PYTHON__#$(command -v python3)#g" \
+     ~/govtech-dock-backup/deploy/launchd/com.sledjobs.backup.plist \
+     > ~/Library/LaunchAgents/com.sledjobs.backup.plist
+   launchctl load ~/Library/LaunchAgents/com.sledjobs.backup.plist
+   launchctl start com.sledjobs.backup
+   tail ~/Library/Logs/sledjobs-backup.log
+   ```
+   The log's last lines name tonight's folder and count the records. `python3`
+   must be the one that has `requests` (the Workday job uses the same one).
+
+Update it later: `git -C ~/govtech-dock-backup fetch origin && git -C
+~/govtech-dock-backup checkout --detach origin/main`. Stop it: `launchctl
+unload ~/Library/LaunchAgents/com.sledjobs.backup.plist`.
+
+**If the D1 read is refused.** The only way to read D1 rows over the API is
+its query endpoint. Whether a token with D1 **Read** alone may call it was not
+tested: this Mac had no Cloudflare token when the script was written. If
+`--check` reads KV and is refused on D1 with HTTP 403, change the token's D1
+row to **Edit**. That token could then also write the database, so it is
+your call. The KV row stays Read either way.
+
+### RESTORE
+
+The backup's token cannot write, by design. Restoring is done with wrangler,
+signed in as you (`npx wrangler login` opens the browser). Pick the newest
+night from BEFORE the loss:
+`ls ~/Library/Application\ Support/sledjobs-private-backup/`.
+
+**Build the kit first** (it reads the night and writes two files beside it,
+600, in the night's `restore/` folder; it calls nothing):
+```
+python3 ~/govtech-dock-backup/scripts/backup_private.py \
+  --restore-kit ~/Library/Application\ Support/sledjobs-private-backup/2026-12-20
+```
+It prints how many records and rows it will put back, and the two commands
+below with your namespace id filled in. `restore-kv.private.json` is the
+night's records minus any whose expiry has passed (Cloudflare refuses a past
+expiry, and one refusal fails the whole write). `--prefix sub --prefix em`
+puts back subscriptions only. Always restore those two together: `em:` is how
+a sign-up finds its subscription.
+
+**Subscriptions and claims (KV):**
+```
+npx wrangler kv bulk put --remote --namespace-id <kv_namespace_id> \
+  ~/Library/Application\ Support/sledjobs-private-backup/2026-12-20/restore/restore-kv.private.json
+```
+Read this before you run it:
+- **A KV write replaces a record of the same name.** Restore after a loss, not
+  to undo one person's change: a subscription written back over a live one
+  sets its `last_sent` back, and that person's next digest repeats a window.
+- **Anyone who stopped their alerts after that night comes back.** Stop deletes
+  the record and nothing keeps a list of who left (on purpose: see CLAUDE.md,
+  "Unsubscribe deletes"). If you know of a stop since that night, delete that
+  record again after the restore: the kit file names it by address, and
+  `npx wrangler kv key delete --remote --namespace-id <id> "sub:<its token>"`
+  removes it. Delete its `em:` record the same way.
+- Confirmed claims come back confirmed. The nightly `sync_claims.py` reads them
+  again; there is nothing else to do.
+
+**Saved roles (D1):**
+- **Within Time Travel's window** (30 days on Workers Paid, 7 on Free), the
+  whole database as it was at a minute you name:
+  ```
+  npx wrangler d1 time-travel info sledjobs --timestamp 2026-12-20T03:00:00Z
+  npx wrangler d1 time-travel restore sledjobs --timestamp 2026-12-20T03:00:00Z
+  ```
+  This replaces EVERYTHING in the database with that minute's copy, sign-in
+  tables included, and anything saved since is gone. The restore prints a
+  bookmark for the state it replaced. Keep it: `npx wrangler d1 time-travel
+  restore sledjobs --bookmark <it>` undoes the restore.
+- **Older than that, or to put back missing rows without rolling anything back:**
+  ```
+  npx wrangler d1 execute sledjobs --remote \
+    --file ~/Library/Application\ Support/sledjobs-private-backup/2026-12-20/restore/restore-d1.private.sql
+  ```
+  It makes the tables if they are missing and puts back rows that are not
+  there. It leaves every existing row alone, since a row there now is newer
+  than the backup. It also moves each person's version on, so a board that is
+  open reads again before it writes.
+
 ## 3f. Job Hunter signs in with SLED JOBS (design C, 2026-11-23, ~25 minutes)
 
 Your pick of three: "C: B plus popout". Access stays in front of Job Hunter
