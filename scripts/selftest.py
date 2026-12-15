@@ -16366,6 +16366,37 @@ def check_the_digest_switch_has_one_sender() -> int:
                 "06:30 to 09:00" not in steps_.get(switch_, ""):
             errors += fail("DEPLOY.md §3g's switch step does not name the window that costs a "
                            "day (a weekday between 06:30 and 09:00 New York time)")
+    # ONE §3g, AND IT IS THIS (review, 2026-12-14: two launch branches each added a
+    # "## 3g.", so a backup error pointing at §3g could send the owner to the
+    # morning digests). Sections are numbered once; §3g is "Morning digests"; and
+    # every §3g a file names sits in a paragraph about the digests.
+    heads = re.findall(r"^## (\w+)\. (.*)$", deploy, re.M)
+    nums = [n for n, _ in heads]
+    dup = sorted({n for n in nums if nums.count(n) > 1})
+    if dup:
+        errors += fail(f"DEPLOY.md numbers more than one section {dup}: a reference to "
+                       f"§{dup[0]} sends the owner to whichever comes first")
+    if not any(n == "3g" and h.startswith("Morning digests") for n, h in heads):
+        errors += fail("DEPLOY.md's §3g is not 'Morning digests', which every §3g reference "
+                       "about the digests points at")
+    readme = (ROOT / "deploy" / "digest-cron" / "README.md")
+    if readme.exists() and "DEPLOY.md §3g" not in " ".join(readme.read_text().split()):
+        errors += fail("deploy/digest-cron/README.md points at DEPLOY.md without its section, "
+                       "§3g")
+    named = [ROOT / "CLAUDE.md", ROOT / "DEPLOY.md", *sorted(wf_dir.glob("*.yml")),
+             *sorted((ROOT / "scripts").glob("*.py")), *sorted((ROOT / "scripts").glob("*.mjs")),
+             *sorted(f for f in (ROOT / "deploy").rglob("*") if f.is_file())]
+    for f in named:
+        if f.name == "selftest.py":
+            continue
+        try:
+            text_ = f.read_text()
+        except (OSError, UnicodeDecodeError):
+            continue
+        for para in re.split(r"\n\s*\n", text_):
+            if "§3g" in para and "digest" not in para.lower():
+                errors += fail(f"{f.relative_to(ROOT)} names §3g away from the digests: "
+                               f"{' '.join(para.split())[:140]!r} (§3g is the morning digests)")
     # ---- digest.yml, read as the structure it is ----------------------------------
     path = wf_dir / "digest.yml"
     if not path.exists():

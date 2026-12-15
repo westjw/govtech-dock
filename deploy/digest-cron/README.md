@@ -23,7 +23,7 @@ Sending itself is decided in `scripts/send_digests.py`: the repository
 variable `MORNING_DIGESTS` says whether the morning or the nightly sends, and
 each run claims the day with the tag `digests/<date>` before the first mail,
 so a second run (this Worker retrying, the fallback schedule, a run by hand)
-sends nothing. See DEPLOY.md, "Morning digests".
+sends nothing. See DEPLOY.md §3g, "Morning digests".
 
 ## Deploying it (the owner, about 10 minutes)
 

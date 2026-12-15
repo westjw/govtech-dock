@@ -3986,7 +3986,10 @@ starts, the 12-10 digest at 22:21 UTC). What holds now:
   values, main() in both positions and in a day's order, a switch flipped at
   09:00 with the nightly sending at 10 or 11, an unsettled claim in each
   sender's position, the wiring of both workflows and that refresh.yml's
-  alarm never fails the run), `check_a_digest_day_is_claimed_once` (real git
+  alarm never fails the run, and DEPLOY.md §3g: the tag-ruleset step before
+  the merge, the 06:30-09:00 window named, one section numbered 3g, and every
+  §3g a file names in a paragraph about the digests, since two launch
+  branches each added a "## 3g." and the backup's became §3h), `check_a_digest_day_is_claimed_once` (real git
   on a bare repo in a temp folder: same commit, four runs racing, a
   hand-made tag, a look and a push that fail once, a push refused every
   time, an unreachable origin), `check_each_role_is_mailed_once_across_the_morning_move`
