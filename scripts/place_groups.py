@@ -848,15 +848,18 @@ def _read_col(groups: dict, r: dict | None, name: str) -> str:
             + (f'<ul class="ex">{fl}</ul>' if fl else "") + "</div>")
 
 
-def _extra_rows(groups: dict, row: dict) -> str:
+def _extra_rows(groups: dict, row: dict, both_only: bool = False) -> str:
+    """A company's extra groups and schools label, each a tick box. ONE BOX A CHOICE:
+    an agreed company's one-read extras and its schools label have sections of their
+    own, so its row under the agreed groups (both_only) shows only what both found."""
     v, cid, out = row["v"], row["id"], []
     for x in v["extras"]:
         out.append(f'<div class="xr">{_box("extra", cid + "|" + x["g"], True, "also " + _e(_gname(groups, x["g"])))}'
                    f'{_quote(x["a"], "A")}{_quote(x["b"], "B")}</div>')
-    for x in v["one_read"]:
+    for x in [] if both_only else v["one_read"]:
         out.append(f'<div class="xr one">{_box("extra", cid + "|" + x["g"], False, "also " + _e(_gname(groups, x["g"])))}'
                    f' <span class="tag">read {x["read"]} only</span>{_quote(x["x"])}</div>')
-    if v["schools"]:
+    if v["schools"] and not both_only:
         on = v["schools"] == "agree"
         qs = "".join(_quote(q, r) for r, q in v["schools_quotes"].items())
         out.append(f'<div class="xr{"" if on else " one"}">{_box("schools", cid, on, "Sells to: schools label")}'
@@ -906,7 +909,7 @@ def _agreed_row(groups: dict, row: dict) -> str:
             + _box("hold", cid, True, f'<b>{_e(row["name"])}</b>')
             + f'<span class="mute small"> {"from " + _e(row["now"]) if moved else "stays"}'
             + (" · suite" if row["suite"] else "") + f'</span>'
-            + f'<p class="small mute why">{_e(whys)}</p>{_extra_rows(groups, row)}{_over(cid)}</div>')
+            + f'<p class="small mute why">{_e(whys)}</p>{_extra_rows(groups, row, both_only=True)}{_over(cid)}</div>')
 
 
 def _also_row(groups: dict, row: dict, e: dict) -> str:
