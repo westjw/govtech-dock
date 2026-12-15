@@ -4209,7 +4209,8 @@ starts, the 12-10 digest at 22:21 UTC). What holds now:
   a dry run, the morning sending and a person, each with a subscription
   unreadable, sends unrecorded and the list refused, and the words each is
   given; digest-check.yml held to a person's plan; then the alarm step's
-  own shell handed what each nightly told it), `check_each_role_is_mailed_once_across_the_morning_move`
+  own shell handed what each nightly told it, the stand-in's paragraph on
+  the issue only on a night that stood in), `check_each_role_is_mailed_once_across_the_morning_move`
   (three weeks of December through main(): every role once to a daily, a
   twice and a weekly subscriber, never two digests a day, no cadence day
   lost but the daily's two days of the move itself),

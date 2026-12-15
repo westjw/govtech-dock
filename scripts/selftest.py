@@ -19677,6 +19677,13 @@ def check_a_kv_blip_never_fails_the_nightly() -> int:
         if given.get("stood_in") == "1" and given.get("morning_dry") != "1" and \
                 "token may have expired" not in issued[0]:
             errors += fail(f"{what}: the stand-in's own paragraph is missing from the issue: {issued[0][:200]!r}")
+        # ...and ONLY a stand-in's: a night with nothing but a KV blip
+        # (stood_in empty) must not tell the owner the morning sent nothing
+        # and the Worker's token may have expired
+        if given.get("stood_in") != "1" and ("no morning run sent the day's alert digests" in issued[0]
+                                             or "token may have expired" in issued[0]):
+            errors += fail(f"{what}: no stand-in tonight, yet the stand-in's paragraph is on the issue "
+                           f"(the morning sent nothing, the Worker's token): {issued[0][:240]!r}")
         if quiet and (quiet in issued[0] or quiet not in summary or out.count("::warning::") != 1):
             errors += fail(f"{what}: the switch-on day's stand-in must stay a line in the summary "
                            f"({quiet!r}), never the issue or a warning, while the KV blip is both")
