@@ -119,7 +119,8 @@ BATCH = 20                      # companies a call
 BUDGET = 2000                   # characters of stored text a company (the dry run prices it)
 SUITE_SCALE = 2                 # the six suites' budget, in budgets: they sell to the most departments
 PAGE_SHARE = 0.25               # of the budget kept for the company's own pages, when it has any
-QUOTE_SHARE = 0.3               # of the budget the quotes from its own pages may take, before the pages
+QUOTE_SHARE = 0.4               # of the budget the quotes from its own pages may take, before the pages...
+QUOTE_SHARE_ALONE = 0.5         # ...and when it has no stored pages to share the room with
 QUOTE_PER_URL = 400             # characters of those quotes one page may take
 PAGES_MAX = 4                   # pages a company
 SEED = "groups-2026-12-15"
@@ -418,7 +419,8 @@ def evidence(c: dict, scope: dict | None, pages: list[dict], budget: int = BUDGE
 
     In order: our description, buyer note, scope note and write-up (the write-up shorter
     when the company's own pages are there to read); then the quotes from its own pages
-    (verified_quotes, up to QUOTE_SHARE of the budget); then its stored pages with what
+    (verified_quotes, up to QUOTE_SHARE of the budget, QUOTE_SHARE_ALONE with no pages);
+    then its stored pages with what
     is left, split across them, what one page leaves passed to the next, a line already
     sent as a quote not sent twice. THE QUOTES AND THE PAGES KEEP THEIR ROOM: our own
     notes take only what QUOTE_SHARE (as far as there are quotes) and PAGE_SHARE (when
@@ -437,7 +439,7 @@ def evidence(c: dict, scope: dict | None, pages: list[dict], budget: int = BUDGE
 
     prof = c.get("profile") if isinstance(c.get("profile"), dict) else {}
     quotes = verified_quotes(c, scope)
-    q_room = int(budget * QUOTE_SHARE)
+    q_room = int(budget * (QUOTE_SHARE if pages else QUOTE_SHARE_ALONE))
     ours = budget - min(q_room, sum(len(q) for qs in quotes.values() for q in qs)) \
         - (int(budget * PAGE_SHARE) if pages else 0)
 
