@@ -948,9 +948,16 @@ def ask_batch(p: dict, b: dict, out: pathlib.Path, guard: Guard) -> str:
     A SHORT ANSWER IS NOT AN ANSWER for the companies it leaves out: an answer is
     counted against the batch's own keys, and the second ask carries only the
     companies the first did not answer for (the same read, its own batch: still blind).
-    A batch an earlier run left short starts from what that run cached."""
+    A batch an earlier run left short starts from what that run cached.
+
+    EACH COMPANY KEEPS THE TEXT IT WAS ASKED WITH: the row's `sent` is this run's text
+    only for the companies this run asked; one an earlier run answered keeps the text
+    that run gave it (a write-up refreshed between the runs must not void the quotes it
+    gave), on the stopped path too (review 2026-12-15)."""
     prior = cached(out, b) or {}
     got_by = {k: it for k, it in (answered(prior.get("answer"), b["keys"]) or {}).items()}
+    prior_sent = prior.get("sent") if isinstance(prior.get("sent"), dict) else {}
+    asked: set = set()
     usd_all = float(prior.get("usd") or 0)
     stopped = False
     for attempt in (1, 2):
@@ -972,6 +979,7 @@ def ask_batch(p: dict, b: dict, out: pathlib.Path, guard: Guard) -> str:
         except llm.Refused as exc:
             guard.stopped, stopped = f"llm.py refused the call: {exc}", True
             break
+        asked |= {b["keys"][r["k"]] for r in rest}
         calls1, usd1 = llm.spent()
         usd = max(0.0, usd1 - usd0)
         usd_all += usd
@@ -996,7 +1004,8 @@ def ask_batch(p: dict, b: dict, out: pathlib.Path, guard: Guard) -> str:
     f.write_text(json.dumps({"read": b["read"], "batch": b["n"], "members": b["members"], "prompt": b["prompt"],
                              "at": _now(), "usd": round(usd_all, 6), "model": MODEL, "keys": b["keys"],
                              "missing": missing,
-                             "sent": {cid: p["sent"][cid] for cid in b["ids"]},
+                             "sent": {cid: p["sent"][cid] if cid in asked or cid not in prior_sent
+                                      else prior_sent[cid] for cid in b["ids"]},
                              "answer": {"companies": list(got_by.values())}}, ensure_ascii=False))
     return "stopped" if stopped else "short" if missing else "ok"
 

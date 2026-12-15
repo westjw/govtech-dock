@@ -16197,6 +16197,36 @@ def check_group_placer_spends_only_what_it_may() -> int:
                         or res["summary"].get("not_read", 0) or res["failed_batches"]:
                     errors += fail(f"the next run did not ask only for the companies left out, or misread "
                                    f"'c1' as no company ({[c['names'] for c in calls]}, rc {rc})")
+        # A RE-ASK KEEPS THE TEXT EACH COMPANY WAS ANSWERED ON (review 2026-12-15): a
+        # batch left short is asked again for the rest, and only those take this run's
+        # text; a company an earlier run answered keeps the text it was given, so a
+        # write-up refreshed between the runs cannot void its checked quotes - on the
+        # stopped path, which rewrites the row with no new answer, too.
+        with tempfile.TemporaryDirectory() as td6:
+            out6 = pathlib.Path(td6)
+            with _groups_fake_model(w, skip={"fx-plain"}) as calls:
+                pg.BATCH = 5
+                run(out6, mode="run", max_usd=5)
+            now = copy.deepcopy(w.cos)
+            for c in now:
+                if c["id"] in ("fx-agree", "fx-plain"):
+                    c["profile"]["provenance"][0]["quote"] = f"Since then, a refreshed write-up of {c['id']}"
+            with _groups_fake_model(w) as calls:
+                pg.BATCH = 5
+                stop = pg.run_pass(now, scope, w.doc, out=out6, mode="run", say=lambda s_: None,
+                                   max_usd=pg.ledger_total(out6) + 1e-6)
+                kept = [json.loads(f_.read_text())["sent"] for f_ in sorted((out6 / "cache").glob("*.json"))]
+                pg.run_pass(now, scope, w.doc, out=out6, mode="run", max_usd=5, say=lambda s_: None)
+                res = json.loads((out6 / "results.json").read_text())
+                sent = [json.loads(f_.read_text())["sent"] for f_ in sorted((out6 / "cache").glob("*.json"))]
+            agree_ = next(r for r in res["companies"] if r["id"] == "fx-agree")
+            if stop == 0 or len(calls) != 2 or [x["g"] for x in agree_["v"]["extras"]] != [w.Y] \
+                    or agree_["v"]["failed"] or any("refreshed" in json.dumps(x) for x in kept) \
+                    or any("refreshed" in json.dumps(x["fx-agree"]) for x in sent) \
+                    or not all("refreshed" in json.dumps(x["fx-plain"]) for x in sent):
+                errors += fail(f"a re-ask of a short batch checked an answered company's quotes against text it "
+                               f"was never given ({len(calls)} calls; fx-agree {agree_['v']['status']}, extras "
+                               f"{[x['g'] for x in agree_['v']['extras']]}, failed {agree_['v']['failed']})")
         # THE FIRST RUN FREEZES THE PLAN: a company added, a description edited or a
         # new batch size since cannot re-shuffle and re-price finished batches; and an
         # answer given under another version of the groups is set aside, never re-mapped
