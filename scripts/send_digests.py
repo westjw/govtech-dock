@@ -625,10 +625,25 @@ def main() -> int:
         # NOBODY WAS READ, SO NOBODY WAS MAILED AND NOTHING WAS CLAIMED (the
         # claim comes after the list): every last_sent stands, and each
         # subscriber's roles ride into their next digest (rule 3).
-        said = (f"The list of alert subscriptions could not be read from Cloudflare KV ({exc}): "
-                f"nobody was sent a digest for {today} and the day was not claimed, so every "
-                f"subscriber's roles go out in their next digest. If it happens again, check the "
-                f"repository secret CF_API_TOKEN (a 401 or a 403 says it is wrong or revoked) or Cloudflare's status.")
+        # STANDING IN, THE DAY MAY BE SENT ALREADY (review, 2026-12-14): the
+        # list is read before the claim, so on the usual stand-in day the
+        # morning has claimed and sent it, and "nobody was sent a digest"
+        # told the owner's issue a loss that did not happen.
+        if role == "stand-in":
+            what = (f"The nightly, standing in for the morning job, could not read the list of alert "
+                    f"subscriptions from Cloudflare KV ({exc}), so it claimed nothing and sent nothing. "
+                    f"If the morning job sent {today}'s digests, nothing is lost; if it did not, that "
+                    f"day's roles go out in each subscriber's next digest.")
+        elif send:
+            what = (f"The list of alert subscriptions could not be read from Cloudflare KV ({exc}): "
+                    f"nobody was sent a digest for {today}"
+                    + (" and the day was not claimed" if a.sender else "")
+                    + ", so every subscriber's roles go out in their next digest.")
+        else:
+            what = (f"The list of alert subscriptions could not be read from Cloudflare KV ({exc}), "
+                    f"so this dry run cannot say who would be mailed for {today} (it mails nobody).")
+        said = (f"{what} If it happens again, check the repository secret CF_API_TOKEN (a 401 or "
+                f"a 403 says it is wrong or revoked) or Cloudflare's status.")
         print(f"\n{said}", file=sys.stderr)
         return kv_trouble(a.sender, send, ["keys"], said)
     print(f"{len(tokens)} subscriptions, {today} ({today.strftime('%A')}), "

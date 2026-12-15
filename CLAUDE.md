@@ -4146,7 +4146,14 @@ starts, the 12-10 digest at 22:21 UTC). What holds now:
   read, so one blip skipped the night's role review too. `KV.keys` now gets
   three tries a page, as `get` and `put` do (a 403 or 404 is not asked
   again), and raises `KVUnreadable`; that list is read before the claim, so
-  a list that cannot be read claims nothing and mails nobody. Who fails is
+  a list that cannot be read claims nothing and mails nobody. Its words fit
+  who asked (review 2026-12-14): a nightly STANDING IN has usually found the
+  day claimed and sent by the morning, so they say the nightly could not
+  read the list and that nothing is lost if the morning sent (else that
+  day's roles go out in the next digest), never "nobody was sent a digest";
+  a sender on its turn says nobody was sent and the day was not claimed (a
+  person's `--send`, which claims nothing, only the first); a dry run, that
+  it cannot say who would be mailed. Who fails is
   `kv_trouble`'s rule: the nightly (sending or standing in) prints a
   `::warning::` and hands its alarm step `digest_trouble` (`keys`,
   `at_risk`, `unreadable`, comma-joined) and `digest_said` (the plain

@@ -19427,6 +19427,13 @@ def check_a_kv_blip_never_fails_the_nightly() -> int:
         MAIL that could not be recorded", "Advance last_sent in KV by hand, or
         accept the repeat", and never more of a token than its label); the
         list refused claims nothing and mails nobody;
+      - the list refused, the words fit who asked: standing in, the morning
+        has usually claimed and sent the day before the list was read, so
+        they say the nightly could not read it and that nothing is lost if
+        the morning sent, never "nobody was sent a digest"; a sender on its
+        turn says nobody was sent and the day was not claimed (a person's
+        --send, which claims nothing, only that nobody was sent); a dry run
+        that it cannot say who would be mailed;
       - a dry run (the nightly before 09:00 with the morning live, the morning
         before the switch, a person's plan): exit 0, and nothing told;
       - the morning on its turn and a person's --send: exit 1, as before, and
@@ -19484,7 +19491,7 @@ def check_a_kv_blip_never_fails_the_nightly() -> int:
                            f"(digest_said), for the alarm step's issue")
         if "::warning::" not in out:
             errors += fail(f"{what} gave no warning on the run")
-        if kinds == "keys" and (claims or "claimed" in told or "could not be read" not in said
+        if kinds == "keys" and (claims or "claimed" in told or "list of alert subscriptions" not in said
                                 or "503" not in said):
             errors += fail(f"{what}: claimed {list(claims)}, told {told}; nothing claimed (nobody was "
                            f"read), and words naming the list and the 503")
@@ -19507,6 +19514,34 @@ def check_a_kv_blip_never_fails_the_nightly() -> int:
                 any(t[i:i + 5] in said for t in toks for i in range(len(t) - 4)):
             errors += fail(f"{what}: the words for a public issue carry an address or more of a "
                            f"subscription token than its label")
+
+    # ---- the list refused: the words fit who asked (review, 2026-12-14) -------
+    # The list is read before the claim, so a nightly standing in that cannot
+    # read it has usually found the day sent by the morning: "nobody was sent
+    # a digest for <day>" on the owner's issue was a loss that did not happen.
+    stood = ("The nightly, standing in for the morning job, could not read the list of alert "
+             "subscriptions", f"If the morning job sent {day}'s digests, nothing is lost",
+             "that day's roles go out in each subscriber's next digest")
+    plain = f"nobody was sent a digest for {day} and the day was not claimed, so every subscriber's roles"
+    for label, sender, switch, hour, send, due, never in (
+            ("the nightly standing in", "nightly", "1", 18, True, stood, ("nobody was sent",)),
+            ("the nightly on its turn", "nightly", None, 18, True, (plain,), ("standing in", "nothing is lost")),
+            ("the morning on its turn", "morning", "1", 6, True, (plain,), ("standing in", "nothing is lost")),
+            ("a person's --send", None, None, 12, True,
+             (f"nobody was sent a digest for {day}, so every subscriber's roles",), ("claimed", "standing in")),
+            ("a person's plan", None, None, 12, False, ("this dry run cannot say who would be mailed",),
+             ("nobody was sent", "claimed")),
+            ("the nightly's dry run", "nightly", "1", 8, True, ("this dry run cannot say who would be mailed",),
+             ("nobody was sent", "standing in"))):
+        rc, out, err, told, sent, claims = drive(sender, switch, hour, send=send, keys_down=True)
+        words = told.get("digest_said") or err
+        for w_ in due:
+            if w_ not in words:
+                errors += fail(f"{label}, the subscription list refused: the words lack {w_!r}: {words[-400:]!r}")
+        for w_ in never:
+            if w_ in words:
+                errors += fail(f"{label}, the subscription list refused: the words say {w_!r}, which is not "
+                               f"so for this run: {words[-400:]!r}")
 
     # ---- the rest: a dry run never fails; the morning sending and a person do --
     for label, sender, switch, hour, send, kw, rc_due in (
