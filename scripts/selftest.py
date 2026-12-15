@@ -57978,6 +57978,14 @@ def check_rename_group_moves_every_stored_name() -> int:
                 errors += fail("functions/_renamed.js was not written with the new map")
             if not any("left for a person" in s for s in said):
                 errors += fail("rename_group.py does not list the old names it could not rewrite")
+            # and every real file it would rewrite keeps its own form, so the
+            # migration's diff is the names that moved and nothing else
+            for pattern, _shape, _kind in RG.PLACES:
+                for f in sorted(DATA.glob(pattern)):
+                    text = f.read_text()
+                    if RG._dump_like(text, json.loads(text)) != text:
+                        errors += fail(f"rename_group.py would rewrite {f.relative_to(DATA)} in another "
+                                       f"form than its own: teach _dump_like that form")
         finally:
             shutil.rmtree(root, ignore_errors=True)
     return errors

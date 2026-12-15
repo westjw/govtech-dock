@@ -93,8 +93,8 @@ CODE = ("scripts/conference_sectors.py", "scripts/semantic.py", "scripts/add_com
         "scripts/supplier_categories.py", "scripts/build_board.py", "scripts/discover_ats.py",
         "scripts/admin.py", "index.html")
 SCAN = ("scripts/*.py", "*.html", "functions/*.js", "functions/**/*.js")
-SCAN_SKIP = {"scripts/group_names.py", "scripts/rename_group.py"}
 RENAMED_JS = "functions/_renamed.js"
+SCAN_SKIP = {"scripts/group_names.py", "scripts/rename_group.py", RENAMED_JS}
 JS_MAP = re.compile(r"(/\* RENAMED \*/)(.*?)(/\* /RENAMED \*/)", re.S)
 
 
@@ -650,14 +650,18 @@ def _dump_like(text: str, obj) -> str:
             for nl in ("\n", ""):
                 if json.dumps(was, indent=ind, ensure_ascii=ea) + nl == text:
                     return json.dumps(obj, indent=ind, ensure_ascii=ea) + nl
-    if isinstance(was, dict) and len(was) == 1:
+    # one record a line, under one key: the conference placement batches
+    if isinstance(was, dict) and len(was) == 1 and isinstance(next(iter(was.values())), list):
         k = next(iter(was))
-        if isinstance(was[k], list):
-            for ea in (True, False):
-                one = lambda d: '{"%s": [\n' % k + ",\n".join(  # noqa: E731
-                    json.dumps(r, separators=(",", ":"), ensure_ascii=ea) for r in d[k]) + "\n]}\n"
-                if one(was) == text:
-                    return one(obj)
+        for head, pad, tail in (('{"%s": [\n' % k, "", "\n]}\n"),
+                                ('{\n  "%s": [\n' % k, "    ", "\n  ]\n}\n")):
+            for sep in ((",", ":"), (", ", ": ")):
+                for ea in (True, False):
+                    def one(d, head=head, pad=pad, tail=tail, sep=sep, ea=ea):
+                        return head + ",\n".join(pad + json.dumps(r, separators=sep, ensure_ascii=ea)
+                                                  for r in d[k]) + tail
+                    if one(was) == text:
+                        return one(obj)
     return json.dumps(obj, indent=1, ensure_ascii=False) + "\n"
 
 
