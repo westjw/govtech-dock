@@ -17086,6 +17086,1201 @@ def check_the_key_never_reaches_the_repository() -> int:
     return errors
 
 
+# ---- the private backup on the owner's Mac (owner, 2026-12-14) -------------------------
+# scripts/backup_private.py copies subscriptions, claims and saved roles out of
+# Cloudflare. Every check below drives it over _backup_world: a Cloudflare API
+# on no network, KV a dict and D1 a real SQLite database, so the paging, the
+# SQL and the restore run for real and nothing leaves this machine.
+
+def _backup_world(page: int = 2):
+    import sqlite3
+    import backup_private as bp
+    at = chr(64)
+    w = types.SimpleNamespace()
+    w.bp = bp
+    w.tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-backup-"))
+    # pages of three, so the eight saved roles take three D1 pages and the
+    # keyset paging runs across an owner boundary
+    page_was, bp.PAGE = bp.PAGE, 3
+
+    def close():
+        bp.PAGE = page_was
+        shutil.rmtree(w.tmp, ignore_errors=True)
+
+    w.close = close
+    w.token = "cfBACKUPTOKENMARK" + "q" * 31
+    # every string below that is a record's is a marker the log must never carry
+    w.marks = ["SUBTOKENMARK1", "SUBTOKENMARK2", "CLAIMTOKENMARK", "ADDRESSMARK",
+               "VALUEMARK", "ROWOWNERMARK", "ROWITEMMARK", "PROPMARK", "METAMARK", w.token]
+    w.address = "addressmark.person" + at + "mail.test"
+    w.marks.append(w.address)
+    sub = {"email": w.address, "confirmed": True, "families": ["VALUEMARK"]}
+    w.kv = {
+        "sub:SUBTOKENMARK1": (json.dumps(sub).encode(), None, None),
+        "sub:SUBTOKENMARK2": (json.dumps(dict(sub, confirmed=False)).encode(), 1_999_999_000, None),
+        "em:" + "ab" * 32: (b"SUBTOKENMARK1", None, None),
+        "claim:CLAIMTOKENMARK": (json.dumps({"company_id": "acme", "email": w.address}).encode(),
+                                 None, {"note": "METAMARK"}),
+        "claimco:acme": (b"\xff\xfeCLAIMTOKENMARK", None, None),          # not UTF-8
+        "claimprop:acme:1:ab12cd34": (b'{"text": "PROPMARK"}', 1_000_000_000, None),  # long expired
+        "rl:ADDRESSMARK": (b"3", 1_999_999_000, None),
+        "cap:signin:x": (b"1", 1_999_999_000, None),
+        "beta:codes": (b"{}", None, None),
+        "worth:tag": (b"1", None, None),
+    }
+    w.db = sqlite3.connect(":memory:")
+    for s in bp.D1_SCHEMA:
+        w.db.execute(s)
+    w.rows = [(f"ROWOWNERMARK{i % 3}", f"role-{i}", f"ROWITEMMARK {i} it's a \"quote\"; -- not a comment\n",
+               f"2026-12-0{1 + i % 5}T00:00:00Z", None if i % 4 else "2026-11-01T00:00:00Z")
+              for i in range(8)]
+    w.db.executemany("INSERT INTO saved_roles VALUES (?, ?, ?, ?, ?)", w.rows)
+    w.owners = [(f"ROWOWNERMARK{i}", 3 + i, "2026-12-01", 2) for i in range(3)]
+    w.db.executemany("INSERT INTO saved_owners VALUES (?, ?, ?, ?)", w.owners)
+    w.calls = []
+    w.fail = None
+
+    def http(method, url, *, headers, params=None, json_body=None):
+        w.calls.append((method, url))
+        if headers.get("authorization") != "Bearer " + w.token:
+            return 401, b'{"success": false, "errors": [{"code": 10000, "message": "Authentication error"}]}', {}
+        if w.fail:
+            got = w.fail(method, url, params, json_body)
+            if got is not None:
+                return got
+        if method == "GET" and url.endswith("/keys"):
+            names = sorted(w.kv)
+            start = int((params or {}).get("cursor") or 0)
+            chunk, nxt = names[start:start + page], start + page
+            res = []
+            for n in chunk:
+                d = {"name": n}
+                if w.kv[n][1]:
+                    d["expiration"] = w.kv[n][1]
+                if w.kv[n][2]:
+                    d["metadata"] = w.kv[n][2]
+                res.append(d)
+            return 200, json.dumps({"success": True, "result": res, "result_info": {
+                "count": len(chunk), "cursor": str(nxt) if nxt < len(names) else ""}}).encode(), {}
+        m = re.search(r"/storage/kv/namespaces/[^/]+/values/([^/]+)$", url)
+        if method == "GET" and m:
+            n = up.unquote(m.group(1))
+            if n not in w.kv:
+                return 404, b'{"success": false, "errors": [{"code": 10009, "message": "key not found"}]}', {}
+            return 200, w.kv[n][0], {}
+        if method == "POST" and url.endswith("/query"):
+            cur = w.db.execute(json_body["sql"], json_body["params"])
+            cols = [d[0] for d in cur.description or []]
+            rows = [dict(zip(cols, r)) for r in cur.fetchall()]
+            return 200, json.dumps({"success": True, "errors": [], "messages": [], "result": [
+                {"results": rows, "success": True, "meta": {}}]}).encode(), {}
+        return 404, b'{"success": false, "errors": [{"code": 7003, "message": "Could not route"}]}', {}
+
+    w.http = http
+    w.cfg = w.tmp / "settings" / "cf_backup.json"
+    w.tok = w.tmp / "settings" / "cf_backup_token"
+    w.cfg.parent.mkdir(mode=0o700)
+    w.cfg.write_text(json.dumps({"account_id": "a" * 32, "kv_namespace_id": "b" * 32,
+                                 "d1_database_id": "12345678-9abc-def0-1234-56789abcdef0"}))
+    w.tok.write_text(w.token + "\n")
+    os.chmod(w.tok, 0o600)
+    w.dest = w.tmp / "local" / "sledjobs-private-backup"
+
+    def run(*args, dest=None, today=dt.date(2026, 12, 14), provider=lambda d: False,
+            paste=None, now=None):
+        argv = list(args)
+        if "--restore-kit" not in argv and "--save-token" not in argv:
+            argv += ["--dest", str(dest or w.dest)]
+        argv += ["--config", str(w.cfg), "--token-file", str(w.tok)]
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+            rc = bp.main(argv, http=w.http, sleep=lambda n: None, today=today,
+                         provider=provider, paste=paste or (lambda: ""), now=now)
+        return rc, buf.getvalue()
+
+    w.run = run
+    return w
+
+
+def _backup_tree(root: pathlib.Path) -> set:
+    return {str(p.relative_to(root)) for p in root.rglob("*")} if root.exists() else set()
+
+
+def check_the_private_backup_writes_only_outside_the_repo() -> int:
+    """The backup holds every subscriber's address and token; the repository
+    is public (owner, 2026-12-14: "never in the public repo").
+
+    backup_private refuses a folder inside this checkout, inside ANY git work
+    tree (a .git folder, or the .git file a worktree has), inside a folder that
+    syncs off the Mac (iCloud's Desktop & Documents is the case on his Mac: the
+    owner's answer was "Your Mac"), or a folder already holding other things.
+    Each refusal happens before a single request is sent and leaves nothing on
+    disk. A good run writes the night under the folder it was given and
+    nowhere else, folders 700 and files 600, and the checkout's git status
+    does not move.
+    """
+    errors = 0
+    w = _backup_world()
+    bp = w.bp
+    try:
+        st0 = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"],
+                             cwd=ROOT, capture_output=True, text=True).stdout
+        other = w.tmp / "another-repo"
+        (other / ".git").mkdir(parents=True)
+        worktree = w.tmp / "a-worktree"
+        worktree.mkdir()
+        (worktree / ".git").write_text("gitdir: elsewhere\n")
+        busy = w.tmp / "busy"
+        busy.mkdir()
+        (busy / "somebody-elses.txt").write_text("x")
+        (busy / "2026-01-01").mkdir()
+        icloud = w.tmp / "synced"
+        icloud.mkdir()
+        (w.tmp / "link-to-synced").symlink_to(icloud)
+        for dest, why, provider in (
+                (ROOT / "sledjobs-private-backup-probe", "this checkout", None),
+                (ROOT / "data" / "backup-probe", "this checkout's data/", None),
+                (other / "deep" / "backup", "another git repository", None),
+                (worktree / "backup", "a git worktree (.git is a file)", None),
+                (icloud / "backup", "a folder a file provider syncs", lambda d: d == icloud),
+                (w.tmp / "link-to-synced" / "backup", "a symlink into a synced folder",
+                 lambda d: d == icloud.resolve()),
+                (busy, "a folder holding somebody else's things", None)):
+            before = _backup_tree(w.tmp)
+            existed = os.path.lexists(dest)
+            w.calls.clear()
+            try:
+                rc, out = w.run(dest=dest, provider=provider or (lambda d: False))
+            finally:
+                left_behind = os.path.lexists(dest) and not existed
+                if left_behind and dest.name.endswith("backup-probe"):
+                    shutil.rmtree(dest, ignore_errors=True)     # never leave it in the checkout
+            if rc != 1 or "refused" not in out:
+                errors += fail(f"backup_private wrote into {why} (exit {rc}): {out.strip()[:160]!r}")
+            if w.calls:
+                errors += fail(f"backup_private asked Cloudflare {len(w.calls)} time(s) before "
+                               f"refusing {why}: the destination is checked first")
+            if left_behind or _backup_tree(w.tmp) != before:
+                errors += fail(f"refusing {why} still left something on disk")
+        if sorted(p.name for p in busy.iterdir()) != ["2026-01-01", "somebody-elses.txt"]:
+            errors += fail("a refused folder's own contents changed")
+        # the cloud folders by name, whatever the file provider says
+        home = pathlib.Path.home()
+        for p in (home / "Library" / "Mobile Documents" / "com~apple~CloudDocs" / "b",
+                  home / "Library" / "CloudStorage" / "Dropbox" / "b"):
+            if not bp.synced_folder(p, provider=lambda d: False):
+                errors += fail(f"{p} syncs off the Mac and backup_private would write there")
+        # the default is local: not ~/Documents or ~/Desktop (iCloud on his Mac), not the repo
+        d = bp.default_dest()
+        if (home / "Documents") in d.parents or (home / "Desktop") in d.parents \
+                or bp.git_tree_above(d) is not None or "Application Support" not in d.parts:
+            errors += fail(f"the default backup folder is {d}: it belongs in "
+                           f"~/Library/Application Support, on this Mac and outside every repo")
+        if bp.config_dir() != home / ".config" / "sledjobs":
+            errors += fail(f"the token and ids are looked for in {bp.config_dir()}, not "
+                           f"~/.config/sledjobs beside the other keys")
+        # a token anybody on the Mac can read, or kept in a repository, is refused
+        os.chmod(w.tok, 0o644)
+        w.calls.clear()
+        rc, out = w.run()
+        if rc != 1 or "chmod 600" not in out or w.calls:
+            errors += fail(f"a token file readable by others was used (exit {rc}, "
+                           f"{len(w.calls)} request(s)): {out.strip()[:160]!r}")
+        os.chmod(w.tok, 0o600)
+        try:
+            bp.read_token(other / "cf_backup_token")
+            errors += fail("read_token accepted a token file inside a git repository")
+        except bp.Refused:
+            pass
+        # the good run
+        before = _backup_tree(w.tmp)
+        rc, out = w.run()
+        made = _backup_tree(w.tmp) - before
+        outside = sorted(p for p in made if not (w.tmp / p).resolve().is_relative_to(w.dest.resolve())
+                         and (w.tmp / p) not in w.dest.parents)
+        if rc != 0:
+            errors += fail(f"the backup did not run over a working API (exit {rc}): {out.strip()[:200]!r}")
+        elif outside:
+            errors += fail(f"backup_private wrote outside its folder: {outside[:5]}")
+        night = w.dest / "2026-12-14"
+        for p in (w.dest, night):
+            if p.is_dir() and p.stat().st_mode & 0o777 != 0o700:
+                errors += fail(f"{p.name} is mode {p.stat().st_mode & 0o777:o}, not 700")
+        files = [p for p in w.dest.rglob("*") if p.is_file()]
+        if not files or not (w.dest / bp.MARKER).is_file():
+            errors += fail("the good run left no files, or no marker of whose folder this is")
+        for p in files:
+            if p.stat().st_mode & 0o777 != 0o600:
+                errors += fail(f"{p.name} is mode {p.stat().st_mode & 0o777:o}, not 600")
+        st1 = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"],
+                             cwd=ROOT, capture_output=True, text=True).stdout
+        if st0 != st1:
+            errors += fail("a backup run changed this checkout's git status")
+    finally:
+        w.close()
+    return errors
+
+
+def check_the_private_backup_keeps_n_nights() -> int:
+    """--keep N nights, and never fewer because something went wrong.
+
+    Pruning removes only real date-named folders in its own (marked) folder,
+    oldest first, never tonight's, never through a symlink, and never anything
+    else that sits there. A run that could not read Cloudflare - a 403, a
+    database that answers 500 every time - writes no night and prunes nothing,
+    so a week of failures still leaves the last good copies. A second run on
+    the same day replaces that night whole, unless it lacks that copy's
+    records by the fall rule (D, _backup_a_rerun_keeps_the_fuller_copy): then
+    the earlier copy stays, nothing is written and it exits 4.
+
+    A READ THAT WORKS CAN STILL FIND AN EMPTIED NAMESPACE (review, 2026-12-14:
+    pruning was unconditional, so fourteen empty nights pushed out every good
+    copy, with exit 0 and one warning on the first night). A night that lacks
+    max(3, a quarter) of the keys of one watched prefix or table that the
+    night before held (max(10, half) for saved roles) is written, exits 4 and
+    says so EVERY night, and the night before the fall stays outside the
+    --keep window: KEEP+1 empty nights after good ones still leave a good
+    night whole. A night holding three quarters of ITS keys again releases
+    it; --accept-fall makes a real fall the new measure.
+
+    BY KEY, NEVER BY COUNT (second review, 2026-12-14), in
+    _backup_judges_a_fall_by_key: (A) as many new sign-ups as were wiped do
+    not release the pin; (B) a wipe in two steps keeps the night before the
+    first step, not the half-empty one between; (C) a prefix of fewer than
+    ten records is still watched.
+
+    NEVER A RECORD THAT EXPIRES (third review, 2026-12-14), in
+    _backup_lets_pending_records_lapse: (E) unconfirmed subscriptions and
+    claims lapse by design, and that is no fall.
+
+    AND THE NEWEST NIGHT TOO, while a night is pinned (third review), in
+    _backup_keeps_what_came_after_the_pin: (F) a second wipe of the people
+    who signed up after the first pins the night that held them as well, and
+    restoring the first night does not let it go; 3 of 4 of them leaving
+    does not pin it (max(10, half) for those, SINCE_FALL_RULE).
+    """
+    errors = 0
+    w = _backup_world()
+    bp = w.bp
+    try:
+        bp.prepare_root(w.dest)
+        for day in range(1, 7):
+            n = w.dest / f"2026-12-0{day}"
+            bp.make_private_dir(n)
+            bp.write_private(n / bp.SUMMARY_FILE, json.dumps({"kv_records": 5, "d1_rows": 5}))
+        (w.dest / "notes.txt").write_text("mine")
+        (w.dest / "2026-13-45").mkdir()                      # not a date
+        (w.dest / "keepme").mkdir()
+        target = w.tmp / "elsewhere"
+        target.mkdir()
+        (target / "precious").write_text("x")
+        (w.dest / "2026-11-30").symlink_to(target)          # oldest name, and a symlink
+        (w.dest / ".2026-12-05.partial-123").mkdir()        # a run that died mid-write
+        rc, out = w.run("--keep", "3", today=dt.date(2026, 12, 7))
+        left = sorted(p.name for p in w.dest.iterdir())
+        want = sorted([bp.MARKER, "notes.txt", "2026-13-45", "keepme", "2026-11-30",
+                       "2026-12-05", "2026-12-06", "2026-12-07"])
+        if rc != 0 or left != want:
+            errors += fail(f"--keep 3 left {left} (exit {rc}); it keeps the three newest nights "
+                           f"and touches nothing that is not one")
+        if not (target / "precious").exists():
+            errors += fail("pruning followed a symlink and deleted what it pointed at")
+        if "removed 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04" not in out:
+            errors += fail(f"the log does not name the nights it removed: {out.strip()[-200:]!r}")
+        # the same day again, after a change: replaced whole, nothing left over
+        w.kv["sub:SUBTOKENMARK3"] = (b'{"email": "x"}', None, None)
+        rc, out = w.run("--keep", "3", today=dt.date(2026, 12, 7))
+        got = json.loads((w.dest / "2026-12-07" / bp.KV_FILE).read_text())
+        if rc != 0 or "sub:SUBTOKENMARK3" not in {r["key"] for r in got}:
+            errors += fail("a second run on the same day did not replace that night")
+        if any(p.name.startswith(".2026") for p in w.dest.iterdir()):
+            errors += fail("a run left a half-written dot-folder behind")
+        # failures write nothing and prune nothing
+        snapshot = sorted(p.name for p in w.dest.iterdir())
+        for label, hook, want_rc, must in (
+                ("a revoked token", lambda m, u, p, b: (403, b'{"success": false, "errors": '
+                                                         b'[{"code": 10000, "message": "Authentication error"}]}', {})
+                 if u.endswith("/keys") else None, 2, bp.KV_NEED),
+                ("a database that is down", lambda m, u, p, b: (500, b"{}", {})
+                 if u.endswith("/query") else None, 2, "gave up"),
+                ("a wrong namespace id", lambda m, u, p, b: (404, b"{}", {})
+                 if u.endswith("/keys") else None, 2, "cf_backup.json"),
+                ("no answer at all", lambda m, u, p, b: (_ for _ in ()).throw(OSError("down")),
+                 2, "no answer"),
+                ("D1 refused", lambda m, u, p, b: (403, b"{}", {})
+                 if u.endswith("/query") else None, 2, bp.D1_NEED)):
+            w.fail = hook
+            rc, out = w.run("--keep", "1", today=dt.date(2026, 12, 9))
+            w.fail = None
+            now_there = sorted(p.name for p in w.dest.iterdir())
+            if rc != want_rc or now_there != snapshot:
+                errors += fail(f"with {label} the backup exited {rc} and the folder went from "
+                               f"{snapshot} to {now_there}: a failed read writes and prunes nothing")
+            if must not in out or "No night was written" not in out:
+                errors += fail(f"with {label} the message does not say what to do: {out.strip()[:200]!r}")
+        rc, out = w.run("--keep", "0")
+        if rc != 1:
+            errors += fail(f"--keep 0 was accepted (exit {rc}); it would prune every night")
+        # a sharp fall says so, and is not a success
+        extra = {f"sub:SHARPSUB{i:02d}": (b'{"confirmed": true}', None, None) for i in range(40)}
+        w.kv.update(extra)
+        rc, out = w.run("--keep", "30", today=dt.date(2026, 12, 8))
+        if rc != 0:
+            errors += fail(f"a night with more records than the last fell (exit {rc}): "
+                           f"{out.strip()[-200:]!r}")
+        for k in extra:
+            del w.kv[k]
+        rc, out = w.run("--keep", "30", today=dt.date(2026, 12, 9))
+        if rc != 4 or "WARNING" not in out or "KV sub 2 of its 42" not in out \
+                or "2026-12-08 is kept" not in out:
+            errors += fail(f"a night with a fraction of the last night's records passed as a "
+                           f"success (exit {rc}): {out.strip()[-200:]!r}")
+    finally:
+        w.close()
+    return errors + _backup_survives_a_wipe() + _backup_judges_a_fall_by_key() \
+        + _backup_a_rerun_keeps_the_fuller_copy() + _backup_lets_pending_records_lapse() \
+        + _backup_keeps_what_came_after_the_pin()
+
+
+def _backup_survives_a_wipe() -> int:
+    """KEEP+1 nights of an emptied namespace after good ones, then a wipe of
+    one prefix alone, then a fall the owner says is real."""
+    errors = 0
+    w = _backup_world()
+    bp = w.bp
+    try:
+        for i in range(30):
+            w.kv[f"sub:FALLSUB{i:02d}"] = (b'{"confirmed": true}', None, None)
+            w.kv[f"em:{i:064x}"] = (f"FALLSUB{i:02d}".encode(), None, None)
+        kept_kv, kept_rows = dict(w.kv), w.db.execute("SELECT * FROM saved_roles").fetchall()
+        day = dt.date(2026, 12, 1)
+        for _ in range(2):                                   # two good nights
+            rc, out = w.run(today=day)
+            if rc != 0:
+                errors += fail(f"a good night exited {rc}: {out.strip()[-200:]!r}")
+            day += dt.timedelta(days=1)
+        good = w.dest / "2026-12-02"
+        good_kv = (good / bp.KV_FILE).read_text()
+        # the namespace emptied and the table cleared: every read still works
+        w.kv.clear()
+        w.db.execute("DELETE FROM saved_roles")
+        quiet = []
+        for _ in range(bp.KEEP + 1):
+            rc, out = w.run(today=day)
+            if rc != 4 or "WARNING" not in out or "2026-12-02" not in out:
+                quiet.append(f"{day} exit {rc}")
+            if any(m in out for m in w.marks):
+                errors += fail("the warning about a fall printed a record")
+            day += dt.timedelta(days=1)
+        if quiet:
+            errors += fail(f"an emptied namespace passed as a good night: {quiet[:3]}; every "
+                           f"night that falls exits 4 and says so, not only the first")
+        left = [d.name for d in bp.nights(w.dest)]
+        if not good.is_dir() or (good / bp.KV_FILE).read_text() != good_kv:
+            errors += fail(f"{bp.KEEP + 1} empty nights pruned the last good one away: {left}")
+        elif len(left) != bp.KEEP + 1 or "2026-12-01" in left:
+            errors += fail(f"while the nights fall it keeps {bp.KEEP} and the last full one, "
+                           f"no more: {left}")
+        # the records come back: that night is full, and the old one is let go
+        w.kv.update(kept_kv)
+        w.db.executemany("INSERT INTO saved_roles VALUES (?, ?, ?, ?, ?)", kept_rows)
+        rc, out = w.run(today=day)
+        if rc != 0 or "WARNING" in out or good.exists():
+            errors += fail(f"a full night after the fall did not release the kept one "
+                           f"(exit {rc}, {good.name} still there: {good.exists()})")
+        back = day.isoformat()
+        day += dt.timedelta(days=1)
+        # only the subscriptions go: the whole falls by less than half, `sub` by all of it
+        for k in [k for k in w.kv if k.startswith("sub:")]:
+            del w.kv[k]
+        rc, out = w.run(today=day)
+        if rc != 4 or "KV sub 0 of its 31" not in out or not (w.dest / back).is_dir():
+            errors += fail(f"every subscription gone, and the night passed (exit {rc}): "
+                           f"{out.strip()[-200:]!r}")
+        day += dt.timedelta(days=1)
+        # the owner says it is real: that night is the measure from now on
+        rc, out = w.run("--accept-fall", today=day)
+        s = bp.summary_of(w.dest / day.isoformat()) or {}
+        if rc != 0 or "accepted" not in out or not s.get("accepted_fall") or s.get("fell"):
+            errors += fail(f"--accept-fall did not take the fall (exit {rc}): {out.strip()[-200:]!r}")
+        day += dt.timedelta(days=1)
+        rc, out = w.run(today=day)
+        if rc != 0 or "WARNING" in out:
+            errors += fail(f"the night after an accepted fall still fell (exit {rc}): "
+                           f"{out.strip()[-200:]!r}")
+    finally:
+        w.close()
+    return errors
+
+
+def _backup_a_rerun_keeps_the_fuller_copy() -> int:
+    """(D) A second run on the same day is held to the fall rule against the
+    copy it would replace (second review, 2026-12-14: an emptied re-run after
+    a wipe replaced it without a look, and it was the only night that held
+    the records). It keeps that copy whole, writes and prunes nothing, exits 4
+    and says so each time; the next night is a fall against it as usual. The
+    owner's --accept-fall replaces it."""
+    errors = 0
+    w = _backup_world()
+    bp = w.bp
+    try:
+        w.kv.update({f"sub:RERUN{i:02d}": (b'{"confirmed": true}', None, None) for i in range(12)})
+        first = {k for k in w.kv if k.startswith("sub:")}
+        day = dt.date(2026, 12, 1)
+        tonight = w.dest / day.isoformat()
+        rc, out = w.run(today=day)
+        held = {f: (tonight / f).read_text() for f in (bp.KV_FILE, bp.D1_FILE, bp.SUMMARY_FILE)}
+        for k in first:
+            del w.kv[k]
+        for attempt in (1, 2):
+            rc, out = w.run(today=day)
+            left = sorted(p.name for p in w.dest.iterdir())
+            same = {f: (tonight / f).read_text() for f in held} == held
+            if rc != 4 or "WARNING" not in out or "NOT replaced" not in out \
+                    or "KV sub 0 of its 13" not in out or not same:
+                errors += fail(f"(D) an emptied re-run on the same day (try {attempt}) replaced "
+                               f"the only night that held 13 subscriptions, or passed (exit {rc}, "
+                               f"copy unchanged: {same}): {out.strip()[-240:]!r}")
+            if left != sorted([bp.MARKER, day.isoformat()]):
+                errors += fail(f"(D) a re-run that wrote nothing left {left} behind")
+            if any(m in out for m in w.marks):
+                errors += fail("(D) the re-run's warning printed a record")
+        rc, out = w.run(today=day + dt.timedelta(days=1))
+        s = bp.summary_of(w.dest / "2026-12-02") or {}
+        if rc != 4 or s.get("pinned") != ["2026-12-01"] or _backup_subs(tonight) != first:
+            errors += fail(f"(D) the night after a refused re-run is not a fall against the copy "
+                           f"it kept (exit {rc}, pinned {s.get('pinned')}): {out.strip()[-200:]!r}")
+    finally:
+        w.close()
+    # the owner says the fall is real: the re-run replaces the copy, and is the measure
+    w = _backup_world()
+    bp = w.bp
+    try:
+        w.kv.update({f"sub:RERUN{i:02d}": (b'{"confirmed": true}', None, None) for i in range(12)})
+        day = dt.date(2026, 12, 1)
+        rc, out = w.run(today=day)
+        for k in [k for k in w.kv if k.startswith("sub:")]:
+            del w.kv[k]
+        rc, out = w.run("--accept-fall", today=day)
+        s = bp.summary_of(w.dest / day.isoformat()) or {}
+        if rc != 0 or "accepted" not in out or not s.get("accepted_fall") \
+                or _backup_subs(w.dest / day.isoformat()):
+            errors += fail(f"(D) --accept-fall did not replace tonight's earlier copy (exit {rc}): "
+                           f"{out.strip()[-200:]!r}")
+        rc, out = w.run(today=day + dt.timedelta(days=1))
+        if rc != 0 or "WARNING" in out:
+            errors += fail(f"(D) the night after an accepted re-run still fell (exit {rc}): "
+                           f"{out.strip()[-200:]!r}")
+    finally:
+        w.close()
+    return errors
+
+
+def _backup_lets_pending_records_lapse() -> int:
+    """(E) A RECORD THAT CARRIES AN EXPIRATION IS NEVER WATCHED (third review,
+    2026-12-14). An unconfirmed subscription and its address key lapse a week
+    after sign-up (alerts.js PENDING_TTL, one absolute time for both keys), an
+    unconfirmed claim 30 days after (claim.js). Watched, the lapse was a fall;
+    a lapsed record never comes back, so the pin was held, with exit 4, every
+    night until --accept-fall, and every real wipe after it read the same.
+
+    A launch-size world: 9 confirmed subscriptions and their address keys, 4
+    pending ones, a confirmed claim and 2 pending ones. The pending
+    subscriptions lapse on day 8 and the claims on day 31: exit 0, no
+    warning, nothing pinned. A sign-up confirmed later is watched from the
+    night it is confirmed, and a wipe of the confirmed ones is still a fall."""
+    errors = 0
+    w = _backup_world()
+    bp = w.bp
+    try:
+        at = lambda day: int(dt.datetime(2026, 12, day, 12, tzinfo=dt.timezone.utc).timestamp())
+        week, month = at(8), at(31)
+        yes, no = b'{"confirmed": true}', b'{"confirmed": false}'
+        for i in range(8):                                   # SUBTOKENMARK1 is the ninth
+            w.kv[f"sub:CONFIRMED{i}"] = (yes, None, None)
+            w.kv[f"em:{i + 1:064x}"] = (f"CONFIRMED{i}".encode(), None, None)
+        for i, t in enumerate(["SUBTOKENMARK2", "PENDING0", "PENDING1", "PENDING2"]):
+            w.kv[f"sub:{t}"] = (no, week, None)              # as alerts.js writes them
+            w.kv[f"em:{i + 100:064x}"] = (t.encode(), week, None)
+        for i in range(2):
+            w.kv[f"claim:PENDINGCLAIM{i}"] = (no, month, None)
+
+        def lapse(when):
+            for k in [k for k, (_, exp, _) in w.kv.items() if exp == when]:
+                del w.kv[k]
+
+        def later(exp):
+            w.kv["sub:LATER"] = (no if exp else yes, exp, None)
+            w.kv["em:" + "c" * 64] = (b"LATER", exp, None)
+
+        steps = [("12-01", None), ("12-07", None),
+                 ("12-08", lambda: lapse(week)),             # the four pending subscriptions
+                 ("12-09", lambda: later(at(16))),           # one more signs up ...
+                 ("12-10", lambda: later(None)),             # ... and confirms
+                 ("12-30", None),
+                 ("12-31", lambda: lapse(month))]            # the two pending claims
+        for label, change in steps:
+            if change:
+                change()
+            day = dt.date(2026, 12, int(label[3:]))
+            rc, out = w.run(today=day)
+            s = bp.summary_of(w.dest / day.isoformat()) or {}
+            if rc != 0 or "WARNING" in out or s.get("pinned") or s.get("fell"):
+                errors += fail(f"(E) on {label}, with unconfirmed records lapsing as they are "
+                               f"written to, the backup saw a fall (exit {rc}, pinned "
+                               f"{s.get('pinned')}, fell {s.get('fell')}): {out.strip()[-240:]!r}")
+                break
+        watched = bp.night_keys(w.dest / "2026-12-30") or {}
+        if len(watched.get("KV sub", ())) != 10 or len(watched.get("KV em", ())) != 10 \
+                or watched.get("KV claim") != {"claim:CLAIMTOKENMARK"}:
+            errors += fail(f"(E) the night before the claims lapsed watches "
+                           f"{ {k: len(v) for k, v in watched.items()} }: the 10 confirmed "
+                           f"subscriptions and address keys and the one confirmed claim, "
+                           f"never an unconfirmed one")
+        # a wipe of the confirmed ones is still a fall, and the one confirmed late counts
+        for k in [k for k in w.kv if k.split(":", 1)[0] in ("sub", "em")]:
+            del w.kv[k]
+        rc, out = w.run(today=dt.date(2027, 1, 1))
+        s = bp.summary_of(w.dest / "2027-01-01") or {}
+        if rc != 4 or "KV sub 0 of its 10" not in out or "KV em 0 of its 10" not in out \
+                or s.get("pinned") != ["2026-12-31"]:
+            errors += fail(f"(E) every confirmed subscription wiped, and it passed (exit {rc}, "
+                           f"pinned {s.get('pinned')}): {out.strip()[-240:]!r}")
+        if any(m in out for m in w.marks):
+            errors += fail("(E) the warning printed a record")
+    finally:
+        w.close()
+    return errors
+
+
+def _backup_keeps_what_came_after_the_pin() -> int:
+    """(F) WHILE A NIGHT IS PINNED, THE NEWEST NIGHT IS MEASURED TOO (third
+    review, 2026-12-14). Tonight was measured against the pinned night alone,
+    so people who signed up after the fall were on no pinned night: a second
+    wipe took them with no new fall, the WARNING did not name them, and once
+    the owner restored the pinned night the pin let go and the last copy of
+    them aged out.
+
+    --keep 1 throughout, so only a pin keeps a night. 42 subscriptions are
+    wiped, 50 people sign up, all 50 are wiped: the night holding the 50 is
+    pinned beside the first, and the WARNING names each and what it holds
+    that tonight lacks. The owner restores the 42: the first night is held
+    again, and the WARNING names the second alone, which is still kept. The
+    owner restores the 50: both are let go.
+
+    And a later night's own records are those the earlier one did not hold,
+    so the earlier one stays while the later does: 100 subscriptions, 30
+    wiped, 20 sign up, the 20 wiped, the 100 restored. Let the first night go
+    then, and the second, counted whole, holds 70 of its 90 (over three
+    quarters) and is let go too, with the 20 on no night.
+
+    But a few unsubscribes among the sign-ups since the fall are no second
+    fall (fourth review, 2026-12-14): 42 wiped, 4 sign up, 3 of them leave.
+    By (3, a quarter) the night of the 4 was pinned, and as the 3 never come
+    back it was kept, with exit 4, even after the 42 were restored. The
+    newest night falls at max(10, half) (SINCE_FALL_RULE): it is not pinned,
+    and restoring the 42 lets the first night go."""
+    errors = 0
+    yes = b'{"confirmed": true}'
+
+    def subs(tag, n):
+        return {f"sub:{tag}{i:02d}": (yes, None, None) for i in range(n)}
+
+    def run_nights(w, steps):
+        out = []
+        for i, change in enumerate(steps):
+            if change:
+                change()
+            day = dt.date(2026, 12, 1 + i)
+            rc, log = w.run("--keep", "1", today=day)
+            out.append((day.isoformat(), rc, log,
+                        (w.bp.summary_of(w.dest / day.isoformat()) or {}).get("pinned")))
+            if any(m in log for m in w.marks):
+                errors_.append(f"(F) {day} printed a record")
+        return out
+
+    def drop(w, tag=""):
+        return lambda: [w.kv.pop(k) for k in [k for k in w.kv if k.startswith("sub:" + tag)]]
+
+    def restore(w, night):
+        # what the restore kit puts back, the subscriptions alone
+        def go():
+            f = w.dest / night / w.bp.KV_FILE
+            if not f.is_file():                  # pruned: nothing left to put back
+                return
+            for r in json.loads(f.read_text()):
+                if r["key"].startswith("sub:"):
+                    w.kv[r["key"]] = (r["value"].encode(), r.get("expiration"), r.get("metadata"))
+        return go
+
+    errors_: list = []
+    w = _backup_world()
+    try:
+        w.kv.update(subs("WIPED", 41))                       # and SUBTOKENMARK1: 42
+        ran = run_nights(w, [None,                                       # 12-01: 42
+                             drop(w),                                    # 12-02: 0
+                             lambda: w.kv.update(subs("LATER", 50)),     # 12-03: 50 new
+                             drop(w),                                    # 12-04: 0 again
+                             restore(w, "2026-12-01"),                   # 12-05: the 42 back
+                             restore(w, "2026-12-03")])                  # 12-06: the 50 back
+        got = [(n, rc, pin) for n, rc, _, pin in ran]
+        want = [("2026-12-01", 0, []), ("2026-12-02", 4, ["2026-12-01"]),
+                ("2026-12-03", 4, ["2026-12-01"]), ("2026-12-04", 4, ["2026-12-01", "2026-12-03"]),
+                ("2026-12-05", 4, ["2026-12-01", "2026-12-03"]), ("2026-12-06", 0, [])]
+        if got != want:
+            errors += fail(f"(F) a second wipe of the 50 who signed up after the first did not "
+                           f"keep the night that held them: (night, exit, pinned) {got}, not "
+                           f"{want}")
+        second, restored, back = ran[3][2], ran[4][2], ran[5][2]
+        if "tonight lacks records that 2026-12-01 held: KV sub 0 of its 42" not in second \
+                or "records that 2026-12-03 held and 2026-12-01 did not: KV sub 0 of its 50" \
+                not in second or "2026-12-01 and 2026-12-03 are kept" not in second:
+            errors += fail(f"(F) the second wipe's WARNING does not name each kept night and "
+                           f"what it holds that tonight lacks: {second.strip()[-500:]!r}")
+        if "records that 2026-12-01 held:" in restored \
+                or "records that 2026-12-03 held and 2026-12-01 did not: KV sub 0 of its 50." \
+                not in restored or "restore from 2026-12-03 " not in restored:
+            errors += fail(f"(F) after the 42 were restored, the WARNING does not name the night "
+                           f"of the 50, alone: {restored.strip()[-500:]!r}")
+        if "the records of 2026-12-01 again" not in back \
+                or "the records of 2026-12-03 again" not in back \
+                or [d.name for d in w.bp.nights(w.dest)] != ["2026-12-06"]:
+            errors += fail(f"(F) with the 50 restored too, the kept nights were not let go: "
+                           f"{back.strip()[-300:]!r}")
+    finally:
+        w.close()
+
+    # the owner's --accept-fall lets every kept night go at once
+    w = _backup_world()
+    try:
+        w.kv.update(subs("WIPED", 41))
+        ran = run_nights(w, [None, drop(w), lambda: w.kv.update(subs("LATER", 50)), drop(w)])
+        rc, log = w.run("--keep", "1", "--accept-fall", today=dt.date(2026, 12, 5))
+        s = w.bp.summary_of(w.dest / "2026-12-05") or {}
+        rc2, log2 = w.run("--keep", "1", today=dt.date(2026, 12, 6))
+        if ran[3][3] != ["2026-12-01", "2026-12-03"] or rc != 0 or "accepted" not in log \
+                or s.get("pinned") or not s.get("accepted_fall") or rc2 != 0 or "WARNING" in log2 \
+                or [d.name for d in w.bp.nights(w.dest)] != ["2026-12-06"]:
+            errors += fail(f"(F) --accept-fall with two nights kept did not let both go (exit "
+                           f"{rc}, then {rc2}, left {[d.name for d in w.bp.nights(w.dest)]}): "
+                           f"{log.strip()[-240:]!r}")
+    finally:
+        w.close()
+
+    w = _backup_world()
+    try:
+        w.kv.update(subs("OLD", 99))                         # and SUBTOKENMARK1: 100
+        ran = run_nights(w, [None,
+                             lambda: [w.kv.pop(f"sub:OLD{i:02d}") for i in range(30)],
+                             lambda: w.kv.update(subs("NEW", 20)),
+                             drop(w, "NEW"),
+                             restore(w, "2026-12-01"),
+                             None,                           # counted whole, 12-03 would pass here
+                             restore(w, "2026-12-03")])
+        got = [(n, rc, pin) for n, rc, _, pin in ran]
+        both = ["2026-12-01", "2026-12-03"]
+        want = [("2026-12-01", 0, []), ("2026-12-02", 4, ["2026-12-01"]),
+                ("2026-12-03", 4, ["2026-12-01"]), ("2026-12-04", 4, both),
+                ("2026-12-05", 4, both), ("2026-12-06", 4, both), ("2026-12-07", 0, [])]
+        if got != want:
+            errors += fail(f"(F) the night of 20 sign-ups wiped after a partial wipe was let go "
+                           f"once the earlier night was restored: (night, exit, pinned) {got}, "
+                           f"not {want}")
+        if "so 2026-12-01 stays kept while a later one is, though tonight is not short of it" \
+                not in ran[5][2]:
+            errors += fail(f"(F) the log does not say why a night held again is still kept: "
+                           f"{ran[5][2].strip()[-400:]!r}")
+    finally:
+        w.close()
+
+    w = _backup_world()
+    try:
+        w.kv.update(subs("WIPED", 41))                       # and SUBTOKENMARK1: 42
+        ran = run_nights(w, [None,
+                             drop(w),                                    # 12-02: 0
+                             lambda: w.kv.update(subs("RECENT", 4)),     # 12-03: 4 sign up
+                             lambda: [w.kv.pop(f"sub:RECENT{i:02d}") for i in range(3)],
+                             restore(w, "2026-12-01")])                  # 12-05: the 42 back
+        got = [(n, rc, pin) for n, rc, _, pin in ran]
+        want = [("2026-12-01", 0, []), ("2026-12-02", 4, ["2026-12-01"]),
+                ("2026-12-03", 4, ["2026-12-01"]), ("2026-12-04", 4, ["2026-12-01"]),
+                ("2026-12-05", 0, [])]
+        if got != want or "2026-12-03 held" in ran[3][2] \
+                or [d.name for d in w.bp.nights(w.dest)] != ["2026-12-05"]:
+            errors += fail(f"(F) 3 of 4 sign-ups since a fall unsubscribing kept their night "
+                           f"as a second fall: (night, exit, pinned) {got}, not {want}: "
+                           f"{ran[3][2].strip()[-300:]!r}")
+        # the rule's edges, max(10, half): 9 of 12 gone is no fall, 10 of 20 is, 14 of 30 not
+        held = lambda n: {"KV sub": {f"k{i:02d}" for i in range(n)}}
+        edges = [bool(w.bp.fallen(held(n - gone), held(n), since=True))
+                 for n, gone in ((12, 9), (20, 10), (30, 14))]
+        if edges != [False, True, False]:
+            errors += fail(f"(F) the records since a fall are not held to max(10, half): 9 of "
+                           f"12, 10 of 20 and 14 of 30 gone read as falls {edges}")
+    finally:
+        w.close()
+    for e in errors_:
+        errors += fail(e)
+    return errors
+
+
+def _backup_subs(night: pathlib.Path) -> set:
+    import backup_private as bp
+    if not (night / bp.KV_FILE).is_file():
+        return set()
+    return {r["key"] for r in json.loads((night / bp.KV_FILE).read_text())
+            if r["key"].startswith("sub:")}
+
+
+def _backup_judges_a_fall_by_key() -> int:
+    """A fall is WHICH records are gone, never how many are left (second
+    review, 2026-12-14, against counts): every run here is --keep 1, so the
+    only thing that can keep the first night is the pin."""
+    errors = 0
+
+    def nights_of(w, days):
+        """(night, exit, log, summary, the subscriptions 12-01 holds then)"""
+        out = []
+        for i, change in enumerate(days):
+            change(w)
+            day = dt.date(2026, 12, 1 + i)
+            rc, out_ = w.run("--keep", "1", today=day)
+            out.append((day.isoformat(), rc, out_, w.bp.summary_of(w.dest / day.isoformat()) or {},
+                        _backup_subs(w.dest / "2026-12-01")))
+        return out
+
+    def subs(n, tag):
+        return {f"sub:{tag}{i:02d}": (b'{"confirmed": true}', None, None) for i in range(n)}
+
+    def drop_subs(w, keep=()):
+        for k in [k for k in w.kv if k.startswith("sub:") and k not in keep]:
+            del w.kv[k]
+
+    # (A) A WIPE OF 42 IS NOT UNDONE BY NEW SIGN-UPS. By counts, 21 of them
+    # made a night "full" again and the last copy of the 42 was pruned with
+    # exit 0; here not even 50 do, and only the 42's own keys let it go. (41
+    # of the 42 are watched: the world's pending one carries an expiration, E.)
+    w = _backup_world()
+    try:
+        w.kv.update(subs(40, "WIPED"))
+        first = {k for k in w.kv if k.startswith("sub:")}
+        back = sorted(first)
+        ran = nights_of(w, [
+            lambda w: None,                                          # 12-01: 42
+            lambda w: drop_subs(w),                                  # 12-02: 0
+            lambda w: w.kv.update(subs(21, "NEWA")),                 # 12-03: 21 new
+            lambda w: w.kv.update(subs(29, "NEWB")),                 # 12-04: 50 new
+            lambda w: w.kv.update({k: (b"{}", None, None) for k in back[:30]}),  # 30 of 42
+            lambda w: w.kv.update({k: (b"{}", None, None) for k in back[30:32]}),  # 32 of 42
+        ])
+        for night, rc, out, s, held in ran[1:5]:
+            if rc != 4 or "WARNING" not in out or s.get("pinned") != ["2026-12-01"] \
+                    or held != first:
+                errors += fail(f"(A) after a wipe of 42 subscriptions, {night} (with "
+                               f"{(s.get('kv_by_prefix') or {}).get('sub', 0)} sign-ups, new "
+                               f"ones included) let the night that held the 42 go (exit {rc}, "
+                               f"pinned {s.get('pinned')}): {out.strip()[-240:]!r}")
+                break
+        if "KV sub 0 of its 41 (and 21 new)" not in ran[2][2]:
+            errors += fail(f"(A) the warning does not count what is missing apart from what is "
+                           f"new: {ran[2][2].strip()[-240:]!r}")
+        night, rc, out, s, held = ran[5]
+        if rc != 0 or "WARNING" in out or s.get("pinned") or held:
+            errors += fail(f"(A) a night holding three quarters of the pinned night's own "
+                           f"records did not let it go (exit {rc}): {out.strip()[-240:]!r}")
+    finally:
+        w.close()
+    # ... and in ONE night: the 42 gone and 42 others signed up between two runs
+    w = _backup_world()
+    try:
+        w.kv.update(subs(40, "WIPED"))
+        ran = nights_of(w, [lambda w: None,
+                            lambda w: (drop_subs(w), w.kv.update(subs(42, "SWAP")))])
+        night, rc, out, s, held = ran[1]
+        if rc != 4 or "KV sub 0 of its 41 (and 42 new)" not in out or len(held) != 42:
+            errors += fail(f"(A) 42 subscriptions swapped for 42 others in one night passed "
+                           f"(exit {rc}): {out.strip()[-240:]!r}")
+    finally:
+        w.close()
+
+    # (B) A WIPE IN TWO STEPS, 32 -> 18 -> 0, keeps the night of 32. By counts
+    # 18 was not "less than half", so the 18-night was the one kept.
+    w = _backup_world()
+    try:
+        w.kv.update(subs(30, "STEP"))
+        first = {k for k in w.kv if k.startswith("sub:")}
+        ran = nights_of(w, [lambda w: None,
+                            lambda w: drop_subs(w, keep=sorted(first)[:18]),
+                            lambda w: drop_subs(w)])
+        got = [(n, rc, s.get("pinned")) for n, rc, _, s, _ in ran]
+        want = [("2026-12-01", 0, []), ("2026-12-02", 4, ["2026-12-01"]),
+                ("2026-12-03", 4, ["2026-12-01"])]
+        if got != want or ran[2][4] != first \
+                or (w.dest / "2026-12-02").exists() or "KV sub 0 of its 31" not in ran[2][2]:
+            errors += fail(f"(B) a wipe in two steps (32, 18, 0) did not keep the night of 32: "
+                           f"(night, exit, pinned) {got}, left "
+                           f"{[d.name for d in w.bp.nights(w.dest)]}")
+    finally:
+        w.close()
+
+    # (C) FEWER THAN TEN IS STILL WATCHED (launch: few subscribers). 5 wiped is
+    # a fall; 3 of the 5 back with 4 new is not a fall, and not enough to let
+    # go either; all lost again is measured from the first night, not from the
+    # night in between; 4 of 5 lets go. Three saved_owners rows are a fall.
+    # Saved roles get more room, max(10, half): 9 of 20 gone passes, 10 do not.
+    # (The five are lasting; the world's sixth subscription is pending, E.)
+    w = _backup_world()
+    try:
+        w.kv.update(subs(4, "FEW"))
+        first = sorted(k for k in w.kv if k.startswith("sub:"))
+        put = lambda keys: (lambda w: w.kv.update({k: (b"{}", None, None) for k in keys}))
+        ran = nights_of(w, [lambda w: None,                                   # 12-01: 5
+                            lambda w: drop_subs(w),                           # 12-02: 0
+                            lambda w: (put(first[:3])(w), w.kv.update(subs(4, "NEWC"))),
+                            lambda w: drop_subs(w, keep=[k for k in w.kv if "NEWC" in k]),
+                            put(first[:4])])                                  # 12-05: 4 of 5
+        got = [(n, rc, s.get("pinned"), s.get("fell"), len(held)) for n, rc, _, s, held in ran]
+        want = [("2026-12-01", 0, [], [], 6),
+                ("2026-12-02", 4, ["2026-12-01"], ["KV sub"], 6),
+                ("2026-12-03", 4, ["2026-12-01"], [], 6),
+                ("2026-12-04", 4, ["2026-12-01"], ["KV sub"], 6),
+                ("2026-12-05", 0, [], [], 0)]
+        if got != want:
+            errors += fail(f"(C) five subscriptions are not watched as the rule says: "
+                           f"(night, exit, pinned, fell, subscriptions 12-01 holds) {got}, "
+                           f"not {want}")
+        if "KV sub 0 of its 5" not in ran[1][2] or "KV sub 3 of its 5 (and 4 new)" not in ran[2][2]:
+            errors += fail(f"(C) the warning about five subscriptions does not count them: "
+                           f"{ran[1][2].strip()[-200:]!r} / {ran[2][2].strip()[-200:]!r}")
+    finally:
+        w.close()
+    w = _backup_world()
+    try:
+        w.db.executemany("INSERT INTO saved_roles VALUES (?, ?, ?, ?, ?)",
+                         [(f"ROWOWNERMARK{i % 3}", f"more-{i}", "x", "2026-12-01T00:00:00Z", None)
+                          for i in range(12)])
+        roles = w.db.execute("SELECT * FROM saved_roles ORDER BY owner, id").fetchall()
+        owners = w.db.execute("SELECT * FROM saved_owners").fetchall()
+
+        def roles_left(n):
+            def go(w):
+                w.db.execute("DELETE FROM saved_roles")
+                w.db.executemany("INSERT INTO saved_roles VALUES (?, ?, ?, ?, ?)", roles[:n])
+            return go
+        ran = nights_of(w, [lambda w: None,                                   # 20 roles, 3 owners
+                            lambda w: w.db.execute("DELETE FROM saved_owners"),
+                            lambda w: w.db.executemany(
+                                "INSERT INTO saved_owners VALUES (?, ?, ?, ?)", owners),
+                            roles_left(11),                                   # 9 of 20 gone
+                            roles_left(20),
+                            roles_left(10)])                                  # 10 of 20 gone
+        got = [(rc, s.get("fell")) for _, rc, _, s, _ in ran]
+        want = [(0, []), (4, ["D1 saved_owners"]), (0, []), (0, []), (0, []),
+                (4, ["D1 saved_roles"])]
+        if got != want:
+            errors += fail(f"(C) the D1 tables are not judged by their rules (three owners "
+                           f"gone is a fall; saved roles fall at max(10, half)): (exit, fell) "
+                           f"{got}, not {want}")
+    finally:
+        w.close()
+    return errors
+
+
+def check_the_private_backup_never_prints_a_record() -> int:
+    """Counts, prefixes and table names; never a key, a value, an address, a
+    token or a row - in a good run, --check, --save-token, --restore-kit, or
+    any failure.
+
+    A subscription's KV key IS the subscriber's credential, and a KV value's
+    URL carries the key, so an exception's own text (requests puts the URL in
+    it) is never printed: a failed request is named by its status and
+    Cloudflare's numeric code; Cloudflare's own words are never quoted,
+    since an error can repeat what it was handed. The files themselves must hold every record, or a backup that saved
+    nothing would pass this.
+    """
+    import base64
+    errors = 0
+    w = _backup_world()
+    bp = w.bp
+    said = []
+    try:
+        said.append(("a good run", *w.run()))
+        said.append(("--check", *w.run("--check")))
+        night = w.dest / "2026-12-14"
+        said.append(("--restore-kit", *w.run("--restore-kit", str(night))))
+        said.append(("--save-token", *w.run("--save-token", paste=lambda: w.token)))
+        # the request that dies with the URL in its message
+        boom = lambda m, u, p, b: (_ for _ in ()).throw(
+            ConnectionError(f"HTTPSConnectionPool: Max retries exceeded with url: {u}")) \
+            if "/values/" in u else None
+        w.fail = boom
+        said.append(("a value read that raised", *w.run(today=dt.date(2026, 12, 15))))
+        # Cloudflare's own words, carrying what must not be repeated
+        loud = json.dumps({"success": False, "errors": [{"code": 10000, "message":
+                           f"denied for {w.address} with {w.token}"}]}).encode()
+        w.fail = lambda m, u, p, b: (403, loud, {}) if u.endswith("/keys") else None
+        said.append(("a refusal quoting a token", *w.run(today=dt.date(2026, 12, 15))))
+        w.fail = lambda m, u, p, b: (400, json.dumps({"success": False, "errors": [
+            {"code": 7500, "message": "near ROWITEMMARK: syntax error"}]}).encode(), {}) \
+            if u.endswith("/query") else None
+        w.calls.clear()
+        said.append(("a D1 error", *w.run(today=dt.date(2026, 12, 15))))
+        asked = sum(1 for m, u in w.calls if u.endswith("/query"))
+        if asked != 1:
+            errors += fail(f"a D1 query Cloudflare refused as malformed (HTTP 400) was sent "
+                           f"{asked} times: only 429 and 5xx are worth asking again")
+        w.fail = lambda m, u, p, b: (500, loud, {}) if "/values/" in u else None
+        said.append(("a value read that failed", *w.run(today=dt.date(2026, 12, 15))))
+        # a record deleted between the list and the read is left out, and counted
+        gone_key = "claim:CLAIMTOKENMARK"
+        w.fail = lambda m, u, p, b: (404, b'{"success": false, "errors": [{"code": 10009}]}', {}) \
+            if u.endswith("/values/" + up.quote(gone_key, safe="")) else None
+        said.append(("a record deleted mid-read", *w.run(today=dt.date(2026, 12, 16))))
+        later = {r["key"] for r in json.loads((w.dest / "2026-12-16" / bp.KV_FILE).read_text())}
+        if said[-1][1] != 0 or gone_key in later or "1 deleted while it read" not in said[-1][2]:
+            errors += fail(f"a KV record deleted between the list and the read was kept, or not "
+                           f"counted (exit {said[-1][1]}): {said[-1][2].strip()[:160]!r}")
+        w.fail = None
+        for label, rc, out in said:
+            leaked = [m for m in w.marks if m in out]
+            if leaked:
+                errors += fail(f"backup_private printed record contents in {label}: {leaked}")
+        rcs = {label: rc for label, rc, _ in said}
+        ok = ("a good run", "--check", "--restore-kit", "--save-token", "a record deleted mid-read")
+        if [rcs[k] for k in ok] != [0] * len(ok) or any(rcs[k] != 2 for k in rcs if k not in ok):
+            errors += fail(f"exit codes were {rcs}: 0 for the five that work, 2 for every "
+                           f"failed read")
+        if "403" not in said[5][2] or bp.KV_NEED not in said[5][2]:
+            errors += fail(f"a refused token is not named as one: {said[5][2].strip()[:200]!r}")
+        # the files hold every record the log left out
+        kv = {r["key"]: r for r in json.loads((night / bp.KV_FILE).read_text())}
+        want = {k for k in w.kv if k.split(":", 1)[0] in bp.KV_PREFIXES}
+        if set(kv) != want:
+            errors += fail(f"the KV copy holds {sorted(kv)}, not every subscription and claim "
+                           f"record ({sorted(want)}) and nothing else")
+        else:
+            for k, (raw, exp, meta) in w.kv.items():
+                if k not in kv:
+                    continue
+                r = kv[k]
+                back = base64.b64decode(r["value"]) if r.get("base64") else r["value"].encode()
+                if back != raw or r.get("expiration") != exp or r.get("metadata") != meta:
+                    errors += fail(f"the KV copy of a {k.split(':')[0]} record is not the record")
+        d1 = json.loads((night / bp.D1_FILE).read_text())
+        roles = sorted(tuple(r[c] for c in bp.D1_COLUMNS["saved_roles"]) for r in d1["saved_roles"])
+        owners = sorted(tuple(r[c] for c in bp.D1_COLUMNS["saved_owners"]) for r in d1["saved_owners"])
+        if roles != sorted(w.rows) or owners != sorted(w.owners):
+            errors += fail(f"the D1 copy holds {len(roles)} saved roles and {len(owners)} owners, "
+                           f"not the database's {len(w.rows)} and {len(w.owners)}")
+        stored = w.tok.read_text().strip()
+        if stored != w.token or w.tok.stat().st_mode & 0o777 != 0o600:
+            errors += fail("--save-token did not store the clipboard's token, alone, mode 600")
+        for bad in ("", "two words " + "x" * 40, "short"):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                rc = bp.save_token(w.tmp / "settings" / "other_token", paste=lambda: bad)
+            if rc == 0 or (w.tmp / "settings" / "other_token").exists() \
+                    or (bad and bad in buf.getvalue()):
+                errors += fail(f"--save-token stored, or echoed, a clipboard that is not a token "
+                               f"({len(bad)} characters)")
+    finally:
+        w.close()
+    return errors
+
+
+def check_the_private_backup_restores_what_it_saved() -> int:
+    """The restore kit puts back what the night held, and nothing newer is lost.
+
+    KV: wrangler's bulk format exactly (key, value, expiration, metadata,
+    base64 and no other field, which wrangler refuses), minus what has expired
+    since: Cloudflare refuses an expiration under a minute ahead and one
+    refusal fails the whole write. --prefix narrows it. D1: the SQL runs on a
+    real SQLite. Into an empty database it makes the tables (as saved.js
+    makes them; the two copies of the schema must agree) and every row comes
+    back byte for byte; into a database that holds a newer row it leaves that
+    row alone and moves every owner's version on, so a page that read before
+    the restore reads again instead of writing over it.
+    """
+    import sqlite3
+    errors = 0
+    w = _backup_world()
+    bp = w.bp
+    try:
+        js = (ROOT / "functions" / "api" / "saved.js").read_text()
+        for table in bp.D1_COLUMNS:
+            m = re.search(r"`(CREATE TABLE IF NOT EXISTS %s \([^`]*)`" % table, js)
+            mine = [s for s in bp.D1_SCHEMA if f"EXISTS {table} " in s]
+            if not m or len(mine) != 1 or " ".join(m.group(1).split()) != " ".join(mine[0].split()):
+                errors += fail(f"backup_private's {table} schema is not saved.js's: a restore "
+                               f"into a fresh database would make a different table")
+        rc, out = w.run()
+        night = w.dest / "2026-12-14"
+        now = 1_500_000_000.0
+        rc2, out2 = w.run("--restore-kit", str(night), now=now)
+        kit = night / bp.RESTORE_DIR
+        if rc != 0 or rc2 != 0:
+            return errors + fail(f"the backup or its restore kit did not run: {(out + out2)[-300:]!r}")
+        if kit.stat().st_mode & 0o777 != 0o700 or any(
+                p.stat().st_mode & 0o777 != 0o600 for p in kit.iterdir()):
+            errors += fail("the restore kit's files are readable by others")
+        kv = json.loads((kit / bp.RESTORE_KV).read_text())
+        keys = {r["key"] for r in kv}
+        if "claimprop:acme:1:ab12cd34" in keys:
+            errors += fail("the restore kit kept a record that had expired; wrangler would refuse "
+                           "the whole bulk write")
+        if keys != {k for k in w.kv if k.split(":", 1)[0] in bp.KV_PREFIXES} - {"claimprop:acme:1:ab12cd34"}:
+            errors += fail(f"the restore kit holds {sorted(keys)}")
+        if any(set(r) - {"key", "value", "expiration", "metadata", "base64"} for r in kv) \
+                or not all(isinstance(r["value"], str) for r in kv) \
+                or not any(r.get("base64") is True for r in kv):
+            errors += fail("the restore kit's records are not in wrangler's bulk format")
+        if "wrangler kv bulk put --remote" not in out2 or "wrangler d1 execute" not in out2:
+            errors += fail(f"the restore kit does not say what to run: {out2.strip()[-200:]!r}")
+        rc3, out3 = w.run("--restore-kit", str(night), "--prefix", "sub", "--prefix", "em", now=now)
+        only = {r["key"].split(":")[0] for r in json.loads((kit / bp.RESTORE_KV).read_text())}
+        if rc3 != 0 or only != {"sub", "em"}:
+            errors += fail(f"--prefix sub --prefix em gave {sorted(only)}")
+        # D1 into an empty database
+        sql = (kit / bp.RESTORE_D1).read_text()
+        fresh = sqlite3.connect(":memory:")
+        fresh.executescript(sql)
+        got = sorted(fresh.execute("SELECT owner, id, item, saved_at, removed_at FROM saved_roles"))
+        if got != sorted(w.rows):
+            errors += fail(f"restored into an empty database, {len(got)} of {len(w.rows)} saved "
+                           f"roles came back as they were")
+        v = dict(fresh.execute("SELECT owner, v FROM saved_owners"))
+        if v != {o: n + 1 for o, n, _, _ in w.owners}:
+            errors += fail(f"restored owners' versions are {v}: each moves on by one")
+        # D1 into a database that has moved on
+        live = sqlite3.connect(":memory:")
+        for s in bp.D1_SCHEMA:
+            live.execute(s)
+        newer = (w.rows[0][0], w.rows[0][1], "NEWER", "2026-12-20T00:00:00Z", None)
+        live.execute("INSERT INTO saved_roles VALUES (?, ?, ?, ?, ?)", newer)
+        live.execute("INSERT INTO saved_owners VALUES (?, 40, '2026-12-20', 1)", (w.rows[0][0],))
+        live.executescript(sql)
+        row = live.execute("SELECT owner, id, item, saved_at, removed_at FROM saved_roles "
+                           "WHERE owner = ? AND id = ?", newer[:2]).fetchone()
+        if row != newer:
+            errors += fail("a restore overwrote a saved role that was newer than the backup")
+        if live.execute("SELECT count(*) FROM saved_roles").fetchone()[0] != len(w.rows):
+            errors += fail("a restore did not put back the rows that were missing")
+        if live.execute("SELECT v FROM saved_owners WHERE owner = ?", (w.rows[0][0],)).fetchone()[0] != 41:
+            errors += fail("a restore did not move a live owner's version on by one")
+        if bp.sql_literal("it's") != "'it''s'" or bp.sql_literal(None) != "NULL" \
+                or bp.sql_literal(7) != "7":
+            errors += fail("sql_literal does not write SQLite literals")
+    finally:
+        w.close()
+    return errors
+
+
+def check_a_private_backup_cannot_be_committed() -> int:
+    """The second lock, for a copy somebody drags into a checkout by hand, and
+    the launchd job that runs the first.
+
+    .gitignore ignores the backup folder's name and every file name the
+    script writes, anywhere in the tree (backup_private's first lock is that
+    it refuses a folder inside any work tree). The plist template runs the
+    script itself, nightly, with arguments its parser accepts and the default
+    folder (no --dest), and logs under ~/Library/Logs.
+    """
+    import plistlib
+    import backup_private as bp
+    errors = 0
+    names = [bp.KV_FILE, bp.D1_FILE, bp.SUMMARY_FILE, bp.RESTORE_KV, bp.RESTORE_D1, bp.MARKER]
+    paths = [f"{where}{n}" for n in names
+             for where in ("", "data/", "scratch/sledjobs-private-backup/2026-12-14/",
+                           "copy/2026-12-14/restore/")]
+    paths += ["sledjobs-private-backup/2026-12-14/notes.txt", "x/sledjobs-private-backup/a"]
+    got = subprocess.run(["git", "check-ignore", "--no-index", "--stdin"], cwd=ROOT,
+                         input="\n".join(paths) + "\n", capture_output=True, text=True)
+    missed = sorted(set(paths) - set(got.stdout.split()))
+    if got.returncode not in (0, 1) or missed:
+        errors += fail(f".gitignore lets a private backup file be committed: {missed[:6]}")
+    tracked = subprocess.run(["git", "ls-files", "*.private.json", "*.private.sql",
+                              "*sledjobs-private-backup*"], cwd=ROOT,
+                             capture_output=True, text=True).stdout.split()
+    if tracked:
+        errors += fail(f"a private backup file is tracked: {tracked[:5]}")
+    plist = ROOT / "deploy" / "launchd" / "com.sledjobs.backup.plist"
+    if not plist.exists():
+        return errors + fail(f"{plist.relative_to(ROOT)} is missing: the nightly job's template")
+    home = "/owner-home"
+    doc = plistlib.loads(plist.read_text().replace("__HOME__", home)
+                         .replace("__PYTHON__", "/usr/bin/python3").encode())
+    args = doc.get("ProgramArguments") or []
+    if doc.get("Label") != plist.stem:
+        errors += fail(f"the backup plist's Label is {doc.get('Label')!r}, not {plist.stem}")
+    if len(args) < 2 or not args[1].endswith("/scripts/backup_private.py") \
+            or not args[1].startswith(home + "/"):
+        errors += fail(f"the backup plist does not run scripts/backup_private.py: {args}")
+    else:
+        try:
+            with contextlib.redirect_stderr(io.StringIO()):
+                a = bp.parser().parse_args(args[2:])
+            if a.check or a.save_token or a.restore_kit:
+                errors += fail(f"the nightly job runs a one-off mode: {args[2:]}")
+            # a fall accepted every night is a wipe nobody is told about
+            if a.accept_fall:
+                errors += fail("the nightly job accepts every fall (--accept-fall): that is "
+                               "the owner's word, given once, by hand")
+            # THE DEFAULT FOLDER, ALWAYS: it is the one the check above holds to the
+            # rules, and a --dest here could not be checked until the Mac runs it
+            # (in the job's own worktree, for one, which backup_private would refuse
+            # every night)
+            if a.dest:
+                errors += fail(f"the nightly job names its own folder ({a.dest}); it uses "
+                               f"the default, ~/Library/Application Support")
+        except SystemExit:
+            errors += fail(f"backup_private refuses the plist's arguments {args[2:]}")
+    if not doc.get("StartCalendarInterval"):
+        errors += fail("the backup plist has no StartCalendarInterval: it would never run")
+    for k in ("StandardOutPath", "StandardErrorPath"):
+        if not str(doc.get(k, "")).startswith(home + "/Library/Logs/"):
+            errors += fail(f"the backup plist's {k} is {doc.get(k)!r}, not under ~/Library/Logs")
+    return errors
+
+
+def check_the_private_backup_points_at_its_own_section() -> int:
+    """Every place that sends the owner to DEPLOY.md about the backup names
+    the backup's own section, and no other heading carries its number.
+
+    The backup's refusals, its WARNING, its restore kit, the plist and
+    CLAUDE.md all say "DEPLOY.md §<n>". launch-backup and launch-digests each
+    added a '## 3g.' on the same day (review, 2026-12-14), so after the merge
+    every one of them would have sent the owner to the morning digests while
+    he was setting up, or restoring, the backup. The backup is §3h.
+    """
+    errors = 0
+    heads = re.findall(r"(?m)^## (\w+)\. (.*)$", (ROOT / "DEPLOY.md").read_text())
+    mine = [n for n, title in heads if title.startswith("The private backup")]
+    if len(mine) != 1:
+        return fail(f"DEPLOY.md has {len(mine)} sections titled 'The private backup', not one")
+    sec = mine[0]
+    same = [title for n, title in heads if n == sec]
+    if len(same) != 1:
+        errors += fail(f"DEPLOY.md has {len(same)} sections numbered {sec} ({same}): the "
+                       f"backup's messages would send the owner to the wrong one")
+    claude = (ROOT / "CLAUDE.md").read_text()
+    block = re.search(r"(?ms)^## The private backup lives on the owner's Mac.*?(?=^## )", claude)
+    sources = {
+        "scripts/backup_private.py": ((ROOT / "scripts" / "backup_private.py").read_text(),
+                                      r"DEPLOY\.md\s+§(\w+)"),
+        "the backup plist": ((ROOT / "deploy" / "launchd" / "com.sledjobs.backup.plist").read_text(),
+                             r"DEPLOY\.md\s+section\s+(\w+)"),
+        "CLAUDE.md's backup section": (block.group(0) if block else "", r"DEPLOY\.md\s+§(\w+)"),
+    }
+    for where, (text, pat) in sources.items():
+        got = re.findall(pat, text)
+        if not got:
+            errors += fail(f"{where} no longer names a DEPLOY.md section for the backup; this "
+                           f"check would pass by finding nothing")
+        for n in sorted(set(got) - {sec}):
+            errors += fail(f"{where} sends the owner to DEPLOY.md §{n}; the private backup is §{sec}")
+    return errors
+
+
 def check_every_workflow_command_would_parse() -> int:
     """A scheduled job must not die on a flag that does not exist.
 
@@ -97938,6 +99133,12 @@ def main() -> int:
     errors += check_a_cap_stops_the_call_it_would_pay_for()
     errors += check_an_override_cannot_beat_a_working_rule()
     errors += check_the_key_never_reaches_the_repository()
+    errors += check_the_private_backup_writes_only_outside_the_repo()
+    errors += check_the_private_backup_keeps_n_nights()
+    errors += check_the_private_backup_never_prints_a_record()
+    errors += check_the_private_backup_restores_what_it_saved()
+    errors += check_a_private_backup_cannot_be_committed()
+    errors += check_the_private_backup_points_at_its_own_section()
     errors += check_every_workflow_command_would_parse()
     errors += check_both_asks_reach_the_door_with_an_answer_in_them()
     errors += check_a_proposal_is_about_the_company_it_was_asked_about()

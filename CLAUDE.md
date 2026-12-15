@@ -8162,6 +8162,120 @@ answer in place and carry their place elements in the vendor's own namespace
   pinned: the XML parser's text buffering, the redundant ENTITY handler beside
   the DOCTYPE refusal and its nesting bookkeeping change nothing a feed can show.
 
+## The private backup lives on the owner's Mac (owner, 2026-12-14)
+
+His answer: "Your Mac (nightly export, never in the public repo)".
+`scripts/backup_private.py` copies the ALERTS KV records under `KV_PREFIXES`
+(sub, em, claim, claimco, claimrel, claimprop) and the D1 tables `saved_roles`
+and `saved_owners` to `~/Library/Application Support/sledjobs-private-backup/
+<date>/` (folders 700, files 600, the last 14 nights). launchd runs it at
+03:30 (`deploy/launchd/com.sledjobs.backup.plist`, from its own worktree
+`~/govtech-dock-backup`, which the owner installs). Setup and RESTORE are in
+DEPLOY.md §3h.
+
+- **Never `~/Documents`.** iCloud's Desktop & Documents syncs it on his Mac
+  (the folder carries the file-provider attribute), and "Your Mac" means the
+  copy stays on it. A workflow brief asked for `~/Documents`; his answer rules
+  it out. `synced_folder` refuses iCloud Drive, `~/Library/CloudStorage` and
+  any folder macOS hands to a file provider.
+- **Never inside a git work tree**, this one or any other (`git_tree_above`: a
+  `.git` folder or a worktree's `.git` file anywhere above). `.gitignore`
+  ignores the folder's name, its marker file and `*.private.json` /
+  `*.private.sql` as the second lock, and every file it writes ends in one of
+  those.
+- **Read everything, then write.** A failed read exits 2 with no night written
+  and nothing pruned. Pruning removes only real date-named folders inside a
+  folder that carries its marker, never through a symlink.
+- **A fall is not a success, and never prunes the last night that held the
+  records** (review, 2026-12-14: pruning was unconditional, so fourteen
+  nights of an emptied namespace pushed out every good copy with exit 0 and
+  one warning).
+- **A fall is judged by KEY IDENTITY, never by counts** (second review,
+  2026-12-14: by counts, 21 new sign-ups after a wipe of 42 released the pin
+  and pruned the last copy of the 42 with exit 0; a wipe in two steps kept
+  the half-empty night; a prefix under 10 was never checked). Each watched
+  set (`FALL_WATCH` KV prefixes sub, em, claim, claimco; each D1 table by
+  its primary key) is read from the night's own files (`night_keys`).
+  Tonight fell when it lacks at least max(3, a quarter) of the keys the
+  reference night held (`FALL_RULE`; saved_roles max(10, half),
+  `FALL_RULES`). The night before the fall is PINNED (`summary.pinned`, a
+  list, and every later night names it, so `references()` follows the pin
+  back to where the loss started): kept past `--keep`, exit 4 and a WARNING
+  every night, until a night holds `HOLD_AGAIN` (three quarters) of the
+  pinned night's OWN keys in every set (new keys never count) or the owner
+  runs `--accept-fall`, by hand and never in the plist. A loss spread over
+  many nights, each below the thresholds, is the accepted residual
+  (DEPLOY.md §3h says so).
+- **While a night is pinned, the newest night is measured too** (third
+  review, 2026-12-14: against the pin alone, a second wipe of the people
+  who signed up after the first was no fall, and once the owner restored the
+  pinned night the pin let go and their last copy aged out). `references()`
+  gives the pinned nights and the newest night before tonight; `judge()`
+  counts each by its own keys, those no older one of them holds. A fall
+  against the newest night (max(10, half) of a set, `SINCE_FALL_RULE`;
+  fourth review, 2026-12-14: by (3, a quarter), 3 of 4 sign-ups since the
+  fall unsubscribing pinned their night for good) pins it beside the first;
+  a second wipe of fewer than 10 is the accepted residual. The WARNING names
+  each pinned night and what it holds that tonight lacks. Every night older
+  than the last one still short stays pinned, held again or not, since a
+  later night's own keys are counted apart from its: let the earlier go and
+  the later one's count takes in what tonight holds again (100 kept, 30
+  wiped, 20 new wiped, the 100 restored: the 20-night would hold 70 of 90
+  and go). Restoring from two nights: KV oldest first, D1 newest first
+  (DEPLOY.md §3h, RESTORE).
+- **A record that expires is never watched.** Claim proposals and release
+  tombstones expire by design, and so does any record that carries an
+  expiration (`lasting`; third review, 2026-12-14): an unconfirmed
+  subscription and its `em:` key lapse after a week, an unconfirmed claim
+  after 30 days, so watching them made every lapse a fall whose pin never
+  let go. Confirming rewrites them with no expiration, and from that night
+  they are watched.
+- **A second run on the same day is measured against the copy it would
+  replace** (second review, 2026-12-14: an emptied re-run after a wipe
+  replaced tonight's folder unseen, and it could be the only night that held
+  the records). By the same rule; if it is a fall, that copy stays whole,
+  nothing is written or pruned, and it exits 4 with a WARNING each time;
+  the next night is then a fall against it as usual. `--accept-fall`
+  replaces it and marks it accepted.
+- **Counts only in the log.** It never prints a key (a `sub:` key IS the
+  subscriber's credential), a value, a row, an exception's text (requests
+  puts the URL in it, and a value's URL holds the key), or Cloudflare's own
+  words. Failures are reported by status and numeric code only.
+- **A read-only token** at `~/.config/sledjobs/cf_backup_token`, refused if
+  anyone but the owner can read it, saved from the clipboard by
+  `--save-token` (llm.py's reason). The ids in `~/.config/sledjobs/
+  cf_backup.json` are not secret, but they stay out of the repo like the
+  `CF_*` repository secrets.
+- **A new durable KV prefix must be added to `KV_PREFIXES`.** Every other
+  prefix is counted in the log as "left out" and not copied. Rate counters and
+  caps are left out on purpose. So are `beta:codes` and `betaredeem:` (the
+  beta consent records), because his answer named subscribers, claims and
+  saved roles: adding them is his call.
+- **Restore is wrangler, signed in as the owner.** `--restore-kit` writes
+  wrangler's bulk file (keys whose expiry has passed are dropped) and SQL that
+  only fills in missing rows (ON CONFLICT DO NOTHING, each owner's version
+  moved on). The D1 schema it writes is copied from saved.js, and the check
+  holds the two copies equal.
+- Checks: `check_the_private_backup_writes_only_outside_the_repo`,
+  `check_the_private_backup_keeps_n_nights`,
+  `check_the_private_backup_never_prints_a_record`,
+  `check_the_private_backup_restores_what_it_saved`,
+  `check_a_private_backup_cannot_be_committed` and
+  `check_the_private_backup_points_at_its_own_section`. They run over a stubbed
+  Cloudflare (KV a dict, D1 a real SQLite). Deliberate breakages on
+  2026-12-14: 40 against the script, 39 caught (the survivor opens a file 644
+  and then chmods it 600, which is the same file); 10 against `.gitignore` and
+  the plist, all caught once the plist was held to the default folder.
+- **The backup is DEPLOY.md §3h, not §3g** (review, 2026-12-14): the morning
+  digests' branch added its own '## 3g.' the same day, so every "DEPLOY.md §"
+  the script, the plist and this section print would have sent the owner to
+  the digests. `check_the_private_backup_points_at_its_own_section` holds
+  every one of them to the heading titled "The private backup", and fails
+  when another heading carries its number.
+- **Not yet run against the real API:** this Mac had no Cloudflare token when
+  it was built. Whether a token with D1 Read alone may call D1's query endpoint
+  is open (DEPLOY.md §3h, "If the D1 read is refused").
+
 ## Build order (owner, 2026-08-23)
 
 This repo comes first, and inside it: front end, back end, data, admin. The
