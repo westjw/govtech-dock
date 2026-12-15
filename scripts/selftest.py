@@ -16499,7 +16499,9 @@ def check_the_day_the_switch_is_turned_on_is_a_notice_not_an_alarm() -> int:
         nothing and asks GitHub nothing; without it the warning and the issue
         stand; an unsettled claim ("sent anyway", "sent nothing") is unchanged;
       - the wiring (actions: read, GH_TOKEN on the send step, morning_dry handed
-        to the alarm step), and DEPLOY.md §3g step 4 saying what the run shows."""
+        to the alarm step), and DEPLOY.md §3g step 4 saying what the run shows, and
+        when it still warns (GitHub unable to say, or that morning's run failed or
+        never ran, which is real), never "only if ... means nothing"."""
     import send_digests as sd
     errors = 0
     notice = "the switch was turned on after this morning's run; nothing is wrong"
@@ -16718,6 +16720,20 @@ def check_the_day_the_switch_is_turned_on_is_a_notice_not_an_alarm() -> int:
         errors += fail(f"DEPLOY.md §3g's switch step does not say what the run shows the day the switch is "
                        f"turned on after 09:00: one notice on the Send alert digests step, the same line "
                        f"in the summary ({notice!r}), no warning and no issue ({flip[:200]!r})")
+    # AND WHEN IT WARNS THAT DAY (review, 2026-12-14). It said the warnings came "only
+    # if" GitHub could not list the morning's runs and "means nothing, so close it";
+    # they come too when that morning's digest.yml run failed or never ran, and then
+    # the issue is real. Both warnings named, in the words their steps print.
+    warned = ("No morning run claimed", "no morning run sent the day's alert digests")
+    if warned[1] not in str(alarm.get("run") or ""):
+        errors += fail(f"refresh.yml's stand-in alarm no longer says {warned[1]!r}, which DEPLOY.md §3g "
+                       f"step 4 quotes as its warning")
+    if re.search(r"\bonly if\b.*\bmeans nothing\b", flip, re.I) or \
+            not all(w_ in flip for w_ in (*warned, "failed or never ran", "real", "GitHub could not say")):
+        errors += fail(f"DEPLOY.md §3g's switch step does not say when the day the switch is turned on "
+                       f"still warns: both warnings ({warned}), GitHub unable to say (nothing; close the "
+                       f"issue) and that morning's run failed or never ran (the issue is real), and never "
+                       f"'only if ... means nothing' ({flip[-500:]!r})")
     return errors
 
 

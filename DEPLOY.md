@@ -520,11 +520,17 @@ sends as it always has and the morning job does a dry run.
    so in one notice, on its "Send alert digests" step, with the same line in
    the run's summary: this morning's digest.yml run was a dry run because
    `MORNING_DIGESTS` was not yet 1 when it ran, and "the switch was turned on
-   after this morning's run; nothing is wrong". No warning, and no issue. Only
-   if GitHub could not list that morning's runs does the run show the
-   warnings instead ("No morning run claimed ...", "GitHub could not say
-   whether this morning's runs were dry runs") and open the issue "The alert
-   digests need a look"; that day it means nothing, so close it.
+   after this morning's run; nothing is wrong". No warning, and no issue. If
+   the run shows two warnings instead, one on "Send alert digests" ("No
+   morning run claimed ...") and one on the step after it ("no morning run
+   sent the day's alert digests, so the nightly did ..."), and opens the
+   issue "The alert digests need a look", open that morning's run under
+   Actions → **morning-digests**. If it failed or never ran, the issue is
+   real: from tomorrow that job sends, so find out why (its log, or the
+   Worker: `deploy/digest-cron/README.md`). If it succeeded, GitHub
+   could not list it to the nightly (the first warning then ends "GitHub
+   could not say whether this morning's runs were dry runs"); that day it
+   means nothing, so close the issue.
 
 **To hand it back to the nightly:** delete the variable, or set it to
 anything but `1`. Do it in the evening, after that day's nightly has run, or
