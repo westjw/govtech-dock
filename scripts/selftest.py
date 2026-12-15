@@ -16578,6 +16578,141 @@ def check_each_role_is_mailed_once_across_the_morning_move() -> int:
     return errors
 
 
+def check_the_morning_clock_keeps_eastern_time() -> int:
+    """The Worker that wakes the morning digests asks GitHub at 06:30 New York
+    time on weekdays, winter and summer, and at no other time.
+
+    deploy/digest-cron runs two UTC Cron Triggers (10:30 and 11:30) and keeps
+    the one that is the 6 o'clock hour in New York, by the US daylight-time
+    rule it computes itself (clock.js). scripts/digest_clock_harness.mjs runs
+    the real modules; this compares the clock with Python's America/New_York
+    for every half hour of 2026-2032 (every daylight-time change in seven
+    years, both directions), holds the two cron lines to exactly one 06:30
+    a weekday and none at a weekend, and judges what GitHub is asked: nothing
+    without the token, one POST to digest.yml's dispatch on main, a retry on
+    5xx, 429 or no answer, none on a refusal, and never the token in a log.
+    """
+    errors = 0
+    try:
+        from zoneinfo import ZoneInfo
+        ny = ZoneInfo("America/New_York")
+    except Exception as exc:                                   # noqa: BLE001
+        return fail(f"Python has no America/New_York here ({exc}), so the morning clock "
+                    f"was NOT PROVEN")
+    folder = ROOT / "deploy" / "digest-cron"
+    toml = (folder / "wrangler.toml").read_text() if (folder / "wrangler.toml").exists() else ""
+    m = re.search(r"^crons\s*=\s*\[([^\]]*)\]", toml, re.M)
+    crons = re.findall(r'"([^"]+)"', m.group(1)) if m else []
+    if crons != ["30 10 * * mon-fri", "30 11 * * mon-fri"]:
+        errors += fail(f"deploy/digest-cron/wrangler.toml's crons are {crons}: 10:30 and 11:30 "
+                       f"UTC on weekdays, 06:30 EDT and 06:30 EST")
+    if not re.search(r'^main\s*=\s*"worker\.js"', toml, re.M) or \
+            not re.search(r"^workers_dev\s*=\s*false", toml, re.M):
+        errors += fail("wrangler.toml must run worker.js and give the Worker no address "
+                       "(workers_dev = false): it answers no request")
+    if not shutil.which("node"):
+        return errors + fail("node is not installed here, so the morning clock was NOT PROVEN: "
+                             "this check runs scripts/digest_clock_harness.mjs")
+    try:
+        r = subprocess.run(["node", str(ROOT / "scripts" / "digest_clock_harness.mjs")],
+                           capture_output=True, text=True, timeout=120, cwd=str(ROOT))
+        got = json.loads(r.stdout.strip().splitlines()[-1])
+    except (subprocess.SubprocessError, ValueError, IndexError) as exc:
+        return errors + fail(f"digest_clock_harness.mjs did not finish ({exc}), so the morning "
+                             f"clock was NOT PROVEN")
+    # ---- New York's clock, every half hour ---------------------------------------
+    js_et, fires = got["eastern"].split(";"), got["fires"]
+    start = dt.datetime.fromtimestamp(got["start"] / 1000, dt.timezone.utc)
+    step = dt.timedelta(milliseconds=got["step"])
+    if len(js_et) != len(fires) or len(js_et) < 7 * 365 * 48:
+        errors += fail(f"the harness read {len(js_et)} instants, not seven years of half hours")
+    wrong, fired_wrong, per_day = [], [], collections.Counter()
+    for i, (have, bit) in enumerate(zip(js_et, fires)):
+        at = start + i * step
+        local = at.astimezone(ny)
+        want = local.strftime("%Y%m%d%H%M") + str((local.weekday() + 1) % 7)
+        if have != want and len(wrong) < 5:
+            wrong.append(f"{at:%Y-%m-%d %H:%M}Z: clock.js {have}, tz {want}")
+        due = local.hour == 6 and local.weekday() < 5
+        if (bit == "1") != due and len(fired_wrong) < 5:
+            fired_wrong.append(f"{at:%Y-%m-%d %H:%M}Z")
+        if bit == "1" and at.minute == 30:
+            per_day[local.date()] += 1
+    if wrong:
+        errors += fail(f"clock.js disagrees with America/New_York: {wrong}")
+    if fired_wrong:
+        errors += fail(f"isSendTime is wrong at {fired_wrong}: the 6 o'clock hour in New York, "
+                       f"Monday to Friday, and no other")
+    # the two cron lines, as Cloudflare will fire them, every day of the seven years
+    d0 = start.date()
+    for n in range(7 * 365):
+        day = d0 + dt.timedelta(days=n)
+        slots = [dt.datetime(day.year, day.month, day.day, h, 30, tzinfo=dt.timezone.utc)
+                 for h in (10, 11)]
+        if day.weekday() >= 5:
+            continue                         # the cron lines say mon-fri
+        hits = [s for s in slots if s.astimezone(ny).hour == 6]
+        if len(hits) != 1 or hits[0].astimezone(ny).strftime("%H:%M") != "06:30":
+            errors += fail(f"{day}: the 10:30 and 11:30 UTC triggers give {len(hits)} sends "
+                           f"at 06:xx New York time, where exactly one at 06:30 is due")
+            break
+        miss = slots[1] if hits[0] == slots[0] else slots[0]
+        if fires[int((hits[0] - start) / step)] != "1":
+            errors += fail(f"{day}: isSendTime refuses the trigger that is 06:30 in New York")
+            break
+        if fires[int((miss - start) / step)] == "1":
+            errors += fail(f"{day}: both UTC triggers would ask GitHub, two runs a morning")
+            break
+    # ---- what GitHub is asked ------------------------------------------------------
+    want_url = (f"https://api.github.com/repos/{got.get('repo')}/actions/workflows/"
+                f"{got.get('workflow')}/dispatches")
+    submit = (ROOT / "functions" / "api" / "submit.js").read_text()
+    m = re.search(r'const REPO = "([^"]+)"', submit)
+    if not m or got.get("repo") != m.group(1):
+        errors += fail(f"the Worker asks repository {got.get('repo')!r}, not this one "
+                       f"({m.group(1) if m else '?'}, functions/api/submit.js)")
+    if got.get("workflow") != "digest.yml" or not (ROOT / ".github" / "workflows" / "digest.yml").exists():
+        errors += fail(f"the Worker runs workflow {got.get('workflow')!r}; digest.yml is the "
+                       f"morning digests")
+    for name in ("no_token", "empty_token"):
+        if got[name]["calls"] or (got[name]["result"] or {}).get("sent") is not False or got[name]["threw"]:
+            errors += fail(f"with {name.replace('_', ' ')} the Worker asked GitHub "
+                           f"{len(got[name]['calls'])} time(s): it is off until the owner sets it")
+    ok = got["ok"]
+    if len(ok["calls"]) != 1 or ok["threw"]:
+        errors += fail(f"one dispatch was {len(ok['calls'])} request(s): {ok['threw']}")
+    else:
+        c = ok["calls"][0]
+        h = c["headers"]
+        if c["url"] != want_url or c["method"] != "POST" or json.loads(c["body"] or "{}") != {"ref": "main"}:
+            errors += fail(f"the Worker asks {c['method']} {c['url']} with {c['body']}: a POST "
+                           f"to {want_url} with {{\"ref\": \"main\"}} and nothing else")
+        if h.get("authorization") != "Bearer selftest-not-a-token" or not h.get("user-agent") \
+                or h.get("accept") != "application/vnd.github+json":
+            errors += fail(f"the dispatch's headers are wrong (GitHub refuses a request with "
+                           f"no User-Agent): {sorted(h)}")
+    for name, calls, sent in (("busy_then_ok", 3, True), ("rate_then_ok", 2, True),
+                              ("refused", 1, False), ("not_found", 1, False),
+                              ("down", 3, False), ("no_answer", 3, False)):
+        g = got[name]
+        if len(g["calls"]) != calls or bool((g["result"] or {}).get("sent")) != sent or \
+                (not sent and not g["threw"]):
+            errors += fail(f"{name.replace('_', ' ')}: {len(g['calls'])} request(s), "
+                           f"result {g['result']}, threw {g['threw']!r}; {calls} and "
+                           f"{'sent' if sent else 'a failure the Cron event shows'} are due")
+    sch = got["scheduled"]
+    due = {"winter_monday_1130": 1, "summer_monday_1030": 1}
+    for name, v in sch.items():
+        want = due.get(name, 0)
+        if v["calls"] != want or v["threw"]:
+            errors += fail(f"the Worker's scheduled run at {name.replace('_', ' ')} asked GitHub "
+                           f"{v['calls']} time(s) (threw {v['threw']!r}); {want} is due")
+    if any("selftest-not-a-token" in line for line in got["logged"]) or \
+            any("selftest-not-a-token" in str(got[n]["threw"]) for n in ("refused", "down")):
+        errors += fail("the GitHub token reached the Worker's log")
+    return errors
+
+
 def check_a_site_that_names_somebody_else_is_read_correctly() -> int:
     """The identity sweep names the right company, or says it cannot.
 
@@ -94239,6 +94374,7 @@ def main() -> int:
     errors += check_the_digest_switch_has_one_sender()
     errors += check_a_digest_day_is_claimed_once()
     errors += check_each_role_is_mailed_once_across_the_morning_move()
+    errors += check_the_morning_clock_keeps_eastern_time()
     errors += check_an_alert_signup_keeps_its_promises()
     errors += check_saved_roles_follow_the_sign_in()
     errors += check_saved_roles_reach_only_the_hunter_origin()
