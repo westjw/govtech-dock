@@ -19,7 +19,7 @@
  * built by build_site.py from the same board.json the page reads, so the two
  * can never disagree about what a role is called.
  */
-import { SITE, NAME, WHAT, OLD_DOMAIN } from "./_brand.js";
+import { SITE, DOMAIN, NAME, WHAT, OLD_DOMAIN } from "./_brand.js";
 import { gate } from "./_gate.js";
 import { secure, pageLike } from "./_csp.js";
 import { themed } from "./_signin_page.js";
@@ -520,11 +520,19 @@ async function serve(context) {
  * unsubscribe POST stays a POST. The target is always SITE, never the old
  * name, so nothing loops, and the Location is absolute, so no spelling of
  * the path can move it to another host. no-store, so no browser keeps the
- * redirect past the day the federal board takes the name. */
-const OLD_HOSTS = new Set([OLD_DOMAIN, `www.${OLD_DOMAIN}`]);
+ * redirect past the day the federal board takes the name.
+ *
+ * www.sledjobs.com TOO (2026-12-14, the launch review): it is a Pages custom
+ * domain on this project, so it served the whole site under a second name:
+ * a page there never sees the apex's host-only sign-in cookie (the sign-in
+ * pages already send a person to SITE), and once the boards open a search
+ * engine would find every page twice. It
+ * gets the same answer, to the apex SITE, which is not in this set, so
+ * nothing loops. */
+const MOVED_HOSTS = new Set([OLD_DOMAIN, `www.${OLD_DOMAIN}`, `www.${DOMAIN}`]);
 export function movedHost(request) {
   const url = new URL(request.url);
-  if (!OLD_HOSTS.has(url.hostname)) return null;
+  if (!MOVED_HOSTS.has(url.hostname)) return null;
   const reading = request.method === "GET" || request.method === "HEAD";
   return new Response(null, { status: reading ? 301 : 308, headers: {
     "location": SITE + url.pathname + url.search, "cache-control": "no-store" } });
@@ -594,7 +602,7 @@ export function counted(res, request, env) {
  * throw there is still the platform's to answer, and no header is added. */
 export async function onRequest(context) {
   const { request } = context;
-  // the old name first: nothing is served there, so nothing below runs
+  // the old name (and www) first: nothing is served there, so nothing below runs
   const moved = movedHost(request);
   if (moved) return moved;
   if (!readsSaved(request)) return unlisted(counted(await serve(context), request, context.env), request);

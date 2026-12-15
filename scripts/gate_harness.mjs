@@ -15,7 +15,7 @@ import { generateKeyPairSync, createSign } from "node:crypto";
 const { onRequest } = await import(new URL("../functions/_middleware.js", import.meta.url));
 const { GATED, BOARDS_OPEN } = await import(new URL("../functions/_gate.js", import.meta.url));
 const login = await import(new URL("../functions/admin/api/login.js", import.meta.url));
-const { OLD_DOMAIN } = await import(new URL("../functions/_brand.js", import.meta.url));
+const { OLD_DOMAIN, DOMAIN } = await import(new URL("../functions/_brand.js", import.meta.url));
 
 const TEAM = "solesource-c6g-pages.cloudflareaccess.com";
 const AUD = "80b769d2980cc241d0df575dd9fc1f67d68c6e23eb2e3065396e6ecac95cead9";
@@ -111,6 +111,16 @@ out.moved = {
   trick:  await ask("//x.example/y", { host: OLD_DOMAIN }),
   back:   await ask("/%5Cx.example", { host: OLD_DOMAIN }),
   near:   await ask("/", { host: `x${OLD_DOMAIN}` }),
+  // www.sledjobs.com the same way, to the apex (2026-12-14)
+  site_www:      await ask("/c/verkada?x=1&y=%20z", { host: `www.${DOMAIN}` }),
+  site_www_home: await ask("/", { host: `www.${DOMAIN}` }),
+  site_www_head: await ask("/?tab=jobs", { host: `www.${DOMAIN}`, method: "HEAD" }),
+  site_www_post: await ask(`/api/alerts?t=${T43_}`, { host: `www.${DOMAIN}`, method: "POST",
+                           ctype: "application/x-www-form-urlencoded", body: "List-Unsubscribe=One-Click" }),
+  site_www_put:  await ask("/api/saved", { host: `www.${DOMAIN}`, method: "PUT", ctype: "application/json", body: "{}" }),
+  site_www_trick: await ask("//x.example/y", { host: `www.${DOMAIN}` }),
+  site_apex:     await ask("/c/verkada?x=1", { host: DOMAIN, cookie: mint({}) }),
+  site_sub:      await ask("/", { host: `hunter.${DOMAIN}` }),
 };
 out.unlisted = {
   alias:   await ask("/", { host: ALIAS }),
@@ -358,7 +368,8 @@ if (process.env.CSP_MANIFEST) {
   const C = { mode: csp.CSP_MODE, pages: {} };
   for (const p of JSON.parse(process.env.CSP_PATHS || "[]")) C.pages[p] = await askHtml(p);
   C.home_twice = [await askHtml("/"), await askHtml("/")].map((r) => r.report || r.enforce);
-  C.www = await askHtml("/", { host: "www.sledjobs.com" });
+  // another host the site answers on (www now redirects): the challenge path follows it
+  C.other_host = await askHtml("/", { host: "solesource-c6g.pages.dev" });
   C.alias = await askHtml("/c/verkada", { host: "solesource-c6g.pages.dev" });
   C.holding = await askHtml("/?tab=jobs", { signed: false });
   C.landing = await askHtml("/", { signed: false });

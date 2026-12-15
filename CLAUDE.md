@@ -152,7 +152,10 @@ and the eight-colour palette. Nothing may hardcode any of them.
   `functions/_middleware.js` sends every request on `solesourcejobs.com` and
   its www to the same path and query on `SITE`, before the gate: 301 for a
   read, 308 for anything else (a one-click unsubscribe POST stays a POST),
-  `no-store` so no browser keeps it past the handover. The name is
+  `no-store` so no browser keeps it past the handover. `www.sledjobs.com`
+  gets the same answer since the same day's launch review (`MOVED_HOSTS`):
+  one address, so one host-only sign-in cookie and one page to index; the
+  apex is never in the set, so nothing loops. The name is
   brand.json `old_domain`, restated as `_brand.js` `OLD_DOMAIN`. The
   `*.pages.dev` alias and its previews are served, never indexed
   (`unlisted()`, `X-Robots-Tag: noindex`); a redirect there would have sent

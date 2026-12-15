@@ -89,7 +89,12 @@ and pushed. Nothing here still sends from solesourcejobs.com.
 **Since 2026-12-14 the old name serves nothing** (owner: "Redirect it to
 sledjobs.com and lock its mail records now"): the code sends every request
 on it to the same address on sledjobs.com, and its mail records are yours
-to lock (§2b).
+to lock (§2b). **`www.sledjobs.com` is redirected the same way** (301 for a
+read, 308 for anything else, same path and query, to `https://sledjobs.com`;
+`movedHost()` in `functions/_middleware.js`): leave it attached as a custom
+domain, so the redirect has somewhere to run. Check:
+`curl -sI https://www.sledjobs.com/c/axon | grep -i '^location'` shows
+`https://sledjobs.com/c/axon`.
 
 **Later, when the federal board takes solesourcejobs.com**, remove it from
 this Pages project's custom domains first, and take the §2b mail lock off.

@@ -4177,6 +4177,27 @@ def check_the_site_is_signed_in_only_until_launch(out: dict | None = None) -> in
             errors += fail(f"{_brand.OLD_DOMAIN} ({k}) sends a visitor off the site: {c['location']!r}")
     if (moved.get("near") or {}).get("status") != 200 or (moved.get("near") or {}).get("location"):
         errors += fail(f"a host that merely ends in {_brand.OLD_DOMAIN} was redirected as if it were it")
+    # www.sledjobs.com THE SAME WAY (2026-12-14): one address for the site, so
+    # one sign-in cookie and one page to index; to the apex, which is never
+    # redirected (no loop), and no other subdomain is touched
+    www = f"www.{_brand.DOMAIN}"
+    for k, code, where in (("site_www", 301, "/c/verkada?x=1&y=%20z"), ("site_www_home", 301, "/"),
+                           ("site_www_head", 301, "/?tab=jobs"), ("site_www_post", 308, f"/api/alerts?t={t43}"),
+                           ("site_www_put", 308, "/api/saved"), ("site_www_trick", 301, "//x.example/y")):
+        c = moved.get(k) or {}
+        if (c.get("status") != code or c.get("reached") or c.get("location") != site + where
+                or "no-store" not in c.get("cache", "")):
+            errors += fail(f"{www} ({k}) did not send {where!r} to the site with a {code}, uncached: "
+                           f"{c.get('status')} {c.get('location')!r} {c.get('cache')!r}")
+        elif up.urlsplit(c["location"]).netloc != _brand.DOMAIN:
+            errors += fail(f"{www} ({k}) sends a visitor somewhere but the apex: {c['location']!r}")
+    for k in ("site_apex", "site_sub"):
+        c = moved.get(k) or {}
+        if c.get("status") in (301, 308) or c.get("location"):
+            errors += fail(f"the site's own address or another subdomain ({k}) was redirected as if it were "
+                           f"{www}: {c.get('status')} {c.get('location')!r}")
+    if not (moved.get("site_apex") or {}).get("reached"):
+        errors += fail(f"the site's own address no longer serves the site: {moved.get('site_apex')}")
     # THE pages.dev ALIAS AND ITS PREVIEWS ARE NEVER INDEXED, refused or
     # served; the site's own address is (a redirect would have sent every
     # preview to production, so noindex it is)
@@ -16846,7 +16867,8 @@ def check_every_page_carries_a_policy_built_from_itself() -> int:
         nb = re.search(r"'nonce-([^']+)'", b or "")
         if not (na and nb) or na.group(1) == nb.group(1) or len(na.group(1)) < 22:
             errors += fail("the nonce is missing, short, or the same on two responses")
-        if "https://www.sledjobs.com/cdn-cgi/challenge-platform/" not in (C["www"].get(hdr) or ""):
+        if "https://solesource-c6g.pages.dev/cdn-cgi/challenge-platform/" not in \
+                ((C.get("other_host") or {}).get(hdr) or ""):
             errors += fail("the challenge path does not follow the host the page was asked on")
         hold = C.get("holding") or {}
         land = C.get("landing") or {}
