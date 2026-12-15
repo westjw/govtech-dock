@@ -263,7 +263,8 @@ async function startClaim(body, env, request) {
       `<p style="margin:0 0 14px">Somebody asked to claim <strong>${co.name}</strong>
        on ${NAME} using this address. If that was you, confirm below.</p>
        <p style="margin:0 0 18px">Claiming lets you send corrections to the page and
-       post your open roles. Every change is reviewed by a person before it appears,
+       link roles from your own careers site. Posting jobs is coming soon.
+       Every change is reviewed by a person before it appears,
        and you can hand the claim back at any time.</p>
        ${button(link, "Confirm the claim")}
        <p style="margin:18px 0 0;font-size:13px;color:#556F82">If this was not you,

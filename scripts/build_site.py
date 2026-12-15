@@ -2394,9 +2394,10 @@ def company_page_html(o: dict, mine: list, board: dict, brand: dict,
     else:
         rail += ('<section class="coclaim">'
                  f'<h3>Work at {esc(o["name"])}?</h3>'
-                 '<p>Claim this page and you can correct what it says, post your '
-                 'open roles, and tell us if we have filed you in the wrong place. '
-                 'It takes an email at your own domain, and no password.</p>'
+                 '<p>Claim this page now and you can correct what it says, link '
+                 'roles from your own careers site, and tell us if we have filed '
+                 'you in the wrong place. It takes an email at your own domain, '
+                 'and no password. Posting jobs is coming soon.</p>'
                  f'<a class="cobtn" href="{esc(claim_href(o["id"]))}">'
                  'Claim this page</a></section>')
     # "Roles read from unknown nightly" is what the app prints for a readable

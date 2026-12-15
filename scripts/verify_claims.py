@@ -218,7 +218,7 @@ def welcome(row: dict) -> tuple[str, str, str]:
     text = (
         f"{row['name']} is verified on {brand.NAME}.\n\n"
         f"From now on {listed} go straight onto your page - no review, no "
-        f"waiting on us. Posting roles is free and stays free.\n\n"
+        f"waiting on us. Posting jobs is coming soon.\n\n"
         f"Three things stay ours, and they are worth saying out loud:\n"
         f"  - your competitors. Who a buyer shortlists you against is not "
         f"yours to edit, and a market map where vendors curate their own "
@@ -236,7 +236,7 @@ def welcome(row: dict) -> tuple[str, str, str]:
         We looked, and you are who you said you were.</p>
         <p style="margin:0 0 14px">From now on {listed} go straight onto your page
         &mdash; no review, no waiting on us.
-        Posting roles is free and stays free.</p>
+        Posting jobs is coming soon.</p>
         <p style="margin:0 0 8px">Three things stay ours, and they are worth saying
         out loud:</p>
         <ul style="margin:0 0 18px;padding-left:20px">
