@@ -486,10 +486,7 @@ BOILERPLATE = (
      r"|(?<![\w-])(?:subsidi[sz]ed|free|discounted|reduced|monthly|annual|reimbursed"
      r"|company-paid|employer-paid) (?:public )?(?:transit|transportation|bus|rail|metro"
      r"|commuter|parking|train)(?: and (?:parking|transit))? (?:pass(?:es)?|cards?)\b" + _COMMUTE +
-     # (a stipend in the plural too: "Administer stipends for public transit
-     # and parking for the Denver office" is the company's commute perk in
-     # any voice, sixth review)
-     r"|\b(?:reimburse\w*|subsidi[sz]ed|allowances?|stipends?) for (?:public |your )?"
+     r"|\b(?:reimburse\w*|subsidi[sz]ed|allowance|stipend) for (?:public |your )?"
      r"(?:transportation|transit|parking|commut\w*)\b(?!\s+(?:agenc|authorit|operator|district"
      r"|provider|system|rider|user|customer|employer)\w*)"
      # ... and a pass for the commute, named after the pass ("Discounted
@@ -902,8 +899,7 @@ def clauses(text: str) -> list[str]:
 # about its people or giving (_OWN_VOICE), and only there are the cuts of
 # BOILERPLATE_OWN_VOICE made. A clause in neither voice is cut as before.
 _PRODUCT_NOUNS = (r"software|platforms?|apps?|applications?|systems?|solutions?|tools?|products?"
-                  r"|portals?|suites?|engines?|marketplaces?|modules?|technolog(?:y|ies)"
-                  r"|(?-i:SaaS)")
+                  r"|portals?|suites?|engines?|marketplaces?|technolog(?:y|ies)|(?-i:SaaS)")
 # the people a product word may name ("Our software engineers", "Our
 # solutions architects", "Our product team")
 _PEOPLE = (r"engineers?|engineering|developers?|designers?|managers?|management|leaders?|leadership"
@@ -942,8 +938,7 @@ _OWN_OBJECT = re.compile(
     r"|\b(?:our|your|my)\s+(?!(?:[\w'&.-]+\s+){0,2}?(?:" + _PRODUCT_NOUNS + r")\b)"
     r"|\b(?:our|your|my)\s+(?:own|internal)\b"
     r"|\bthe\s+(?:[\w'&.-]+\s+){0,2}?(?:office|offices|headquarters|hq)\b"
-    r"|\b(?:the|our)\s+(?:annual|holiday|company|company-wide|employee|internal)\b"
-    r"|\b(?:interns|payroll|paychecks?)\b", re.I)
+    r"|\b(?:the|our)\s+(?:annual|holiday|company|company-wide|employee|internal)\b", re.I)
 _OWN_VOICE = re.compile(
     r"\b(?:employees|staff members|team members|teammates|interns|coworkers|colleagues"
     r"|our\s+(?:[\w-]+\s+){0,2}?(?:team|teams|people|employees|staff|crew|colleagues|benefits?"
