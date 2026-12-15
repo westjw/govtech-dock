@@ -8943,8 +8943,10 @@ key is added).
   search of the day's add-company issues, every page, counting only the
   ones the review may run on (a person's account, OWNER/MEMBER/COLLABORATOR,
   this issue left out and added as one), so strangers cannot use up the
-  form's day; a count it cannot read, or a day past the 1,000 results
-  search lists, is 9999. `sled_review.review(gate=...)` is the second fence:
+  form's day; a stranger's issue, and a review switched off, are decided
+  without a search, so strangers cannot spend the search's rate limit
+  either; a count it cannot read, or a day past the 1,000 results search
+  lists, is 9999. `sled_review.review(gate=...)` is the second fence:
   anything but `run` (an empty or unknown gate too) is held before a page
   is read. A company already on file is still answered first (3), whoever
   opened the issue: that reads nothing and asks nothing. If the form's

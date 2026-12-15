@@ -6080,7 +6080,10 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
         # with one count a page (gh applies the --jq itself), and the step's
         # own env is given as GitHub would fill it. Only an issue opened by
         # the site's form or a maintainer, by a person's account, under the
-        # day's cap and with the switch not turned off, may reach the model.
+        # day's cap and with the switch not turned off, may reach the model;
+        # a stranger's issue and a switched-off review are never searched for
+        # (today 0, no `gh` call), so a flood of strangers cannot spend the
+        # search's rate limit the form's issues count on.
         owner = {"AUTHOR_ASSOC": "OWNER", "AUTHOR_TYPE": "User"}
         for gh, env_extra, today, review in (
                 ("exit 1", owner, None, "cap"),
@@ -6093,23 +6096,23 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
                 ("echo 9999", owner, None, "cap"),
                 ("echo 0", {"AUTHOR_ASSOC": "COLLABORATOR", "AUTHOR_TYPE": "User"}, "1", "run"),
                 ("echo 0", {"AUTHOR_ASSOC": "MEMBER", "AUTHOR_TYPE": "User"}, "1", "run"),
-                ("echo 0", {"AUTHOR_ASSOC": "NONE", "AUTHOR_TYPE": "User"}, "1", "stranger"),
-                ("echo 0", {"AUTHOR_ASSOC": "CONTRIBUTOR", "AUTHOR_TYPE": "User"}, "1",
+                ("echo 0", {"AUTHOR_ASSOC": "NONE", "AUTHOR_TYPE": "User"}, "0", "stranger"),
+                ("echo 0", {"AUTHOR_ASSOC": "CONTRIBUTOR", "AUTHOR_TYPE": "User"}, "0",
                  "stranger"),
                 ("echo 0", {"AUTHOR_ASSOC": "FIRST_TIME_CONTRIBUTOR", "AUTHOR_TYPE": "User"},
-                 "1", "stranger"),
-                ("echo 0", {"AUTHOR_ASSOC": "OWNER", "AUTHOR_TYPE": "Bot"}, "1", "stranger"),
-                ("echo 0", {"AUTHOR_ASSOC": "COLLABORATOR", "AUTHOR_TYPE": "Bot"}, "1",
+                 "0", "stranger"),
+                ("echo 0", {"AUTHOR_ASSOC": "OWNER", "AUTHOR_TYPE": "Bot"}, "0", "stranger"),
+                ("echo 0", {"AUTHOR_ASSOC": "COLLABORATOR", "AUTHOR_TYPE": "Bot"}, "0",
                  "stranger"),
-                ("echo 0", {"AUTHOR_ASSOC": "", "AUTHOR_TYPE": ""}, "1", "stranger"),
-                ("exit 1", {"AUTHOR_ASSOC": "NONE", "AUTHOR_TYPE": "User"}, None, "stranger"),
-                ("echo 0", dict(owner, SWITCH="off"), "1", "off"),
-                ("echo 0", dict(owner, SWITCH="Off"), "1", "off"),
-                ("echo 0", dict(owner, SWITCH="no"), "1", "off"),
+                ("echo 0", {"AUTHOR_ASSOC": "", "AUTHOR_TYPE": ""}, "0", "stranger"),
+                ("exit 1", {"AUTHOR_ASSOC": "NONE", "AUTHOR_TYPE": "User"}, "0", "stranger"),
+                ("echo 0", dict(owner, SWITCH="off"), "0", "off"),
+                ("echo 0", dict(owner, SWITCH="Off"), "0", "off"),
+                ("echo 0", dict(owner, SWITCH="no"), "0", "off"),
                 ("echo 0", dict(owner, SWITCH="on"), "1", "run"),
                 ("echo 0", dict(owner, SWITCH=""), "1", "run"),
                 ("echo 0", {"AUTHOR_ASSOC": "NONE", "AUTHOR_TYPE": "User", "SWITCH": "off"},
-                 "1", "off")):
+                 "0", "off")):
             with tempfile.TemporaryDirectory() as td:
                 args_file = pathlib.Path(td) / "gh.args"
                 rc, got = shell(count, dict({"ISSUE": "42", "SWITCH": "",
@@ -6118,6 +6121,9 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
                                 gh='printf \'%s\\0\' "$@" > "$GH_ARGS"\n' + gh)
                 sent = args_file.read_bytes().decode().split("\0") if args_file.exists() else []
             n, said = got.get("today", ""), got.get("review", "")
+            if review in ("stranger", "off") and sent:
+                errors += fail(f"the gate searched GitHub for an issue it will not review "
+                               f"({review}, opened by {env_extra})")
             if rc or said != review or (n != today if today else
                                         not (n.isdigit() and int(n) > sr.MAX_PER_DAY)):
                 errors += fail(f"the gate, with `gh` answering {gh!r} for an issue opened by "

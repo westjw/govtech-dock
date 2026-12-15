@@ -93,39 +93,41 @@ jobs:
           #             and the maintainers', this one included), from
           #             GitHub's own search, every page of it, one count a
           #             page summed here. A stranger's issue is not counted,
-          #             so a flood of them cannot use up the form's day. This
-          #             issue is counted as one whether or not the search has
-          #             indexed it yet. If the count cannot be read, or the
-          #             day is past the 1,000 results search will list, it is
-          #             9999: no model is asked and the issue waits for a
-          #             person.
-          COUNTS=$(gh api --paginate -X GET search/issues \
-                -f q="repo:$GITHUB_REPOSITORY is:issue label:add-company created:>=$(date -u +%Y-%m-%d)" \
-                -f per_page=100 \
-                --jq "if .total_count > 1000 then 9999 else
-                        [.items[] | select(.number != $ISSUE and .user.type == \"User\"
-                          and (.author_association == \"OWNER\" or .author_association == \"MEMBER\"
-                               or .author_association == \"COLLABORATOR\"))] | length end" \
-                2>/dev/null) || COUNTS=""
-          if [ -n "$COUNTS" ] && ! printf '%s\n' "$COUNTS" | grep -qv '^[0-9][0-9]*$'; then
-            N=$(printf '%s\n' "$COUNTS" | awk '{ n += $1 } END { print n + 1 }')
-          else
-            N=9999
-          fi
+          #             and is never searched for, so a flood of them can
+          #             neither use up the form's day nor spend the search's
+          #             rate limit. This issue is counted as one whether or
+          #             not the search has indexed it yet. If the count
+          #             cannot be read, or the day is past the 1,000 results
+          #             search will list, it is 9999: no model is asked and
+          #             the issue waits for a person.
           case "$AUTHOR_ASSOC" in OWNER|MEMBER|COLLABORATOR) TRUSTED=1 ;; *) TRUSTED=0 ;; esac
           [ "$AUTHOR_TYPE" = "User" ] || TRUSTED=0
+          N=0
           if [ -n "$SWITCH" ] && [ "$SWITCH" != "on" ]; then
             REVIEW=off
           elif [ "$TRUSTED" != 1 ]; then
             REVIEW=stranger
-          elif [ "$N" -gt "$REVIEWS_PER_DAY" ]; then
-            REVIEW=cap
           else
-            REVIEW=run
+            COUNTS=$(gh api --paginate -X GET search/issues \
+                  -f q="repo:$GITHUB_REPOSITORY is:issue label:add-company created:>=$(date -u +%Y-%m-%d)" \
+                  -f per_page=100 \
+                  --jq "if .total_count > 1000 then 9999 else
+                          [.items[] | select(.number != $ISSUE and .user.type == \"User\"
+                            and (.author_association == \"OWNER\" or .author_association == \"MEMBER\"
+                                 or .author_association == \"COLLABORATOR\"))] | length end" \
+                  2>/dev/null) || COUNTS=""
+            if [ -n "$COUNTS" ] && ! printf '%s\n' "$COUNTS" | grep -qv '^[0-9][0-9]*$'; then
+              N=$(printf '%s\n' "$COUNTS" | awk '{ n += $1 } END { print n + 1 }')
+            else
+              N=9999
+            fi
+            if [ "$N" -gt "$REVIEWS_PER_DAY" ]; then REVIEW=cap; else REVIEW=run; fi
           fi
+          # today=0 when nothing was counted (off, or a stranger's issue):
+          # the review step holds those before it looks at the count
           echo "today=$N" >> "$GITHUB_OUTPUT"
           echo "review=$REVIEW" >> "$GITHUB_OUTPUT"
-          echo "gate: $REVIEW (opened by a $AUTHOR_TYPE, $AUTHOR_ASSOC; $N of $REVIEWS_PER_DAY today)"
+          echo "gate: $REVIEW (opened by a ${AUTHOR_TYPE:-?} account, ${AUTHOR_ASSOC:-?}; $N of $REVIEWS_PER_DAY today)"
 
       - name: Review the company, then propose the entry
         id: propose
