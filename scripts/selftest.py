@@ -15268,7 +15268,7 @@ def check_group_placer_believes_only_quotes_it_finds() -> int:
         got = pg.check_quote(quote, url, srcs)
         if got["ok"] != ok:
             errors += fail(f"place_groups' quote check got {what} wrong: {got}")
-    if f"at least {pg.QUOTE_MIN_WORDS} words" not in pg.system_prompt(pg.load_scheme()):
+    if f"one continuous run of at least {pg.QUOTE_MIN_WORDS} words" not in pg.system_prompt(pg.load_scheme()):
         errors += fail("the readers are not told an extra's quote needs at least three words")
     moved = pg.check_quote("Transit agencies ride on it", "https://a.example.org/", srcs)
     if not moved["ok"] or moved["u"] != "https://a.example.org/about" \
@@ -15614,7 +15614,7 @@ def check_group_placer_spends_only_what_it_may() -> int:
             pg.BATCH = 2
             run(out5, mode="run", max_usd=5)
             n0 = len(calls)
-            later = [dict(c, description=c["description"] + " It grew.") for c in w.cos] + \
+            later = [dict(c, buyer=c["buyer"] + ", and more since") for c in w.cos] + \
                 [dict(w.cos[3], id="fx-new", name="Newcomer")]
             pg.BATCH = 3
             said = []
