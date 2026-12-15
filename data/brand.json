@@ -8,6 +8,8 @@
   "_domain_comment": "sledjobs.com, bought 2026-09-02. solesourcejobs.com becomes a separate FEDERAL hiring board later, so this project must stop using it. Changing this string and the Pages custom domain is the whole move: alert links, digest footers, the confirmation email and the submission form all read it from here.",
   "domain": "sledjobs.com",
   "site": "https://sledjobs.com",
+  "_old_domain_comment": "The name the board used before 2026-09-02. It is still attached to the Pages project, so links in alerts already mailed resolve; since 2026-12-14 (owner: \"Redirect it to sledjobs.com and lock its mail records now\") functions/_middleware.js answers every request on it, and on its www, with a permanent redirect to the same path and query on site. It goes to a separate federal hiring board later: when it does, detach it from the Pages project and this redirect stops on its own. functions/_brand.js restates it as OLD_DOMAIN (selftest::check_brand).",
+  "old_domain": "solesourcejobs.com",
   "from_email": "alerts@sledjobs.com",
   "_public_assets_comment": "Where an EMAIL loads its images from while the site is signed-in only. Gmail and every other client fetch images with no sign-in, so a logo on sledjobs.com reaches the inbox as a broken box until launch. The repository is public and raw.githubusercontent.com serves its tracked files to anyone; scripts/digest.py and functions/_mail.js pick this base while functions/_gate.js says GATED, and sledjobs.com the day it does not.",
   "public_assets": "https://raw.githubusercontent.com/westjw/govtech-dock/main",

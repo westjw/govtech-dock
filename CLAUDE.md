@@ -147,6 +147,20 @@ and the eight-colour palette. Nothing may hardcode any of them.
   domains at this Pages project so those resolve, and expect them to break the
   day solesourcejobs.com moves. One confirmation email has ever been sent, so
   the blast radius is one address.
+- **Since 2026-12-14 the old name only redirects** (owner: "Redirect it to
+  sledjobs.com and lock its mail records now"). `movedHost()` in
+  `functions/_middleware.js` sends every request on `solesourcejobs.com` and
+  its www to the same path and query on `SITE`, before the gate: 301 for a
+  read, 308 for anything else (a one-click unsubscribe POST stays a POST),
+  `no-store` so no browser keeps it past the handover. `www.sledjobs.com`
+  gets the same answer since the same day's launch review (`MOVED_HOSTS`):
+  one address, so one host-only sign-in cookie and one page to index; the
+  apex is never in the set, so nothing loops. The name is
+  brand.json `old_domain`, restated as `_brand.js` `OLD_DOMAIN`. The
+  `*.pages.dev` alias and its previews are served, never indexed
+  (`unlisted()`, `X-Robots-Tag: noindex`); a redirect there would have sent
+  every preview deployment to production. Both held by
+  `check_the_site_is_signed_in_only_until_launch`.
 - **`functions/_brand.js` restates four values** (`SITE`, `DOMAIN`, `NAME`,
   `FROM`) because a Pages Function cannot read a repo file at runtime. That
   duplication is the thing that will rot, so `selftest.py::check_brand` fails
@@ -1297,7 +1311,29 @@ subscribe", and anyone may sign in, free (email and one-time code).
   policy (which lists only the owner and his admins again since 2026-11-13).
 - While the boards are signed-in, `sitemap.xml` lists `/` alone and
   `robots.txt` allows `/` and the art (`build_site.boards_signed_in` reads
-  `GATED` off `_gate.js`; `/?utm_` is allowed too, so a shared link unfurls).
+  `GATED` and `BOARDS_OPEN` off `_gate.js`; `/?utm_` is allowed too, so a
+  shared link unfurls).
+- **LAUNCH IS `BOARDS_OPEN = true`, option C** (owner, 2026-12-11: "Open the
+  job and company pages, keep the landing page as the front door"), committed
+  `false`; `GATED` stays `true` (`false` is option B, never picked). The
+  switch opens `_gate.js` `BOARD` (raw path, closed character set, GET/HEAD):
+  the board at any address but bare `/`, `/c/` `/e/` `/s/` pages, the feeds
+  and `.ics`, `board.json`, `detail/`, `company-names.json`, logos and share
+  cards. Bare `/` stays the landing page; `/api/*`, `/claim`, `/alerts`
+  without a token, `/beta`, `/landing`, `/admin`, `meta-*.json` and
+  `logos/review/` keep their sign-in. At build time the same line picks
+  `landing.html`'s `<!--boards-shut-->` / `<!--boards-open-->` copy
+  (`boards_version`), points the tickers at the pages themselves (`_door`),
+  and writes the open `robots.txt` (Disallow `SIGNED_IN_DOORS`) and full
+  sitemap. Guards: `check_launch_opens_the_boards_and_nothing_else` (the
+  gate harness on a switched copy, three positions) and
+  `check_the_build_follows_the_launch_switch`; the sign-in harness asks its
+  refusal cases at `/claim` once the switch is on. The sign-in check, the
+  policy-and-beacon half of the CSP check and `check_admin_has_one_spelling`
+  run their harness on a switched copy too, `BOARDS_OPEN` false and true
+  (`selftest._harness_with`, `_BOARDS_BOTH_WAYS`; review 2026-12-14: on the
+  real files alone the open side went unchecked until launch day).
+  DEPLOY.md §5 is the owner's order and rollback.
   `csp.py` has a `landing` kind with no script; the landing served at `/` gets
   the holding policy, which allows no script.
 - Guards: `check_the_front_page_is_whole_and_public` (shipped, no script, no
@@ -1412,8 +1448,9 @@ subscribe", and anyone may sign in, free (email and one-time code).
 data file and endpoint, on every hostname. It checks the same Access sign-in
 as the `/admin` door, and the verifier both doors share lives in
 `functions/_access.js`.
-- Launch is `GATED = false` in `_gate.js`, plus narrowing the Access
-  application back to `/admin` (DEPLOY.md §3).
+- Launch was to be `GATED = false` in `_gate.js`, plus narrowing the Access
+  application back to `/admin`. Since 2026-12-11 it is `BOARDS_OPEN = true`
+  (option C, above), and Access already covers `/admin` only (DEPLOY.md §5).
 - The one thing decided OUTSIDE the gate: the CORS answer for `GET /api/saved`
   (below, "Job Hunter may read the list") is put on whatever the chain answers,
   the gate's own refusal included, by the exported `onRequest` that wraps the
@@ -8389,6 +8426,17 @@ fires.
     page was enforced from the start. selftest refuses `GATED = false`
     while it only reports. Cloudflare's Web Analytics beacon runs on the
     nonce the edge copies onto it, not on a host entry.
+  - **Since 2026-12-14 the reading kinds name the beacon** (`csp.COUNTED`:
+    app, company, static, landing, none, holding): script-src
+    `https://static.cloudflareinsights.com`, connect-src
+    `https://cloudflareinsights.com`. Never alerts, claim, signin, admin,
+    beta or oidc (Job Hunter's sign-in hand-off, a kind of its own so the
+    catch-all `none` cannot count the page that carries a one-time code), so
+    the alerts page's "no tracking" holds. The beacon itself is
+    added by `counted()` in `functions/_middleware.js`, only with the
+    owner's `CF_BEACON_TOKEN` set and only where the page's own policy
+    names the host; unset, nothing changes. Automatic setup must be off
+    then, or a page counts twice.
   - **It never costs a page.** A missing, garbled or unreadable manifest
     sends the page untouched, keeping only the frame headers. Frame headers
     are on the token pages and, since this change, on `/admin` too, which

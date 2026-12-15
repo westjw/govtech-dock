@@ -7,7 +7,7 @@
  * and no-referrer, and names nothing about the board.
  */
 import { NAME } from "./_brand.js";
-import { G_MARK, GOOGLE } from "./_gate.js";
+import { G_MARK, GOOGLE, BOARDS_OPEN } from "./_gate.js";
 import { CARD_CSS, FORM_CSS, THEME_HTML, switchSlot, emailForm, esc, themeOf, themeSwitch } from "./_card.js";
 import { LINK_MINUTES, SESSION_DAYS, unseal, ours, PENDING } from "./_session.js";
 
@@ -145,9 +145,16 @@ export function signedOutPage(headers = []) {
   return respond(200, doc("Signed out", inner, false), headers);
 }
 
+/* What signing out costs follows the launch switch (_gate.js BOARDS_OPEN,
+ * 2026-12-14): while the boards are for members it is the boards; once they
+ * are open to read it is what a sign-in still adds. */
+export const SIGNOUT_LINE = BOARDS_OPEN
+  ? "The boards stay open to read. This device will need a new sign-in for your saved roles and job alerts."
+  : "This device will need a new sign-in to see the boards.";
+
 export function signoutPage() {
   const inner = `<h1>Sign out?</h1>
-<p>This device will need a new sign-in to see the boards.</p>
+<p>${esc(SIGNOUT_LINE)}</p>
 <div class="acts"><form method="post" action="/signin/out"><button class="btn" type="submit">Sign out</button></form>
 <a class="about" href="/">Stay signed in</a></div>`;
   return respond(200, doc("Sign out", inner, false));

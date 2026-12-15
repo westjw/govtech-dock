@@ -19,7 +19,7 @@
  * built by build_site.py from the same board.json the page reads, so the two
  * can never disagree about what a role is called.
  */
-import { SITE, NAME, WHAT } from "./_brand.js";
+import { SITE, DOMAIN, NAME, WHAT, OLD_DOMAIN } from "./_brand.js";
 import { gate } from "./_gate.js";
 import { secure, pageLike } from "./_csp.js";
 import { themed } from "./_signin_page.js";
@@ -507,6 +507,82 @@ async function serve(context) {
   return rw.transform(res);
 }
 
+/* THE OLD NAME SENDS EVERYONE TO THE NEW ONE (owner, 2026-12-14: "Redirect
+ * it to sledjobs.com and lock its mail records now"). solesourcejobs.com and
+ * its www are still attached to this Pages project, so they answered as the
+ * site under a name that is going to a separate federal board, the www's
+ * sign-in looped (DEPLOY.md §2b), and once the boards open they would serve
+ * the whole board. Every request on either goes to the same path and query
+ * on SITE, before the gate or anything else runs: a link in an alert mailed
+ * before the move (/alerts?t=...) still opens, now on the address whose
+ * sign-in cookie the site reads. 301 for a read; 308 for anything else,
+ * which keeps the method and the body, so a mail client's one-click
+ * unsubscribe POST stays a POST. The target is always SITE, never the old
+ * name, so nothing loops, and the Location is absolute, so no spelling of
+ * the path can move it to another host. no-store, so no browser keeps the
+ * redirect past the day the federal board takes the name.
+ *
+ * www.sledjobs.com TOO (2026-12-14, the launch review): it is a Pages custom
+ * domain on this project, so it served the whole site under a second name:
+ * a page there never sees the apex's host-only sign-in cookie (the sign-in
+ * pages already send a person to SITE), and once the boards open a search
+ * engine would find every page twice. It
+ * gets the same answer, to the apex SITE, which is not in this set, so
+ * nothing loops. */
+const MOVED_HOSTS = new Set([OLD_DOMAIN, `www.${OLD_DOMAIN}`, `www.${DOMAIN}`]);
+export function movedHost(request) {
+  const url = new URL(request.url);
+  if (!MOVED_HOSTS.has(url.hostname)) return null;
+  const reading = request.method === "GET" || request.method === "HEAD";
+  return new Response(null, { status: reading ? 301 : 308, headers: {
+    "location": SITE + url.pathname + url.search, "cache-control": "no-store" } });
+}
+
+/* THE pages.dev ALIAS IS NEVER INDEXED (2026-12-14). It serves the same site
+ * as sledjobs.com, so once the boards open a search engine would find every
+ * page twice. noindex rather than a redirect: the same suffix carries the
+ * per-deployment and branch preview addresses (<hash>.<project>.pages.dev),
+ * which are how a build is looked at before it is live, and a redirect would
+ * send each of them to production instead. Canonicals already name SITE. */
+export function unlisted(res, request) {
+  if (!new URL(request.url).hostname.endsWith(".pages.dev")) return res;
+  const out = new Response(res.status === 304 || res.status === 204 ? null : res.body, res);
+  out.headers.set("X-Robots-Tag", "noindex");
+  return out;
+}
+
+/* VISITOR COUNTS, Cloudflare Web Analytics (owner, 2026-12-11: "Cloudflare
+ * Web Analytics (free, no cookies)"). Off until the owner sets the site's
+ * beacon token as CF_BEACON_TOKEN (Pages → Settings → Variables): with it
+ * unset, or not the 32 hex characters Cloudflare issues, nothing is added
+ * and every page is byte for byte what it was. With it set, the beacon goes
+ * at the end of the body of a 200 HTML page read with GET - and only where
+ * that page's OWN policy names the beacon's host (scripts/csp.py COUNTED:
+ * the board, the company, state and conference pages, the front page and
+ * the 404). The alerts, claim, sign-in, admin and beta pages' policies do
+ * not, nor Job Hunter's sign-in hand-off (/oidc/, its own kind since
+ * 2026-12-14: it carries a one-time code), so they never carry it, and the
+ * gate's sign-in card is a 403. The
+ * token is a public site key, not a secret: it is in every counted page.
+ *
+ * WHY A SNIPPET AND NOT CLOUDFLARE'S AUTOMATIC SETUP: the edge does copy the
+ * response's nonce onto a beacon it injects (DEPLOY.md, 2026-10-14), but it
+ * injected one on the signed-in board and none on the signed-out /, /signin
+ * or /alerts (the go-live audit's probes), and it would choose the pages
+ * itself, the alerts page included. Here the policy chooses. Automatic setup
+ * must be off once the token is set, or a page is counted twice. */
+export const BEACON = "https://static.cloudflareinsights.com/beacon.min.js";
+export function counted(res, request, env) {
+  const token = String((env && env.CF_BEACON_TOKEN) || "").trim();
+  if (!/^[0-9a-f]{32}$/i.test(token) || request.method !== "GET" || res.status !== 200
+      || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+  const script = (res.headers.get("content-security-policy") || "").split(";")
+    .map((d) => d.trim().split(/\s+/)).find((d) => d[0].toLowerCase() === "script-src") || [];
+  if (!script.includes(new URL(BEACON).origin)) return res;
+  const tag = `<script defer src="${BEACON}" data-cf-beacon='{"token": "${token}"}'></script>`;
+  return new HTMLRewriter().on("body", { element(el) { el.append(tag, { html: true }); } }).transform(res);
+}
+
 /* THE OUTERMOST LAYER. Everything above is the chain; this is what the browser
  * gets. For ONE request it says what the chain cannot say for itself: a GET of
  * /api/saved is the Job Hunter page's to read (functions/_cors.js). The
@@ -526,9 +602,12 @@ async function serve(context) {
  * throw there is still the platform's to answer, and no header is added. */
 export async function onRequest(context) {
   const { request } = context;
-  if (!readsSaved(request)) return serve(context);
+  // the old name (and www) first: nothing is served there, so nothing below runs
+  const moved = movedHost(request);
+  if (moved) return moved;
+  if (!readsSaved(request)) return unlisted(counted(await serve(context), request, context.env), request);
   try {
-    return withCors(await serve(context), request);
+    return unlisted(withCors(await serve(context), request), request);
   } catch (e) {
     return withCors(json({ error: "unavailable" }, 503), request);
   }

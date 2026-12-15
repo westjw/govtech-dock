@@ -53,6 +53,11 @@ ROUTES = [
     # our own sign-in pages, drawn by functions/signin/: no script, and the
     # one kind whose form may post (to this site only)
     ("signin", r"^/signin(/.*)?$"),
+    # Job Hunter's sign-in hand-off (functions/oidc/, 2026-11-23): a page that
+    # carries a one-time authorization code, drawn by a Function, no script.
+    # Its own kind so it is never counted (COUNTED): under "none" it took the
+    # visitor-count beacon once a token was set (review, 2026-12-14)
+    ("oidc", r"^/oidc(/.*)?$"),
     ("app", r"^/(index\.html)?$"),
     # the public front page, which the gate also serves at / to a visitor
     # with no sign-in (under the holding page's policy, which allows no
@@ -246,6 +251,31 @@ def policy(hashes, connect: str = "'self'", form: str = "'none'") -> str:
 FORMS = {"signin": "'self'", "holding": "'self'"}
 
 
+# VISITOR COUNTS: Cloudflare Web Analytics (owner, 2026-12-11: "Cloudflare
+# Web Analytics (free, no cookies)"). Its beacon script and the address it
+# reports to are allowed on the pages a visitor reads - the board, the
+# company, state and conference pages, the front page (served at / as the
+# gate's "holding" 200) and the 404 - and on no page that takes an address
+# or holds a person's own data (alerts, claim, sign-in, admin, beta, and Job
+# Hunter's sign-in hand-off, "oidc", which carries a one-time code), so the
+# alerts page's "no tracking" stays true. functions/_middleware.js counted()
+# adds the beacon to a page only where that page's own policy allows it, and
+# only once the owner sets CF_BEACON_TOKEN; until then nothing is added.
+# BEACON_REPORT is the one exception to "fetches only from itself" below.
+BEACON_SCRIPT = "https://static.cloudflareinsights.com"
+BEACON_REPORT = "https://cloudflareinsights.com"
+COUNTED = ("app", "company", "static", "landing", "none", "holding")
+
+
+def counted(kind: str, p: str) -> str:
+    """`p`, with the beacon's script and report addresses on a counted kind."""
+    if kind not in COUNTED:
+        return p
+    add = {"script-src": BEACON_SCRIPT, "connect-src": BEACON_REPORT}
+    return "; ".join(f"{d} {add[d.split(' ', 1)[0]]}" if d.split(" ", 1)[0] in add else d
+                     for d in p.split("; "))
+
+
 # EVERY KIND OF PAGE FETCHES ONLY FROM ITSELF. The app page also named
 # https://hunter.<domain> from 2026-10-25, for the Job Hunter panel on a
 # role, which fetched Job Hunter across sites with the person's own sign-in.
@@ -267,7 +297,7 @@ def expected(root: pathlib.Path, brand: dict, hunter: str, lightmark: str) -> di
         "admin": of(src("admin-web.html")),
         "beta": of(hunter),
         "company": of(lightmark),
-        "static": [], "none": [], "landing": [], "signin": [],
+        "static": [], "none": [], "landing": [], "signin": [], "oidc": [],
     }
 
 
@@ -305,7 +335,7 @@ def build(out: pathlib.Path, allowed: dict) -> dict:
         "note": "Written by scripts/csp.py at build time; read by functions/_csp.js. "
                 "Do not edit: every hash is recomputed from the pages on every build.",
         "routes": [[k, rx] for k, rx in ROUTES],
-        "policies": {k: policy(v, "'self'", FORMS.get(k, "'none'")) for k, v in hashes.items()},
+        "policies": {k: counted(k, policy(v, "'self'", FORMS.get(k, "'none'"))) for k, v in hashes.items()},
         "scripts": count,
     }
 

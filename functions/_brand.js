@@ -25,6 +25,11 @@
  */
 export const SITE = "https://sledjobs.com";
 export const DOMAIN = "sledjobs.com";
+// The name before 2026-09-02 (data/brand.json old_domain). Every request on
+// it, or on its www, is sent to SITE with the same path and query
+// (functions/_middleware.js movedHost), so a link in an alert mailed
+// before the move still opens.
+export const OLD_DOMAIN = "solesourcejobs.com";
 export const NAME = "SLED JOBS";
 export const FROM = "SLED JOBS <alerts@sledjobs.com>";
 // The one-line description of the site (data/brand.json "what"; its

@@ -1989,8 +1989,12 @@ def check_the_front_page_tickers_fill_from_the_board() -> int:
         errors += fail("the pay a posting states is not on its ticker item")
     if any("job-p" in li for li in first[1:]):
         errors += fail("a role with no stated pay shows a pay tag (leave it out, never a dash)")
-    want = "https://sledjobs.com/signin?to=" + urllib.parse.quote(
-        "/?role=" + urllib.parse.quote("acme::Engineer <b>\"&</b>::2", safe=""), safe="")
+    # through the sign-in while the boards are signed-in; the page itself once
+    # BOARDS_OPEN is on (check_the_build_follows_the_launch_switch drives both)
+    shut = bs.boards_signed_in()
+    role_path = "/?role=" + urllib.parse.quote("acme::Engineer <b>\"&</b>::2", safe="")
+    want = ("https://sledjobs.com/signin?to=" + urllib.parse.quote(role_path, safe="")
+            if shut else "https://sledjobs.com" + role_path)
     if first and f'href="{html.escape(want, quote=True)}"' not in first[0]:
         errors += fail("a ticker role does not link to the sign-in returning to that role (/?role=<id>)")
 
@@ -2000,8 +2004,9 @@ def check_the_front_page_tickers_fill_from_the_board() -> int:
         errors += fail(f"this week's conferences are not the lane, in order and escaped: {names}")
     if 'cons-lab-t">Conferences this week<' not in page:
         errors += fail("the conferences lane is not labelled for this week")
-    if cons and ('href="https://sledjobs.com/signin?to=%2Fe%2Fweek-one-2026"' not in cons[0][0]
-                 or "conf-c" in cons[0][1]):
+    conf_href = ('href="https://sledjobs.com/signin?to=%2Fe%2Fweek-one-2026"' if shut
+                 else 'href="https://sledjobs.com/e/week-one-2026"')
+    if cons and (conf_href not in cons[0][0] or "conf-c" in cons[0][1]):
         errors += fail("a conference item does not link to its page, or shows an empty city")
     if re.search(r"<!--/?(ticker|lane|google)", page):
         errors += fail("a ticker, lane or google marker reached the visitor")
@@ -2147,7 +2152,8 @@ def check_continue_with_google_waits_for_its_own_door() -> int:
         shutil.rmtree(tmp, ignore_errors=True)
     board = json.loads((ROOT / "data" / "board.json").read_text())
     if ("<!--google-" in shipped or "<!--/google-" in shipped
-            or shipped != bs.fill_landing(bs.sign_in_version(page, bs.google_sign_in()), board)):
+            or shipped != bs.fill_landing(bs.boards_version(bs.sign_in_version(page, bs.google_sign_in()),
+                                                            not bs.boards_signed_in()), board)):
         errors += fail("the build ships landing.html with both versions in it: /landing shows "
                        "every changed line twice to a signed-in person")
     # the card on the site's own address carries the address box itself
@@ -2161,7 +2167,7 @@ def check_continue_with_google_waits_for_its_own_door() -> int:
     return errors
 
 
-def check_our_own_sign_in_proves_the_address_and_opens_only_the_boards() -> int:
+def check_our_own_sign_in_proves_the_address_and_opens_only_the_boards(o: dict | None = None) -> int:
     """The site's own sign-in (owner, 2026-11-13: "anyone can sign in", then,
     told that every Cloudflare Access sign-in takes one of the free plan's 50
     seats and turns the 51st person away: "build").
@@ -2192,19 +2198,30 @@ def check_our_own_sign_in_proves_the_address_and_opens_only_the_boards() -> int:
       - the sign-in paths pass the gate signed out, and nothing beside them.
     The admin door refusing this sign-in is held in
     check_the_admin_door_is_verified_on_every_hostname.
+
+    Driven with BOARDS_OPEN each way, on a copy of functions/ (review,
+    2026-12-14): the switch is committed false, so the real files alone would
+    never drive the open side until launch day.
     """
     import shutil
-    import subprocess
     errors = 0
-    if not shutil.which("node"):
-        print("  note: node is not installed; our own sign-in was not driven")
-        return 0
-    r = subprocess.run(["node", str(ROOT / "scripts" / "signin_harness.mjs")],
-                       capture_output=True, text=True, timeout=120)
-    try:
-        o = json.loads(r.stdout.strip().splitlines()[-1])
-    except (ValueError, IndexError) as exc:
-        return fail(f"signin_harness.mjs printed no JSON ({exc}): {r.stderr[-400:]}")
+    if o is None:
+        if not shutil.which("node"):
+            print("  note: node is not installed; our own sign-in was not driven")
+            return 0
+        for open_ in _BOARDS_BOTH_WAYS:
+            label = f"BOARDS_OPEN {str(open_).lower()}"
+            got = _harness_with("signin_harness.mjs", BOARDS_OPEN=open_)
+            if isinstance(got, str):
+                errors += fail(f"with {label}: {got}")
+                continue
+            if got.get("boards_open") is not open_:
+                errors += fail(f"signin_harness ran with {label} but read boards_open="
+                               f"{got.get('boards_open')}; the copy was not switched")
+                continue
+            print(f"  driving our own sign-in with {label}")
+            errors += check_our_own_sign_in_proves_the_address_and_opens_only_the_boards(got)
+        return errors
     st = lambda k: (o.get(k) or {}).get("status")                  # noqa: E731
 
     # not set up
@@ -2469,6 +2486,17 @@ def check_our_own_sign_in_proves_the_address_and_opens_only_the_boards() -> int:
         errors += fail("another site can sign a person out")
     if (o.get("out_page") or {}).get("set"):
         errors += fail("opening the sign-out page signed somebody out; only its POST may")
+    # WHAT SIGNING OUT COSTS follows the launch switch (2026-12-14): the
+    # boards while they are for members; once they are open, what a sign-in
+    # still adds, never "to see the boards"
+    ob = re.sub(r"<[^>]+>", " ", (o.get("out_page") or {}).get("body", ""))
+    if o.get("boards_open"):
+        if "to see the boards" in ob or "saved roles" not in ob or "open to read" not in ob:
+            errors += fail("with the boards open, the sign-out page still says a sign-in is needed to see the "
+                           "boards, or does not say what signing out costs (saved roles, alerts)")
+    elif "need a new sign-in to see the boards" not in ob:
+        errors += fail("with the boards shut, the sign-out page does not say this device will need a new "
+                       "sign-in to see the boards")
     if (o.get("page_signed_in") or {}).get("location") != "/?tab=conferences":
         errors += fail("a person already signed in is asked to sign in again")
     # the doors
@@ -3925,7 +3953,62 @@ def _up_b64(b: bytes) -> str:
     return base64.urlsafe_b64encode(b).decode("ascii").rstrip("=")
 
 
-def check_the_site_is_signed_in_only_until_launch() -> int:
+# The gate harness's cases that are an /admin spelled another way: the root
+# middleware answers them 404 after the gate (disguisedPath), so with the gate
+# off they are not "reached" either (launch audit, 2026-12-11).
+_GATE_DISGUISED = ("trick_public_enc", "trick_encoded", "trick_double")
+
+
+def _harness_with(script: str, env: dict | None = None, **switches) -> dict | str:
+    """scripts/<script> (a harness that imports ../functions/) run on a COPY of
+    functions/ whose _gate.js has the given switches (GATED, BOARDS_OPEN,
+    GOOGLE) set as asked, so a check can drive the site in a position the
+    repository is not committed in. `env` is added to the harness's
+    environment. The real files are never edited. Returns the harness's JSON
+    (its last line), or why not."""
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix="gtd-gate-") as tmp:
+        t = pathlib.Path(tmp)
+        shutil.copytree(ROOT / "functions", t / "functions")
+        (t / "scripts").mkdir()
+        shutil.copy2(ROOT / "scripts" / script, t / "scripts" / script)
+        shutil.copy2(ROOT / "landing.html", t / "landing.html")
+        g = t / "functions" / "_gate.js"
+        src = g.read_text()
+        for name, on in switches.items():
+            src, n = re.subn(rf"^export const {name} = (true|false);",
+                             f"export const {name} = {'true' if on else 'false'};", src, flags=re.M)
+            if n != 1:
+                return f"functions/_gate.js has no single `export const {name} = true|false;`"
+        g.write_text(src)
+        r = subprocess.run(["node", str(t / "scripts" / script)], capture_output=True, text=True,
+                           timeout=300, env={**os.environ, **(env or {})})
+    if r.returncode != 0:
+        return f"{script} did not run: {r.stderr.strip()[:400]}"
+    try:
+        return json.loads(r.stdout.strip().splitlines()[-1])
+    except Exception as exc:                                    # noqa: BLE001
+        return f"{script} printed no JSON ({exc}): {r.stdout[:200]}"
+
+
+def _gate_harness_with(env: dict | None = None, **switches) -> dict | str:
+    """scripts/gate_harness.mjs run on a COPY of functions/ whose _gate.js has
+    the given switches (GATED, BOARDS_OPEN, GOOGLE) set as asked, so a check
+    can drive the gate in a position the repository is not committed in. The
+    real files are never edited. Returns the harness's JSON, or why not."""
+    return _harness_with("gate_harness.mjs", env, **switches)
+
+
+# THE LAUNCH SWITCH, BOTH WAYS (review, 2026-12-14). BOARDS_OPEN is committed
+# false until the legal pages ship, so a harness run on the real files only
+# ever drives the shut side, and a break on the open side would stay green
+# until launch day. The checks that drive the gate, the sign-in, the policy
+# and the beacon run their harness on a copy with the switch each way.
+_BOARDS_BOTH_WAYS = (False, True)
+
+
+def check_the_site_is_signed_in_only_until_launch(out: dict | None = None) -> int:
     """The front door is public; nothing else is served without a sign-in.
 
     Since 2026-10-22 (owner: "we need a better landing page, accessing the
@@ -3948,8 +4031,18 @@ def check_the_site_is_signed_in_only_until_launch() -> int:
     exists to catch - mints tokens with a key it generated, and serves the
     matching JWKS through a fake fetch. The check reads whichever state
     GATED is in: gated, every way in must be shut and only the two sign-in
-    paths open; launched (GATED false), everything must reach the site. So
-    launch is a one-line flip with no test edit.
+    paths open; launched (GATED false), everything must reach the site but
+    the disguised spellings of /admin, which the middleware answers 404 with
+    or without the gate.
+
+    LAUNCH IS OPTION C (owner, 2026-12-11: "Open the job and company pages,
+    keep the landing page as the front door"): BOARDS_OPEN, beside GATED.
+    With it true, the board pages, their data and their feeds reach the
+    site with no sign-in (the board_* cases and the shut ones that are board
+    pages), the bare / is still the landing page, and every other door keeps
+    its sign-in (the still_* cases and the rest of `shut`). This check holds
+    whichever state is committed; check_launch_opens_the_boards_and_nothing_else
+    drives both. So launch is a one-line flip with no test edit.
 
     Also source-level: no _routes.json, because one that excluded static
     files would send them past every function, gate included.
@@ -3995,14 +4088,18 @@ def check_the_site_is_signed_in_only_until_launch() -> int:
     if not shutil.which("node"):
         print("  note: node is not installed; the site gate was not driven")
         return errors
-    r = subprocess.run(["node", str(ROOT / "scripts" / "gate_harness.mjs")],
-                       capture_output=True, text=True, timeout=120)
-    if r.returncode != 0:
-        return errors + fail(f"gate_harness.mjs did not run: {r.stderr.strip()[:400]}")
-    try:
-        out = json.loads(r.stdout.strip().splitlines()[-1])
-    except Exception as exc:                                    # noqa: BLE001
-        return errors + fail(f"gate_harness.mjs printed no JSON ({exc}): {r.stdout[:200]}")
+    # `out` is given when check_launch_opens_the_boards_and_nothing_else drives
+    # the gate in a position the repository is not committed in
+    if out is None:
+        r = subprocess.run(["node", str(ROOT / "scripts" / "gate_harness.mjs")],
+                           capture_output=True, text=True, timeout=120)
+        if r.returncode != 0:
+            return errors + fail(f"gate_harness.mjs did not run: {r.stderr.strip()[:400]}")
+        try:
+            out = json.loads(r.stdout.strip().splitlines()[-1])
+        except Exception as exc:                                # noqa: BLE001
+            return errors + fail(f"gate_harness.mjs printed no JSON ({exc}): {r.stdout[:200]}")
+    out = dict(out)
 
     # The holding page sends every refused visitor to /admin/api/login, which
     # the gate leaves open. A `to` that leaves the site makes the whole gate a
@@ -4048,7 +4145,9 @@ def check_the_site_is_signed_in_only_until_launch() -> int:
         if "max-age" in (out.get(k) or ""):
             errors += fail(f"a {k.split('_')[1]} answer is cached ({out.get(k)!r}); a "
                            f"browser would keep a 404 or a POST's reply for a day")
-    if out.get("gated") is not False and "max-age" in (out.get("caching_refused") or ""):
+    # (a logo is a board file, served and kept a day, once the boards are open)
+    if out.get("gated") is not False and not out.get("boards_open") \
+            and "max-age" in (out.get("caching_refused") or ""):
         errors += fail("the gate's refusal of a logo carries a cache lifetime")
     # FRAME PROTECTION ON THE TOKEN PAGES, from the middleware itself:
     # Cloudflare does not apply _headers to a response a Function produced,
@@ -4065,17 +4164,87 @@ def check_the_site_is_signed_in_only_until_launch() -> int:
             errors += fail(f"{path} refuses to be framed; the board is public and "
                            f"embedding it is a use, not an attack")
 
+    # THE OLD NAME SENDS EVERYONE TO THE NEW ONE (owner, 2026-12-14:
+    # "Redirect it to sledjobs.com and lock its mail records now"), before
+    # the gate: the same path and query on the site, 301 for a read and 308
+    # (method and body kept) for a mail client's one-click POST, never kept
+    # by a browser past the day the name moves, and never anywhere but the
+    # site whatever the path says. A host that only ends in the name is not it.
+    import brand as _brand
+    site = _brand.SITE.rstrip("/")
+    t43 = "t" * 43
+    moved = out.pop("moved", None) or {}
+    for k, code, where in (("home", 301, "/"), ("head", 301, "/c/verkada"),
+                           ("www", 301, "/c/verkada?x=1&y=%20z"),
+                           ("alerts", 301, f"/alerts?t={t43}&stop=1"),
+                           ("post", 308, f"/api/alerts?t={t43}"), ("admin", 301, "/admin/"),
+                           ("trick", 301, "//x.example/y"), ("back", 301, "/%5Cx.example")):
+        c = moved.get(k) or {}
+        if (c.get("status") != code or c.get("reached") or c.get("location") != site + where
+                or "no-store" not in c.get("cache", "")):
+            errors += fail(f"{_brand.OLD_DOMAIN} ({k}) did not send {where!r} to the site with a "
+                           f"{code}, uncached: {c.get('status')} {c.get('location')!r} {c.get('cache')!r}")
+        elif up.urlsplit(c["location"]).netloc != up.urlsplit(site).netloc:
+            errors += fail(f"{_brand.OLD_DOMAIN} ({k}) sends a visitor off the site: {c['location']!r}")
+    if (moved.get("near") or {}).get("status") != 200 or (moved.get("near") or {}).get("location"):
+        errors += fail(f"a host that merely ends in {_brand.OLD_DOMAIN} was redirected as if it were it")
+    # www.sledjobs.com THE SAME WAY (2026-12-14): one address for the site, so
+    # one sign-in cookie and one page to index; to the apex, which is never
+    # redirected (no loop), and no other subdomain is touched
+    www = f"www.{_brand.DOMAIN}"
+    for k, code, where in (("site_www", 301, "/c/verkada?x=1&y=%20z"), ("site_www_home", 301, "/"),
+                           ("site_www_head", 301, "/?tab=jobs"), ("site_www_post", 308, f"/api/alerts?t={t43}"),
+                           ("site_www_put", 308, "/api/saved"), ("site_www_trick", 301, "//x.example/y")):
+        c = moved.get(k) or {}
+        if (c.get("status") != code or c.get("reached") or c.get("location") != site + where
+                or "no-store" not in c.get("cache", "")):
+            errors += fail(f"{www} ({k}) did not send {where!r} to the site with a {code}, uncached: "
+                           f"{c.get('status')} {c.get('location')!r} {c.get('cache')!r}")
+        elif up.urlsplit(c["location"]).netloc != _brand.DOMAIN:
+            errors += fail(f"{www} ({k}) sends a visitor somewhere but the apex: {c['location']!r}")
+    for k in ("site_apex", "site_sub"):
+        c = moved.get(k) or {}
+        if c.get("status") in (301, 308) or c.get("location"):
+            errors += fail(f"the site's own address or another subdomain ({k}) was redirected as if it were "
+                           f"{www}: {c.get('status')} {c.get('location')!r}")
+    if not (moved.get("site_apex") or {}).get("reached"):
+        errors += fail(f"the site's own address no longer serves the site: {moved.get('site_apex')}")
+    # THE pages.dev ALIAS AND ITS PREVIEWS ARE NEVER INDEXED, refused or
+    # served; the site's own address is (a redirect would have sent every
+    # preview to production, so noindex it is)
+    unl = out.pop("unlisted", None) or {}
+    for k in ("alias", "preview", "refused"):
+        c = unl.get(k) or {}
+        if "noindex" not in c.get("robots", "") or c.get("status") not in (200, 403):
+            errors += fail(f"the pages.dev alias ({k}) answers without noindex: "
+                           f"{c.get('status')} {c.get('robots')!r}")
+    if (unl.get("preview") or {}).get("status") != 200 or not (unl.get("preview") or {}).get("reached"):
+        errors += fail("a preview deployment's address no longer serves the site")
+    if "noindex" in (unl.get("site") or {}).get("robots", ""):
+        errors += fail("the site's own address answers noindex")
+
     gated = out.pop("gated", None)
+    boards_open = out.pop("boards_open", None)
     cases = {k: c for k, c in out.items() if isinstance(c, dict) and "reached" in c}
     if gated is False:
         print("  note: GATED is false - the site is public (launched)")
         for k, c in cases.items():
-            if not c.get("reached"):
+            # an /admin spelled another way is the middleware's 404 after
+            # the gate, gate or no gate (disguisedPath; launch audit 12-11)
+            if k in _GATE_DISGUISED:
+                if c.get("status") != 404 or c.get("reached"):
+                    errors += fail(f"with the gate off, {k} was not the disguised-path 404 "
+                                   f"({c.get('status')}, reached={c.get('reached')})")
+            elif not c.get("reached"):
                 errors += fail(f"the site is launched but the gate still refused "
                                f"{k} ({c.get('status')})")
         return errors
     if gated is not True:
         return errors + fail(f"functions/_gate.js exports no boolean GATED ({gated!r})")
+    if boards_open not in (True, False):
+        return errors + fail(f"functions/_gate.js exports no boolean BOARDS_OPEN ({boards_open!r})")
+    if boards_open:
+        print("  note: BOARDS_OPEN is true - the boards are public, the rest signed-in (launch, option C)")
 
     # THE FRONT DOOR IS PUBLIC (owner, 2026-10-22: "we need a better landing
     # page, accessing the job, company, and conference boards should be sign
@@ -4087,8 +4256,9 @@ def check_the_site_is_signed_in_only_until_launch() -> int:
     # the sign-in page, never to the board.
     for k in ("front_home", "front_utm", "front_alias", "front_bad_token", "certs_down_home"):
         c = out.get(k) or {}
+        # (the alias's landing page is the one copy that is noindex, above)
         if (c.get("status") != 200 or c.get("reached") or "LANDING-PAGE-MARKER" not in c.get("body", "")
-                or "noindex" in c.get("robots", "") or "no-store" not in c.get("cache", "")
+                or ("noindex" in c.get("robots", "")) != (k == "front_alias") or "no-store" not in c.get("cache", "")
                 or "cookie" not in c.get("vary", "").lower()):
             errors += fail(f"the front door ({k}) did not answer the landing page, uncached and "
                            f"indexable: {({x: c.get(x) for x in ('status', 'reached', 'robots', 'cache', 'vary')})}")
@@ -4096,7 +4266,8 @@ def check_the_site_is_signed_in_only_until_launch() -> int:
     if head.get("status") != 200 or head.get("reached") or head.get("body"):
         errors += fail(f"a HEAD of the front door is not the landing page's headers alone: {head.get('status')}")
     nol = out.get("front_no_landing") or {}
-    if nol.get("status") != 403 or nol.get("reached"):
+    # (with the boards open the board itself is the fallback: it is public)
+    if not boards_open and (nol.get("status") != 403 or nol.get("reached")):
         errors += fail(f"with the landing file missing the front door answered {nol.get('status')}, "
                        f"reached={nol.get('reached')}; it must fall back to the sign-in page")
     # A SUBSCRIBER'S OWN LINK PASSES with no sign-in (review, 2026-10-22: the
@@ -4112,7 +4283,7 @@ def check_the_site_is_signed_in_only_until_launch() -> int:
             errors += fail(f"the gate consumed the body of {k}; alerts.js would read nothing")
     if (out.get("front_mailchimp") or {}).get("status") != 200:
         errors += fail("a newsletter's tracking parameters turned the front door into the sign-in page")
-    if "We could not check your sign-in." not in (out.get("certs_down") or {}).get("body", ""):
+    if not boards_open and "We could not check your sign-in." not in (out.get("certs_down") or {}).get("body", ""):
         errors += fail("with the keys down the page tells a signed-in person to sign in, "
                        "rather than saying we could not check")
     for k in ("public_mascot", "public_lockup", "public_favicon", "public_og",
@@ -4170,6 +4341,47 @@ def check_the_site_is_signed_in_only_until_launch() -> int:
         "oneclick_bad_token": "a form POST with a malformed token",
         "oneclick_elsewhere": "a form POST to another endpoint",
     }
+    # LAUNCH, OPTION C (BOARDS_OPEN). The board pages, their files and feeds:
+    # shut while the boards are signed-in, open to anyone once they are -
+    # with the shut cases above that are board pages (`opened`; the two
+    # dot-dot paths resolve to /data/board.json, and a bad or uncheckable
+    # sign-in on a public page is no reason to refuse it). The doors that
+    # keep their sign-in either way: `still`, and the rest of `shut`.
+    board = {
+        "board_company": "a company page, extensionless",
+        "board_state": "a state page", "board_state_html": "a state page by its file name",
+        "board_conf_ics": "a conference's calendar file", "board_calendar": "a sector calendar feed",
+        "board_all_ics": "the conferences calendar", "board_feed": "the new-roles feed",
+        "board_detail": "a company's detail file", "board_logo_svg": "an SVG logo",
+        "board_utm_role": "a shared role on the alias",
+    }
+    still = {
+        "still_claim": "the claim form", "still_claim_alias": "the claim form on the alias",
+        "still_alerts_co": "the alerts page without a subscriber's link (a new subscription)",
+        "still_beta": "the Job Hunter beta page", "still_admin": "the admin",
+        "still_me": "/api/me", "still_saved": "the saved-roles endpoint",
+        "still_rate": "the ratings endpoint", "still_jh": "Job Hunter's panel endpoint",
+        "still_logo_review": "a logo waiting for review", "still_diff": "a data file no page reads",
+        "still_brand_data": "brand.json", "still_users": "the admin's users file",
+        "still_dotfile": "a dot-file under /c/", "still_enc_company": "a company page spelled with %xx",
+        "still_nested": "a detail file one folder down", "still_board_post": "a POST to the board's data",
+        "still_company_post": "a POST to a company page", "still_og_json": "a share-card file that is not a card",
+        "still_meta_csp": "a meta index",
+    }
+    opened = {"anon_home", "anon_role", "anon_index", "anon_conference", "anon_logo", "anon_og_other",
+              "anon_alias_page", "anon_board_data", "anon_head", "anon_names",
+              "trick_public_dot", "trick_public_sub", "expired", "wrong_aud", "wrong_iss",
+              "unknown_kid", "forged_sig", "garbage", "certs_down", "front_no_landing"}
+    if boards_open:
+        for k in sorted(opened | set(board)):
+            c = out.get(k) or {}
+            if c.get("status") != 200 or not c.get("reached"):
+                errors += fail(f"the boards are open but the gate refused {board.get(k) or shut.get(k) or k} "
+                               f"({k}: {c.get('status')})")
+        shut = {k: v for k, v in shut.items() if k not in opened}
+    else:
+        shut.update(board)
+    shut.update(still)
     # A MAIL CLIENT'S ONE-CLICK UNSUBSCRIBE PASSES, in both RFC 8058 encodings:
     # digests go out while the site is private and the provider's POST can
     # carry no sign-in (third review, 2026-10-07).
@@ -4189,24 +4401,34 @@ def check_the_site_is_signed_in_only_until_launch() -> int:
     for k in ("anon_api_post", "anon_api_get"):
         if not ((out.get(k) or {}).get("json") or {}).get("error"):
             errors += fail(f"{k}: an endpoint refusal is not JSON with an error")
-    home = (out.get("anon_home") or {}).get("body", "")
+    # the sign-in card, read off a page that is refused in this position
+    card, card_to, alias_card = (("still_claim", "/claim?co=acme", "still_claim_alias") if boards_open
+                                 else ("anon_home", "/?tab=jobs", "anon_alias_page"))
+    home = (out.get(card) or {}).get("body", "")
     # ON THE SITE'S OWN ADDRESS THE CARD CARRIES THE ADDRESS BOX (owner,
     # 2026-11-14), returning the person to the page asked for; anywhere else
     # (the alias, below) it links to the sign-in on the site
-    if ('action="/signin/email"' not in home or 'name="to" value="/?tab=jobs"' not in home
+    if ('action="/signin/email"' not in home or f'name="to" value="{card_to}"' not in home
             or "/signin/theme?set=light" not in home):
         errors += fail("the sign-in page has no sign-in link back to the board page asked for "
                        "(on sledjobs.com: the address box with its `to`, and the theme switch)")
-    if 'action="/signin/email"' in (out.get("anon_alias_page") or {}).get("body", ""):
+    if 'action="/signin/email"' in (out.get(alias_card) or {}).get("body", ""):
         errors += fail("the card on the alias carries the address box; it would sign a person in "
                        "on a host whose cookie the site does not read")
     if 'href="https://sledjobs.com/"' not in home or "free" not in home:
         errors += fail("the sign-in page does not say signing in is free, or does not link "
                        "to the front page for a visitor who does not know the site")
-    alias = (out.get("anon_alias_page") or {}).get("body", "")
+    alias = (out.get(alias_card) or {}).get("body", "")
     if 'href="https://sledjobs.com/signin?to=' not in alias:
         errors += fail("on the alias the sign-in link does not go to sledjobs.com, "
                        "whose own address is the one a sign-in's cookie is set on")
+    # THE CARD SAYS WHAT IS SIGNED-IN in this position: the boards, or, once
+    # they are open, the doors that still are
+    boards_line = "The job, company and conference boards are for signed-in members."
+    if boards_open and (boards_line in home or "company claims are for signed-in members" not in home):
+        errors += fail("with the boards open the sign-in card still says the boards need a sign-in")
+    if not boards_open and boards_line not in home:
+        errors += fail("the sign-in card no longer says the boards are for signed-in members")
     xss = (out.get("xss") or {}).get("body", "")
     if "<script>alert" in xss or "<img src=x" in xss:
         errors += fail("the holding page writes the requested path into the page unescaped")
@@ -4219,12 +4441,181 @@ def check_the_site_is_signed_in_only_until_launch() -> int:
         c = out.get(k) or {}
         if c.get("status") != 200 or not c.get("reached"):
             errors += fail(f"the site gate refused {what} ({c.get('status')})")
-    for k in ("certs_down", "certs_down_api"):
+    for k in ("certs_down_api",) if boards_open else ("certs_down", "certs_down_api"):
         c = out.get(k) or {}
         if c.get("status") != 503 or c.get("reached"):
             errors += fail(f"with the Access keys unreachable the gate must be 503, "
                            f"got {c.get('status')} reached={c.get('reached')}")
     return errors
+
+def check_the_build_follows_the_launch_switch() -> int:
+    """What build_site ships follows functions/_gate.js BOARDS_OPEN (launch,
+    option C, owner 2026-12-11), so the flip is one line and one deploy.
+
+    Held with the switch each way (build_site.boards_signed_in stubbed, the
+    real files untouched):
+      - shut: robots.txt keeps crawlers to the front page, the sitemap is the
+        front page alone, the front page's items and board buttons go
+        through the sign-in, and its copy says the boards need one;
+      - open: robots.txt allows the board pages and keeps crawlers off the
+        doors that keep a sign-in (each asked through scripts/robots.py, the
+        crawler's own reader), the sitemap lists the board, the ticker items
+        and the three board buttons open the pages themselves, and no line
+        on the front page still says a board needs a sign-in;
+      - both: landing.html's boards-shut / boards-open markers are paired,
+        none reaches a visitor, the two actions (sign in, subscribe) stay,
+        and the shipped file is exactly the version the switch names;
+      - boards_signed_in() reads the switch the gate runs.
+    """
+    import tempfile
+    import build_site as bs
+    import robots as _robots
+    errors = 0
+    brand = json.loads((DATA / "brand.json").read_text())
+    site = brand["site"].rstrip("/")
+    src = (ROOT / "landing.html").read_text()
+    gsrc = (ROOT / "functions" / "_gate.js").read_text()
+    gated = re.search(r"^export const GATED = (true|false);", gsrc, re.M)
+    opened = re.search(r"^export const BOARDS_OPEN = (true|false);", gsrc, re.M)
+    if not gated or not opened:
+        return fail("functions/_gate.js has no GATED or no BOARDS_OPEN switch")
+    if bs.boards_signed_in() != (gated.group(1) == "true" and opened.group(1) == "false"):
+        errors += fail("build_site.boards_signed_in() does not read BOARDS_OPEN the way the gate does")
+    # and in every position, read off a copy of _gate.js (the real one is not edited)
+    root = bs.ROOT
+    with tempfile.TemporaryDirectory(prefix="gtd-switch-") as t:
+        (pathlib.Path(t) / "functions").mkdir()
+        try:
+            bs.ROOT = pathlib.Path(t)
+            for g in (True, False):
+                for o in (True, False):
+                    (pathlib.Path(t) / "functions" / "_gate.js").write_text(
+                        re.sub(r"^export const BOARDS_OPEN = (true|false);", f"export const BOARDS_OPEN = {str(o).lower()};",
+                               re.sub(r"^export const GATED = (true|false);", f"export const GATED = {str(g).lower()};",
+                                      gsrc, flags=re.M), flags=re.M))
+                    if bs.boards_signed_in() != (g and not o):
+                        errors += fail(f"with GATED {g} and BOARDS_OPEN {o} build_site says the boards are "
+                                       f"{'signed-in' if bs.boards_signed_in() else 'public'}")
+        finally:
+            bs.ROOT = root
+    for which in ("shut", "open"):
+        opens = [m.start() for m in re.finditer(f"<!--boards-{which}-->", src)]
+        shuts = [m.start() for m in re.finditer(f"<!--/boards-{which}-->", src)]
+        if not opens or len(opens) != len(shuts) or any(not (o < c) for o, c in zip(opens, shuts)) \
+                or any(c > o2 for c, o2 in zip(shuts, opens[1:])):
+            errors += fail(f"landing.html's boards-{which} markers are missing or not paired")
+    board = json.loads((ROOT / "data" / "board.json").read_text())
+    tabs = ("jobs", "companies", "conferences")
+    signed = bs.boards_signed_in
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-launch-"))
+    try:
+        for public in (False, True):
+            bs.boards_signed_in = (lambda: False) if public else (lambda: True)
+            label = "open" if public else "shut"
+            bs.ship_file("landing.html", tmp, board)
+            page = (tmp / "landing.html").read_text()
+            want = bs.fill_landing(bs.boards_version(bs.sign_in_version(src, bs.google_sign_in()), public), board)
+            if page != want:
+                errors += fail(f"the shipped front page is not the {label} version of landing.html")
+            if re.search(r"<!--/?boards-(open|shut)-->", page):
+                errors += fail(f"a boards marker reached the visitor on the {label} front page")
+            for act in ('href="https://sledjobs.com/signin?to=%2F"', 'href="https://sledjobs.com/signin?to=%2Falerts"'):
+                if act not in page:
+                    errors += fail(f"the {label} front page lost one of its two actions ({act})")
+            # what a visitor gets: the page's own notes (one shows an item's
+            # shape, with HREF in it) are comments, and read by nobody
+            seen = re.sub(r"<!--.*?-->", "", page, flags=re.S)
+            items = re.findall(r'<li class="(?:job|conf)"><a href="([^"]+)"', seen)
+            if not items:
+                errors += fail(f"the {label} front page carries no ticker item; nothing was compared")
+            for t in tabs:
+                door = f'href="{site}/signin?to=%2F%3Ftab%3D{t}"'
+                plain = f'href="{site}/?tab={t}"'
+                if public and (door in page or plain not in page):
+                    errors += fail(f"with the boards open the front page's {t} button still goes through "
+                                   f"the sign-in, or does not open /?tab={t}")
+                if not public and (plain in page or door not in page):
+                    errors += fail(f"with the boards signed-in the front page's {t} button opens the board "
+                                   f"directly, or lost its sign-in")
+            text = re.sub(r"<[^>]+>", " ", seen.split("<body>", 1)[-1])
+            says_shut = ("after a free sign-in" in text or "One free sign-in" in text
+                         or "Sign in to see" in text or "All three boards open" in text)
+            if public:
+                if says_shut:
+                    errors += fail("with the boards open the front page still says a board needs a sign-in")
+                if any(not h.startswith(f"{site}/?role=") and not h.startswith(f"{site}/e/") for h in items):
+                    errors += fail(f"with the boards open a ticker item does not open its page: "
+                                   f"{[h for h in items if '/signin' in h][:2]}")
+            else:
+                if not says_shut or "Open to all" in text or "Every board is open" in text:
+                    errors += fail("with the boards signed-in the front page no longer says they need a sign-in")
+                if any(not h.startswith(f"{site}/signin?to=") for h in items):
+                    errors += fail("with the boards signed-in a ticker item skips the sign-in")
+            # THE CRAWL FILES, read the way a crawler reads them
+            bs.write_crawl_files(tmp, board, brand)
+            rules = _robots.rules_for(_robots.parse((tmp / "robots.txt").read_text()), "*")
+            locs = re.findall(r"<loc>([^<]+)</loc>", (tmp / "sitemap.xml").read_text())
+            pages = [f"{site}/?tab=jobs", f"{site}/?role=x::y::1", f"{site}/c/axon", f"{site}/e/gfoa-2026",
+                     f"{site}/s/tx", f"{site}/data/board.json", f"{site}/assets/logos/axon.png"]
+            doors = [f"{site}/claim?co=axon", f"{site}/alerts?company=axon", f"{site}/api/saved",
+                     f"{site}/admin/", f"{site}/signin?to=%2F", f"{site}/beta/", f"{site}/oidc/authorize"]
+            if public:
+                if any(not _robots.decide(rules, u) for u in pages + locs[:500]):
+                    errors += fail("with the boards open robots.txt keeps a crawler off a board page")
+                if any(_robots.decide(rules, u) for u in doors):
+                    errors += fail(f"with the boards open robots.txt lets a crawler into a door that keeps "
+                                   f"its sign-in: {[u for u in doors if _robots.decide(rules, u)]}")
+                if not any("/c/" in u for u in locs) or not any("?role=" in u for u in locs):
+                    errors += fail("with the boards open the sitemap does not list the board")
+            else:
+                if locs != [f"{site}/"] or any(_robots.decide(rules, u) for u in pages[:5]):
+                    errors += fail("with the boards signed-in the crawl files offer more than the front page")
+                if not _robots.decide(rules, f"{site}/"):
+                    errors += fail("with the boards signed-in robots.txt keeps crawlers off the front page")
+    finally:
+        bs.boards_signed_in = signed
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_launch_opens_the_boards_and_nothing_else() -> int:
+    """Launch is option C, one switch, and selftest is green on both sides of it.
+
+    Owner, 2026-12-11: "Open the job and company pages, keep the landing page
+    as the front door". functions/_gate.js BOARDS_OPEN, beside GATED: true
+    opens the board pages, their data and feeds to a visitor with no sign-in,
+    keeps the landing page at the bare /, and leaves every other door signed
+    in. The switch is committed false until the legal pages ship, so the
+    real files only ever drive one side; this drives the gate harness on a
+    COPY of functions/ with BOARDS_OPEN set each way (GATED true, as option C
+    keeps it) and holds each run to check_the_site_is_signed_in_only_until_launch,
+    so the owner's flip cannot turn the nightly selftest red. It also drives
+    GATED false (option B, not chosen) through the same check: the
+    disguised-path 404s once read as a refusal there (launch audit 12-11).
+    """
+    errors = 0
+    src = (ROOT / "functions" / "_gate.js").read_text()
+    if not re.search(r"^export const BOARDS_OPEN = (true|false);", src, re.M):
+        return fail("functions/_gate.js has no `export const BOARDS_OPEN = true|false;`: "
+                    "launch has no switch")
+    if not shutil.which("node"):
+        print("  note: node is not installed; the launch switch was not driven")
+        return errors
+    for switches in ({"GATED": True, "BOARDS_OPEN": False}, {"GATED": True, "BOARDS_OPEN": True},
+                     {"GATED": False, "BOARDS_OPEN": False}):
+        out = _gate_harness_with(**switches)
+        label = ", ".join(f"{k} {str(v).lower()}" for k, v in switches.items())
+        if isinstance(out, str):
+            errors += fail(f"with {label}: {out}")
+            continue
+        if out.get("gated") is not switches["GATED"] or out.get("boards_open") is not switches["BOARDS_OPEN"]:
+            errors += fail(f"the harness ran with {label} but read gated={out.get('gated')}, "
+                           f"boards_open={out.get('boards_open')}; the copy was not switched")
+            continue
+        print(f"  driving the gate with {label}")
+        errors += check_the_site_is_signed_in_only_until_launch(out)
+    return errors
+
 
 def check_a_phone_ruling_stays_ruled() -> int:
     """Every ruling reappeared on the phone the moment it was saved.
@@ -16331,6 +16722,13 @@ def check_every_page_carries_a_policy_built_from_itself() -> int:
                 d[bits[0].lower()] = bits[1:]
         return d
     kinds = [k for k, _ in csp.ROUTES] + ["holding"]
+    # JOB HUNTER'S SIGN-IN HAND-OFF IS A KIND OF ITS OWN, never counted: under
+    # the catch-all "none" (the 404's kind, counted) it took the beacon beside
+    # its one-time code once a token was set (review, 2026-12-14)
+    if [kk for kk, rx in csp.ROUTES if re.search(rx, "/oidc/authorize")][:1] != ["oidc"] \
+            or "oidc" in csp.COUNTED:
+        errors += fail("/oidc/authorize is not its own, uncounted kind of page in csp.ROUTES; under "
+                       "'none' it is counted, and the beacon would run beside its one-time code")
     for k in kinds:
         p = pol.get(k)
         if not isinstance(p, str):
@@ -16340,11 +16738,21 @@ def check_every_page_carries_a_policy_built_from_itself() -> int:
         if d.get("default-src") != ["'none'"]:
             errors += fail(f"{k}: default-src is {d.get('default-src')}, not 'none'")
         ss = d.get("script-src") or []
+        # VISITOR COUNTS (owner, 2026-12-11): Cloudflare's beacon may load,
+        # and report, on the pages a visitor reads (csp.COUNTED) and nowhere
+        # that takes an address or holds a person's own data
+        counts = k in csp.COUNTED
+        if counts != (k in ("app", "company", "static", "landing", "none", "holding")):
+            errors += fail(f"{k}: csp.COUNTED moved; the alerts, claim, sign-in, admin, beta and oidc "
+                           f"pages are never counted, and every page a visitor reads is")
         extra = [x for x in ss if not (x == "'nonce-{{NONCE}}'" or x == "{{ORIGIN}}/cdn-cgi/challenge-platform/"
-                                       or re.fullmatch(r"'sha256-[A-Za-z0-9+/]{43}='", x))]
-        if extra or "'nonce-{{NONCE}}'" not in ss:
+                                       or re.fullmatch(r"'sha256-[A-Za-z0-9+/]{43}='", x)
+                                       or (counts and x == "https://static.cloudflareinsights.com"))]
+        if extra or "'nonce-{{NONCE}}'" not in ss \
+                or counts != ("https://static.cloudflareinsights.com" in ss):
             errors += fail(f"{k}: script-src allows {extra or 'no nonce'}; only the nonce, "
-                           f"the challenge path and this kind's hashes may run")
+                           f"the challenge path, this kind's hashes and (on a counted page only) "
+                           f"Cloudflare's beacon may run: {ss}")
         for name in ("script-src-attr", "base-uri", "object-src"):
             if d.get(name) != ["'none'"]:
                 errors += fail(f"{k}: {name} is {d.get(name)}, not 'none'")
@@ -16368,7 +16776,7 @@ def check_every_page_carries_a_policy_built_from_itself() -> int:
         # hunter.<the brand's domain> for the Job Hunter panel from 2026-10-25;
         # since 2026-11-23 (design C) the panel asks this site's own
         # /api/jh/board-role and nothing on any page talks to Job Hunter
-        want_connect = ["'self'"]
+        want_connect = ["'self'"] + (["https://cloudflareinsights.com"] if counts else [])
         if d.get("img-src") != ["'self'"] or d.get("connect-src") != want_connect:
             errors += fail(f"{k}: img-src/connect-src widened: {d.get('img-src')} / {d.get('connect-src')}")
 
@@ -16426,106 +16834,158 @@ def check_every_page_carries_a_policy_built_from_itself() -> int:
     if not shutil.which("node"):
         print("  note: node is not installed; the policy was not carried")
         return errors
-    env = {**os.environ, "CSP_MANIFEST": str(mf), "CSP_PATHS": json.dumps(sorted(spell))}
-    r = subprocess.run(["node", str(ROOT / "scripts" / "gate_harness.mjs")],
-                       capture_output=True, text=True, timeout=300, env=env)
-    try:
-        full = json.loads(r.stdout)
-        C = full["csp"]
-    except (ValueError, KeyError):
-        return errors + fail(f"gate_harness carried no policy: {r.stderr[-300:]}")
-    gated = full.get("gated")
-    mode = C.get("mode")
-    if mode not in ("report", "enforce"):
-        errors += fail(f"CSP_MODE is {mode!r}")
-    hdr = "report" if mode == "report" else "enforce"
-    for p, (k, hs) in spell.items():
-        got = C["pages"].get(p) or {}
-        h = got.get(hdr) or ""
-        if got.get("status") != 200 or "<p>page</p>" not in (got.get("body") or ""):
-            errors += fail(f"{p}: the page did not come through ({got.get('status')})")
-        if "'nonce-" not in h:
-            errors += fail(f"{p} ({k}) carries no policy in its {hdr} header")
+    # THE SWITCH BOTH WAYS (review, 2026-12-14): the harness runs on a copy of
+    # functions/ with BOARDS_OPEN false and true, so the open side's policies
+    # and beacons are carried before launch day, whichever is committed
+    env = {"CSP_MANIFEST": str(mf), "CSP_PATHS": json.dumps(sorted(spell))}
+    mode = None
+    for open_ in _BOARDS_BOTH_WAYS:
+        label = f"BOARDS_OPEN {str(open_).lower()}"
+        full = _gate_harness_with(env, BOARDS_OPEN=open_)
+        C = full.get("csp") if isinstance(full, dict) else None
+        if not isinstance(C, dict):
+            errors += fail(f"with {label}, gate_harness carried no policy: {full if isinstance(full, str) else ''}")
             continue
-        # EXACTLY its own kind's hashes: a subset test passes vacuously for a
-        # page with no scripts, whatever policy it is handed (review)
-        got_h = {x for x in directives(h).get("script-src") or [] if x.startswith("'sha256-")}
-        want_h = {x for x in directives(pol.get(k, "")).get("script-src") or [] if x.startswith("'sha256-")}
-        if got_h != want_h or not hs <= got_h:
-            errors += fail(f"{p} is served the wrong kind's policy ({len(got_h)} hashes, "
-                           f"{k} has {len(want_h)})")
-        if k in ("alerts", "claim", "admin") and "DENY" not in (got.get("xfo") or ""):
-            errors += fail(f"{p} lost its frame protection")
-    a, b = C.get("home_twice") or ["", ""]
-    na = re.search(r"'nonce-([^']+)'", a or "")
-    nb = re.search(r"'nonce-([^']+)'", b or "")
-    if not (na and nb) or na.group(1) == nb.group(1) or len(na.group(1)) < 22:
-        errors += fail("the nonce is missing, short, or the same on two responses")
-    if "https://www.sledjobs.com/cdn-cgi/challenge-platform/" not in (C["www"].get(hdr) or ""):
-        errors += fail("the challenge path does not follow the host the page was asked on")
-    hold = C.get("holding") or {}
-    land = C.get("landing") or {}
-    if gated:
-        if hold.get("status") != 403 or "'nonce-" not in (hold.get("enforce") or "") \
-                or "sha256" in (hold.get("enforce") or "") or hold.get("report"):
-            errors += fail(f"the gate's holding page is not under an ENFORCED policy with no hashes: {hold}")
-        # THE PUBLIC FRONT PAGE runs no script either: it is served under the
-        # same enforced, hash-free policy (owner, 2026-10-22)
-        if land.get("status") != 200 or "'nonce-" not in (land.get("enforce") or "") \
-                or "sha256" in (land.get("enforce") or "") or land.get("report"):
-            errors += fail(f"the landing page at / is not under an ENFORCED policy with no hashes: {land}")
-    # after launch an unsigned visitor gets the page itself, under its policy
-    elif hold.get("status") != 200 or "'nonce-" not in (hold.get(hdr) or ""):
-        errors += fail(f"with the gate off, an unsigned visitor's page carries no policy: {hold}")
-    # A 304 CARRIES NO POLICY while it reports, or it replaces the stored
-    # page's full one. Once enforced it carries the WHOLE enforced policy (so
-    # a page cached under report-only does not stay report-only), never the
-    # frame line alone that the asset server put on it.
-    for label, res in (C.get("r304") or {}).items():
-        e = res.get("enforce") or ""
-        if mode == "report":
-            if res.get("status") != 304 or e or res.get("report"):
-                errors += fail(f"a 304 for {label} carries a policy header; the browser would copy it "
-                               f"over the stored page's policy: {res}")
-        elif res.get("status") != 304 or res.get("report") or "'nonce-" not in e or "script-src" not in e:
-            errors += fail(f"in enforce mode a 304 for {label} carries less than the full enforced "
-                           f"policy; the browser would copy that over the stored page's: {res}")
-        elif label.startswith(("/alerts", "/claim", "/admin")) and "frame-ancestors 'none'" not in e:
-            errors += fail(f"in enforce mode a 304 for {label} dropped frame-ancestors")
-    if not C.get("r304"):
-        errors += fail("no 304 was asked about")
-    for label, res in (C.get("r304_enforce") or {}).items():
-        e = res.get("enforce") or ""
-        if "'nonce-" not in e or res.get("report"):
-            errors += fail(f"in enforce mode a 304 for {label} carries no enforced policy, so a page "
-                           f"cached under report-only stays report-only: {res}")
-        if label.startswith(("/alerts", "/admin")) and "frame-ancestors 'none'" not in e:
-            errors += fail(f"in enforce mode a 304 for {label} dropped frame-ancestors")
-    for label in ("/assets/logos/x.png", "/data/board.json"):
-        if (C.get("r304_enforce_files") or {}).get(label, {}).get("enforce"):
-            errors += fail(f"a 304 for the file {label} was given a page policy")
-    if "sandbox" not in ((C.get("r304_enforce_files") or {}).get("/assets/logos/x.svg") or {}).get("enforce", ""):
-        errors += fail("a 304 for an SVG lost its sandbox")
-    sv = C.get("svg") or {}
-    if "sandbox" not in (sv.get("enforce") or "") or "default-src 'none'" not in (sv.get("enforce") or ""):
-        errors += fail(f"an SVG is served without its sandbox policy: {sv}")
-    if "frame-ancestors 'none'" not in (C.get("holding_alerts") or {}).get("enforce", ""):
-        errors += fail("the holding page for /alerts dropped frame-ancestors")
-    if (C.get("plain") or {}).get("report") or (C.get("plain") or {}).get("enforce"):
-        errors += fail("a text/plain response was given a page policy")
-    ea = (C.get("enforce_alerts") or {}).get("enforce", "")
-    if not (ea.startswith("default-src 'none'") and ea.endswith("frame-ancestors 'none'")):
-        errors += fail(f"enforce mode on /alerts does not fold frame-ancestors into ONE header: {ea[-80:]}")
-    if (C.get("enforce_home") or {}).get("report"):
-        errors += fail("enforce mode still sends a report-only header")
-    for label, res in (C.get("broken") or {}).items():
-        home, al = res.get("home") or {}, res.get("alerts") or {}
-        if home.get("status") != 200 or "<p>page</p>" not in (home.get("body") or ""):
-            errors += fail(f"a {label} manifest cost the page itself")
-        if home.get("report") or home.get("enforce"):
-            errors += fail(f"a {label} manifest still produced a policy")
-        if al.get("enforce") != "frame-ancestors 'none'" or al.get("xfo") != "DENY":
-            errors += fail(f"a {label} manifest cost /alerts its frame protection")
+        if full.get("boards_open") is not open_:
+            errors += fail(f"gate_harness ran with {label} but read boards_open={full.get('boards_open')}; "
+                           f"the copy was not switched")
+            continue
+        print(f"  carrying the policy with {label}")
+        gated = full.get("gated")
+        mode = C.get("mode")
+        if mode not in ("report", "enforce"):
+            errors += fail(f"CSP_MODE is {mode!r}")
+        hdr = "report" if mode == "report" else "enforce"
+        for p, (k, hs) in spell.items():
+            got = C["pages"].get(p) or {}
+            h = got.get(hdr) or ""
+            if got.get("status") != 200 or "<p>page</p>" not in (got.get("body") or ""):
+                errors += fail(f"{p}: the page did not come through ({got.get('status')})")
+            if "'nonce-" not in h:
+                errors += fail(f"{p} ({k}) carries no policy in its {hdr} header")
+                continue
+            # EXACTLY its own kind's hashes: a subset test passes vacuously for a
+            # page with no scripts, whatever policy it is handed (review)
+            got_h = {x for x in directives(h).get("script-src") or [] if x.startswith("'sha256-")}
+            want_h = {x for x in directives(pol.get(k, "")).get("script-src") or [] if x.startswith("'sha256-")}
+            if got_h != want_h or not hs <= got_h:
+                errors += fail(f"{p} is served the wrong kind's policy ({len(got_h)} hashes, "
+                               f"{k} has {len(want_h)})")
+            if k in ("alerts", "claim", "admin") and "DENY" not in (got.get("xfo") or ""):
+                errors += fail(f"{p} lost its frame protection")
+        a, b = C.get("home_twice") or ["", ""]
+        na = re.search(r"'nonce-([^']+)'", a or "")
+        nb = re.search(r"'nonce-([^']+)'", b or "")
+        if not (na and nb) or na.group(1) == nb.group(1) or len(na.group(1)) < 22:
+            errors += fail("the nonce is missing, short, or the same on two responses")
+        if "https://solesource-c6g.pages.dev/cdn-cgi/challenge-platform/" not in \
+                ((C.get("other_host") or {}).get(hdr) or ""):
+            errors += fail("the challenge path does not follow the host the page was asked on")
+        hold = C.get("holding") or {}
+        land = C.get("landing") or {}
+        if gated:
+            # (with the boards open, launch option C, /?tab=jobs is the board
+            # itself to an unsigned visitor: under its own policy, below)
+            if full.get("boards_open"):
+                if hold.get("status") != 200 or "'nonce-" not in (hold.get(hdr) or ""):
+                    errors += fail(f"with the boards open, an unsigned visitor's board page carries no policy: {hold}")
+            elif hold.get("status") != 403 or "'nonce-" not in (hold.get("enforce") or "") \
+                    or "sha256" in (hold.get("enforce") or "") or hold.get("report"):
+                errors += fail(f"the gate's holding page is not under an ENFORCED policy with no hashes: {hold}")
+            # THE PUBLIC FRONT PAGE runs no script either: it is served under the
+            # same enforced, hash-free policy (owner, 2026-10-22)
+            if land.get("status") != 200 or "'nonce-" not in (land.get("enforce") or "") \
+                    or "sha256" in (land.get("enforce") or "") or land.get("report"):
+                errors += fail(f"the landing page at / is not under an ENFORCED policy with no hashes: {land}")
+        # after launch an unsigned visitor gets the page itself, under its policy
+        elif hold.get("status") != 200 or "'nonce-" not in (hold.get(hdr) or ""):
+            errors += fail(f"with the gate off, an unsigned visitor's page carries no policy: {hold}")
+        # A 304 CARRIES NO POLICY while it reports, or it replaces the stored
+        # page's full one. Once enforced it carries the WHOLE enforced policy (so
+        # a page cached under report-only does not stay report-only), never the
+        # frame line alone that the asset server put on it.
+        for label, res in (C.get("r304") or {}).items():
+            e = res.get("enforce") or ""
+            if mode == "report":
+                if res.get("status") != 304 or e or res.get("report"):
+                    errors += fail(f"a 304 for {label} carries a policy header; the browser would copy it "
+                                   f"over the stored page's policy: {res}")
+            elif res.get("status") != 304 or res.get("report") or "'nonce-" not in e or "script-src" not in e:
+                errors += fail(f"in enforce mode a 304 for {label} carries less than the full enforced "
+                               f"policy; the browser would copy that over the stored page's: {res}")
+            elif label.startswith(("/alerts", "/claim", "/admin")) and "frame-ancestors 'none'" not in e:
+                errors += fail(f"in enforce mode a 304 for {label} dropped frame-ancestors")
+        if not C.get("r304"):
+            errors += fail("no 304 was asked about")
+        for label, res in (C.get("r304_enforce") or {}).items():
+            e = res.get("enforce") or ""
+            if "'nonce-" not in e or res.get("report"):
+                errors += fail(f"in enforce mode a 304 for {label} carries no enforced policy, so a page "
+                               f"cached under report-only stays report-only: {res}")
+            if label.startswith(("/alerts", "/admin")) and "frame-ancestors 'none'" not in e:
+                errors += fail(f"in enforce mode a 304 for {label} dropped frame-ancestors")
+        for label in ("/assets/logos/x.png", "/data/board.json"):
+            if (C.get("r304_enforce_files") or {}).get(label, {}).get("enforce"):
+                errors += fail(f"a 304 for the file {label} was given a page policy")
+        if "sandbox" not in ((C.get("r304_enforce_files") or {}).get("/assets/logos/x.svg") or {}).get("enforce", ""):
+            errors += fail("a 304 for an SVG lost its sandbox")
+        sv = C.get("svg") or {}
+        if "sandbox" not in (sv.get("enforce") or "") or "default-src 'none'" not in (sv.get("enforce") or ""):
+            errors += fail(f"an SVG is served without its sandbox policy: {sv}")
+        if "frame-ancestors 'none'" not in (C.get("holding_alerts") or {}).get("enforce", ""):
+            errors += fail("the holding page for /alerts dropped frame-ancestors")
+        # THE BEACON GOES WHERE THE PAGE'S OWN POLICY ALLOWS IT, and only with a
+        # token (functions/_middleware.js counted): once, on a 200 read with GET,
+        # never on the alerts, claim, sign-in, admin or beta pages, Job Hunter's
+        # sign-in hand-off (/oidc/authorize, a one-time code: review 2026-12-14),
+        # the gate's card or a 404, and nowhere while CF_BEACON_TOKEN is unset or
+        # malformed
+        cn = C.get("counted") or {}
+        if not cn:
+            errors += fail("gate_harness asked no beacon case")
+        for k in ("board", "role", "company", "state", "conference", "front", "spaced"):
+            c = cn.get(k) or {}
+            if c.get("status") != 200 or c.get("beacons") != 1 or (k != "spaced" and not c.get("token")):
+                errors += fail(f"a page a visitor reads ({k}) does not carry Cloudflare's beacon once with its token: {c}")
+        for k in ("board", "company"):
+            if not (cn.get(k) or {}).get("at_end"):
+                errors += fail(f"the beacon is not the last thing in the body of a page ({k})")
+        for k in ("oidc", "oidc_anon"):
+            if (cn.get(k) or {}).get("status") != 200:
+                errors += fail(f"the beacon case {k} asked no page: {cn.get(k)}")
+        # a visitor with no sign-in on a board page: once BOARDS_OPEN is true
+        # it is the page a visitor reads, counted once; until then the gate's
+        # card, a 403, never counted
+        for k in ("board_anon", "company_anon"):
+            c = cn.get(k) or {}
+            if full.get("boards_open") and (c.get("status") != 200 or c.get("beacons") != 1 or not c.get("token")):
+                errors += fail(f"with the boards open, a board page read with no sign-in ({k}) does not carry "
+                               f"Cloudflare's beacon once with its token: {c}")
+            if not full.get("boards_open") and (c.get("status") != 403 or c.get("beacons") != 0):
+                errors += fail(f"with the boards shut, a board page asked with no sign-in ({k}) is not the "
+                               f"gate's card with no beacon: {c}")
+        for k in ("alerts", "alerts_token", "claim", "signin", "admin", "beta", "card", "missing", "head",
+                  "unset", "short", "quoted", "oidc", "oidc_anon"):
+            if (cn.get(k) or {}).get("beacons", 1) != 0:
+                errors += fail(f"Cloudflare's beacon was added where it must not be ({k}): {cn.get(k)}")
+        mw = (ROOT / "functions" / "_middleware.js").read_text()
+        if 'export const BEACON = "https://static.cloudflareinsights.com/beacon.min.js";' not in mw:
+            errors += fail("the middleware's beacon is not served from the host the policy names (csp.BEACON_SCRIPT)")
+        if (C.get("plain") or {}).get("report") or (C.get("plain") or {}).get("enforce"):
+            errors += fail("a text/plain response was given a page policy")
+        ea = (C.get("enforce_alerts") or {}).get("enforce", "")
+        if not (ea.startswith("default-src 'none'") and ea.endswith("frame-ancestors 'none'")):
+            errors += fail(f"enforce mode on /alerts does not fold frame-ancestors into ONE header: {ea[-80:]}")
+        if (C.get("enforce_home") or {}).get("report"):
+            errors += fail("enforce mode still sends a report-only header")
+        for label, res in (C.get("broken") or {}).items():
+            home, al = res.get("home") or {}, res.get("alerts") or {}
+            if home.get("status") != 200 or "<p>page</p>" not in (home.get("body") or ""):
+                errors += fail(f"a {label} manifest cost the page itself")
+            if home.get("report") or home.get("enforce"):
+                errors += fail(f"a {label} manifest still produced a policy")
+            if al.get("enforce") != "frame-ancestors 'none'" or al.get("xfo") != "DENY":
+                errors += fail(f"a {label} manifest cost /alerts its frame protection")
 
     # 5. NOTHING TYPED
     for f in [ROOT / "index.html", ROOT / "alerts.html", ROOT / "claim.html", ROOT / "admin-web.html",
@@ -20969,7 +21429,9 @@ def check_search_and_previews_see_what_is_there() -> int:
                                "front page and its art, or the 404 page was not written")
         finally:
             bs.boards_signed_in = signed
-        if bs.boards_signed_in() != ("export const GATED = true;" in (ROOT / "functions" / "_gate.js").read_text()):
+        _gsrc = (ROOT / "functions" / "_gate.js").read_text()
+        if bs.boards_signed_in() != ("export const GATED = true;" in _gsrc
+                                     and "export const BOARDS_OPEN = false;" in _gsrc):
             errors += fail("build_site reads the gate's switch differently from the gate")
     bsrc = (ROOT / "scripts" / "build_site.py").read_text()
     if "': who is hiring' if hiring else ''" not in bsrc or '"h": bool(hiring)}' not in bsrc:
@@ -22742,30 +23204,35 @@ def check_admin_has_one_spelling() -> int:
     site is signed-in; on the pages.dev alias after launch it was the
     2026-09-25 leak again. The root middleware refuses any spelling of /admin
     that is not the plain one, before anything is served. Driven through the
-    real middleware by gate_harness.
+    real middleware by gate_harness, on a copy of functions/ with BOARDS_OPEN
+    each way (review, 2026-12-14): the open boards must not open a spelling.
     """
-    import subprocess
     if not shutil.which("node"):
         print("  note: node is not installed; the /admin spellings were not driven")
         return 0
-    r = subprocess.run(["node", str(ROOT / "scripts" / "gate_harness.mjs")],
-                       capture_output=True, text=True, timeout=300)
-    try:
-        d = json.loads(r.stdout).get("disguised") or {}
-    except ValueError:
-        return fail(f"gate_harness.mjs printed no JSON: {r.stderr[-300:]}")
     errors = 0
-    for p in ("/%61dmin/data.json", "/admin%2Fdata.json", "//admin/data.json",
-              "/ADMIN/data.json", "/%41dmin/", "/x%2F..%2Fadmin/data.json",
-              "/.%2Fadmin/data.json", "/%2E%2Fadmin/data.json", "/c/..%5Cadmin/x",
-              "/c/a%2Fb"):
-        res = d.get(p) or {}
-        if res.get("status") != 404 or res.get("reached"):
-            errors += fail(f"{p} reached the asset server ({res.get('status')}); it decodes to "
-                           f"/admin past the admin door")
-    for p in ("/admin/data.json", "/administration", "/c/admin-co"):
-        if not (d.get(p) or {}).get("reached"):
-            errors += fail(f"{p} was refused; only a disguised /admin may be")
+    for open_ in _BOARDS_BOTH_WAYS:
+        label = f"BOARDS_OPEN {str(open_).lower()}"
+        out = _gate_harness_with(BOARDS_OPEN=open_)
+        if isinstance(out, str):
+            errors += fail(f"with {label}: {out}")
+            continue
+        if out.get("boards_open") is not open_:
+            errors += fail(f"gate_harness ran with {label} but read boards_open={out.get('boards_open')}; "
+                           f"the copy was not switched")
+            continue
+        d = out.get("disguised") or {}
+        for p in ("/%61dmin/data.json", "/admin%2Fdata.json", "//admin/data.json",
+                  "/ADMIN/data.json", "/%41dmin/", "/x%2F..%2Fadmin/data.json",
+                  "/.%2Fadmin/data.json", "/%2E%2Fadmin/data.json", "/c/..%5Cadmin/x",
+                  "/c/a%2Fb"):
+            res = d.get(p) or {}
+            if res.get("status") != 404 or res.get("reached"):
+                errors += fail(f"with {label}, {p} reached the asset server ({res.get('status')}); it "
+                               f"decodes to /admin past the admin door")
+        for p in ("/admin/data.json", "/administration", "/c/admin-co"):
+            if not (d.get(p) or {}).get("reached"):
+                errors += fail(f"with {label}, {p} was refused; only a disguised /admin may be")
     return errors
 
 
@@ -39853,6 +40320,7 @@ def check_brand() -> int:
     text = js.read_text()
     bad = 0
     for const, want in (("SITE", brand.SITE), ("DOMAIN", brand.DOMAIN),
+                        ("OLD_DOMAIN", brand.OLD_DOMAIN),
                         ("NAME", brand.NAME), ("FROM", brand.FROM),
                         ("PUBLIC_ASSETS", brand.PUBLIC_ASSETS),
                         ("WHAT", brand.WHAT)):
@@ -93610,6 +94078,8 @@ def main() -> int:
     errors += check_web_ruling_stores_a_handle_not_a_person()
     errors += check_the_admin_door_is_verified_on_every_hostname()
     errors += check_the_site_is_signed_in_only_until_launch()
+    errors += check_launch_opens_the_boards_and_nothing_else()
+    errors += check_the_build_follows_the_launch_switch()
     errors += check_a_phone_ruling_stays_ruled()
     errors += check_a_phone_session_cannot_kill_the_nightly_run()
     errors += check_the_desk_admin_says_what_it_did()

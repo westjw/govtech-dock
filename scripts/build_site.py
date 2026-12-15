@@ -3737,6 +3737,19 @@ def google_sign_in() -> bool:
     return m.group(1) == "true"
 
 
+def boards_version(html: str, public: bool) -> str:
+    """landing.html carries both versions of every line the launch switch
+    changes, between <!--boards-shut--> and <!--boards-open--> markers (owner,
+    2026-12-11, option C: "Open the job and company pages, keep the landing
+    page as the front door"). Keep the one functions/_gate.js says - shut
+    while boards_signed_in(), open once BOARDS_OPEN is true - and drop the
+    markers. The same rule as sign_in_version, for the same reason: the file
+    is served as built, and a page carrying both would say both."""
+    keep, drop = ("open", "shut") if public else ("shut", "open")
+    html = re.sub(rf"<!--boards-{drop}-->.*?<!--/boards-{drop}-->", "", html, flags=re.S)
+    return re.sub(rf"<!--/?boards-{keep}-->", "", html)
+
+
 def sign_in_version(html: str, google: bool) -> str:
     """landing.html carries both versions of every line "Continue with Google"
     changes, between <!--google-on--> and <!--google-off--> markers (owner,
@@ -3760,7 +3773,8 @@ def sign_in_version(html: str, google: bool) -> str:
 # board rows reach a page a visitor with no sign-in can read, so it carries
 # only what the owner named: a role's title, its company and the pay the
 # posting states. Each item links to the sign-in, which returns the person to
-# that role or that conference's page.
+# that role or that conference's page - or, once the boards are open
+# (functions/_gate.js BOARDS_OPEN), to the page itself (_door).
 TICKER_JOBS = 18          # the newest roles on the front page, one per company
 TICKER_WEEK_MAX = 12      # conferences in this week's lane at most
 TICKER_NEXT = 4           # the next ones, shown on a week with none
@@ -3821,9 +3835,16 @@ def _signin_to(path: str) -> str:
     return brand.SITE + "/signin?to=" + urllib.parse.quote(path, safe="")
 
 
+def _door(path: str) -> str:
+    """Where a front-page item opens `path`: through the sign-in while the
+    boards are signed-in, the page itself once they are open."""
+    import brand
+    return _signin_to(path) if boards_signed_in() else brand.SITE + path
+
+
 def _ticker_job(p: dict, still: bool) -> str:
     e = lambda v: html.escape(str(v), quote=True)  # noqa: E731
-    href = _signin_to("/?role=" + urllib.parse.quote(str(p["id"]), safe=""))
+    href = _door("/?role=" + urllib.parse.quote(str(p["id"]), safe=""))
     pay = _pay_text(p.get("comp"))
     pay = f'<span class="job-p"><span class="sr">, pay </span>{e(pay)}</span>' if pay else ""
     tab = ' tabindex="-1"' if still else ""
@@ -3833,7 +3854,7 @@ def _ticker_job(p: dict, still: bool) -> str:
 
 def _ticker_conf(c: dict, still: bool) -> str:
     e = lambda v: html.escape(str(v), quote=True)  # noqa: E731
-    href = _signin_to(f"/e/{_slugify(c['tag'])}")
+    href = _door(f"/e/{_slugify(c['tag'])}")
     city = (f'<span class="conf-c"><span class="sr">, </span>{e(c["city"])}</span>'
             if str(c.get("city") or "").strip() else "")
     tab = ' tabindex="-1"' if still else ""
@@ -3881,12 +3902,14 @@ def fill_landing(page: str, board: dict) -> str:
 
 
 def ship_file(name: str, out: pathlib.Path, board: dict | None = None) -> None:
-    """One of SHIP into the output, landing.html with its sign-in chosen and
-    its two tickers filled from `board` (data/board.json when not given)."""
+    """One of SHIP into the output, landing.html with its sign-in and its
+    launch version chosen and its two tickers filled from `board`
+    (data/board.json when not given)."""
     if name == "landing.html":
         if board is None:
             board = json.loads((ROOT / "data" / "board.json").read_text())
-        page = sign_in_version((ROOT / name).read_text(), google_sign_in())
+        page = boards_version(sign_in_version((ROOT / name).read_text(), google_sign_in()),
+                              not boards_signed_in())
         (out / name).write_text(fill_landing(page, board))
     else:
         shutil.copy2(ROOT / name, out / name)
@@ -3894,13 +3917,21 @@ def ship_file(name: str, out: pathlib.Path, board: dict | None = None) -> None:
 
 def boards_signed_in() -> bool:
     """Whether the boards are for signed-in members only: functions/_gate.js
-    GATED, read off the source the Function runs, so the crawl files and
-    the gate cannot disagree."""
+    GATED, and BOARDS_OPEN not yet switched on (launch, option C, owner
+    2026-12-11), read off the source the Function runs, so the crawl files,
+    the front page's links and the gate cannot disagree."""
     src = (ROOT / "functions" / "_gate.js").read_text()
     m = re.search(r"^export const GATED = (true|false);", src, re.M)
-    if not m:
-        raise SystemExit("functions/_gate.js declares no GATED; refusing to guess what is public")
-    return m.group(1) == "true"
+    o = re.search(r"^export const BOARDS_OPEN = (true|false);", src, re.M)
+    if not m or not o:
+        raise SystemExit("functions/_gate.js declares no GATED or no BOARDS_OPEN; "
+                         "refusing to guess what is public")
+    return m.group(1) == "true" and o.group(1) == "false"
+
+
+# What robots.txt keeps crawlers off once the boards are public: the doors
+# that keep a sign-in (functions/_gate.js) or carry a token in the address.
+SIGNED_IN_DOORS = ("/admin", "/alerts", "/api/", "/beta", "/claim", "/oidc/", "/signin")
 
 
 # CLOUDFLARE SERVES THE EXTENSIONLESS FORM AND 308s THE OTHER.
@@ -4035,10 +4066,16 @@ def write_crawl_files(out: pathlib.Path, board: dict, brand: dict) -> dict:
     for u, seen in unread:
         urls.append((u, "daily", "0.7", seen))
     _write_sitemap(out, urls)
+    # THE DOORS THAT KEEP THEIR SIGN-IN once the boards open (functions/
+    # _gate.js BOARDS_OPEN): every company page links to /claim?co= and
+    # /alerts?company=, so a crawler following them would spend a Function
+    # request on a noindex sign-in card each, thousands a crawl
     (out / "robots.txt").write_text(
-        "# Every page here is public and meant to be found.\n"
+        "# Every board page here is public and meant to be found. The doors\n"
+        "# below need a sign-in or carry a token, so crawlers are kept off them.\n"
         "User-agent: *\n"
         "Allow: /\n"
+        + "".join(f"Disallow: {d}\n" for d in SIGNED_IN_DOORS) +
         "# data/ is NOT disallowed: the board draws every role page from\n"
         "# data/board.json, and a crawler that may not fetch it renders an\n"
         "# error message instead of the role.\n"
