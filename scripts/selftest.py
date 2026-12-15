@@ -15536,9 +15536,10 @@ def check_every_reader_sees_every_group_a_company_is_filed_under() -> int:
       run by node through scripts/filings_harness.mjs;
     - the static /c/ page says "Sells to: schools" with the quote and link,
       and lists the extras, and the label is never a filing;
-    - the jobs and companies dropdowns, home's department list, the posting
-      search text and Market intel's by-sector hint read every filing (their
-      lines are pinned: each is a local inside a view that only draws).
+    - the jobs and companies dropdowns, home's department list and the posting
+      search text read every filing (their lines are pinned: each is a local
+      inside a view that only draws). Market intel's by-sector hint went with
+      its tab (2026-12-15).
     """
     import shutil, subprocess
     import build_site as bs
@@ -15552,8 +15553,7 @@ def check_every_reader_sees_every_group_a_company_is_filed_under() -> int:
              "the companies tab's group dropdown"),
             ("const ALL_SECTORS=[...new Set(D.postings.flatMap(x=>coFilings(x).map(f=>f.sector)).filter(Boolean))];",
              "home's department list"),
-            ('${coFilings(p).map(f=>f.category).join(" ")}', "a posting's search text"),
-            ("secs.reduce((x,[,n])=>x+n,0)>(t.openings||0)", "Market intel's by-sector hint")):
+            ('${coFilings(p).map(f=>f.category).join(" ")}', "a posting's search text")):
         if line not in html:
             errors += fail(f"{what} no longer reads every group a role or company is filed under")
     if shutil.which("node"):
@@ -20753,11 +20753,6 @@ def check_conference_counts_reach_both_events() -> int:
         errors += fail("the Conferences header sums per-event company counts. "
                        "Now that a company found at two shows counts at both, "
                        "that adds Axon twice; it must count distinct companies")
-    if "unreadableCount()" not in html:
-        errors += fail("index.html has no single unreadableCount(). Market "
-                       "intel printed the last run's fetch failures (17) under "
-                       "a label Companies answers with 912 and How with 762 - "
-                       "three numbers for one question, on one board")
     for bad in ("${D.unreadable} boards could not be",
                 '<div class="bignum">${D.unreadable}</div>'):
         if bad in html:
@@ -29889,7 +29884,6 @@ def check_every_control_answers_the_keyboard() -> int:
             # are still rows.
             (r'row\.className="row clk"; reachable\(row\);', 3, "a row that opens a company or role"),
             (r'reachable\(more(,"button")?\);', 2, "a Show more / See all control"),
-            (r'd\.className="kv clk"; reachable\(d\);', 1, "a Market intel row"),
             (r'el\.style\.cursor="pointer"; reachable\(el,"button"\);', 1, "a conference calendar row"),
             (r'<span class="pay(all|off)" tabindex="0" role="button">', 3, "an include/set-aside switch"),
             (r'<span tabindex="0" role="button" class="colink co(text|wide)"', 4, "a widen/narrow switch"),
@@ -36039,21 +36033,10 @@ def check_an_unread_board_is_never_described_as_read() -> int:
     import build_site as bs
     errors = 0
     front = _harness().get("front") or {}
-    intel, how = front.get("intel") or "", front.get("how") or ""
+    how = front.get("how") or ""
     board = json.loads((DATA / "board.json").read_text())
     orgs = board["organizations"]
     read = [o for o in orgs if bs.board_state(o) == "read" and not o.get("shares_board_with")]
-    m = re.search(r"Company phase, of the ([\d,]+) boards we read", intel)
-    if not m or int(m.group(1).replace(",", "")) != len(read):
-        errors += fail("Market intel counts phases over boards nobody read")
-    tf = re.search(r"<strong>(\d+)</strong> too few openings to read", intel)
-    want_tf = sum(1 for o in read if (o.get("phase") or "").startswith("too few"))
-    if tf and int(tf.group(1)) != want_tf:
-        errors += fail(f"intel says {tf.group(1)} 'too few openings to read'; of the "
-                       f"boards we read it is {want_tf}")
-    if "open postings</div>" in intel or "could not be\n    read this run" in intel:
-        errors += fail("intel puts postings beside openings, or calls the standing "
-                       "unreadable boards this run's failures")
     hand = sum(1 for o in orgs if bs.board_state(o) != "read" and (o.get("open_roles") or 0) > 0)
     if hand and f"except {hand:,} whose roles a\n    person captured by hand" not in how:
         errors += fail("the How tab says every unread or boardless company shows no roles; "
@@ -36222,7 +36205,7 @@ def check_every_view_is_announced_and_named() -> int:
         if needle in ix:
             errors += fail(f"a view section still skips a heading level: {needle}")
     if re.search(r'<h3 style="font-size:13px', ix):
-        errors += fail("Market intel or the role page still opens its sections at h3")
+        errors += fail("the role page still opens its sections at h3")
     cl = (ROOT / "claim.html").read_text()
     for tid in ("f-description", "f-p1", "f-p2", "f-p3", "f-note"):
         m = re.search(r'<textarea id="' + tid + r'"[^>]*>', cl)
@@ -38664,6 +38647,44 @@ console.log(JSON.stringify(out));
     return errors
 
 
+def check_market_intel_is_gone() -> int:
+    """MARKET INTEL IS GONE (owner, 2026-12-15: "kill market intel entirely").
+
+    The tab, its view, its title, its head tags, its sitemap entry and its
+    share card all went, and an old ?tab=intel (or ?tab=market, its name until
+    2026-10-07) link opens the front page instead of a blank view. Held here so
+    no one half of it comes back alone: a sitemap entry or a share card for a
+    tab the app does not have is the ghost the 2026-10-06 launch audit found.
+    The counts it drew stay in board.json's totals, which other views read.
+    """
+    errors = 0
+    ix = (ROOT / "index.html").read_text()
+    js = re.sub(r"/\*.*?\*/", "", ix, flags=re.S)
+    tabs = re.search(r"const TABS=\[(.*?)\];", ix, re.S)
+    if not tabs or '"intel"' in tabs.group(1):
+        errors += fail("index.html's TABS still lists Market intel")
+    if re.search(r"\bfunction intel\(", js) or re.search(r"saved:savedView,intel\b", js):
+        errors += fail("index.html still draws or registers a Market intel view")
+    if re.search(r"\bintel:\s*\"", js):
+        errors += fail("index.html still titles a Market intel view")
+    if '/^(intel|market)$/.test(u.get("tab"))?"home"' not in js:
+        errors += fail("an old ?tab=intel or ?tab=market link no longer opens the front page")
+    mw = (ROOT / "functions" / "_middleware.js").read_text()
+    if re.search(r"^\s+intel: \[", mw, re.M):
+        errors += fail("_middleware.js still describes ?tab=intel")
+    if '"intel"' in (ROOT / "scripts" / "build_site.py").read_text():
+        errors += fail("build_site.py still lists ?tab=intel in the sitemap")
+    if (ROOT / "assets" / "og" / "intel.png").exists():
+        errors += fail("assets/og/intel.png is still shipped for a tab the app does not have")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import make_og_cards as _og
+    if "intel" in _og.CARDS:
+        errors += fail("make_og_cards.CARDS still draws a Market intel card")
+    if re.search(r"market intel", (ROOT / ".github" / "workflows" / "refresh.yml").read_text(), re.I):
+        errors += fail("refresh.yml still names a market intel build")
+    return errors
+
+
 def check_every_view_has_a_heading_and_a_way_past_the_header() -> int:
     """One h1 per view, a skip link, and no input named only by a placeholder.
 
@@ -38681,7 +38702,7 @@ def check_every_view_has_a_heading_and_a_way_past_the_header() -> int:
     # four: the Map tab's "Where the desks are" went with it (owner, 2026-10-27)
     if '<h2 class="ptitle">' in src or titles != 4:
         errors += fail(f"a view title is no longer the page's h1 ({titles} of 4)")
-    for view in ("SLED JOBS: jobs at govtech companies", "Saved", "Market intel"):
+    for view in ("SLED JOBS: jobs at govtech companies", "Saved"):
         if f'<h1 class="vh">{view}</h1>' not in src:
             errors += fail(f"the {view!r} view has no h1")
     if not _re.search(r'<h1 style="[^"]*">\$\{esc\(p\.title\)\}</h1>', src):
@@ -52420,7 +52441,7 @@ def check_successfactors_unify_reads_its_sitemap() -> int:
             night.cleanup()
         wf_ = (ROOT / ".github" / "workflows" / "refresh.yml").read_text()
         for step_, run_ in (("Refresh hiring data", "python scripts/refresh.py"),
-                            ("Build the job board and market intel", "python scripts/build_board.py")):
+                            ("Build the job board", "python scripts/build_board.py")):
             block_ = wf_[wf_.index(f"- name: {step_}"):]
             block_ = block_[:block_.index(run_)]
             if "GOVTECH_DOCK_UNIFY_NIGHT: ${{ runner.temp }}/unify_night.json" not in block_:
@@ -54949,27 +54970,8 @@ def check_a_company_phase_reads_its_whole_hiring() -> int:
                          "the company story")):
         if needle not in js:
             errors += fail(f"{why} states the phase as if it read the roles listed alone")
-    if not shutil.which("node"):
-        print("  SKIP: node is not installed here, so Market intel was not drawn")
-        return errors
-    import build_site as bs
-    board = _waiting_marked_board()
-    h = _harness_on(board)
-    intel = (h.get("front") or {}).get("intel") or ""
-    if h.get("errors") or not intel:
-        return errors + fail(f"Market intel could not be drawn: {h.get('errors')}")
-    read = [o for o in board["organizations"]
-            if bs.board_state(o) == "read" and not o.get("shares_board_with")]
-    rows = dict((k, int(n)) for n, k in re.findall(r'<div class="kv"><strong>(\d+)</strong> ([^<]*)</div>',
-                                                   intel.split("Company phase", 1)[-1].split("<div style", 1)[0]))
-    want_rows = collections.Counter((o["phase"].split(":")[0] if o.get("phase")
-                                     else "no phase: roles this board leaves out could change it")
-                                    for o in read)
-    if rows != dict(want_rows):
-        errors += fail(f"Market intel's Company phase rows are {rows}; the boards we read say "
-                       f"{dict(want_rows)} (a null phase is 'no phase', never a blank row)")
-    if "These count the roles listed on this board" not in intel:
-        errors += fail("Market intel's function bars do not say they count the roles listed here")
+    # Market intel's Company phase rows and function bars were drawn here
+    # until the tab was taken out (2026-12-15)
     return errors
 
 
@@ -112146,6 +112148,7 @@ def main() -> int:
     errors += check_reading_text_is_never_set_in_fog()
     errors += check_assistive_tech_hears_what_changed()
     errors += check_every_view_has_a_heading_and_a_way_past_the_header()
+    errors += check_market_intel_is_gone()
     errors += check_news_labels_make_no_false_claims()
     errors += check_the_page_works_without_javascript()
     errors += check_html_reader_takes_a_links_own_job_label()

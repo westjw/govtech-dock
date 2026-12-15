@@ -2275,8 +2275,8 @@ document.addEventListener("error",logoEvent,true);
 /* "How listings get here" is in the deck's header for a reason: this board's
    whole claim is that it says where a number came from, and a stranger has
    nowhere to check that unless it is one click from the top of every page. */
-const TABS=[["home","Home"],["jobs","Jobs"],["companies","Companies"],["conferences","Conferences"],["saved","Saved"],
-  ["intel","Market intel"]];
+/* Market intel is gone (owner, 2026-12-15: "kill market intel entirely"). */
+const TABS=[["home","Home"],["jobs","Jobs"],["companies","Companies"],["conferences","Conferences"],["saved","Saved"]];
 /* "How listings get here" is NOT in the nav any more - the owner asked for it
    out, it was the seventh item and the longest label in a row that has to fit
    on a phone.
@@ -3058,9 +3058,9 @@ function noBoardNote(o){
   /* A board we HAVE and could not read this run is not a board we never found,
      and until now only the second case said anything. The first showed a bare
      zero: 64 companies on this build, 524 postings between them, every one of
-     their pages reading "0 open roles" with nothing to say otherwise. Market
-     Intel discloses the count in a sentence at the bottom of a different tab,
-     which is not where somebody decides whether to apply.
+     their pages reading "0 open roles" with nothing to say otherwise. A count
+     in a sentence at the bottom of a different tab (the old Market intel tab)
+     is not where somebody decides whether to apply.
 
      This is the same rule the rest of the board runs on. A page scan never
      proves absence; neither does a failed fetch. */
@@ -4362,9 +4362,10 @@ function oldGroup(sec,cat){
    copies of this rule is how it came to be true in one of them. */
 function tabFromUrl(u,fallback){
   if(!u)return fallback;
-  // "market" is what the sitemap and the head tags called the intel tab
-  // until 2026-10-07; a link already made with it opens the tab it meant
-  if(u.get("tab"))return u.get("tab")==="market"?"intel":u.get("tab");
+  // "intel" (and "market", its name until 2026-10-07) was the Market intel
+  // tab, taken out 2026-12-15 on the owner's word; a link already made with
+  // either opens the front page rather than a blank view
+  if(u.get("tab"))return /^(intel|market)$/.test(u.get("tab"))?"home":u.get("tab");
   if(u.get("role"))return "jobs";
   if(u.get("co"))return "companies";
   // a conference panel sits on the conferences tab; Back onto ?e= drew it
@@ -7812,15 +7813,6 @@ function coRivals(o,sibs,inCat){
    no source links on the page). Sources stay in the data, where the agent
    door checks every sentence against the page it came from; a write-up the
    owner wrote by hand is his own word and is labelled as his. */
-/* HOW MANY BOARDS CANNOT BE READ, asked once and answered once. Three
-   surfaces asked it and got three numbers: Market intel printed
-   D.unreadable (17, the last run's fetch failures), Companies said 912 (no
-   board on file at all, a different fact), and How computed 762. A reader
-   comparing two tabs finds the board contradicting itself. */
-function unreadableCount(){
-  return (D.organizations||[]).filter(o=>o.enumerable===false||o.unreadable).length;
-}
-
 /* THEIR OWN NEWSROOM, and the state matters more than the list.
    An empty list means one of five different things and a page that renders
    them all as "no news" makes a claim the record does not support. The
@@ -8278,102 +8270,6 @@ function alertOnCompany(id){ location.href="/alerts?company="+encodeURIComponent
 function coShowAll(fam){
   if(CO_OPEN_GROUPS.has(fam)) CO_OPEN_GROUPS.delete(fam); else CO_OPEN_GROUPS.add(fam);
   co(CO,true);
-}
-
-// ------------------------------------------------------------------ market intel
-function intel(){
-  const t=D.totals, secs=Object.entries(t.sectors).sort((a,b)=>b[1]-a[1]);
-  const fams=Object.entries(t.families).sort((a,b)=>b[1]-a[1]);
-  const maxF=Math.max(...fams.map(([,n])=>n));
-  const byPhase={};
-  // over boards we read: 1,763 unread or boardless companies were counted
-  // as "too few openings to read" (launch audit 2)
-  // boards, not companies: six share another company's board and carry no
-  // roles of their own, which made 443 "boards we read" beside 437
-  const readOrgs=D.organizations.filter(o=>boardState(o)==="read"&&!o.shares_board_with);
-  // a company's phase reads its whole board, the roles not listed here too, and
-  // is null where roles this board drops uncounted could change it (build_board.
-  // hiring_phase, 2026-12-08): those are counted as no phase, never as a phase
-  const NO_PHASE="no phase: roles this board leaves out could change it";
-  readOrgs.forEach(o=>{const k=o.phase?o.phase.split(":")[0]:NO_PHASE;byPhase[k]=(byPhase[k]||0)+1;});
-  const hiring=D.organizations.filter(o=>o.open_roles>0).length;
-  const handRead=D.organizations.filter(o=>boardState(o)==="unread"&&o.open_roles>0).length;
-  const topGtm=[...D.organizations].sort((a,b)=>(b.families?.gtm||0)-(a.families?.gtm||0)).slice(0,8);
-  const topEng=[...D.organizations].sort((a,b)=>(b.families?.engineering||0)-(a.families?.engineering||0)).slice(0,8);
-  $("#view").innerHTML=`<h1 class="vh">Market intel</h1>
-    <div class="cards">
-      ${/* OPENINGS BESIDE OPENINGS. "8,062 open postings" stood beside 773
-            quota-carrying OPENINGS, and the bars below sum openings too
-            (launch audit 2, 2026-10-09). */""}
-      <div class="card"><div class="bignum">${(t.openings||0).toLocaleString()}</div><div class="lbl">open roles, in ${(t.postings||0).toLocaleString()} postings</div></div>
-      <div class="card"><div class="bignum">${(t.quota_carrying||0).toLocaleString()}</div><div class="lbl">quota-carrying</div></div>
-      <div class="card"><div class="bignum">${hiring.toLocaleString()}</div><div class="lbl">companies hiring</div></div>
-      <!-- ONE DEFINITION OF UNREADABLE, SHARED. This printed D.unreadable,
-           which is how many boards failed to FETCH on the last run (17),
-           under a label the Companies tab answers with 912 and the How tab
-           with 762. Three numbers, one question. The honest one is the How
-           tab's: a board exists and its roles cannot be read. -->
-      <div class="card"><div class="bignum">${unreadableCount().toLocaleString()}</div><div class="lbl">boards unreadable</div></div>
-    </div>
-    <h2 style="font-size:13px">Where the hiring is, by function</h2>
-    <p class="hint" style="max-width:74ch;margin-top:0">These count the roles listed on this board
-      only. A company's roles that we do not list are not in them.</p>
-    ${fams.map(([f,n])=>`<div class="kv"><span style="display:inline-block;width:34px;text-align:right">${n}</span>
-      <span class="barfill" style="width:${Math.max(6,Math.round(n/maxF*300))}px"></span>
-      ${esc(FAM[f]||f)}</div>`).join("")}
-    <h2 style="font-size:13px;margin-top:20px">By sector</h2>
-    ${/* an opening filed under two groups counts in each (build_board.
-          board_totals), so the bars can add up to more than the openings */""}
-    ${secs.reduce((x,[,n])=>x+n,0)>(t.openings||0)?`<p class="hint" style="max-width:74ch;margin-top:0">A
-      role filed under more than one group counts in each, so these add up to more
-      than the open roles above.</p>`:""}
-    ${secs.map(([s,n])=>`<div class="kv"><span style="display:inline-block;width:34px;text-align:right">${n}</span>
-      <span class="barfill" style="width:${Math.max(6,Math.round(n/secs[0][1]*300))}px"></span>
-      ${esc(s)}</div>`).join("")}
-    ${t.pay_stated_postings===undefined?"":`
-    <h2 style="font-size:13px;margin-top:20px">What we know about pay</h2>
-    <div class="kv"><strong>${t.pay_stated_postings.toLocaleString()}</strong> of
-      ${t.postings.toLocaleString()} postings state a figure${
-      t.pay_source?` (${Object.entries(t.pay_source).map(([k,n])=>
-        `${n.toLocaleString()} ${k==="ats"?"published by the job board"
-          :"read out of the description"}`).join(", ")})`:""}.</div>
-    ${t.jd_read_postings===undefined?"":`<div class="kv"><strong>${
-      t.jd_read_postings.toLocaleString()}</strong> descriptions read,
-      ${t.jd_unread_postings.toLocaleString()} postings not read.</div>`}
-    <p class="hint" style="max-width:74ch">Two separate facts, and they do not partition the
-      board: a posting we never read may state pay we have not seen, and a posting that states
-      nothing is not a posting that pays nothing. Neither number supports &ldquo;the rest pay
-      less&rdquo;.</p>`}
-    <h2 style="font-size:13px;margin-top:20px">Company phase, of the ${readOrgs.length.toLocaleString()} boards we read</h2>
-    ${Object.entries(byPhase).sort((a,b)=>b[1]-a[1]).map(([k,n])=>
-      `<div class="kv"><strong>${n}</strong> ${esc(k)}</div>`).join("")}
-    <div style="display:flex;gap:34px;flex-wrap:wrap;margin-top:20px">
-      <div><h2 style="font-size:13px">Most sales &amp; marketing roles listed</h2>
-        <div id="i-gtm"></div></div>
-      <div><h2 style="font-size:13px">Most engineering roles listed</h2>
-        <div id="i-eng"></div></div>
-    </div>
-    <p class="hint">Hiring composition is the signal. A company hiring mostly engineers is
-    building; one hiring mostly sellers is pushing go to market; one hiring mostly delivery
-    and support is absorbing customers it already won. A company's phase reads its whole board, the
-    roles we do not list included, and none is given where roles we leave out uncounted could
-    change it. ${unreadableCount().toLocaleString()} boards are
-    ones our reader cannot open, a standing state rather than this run's failures, so those
-    companies show no count rather than a zero${handRead?`, except ${handRead.toLocaleString()} whose
-    roles a person captured by hand`:""}.</p>`;
-  // built rather than stringified, for the same reason as every other row here
-  const leaders=(hostId,list,key)=>{
-    const host=$("#"+hostId); if(!host)return;
-    list.filter(o=>o.families&&o.families[key]).forEach(o=>{
-      const d=document.createElement("div");
-      d.className="kv clk"; reachable(d);
-      d.innerHTML=`<strong>${o.families[key]}</strong> ${esc(o.name)}`;
-      d.onclick=()=>co(o.id);
-      host.appendChild(d);
-    });
-  };
-  leaders("i-gtm",topGtm,"gtm");
-  leaders("i-eng",topEng,"engineering");
 }
 
 // ---------------------------------------------------------- how it gets here
@@ -10910,7 +10806,7 @@ function wireCfRows(){
 }
 
 const VIEWS=Object.assign(Object.create(null),
-  {home,jobs,companies,conferences,saved:savedView,intel,how});
+  {home,jobs,companies,conferences,saved:savedView,how});
 /* ?tab= comes off a url a stranger can edit, so an unknown value falls back to
    the board rather than throwing and leaving a blank page behind. */
 /* THE BOARD IS OLD AND THE PAGE SHOULD SAY SO WHERE A VISITOR IS LOOKING.
@@ -10973,8 +10869,7 @@ function markNav(){
    2026-10-09). The middleware gives a shared link the same words. */
 // "jobs at govtech companies" since 2026-12-08: the board is every SLED role
 const VIEW_TITLES={jobs:"Jobs at govtech companies",companies:"Govtech companies",
-  conferences:"Govtech conferences",
-  intel:"Govtech market intel",saved:"Saved",how:"How listings get here"};
+  conferences:"Govtech conferences",saved:"Saved",how:"How listings get here"};
 function viewTitle(){
   if(tab==="jobs"&&ROLE){
     const p=D.postings.find(x=>x.id===ROLE)||D.postings.find(x=>x.id.startsWith(ROLE+"::"));

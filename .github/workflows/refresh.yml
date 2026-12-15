@@ -202,7 +202,7 @@ jobs:
         timeout-minutes: 20
         run: python scripts/fetch_logos.py --limit 80
 
-      - name: Build the job board and market intel
+      - name: Build the job board
         id: build
         # Keeps every posting, not only AE reqs: the board and the intel both
         # depend on knowing what KIND of hiring a company is doing.

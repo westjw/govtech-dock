@@ -51,9 +51,7 @@ CARDS = {
     "conferences": ("Where they exhibit",
                     "the floors these companies stand on, with dates"),
     # keyed by the app's tab names, which the middleware turns into
-    # /assets/og/<tab>.png ("market" was the old name of intel)
-    "intel": ("What the hiring looks like",
-              "who is growing, where, and in what"),
+    # /assets/og/<tab>.png (Market intel's card went with the tab, 2026-12-15)
     "alerts": ("The new roles, by email",
                "on the days you choose, above the threshold you set"),
 }

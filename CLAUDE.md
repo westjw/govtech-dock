@@ -282,7 +282,7 @@ with the company cards").
   reads the company's whole board, roles shown, waiting and let in (not yet drawn) alike,
   each opening once (`build_board.mark_waiting`, `hiring_phase`), and is null where roles
   dropped with no note (a giant's cut, sled_only, federal, one opening per ruling out)
-  could change it; the role view, the story and Market intel say so (`phase_unlisted`).
+  could change it; the role view and the story say so (`phase_unlisted`).
   `check_a_company_phase_reads_its_whole_hiring`.
 - **Round corners are the conferences design's exception to --radius.** They
   stay inside the bar, its popover and the cards; toggles, selects and chips
@@ -2071,9 +2071,9 @@ The owner's answers of 2026-12-15 (regroup, Option A), in `scripts/placements.py
   must name no group, and at least as many buyer sentences that must name theirs.
 - **Every reader sees every group** (`placements.filings`, `coFilings`): the
   company story ("Also filed under ..."), the card, the posting search text, the
-  jobs/companies/home group lists, Market intel (`totals.sectors` counts each
-  group an opening is filed under, so it can add up to more than the openings,
-  and the tab says so), `q_placement`, the Sort board (an extra's card is badged
+  jobs/companies/home group lists, `totals.sectors` (counts each group an
+  opening is filed under, so it can add up to more than the openings; Market
+  intel drew it until the tab was taken out, 2026-12-15), `q_placement`, the Sort board (an extra's card is badged
   with its main group, never dragged, and counts only the roles the role rule
   files in that group) and the spreadsheet's "Also filed under"
   column. `check_every_reader_sees_every_group_a_company_is_filed_under`,
@@ -10206,8 +10206,8 @@ produced nothing", which the board counts as not read.
   board is byte for byte the board it was (no `page_read` key, no "page
   read" state, no `read_by`). The nightly passes the flag and PAGE_READER=1
   (next bullet); the key is the third switch.
-- **Live in the nightly (2026-12-08).** refresh.yml's "Build the job board
-  and market intel" step runs `build_board.py --render-budget 900
+- **Live in the nightly (2026-12-08).** refresh.yml's "Build the job board"
+  step runs `build_board.py --render-budget 900
   --page-reader` with `PAGE_READER: "1"` and `ANTHROPIC_API_KEY: ${{
   secrets.ANTHROPIC_API_KEY }}`, and NO other step names the key, the switch
   or the reader (`check_the_nightly_reads_pages_in_its_build_step_only`,

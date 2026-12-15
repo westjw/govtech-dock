@@ -441,8 +441,8 @@ try {
     if (k === "getElementById") return (id) => (id === "view" ? v2 : S);
     return S;
   } });
-  // the Market intel and How tabs, on the real board
-  for (const [k, fn] of [["intel", "intel"], ["how", "how"]]) {
+  // the How tab, on the real board (Market intel went 2026-12-15)
+  for (const [k, fn] of [["how", "how"]]) {
     try { rec2.innerHTML = ""; vm.runInContext(`D = __real; ${fn}();`, ctx); front[k] = String(rec2.innerHTML); }
     catch (e) { errors.push(`running ${fn}(): ${e && e.message}`); }
   }

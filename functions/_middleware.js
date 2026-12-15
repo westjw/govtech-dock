@@ -277,7 +277,6 @@ export async function describe(request, env) {
     jobs: ["Jobs at govtech companies", TAGLINE],
     companies: ["Govtech companies", "The companies selling technology to state and local government, and which of them are hiring."],
     conferences: ["Govtech conferences", "Where these companies exhibit, with dates, so you know which floor to stand on."],
-    intel: ["Govtech market intel", "What the hiring across state and local government technology actually looks like."],
     saved: null,
   };
   // AN ADDRESS THAT NAMES NO TAB IS NOT ALWAYS HOME (launch audit 2,

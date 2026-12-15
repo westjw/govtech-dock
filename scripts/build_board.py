@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the SLED job board and market intelligence dataset.
+"""Build the SLED job board dataset.
 
 refresh.py answers one question per company: is anyone hiring an AE? That is the
 right question for a prospecting tracker and the wrong one for a job board,
