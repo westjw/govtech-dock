@@ -19,6 +19,15 @@ name: role-review
 #
 # THE LOGS AND THE SUMMARY ARE PUBLIC. They carry titles, company names, verdicts,
 # reasons and counts (on the board anyway), never an ad, a page or a key.
+#
+# THE BUYER READS (owner, 2026-12-15: "yes, build the model read"): last, out of a
+# share of their own (ROLE_REVIEW_BUYER_USD, default $0.25, a day's on a refresh's
+# run), the model reads each role at a company filed in another group and names the
+# groups whose buyer its ad names; they are kept in data/buyer_reads.json and the
+# redraw files the roles by them. SWITCHED OFF in scripts/review_roles.py
+# (BUYER_PHASE) until the regroup migration turns it on; while it is off the
+# buyer_usd box below changes nothing. Their summary line and the commit message
+# carry counts only ("Buyer reads: N read, K groups named, M fell back").
 on:
   workflow_run:
     workflows:
@@ -39,6 +48,10 @@ on:
         description: "companies this run may profile (default 10; profiles take at most half the dollars)"
         required: false
         default: "10"
+      buyer_usd:
+        description: "dollars the buyer reads may take, of max_usd (default 0.25; the one-time backfill after the regroup; nothing while review_roles.BUYER_PHASE is off)"
+        required: false
+        default: "0.25"
 
 permissions:
   contents: write
@@ -86,6 +99,7 @@ jobs:
           ROLE_REVIEW_MAX_USD: ${{ inputs.max_usd }}
           ROLE_REVIEW_DRY_RUN: ${{ inputs.dry_run }}
           ROLE_REVIEW_MAX_PROFILES: ${{ inputs.max_profiles }}
+          ROLE_REVIEW_BUYER_USD: ${{ inputs.buyer_usd }}
           ROLE_REVIEW_PER_DAY: ${{ github.event_name == 'workflow_run' }}
         run: |
           python scripts/llm.py --check
@@ -102,6 +116,7 @@ jobs:
           ROLE_REVIEW_MAX_USD: ${{ inputs.max_usd }}
           ROLE_REVIEW_DRY_RUN: ${{ inputs.dry_run }}
           ROLE_REVIEW_MAX_PROFILES: ${{ inputs.max_profiles }}
+          ROLE_REVIEW_BUYER_USD: ${{ inputs.buyer_usd }}
           ROLE_REVIEW_PER_DAY: ${{ github.event_name == 'workflow_run' }}
         run: |
           python scripts/review_roles.py --require-key \
@@ -117,6 +132,7 @@ jobs:
         # ONLY WHEN THE REVIEW LANDED SOMETHING (never on a dry run, which lands
         # nothing): a night that read nothing commits its billed spend lines and
         # nothing else, not a board and a hundred detail files redrawn for no reason.
+        # Buyer reads written count as landed: the redraw is what files roles by them.
         if: ${{ steps.review.outputs.landed == 'true' }}
         run: python scripts/quick_rebuild.py --write
 
@@ -143,7 +159,7 @@ jobs:
             # journal prunes into whichever archive files main uses)
             git add -A -- data
           fi
-          ALLOWED='^data/(scope_decisions\.json|scope_reviews\.json|scope_profiles\.json|held_roles\.json|board\.json|llm_log\.jsonl|admin_journal\.jsonl|journal_archive/[^/]+|detail/[^/]+)$'
+          ALLOWED='^data/(scope_decisions\.json|scope_reviews\.json|scope_profiles\.json|held_roles\.json|board\.json|buyer_reads\.json|llm_log\.jsonl|admin_journal\.jsonl|journal_archive/[^/]+|detail/[^/]+)$'
           EXTRA=$(git diff --cached --name-only | grep -Ev "$ALLOWED" || true)
           if [ -n "$EXTRA" ]; then
             echo "refusing to commit what the review does not write:"

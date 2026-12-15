@@ -74,6 +74,15 @@ SUITES_FILE = "placement_suites.json"
 # What a posting carries from its crawl: the groups whose buyer its own text
 # named, kept only where the company has an extra group for it to matter.
 AD_NAMES = "buyers_in_ad"
+# ... and the digest of the ad the crawl read (review_roles.buyer_ad_sha), on rows
+# of companies with an extra group, as buyers_in_ad: a model's read of the role applies
+# only while its ad is the one the read was made from (ad_names). Dropped from the
+# public copy (build_site.DROP_POSTING), like buyers_in_ad.
+AD_SHA = "ad_sha"
+# The model's buyer reads (review_roles.buyer_phase): {opening_id: {ad_sha, asked,
+# named: [{group, quote}], on, model[, tries][, checked]}}. Absent or empty, every role
+# is filed exactly as the matcher files it.
+BUYER_READS_FILE = "buyer_reads.json"
 
 
 def filings(c: dict) -> list[dict]:
@@ -1997,3 +2006,102 @@ def role_also(also, primary: str | None, named) -> list[dict] | None:
     keep = [a for a in also_pairs(also) or []
             if a["sector"] == primary or a["sector"] in named]
     return keep or None
+
+
+# ------------------------------------------------------- the model's buyer reads
+#
+# THE OWNER'S YES OF 2026-12-15 ("yes, build the model read"): the nightly role
+# review asks the model, once per ad, which groups' buyer a role's ad names, each
+# with a quote the code finds in that ad and that holds one of the group's buyer
+# words (review_roles.buyer_phase, data/buyer_reads.json). The hand-written
+# matcher above (buyers_named) stays, FROZEN, as the backup for every role with no
+# read: a Workday role, a hand capture, a night with no credit or no refresh, an ad
+# changed since its read, a group added since. ONE HELPER, ad_names, is what both
+# build_board.file_roles (the crawl and every redraw) and admin.sort_companies (the
+# desk) file a role by, so the board and the desk cannot disagree. role_also does
+# not change: it is handed the groups named either way.
+
+def cross_groups(c: dict) -> list[str]:
+    """The groups a company's extras file it under BESIDES its main group's own
+    sector, in its `also` order: the extras the role rule decides role by role (an
+    extra in the main group's own sector takes every role)."""
+    main = (c or {}).get("sector")
+    out: list[str] = []
+    for a in also_pairs((c or {}).get("also")) or []:
+        if a["sector"] != main and a["sector"] not in out:
+            out.append(a["sector"])
+    return out
+
+
+def is_read(rec) -> bool:
+    """Is a buyer_reads.json record a READ the role rule may apply: the model's
+    answer for one ad, its quotes checked, with the groups it was asked about and
+    the digest of the ad it read? A paid try that gave no usable answer is kept
+    (with `tries`, no `named`) so the same ad is not bought night after night, and
+    files nothing: the matcher decides that role."""
+    return (isinstance(rec, dict) and isinstance(rec.get("named"), list)
+            and isinstance(rec.get("asked"), list)
+            and isinstance(rec.get(AD_SHA), str) and bool(rec.get(AD_SHA)))
+
+
+def read_of(posting: dict, reads, renamed=None):
+    """(asked, {group: quote}, on) of the read that applies to this posting, or None.
+
+    A read applies when there is one for the posting's opening and the posting
+    carries no ad digest or the very one the read was made from (an ad changed
+    since its read is decided by the matcher until it is read again). Group names
+    are read through schema.json `renamed` (`renamed`, the map; None is no map), so
+    a read made before a rename speaks of the group by its name now; a group the
+    read named that it was not asked about is no group."""
+    import group_names
+    m = renamed if isinstance(renamed, dict) else {}
+    rec = (reads or {}).get((posting or {}).get("opening_id") or "") if isinstance(reads, dict) else None
+    if not is_read(rec):
+        return None
+    sha = (posting or {}).get(AD_SHA)
+    if sha and sha != rec[AD_SHA]:
+        return None
+    asked = {group_names.resolve_sector(g, m) for g in rec["asked"] if isinstance(g, str) and g}
+    named: dict = {}
+    for n in rec["named"]:
+        if isinstance(n, dict) and isinstance(n.get("group"), str):
+            g = group_names.resolve_sector(n["group"], m)
+            if g in asked:
+                named.setdefault(g, str(n.get("quote") or ""))
+    return asked, named, rec.get("on")
+
+
+def ad_filing(posting: dict, reads, patterns: dict, renamed=None) -> dict:
+    """How the role rule reads ONE posting: {named, title, matcher, read}.
+
+    `named` is the groups whose buyer the posting names, what role_also is handed:
+      - the groups its TITLE names (buyers_named on the title alone), always;
+      - where a read applies (read_of): the groups the model named with a checked
+        quote, and for a group the read was NOT asked about (added since) the
+        matcher's word on it;
+      - otherwise EXACTLY today's matcher: the groups the crawl read off its title
+        and ad (`buyers_in_ad`), and its title.
+    `read` is {asked, named: {group: quote}, on} of the read applied, or None."""
+    title = set(buyers_named((posting or {}).get("title") or "", patterns))
+    matcher = set((posting or {}).get(AD_NAMES) or ())
+    got = read_of(posting, reads, renamed)
+    if got is None:
+        return {"named": title | matcher, "title": title, "matcher": matcher, "read": None}
+    asked, model, on = got
+    return {"named": title | set(model) | (matcher - asked), "title": title, "matcher": matcher,
+            "read": {"asked": asked, "named": model, "on": on}}
+
+
+def ad_names(posting: dict, reads, patterns: dict, renamed=None) -> set:
+    """The groups whose buyer ONE posting names, for role_also: ad_filing's `named`.
+    The one rule build_board.file_roles and admin.sort_companies both file by."""
+    return ad_filing(posting, reads, patterns, renamed)["named"]
+
+
+def quote_names(quote: str, group: str, patterns: dict) -> bool:
+    """Does a quote hold one of `group`'s buyer words (schema.json buyer_words, read
+    as the matcher reads them: whole words, a plural s, an acronym in capitals)?
+    The code's half of a buyer read: the model says a mention presents a buyer,
+    and the words must be that group's."""
+    t = _plain(quote)
+    return bool(t) and any(p.search(t) for p in (patterns or {}).get(group) or [])

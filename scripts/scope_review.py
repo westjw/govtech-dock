@@ -372,10 +372,11 @@ def staff_never_again(board: dict, scope: dict, reviews: dict, profiles, waiting
     return {k: rs for k, rs in every.items() if k not in buy}
 
 
-def ads_for(want: dict, companies: dict) -> dict:
+def ads_for(want: dict, companies: dict, cap: int = 6000) -> dict:
     """{opening_id: ad text} from each company's own board feed, asking for the
-    detail of the wanted titles only. A board that will not answer gives no ad,
-    and no ad is said, never guessed."""
+    detail of the wanted titles only, each ad kept to `cap` characters (the
+    review's buyer read keeps more: review_roles.BUYER_AD_CAP). A board that will
+    not answer gives no ad, and no ad is said, never guessed."""
     import ats
     by_co = collections.defaultdict(set)
     for k, rs in want.items():
@@ -394,7 +395,7 @@ def ads_for(want: dict, companies: dict) -> dict:
                 rows = []
             for r in rows:
                 if r.get("title") in titles and r.get("jd"):
-                    out.setdefault(f"{cid}::{r['title']}", r["jd"][:6000])
+                    out.setdefault(f"{cid}::{r['title']}", r["jd"][:cap])
     finally:
         ats._details, ats.FETCH_DETAILS = real, was
     return out

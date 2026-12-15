@@ -305,24 +305,75 @@ async function queueRow(kind) {
   return out;
 }
 
-async function sortBoard() {
-  const S = load({ ...handlers, "/api/sort/companies": () => [200, {
+// THE PLACEMENT CARD'S EXTRA GROUPS WITH THEIR ROLES (blind review, 2026-12-15): an
+// extra in another group lists the roles the rule files there and why, as the Sort
+// board's card does; one that holds none says so; Remove takes its lines away too.
+async function placementRoles() {
+  const S = load(handlers);
+  const co = { id: "acme", name: "Acme", description: "police and fire software",
+    current: { sector: "Public Safety", category: "Police" },
+    suggested: { sector: "K-12 Schools", category: "Transportation" }, why: ["school"],
+    also: [{ sector: "Public Safety", category: "Fire", quote: "fire departments use it",
+             url: "https://acme.example/fire" },
+           { sector: "General Gov", category: "Finance & ERP", quote: "city finance offices",
+             url: "https://acme.example/gov", roles: [
+               { title: "Account Executive", opening_id: "acme::Account Executive", by: "read",
+                 on: "2026-12-16", quote: "sold to <b>city</b> finance offices", title_names: false },
+               { title: "Sales Engineer", opening_id: "acme::Sales Engineer", by: "matcher", on: null,
+                 quote: null, title_names: false, why: "ad changed since its read" } ] },
+           { sector: "K-12 Schools", category: "Operations & SIS", quote: "school offices",
+             url: "https://acme.example/k12", roles: [] }] };
+  const n = S.ctx.__get().RENDER.placement(co);
+  S.ctx.document.getElementById("view").appendChild(n);
+  const lines = () => n.querySelectorAll(".extras .roles .why").map(w => w.textContent);
+  const out = { lines: lines(), markup: n.querySelectorAll(".extras .roles b").length };
+  buttons(n, "Remove")[1].click(); await S.drain();
+  out.removes = sent(S.log, "/api/also-remove");
+  out.after_remove = lines();
+  return out;
+}
+
+async function sortBoard(off = false) {
+  const S = load({ ...handlers, "/api/sort/companies": () => [200, off ? {
+    // the nightly read switched off and no read on file: the server sends no buyer_reads
+    sector: "Public Safety", sectors: ["Public Safety", "General Gov"], categories: ["Police", "Fire"],
+    companies: [{ id: "acme", name: "Acme", category: "Police", postings: 2, ats: "greenhouse" }] } : {
     sector: "Public Safety", sectors: ["Public Safety", "General Gov"], categories: ["Police", "Fire"],
     companies: [
       { id: "acme", name: "Acme", category: "Police", postings: 2, ats: "greenhouse" },
       { id: "acme", name: "Acme", category: "Fire", postings: 2, ats: "greenhouse",
         also: true, main: "Public Safety / Police" },
       { id: "tyler", name: "Tyler", category: "Fire", postings: 9, ats: "workday",
-        also: true, main: "General Gov / Finance & ERP" } ] }] });
+        also: true, main: "General Gov / Finance & ERP",
+        // the roles the rule files on an extra in another group, and why (2026-12-15)
+        roles: [
+          { title: "Account Executive", opening_id: "tyler::Account Executive", by: "read", on: "2026-12-16",
+            quote: "serving fire departments <b>across</b> Texas", title_names: false },
+          { title: "Fire Records Specialist", opening_id: "tyler::Fire Records Specialist", by: "read",
+            on: "2026-12-16", quote: null, title_names: true },
+          { title: "Sales Engineer", opening_id: "tyler::Sales Engineer", by: "matcher", on: null,
+            quote: null, title_names: false, why: "ad changed since its read" },
+          { title: "Fire Analyst", opening_id: "tyler::Fire Analyst", by: "matcher", on: null,
+            quote: null, title_names: false, why: "no read yet" } ] } ],
+    buyer_reads: { read: 7, fallback: 3, why: { "ad changed since its read": 1, "no read yet": 2 }, disagree: [
+      { company: "Tyler", title: "Account Executive", opening_id: "tyler::Account Executive", on: "2026-12-16",
+        model: ["Public Safety"], matcher: [], quotes: { "Public Safety": "serving fire departments <b>across</b> Texas" },
+        postings: 2 } ] } }] });
   const host = S.ctx.document.createElement("div"), bar = S.ctx.document.createElement("div");
   let threw = null;
   const p = S.ctx.drawCompanies(host, bar).catch(e => { threw = String(e && e.stack); });
   await S.drain(); await p;
   if (threw) return { threw };
   const cards = host.querySelectorAll(".cd");
+  const reads = bar.querySelector(".buyerreads");
   return {
     count: (bar.querySelector(".count") || {}).textContent,
-    cards: cards.map(c => ({ text: c.textContent, draggable: c.draggable })),
+    cards: cards.map(c => ({ text: c.textContent, draggable: c.draggable,
+                             why: c.querySelectorAll(".why").map(w => w.textContent),
+                             markup: c.querySelectorAll("b").length })),
+    reads: reads ? reads.textContent : null,
+    reads_lines: reads ? reads.querySelectorAll(".dis").map(x => x.textContent) : [],
+    reads_markup: reads ? reads.querySelectorAll("b").length : 0,
   };
 }
 
@@ -410,7 +461,9 @@ async function threeMerge() {
 const out = {};
 try { out.miscategorized = await queueRow("miscategorized"); } catch (e) { out.miscategorized = { threw: String(e && e.stack) }; }
 try { out.placement = await queueRow("placement"); } catch (e) { out.placement = { threw: String(e && e.stack) }; }
+try { out.placement_roles = await placementRoles(); } catch (e) { out.placement_roles = { threw: String(e && e.stack) }; }
 try { out.sort = await sortBoard(); } catch (e) { out.sort = { threw: String(e && e.stack) }; }
+try { out.sort_off = await sortBoard(true); } catch (e) { out.sort_off = { threw: String(e && e.stack) }; }
 try { out.merge = await refusedMerge(); } catch (e) { out.merge = { threw: String(e && e.stack) }; }
 try { out.merge3 = await threeMerge(); } catch (e) { out.merge3 = { threw: String(e && e.stack) }; }
 console.log(JSON.stringify(out));

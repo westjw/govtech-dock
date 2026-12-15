@@ -206,6 +206,10 @@ textarea.txt { resize: vertical; line-height: 1.5; }
   .cd.dragging{opacity:.4}
   .cd .m{color:var(--faint);font-size:11px;margin-top:2px}
   .cd .sug{color:var(--warn);font-size:11px;margin-top:2px}
+  .cd .why{color:var(--dim)}
+  .extras .roles .why{color:var(--dim);font-size:11.5px;margin:2px 0 0 12px}
+  .buyerreads{flex-basis:100%;font-size:12px;color:var(--dim)}
+  .buyerreads .dis{font-size:11.5px;color:var(--faint);margin-top:2px}
   .more{font-size:11.5px;color:var(--faint);text-align:center;padding:5px;cursor:pointer}
   .more:hover{color:var(--accent)}
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:0;overflow:hidden}
@@ -5387,7 +5391,7 @@ function extrasPanel(c, main, done) {
   if (!extra.length) return box;
   box.appendChild(el('b', null, 'Also filed under:'));
   extra.forEach(a => {
-    const r = el('div', 'row');
+    const holder = el('div'), r = el('div', 'row');
     r.appendChild(el('span', 'chip', `${a.sector} / ${a.category}`));
     if (a.quote) r.appendChild(el('span', 'dim', `\u201c${a.quote}\u201d`));
     const rm = el('button', 'act', 'Remove');
@@ -5400,7 +5404,7 @@ function extrasPanel(c, main, done) {
       if (res.error) return toast(res.error, true);
       toast(res.message);
       c.also = (c.also || []).filter(x => x !== a);
-      r.remove();
+      holder.remove();
       if (!c.also.length) box.remove();
       refreshCounts();
     };
@@ -5416,7 +5420,18 @@ function extrasPanel(c, main, done) {
       if (done) done(res);
     };
     r.append(rm, mk);
-    box.appendChild(r);
+    holder.appendChild(r);
+    /* THE ROLES THIS EXTRA GROUP HOLDS (blind review, 2026-12-15), sent on an extra in
+       another group than the main one (admin.py placement_roles): each role the rule
+       files there, with the model's quote and its day or the matcher's word and why,
+       the Sort board card's own lines (roleWhy) */
+    if (Array.isArray(a.roles)) {
+      const list = el('div', 'roles');
+      if (!a.roles.length) list.appendChild(el('div', 'why', 'no role of theirs is filed here (the board as last drawn)'));
+      a.roles.forEach(x => list.appendChild(el('div', 'why', roleWhy(x))));
+      holder.appendChild(list);
+    }
+    box.appendChild(holder);
   });
   return box;
 }
@@ -6435,6 +6450,14 @@ function fill(col, key, items, make) {
   }
 }
 
+/* Why the role rule files one role on an extra group (admin.py _filed_why): the
+   model's quote and the day of its read, or the matcher's word and why no read
+   applies (no read yet, ad changed since its read, group added since its read, no
+   ad the review can read). */
+const roleWhy = r => r.title
+  + (r.quote ? ` — “${r.quote}”` : r.title_names ? ' — its title names the buyer' : '')
+  + (r.by === 'read' ? ` · read ${r.on || ''}` : ` · matcher (${r.why || 'no read yet'})`);
+
 async function drawCompanies(host, bar) {
   const d = await api('/api/sort/companies'
     + (SORT_SECTOR ? '?sector=' + encodeURIComponent(SORT_SECTOR) : ''));
@@ -6447,6 +6470,23 @@ async function drawCompanies(host, bar) {
   // a company on two boards of this sector (its main group and an extra) is
   // one company: counted by id, not by card
   bar.appendChild(el('span', 'count', `${new Set(d.companies.map(c => c.id)).size} companies`));
+  /* THE MODEL'S BUYER READS AGAINST THE MATCHER (owner, 2026-12-15): of this board's
+     roles at companies filed here besides their main group, how many a read files, how
+     many the matcher still files and why, and every role the two would file here
+     differently, for a spot check. Sent only once the nightly read is on or reads
+     exist. Everything here is the desk's: nothing of it reaches the public page */
+  if (d.buyer_reads) {
+    const b = d.buyer_reads, dis = b.disagree || [];
+    const why = Object.entries(b.why || {}).map(([k, n]) => `${n} ${k}`).join(', ');
+    const box = el('div', 'buyerreads', `Buyer reads: ${b.read} read · ${b.fallback} on the matcher`
+      + (why ? ` (${why})` : '') + ` · ${dis.length} where the model and the matcher disagree`);
+    dis.forEach(x => box.appendChild(el('div', 'dis', `${x.company}: ${x.title}`
+      + (x.postings > 1 ? ` (${x.postings} postings)` : '') + ' — model: '
+      + `${(x.model || []).join(', ') || 'none'}; matcher: ${(x.matcher || []).join(', ') || 'none'}`
+      + Object.entries(x.quotes || {}).map(([g, q]) => ` · ${g}: “${q}”`).join('')
+      + (x.on ? ` · read ${x.on}` : ''))));
+    bar.appendChild(box);
+  }
 
   const byCat = {};
   d.categories.forEach(c => byCat[c] = []);
@@ -6475,6 +6515,9 @@ async function drawCompanies(host, bar) {
     /* ALSO FILED HERE: an extra group, badged with its main one. Not dragged -
        a drop moves the MAIN group, which is not what this card is */
     if (c.also) rows.push(el('div', 'chip', 'also filed here · main: ' + (c.main || '')));
+    /* THE ROLES THE RULE FILES ON AN EXTRA IN ANOTHER GROUP, each with the model's
+       quote and the day of its read, or the matcher's word where no read applies */
+    (c.roles || []).forEach(r => rows.push(el('div', 'm why', roleWhy(r))));
     const cd = card(rows, {id: c.id, name: c.name});
     if (c.also) { cd.draggable = false; cd.classList.add('alsocard'); }
     /* Click for the blurb: sorting a company you cannot remember is a
