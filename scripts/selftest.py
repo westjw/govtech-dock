@@ -9487,6 +9487,22 @@ def check_a_company_sits_on_at_most_three_shelves() -> int:
         other = dict(five, id="notasuite")
         if not admin.validate([other]):
             errors += fail("a company not named a suite was let onto five shelves")
+    # ... AND THE DESK'S ADD HOLDS IT (review, 2026-12-15: only validate() was
+    # tested): a named suite on three shelves takes a 4th and a 5th through
+    # /api/also, and a 6th is refused with the cap it holds
+    grow = dict(five, also=five["also"][:2])
+    with _sandbox_admin({"companies.json": [grow], "schema.json": schema,
+                         "placement_suites.json": ruling}):
+        for k, (s, c) in enumerate((("Fixture Works", "Pipes"), ("Fixture Parks", "Pools"),
+                                    ("Fixture Safety", "Rescue")), start=4):
+            r = admin.act_also({"id": "bigsuite", "sector": s, "category": c, "by": "owner",
+                                "quote": f"{c} buyers", "url": f"https://bigsuite.example/{k}"})
+            held = 1 + len(admin.read_companies()[0].get("also") or [])
+            if k <= 5 and (r.get("error") or held != k):
+                errors += fail(f"a named suite could not take group {k} of 5: {r}")
+            if k == 6 and (not r.get("error") or "5" not in r["error"] or held != 5):
+                errors += fail(f"a named suite took a 6th group, or the refusal does not "
+                               f"name its cap of 5: {r}")
     # and a merge never takes a named suite off the file: the ruling would name
     # a company that is not there
     small = dict(base, id="smallco", name="Small Co", sector="Fixture Gov", category="Ledgers")
@@ -9827,6 +9843,62 @@ def check_a_role_is_filed_where_its_ad_names_the_buyer() -> int:
             or "const inSector=(r,s)=>r.sector===s||(r.also||[]).some(a=>a.sector===s);" not in html:
         errors += fail("the jobs board no longer filters a group by the posting's own also, "
                        "so a group's view and its digest can disagree")
+    return errors
+
+
+def check_file_roles_reads_every_rows_title() -> int:
+    """build_board.file_roles, alone (review, 2026-12-15: only the crawl's
+    rows were driven, and those carry buyers_in_ad).
+
+    A row with no buyers_in_ad - a row read before the crawl kept the list,
+    a capture, a SLED HQ job (hq_row: an employer's posting, no description
+    ever reached the board) - is filed by its title read again: a title that
+    names a group's buyer keeps that extra, one that names nobody keeps only
+    the main group's own sector. The evidence on a company's extras never
+    rides on a row, and a second pass changes nothing. Under groups of the
+    check's own (_placement_schema)."""
+    import build_board as bb
+    errors = 0
+    ev = {"quote": "used by districts", "url": "https://acme.example/k12",
+          "by": "owner", "on": "2026-12-15"}
+    also = [{"sector": "Fixture Schools", "category": "Buses", **ev},
+            {"sector": "Fixture Safety", "category": "Rescue"},
+            {"sector": "Fixture Campus", "category": "Campus IT", **ev}]
+    co = {"id": "acme", "name": "Acme", "sector": "Fixture Safety", "category": "Patrol",
+          "also": also}
+
+    def crawl_row(title):
+        return {"id": f"acme::{title}", "company_id": "acme", "title": title,
+                "sector": "Fixture Safety", "category": "Patrol",
+                "also": json.loads(json.dumps(also))}
+
+    def hq(title, n):
+        return bb.hq_row({"id": f"hq{n}", "title": title, "url": f"https://hq.example/j/{n}",
+                          "family": "ae", "work_mode": "remote"}, json.loads(json.dumps(co)))
+    rows = [crawl_row("Account Executive, School District"), crawl_row("Sales Engineer"),
+            hq("Director, Higher Education Sales", 1), hq("Field Engineer", 2)]
+    if any(r.get("also") != also for r in rows[2:]):
+        return errors + fail("hq_row no longer stamps the company's extras for file_roles to read")
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    keep = bb.DATA
+    try:
+        (tmp / "schema.json").write_text(json.dumps(_placement_schema()))
+        bb.DATA = tmp
+        bb.file_roles(rows)
+        once = json.loads(json.dumps(rows))
+        bb.file_roles(rows)
+    finally:
+        bb.DATA = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+    same = {"sector": "Fixture Safety", "category": "Rescue"}
+    want = [[{"sector": "Fixture Schools", "category": "Buses"}, same], [same],
+            [same, {"sector": "Fixture Campus", "category": "Campus IT"}], [same]]
+    for r, w in zip(rows, want):
+        if r.get("also") != w:
+            errors += fail(f"file_roles filed {r['title']!r} ({r.get('source') or 'crawl'} row, "
+                           f"no buyers_in_ad) under {r.get('also')}; its title reads {w}")
+    if rows != once:
+        errors += fail("a second file_roles pass changed the rows; a redraw of a redraw differs")
     return errors
 
 
@@ -10238,6 +10310,77 @@ def check_the_desk_adds_removes_and_promotes_extra_groups() -> int:
                            f"group, undraggable: {cards}")
         if not any(c["draggable"] and "also filed" not in c["text"] for c in cards):
             errors += fail("the Sort board stopped letting a main-group card be dragged")
+    return errors
+
+
+def check_the_sort_board_counts_an_extra_groups_own_roles() -> int:
+    """The Sort board's cards, from admin.sort_companies (review, 2026-12-15).
+
+    A company filed in a group through an extra gets a card there, badged
+    with its main group; its main card stays where it was; a company is one
+    company however many cards it has. An extra-group card counted the
+    company's WHOLE posting count, so a seller none of whose ads name a
+    school sorted to the top of the schools board on roles that board never
+    sees. It now counts the roles the role rule files in that group: an ad
+    whose title names the buyer, or whose description did (buyers_in_ad) -
+    and an extra in the main group's own sector takes every role, as the
+    rule says. Under groups of the check's own (_placement_schema)."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import copy
+    import admin
+    errors = 0
+    schema = _placement_schema()
+    ev = {"quote": "school district buyers", "url": "https://multi.example/k12",
+          "by": "owner", "on": "2026-12-15"}
+    base = {"description": "software", "website": "https://multi.example", "govtech": True,
+            "vendor_type": "product", "ats": {"type": "unknown", "ref": None},
+            "hiring": {"status": "Unknown", "roles": [], "checked": None}}
+    multi = dict(base, id="multi", name="Multi", sector="Fixture Safety", category="Patrol",
+                 also=[{"sector": "Fixture Schools", "category": "Buses", **ev},
+                       {"sector": "Fixture Safety", "category": "Rescue"}])
+    local = dict(base, id="local", name="Local", sector="Fixture Schools", category="Records")
+    pairs = [{"sector": "Fixture Schools", "category": "Buses"},
+             {"sector": "Fixture Safety", "category": "Rescue"}]
+
+    def post(i, cid, title, sector, also=None, **kw):
+        return dict({"id": f"p{i}", "company_id": cid, "company": cid.title(), "title": title,
+                     "sector": sector, "category": "x", "family": "ae",
+                     "also": copy.deepcopy(also)}, **kw)
+    board = {"organizations": [], "postings": [
+        # the title names the schools' buyer: filed there
+        post(1, "multi", "Account Executive, School District", "Fixture Safety", pairs),
+        # the description did, kept by the crawl
+        post(2, "multi", "Software Engineer", "Fixture Safety", pairs,
+             buyers_in_ad=["Fixture Schools"]),
+        # neither: its main group, and the same-sector extra, only
+        post(3, "multi", "Sales Engineer", "Fixture Safety", pairs),
+        post(4, "local", "Account Manager", "Fixture Schools")]}
+    with _sandbox_admin({"companies.json": [multi, local], "schema.json": schema,
+                         "board.json": board}):
+        schools = admin.sort_companies("Fixture Schools")["companies"]
+        safety = admin.sort_companies("Fixture Safety")["companies"]
+    card = {(r["id"], r["category"], bool(r.get("also"))): r for r in schools + safety}
+    ex = card.get(("multi", "Buses", True))
+    if not ex or ex.get("main") != "Fixture Safety / Patrol":
+        errors += fail(f"an extra group's card is missing or not badged with its main group: {ex}")
+    elif ex["postings"] != 2:
+        errors += fail(f"the schools card counts {ex['postings']} roles; the role rule files 2 "
+                       f"there (a title, and a description, naming the buyer) of its 3")
+    main = card.get(("multi", "Patrol", False))
+    if not main or main["postings"] != 3:
+        errors += fail(f"the main group's card does not count every role: {main}")
+    same = card.get(("multi", "Rescue", True))
+    if not same or same["postings"] != 3:
+        errors += fail(f"an extra in the main group's own sector does not take every role: {same}")
+    if card.get(("local", "Records", False), {}).get("postings") != 1:
+        errors += fail("a company with no extra lost its posting count")
+    # one company is one company, however many cards: one per group it holds
+    if len(schools) != 2 or len({r["id"] for r in schools}) != 2:
+        errors += fail(f"the schools board holds {len(schools)} cards for two companies: "
+                       f"{[(r['id'], r['category']) for r in schools]}")
+    if len(safety) != 2 or {r["id"] for r in safety} != {"multi"}:
+        errors += fail(f"the safety board does not show one company on two of its groups: "
+                       f"{[(r['id'], r['category']) for r in safety]}")
     return errors
 
 
@@ -102404,11 +102547,13 @@ def main() -> int:
     errors += check_the_suite_ruling_names_companies_on_file()
     errors += check_no_write_takes_a_named_suite_off_the_file()
     errors += check_a_role_is_filed_where_its_ad_names_the_buyer()
+    errors += check_file_roles_reads_every_rows_title()
     errors += check_every_group_names_its_buyers()
     errors += check_a_job_ads_boilerplate_names_no_buyer()
     errors += check_the_spreadsheet_says_where_else_a_company_is_filed()
     errors += check_every_reader_sees_every_group_a_company_is_filed_under()
     errors += check_the_desk_adds_removes_and_promotes_extra_groups()
+    errors += check_the_sort_board_counts_an_extra_groups_own_roles()
     errors += check_jibe_is_read_and_verifiable()
     errors += check_a_board_is_proven_only_by_its_own_stated_name()
     errors += check_a_stated_name_does_not_loosen_the_older_doors()

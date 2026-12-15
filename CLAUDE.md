@@ -2043,7 +2043,8 @@ The owner's answers of 2026-12-15 (regroup, Option A), in `scripts/placements.py
   from the public copy. A NEW GROUP NEEDS ITS `buyer_words` the day it is added,
   or no role reaches it through an extra (`check_every_group_names_its_buyers`).
   `check_a_role_is_filed_where_its_ad_names_the_buyer` runs an offline crawl and a
-  redraw both ways.
+  redraw both ways; `check_file_roles_reads_every_rows_title` drives `file_roles`
+  alone on rows with no `buyers_in_ad`, an HQ job among them.
 - **The placement checks file under groups of their own** (`_placement_schema()`
   in the selftest: Fixture Safety, Fixture Works ...), so renaming or moving a
   real group never turns them red; the spreadsheet check writes from a fixture
@@ -2063,9 +2064,11 @@ The owner's answers of 2026-12-15 (regroup, Option A), in `scripts/placements.py
   jobs/companies/home group lists, Market intel (`totals.sectors` counts each
   group an opening is filed under, so it can add up to more than the openings,
   and the tab says so), `q_placement`, the Sort board (an extra's card is badged
-  with its main group and never dragged) and the spreadsheet's "Also filed under"
+  with its main group, never dragged, and counts only the roles the role rule
+  files in that group) and the spreadsheet's "Also filed under"
   column. `check_every_reader_sees_every_group_a_company_is_filed_under`,
-  `check_the_spreadsheet_says_where_else_a_company_is_filed`.
+  `check_the_spreadsheet_says_where_else_a_company_is_filed`,
+  `check_the_sort_board_counts_an_extra_groups_own_roles`.
 - **Sells to: schools** (owner: "Show a 'Sells to: schools' label; keep the school
   groups for school products"): an optional `schools_label` {quote, url, by, on}
   on a company, quote and url required. It is a label, never a filing: it does not

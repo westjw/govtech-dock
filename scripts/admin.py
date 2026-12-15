@@ -6003,6 +6003,26 @@ def sort_companies(sector: str) -> dict:
     # them here means the board shows its own suggestions instead of hiding them
     # in another tab.
     flagged = {i["id"]: i["suggested"] for i in q_placement(companies, board)}
+    # AN EXTRA GROUP'S CARD COUNTS THE ROLES FILED IN THAT GROUP (review,
+    # 2026-12-15): it showed the company's whole posting count, so a card on
+    # a board whose buyer none of its ads name sorted to the top on roles
+    # that board never sees. The role rule (placements.role_also) is applied
+    # here as build_board.file_roles applies it - the ad's buyers_in_ad and
+    # its title - so a board drawn before the rule counts the same.
+    pats = None
+    filed = collections.Counter()
+    for p in board.get("postings", []):
+        if not any(isinstance(a, dict) and a.get("sector") == sector
+                   for a in p.get("also") or []):
+            continue
+        if pats is None:
+            pats = placements.buyer_patterns(schema)
+        named = set(p.get(placements.AD_NAMES) or ())
+        named |= set(placements.buyers_named(p.get("title") or "", pats))
+        for a in placements.role_also(p["also"], p.get("sector"), named) or []:
+            if a["sector"] == sector:
+                filed[(p["company_id"], a["category"])] += 1
+
     def row(c, category, extra):
         return {"id": c["id"], "name": c["name"], "category": category,
                 "description": c.get("description"), "website": c.get("website"),
@@ -6010,7 +6030,8 @@ def sort_companies(sector: str) -> dict:
                 "year_founded": c.get("year_founded"),
                 "events": _events(c.get("description")),
                 "ats": (c.get("ats") or {}).get("type"),
-                "postings": posts.get(c["id"], 0),
+                "postings": (filed.get((c["id"], category), 0) if extra
+                             else posts.get(c["id"], 0)),
                 "suggested": flagged.get(c["id"]),
                 # AN EXTRA GROUP IS ON THE BOARD TOO, badged: a company filed
                 # here through `also` was invisible on the board of the group
