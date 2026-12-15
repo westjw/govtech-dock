@@ -9386,6 +9386,12 @@ def check_a_company_sits_on_at_most_three_shelves() -> int:
                                 "by": "owner", **body})
             if not r.get("error"):
                 errors += fail(f"an extra group landed without its quote and link: {body}")
+            # refused by the action, saying what it needs - not by validate()'s
+            # shape rule on an empty quote, which tells nobody what to bring
+            elif body["url"].startswith("http") and "the words from" not in r["error"] \
+                    or not body["url"].startswith("http") and "link" not in r["error"]:
+                errors += fail(f"a refused add does not say it needs their words and the "
+                               f"link: {r['error']!r}")
         r = admin.act_also({"id": "acme", "sector": "Public Works", "category": "Water",
                             "by": "owner", "quote": "water utilities",
                             "url": "https://acme.example/water"})
@@ -9590,7 +9596,11 @@ def check_a_role_is_filed_where_its_ad_names_the_buyer() -> int:
             ("Eligibility systems for SNAP and WIC", "Health & Human Services", None),
             ("Software for Fire \u0026 EMS agencies", "Public Safety", None),
             ("Data in transit is encrypted", None, "Transit & Parking"),
-            ("Transit agencies run on our scheduling", "Transit & Parking", None)):
+            ("Transit agencies run on our scheduling", "Transit & Parking", None),
+            # whole words: a buyer word inside another word names nobody
+            ("SENIOR ENGINEER, PAYMENT SYSTEMS", None, "Public Safety"),
+            ("Jailbreak detection for mobile apps", None, "Public Safety"),
+            ("Partner with airports and airport authorities", "Airports & Aviation", None)):
         named = placements.buyers_named(text, pats)
         if want and want not in named:
             errors += fail(f"{text!r} does not name {want}'s buyer by schema.json's words: {named}")
