@@ -94711,6 +94711,32 @@ def check_every_category_keeps_its_industry_key() -> int:
                                f"no category carries that key now")
     return errors
 
+
+def check_the_hq_doc_reads_a_slug_as_an_opaque_id() -> int:
+    """docs/hq-supplier-export.md, the contract SLED HQ reads, never tells HQ
+    to read an industry's sector off its slug.
+
+    Since 2026-12-15 a slug is fixed (supplier_categories.CATEGORY_KEYS): a
+    category moved to another sector keeps its slug, so after the owner's
+    Corrections move public-safety/corrections is filed under courts-justice.
+    The doc still said "An industry's slug is <sector key>/<category slug>",
+    and an HQ reader taking the sector from that would file every Corrections
+    supplier under Public Safety. It says a slug is an opaque fixed id and
+    the sector comes only from industries[].sector. `v` stays 1: SLED HQ is
+    told before the first rename or move ships."""
+    doc = " ".join((ROOT / "docs" / "hq-supplier-export.md").read_text().split())
+    errors = 0
+    if re.search(r"slug`? is `?<sector key>/<category slug>", doc):
+        errors += fail("docs/hq-supplier-export.md says an industry's slug is <sector key>/"
+                       "<category slug>; a moved category keeps its slug, so HQ must never take "
+                       "the sector from it")
+    for need in ("An industry's `slug` is an opaque, fixed id",
+                 "take an industry's sector only from `industries[].sector`, never from the slug"):
+        if need not in doc:
+            errors += fail(f"docs/hq-supplier-export.md no longer says {need!r}")
+    return errors
+
+
 def check_one_supplier_is_one_record_and_an_agency_is_none() -> int:
     """merge_supplier_records (owner, 2026-10-23: merge the duplicates and pull
     the agencies) and the bare-host re-read:
@@ -101991,6 +102017,7 @@ def main() -> int:
     errors += check_who_each_supplier_is()
     errors += check_suppliers_land_in_the_govtech_categories()
     errors += check_every_category_keeps_its_industry_key()
+    errors += check_the_hq_doc_reads_a_slug_as_an_opaque_id()
     errors += check_one_supplier_is_one_record_and_an_agency_is_none()
     errors += check_a_person_can_release_a_held_supplier()
     errors += check_the_belt_says_when_nothing_publishes()

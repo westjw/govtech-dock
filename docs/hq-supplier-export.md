@@ -99,15 +99,18 @@ branch.
 `sectors[].key` is fixed: `public-safety`, `public-works`, `general-gov`,
 `parks-rec`, `k12-schools`, `transit-parking`, `utilities-energy`,
 `airports-aviation`, `courts-justice`, `health-human-services`,
-`higher-education`, `housing-community-dev`. An industry's `slug` is
-`<sector key>/<category slug>`, so one category name under two sectors is two
-industries. Every sector has a `<key>/suppliers-and-services` industry for a
+`higher-education`, `housing-community-dev`. An industry's `slug` is an
+opaque, fixed id: join on it whole, and take an industry's sector only from
+`industries[].sector`, never from the slug. Slugs were minted from the sector
+key and the category name, so one category name under two sectors is two
+industries, and every sector has a suppliers-and-services industry for a
 supplier whose sector is known and whose category is not. Since 2026-12-15 a
-slug is fixed too (`supplier_categories.CATEGORY_KEYS`): a category renamed, or
+slug is fixed (`supplier_categories.CATEGORY_KEYS`): a category renamed, or
 moved to another sector, keeps the slug it had, so its `name` and `sector` may
-change under the same slug, and an industry that still has suppliers is never
-removed. An industry with none may leave the list: `general-gov/elections-and-voting`,
-an empty duplicate deleted on 2026-12-15, goes at the next build.
+change under the same slug and the slug's first part may name another sector.
+An industry that still has suppliers is never removed. An industry with none
+may leave the list: `general-gov/elections-and-voting`, an empty duplicate
+deleted on 2026-12-15, goes at the next build.
 
 ### A supplier
 
