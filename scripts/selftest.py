@@ -60678,6 +60678,31 @@ def check_rename_group_sends_old_names_where_members_went() -> int:
                 if left:
                     errors += fail(f"rename_group.py stopped at {label} leaves journal entries for writes it took "
                                    f"back (check_journal_matches_reality reads them as unjournalled writes): {left[:2]}")
+            # another writer holding the journal past its wait (the run takes
+            # the lock for its whole length): refused in words, nothing written
+            gate, done = threading.Event(), threading.Event()
+
+            def hold():
+                with journal.journal_lock():
+                    gate.set()
+                    done.wait(10)
+            th = threading.Thread(target=hold, daemon=True)
+            th.start()
+            gate.wait(10)
+            keep_wait = journal.LOCK_WAIT
+            journal.LOCK_WAIT = 0.05
+            try:
+                rc = run(moves, True)
+            except RuntimeError as e:
+                rc, said[:] = 1, [f"raised {e}"]
+            finally:
+                journal.LOCK_WAIT = keep_wait
+                done.set()
+                th.join(10)
+            if rc == 0 or disk() != was or code() != was_code \
+                    or not any(s.startswith("refused:") and "held by another writer" in s for s in said):
+                errors += fail(f"rename_group.py, the journal held by another writer, does not refuse in words "
+                               f"writing nothing: {said[-1:]}")
             # 3. the regroup. Every line it rewrites or drops in a code map is
             # printed, however many
             plan = RG.plan_schema(box, moves, RG._dict_literal(st, "SECTOR_KEYS"), sc_keys)

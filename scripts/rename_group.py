@@ -93,6 +93,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import contextlib
 import copy
 import datetime as dt
 import json
@@ -1062,7 +1063,11 @@ def write(plan: dict, data: dict, code: dict, data_dir: pathlib.Path, root: path
     ids = []
     extra = {"rename_batch": batch}
     touched: dict[pathlib.Path, tuple[str, str]] = {}   # file -> (its name, its text before this run)
-    with journal.journal_lock():
+    with contextlib.ExitStack() as held:
+        try:
+            held.enter_context(journal.journal_lock())
+        except RuntimeError as e:       # another writer holds it past LOCK_WAIT: nothing written
+            raise Refused(str(e)) from e
         had_archive = journal.archive_dir(journal.LOG.parent).is_dir()
         jwas = {p: p.read_bytes() for p in _journal_files()}
         try:
