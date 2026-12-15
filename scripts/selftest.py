@@ -98236,44 +98236,84 @@ def check_suppliers_land_in_the_govtech_categories() -> int:
         errors += fail(f"industry keys SLED HQ files suppliers under, no category carrying them now: FAILED "
                        f"{failed} and noted for re-filing {noted} ({said}), not FAILED the two schema.json "
                        f"`renamed` sends nowhere live and noted the 4 suppliers of the three it sends on")
+    # ...AND THE CHECK SAYS SO ITSELF (review, 2026-12-15, round 5): the
+    # probe above holds the helper, not the call that reads the export, which
+    # could turn its notes back into FAILs with every check green. The call
+    # (_hq_export_said) runs on a probe export and schema: one note and no
+    # FAIL for a key schema.json `renamed` sends on, a FAIL for one it sends
+    # nowhere.
+    pk, psk = {("Probe Now", "Kept"): "probe/kept"}, {"Probe Now": "probe"}
+    pdoc = {"industries": [{"slug": f"probe/{x}", "name": x.title(), "sector": "probe"} for x in ("kept", "merged")],
+            "assignments": [{"supplier_id": f"s{i}", "industry": f"probe/{x}", "basis": "conference",
+                             "source": {"quote": "probe"}} for i, x in enumerate(("kept", "merged", "merged"))]}
+    for label, m, want in (("a key schema.json `renamed` sends on", {"Probe": "Probe Now",
+                                                                    "Probe Now / Merged": "Probe Now / Kept"},
+                            (0, 0, 1)),
+                           ("a key `renamed` sends nowhere", {"Probe": "Probe Now"}, (1, 1, 0))):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            n = _hq_export_said(pdoc, {"sectors": [{"name": "Probe Now", "categories": ["Kept"]}], "renamed": m},
+                                json.dumps(pdoc), pk, psk)
+        said = buf.getvalue().splitlines()
+        got = (n, sum("FAIL" in x for x in said),
+               sum(x.startswith("note: SLED HQ: 2 supplier(s)") and "probe/merged into Probe Now / Kept" in x
+                   for x in said))
+        if got != want:
+            errors += fail(f"check_suppliers_land_in_the_govtech_categories, reading an SLED HQ export with "
+                           f"{label}: counted {got[0]} FAIL(s), said {got[1]} FAIL line(s) and {got[2]} "
+                           f"re-filing note(s), not {want}: {said}")
     out = DATA / "supplier_categories.json"
     if out.exists():
-        doc = json.loads(out.read_text())
-        shipped = {x["key"] for x in doc.get("sectors") or []}
-        gone = shipped - set(SC.SECTOR_KEYS.values())
-        if gone:
-            errors += fail(f"sector key(s) SLED HQ joins on were removed: {sorted(gone)}")
-        # an industry HQ files suppliers under keeps its slug; an empty one may
-        # go, and one a regroup sent on (schema.json `renamed`) is a note with
-        # the step that re-files its suppliers (_hq_filed_keys_lost)
-        import group_names as G
-        lost, refile = _hq_filed_keys_lost(doc, SC.CATEGORY_KEYS, SC.SECTOR_KEYS,
-                                           G.renamed_of(json.loads((DATA / "schema.json").read_text())),
-                                           pairs)
-        for line in lost:
-            errors += fail(line)
-        for line in refile:
-            note(line)
-        known = {x["slug"] for x in doc.get("industries") or []}
-        bad = [x for x in doc.get("assignments") or [] if x.get("industry") not in known]
-        if bad:
-            errors += fail(f"{len(bad)} assignment(s) name an industry the header lacks")
-        if any(isinstance(x.get("status"), str) and x["status"] == "publish" and not x.get("website")
-               for x in doc.get("suppliers") or []):
-            errors += fail("a supplier is published with no website")
-        if SC.ADDRESS.search(out.read_text()):
-            errors += fail("an address is in data/supplier_categories.json")
-        shared = [x["supplier_id"] for x in doc.get("suppliers") or []
-                  if x.get("status") == "publish" and SC.not_own(SC.unwrap(x.get("website")) or "")
-                  or x.get("website") and SC.unwrap(x["website"]) != x["website"]]
-        if shared:
-            errors += fail(f"{len(shared)} supplier(s) published on a wrapper or a shared host: {shared[:5]}")
-        phoned = [x["supplier_id"] for x in doc.get("assignments") or []
-                  if SC.phone_spans(x["source"].get("quote") or "")
-                  or x["basis"] == "own_site" and "@" in (x["source"].get("quote") or "")] + \
-                 [x["supplier_id"] for x in doc.get("suppliers") or [] if SC.phone_spans(x.get("name") or "")]
-        if phoned:
-            errors += fail(f"a phone number is in data/supplier_categories.json: {phoned[:5]}")
+        errors += _hq_export_said(json.loads(out.read_text()), json.loads((DATA / "schema.json").read_text()),
+                                  out.read_text())
+    return errors
+
+
+def _hq_export_said(doc: dict, schema: dict, text: str, keys: dict | None = None,
+                    sector_keys: dict | None = None) -> int:
+    """check_suppliers_land_in_the_govtech_categories, of an SLED HQ export
+    (data/supplier_categories.json: `doc`, and `text` as written) against a
+    schema.json: each FAIL said and counted, each key a regroup sent on said
+    as a note with the step that re-files its suppliers. Keys and sector
+    keys are supplier_categories' own unless a probe gives its own."""
+    import group_names as G
+    import supplier_categories as SC
+    keys = SC.CATEGORY_KEYS if keys is None else keys
+    sector_keys = SC.SECTOR_KEYS if sector_keys is None else sector_keys
+    pairs = {x["name"]: list(x["categories"]) for x in schema["sectors"]}
+    errors = 0
+    shipped = {x["key"] for x in doc.get("sectors") or []}
+    gone = shipped - set(sector_keys.values())
+    if gone:
+        errors += fail(f"sector key(s) SLED HQ joins on were removed: {sorted(gone)}")
+    # an industry HQ files suppliers under keeps its slug; an empty one may
+    # go, and one a regroup sent on (schema.json `renamed`) is a note with
+    # the step that re-files its suppliers (_hq_filed_keys_lost)
+    lost, refile = _hq_filed_keys_lost(doc, keys, sector_keys, G.renamed_of(schema), pairs)
+    for line in lost:
+        errors += fail(line)
+    for line in refile:
+        note(line)
+    known = {x["slug"] for x in doc.get("industries") or []}
+    bad = [x for x in doc.get("assignments") or [] if x.get("industry") not in known]
+    if bad:
+        errors += fail(f"{len(bad)} assignment(s) name an industry the header lacks")
+    if any(isinstance(x.get("status"), str) and x["status"] == "publish" and not x.get("website")
+           for x in doc.get("suppliers") or []):
+        errors += fail("a supplier is published with no website")
+    if SC.ADDRESS.search(text):
+        errors += fail("an address is in data/supplier_categories.json")
+    shared = [x["supplier_id"] for x in doc.get("suppliers") or []
+              if x.get("status") == "publish" and SC.not_own(SC.unwrap(x.get("website")) or "")
+              or x.get("website") and SC.unwrap(x["website"]) != x["website"]]
+    if shared:
+        errors += fail(f"{len(shared)} supplier(s) published on a wrapper or a shared host: {shared[:5]}")
+    phoned = [x["supplier_id"] for x in doc.get("assignments") or []
+              if SC.phone_spans(x["source"].get("quote") or "")
+              or x["basis"] == "own_site" and "@" in (x["source"].get("quote") or "")] + \
+             [x["supplier_id"] for x in doc.get("suppliers") or [] if SC.phone_spans(x.get("name") or "")]
+    if phoned:
+        errors += fail(f"a phone number is in data/supplier_categories.json: {phoned[:5]}")
     return errors
 
 
