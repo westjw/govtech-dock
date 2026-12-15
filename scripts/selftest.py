@@ -19434,10 +19434,16 @@ def check_a_kv_blip_never_fails_the_nightly() -> int:
         turn says nobody was sent and the day was not claimed (a person's
         --send, which claims nothing, only that nobody was sent); a dry run
         that it cannot say who would be mailed;
-      - a dry run (the nightly before 09:00 with the morning live, the morning
-        before the switch, a person's plan): exit 0, and nothing told;
+      - a scheduled dry run (the nightly before 09:00 with the morning live,
+        the morning before the switch): exit 0, and nothing told;
       - the morning on its turn and a person's --send: exit 1, as before, and
-        nothing told (only the nightly has an alarm step to tell).
+        nothing told (only the nightly has an alarm step to tell);
+      - A PERSON'S PLAN (no --sender, no --send), a subscription unreadable or
+        the list refused: exit 1 (review, 2026-12-14). digest-check.yml, the
+        "who would be mailed" run by hand, is that run, and it finished green
+        with the list unreadable (a revoked CF_API_TOKEN) from 8de68e8b on;
+        the workflow is held to running it so (no --sender, no --send, no
+        RESEND_KEY).
     refresh.yml's half, the alarm step that turns digest_trouble into the
     issue, is held in check_the_digest_switch_has_one_sender and here.
     """
@@ -19551,7 +19557,9 @@ def check_a_kv_blip_never_fails_the_nightly() -> int:
             ("the morning before the switch (a dry run)", "morning", None, 6, True, {"unreadable": True}, 0),
             ("the morning before the switch, the list refused", "morning", None, 6, True,
              {"keys_down": True}, 0),
-            ("a person's plan (no --send)", None, None, 12, False, {"unreadable": True}, 0),
+            ("a person's plan (no --send), one subscription unreadable", None, None, 12, False,
+             {"unreadable": True}, 1),
+            ("a person's plan (no --send), the list refused", None, None, 12, False, {"keys_down": True}, 1),
             ("the morning on its turn, one subscription unreadable", "morning", "1", 6, True,
              {"unreadable": True}, 1),
             ("the morning on its turn, its sends unrecorded", "morning", "1", 6, True, {"at_risk": True}, 1),
@@ -19563,6 +19571,8 @@ def check_a_kv_blip_never_fails_the_nightly() -> int:
         if rc != rc_due:
             errors += fail(f"{what} exited {rc}; {rc_due} is due"
                            + (" - a dry run mailed nobody, so nothing is at stake" if not rc_due else
+                              " - a person is watching, and digest-check.yml (who would be mailed) "
+                              "must go red when it cannot see the list" if not sender else
                               " - nothing waits on that run, and red is how the owner hears")
                            + f" ({err[-120:]!r})")
         if "digest_trouble" in told or "digest_said" in told:
@@ -19572,6 +19582,16 @@ def check_a_kv_blip_never_fails_the_nightly() -> int:
         if kw.get("keys_down") and claims:
             errors += fail(f"{what} claimed the day ({list(claims)}) with no list to send to: a hand "
                            f"run or the fallback could no longer send it")
+    # ...and digest-check.yml is a person's plan: no --sender (the nightly's
+    # rule would keep it green) and no --send or RESEND_KEY (it mails nobody)
+    chk = _mini_yaml((ROOT / ".github" / "workflows" / "digest-check.yml").read_text())
+    runs = [s_ for job in (chk.get("jobs") or {}).values() for s_ in (job.get("steps") or [])
+            if "send_digests.py" in str(s_.get("run") or "")]
+    if len(runs) != 1 or re.search(r"--send(er)?\b", str(runs[0].get("run"))) or \
+            "RESEND_KEY" in str(runs[0].get("env") or ""):
+        errors += fail(f"digest-check.yml does not run send_digests.py once as a person's plan (no "
+                       f"--sender, no --send, no RESEND_KEY), so it does not go red when the "
+                       f"subscription list cannot be read: {[s_.get('run') for s_ in runs]}")
 
     # ---- refresh.yml's alarm step: what the nightly told it reaches the owner --
     # The step's own shell, under bash -eo pipefail with a stand-in gh, handed

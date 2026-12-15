@@ -4160,8 +4160,12 @@ starts, the 12-10 digest at 22:21 UTC). What holds now:
   sentence, with the at-risk wording and the KV key labels), exit 0, and
   the alarm step puts it in the summary and on the one issue (a paragraph of
   its own beside any stand-in's, and still the issue on the day the switch
-  is turned on); a dry run, whoever asked, exits 0 (it mailed nobody); the
-  morning on its turn and a person's `--send` exit 1, as before. Step
+  is turned on); a scheduled dry run (the nightly's, the morning's) exits 0
+  (it mailed nobody); the morning on its turn exits 1, as before, and so
+  does A PERSON'S run, dry or `--send`: digest-check.yml (Actions, "who
+  would be mailed", no `--sender`) finished green with the list unreadable
+  (a revoked CF_API_TOKEN answers `/keys` with a 403) from 8de68e8b until
+  review 2026-12-14, and must never be given `--sender`. Step
   outputs are held to one line (`_tell_the_workflow`).
 - **A window is nights, not days.** `last_sent` is the night of the board
   that was sent (`digest.board_through` = board.json `generated`), and a
@@ -4203,7 +4207,8 @@ starts, the 12-10 digest at 22:21 UTC). What holds now:
   (`KV.keys` over a stubbed transport, and the nightly with the list refused
   once), `check_a_kv_blip_never_fails_the_nightly` (main() for the nightly,
   a dry run, the morning sending and a person, each with a subscription
-  unreadable, sends unrecorded and the list refused; then the alarm step's
+  unreadable, sends unrecorded and the list refused, and the words each is
+  given; digest-check.yml held to a person's plan; then the alarm step's
   own shell handed what each nightly told it), `check_each_role_is_mailed_once_across_the_morning_move`
   (three weeks of December through main(): every role once to a daily, a
   twice and a weekly subscriber, never two digests a day, no cadence day

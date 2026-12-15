@@ -549,21 +549,26 @@ def kv_trouble(sender: "str | None", send: bool, kinds: list, said: str) -> int:
         (`said`), which refresh.yml's alarm step puts in the run's summary and
         on the one issue assigned to the owner ("The alert digests need a
         look"); exit 0;
-      - a dry run, whoever asked (the morning before MORNING_DIGESTS is 1, a
-        weekend, a person's plan): exit 0. It mailed nobody, so nothing is at
-        stake;
-      - the morning on its turn, and a person's --send: exit 1, as before.
-        digest.yml is the morning's own workflow, which nothing waits on, so
-        going red is how GitHub mails the owner; a person is watching."""
+      - the nightly's dry run, and the morning's (before MORNING_DIGESTS is
+        1, a weekend): exit 0. It mailed nobody, so nothing is at stake;
+      - the morning on its turn: exit 1, as before. digest.yml is the
+        morning's own workflow, which nothing waits on, so going red is how
+        GitHub mails the owner;
+      - A PERSON (no --sender), dry run or --send: exit 1. A person is
+        watching, and the dry run is what they asked for: digest-check.yml
+        ("who would be mailed", Actions, by hand) finished GREEN when the
+        list could not be read at all (a revoked CF_API_TOKEN answers /keys
+        with a 403) from 8de68e8b until review 2026-12-14, so the check said
+        nothing about the one thing it is run to see."""
     if not kinds:
         return 0
-    if not send:
-        print("A dry run mailed nobody, so this fails nothing.", flush=True)
-        return 0
-    if sender == "nightly":
+    if sender == "nightly" and send:
         print(f"::warning::{said}", flush=True)
         _tell_the_workflow("digest_trouble", ",".join(kinds))
         _tell_the_workflow("digest_said", said)
+        return 0
+    if sender and not send:
+        print("A dry run mailed nobody, so this fails nothing.", flush=True)
         return 0
     return 1
 
@@ -796,7 +801,8 @@ def main() -> int:
     # digest, which is what `failed` counts and why it is not here. A send we
     # could not RECORD is different: nothing carries it, and a person has to
     # know. Same for a subscriber we could not read at all. Whether the run
-    # FAILS over them is kv_trouble's rule: never the nightly, never a dry run.
+    # FAILS over them is kv_trouble's rule: never the nightly, never a scheduled
+    # dry run; always a person, whose dry run is digest-check.yml.
     return kv_trouble(a.sender, send, kinds, " ".join(said))
 
 
