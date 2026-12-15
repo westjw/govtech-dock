@@ -61,7 +61,12 @@ added, which then carries the old key instead of a new one (it continues the
 old industry for HQ; one key per target). When several go to one target, it
 carries the key HQ joins the most suppliers on (data/supplier_categories.json
 assignments), whatever the order of the moves; a remove - a category with no
-company in it - carries its key only when HQ joins suppliers on it.
+company in it - carries its key only when HQ joins suppliers on it. A dropped
+key HQ joins suppliers on (a category merged into one that keeps its own key,
+or the smaller of two merged into a new one) is said with its count: those
+suppliers are filed under an industry HQ will not see again until the export
+is rebuilt (supplier_categories.py --write, which needs the supplier page
+caches, so only on the machine that has them); selftest notes them until then.
 
 IN CODE, the simple literals are rewritten in a fixed list of files (CODE):
 a renamed sector's "Name" wherever it is a whole string, a renamed or moved
@@ -1190,6 +1195,14 @@ def run(moves: list, data_dir: pathlib.Path, root: pathlib.Path, do_write: bool,
         k = plan["category_keys"].get(now)
         out(f"  SLED HQ key of {G.join(*was)} ({k}, {weight.get(k, 0)} supplier(s) HQ joins on it) "
             f"carried to {G.join(*now)}, a category this run adds")
+    # A KEY HQ JOINS SUPPLIERS ON, DROPPED (review, 2026-12-15, round 3): its
+    # suppliers are filed under an industry no category carries until the
+    # export is rebuilt, which CI cannot do (it has no supplier page cache)
+    kept = set(plan["category_keys"].values())
+    for k in sorted({v for v in _dict_literal(sc_text, "CATEGORY_KEYS").values()
+                     if v not in kept and weight.get(v)}):
+        out(f"  SLED HQ: {weight[k]} supplier(s) filed under {k} need re-filing: run "
+            f"supplier_categories.py --write on the machine with the page caches")
     if code["retargeted"] or code["left"]:
         out(f"left for a person ({len(code['retargeted']) + len(code['left'])} line(s)):")
     if code["retargeted"]:
