@@ -59387,6 +59387,241 @@ def check_rename_group_moves_every_stored_name() -> int:
 
 
 
+def _concepts_of(root: pathlib.Path) -> tuple[list, list]:
+    """The go lists of semantic.py's CONCEPTS and of index.html's copy, read
+    out of another checkout's files (a sandbox's) without importing them."""
+    import ast
+    import semantic
+    tree = ast.parse((root / "scripts" / "semantic.py").read_text())
+    node = next(n for n in tree.body if isinstance(n, (ast.Assign, ast.AnnAssign))
+                and "CONCEPTS" in [getattr(x, "id", None) for x in
+                                   (n.targets if isinstance(n, ast.Assign) else [n.target])])
+    py = [[tuple(g) for g in c["go"]] for c in ast.literal_eval(node.value)]
+    page = semantic._extract((root / "index.html").read_text(), semantic.MAP_BEGIN, semantic.MAP_END) or []
+    return py, [[tuple(g) for g in c["go"]] for c in page]
+
+
+def check_rename_group_sends_old_names_where_members_went() -> int:
+    """A split, removed or merged group's old name goes where its companies went.
+
+    Review of the 2026-12-15 regroup tooling: a split or a remove always sent
+    the old name to the OLD sector, and categories could not be merged, so
+    "Public Works / Streets", split into Roads & Traffic, opened Public Works,
+    which held none of its 75 companies; and the code maps a sector alone can
+    stand in were widened to the old sector without a word - removing the
+    empty Elections & Voting took the "elections" search from 40 companies to
+    501, and the catch-all's removal would have pointed "consulting" at every
+    company. Run on a sandbox (real schema and code maps, small data):
+      - split-to-sector and remove take "to" (a live sector or "Sector /
+        Category"), merge moves every record into an existing category, and
+        each old name aliases there; a split that leaves none of its members
+        in the old sector is refused until "to" says where, as are a merge
+        with no category to go to and a "to" that is not live;
+      - the crosswalk and the search phrases (semantic.py and index.html,
+        kept alike) follow "to"; an empty category removed with no "to" and a
+        catch-all are DROPPED from a phrase list rather than widened to the
+        sector, and a phrase list's only target is left for a person; every
+        line rewritten or dropped is printed for a person to check;
+      - a split, removed or merged category's SLED HQ key is dropped, or
+        carried to the category this run made for it;
+      - write() stopped part way - a data file or a code file - puts back
+        every file already replaced and says so;
+      - _dump_like keeps a file's own layout when it is one it was not
+        taught (indent 4, a tab, compact, no trailing newline).
+    """
+    import copy
+    import admin
+    import conference_sectors
+    import group_names as G
+    import rename_group as RG
+    import semantic
+    errors = 0
+    schema = json.loads((ROOT / "data" / "schema.json").read_text())
+    live = G.live_names(schema)
+    cw = sorted({v for v in conference_sectors.CROSSWALK.values() if v[1]})
+    lists = [[tuple(g) for g in c["go"]] for c in semantic.CONCEPTS]
+    in_sem = {g for gl in lists for g in gl if g[1]}
+    used: set = set()
+
+    def pick(cands):
+        x = next((p for p in cands if p not in used and p[1] != RG.CATCH_ALL and len(live.get(p[0], [])) >= 4), None)
+        if x:
+            used.add(x)
+        return x
+    split_p = pick(p for p in cw if p in in_sem)
+    merge_from = pick(p for p in cw if p in in_sem and split_p and p[0] != split_p[0])
+    merge_to = pick(p for p in sorted(in_sem) if merge_from and p[0] not in (merge_from[0], split_p[0]))
+    # an empty category whose phrases have another target, and no other phrase list
+    rm_list, rm_p = next(((gl, g) for gl in lists if len(gl) >= 2
+                          and all(x[1] and x[1] != RG.CATCH_ALL and x not in used for x in gl)
+                          for g in gl if g not in cw and sum(g in x for x in lists) == 1), (None, None))
+    rm_p = pick([rm_p]) if rm_p else None
+    only_p = pick(gl[0] for gl in lists if len(gl) == 1 and gl[0][1] and gl[0] not in cw
+                  and sum(gl[0] in x for x in lists) == 1)
+    ss_sector = next((s for s in live if RG.CATCH_ALL in live[s] and len(live[s]) >= 3
+                      and s not in {p[0] for p in used if p}), None)
+    if not all((split_p, merge_from, merge_to, rm_p, only_p, ss_sector)):
+        return fail("the code maps no longer hold the pairs this check regroups (a crosswalk pair the search "
+                    "phrases name, a phrase list with two targets, one with one, a sector with a catch-all)")
+    other = next(c for c in live[split_p[0]] if c not in (split_p[1], RG.CATCH_ALL))
+    j = G.join
+    new_pair = ("Sample Roads", "Sample Paving")
+    base = next(c for c in admin.read("companies.json", []) if isinstance(c, dict))
+
+    def company(cid, pr, also=()):
+        return dict(copy.deepcopy(base), id=cid, name=cid.title(), sector=pr[0], category=pr[1],
+                    also=[{"sector": a, "category": b} for a, b in also])
+    cos = [company("sierra", split_p), company("tango", split_p, also=[merge_from]),
+           company("uniform", merge_from, also=[merge_to]), company("victor", merge_to, also=[merge_from])]
+    add = {"op": "add", "sector": new_pair[0], "categories": [new_pair[1]],
+           "xlsx": {"head": "5A5A5A", "band": "EEEEEE"}, "key": "sample-roads"}
+    split = {"op": "split-to-sector", "from": j(*split_p), "to": j(*new_pair),
+             "members": {"sierra": j(*new_pair), "tango": j(split_p[0], other)}}
+    moves = [add, split,
+             {"op": "merge", "from": j(*merge_from), "to": j(*merge_to)},
+             {"op": "remove", "from": j(*rm_p)},
+             {"op": "remove", "from": j(*only_p)},
+             # its old links open the sector, and its phrases still do not widen to it
+             {"op": "remove", "from": j(ss_sector, RG.CATCH_ALL), "to": ss_sector}]
+    files = {"schema.json": schema, "companies.json": cos,
+             "manual.json": {"checks": {}, "postings": [
+                 {"id": "p1", "company_id": "uniform", "sector": merge_from[0], "category": merge_from[1], "title": "AE"},
+                 {"id": "p2", "company_id": "sierra", "sector": split_p[0], "category": split_p[1], "title": "AE"}]},
+             "agent_proposals.json": {"card:uniform": {"kind": "card", "id": "uniform", "status": "pending",
+                                                       "sector": merge_from[0], "category": merge_from[1]}},
+             "suppliers.json": [{"id": "s1", "name": "S1", "sector": merge_from[0], "category": merge_from[1]}]}
+    sc_keys = RG._dict_literal((ROOT / "scripts" / "supplier_categories.py").read_text(), "CATEGORY_KEYS")
+    with _alias_sandbox(files) as tmp:
+        (tmp / "companies.json").write_text(json.dumps(cos, indent=2) + "\n")
+        root = pathlib.Path(tempfile.mkdtemp(prefix="gtd-rename-to-"))
+        keep_replace = RG._replace
+        try:
+            for rel in RG.CODE + (RG.RENAMED_JS,):
+                (root / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(ROOT / rel, root / rel)
+            # the data and the code, but not the journal: a run that stops
+            # part way keeps the entries it made (they say what was taken back)
+            disk = lambda: {p.relative_to(tmp).as_posix(): p.read_bytes()  # noqa: E731
+                            for p in tmp.rglob("*") if p.is_file() and "journal" not in p.name}
+            code = lambda: {rel: (root / rel).read_bytes() for rel in RG.CODE + (RG.RENAMED_JS,)}  # noqa: E731
+            was, was_code = disk(), code()
+            said = []
+
+            def run(mv, write):
+                said.clear()
+                return RG.run(mv, tmp, root, write, "owner", "sample regroup", out=said.append)
+            # 1. refused, writing nothing
+            for label, bad, why in (
+                    ("a split that sends every member out of its sector with no \"to\"",
+                     [add, dict(split, to=None, members={"sierra": j(*new_pair), "tango": j(*new_pair)})],
+                     "none of"),
+                    ("a merge with no category to go to", [{"op": "merge", "from": j(*merge_from)}], "names the category"),
+                    ("a merge into a whole sector", [{"op": "merge", "from": j(*merge_from), "to": merge_to[0]}],
+                     "goes into a category"),
+                    ("a \"to\" that is not live", [dict(moves[3], to="Ghost Sector / Nowhere")], "not a live group")):
+                if run(bad, True) == 0 or disk() != was or code() != was_code or not any(why in s for s in said):
+                    errors += fail(f"rename_group.py does not refuse {label} for that reason, or writes: {said[-2:]}")
+            # 2. stopped part way, in the data and then in the code: every file put back, and said
+            n_calls = {"n": 0, "fired": False}
+            for label, stop in (("the third data file", lambda p: n_calls["n"] == 3),
+                                ("the first code file", lambda p: root in p.parents)):
+                n_calls.update(n=0, fired=False)
+
+                def broken(p, text, stop=stop):
+                    n_calls["n"] += 1
+                    if not n_calls["fired"] and stop(p):
+                        n_calls["fired"] = True
+                        raise OSError("disk full (probe)")
+                    keep_replace(p, text)
+                RG._replace = broken
+                try:
+                    rc = run(moves, True)
+                finally:
+                    RG._replace = keep_replace
+                if rc == 0 or disk() != was or code() != was_code or not any("Put back" in s for s in said) \
+                        or any(p.name.endswith(".rename-tmp") for p in list(tmp.rglob("*")) + list(root.rglob("*"))):
+                    errors += fail(f"rename_group.py stopped at {label} leaves a half-moved tree, or says nothing: "
+                                   f"{said[-1:]}")
+            # 3. the regroup
+            if run(moves, True) != 0:
+                return errors + fail(f"rename_group.py refused the sample regroup: {said[-6:]}")
+            new = json.loads((tmp / "schema.json").read_text())
+            got_map = new.get("renamed") or {}
+            want_map = {j(*split_p): j(*new_pair), j(*merge_from): j(*merge_to), j(*rm_p): rm_p[0],
+                        j(*only_p): only_p[0], j(ss_sector, RG.CATCH_ALL): ss_sector}
+            if got_map != want_map or G.problems(new):
+                errors += fail(f"the old names do not go where the regroup sent their companies: {got_map}")
+            got = {c["id"]: (c["sector"], c["category"], [(a["sector"], a["category"]) for a in c.get("also") or []])
+                   for c in json.loads((tmp / "companies.json").read_text())}
+            want = {"sierra": (*new_pair, []), "tango": (split_p[0], other, [merge_to]),
+                    "uniform": (*merge_to, []), "victor": (*merge_to, [])}
+            if got != want:
+                errors += fail(f"a merge or split did not move every filing, or kept a duplicate `also`: {got}")
+            man = [(p["sector"], p["category"]) for p in json.loads((tmp / "manual.json").read_text())["postings"]]
+            ap = json.loads((tmp / "agent_proposals.json").read_text())["card:uniform"]
+            sup = json.loads((tmp / "suppliers.json").read_text())[0]
+            if man != [merge_to, new_pair] or (ap["sector"], ap["category"]) != merge_to \
+                    or (sup["sector"], sup["category"]) != merge_to:
+                errors += fail(f"a merge did not move a posting, a pending proposal or a supplier: {man} {ap} {sup}")
+            # the SLED HQ keys
+            sc = (root / "scripts" / "supplier_categories.py").read_text()
+            block = sc.split("CATEGORY_KEYS = {", 1)[1].split("\n}", 1)[0]
+            for gone in (split_p, merge_from, rm_p, only_p, (ss_sector, RG.CATCH_ALL)):
+                if f"({json.dumps(gone[0])}, {json.dumps(gone[1])}): " in block:
+                    errors += fail(f"{j(*gone)} went and its SLED HQ key did not")
+            if f'({json.dumps(new_pair[0])}, {json.dumps(new_pair[1])}): "{sc_keys[split_p]}"' not in block:
+                errors += fail("the category a split went to, made by the same run, does not carry its SLED HQ key")
+            if f'({json.dumps(merge_to[0])}, {json.dumps(merge_to[1])}): "{sc_keys[merge_to]}"' not in block:
+                errors += fail("a merge changed the SLED HQ key of the category it went into")
+            # the crosswalk and the search phrases
+            cs = (root / "scripts" / "conference_sectors.py").read_text()
+            for old, to in ((split_p, new_pair), (merge_from, merge_to)):
+                n_old = sum(1 for v in conference_sectors.CROSSWALK.values() if v == old)
+                lit = lambda p: rf"\)\s*:\s*\(\s*{re.escape(json.dumps(p[0]))}\s*,\s*{re.escape(json.dumps(p[1]))}\s*\)"  # noqa: E731
+                n_was = sum(1 for v in conference_sectors.CROSSWALK.values() if v == to)
+                if re.search(lit(old), cs) or len(re.findall(lit(to), cs)) != n_was + n_old:
+                    errors += fail(f"the crosswalk does not send {j(*old)}'s departments to {j(*to)}")
+            py, page = _concepts_of(root)
+            if py != page:
+                errors += fail("the search phrases in semantic.py and index.html were rewritten differently")
+            flat = [g for gl in py for g in gl]
+            if any(g in flat for g in (split_p, merge_from, rm_p)):
+                errors += fail("a search phrase still names a split, merged or emptied category")
+            for k, gl in enumerate(lists):
+                now = py[k] if k < len(py) else []
+                if gl == rm_list and now != [g for g in gl if g != rm_p]:
+                    errors += fail(f"removing the empty {j(*rm_p)} widened its phrases instead of dropping it: {now}")
+                if gl == [only_p] and now != gl:
+                    errors += fail(f"a phrase list's only target was dropped or widened, not left for a person: {now}")
+                if (ss_sector, RG.CATCH_ALL) in gl and now != [g for g in gl if g != (ss_sector, RG.CATCH_ALL)]:
+                    errors += fail(f"removing {ss_sector}'s catch-all widened a phrase to the whole sector: {now}")
+                if split_p in gl and now != list(dict.fromkeys(new_pair if g == split_p else g for g in gl)):
+                    errors += fail(f"a phrase for {j(*split_p)} does not follow its \"to\": {now}")
+                if merge_from in gl and now != list(dict.fromkeys(merge_to if g == merge_from else g for g in gl)):
+                    errors += fail(f"a phrase for {j(*merge_from)} does not follow the merge: {now}")
+            # each rewritten or dropped line is printed for a person
+            for old, how in ((split_p, f"-> {j(*new_pair)}"), (merge_from, f"-> {j(*merge_to)}"), (rm_p, "dropped"),
+                             ((ss_sector, RG.CATCH_ALL), "dropped")):
+                if not any(f"{j(*old)}: {how}" in s or f"{j(*old)}: dropped" in s for s in said):
+                    errors += fail(f"rename_group.py rewrote or dropped {j(*old)} in a code map without printing it")
+            if not any(s.strip().startswith("scripts/semantic.py") and j(*only_p) in s for s in said) \
+                    or any(f"{j(*only_p)}: dropped" in s for s in said):
+                errors += fail(f"a phrase list left naming {j(*only_p)} is not listed for a person, or is said "
+                               f"to be dropped")
+        finally:
+            RG._replace = keep_replace
+            shutil.rmtree(root, ignore_errors=True)
+    # 4. a layout _dump_like was not taught keeps its own
+    for label, text in (("indent 4", json.dumps({"placements": [{"id": "a", "name": "\u00e9"}]}, indent=4) + "\n"),
+                        ("a tab", json.dumps([{"id": "a", "sector": "X"}], indent="\t") + "\n"),
+                        ("compact", json.dumps({"a": [1, {"b": 2}]}, separators=(",", ":"))),
+                        ("indent 3, no newline", json.dumps({"a": {"b": [1, 2]}}, indent=3))):
+        obj = json.loads(text)
+        if RG._dump_like(text, obj) != text:
+            errors += fail(f"rename_group.py would rewrite a file laid out with {label} in another layout")
+    return errors
+
+
 def check_a_count_is_never_a_job_title() -> int:
     """"Engineer jobs 555,845 open jobs" was a posting on the public board.
 
@@ -101689,6 +101924,7 @@ def main() -> int:
     errors += check_an_accepted_bucket_proposal_lands_the_move_the_desk_shows()
     errors += check_code_maps_name_only_live_groups()
     errors += check_rename_group_moves_every_stored_name()
+    errors += check_rename_group_sends_old_names_where_members_went()
     errors += check_a_count_is_never_a_job_title()
     errors += check_a_card_link_yields_the_title_not_the_whole_card()
     errors += check_refresh_renders_a_shell_before_saying_unknown()

@@ -33,30 +33,50 @@ stand after the moves before it; a group is "Sector" or "Sector / Category":
    "to": "Housing & Community Dev / Permitting", "members": ["id", ...] or "all"}
       companies move (primary filing and `also`, and their manual postings);
       both groups stay, so no old name is left behind.
-  {"op": "split-to-sector", "from": "Public Safety / Police",
-   "members": {"company-id": "Public Safety / Patrol & Investigations", ...}}
+  {"op": "split-to-sector", "from": "Public Works / Streets",
+   "members": {"company-id": "Roads & Traffic / Streets & Roads", ...},
+   "to": "Roads & Traffic / Streets & Roads"}
       the category goes. EVERY company filed under it is listed with where it
-      goes now; one left out refuses the whole run, by name.
-  {"op": "remove", "from": "Public Safety / Police"}
-      an empty category goes.
+      goes now; one left out refuses the whole run, by name. "to" (optional)
+      is where its old links go: a live sector or "Sector / Category". Without
+      it they open the old sector, and a split that leaves none of its members
+      in the old sector is refused until "to" says where they went.
+  {"op": "remove", "from": "General Gov / Elections & Voting",
+   "to": "General Gov / Elections"}
+      an empty category goes; "to" (optional) as for a split.
+  {"op": "merge", "from": "General Gov / Libraries", "to": "Libraries / Library Systems"}
+      every record filed under the category moves into one that already
+      exists (primary filing and `also`, postings, proposals, placements,
+      suppliers), and the category goes; its old links open the target.
 
-Every renamed, moved, split or removed group leaves its old name in
+Every renamed, moved, split, removed or merged group leaves its old name in
 schema.json `renamed` (scripts/group_names.py), so a link, an alert or a
 saved role carrying it still opens what it became: a split or removed
-category opens its whole sector. The map is restated for the Functions in
-functions/_renamed.js, written here too.
+category opens its "to", or its whole sector. The map is restated for the
+Functions in functions/_renamed.js, written here too.
+
+SLED HQ KEYS: a renamed or moved category keeps its key. A split, removed or
+merged one's key is dropped - unless its "to" is a category this same run
+added, which then carries the old key instead of a new one (it continues the
+old industry for HQ; one category per target).
 
 IN CODE, the simple literals are rewritten in a fixed list of files (CODE):
 a renamed sector's "Name" wherever it is a whole string, a renamed or moved
 pair wherever it is written as ("Sector", "Category") or its list and JSON
-forms. A split or removed pair is widened to its sector where a sector alone
-is a valid target (the conference crosswalk, the search phrases), and its
-SLED HQ key is dropped; anything else naming it (add_company's hints, the
-supplier vocabulary) is LISTED, because only a person can say which new
-category those words belong to. Old names left anywhere else in code or
-pages are listed too. selftest (check_code_maps_name_only_live_groups) is red
-while any code map still names a group that is not live, so a half-done
-rename never reaches the nightly.
+forms. Where a sector alone is a valid target (the conference crosswalk, the
+search phrases in semantic.py and index.html), a split, removed or merged
+pair is rewritten to its "to" (a merge's target; a split's old sector when
+no "to" is given) - and DROPPED instead where widening would be wrong: a
+category removed with no company in it and no "to", a catch-all (Suppliers &
+Services) whose target is a whole sector, or a target the phrases already
+reach. A phrase list whose only target would be dropped is left as it is.
+Every line rewritten or dropped that way is printed, for a person to check.
+Anything else naming the old pair (add_company's hints, the supplier
+vocabulary) is LISTED, because only a person can say which new category
+those words belong to. Old names left anywhere else in code or pages are
+listed too. selftest (check_code_maps_name_only_live_groups) is red while any
+code map still names a group that is not live, so a half-done rename never
+reaches the nightly.
 
 History is left as it was written: what a person saw when ruling (`saw`),
 a merged brand's `was`, accepted and rejected proposals, data/history/.
@@ -86,6 +106,10 @@ import journal        # noqa: E402
 SEP = G.SEP
 HEX = re.compile(r"^[0-9A-Fa-f]{6}$")
 KEY = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+# The bucket every sector carries for what is not a product. A phrase that
+# reaches it (consulting, staffing) means "the catch-all", never "every
+# company in the sector", so it is never widened to a whole sector.
+CATCH_ALL = "Suppliers & Services"
 
 # The code files whose literals are rewritten. Anything else naming an old
 # group is listed for a person (SCAN).
@@ -137,7 +161,11 @@ def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dic
     steps, aliases = [], []
     sk = dict(sector_keys)
     ck = dict(category_keys)
-    sk_add, ck_add, ck_drop = {}, {}, []
+    ck_drop, ck_carry = [], []
+    # the sectors and categories this run adds, under the names they end up
+    # with (a later move may rename one): their keys are the lines to add.
+    # `carried`: a made category that took a dropped one's key instead.
+    made_sec, made, carried = set(), set(), set()
 
     def sector(name):
         return next((x for x in sectors if x["name"] == name), None)
@@ -160,8 +188,9 @@ def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dic
     for i, mv in enumerate(moves, 1):
         what = f"move {i}"
         if not isinstance(mv, dict) or mv.get("op") not in (
-                "add", "rename", "move-members", "split-to-sector", "remove"):
-            raise Refused(f"{what}: op must be add, rename, move-members, split-to-sector or remove")
+                "add", "rename", "move-members", "split-to-sector", "remove", "merge"):
+            raise Refused(f"{what}: op must be add, rename, move-members, split-to-sector, "
+                          f"remove or merge")
         op = mv["op"]
         what = f"move {i} ({op})"
         if op == "add":
@@ -184,7 +213,8 @@ def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dic
                     raise Refused(f"{what}: SLED HQ key {key!r} is taken or malformed")
                 sectors.append({"name": s, "categories": [], "xlsx": {"head": xl["head"].upper(),
                                                                       "band": xl["band"].upper()}})
-                sk[s] = sk_add[s] = key
+                sk[s] = key
+                made_sec.add(s)
             elif not sector(s):
                 raise Refused(f"{what}: {s!r} is not a sector; a new one needs its xlsx colours")
             for c in cats:
@@ -196,7 +226,8 @@ def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dic
                 if key in ck.values():
                     raise Refused(f"{what}: the SLED HQ key {key!r} for {s} / {c} is taken")
                 sector(s)["categories"].append(c)
-                ck[(s, c)] = ck_add[(s, c)] = key
+                ck[(s, c)] = key
+                made.add((s, c))
             bad = [p for p in G.problems(new) if "spreadsheet" in p]
             if bad:
                 raise Refused(f"{what}: {bad[0]}")
@@ -215,6 +246,9 @@ def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dic
             sector(src)["name"] = to
             sk[to] = sk.pop(src)
             ck = {((to if a == src else a), b): v for (a, b), v in ck.items()}
+            made_sec = {to if x == src else x for x in made_sec}
+            made = {((to if a == src else a), b) for a, b in made}
+            carried = {((to if a == src else a), b) for a, b in carried}
             steps.append(("sector", src, to))
             aliases.append((src, to))
             old_names.add(src)
@@ -243,6 +277,10 @@ def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dic
                 cats.remove(c)
                 sector(ts)["categories"].append(tc)
             ck[(ts, tc)] = ck.pop((s, c))
+            for kept in (made, carried):
+                if (s, c) in kept:
+                    kept.discard((s, c))
+                    kept.add((ts, tc))
             steps.append(("pair", (s, c), (ts, tc)))
             aliases.append((G.join(s, c), G.join(ts, tc)))
             old_names.add(G.join(s, c))
@@ -256,7 +294,7 @@ def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dic
                 raise Refused(f"{what}: members must be a list of company ids, or \"all\"")
             steps.append(("members", (s, c), (ts, tc),
                           None if members == "all" else set(members), i))
-        elif op in ("split-to-sector", "remove"):
+        elif op in ("split-to-sector", "remove", "merge"):
             members = {}
             if op == "split-to-sector":
                 raw = mv.get("members")
@@ -273,10 +311,49 @@ def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dic
                 if not live(ts, tc):
                     raise Refused(f"{what}: member {cid} goes to {ts} / {tc}, which is not a "
                                   f"category (add it first)")
-            ck.pop((s, c), None)
-            ck_drop.append((s, c))
-            steps.append(("split", (s, c), members, i))
-            aliases.append((G.join(s, c), s))
+            # WHERE ITS OLD LINKS GO: "to", or the old sector. A link to a
+            # group whose companies all went elsewhere must not open a sector
+            # holding none of them (the 2026-12-15 regroup moves Streets out
+            # of Public Works, Elections & Voting into Clerk, Records &
+            # Elections).
+            explicit = mv.get("to") is not None
+            if op == "merge" and not explicit:
+                raise Refused(f"{what}: a merge names the category its members go to: "
+                              f"\"to\": \"Sector / Category\"")
+            if explicit:
+                to = mv["to"]
+                if not isinstance(to, str) or not to.strip():
+                    raise Refused(f"{what}: \"to\" must be a sector or \"Sector / Category\"")
+                ts, tc = G.split(to)
+                if op == "merge" and tc is None:
+                    raise Refused(f"{what}: a merge goes into a category (\"Sector / Category\"), "
+                                  f"not the sector {to!r}")
+                if not live(ts, tc):
+                    raise Refused(f"{what}: \"to\" {to!r} is not a live group (add or rename "
+                                  f"it first); its old links would open nothing")
+            else:
+                ts, tc = s, None
+                if members and not any(t[0] == s for t in members.values()):
+                    went = sorted({G.join(*t) for t in members.values()})
+                    raise Refused(f"{what}: none of {src}'s companies stays in {s} (they go to "
+                                  f"{', '.join(went[:4])}), so its old links would open a sector "
+                                  f"holding none of them. Say where they go with \"to\": a sector "
+                                  f"or \"Sector / Category\" (\"to\": \"{s}\" keeps that default)")
+            old_key = ck.pop((s, c), None)
+            for kept in (made, carried):
+                kept.discard((s, c))
+            if old_key and tc is not None and (ts, tc) in made and (ts, tc) not in carried:
+                # a category this run made continues the old one for SLED HQ
+                ck[(ts, tc)] = old_key
+                carried.add((ts, tc))
+                ck_carry.append(((s, c), (ts, tc)))
+            else:
+                ck_drop.append((s, c))
+            if op == "merge":
+                steps.append(("merge", (s, c), (ts, tc), i))
+            else:
+                steps.append(("split", (s, c), members, i, (ts, tc), explicit, op))
+            aliases.append((G.join(s, c), G.join(ts, tc)))
             old_names.add(G.join(s, c))
     renamed = compose(G.renamed_of(schema), aliases)
     new["renamed"] = renamed
@@ -284,8 +361,8 @@ def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dic
     if bad:
         raise Refused(f"the schema these moves make is not one the board can run on: {bad[0]}")
     return {"schema": new, "steps": steps, "aliases": aliases, "renamed": renamed,
-            "sector_keys": sk, "sk_add": sk_add, "category_keys": ck, "ck_add": ck_add,
-            "ck_drop": ck_drop}
+            "sector_keys": sk, "sk_add": {x: sk[x] for x in made_sec}, "category_keys": ck,
+            "ck_add": {p: ck[p] for p in made}, "ck_drop": ck_drop, "ck_carry": ck_carry}
 
 
 def compose(existing: dict, aliases: list) -> dict:
@@ -329,7 +406,7 @@ def translate(steps, s, c, cid, used):
         if st[0] == "sector":
             if s == st[1]:
                 s = st[2]
-        elif st[0] == "pair":
+        elif st[0] in ("pair", "merge"):
             if (s, c) == st[1]:
                 s, c = st[2]
         elif st[0] == "members":
@@ -541,9 +618,130 @@ def _lit(s: str) -> str:
     return re.escape(json.dumps(s, ensure_ascii=False))
 
 
+def _code_target(st) -> tuple:
+    """Where a split, removed or merged pair goes in a map a sector alone can
+    stand in (the crosswalk, the search phrases): ((sector, category or None),
+    why), or (None, why) to drop it rather than widen it."""
+    x = st[1][1]
+    if st[0] == "merge":
+        return st[2], f"merged into {G.join(*st[2])}"
+    target, explicit, op = st[4], st[5], st[6]
+    if x == CATCH_ALL and target[1] is None:
+        return None, f"{CATCH_ALL} is a catch-all: never widened to a whole sector"
+    if explicit:
+        return target, f"its old links go to {G.join(*target)}"
+    if op == "remove":
+        return None, "removed with no company in it: not widened to its sector"
+    return target, "split: widened to its sector, the default (a \"to\" sends it elsewhere)"
+
+
+GO = re.compile(r'"go"\s*:\s*\[')
+ENTRY = re.compile(r'\[\s*("(?:[^"\\]|\\.)*")\s*,\s*("(?:[^"\\]|\\.)*"|None|null)\s*\]')
+CROSS = r'(?m)^[^\n]*\)\s*:\s*\(\s*{a}\s*,\s*{x}\s*\)[^\n]*\n'
+
+
+def _go_lists(text: str) -> list[tuple[int, int]]:
+    """(start, end) of each concept's "go" list, inside its outer brackets."""
+    out = []
+    for m in GO.finditer(text):
+        i, depth, quoted = m.end(), 1, False
+        while i < len(text) and depth:
+            ch = text[i]
+            if quoted:
+                if ch == "\\":
+                    i += 1
+                elif ch == '"':
+                    quoted = False
+            elif ch == '"':
+                quoted = True
+            elif ch == "[":
+                depth += 1
+            elif ch == "]":
+                depth -= 1
+            i += 1
+        out.append((m.end(), i - 1))
+    return out
+
+
+def _target_lit(rel: str, to: tuple) -> str:
+    s, c = to
+    if rel == "index.html":
+        return json.dumps([s, c], ensure_ascii=False, separators=(",", ":"))
+    return "[" + json.dumps(s, ensure_ascii=False) + ", " + (
+        json.dumps(c, ensure_ascii=False) if c is not None else "None") + "]"
+
+
+def _retarget(rel: str, text: str, old: tuple, to, why: str, said: list) -> str:
+    """The old pair, in one map a whole sector can stand in, rewritten to
+    `to` or dropped (to=None). Each line touched is added to `said`."""
+    a, x = old
+
+    def line(t, at):
+        return t.count("\n", 0, at) + 1
+
+    def go(t, s, e):
+        return re.sub(r"\s+", " ", t[s - 1:e + 1])[:100]
+
+    if rel == "scripts/conference_sectors.py":
+        pat = re.compile(CROSS.format(a=_lit(a), x=_lit(x)))
+        while True:
+            m = pat.search(text)
+            if not m:
+                return text
+            n, was = line(text, m.start()), m.group(0).strip()[:110]
+            if to is None:
+                text = text[:m.start()] + text[m.end():]
+                said.append(f"{rel}:{n}: {G.join(a, x)}: dropped ({why}): {was}")
+                continue
+            val = re.compile(r"(\)\s*:\s*\(\s*)" + _lit(a) + r"(\s*,\s*)" + _lit(x) + r"(\s*\))")
+            lit = json.dumps(to[0], ensure_ascii=False)
+            lit2 = json.dumps(to[1], ensure_ascii=False) if to[1] is not None else "None"
+            row = val.sub(lambda v: v.group(1) + lit + v.group(2) + lit2 + v.group(3), m.group(0), 1)
+            text = text[:m.start()] + row + text[m.end():]
+            said.append(f"{rel}:{n}: {G.join(a, x)}: -> {G.join(*to)} ({why}): {row.strip()[:110]}")
+    # semantic.py and index.html: inside each concept's "go" list
+    for start, end in reversed(_go_lists(text)):
+        for _ in range(8):
+            inner = text[start:end]
+            ents = []
+            for m in ENTRY.finditer(inner):
+                c = m.group(2)
+                ents.append((m.start(), m.end(), json.loads(m.group(1)),
+                             None if c in ("None", "null") else json.loads(c)))
+            hit = next((k for k, e in enumerate(ents) if (e[2], e[3]) == (a, x)), None)
+            if hit is None:
+                break
+            at = start + ents[hit][0]
+            n = line(text, at)
+            have = {(e[2], e[3]) for e in ents}
+            drop = to is None or tuple(to) in have
+            if drop and len(ents) == 1:
+                break           # its only target: left for a person (leftovers lists it)
+            if drop:
+                if hit < len(ents) - 1:
+                    cut = (ents[hit][0], ents[hit + 1][0])
+                else:
+                    cut = (ents[hit - 1][1], ents[hit][1])
+                text = text[:start + cut[0]] + text[start + cut[1]:]
+                end -= cut[1] - cut[0]
+                said.append(f"{rel}:{n}: {G.join(a, x)}: dropped ("
+                            + (why if to is None else f"{G.join(*to)} is already there")
+                            + f"): \"go\": {go(text, start, end)}")
+            else:
+                lit = _target_lit(rel, tuple(to))
+                s0, s1 = start + ents[hit][0], start + ents[hit][1]
+                text = text[:s0] + lit + text[s1:]
+                end += len(lit) - (s1 - s0)
+                said.append(f"{rel}:{n}: {G.join(a, x)}: -> {G.join(*to)} ({why}): "
+                            f"\"go\": {go(text, start, end)}")
+    return text
+
+
 def plan_code(root: pathlib.Path, plan: dict) -> dict:
-    """{path: (before, after)} for the CODE files, and what is left for a person."""
-    out, left = {}, []
+    """{path: (before, after)} for the CODE files, the lines a split, a
+    remove or a merge rewrote or dropped (each for a person to check), and
+    what is left for a person."""
+    out, left, retargeted = {}, [], []
     texts = {rel: (root / rel).read_text() for rel in CODE if (root / rel).exists()}
     new = dict(texts)
 
@@ -569,17 +767,16 @@ def plan_code(root: pathlib.Path, plan: dict) -> dict:
                     lambda m: m.group(1) + jb + m.group(2) + jy)
                 sub(rel, r"(\"sector\"\s*:\s*)" + _lit(a) + r"(\s*,\s*\"category\"\s*:\s*)"
                     + _lit(x), lambda m: m.group(1) + jb + m.group(2) + jy)
-        elif st[0] == "split":
+        elif st[0] in ("split", "merge"):
             a, x = st[1]
-            ja = json.dumps(a, ensure_ascii=False)
-            # where a whole sector is a valid target, the old pair widens to it
-            sub("scripts/conference_sectors.py", r"(:\s*\(\s*)" + _lit(a) + r"(\s*,\s*)"
-                + _lit(x) + r"(\s*\))", lambda m: m.group(1) + ja + m.group(2) + "None" + m.group(3))
-            sub("scripts/semantic.py", r"\[\s*" + _lit(a) + r"(\s*,\s*)" + _lit(x) + r"\s*\]",
-                lambda m: "[" + ja + m.group(1) + "None]")
-            sub("index.html", r"\[" + _lit(a) + r",\s*" + _lit(x) + r"\]",
-                lambda m: "[" + ja + ",null]")
-            # and its SLED HQ key goes with it
+            # where a whole sector is a valid target, the old pair goes where
+            # its old links go - or is dropped where that would widen it
+            to, why = _code_target(st)
+            for rel in ("scripts/conference_sectors.py", "scripts/semantic.py", "index.html"):
+                if rel in new:
+                    new[rel] = _retarget(rel, new[rel], (a, x), to, why, retargeted)
+            # and its SLED HQ key goes with it (a carried one is added back
+            # under its new category with the keys this run adds, below)
             sub("scripts/supplier_categories.py", r"\n    \(" + _lit(a) + r", " + _lit(x)
                 + r"\): \"[^\"]*\",(?=\n)", lambda m: "")
     sc = "scripts/supplier_categories.py"
@@ -599,7 +796,7 @@ def plan_code(root: pathlib.Path, plan: dict) -> dict:
         if new[rel] != texts[rel]:
             out[rel] = (texts[rel], new[rel])
     left = leftovers(root, plan, {rel: v[1] for rel, v in out.items()})
-    return {"files": out, "left": left}
+    return {"files": out, "left": left, "retargeted": retargeted}
 
 
 def _insert(text: str, name: str, line: str) -> str:
@@ -616,7 +813,7 @@ def leftovers(root: pathlib.Path, plan: dict, rewritten: dict) -> list[str]:
     for st in plan["steps"]:
         if st[0] == "sector":
             olds.append((st[1], None))
-        elif st[0] == "pair" or st[0] == "split":
+        elif st[0] in ("pair", "split", "merge"):
             olds.append(st[1])
     files = set()
     for pat in SCAN:
@@ -662,7 +859,17 @@ def _dump_like(text: str, obj) -> str:
                                                   for r in d[k]) + tail
                     if one(was) == text:
                         return one(obj)
-    return json.dumps(obj, indent=1, ensure_ascii=False) + "\n"
+    # any other layout - a batch written by hand or by an agent with indent=4,
+    # a tab, compact separators: the file's OWN indent, read off its first
+    # indented line, and its own separators, rather than one it never had
+    m = re.search(r"\n([ \t]+)\S", text)
+    ind = (len(m.group(1)) if "\t" not in m.group(1) else m.group(1)) if m else None
+    nl = "\n" if text.endswith("\n") else ""
+    for sep in ((",", ": "), (", ", ": "), (",", ":"), (", ", ":")):
+        for ea in (False, True):
+            if json.dumps(was, indent=ind, separators=sep, ensure_ascii=ea) + nl == text:
+                return json.dumps(obj, indent=ind, separators=sep, ensure_ascii=ea) + nl
+    return json.dumps(obj, indent=ind, ensure_ascii=False) + nl
 
 
 def _steps(name, before, after):
@@ -694,10 +901,22 @@ def _steps(name, before, after):
     return steps
 
 
+def _replace(p: pathlib.Path, text: str) -> None:
+    """One file, whole: written beside itself, then moved over it."""
+    tmp = p.with_name(p.name + ".rename-tmp")
+    try:
+        tmp.write_text(text)
+        tmp.replace(p)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 def write(plan: dict, data: dict, code: dict, data_dir: pathlib.Path, root: pathlib.Path,
           by: str, why: str, batch: str) -> list[str]:
-    """Journal and write every data file, then the code. All or nothing for
-    the data: every step is checked before the first is written."""
+    """Journal and write every data file, then the code. All or nothing:
+    every step is checked before the first is written, and anything that
+    stops it part way (a refusal, an I/O error, an interrupt) puts back every file already replaced, from the text read before, and
+    says so."""
     files = dict(data["files"])
     schema_text = (data_dir / "schema.json").read_text()
     files["schema.json"] = {"before": json.loads(schema_text), "after": plan["schema"],
@@ -711,18 +930,35 @@ def write(plan: dict, data: dict, code: dict, data_dir: pathlib.Path, root: path
             planned.append((name, before, after, f["text"]))
     ids = []
     extra = {"rename_batch": batch}
-    for name, before, after, text in planned:
-        eid, refusal = journal.record(name, before, after, G.RENAME_ACTION, by, why, True, extra)
-        if refusal:
-            raise Refused(f"{name}: {refusal} (the journal holds what was written before it)")
-        if eid:
-            ids.append(eid)
-        p = data_dir / name
-        tmp = p.with_name(p.name + ".rename-tmp")
-        tmp.write_text(_dump_like(text, after))
-        tmp.replace(p)
-    for rel, (_b, a) in code["files"].items():
-        (root / rel).write_text(a)
+    touched: dict[pathlib.Path, str] = {}       # file -> its text before this run
+    try:
+        for name, before, after, text in planned:
+            eid, refusal = journal.record(name, before, after, G.RENAME_ACTION, by, why, True, extra)
+            if refusal:
+                raise Refused(f"{name}: {refusal}")
+            if eid:
+                ids.append(eid)
+            p = data_dir / name
+            touched.setdefault(p, text)
+            _replace(p, _dump_like(text, after))
+        for rel, (b, a) in code["files"].items():
+            touched.setdefault(root / rel, b)
+            _replace(root / rel, a)
+    except BaseException as e:      # noqa: BLE001 - every way out puts the tree back
+        back, stuck = [], []
+        for p, text in touched.items():
+            try:
+                _replace(p, text)
+                back.append(p.name)
+            except BaseException as e2:     # noqa: BLE001
+                stuck.append(f"{p} ({e2})")
+        raise Refused(
+            f"stopped part way ({type(e).__name__}: {e}). Put back the {len(back)} file(s) "
+            f"already written, as they were before this run"
+            + (f"; COULD NOT put back {', '.join(stuck)} - restore those with git checkout"
+               if stuck else "")
+            + (f". The journal keeps {len(ids)} entr{'y' if len(ids) == 1 else 'ies'} "
+               f"({ids[0]}..{ids[-1]}) for writes taken back" if ids else "")) from e
     return ids
 
 
@@ -751,21 +987,32 @@ def run(moves: list, data_dir: pathlib.Path, root: pathlib.Path, do_write: bool,
         out(f"  {name}: {c['moved']} name(s) moved" + (f", {c['merged']} duplicate also dropped"
                                                          if c["merged"] else ""))
     for name, n in sorted(data["left"].items()):
-        out(f"  {name}: {n} record(s) left under a split or removed name: the readers open its "
-            f"sector")
+        out(f"  {name}: {n} record(s) left under a split or removed name: the readers open "
+            f"what that name became")
     out("code:")
     for rel in sorted(code["files"]):
         out(f"  {rel}: rewritten")
     if plan["ck_drop"]:
         out(f"  SLED HQ keys dropped with their categories: "
             f"{', '.join(G.join(*p) for p in plan['ck_drop'])}")
+    for was, now in plan.get("ck_carry") or []:
+        out(f"  SLED HQ key of {G.join(*was)} carried to {G.join(*now)}, a category this run adds")
+    if code["retargeted"] or code["left"]:
+        out(f"left for a person ({len(code['retargeted']) + len(code['left'])} line(s)):")
+    if code["retargeted"]:
+        out(f"  rewritten or dropped where a split, removed or merged group was named "
+            f"({len(code['retargeted'])}); check each says what the words mean now:")
+        for line in code["retargeted"][:60]:
+            out(f"    {line}")
+        if len(code["retargeted"]) > 60:
+            out(f"    ... and {len(code['retargeted']) - 60} more")
     if code["left"]:
-        out(f"left for a person ({len(code['left'])} line(s) still name an old group; selftest "
+        out(f"  still naming an old group ({len(code['left'])}; selftest "
             f"check_code_maps_name_only_live_groups is red while a code map does):")
         for line in code["left"][:60]:
-            out(f"  {line}")
+            out(f"    {line}")
         if len(code["left"]) > 60:
-            out(f"  ... and {len(code['left']) - 60} more")
+            out(f"    ... and {len(code['left']) - 60} more")
     if data["problems"]:
         out(f"refused: {len(data['problems'])} problem(s). Nothing was written.")
         for p in data["problems"][:40]:
