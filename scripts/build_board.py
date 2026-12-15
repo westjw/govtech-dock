@@ -87,6 +87,42 @@ def buyer_patterns() -> dict:
     return _BUYER_PATTERNS[key]
 
 
+# {DATA as a string: ((stat of buyer_reads.json, stat of schema.json), (reads, renamed))}
+_BUYER_READS: dict = {}
+
+
+def _stat(path: pathlib.Path):
+    try:
+        st = path.stat()
+        return (st.st_mtime_ns, st.st_size, st.st_ino)
+    except OSError:
+        return None
+
+
+def buyer_reads() -> tuple[dict, dict]:
+    """(the model's buyer reads, schema.json's `renamed` map) for file_roles: data/
+    buyer_reads.json (review_roles.buyer_phase; placements.BUYER_READS_FILE), {} when
+    it is absent or unreadable, so every role files exactly as the matcher files it.
+    Read again only when either file changes: a redraw files its rows one at a time
+    (quick_rebuild's restamp). Keyed by DATA, like buyer_patterns."""
+    key = str(DATA)
+    path, schema_path = DATA / placements.BUYER_READS_FILE, DATA / "schema.json"
+    stamp = (_stat(path), _stat(schema_path))
+    held = _BUYER_READS.get(key)
+    if held is None or held[0] != stamp:
+        try:
+            reads = json.loads(path.read_text()) if stamp[0] is not None else {}
+        except (OSError, json.JSONDecodeError):
+            reads = {}
+        try:
+            renamed = (json.loads(schema_path.read_text()) or {}).get("renamed")
+        except (OSError, json.JSONDecodeError, AttributeError):
+            renamed = None
+        held = _BUYER_READS[key] = (stamp, (reads if isinstance(reads, dict) else {},
+                                            renamed if isinstance(renamed, dict) else {}))
+    return held[1]
+
+
 def file_roles(postings: list[dict]) -> None:
     """THE ROLE RULE (owner, 2026-12-15): "Its main group gets all roles; other
     groups get a role only when the job ad names that buyer".
@@ -109,15 +145,21 @@ def file_roles(postings: list[dict]) -> None:
     The board's sector filter (index.html inSector) and the alert digest
     (digest.matches) both read this `also`, so a group's view and its email
     follow the one rule. Idempotent: a board_payload of a board_payload is
-    the same board."""
-    pats = None
+    the same board.
+
+    THE MODEL'S READ FIRST, WHERE THERE IS ONE (owner, 2026-12-15: "yes, build the
+    model read"): the groups a role's ad names are placements.ad_names - the model's
+    checked read of the role's ad (data/buyer_reads.json, review_roles.buyer_phase)
+    where one applies to the row (its ad unchanged since, the group asked about),
+    else exactly the matcher above. admin.sort_companies files by the same helper."""
+    pats = reads = renamed = None
     for p in postings:
         if not isinstance(p, dict) or not p.get("also"):
             continue
         if pats is None:
             pats = buyer_patterns()
-        named = set(p.get(placements.AD_NAMES) or ())
-        named |= set(placements.buyers_named(p.get("title") or "", pats))
+            reads, renamed = buyer_reads()
+        named = placements.ad_names(p, reads, pats, renamed)
         p["also"] = placements.role_also(p["also"], p.get("sector"), named)
 
 
@@ -3801,6 +3843,15 @@ def main() -> int:
                 named = placements.buyers_named(f"{title}\n{jd}", buyer_patterns())
                 if named:
                     postings[-1][placements.AD_NAMES] = named
+                # AND WHICH AD IT WAS, where an extra sits in another group (the
+                # extras the rule decides): the digest of the same cut of the ad the
+                # role review sends its buyer read (review_roles.buyer_ad_sha), so a
+                # read of an older ad is never applied to this one (placements.read_of)
+                if jd.strip() and placements.cross_groups(c):
+                    import review_roles                    # noqa: E402 - it imports this module
+                    sha = review_roles.buyer_ad_sha(jd)
+                    if sha:
+                        postings[-1][placements.AD_SHA] = sha
             if isinstance(j.get("_ef_card"), str):
                 cards[rid] = j["_ef_card"]
 

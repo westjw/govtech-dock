@@ -388,9 +388,11 @@ DROP_ORG_DEAD = {
 # which momentum reads off data/board.json for rule 7; the page never does.
 # buyers_in_ad is DROPPED, since 2026-12-15: the groups a role's ad names the buyer
 # of, which build_board.file_roles has already turned into the role's `also` and a
-# redraw reads off data/board.json; the page never does.
+# redraw reads off data/board.json; the page never does. ad_sha is DROPPED too, the
+# same day (the model's buyer read): the digest of the ad the crawl read, which
+# file_roles holds a read of the role to (placements.read_of); the page never does.
 DROP_POSTING = {"opening_locations", "opening_postings", "captured_from", "waited_since",
-                "buyers_in_ad"}
+                "buyers_in_ad", "ad_sha"}
 
 
 def sanitize(board: dict) -> dict:
