@@ -10304,6 +10304,7 @@ def check_a_job_ads_boilerplate_names_no_buyer() -> int:
          "Airports & Aviation / Parking & Ground Transport"),
         ("Our checkout-free parking platform serves parking operators and transit agencies.",
          "Transit & Parking / Parking & Curb"),
+        ("Checkout-free on-street parking payments.", "Transit & Parking / Parking & Curb"),
         ("Metropolis runs parking, and describes itself as the largest parking operator in the "
          "U.S. Its computer vision technology powers checkout-free drive-in, drive-out parking.",
          "Transit & Parking / Parking & Curb"),
