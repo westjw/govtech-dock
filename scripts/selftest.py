@@ -16563,7 +16563,7 @@ def check_a_digest_day_is_claimed_once() -> int:
                         if len(pushes) <= times:
                             return subprocess.CompletedProcess(
                                 ["git", *args], 128, "", "fatal: unable to access 'https://"
-                                "x-access-token:not-a-real-token@github.com/o/r/': The requested "
+                                "x-access-token:not-a-real-token@githost/o/r/': The requested "
                                 "URL returned error: 500")
                     return real_git(args, cwd, timeout)
                 return g
