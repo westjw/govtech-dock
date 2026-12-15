@@ -2486,6 +2486,17 @@ def check_our_own_sign_in_proves_the_address_and_opens_only_the_boards(o: dict |
         errors += fail("another site can sign a person out")
     if (o.get("out_page") or {}).get("set"):
         errors += fail("opening the sign-out page signed somebody out; only its POST may")
+    # WHAT SIGNING OUT COSTS follows the launch switch (2026-12-14): the
+    # boards while they are for members; once they are open, what a sign-in
+    # still adds, never "to see the boards"
+    ob = re.sub(r"<[^>]+>", " ", (o.get("out_page") or {}).get("body", ""))
+    if o.get("boards_open"):
+        if "to see the boards" in ob or "saved roles" not in ob or "open to read" not in ob:
+            errors += fail("with the boards open, the sign-out page still says a sign-in is needed to see the "
+                           "boards, or does not say what signing out costs (saved roles, alerts)")
+    elif "need a new sign-in to see the boards" not in ob:
+        errors += fail("with the boards shut, the sign-out page does not say this device will need a new "
+                       "sign-in to see the boards")
     if (o.get("page_signed_in") or {}).get("location") != "/?tab=conferences":
         errors += fail("a person already signed in is asked to sign in again")
     # the doors
