@@ -653,6 +653,20 @@ redeploy: a Function reads a new variable only after the next deployment
 answers with an issue URL instead of `not_configured`. Until then the form's
 fallback link opens the same issue template by hand, which works.
 
+**The review that reads the company's own site (2026-12-14).** It runs in
+`add-company.yml` only while the `ANTHROPIC_API_KEY` repository secret is
+set (the nightly role review reads the same one), only on issues the form or
+a maintainer opened (the form's issues are this token's, so they count as
+yours), and at most 10 a day: about 2 cents each, 25 cents a day at most.
+To turn this review alone off: `gh variable set ADD_COMPANY_REVIEW --body off`
+(Settings > Secrets and variables > Actions > Variables). To turn it back
+on: `gh variable delete ADD_COMPANY_REVIEW`. Never delete the secret for
+this: the nightly would stop too. If this token is ever replaced by a
+GitHub App's, every suggestion waits for a person until the workflow's gate
+is taught the app's name. What a visitor writes in the note is never on
+GitHub; read it with `python3 scripts/private_notes.py` (CLAUDE.md, "Add a
+company").
+
 ## 3c. Log in, and who may reach what (nothing to set up)
 Since 2026-11-13: members sign in at `/signin` (the site's own sign-in, §3a);
 the account menu offers **Sign in** and, once in, **Sign out**. Access covers
@@ -727,7 +741,11 @@ account.
 
 - GitHub → Settings → Developer settings → **Fine-grained tokens** → new token,
   scoped to **this repository only**, permission **Issues: Read and write**,
-  nothing else. Set an expiry you will actually renew.
+  nothing else. Set an expiry you will actually renew. Make it on the
+  repository owner's own account (or a collaborator's): the workflow reviews
+  automatically only issues opened by the owner, a member or a collaborator,
+  so the form's issues count as yours, and an issue a stranger opens with the
+  template waits for a person (§3b).
 - Cloudflare Pages → the project → Settings → **Variables and Secrets** → add
   `GITHUB_SUBMIT_TOKEN` as an **encrypted** variable (Production, and Preview
   if you want it there too), then redeploy so it takes effect.

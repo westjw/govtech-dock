@@ -1988,12 +1988,15 @@
 
 <!-- Anyone can suggest a company. Nothing here writes to the map: it opens a
      public issue carrying the website only; while the review is switched on
-     (the ANTHROPIC_API_KEY repository secret) a bot reads the company's own
+     (the ANTHROPIC_API_KEY repository secret, and the ADD_COMPANY_REVIEW
+     variable not set to anything but "on") a bot reads the company's own
      site to check it sells to US state and local government or schools
-     (scripts/sled_review.py) and opens a pull request, and while it is off a
-     person looks at every suggestion; a person merges. What the visitor types
-     is kept privately (functions/api/submit.js). Every sentence below is what
-     the code does in either state, and a selftest holds them:
+     (scripts/sled_review.py) and opens a pull request, for up to
+     sled_review.MAX_PER_DAY of the form's suggestions a day (add-company.yml's
+     gate); otherwise a person looks; a person merges. What the visitor types
+     in the note is kept privately and never handed to the bot
+     (functions/api/submit.js). Every sentence below is what the code does in
+     each state, and a selftest holds them:
      check_what_people_type_stays_out_of_the_public_repo. The link behind it
      still works with JavaScript off. -->
 <dialog id="add-dlg" aria-labelledby="add-h" style="border:1px solid var(--line);border-radius:14px;padding:0;
@@ -2007,13 +2010,13 @@
       Of what you send, only the website is made public: it opens an issue on
       this site's public GitHub repository. Anything after a “?” or “#” in
       the address is left off. If we already list the company, the issue is
-      closed. If not: while the automatic check is switched off, a person
-      looks at every suggestion; when it is on, a bot first reads the
-      company's own site to check that it sells to US state or local
-      government or to schools, and posts what it finds on the issue. The bot
-      proposes an entry only when the site shows that, and closes the issue
-      when the site names only private buyers. Anything else waits for a
-      person, including a company whose site reads as selling only to the
+      closed. If not, a person looks at it, unless the automatic check is
+      switched on and today's 10 checks are not used up: then a bot first
+      reads the company's own site to check that it sells to US state or
+      local government or to schools, and posts what it finds on the issue.
+      The bot proposes an entry only when the site shows that, and closes the
+      issue when the site names only private buyers. Anything else waits for
+      a person, including a company whose site reads as selling only to the
       federal government or only outside the US. A person merges what passes
       before it appears here.</p>
 
@@ -2025,14 +2028,14 @@
              box-sizing:border-box">
 
     <label for="add-ctx" style="display:block;font-size:12.5px;font-weight:600;margin:14px 0 5px">
-      Anything the bot will get wrong <span style="font-weight:400;color:var(--dim)">(optional, kept private)</span></label>
+      A note for the person who reviews it <span style="font-weight:400;color:var(--dim)">(optional, kept private)</span></label>
     <textarea id="add-ctx" rows="3" placeholder="What they actually sell, or where their job board really lives."
       style="width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;
              background:var(--bg);color:var(--ink);font:inherit;font-size:14px;
              box-sizing:border-box;resize:vertical" aria-describedby="add-ctx-note"></textarea>
     <p id="add-ctx-note" style="margin:5px 0 0;font-size:12px;color:var(--dim);line-height:1.45">
-      This is never posted. Only the person who runs SLED JOBS reads it, and it
-      is deleted after 90 days.</p>
+      This is never posted, and the bot does not read it. Only the person who
+      runs SLED JOBS reads it, and it is deleted after 90 days.</p>
 
     <!-- not for people -->
     <input id="add-fax" name="company_fax" tabindex="-1" autocomplete="off"
@@ -2112,11 +2115,15 @@ const ADD_FALLBACK="https://github.com/westjw/govtech-dock/issues/new?template=a
   // Anything else: say what happened and hand over the route that always works.
   const link=(j&&j.fallback)||ADD_FALLBACK;
   msg.style.color="var(--warn,#c9822b)";
+  /* THE OTHER DOOR IS PUBLIC IN FULL, and the visitor is told before they
+     use it: on GitHub everything typed into the issue can be read by anyone,
+     and the automatic check does not run on it (add-company.yml's gate). */
   msg.innerHTML=(j&&j.error&&j.error!=="not_configured"
       ? esc(j.message||j.error)+" "
       : "The form is not wired up on this deployment yet. ")
     +`<a href="${esc(safeUrl(link)||ADD_FALLBACK)}" target="_blank"
-        rel="noopener">Submit it on GitHub instead &rarr;</a>`;
+        rel="noopener">Submit it on GitHub instead &rarr;</a>`
+    +" There, everything you type is public, and a person looks at it.";
 }
 </script>
 
@@ -8342,10 +8349,12 @@ function how(){
 
   <div class="sechead"><h2>How a company gets on the list</h2></div>
   <p class="hint" style="max-width:80ch">Anyone can send one in with the button at the top
-    of the page. While the automatic check is on, a bot reads the company's own site, holds
-    it to selling to US state or local government or to schools, and proposes a sector and a
-    job board; while it is off, a person looks at each one. A submission is a suggestion,
-    not a fact, and nothing reaches this board without a person agreeing with it.</p>
+    of the page. Only its website is made public; a note sent with it is kept private. While
+    the automatic check is on, a bot reads the company's own site, for up to 10 suggestions a
+    day, holds it to selling to US state or local government or to schools, and proposes a
+    sector and a job board; while it is off, or once the day's 10 are used, a person looks at
+    each one. A submission is a suggestion, not a fact, and nothing reaches this board
+    without a person agreeing with it.</p>
 
   <p class="foot">If a row here is wrong &mdash; a filled role still listed, a board
     pointed at the wrong company, a company we have miscategorised &mdash; the fastest fix

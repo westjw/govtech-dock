@@ -8831,8 +8831,22 @@ key is added).
   number the dialog states), written only once the issue exists; when the
   store refuses it, `note_kept: false` and the dialog tells the visitor. No
   endpoint lists that prefix, and the workflow holds no Cloudflare secret.
-  Issue #18 predates this and still carries one visitor's words (the owner
-  was asked and left it).
+  Issue #18 predated this and carried one visitor's words; at launch
+  (2026-12-14) the owner had them taken off it, so it is down to its URL
+  (its edit history still shows the old text; only he can delete that
+  revision on GitHub).
+- **The dialog says what happens to each thing typed (launch, 2026-12-14).**
+  The website: posted on the public issue, anything after "?" or "#" left
+  off, and the check (or a person) from there. The note: its label asks for
+  "A note for the person who reviews it", never "Anything the bot will get
+  wrong", because the bot never reads it (the issue does not carry it and
+  the workflow cannot reach the store), and the line under it says so with
+  the 90 days. The day's number in the dialog, the issue form and the How
+  page is `sled_review.MAX_PER_DAY`. Whenever the form hands the visitor to
+  GitHub instead (not configured, the day full, the request lost), it says
+  "There, everything you type is public, and a person looks at it." before
+  they type anything there; the issue form says the same at its top, and
+  that the check never runs on an issue a stranger opens there.
 - **Everything a claimant types stays in KV until a person accepts it**
   (owner, 2026-11-25, on a question card: "Private until reviewed"; it had
   crossed at the next nightly refresh, reviewed or not, and claim.html said

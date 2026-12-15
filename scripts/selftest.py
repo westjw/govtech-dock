@@ -6543,9 +6543,14 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
                        "cannot be driven")
 
     # 6. THE FORM'S WORDS, each one what the code does: publicSite drops the
-    # query and the fragment; status 3 and 4 close, 5 to 8 wait for a person,
+    # query and the fragment; status 3 and 4 close, 5 to 10 wait for a person,
     # and only 0 proposes (add-company.yml); with no key the review is off and
-    # nothing is checked (sled_review.review)
+    # nothing is checked (sled_review.review); the check runs on the form's
+    # suggestions only, up to sled_review.MAX_PER_DAY a day (the workflow's
+    # gate, launch 2026-12-14); and the note is never handed to the bot (the
+    # issue does not carry it, test_submit.mjs, and the workflow cannot reach
+    # the store it is kept in, part 4)
+    import sled_review as sr
     site = (ROOT / "index.html").read_text()
     dlg = site[site.find('<dialog id="add-dlg"'):site.find("</dialog>", site.find('<dialog id="add-dlg"'))]
     words = " ".join(re.sub(r"<[^>]+>", " ", dlg).split())
@@ -6555,37 +6560,53 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
             "this site's public GitHub repository.",
             "Anything after a \u201c?\u201d or \u201c#\u201d in the address is left off.",
             "If we already list the company, the issue is closed.",
-            "If not: while the automatic check is switched off, a person looks at every "
-            "suggestion; when it is on, a bot first reads the company's own site to check "
-            "that it sells to US state or local government or to schools, and posts what it "
-            "finds on the issue.",
+            "If not, a person looks at it, unless the automatic check is switched on and "
+            f"today's {sr.MAX_PER_DAY} checks are not used up: then a bot first reads the "
+            "company's own site to check that it sells to US state or local government or to "
+            "schools, and posts what it finds on the issue.",
             "The bot proposes an entry only when the site shows that, and closes the issue "
             "when the site names only private buyers.",
             "Anything else waits for a person, including a company whose site reads as "
             "selling only to the federal government or only outside the US.",
             "A person merges what passes before it appears here.",
-            "(optional, kept private)",
-            "This is never posted. Only the person who runs SLED JOBS reads it, and it is "
-            f"deleted after {days} days."):
+            "A note for the person who reviews it (optional, kept private)",
+            "This is never posted, and the bot does not read it. Only the person who runs "
+            f"SLED JOBS reads it, and it is deleted after {days} days."):
         if sentence not in words:
             errors += fail(f"the Add a company dialog no longer says: {sentence!r}")
     # ...and the two other places that describe the same flow: GitHub's own
     # issue form, and the How page
     tpl = " ".join((ROOT / ".github" / "ISSUE_TEMPLATE" / "add-company.yml").read_text().split())
-    how = " ".join(site[site.find("How a company gets on the list"):][:900].split())
+    how = " ".join(site[site.find("How a company gets on the list"):][:1200].split())
     for where, text, sentence in (
-            ("the issue form", tpl, "If not, and while the automatic check is switched on, a "
-                                    "bot first reads the company's own site"),
+            ("the issue form", tpl, "If not, a person looks at it: the automatic check runs "
+                                    "only on suggestions sent through the form on the SLED "
+                                    "JOBS site and on issues opened by this repository's "
+                                    "maintainers, while it is switched on and for up to "
+                                    f"{sr.MAX_PER_DAY} a day, never on an issue anyone else "
+                                    "opens here."),
+            ("the issue form", tpl, "The form on the SLED JOBS site posts only the website and "
+                                    "keeps a note private."),
+            ("the issue form", tpl, "Public, like the rest of this issue - no personal "
+                                    "details. The bot does not read it."),
             ("the issue form", tpl, "if the site reads as selling only to the federal government "
                                     "or only outside the US, or the bot cannot check or cannot "
                                     "tell, a person looks."),
             ("the issue form", tpl, "While the check is switched off, a person looks at every "
                                     "suggestion."),
+            ("the How page", how, "Only its website is made public; a note sent with it is "
+                                  "kept private."),
             ("the How page", how, "While the automatic check is on, a bot reads the company's own "
-                                  "site"),
-            ("the How page", how, "while it is off, a person looks at each one.")):
+                                  f"site, for up to {sr.MAX_PER_DAY} suggestions a day,"),
+            ("the How page", how, f"while it is off, or once the day's {sr.MAX_PER_DAY} are used, "
+                                  "a person looks at each one.")):
         if sentence not in text:
             errors += fail(f"{where} no longer says: {sentence!r}")
+    # the note goes to a person, never to the bot: no label may ask it to
+    # correct the bot
+    if "Anything the bot will get wrong" in site + tpl:
+        errors += fail("a form still asks for 'Anything the bot will get wrong'; the bot "
+                       "never reads the note")
     if "goes live on its own" in site:
         errors += fail("the dialog still says nothing goes live on its own")
     if "and proposes an entry." in words or "If not, a bot reads" in words:
@@ -6616,6 +6637,14 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
             "    globalThis.fetch = async () => ({json: async () => ({ok: true, number: 7,"
             " note_kept: kept})});\n"
             "    await sendAdd(); out[String(kept)] = els['add-msg'].innerHTML; }\n"
+            "  for (const [k, answer] of [['not_configured', async () => ({json: async () =>"
+            " ({error: 'not_configured', fallback: 'https://github.test/new'})})],"
+            " ['full', async () => ({json: async () => ({error: 'too_many', message:"
+            " 'The form has taken all the submissions it can today.',"
+            " fallback: 'https://github.test/new'})})],"
+            " ['offline', async () => { throw new Error('offline'); }]]) {\n"
+            "    for (const e of Object.keys(els)) delete els[e];\n"
+            "    globalThis.fetch = answer; await sendAdd(); out[k] = els['add-msg'].innerHTML; }\n"
             "  console.log(JSON.stringify(out)); })();")
         r = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
         said = json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else {}
@@ -6627,6 +6656,13 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
         elif any("bot looks at it" in v for v in said.values()):
             errors += fail("the form's thank-you says the bot looks at every suggestion; "
                            "with the review off a person does")
+        # ...and the other door is public in full: whenever the form hands the
+        # visitor to GitHub, it says so before they type anything there
+        public = "There, everything you type is public, and a person looks at it."
+        for k in ("not_configured", "full", "offline"):
+            if public not in said.get(k, "") or "Submit it on GitHub instead" not in said.get(k, ""):
+                errors += fail(f"the form sends a visitor to GitHub ({k}) without saying "
+                               f"everything typed there is public: {said.get(k, '')[:200]!r}")
 
     # 7. THE CLAIM PAGE SAYS WHAT GOES PUBLIC BEFORE IT IS SENT (privacy 7;
     # owner, 2026-11-25): what is written for the page stays private until it
