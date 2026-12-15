@@ -11,7 +11,8 @@
  * server that answers in order, and prints one JSON object of scenario ->
  * what was sent and what the page showed. selftest.py does the asserting.
  * It also draws a Duplicates row whose merge is refused until some roles are
- * ruled, and rules them from the rows it draws (refusedMerge). */
+ * ruled, and rules them from the rows it draws (refusedMerge), and a group of
+ * three whose second drop is refused after the first merged (threeMerge). */
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
@@ -365,9 +366,51 @@ async function refusedMerge() {
   return out;
 }
 
+// A GROUP OF THREE, ONE MERGED AND ONE REFUSED (review, 2026-12-15, round 5):
+// the next press posted the merged member again, act_merge answered "company
+// not found" for an id no longer on file, and the refused one was never
+// retried. The server here merges dropb, refuses dropc until its title is
+// ruled, and answers as act_merge does for an id already merged.
+async function threeMerge() {
+  const merged = new Set(), ruled = new Set();
+  const S = load({ ...handlers,
+    "/api/merge": (u, b) => {
+      if (merged.has(b.keep) || merged.has(b.drop)) return [200, { error: "company not found" }];
+      if (b.drop === "dropc" && !ruled.has("keepco::Account Executive"))
+        return [200, { error: "Keep Co has roles of its own titled 'Account Executive' (keepco::Account Executive)",
+          rule_first: [{ title: "Account Executive", ids: ["keepco::Account Executive"],
+                         says: "Keep Co's own roles titled so" }] }];
+      merged.add(b.drop);
+      return [200, { ok: true, message: `merged ${b.drop} into ${b.keep}` }];
+    },
+    "/api/scope": (u, b) => { ruled.add(b.id); return [200, { ok: true, message: "kept on the board" }]; } });
+  const mem = (id, name, postings) => ({ id, name, sector: "General Gov", category: "Finance & ERP",
+    website: `https://${id}.example`, ats: "workday", postings });
+  const g = { key: "keep co", members: [mem("keepco", "Keep Co", 3), mem("dropb", "Drop B", 1),
+                                        mem("dropc", "Drop C", 0)] };
+  const n = S.ctx.__get().RENDER.duplicates(g);
+  S.ctx.document.getElementById("view").appendChild(n);
+  const out = { before_columns: n.querySelectorAll(".mem").length };
+  buttons(n, "Keep this one")[0].click(); await S.drain();
+  out.first = sent(S.log, "/api/merge");
+  out.first_toast = toasts(S.doc).pop() || "";
+  out.columns = n.querySelectorAll(".mem").map(c => c.firstChild.textContent);
+  out.head = n.querySelector("h3").textContent;
+  out.rows = n.querySelectorAll(".rulefirst .row").length;
+  buttons(n.querySelectorAll(".rulefirst .row")[0], "In scope")[0].click(); await S.drain();
+  out.after = (n.querySelector(".rulefirst") || { textContent: "" }).textContent;
+  buttons(n, "Keep this one")[0].click(); await S.drain();
+  out.second = sent(S.log, "/api/merge").slice(out.first.length);
+  out.toasts = toasts(S.doc);
+  out.merged = [...merged].sort();
+  out.item_left = !n.parentNode;
+  return out;
+}
+
 const out = {};
 try { out.miscategorized = await queueRow("miscategorized"); } catch (e) { out.miscategorized = { threw: String(e && e.stack) }; }
 try { out.placement = await queueRow("placement"); } catch (e) { out.placement = { threw: String(e && e.stack) }; }
 try { out.sort = await sortBoard(); } catch (e) { out.sort = { threw: String(e && e.stack) }; }
 try { out.merge = await refusedMerge(); } catch (e) { out.merge = { threw: String(e && e.stack) }; }
+try { out.merge3 = await threeMerge(); } catch (e) { out.merge3 = { threw: String(e && e.stack) }; }
 console.log(JSON.stringify(out));

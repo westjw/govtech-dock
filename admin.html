@@ -3720,10 +3720,19 @@ const RENDER = {};
 
 RENDER.duplicates = g => {
   const n = el('div', 'item');
-  n.appendChild(el('h3', null, g.members.map(m => m.name).join('  ·  ')));
+  const head = el('h3', null, g.members.map(m => m.name).join('  ·  '));
+  n.appendChild(head);
   const cols = el('div', 'cols'); cols.style.marginTop = '10px';
+  /* A MEMBER THAT MERGES LEAVES THE GROUP (review, 2026-12-15, round 5). In
+     a group of three, one drop merged and the next refused until its roles
+     were ruled; the next press posted the merged one again, act_merge said
+     "company not found" for an id no longer on file, and the refused one was
+     never retried. Each merged member goes from g.members and its column
+     goes, so the next press posts only the members still to merge. */
+  const colOf = {};
   g.members.forEach(m => {
     const c = el('div', 'mem');
+    colOf[m.id] = c;
     c.appendChild(el('div', null, m.name));
     const meta = el('div', 'kv', `${m.sector} → ${m.category}`);
     c.appendChild(meta);
@@ -3739,6 +3748,9 @@ RENDER.duplicates = g => {
           if (r.rule_first && r.rule_first.length) drawRuleFirst(n, r.rule_first);
           return toast(r.error, true);
         }
+        g.members = g.members.filter(x => x.id !== d.id);
+        if (colOf[d.id]) colOf[d.id].remove();
+        head.textContent = g.members.map(x => x.name).join('  ·  ');
         toast(r.message);
         sayUnlocked(r, (typeof c !== 'undefined' && c && c.name) || (typeof p !== 'undefined' && p && p.name) || (typeof item !== 'undefined' && item && item.name) || '');
       }

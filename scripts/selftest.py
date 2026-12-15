@@ -11921,7 +11921,10 @@ def check_a_refused_merge_draws_what_to_rule_first() -> int:
     under the pair on the Duplicates tab; In scope / Not this board posts
     /api/scope on each id a row names (two for rulings that disagree), the
     row goes, and Keep this one merges. (check_merge_repoints_hand_captures
-    holds that act_merge names the ids and sends them as rule_first.)"""
+    holds that act_merge names the ids and sends them as rule_first.) In a
+    group of three a member that merged leaves the group (round 5), so the
+    press after the rows are ruled posts only the one still to merge
+    (threeMerge)."""
     import shutil
     errors = 0
     if "drawRuleFirst(n, r.rule_first)" not in (ROOT / "admin.html").read_text():
@@ -11955,6 +11958,27 @@ def check_a_refused_merge_draws_what_to_rule_first() -> int:
     if o.get("rows_left") != 0 or "press Keep this one again" not in (o.get("after") or "") \
             or o.get("merges_after") != 2 or not o.get("item_left"):
         errors += fail(f"once every row is ruled the rows do not go, or Keep this one does not merge: {o}")
+    # A GROUP OF THREE (review, 2026-12-15, round 5: oracle /
+    # oracle-netsuite-for-government / oracle-utilities is one today): the
+    # first drop merges, the second is refused until its title is ruled.
+    # The member that merged leaves the group, so the second press posts only
+    # the refused one - it re-posted the merged one, act_merge said "company
+    # not found", and the refused one was never retried.
+    t = json.loads(r.stdout).get("merge3") or {}
+    if t.get("threw"):
+        return errors + fail(f"the group of three's row threw under node: {t['threw'][:300]}")
+    if t.get("first") != [{"keep": "keepco", "drop": "dropb"}, {"keep": "keepco", "drop": "dropc"}] \
+            or t.get("rows") != 1 or "press Keep this one again" not in (t.get("after") or ""):
+        errors += fail(f"a group of three, its second drop refused, does not merge the first and draw "
+                       f"what to rule for the second: {t}")
+    if t.get("columns") != ["Keep Co", "Drop C"] or t.get("head") != "Keep Co  ·  Drop C":
+        errors += fail(f"a member that merged still stands in its Duplicates group, where Keep this one "
+                       f"would post an id no longer on file: {t.get('columns')} {t.get('head')!r}")
+    if t.get("second") != [{"keep": "keepco", "drop": "dropc"}] or t.get("merged") != ["dropb", "dropc"] \
+            or not t.get("item_left") or "company not found" in (t.get("toasts") or []):
+        errors += fail(f"pressing Keep this one again in a group of three, one member merged and one "
+                       f"ruled, does not post only the one still to merge and finish: {t.get('second')} "
+                       f"merged {t.get('merged')}, said {t.get('toasts')}")
     return errors
 
 
