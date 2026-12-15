@@ -1,7 +1,9 @@
 /* DRIVE THE SITE-WIDE GATE AS THE EDGE WOULD, with keys we hold.
  *
  * Imports the real root middleware - the gate has to be proven WIRED, not
- * just written - plus functions/_gate.js for its GATED switch. Generates an
+ * just written - plus functions/_gate.js for its GATED and BOARDS_OPEN
+ * switches. selftest also runs it on a copy of functions/ with BOARDS_OPEN
+ * set each way, so both positions are driven whichever one is committed. Generates an
  * RSA pair, publishes its public half as the team JWKS through a fake
  * fetch, mints Access-shaped tokens with the private half, and asks. The
  * next() handed to the middleware answers text/plain, so the HTML rewrite
@@ -10,7 +12,7 @@
 import { generateKeyPairSync, createSign } from "node:crypto";
 
 const { onRequest } = await import(new URL("../functions/_middleware.js", import.meta.url));
-const { GATED } = await import(new URL("../functions/_gate.js", import.meta.url));
+const { GATED, BOARDS_OPEN } = await import(new URL("../functions/_gate.js", import.meta.url));
 const login = await import(new URL("../functions/admin/api/login.js", import.meta.url));
 
 const TEAM = "solesource-c6g-pages.cloudflareaccess.com";
@@ -72,7 +74,7 @@ async function ask(path, { host = "sledjobs.com", method = "GET", header, cookie
 }
 
 const ALIAS = "solesource-c6g.pages.dev";
-const out = { gated: GATED };
+const out = { gated: GATED, boards_open: BOARDS_OPEN };
 // THE FRONT DOOR, open to anyone (owner, 2026-10-22): the landing page at /,
 // with or without a shared link's tracking, on every hostname, and the
 // files that page loads
@@ -151,6 +153,40 @@ out.trick_case       = await ask("/admin/api/LOGIN");
 out.trick_encoded    = await ask("/%61dmin/api/login");
 out.trick_double     = await ask("//admin/api/login");
 out.trick_dotdot     = await ask("/admin/api/whoami/../../data/board.json");
+// LAUNCH, OPTION C (functions/_gate.js BOARDS_OPEN): what a visitor with no
+// sign-in may read once the boards open, and the doors that keep their
+// sign-in either way. Shut while the boards are signed-in, like every case
+// above; selftest holds each to the switch it was asked under.
+out.board_company     = await ask("/c/verkada");
+out.board_state       = await ask("/s/tx");
+out.board_state_html  = await ask("/s/tx.html");
+out.board_conf_ics    = await ask("/e/gfoa-2026.ics");
+out.board_calendar    = await ask("/cal/public-safety.ics");
+out.board_all_ics     = await ask("/conferences.ics");
+out.board_feed        = await ask("/feed.xml");
+out.board_detail      = await ask("/data/detail/axon.json");
+out.board_logo_svg    = await ask("/assets/logos/axon.svg");
+out.board_utm_role    = await ask("/?role=acme::ae&utm_source=x", { host: ALIAS });
+out.still_claim       = await ask("/claim?co=acme");
+out.still_claim_alias = await ask("/claim", { host: ALIAS });
+out.still_alerts_co   = await ask("/alerts?company=acme");
+out.still_beta        = await ask("/beta/");
+out.still_admin       = await ask("/admin/");
+out.still_me          = await ask("/api/me");
+out.still_saved       = await ask("/api/saved");
+out.still_rate        = await ask("/api/rate?tags=x");
+out.still_jh          = await ask("/api/jh/board-role?id=acme::ae");
+out.still_logo_review = await ask("/assets/logos/review/axon.png");
+out.still_diff        = await ask("/data/latest_diff.json");
+out.still_brand_data  = await ask("/data/brand.json");
+out.still_users       = await ask("/admin/users.json");
+out.still_dotfile     = await ask("/c/.env");
+out.still_enc_company = await ask("/c/verk%61da");
+out.still_nested      = await ask("/data/detail/x/axon.json");
+out.still_board_post  = await ask("/data/board.json", { method: "POST" });
+out.still_company_post = await ask("/c/verkada", { method: "POST" });
+out.still_og_json     = await ask("/assets/og/cards.json");
+out.still_meta_csp    = await ask("/meta-csp.json");
 out.expired          = await ask("/?tab=jobs", { header: mint({ exp: Math.floor(Date.now() / 1000) - 5 }) });
 out.wrong_aud        = await ask("/?tab=jobs", { header: mint({ aud: ["someone-elses-app"] }) });
 out.wrong_iss        = await ask("/?tab=jobs", { header: mint({ iss: "https://evil.example" }) });
