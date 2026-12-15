@@ -14474,6 +14474,17 @@ def check_merge_repoints_hand_captures() -> int:
     survivor already holds (same title, link and place) is not doubled,
     another company's are untouched, the build then draws every one under
     the survivor, and a merge whose twin has no capture writes nothing.
+
+    A CAPTURE RULED OUT OF SCOPE STAYS OFF (review, 2026-12-15). A scope
+    ruling and a role read are keyed by a posting or opening id, which begins
+    with the company id, and a capture is exempt from HOLD UNTIL READ: moved
+    under the survivor's id with its ruling left under the drop's, a capture
+    ruled out went straight back on the board. On fixtures shaped like SAP
+    Concur's (ruled out by opening id) and Nearmap's (by posting id), each
+    ruling and read is copied to the survivor's same id in the merge's own
+    journalled action, the build leaves both captures off, what the survivor
+    already holds is never overwritten, and two scope rulings that disagree
+    refuse the merge with nothing written.
     """
     import admin
     import build_board as bb
@@ -14535,6 +14546,90 @@ def check_merge_repoints_hand_captures() -> int:
                                              "Sales Engineer", "Sales Engineer"]:
         errors += fail(f"the build draws {sorted(r['title'] for r in rows)} under the survivor; "
                        f"its two captures and the twin's two it did not hold")
+    return errors + _merge_keeps_a_ruled_out_capture_off(base, schema)
+
+
+def _merge_keeps_a_ruled_out_capture_off(base: dict, schema: dict) -> int:
+    """check_merge_repoints_hand_captures, its ruled-out capture case."""
+    import admin
+    import build_board as bb
+    import journal
+    errors = 0
+    pairs = (("concur", "SAP Concur"), ("concur-twin", "SAP Concur Twin"),
+             ("nearmap", "Nearmap"), ("nearmap-twin", "Nearmap Twin"),
+             ("clash", "Clash"), ("clash-twin", "Clash Twin"))
+    companies = [dict(base, id=i, name=n, website=f"https://{i}.example") for i, n in pairs]
+
+    def cap(cid, name, title, n, loc="Lehi, UT"):
+        return {"id": f"{cid}::{title}", "company": name, "company_id": cid, "title": title,
+                "url": f"https://{cid}.example/j/{n}", "location": loc,
+                "sector": "Public Safety", "category": "Police", "first_seen": "2026-12-01"}
+    smb = "SAP Concur-Senior Solution Sales Executive, SMB Premier"
+    ins = "Enterprise Account Executive, Insurance"
+    gov = "Account Executive, State & Local Government"
+    ins_cap = cap("nearmap-twin", "Nearmap Twin", ins, 2)
+    man = {"checks": {}, "postings": [cap("concur-twin", "SAP Concur Twin", smb, 1), ins_cap,
+                                      cap("nearmap-twin", "Nearmap Twin", gov, 3),
+                                      cap("clash-twin", "Clash Twin", "Account Executive", 4)]}
+
+    def ruling(keep):
+        return {"in_scope": keep, "on": "2026-10-27", "by": "owner", "why": "fixture",
+                "saw": {"title": "x"}}
+    # SAP Concur's is keyed by its opening, Nearmap's by its posting, as the
+    # desk keys a ruling by the id it saw; the survivor already holds one
+    # ruling (the same way) and one read (its own) the twin holds too
+    ins_rid = bb.posting_id("nearmap-twin", ins, ins_cap["url"], ins_cap["location"])
+    scope = {f"concur-twin::{smb}": ruling(False), ins_rid: ruling(False),
+             f"nearmap-twin::{gov}": ruling(True), f"nearmap::{gov}": ruling(True),
+             "clash-twin::Account Executive": ruling(False), "clash::Account Executive": ruling(True)}
+    reads = {f"nearmap-twin::{ins}": {"verdict": "B2B", "quote": "insurance carriers", "by": "agent:x"},
+             f"nearmap-twin::{gov}": {"verdict": "SLED", "quote": "state and local", "by": "agent:x"},
+             f"nearmap::{gov}": {"verdict": "MIXED", "quote": "its own read", "by": "agent:y"}}
+    files = {"companies.json": companies, "schema.json": schema, "manual.json": man,
+             "scope_decisions.json": scope, "scope_reviews.json": reads}
+    with _sandbox_admin(files) as tmp:
+        def disk():
+            return {n: (tmp / n).read_bytes() for n in files}
+        was = disk()
+        r0 = admin.act_merge({"keep": "clash", "drop": "clash-twin", "why": "fixture", "by": "owner"})
+        if "disagree" not in (r0.get("error") or "") or "'Account Executive'" not in r0["error"] \
+                or disk() != was:
+            errors += fail(f"a merge whose twins hold scope rulings on one role that disagree was "
+                           f"not refused by name with nothing written: {r0}")
+        r1 = admin.act_merge({"keep": "concur", "drop": "concur-twin", "why": "fixture", "by": "owner"})
+        r2 = admin.act_merge({"keep": "nearmap", "drop": "nearmap-twin", "why": "fixture", "by": "owner"})
+        if any(r.get("error") or r.get("warning") for r in (r1, r2)):
+            return errors + fail(f"a merge of a twin with ruled captures failed: {r1} {r2}")
+        after = json.loads((tmp / "manual.json").read_text())
+        scope2 = json.loads((tmp / "scope_decisions.json").read_text())
+        reads2 = json.loads((tmp / "scope_reviews.json").read_text())
+        entries = [e for e in journal._entries() if e.get("file") in ("scope_decisions.json",
+                                                                      "scope_reviews.json")]
+    keep_rid = bb.posting_id("nearmap", ins, ins_cap["url"], ins_cap["location"])
+    want = {f"concur::{smb}": (False, f"concur-twin::{smb}"), keep_rid: (False, ins_rid),
+            f"nearmap::{gov}": (True, None)}
+    got = {k: (scope2.get(k, {}).get("in_scope"), scope2.get(k, {}).get("merged_from")) for k in want}
+    if got != want or any(k not in scope2 for k in scope):
+        errors += fail(f"the merge left the survivor's ids ruled {got}; each of the twin's scope "
+                       f"rulings is copied to the survivor's same opening or posting id (marked "
+                       f"merged_from), the survivor's own is never overwritten, and the twin's "
+                       f"stay: {want}")
+    if (reads2.get(f"nearmap::{ins}", {}).get("verdict"), reads2.get(f"nearmap::{gov}", {}).get("by")) \
+            != ("B2B", "agent:y"):
+        errors += fail(f"the twin's role reads did not follow it, or one overwrote the survivor's "
+                       f"own: {sorted(reads2)}")
+    if {(e["file"], e["action"], e["by"]) for e in entries} != \
+            {("scope_decisions.json", "merge", "owner"), ("scope_reviews.json", "merge", "owner")}:
+        errors += fail(f"the copied rulings were not journalled as the merge's own action: "
+                       f"{[(e['file'], e['action'], e['by']) for e in entries]}")
+    rows: list = []
+    with contextlib.redirect_stdout(io.StringIO()):
+        bb.merge_manual(rows, after, [{"id": i, "name": n, "sector": "Public Safety",
+                                       "category": "Police"} for i, n in pairs[::2]], scope2)
+    if sorted((r["company_id"], r["title"]) for r in rows) != [("nearmap", gov)]:
+        errors += fail(f"after the merges the build draws {sorted((r['company_id'], r['title']) for r in rows)}; "
+                       f"the two captures ruled out of scope stay off under the survivor, the one "
+                       f"ruled in shows")
     return errors
 
 
