@@ -25,9 +25,12 @@ THE OWNER'S RULINGS OF 2026-12-15, from his answers on the launch plan:
 EVERY EXTRA GROUP CARRIES ITS EVIDENCE once a person or the placement pass
 adds it: {sector, category, quote, url, by, on}, the quote being the company's
 own words naming that buyer and the url the page they are on. The 167 extras
-on file before the ruling carry none, so the keys stay optional in the file
-and validate() checks their SHAPE where present; the desk refuses a new extra
-without a quote and a link (admin.act_also). The evidence never ships:
+on file before the ruling carry none; they are listed, by company id, sector
+and category, in data/placement_legacy_also.json, and validate() lets an extra
+stand without a quote and url only when it is one of those or a main group
+that Make main or a merge demoted (`from_main`). Every other extra needs both,
+however it was written; the desk says so before validate() does
+(admin.act_also). The evidence never ships:
 build_board strips every `also` to {sector, category} (also_pairs), or the
 8.7 MB board.json would carry a quote per posting.
 
@@ -49,7 +52,13 @@ DATA = ROOT / "data"
 # What an `also` entry may hold. A key outside this set is refused rather than
 # kept: a misspelt "qoute" would otherwise sit on the record looking like
 # evidence nobody checks.
-ALSO_KEYS = ("sector", "category", "quote", "url", "by", "on")
+ALSO_KEYS = ("sector", "category", "quote", "url", "by", "on", "from_main")
+# An extra that was the company's MAIN group until Make main or a merge moved
+# it: filed by a person as the main home, never on a quote, and so exempt from
+# the evidence rule. Exactly True or absent.
+FROM_MAIN = "from_main"
+# The 167 extras on file before the 2026-12-15 ruling, which carry no evidence.
+LEGACY_ALSO_FILE = "placement_legacy_also.json"
 # The "Sells to: schools" label. Named so it cannot be read as the buyer
 # verdict (`sells_to_gov`) or as a filing: it is a label and nothing else.
 SCHOOLS_LABEL = "schools_label"
@@ -142,7 +151,49 @@ def also_problem(e) -> str | None:
     if extra:
         return (f"an entry holds {extra}; an extra group carries only "
                 f"{', '.join(ALSO_KEYS)}")
+    if FROM_MAIN in e and e[FROM_MAIN] is not True:
+        return f"its `{FROM_MAIN}` is true or absent, got {e[FROM_MAIN]!r}"
     return evidence_problem(e)
+
+
+def legacy_also(doc, renamed: dict | None = None) -> set:
+    """{(company id, sector, category)} from data/placement_legacy_also.json:
+    the extras filed before the ruling, which carry no evidence. Each is held
+    under the name it was filed under and the name it carries now (schema.json
+    `renamed`), so the regroup's renames and moves keep them; a split
+    category has no new name, and validate() names the old one first."""
+    import group_names
+    out = set()
+    rows = doc.get("also") if isinstance(doc, dict) else None
+    for row in rows if isinstance(rows, list) else []:
+        if not (isinstance(row, list) and len(row) == 3 and all(isinstance(x, str) for x in row)):
+            continue
+        cid, s, k = row
+        out.add((cid, s, k))
+        s2, k2 = group_names.resolve(s, k, renamed or {})
+        if k2 is not None:
+            out.add((cid, s2, k2))
+    return out
+
+
+def unquoted_problem(cid: str, e: dict, legacy: set) -> str | None:
+    """None when an extra carries its quote and url, was its company's main
+    group (`from_main`), or is one of the legacy extras; else what it needs.
+
+    THE EVIDENCE RULE WAS THE DESK'S ALONE (review, 2026-12-15): validate()
+    took an extra with no quote from any other writer - a script, a merge, a
+    hand edit - so "an extra added at the desk must bring a quote" held for
+    one door of several."""
+    if e.get("quote") and e.get("url"):
+        return None
+    if e.get(FROM_MAIN) is True:
+        return None
+    if (cid, e.get("sector"), e.get("category")) in legacy:
+        return None
+    return (f"also: {e.get('sector')} / {e.get('category')} carries no quote and url. "
+            f"An extra group needs the company's own words naming that buyer and the "
+            f"page they are on; only the extras filed before 2026-12-15 "
+            f"({LEGACY_ALSO_FILE}) stand without them")
 
 
 def schools_label_problem(label) -> str | None:

@@ -9358,7 +9358,11 @@ def check_a_company_sits_on_at_most_three_shelves() -> int:
                  also=[{"sector": "Fixture Works", "category": "Fleets"},
                        {"sector": "Fixture Safety", "category": "Rescue", **ev}])
     four = dict(three, also=three["also"] + [{"sector": "Fixture Safety", "category": "Medics"}])
-    with _sandbox_admin({"companies.json": [three], "schema.json": schema}):
+    # the fixtures' extras with no quote are listed as filed before the ruling,
+    # as the live file's 167 are (check_an_extra_group_carries_its_evidence)
+    legacy = {"also": [["acme", "Fixture Works", "Fleets"], ["acme", "Fixture Safety", "Medics"]]}
+    with _sandbox_admin({"companies.json": [three], "schema.json": schema,
+                         "placement_legacy_also.json": legacy}):
         if admin.validate([three]) is not None:
             errors += fail(f"a company on three shelves was refused: {admin.validate([three])}")
         bad = admin.validate([four])
@@ -9441,6 +9445,11 @@ def check_a_company_sits_on_at_most_three_shelves() -> int:
         if r.get("error") or (after["sector"], after["category"]) != ("Fixture Works", "Pipes") \
                 or pairs != {("Fixture Safety", "Patrol"), ("Fixture Safety", "Rescue")}:
             errors += fail(f"Make main did not swap the main group with the extra: {r} {after}")
+        # the old main group carries no quote, so it is marked as one: the only
+        # unquoted extras validate() takes are those and the legacy list's
+        was = next((a for a in after.get("also") or [] if a.get("category") == "Patrol"), {})
+        if was.get("from_main") is not True or "quote" in was:
+            errors += fail(f"Make main's demoted main group is not marked from_main: {was}")
         if [e.get("action") for e in journal._entries()][-1:] != ["also-promote"]:
             errors += fail("Make main was not journalled as also-promote")
         # MAKE MAIN FROM A CATCH-ALL DROPS IT (review, 2026-12-15): on a Wrong
@@ -9478,8 +9487,10 @@ def check_a_company_sits_on_at_most_three_shelves() -> int:
                       {"sector": "Fixture Parks", "category": "Pools"}])
     six = dict(five, also=five["also"] + [{"sector": "Fixture Safety", "category": "Rescue"}])
     ruling = {"max": 5, "companies": ["bigsuite"]}
+    legacy = {"also": [[cid, a["sector"], a["category"]] for cid in ("bigsuite", "notasuite")
+                       for a in six["also"]]}
     with _sandbox_admin({"companies.json": [five], "schema.json": schema,
-                         "placement_suites.json": ruling}):
+                         "placement_suites.json": ruling, "placement_legacy_also.json": legacy}):
         if admin.validate([five]) is not None:
             errors += fail(f"a named suite on five shelves was refused: {admin.validate([five])}")
         if not admin.validate([six]):
@@ -9492,7 +9503,7 @@ def check_a_company_sits_on_at_most_three_shelves() -> int:
     # /api/also, and a 6th is refused with the cap it holds
     grow = dict(five, also=five["also"][:2])
     with _sandbox_admin({"companies.json": [grow], "schema.json": schema,
-                         "placement_suites.json": ruling}):
+                         "placement_suites.json": ruling, "placement_legacy_also.json": legacy}):
         for k, (s, c) in enumerate((("Fixture Works", "Pipes"), ("Fixture Parks", "Pools"),
                                     ("Fixture Safety", "Rescue")), start=4):
             r = admin.act_also({"id": "bigsuite", "sector": s, "category": c, "by": "owner",
@@ -9507,10 +9518,36 @@ def check_a_company_sits_on_at_most_three_shelves() -> int:
     # a company that is not there
     small = dict(base, id="smallco", name="Small Co", sector="Fixture Gov", category="Ledgers")
     with _sandbox_admin({"companies.json": [five, small], "schema.json": schema,
-                         "placement_suites.json": ruling}):
+                         "placement_suites.json": ruling, "placement_legacy_also.json": legacy}):
         r = admin.act_merge({"keep": "smallco", "drop": "bigsuite"})
         if not r.get("error") or "placement_suites.json" not in r["error"]:
             errors += fail(f"a merge took a named suite off the file: {r}")
+    # A MERGE CARRIES THE DROP'S MAIN GROUP marked from_main, its quoted extras
+    # with their evidence, and refuses by name to carry an extra filed before
+    # the ruling: the legacy list holds it under the drop's id, not the keeper's
+    quoted = {"sector": "Fixture Parks", "category": "Pools", "quote": "pool districts",
+              "url": "https://twin.example/pools", "by": "owner", "on": "2026-12-15"}
+    twin = dict(base, id="twin", name="Twin", sector="Fixture Works", category="Pipes",
+                also=[quoted])
+    old = dict(twin, also=[quoted, {"sector": "Fixture Courts", "category": "Dockets"}])
+    with _sandbox_admin({"companies.json": [small, twin], "schema.json": schema}):
+        r = admin.act_merge({"keep": "smallco", "drop": "twin", "by": "owner"})
+        got = {(a["sector"], a["category"]): a
+               for a in (admin.read_companies()[0].get("also") or [])}
+        main = got.get(("Fixture Works", "Pipes"), {})
+        if r.get("error") or main.get("from_main") is not True \
+                or got.get(("Fixture Parks", "Pools"), {}).get("quote") != "pool districts":
+            errors += fail(f"a merge did not carry the drop's main group marked from_main and "
+                           f"its quoted extra with the quote: {r} {got}")
+    with _sandbox_admin({"companies.json": [small, old], "schema.json": schema,
+                         "placement_legacy_also.json": {"also": [["twin", "Fixture Courts",
+                                                                  "Dockets"]]}}):
+        r = admin.act_merge({"keep": "smallco", "drop": "twin", "by": "owner"})
+        if not r.get("error") or "Fixture Courts / Dockets" not in r["error"] \
+                or "Remove it from Twin first" not in r["error"] \
+                or len(admin.read_companies()) != 2:
+            errors += fail(f"a merge carried an unquoted extra from before the ruling to "
+                           f"another id, or refused without naming it and what to do: {r}")
     # THE WRONG PLACEMENT QUEUE ASKS ABOUT EVERY GROUP IT IS FILED UNDER: a
     # company already also filed where its description points is not asked
     # again, and its row carries its extras for the Remove / Make main buttons.
@@ -9539,13 +9576,20 @@ def check_a_company_sits_on_at_most_three_shelves() -> int:
 
 
 def check_an_extra_group_carries_its_evidence() -> int:
-    """Each `also` entry may carry {quote, url, by, on} (owner, 2026-12-15: an
+    """Each `also` entry carries {quote, url, by, on} (owner, 2026-12-15: an
     extra group "needs a quote from the company's own site naming that
-    buyer"), and validate() checks their SHAPE where present: the 167 extras
-    filed before the ruling carry none and stay valid. A quote goes with its
-    url, a key outside the six is refused, and the "Sells to: schools" label
-    is checked the same way and never counted as a filing - it never puts the
-    company under K-12 Schools or Higher Education."""
+    buyer"), and validate() checks their shape. A quote goes with its url, a
+    key outside the set is refused, and the "Sells to: schools" label is
+    checked the same way and never counted as a filing - it never puts the
+    company under K-12 Schools or Higher Education.
+
+    THE EVIDENCE IS REQUIRED OF EVERY WRITER, not the desk alone (review,
+    2026-12-15: validate() took an extra with no quote from a script, a
+    merge or a hand edit). Only the 167 extras on file before the ruling
+    (data/placement_legacy_also.json, read through the `renamed` map) and a
+    main group demoted by Make main or a merge (`from_main`, exactly true)
+    stand without one. And a company carries the label OR a school filing,
+    never both: the label is for a company the school groups do not hold."""
     sys.path.insert(0, str(ROOT / "scripts"))
     import admin
     import placements
@@ -9568,18 +9612,63 @@ def check_an_extra_group_carries_its_evidence() -> int:
         "a link with no quote": {k: v for k, v in good.items() if k != "quote"},
         "a key outside the six": dict(good, qoute="rescue squads"),
     }
-    with _sandbox_admin({"companies.json": [base], "schema.json": schema}):
+    legacy_doc = {"also": [["acme", "Fixture Safety", "Rescue"],
+                           ["acme", "Fixture Works", "Pipes"],
+                           ["acme", "Fixture Gov", "Old Ledgers"]]}
+    with _sandbox_admin({"companies.json": [base], "schema.json": schema,
+                         "placement_legacy_also.json": legacy_doc}) as tmp:
         if admin.validate([dict(base, also=[good])]) is not None:
             errors += fail(f"an extra with its evidence was refused: "
                            f"{admin.validate([dict(base, also=[good])])}")
         legacy = {"sector": "Fixture Safety", "category": "Rescue"}
         if admin.validate([dict(base, also=[legacy])]) is not None:
             errors += fail("an extra filed before the ruling, with no evidence, was refused")
+        # ... and NOTHING ELSE stands unquoted: not the same pair under another
+        # company's id, not a group the legacy list does not hold
+        for what, co in (("another company's id", dict(base, id="acme-2", also=[legacy])),
+                         ("a group the list does not hold",
+                          dict(base, also=[{"sector": "Fixture Schools", "category": "Buses"}]))):
+            bad = admin.validate([co])
+            if not bad or "no quote" not in bad:
+                errors += fail(f"an unquoted extra not filed before the ruling ({what}) was "
+                               f"let through: {bad}")
+        demoted = {"sector": "Fixture Schools", "category": "Buses", "from_main": True,
+                   "by": "owner", "on": "2026-12-15"}
+        if admin.validate([dict(base, also=[demoted])]) is not None:
+            errors += fail(f"a demoted main group marked from_main was refused: "
+                           f"{admin.validate([dict(base, also=[demoted])])}")
+        for odd in ("yes", 1, False):
+            if admin.validate([dict(base, also=[dict(good, from_main=odd)])]) is None:
+                errors += fail(f"a from_main that is not exactly true ({odd!r}) was let through")
+        # the list is read through the `renamed` map: a legacy extra renamed by
+        # the regroup stays legacy under its new name
+        moved = dict(schema, renamed={"Fixture Gov / Old Ledgers": "Fixture Gov / Ledgers"})
+        (tmp / "schema.json").write_text(json.dumps(moved))
+        renamed_legacy = dict(base, also=[{"sector": "Fixture Gov", "category": "Ledgers"}])
+        if admin.validate([renamed_legacy]) is not None:
+            errors += fail(f"a legacy extra renamed by the regroup lost its standing: "
+                           f"{admin.validate([renamed_legacy])}")
+        (tmp / "schema.json").write_text(json.dumps(schema))
         for what, e in bad_entries.items():
             if admin.validate([dict(base, also=[e])]) is None:
                 errors += fail(f"validate() let an extra with {what} through: {e}")
         if admin.validate([dict(base, also=["Fixture Safety / Rescue"])]) is None:
             errors += fail("an extra written as a string was let through")
+        # THE LABEL OR A SCHOOL FILING, NEVER BOTH: main or extra
+        lab = {"quote": "used by school districts", "url": "https://acme.example/k12",
+               "by": "owner", "on": "2026-12-15"}
+        school = placements.SCHOOL_GROUPS[0]
+        sch_ev = {"sector": school, "category": "Lessons", "quote": "classroom teachers",
+                  "url": "https://acme.example/class"}
+        for what, co in (("main", dict(base, sector=school, category="Lessons")),
+                         ("extra", dict(base, also=[sch_ev]))):
+            bad = admin.validate([dict(co, schools_label=lab)])
+            if not bad or "Sells to: schools" not in bad or school not in bad:
+                errors += fail(f"a schools label on a company filed under {school} (its "
+                               f"{what} group) was let through: {bad}")
+            if admin.validate([co]) is not None:
+                errors += fail(f"a company filed under {school} without the label was refused: "
+                               f"{admin.validate([co])}")
         # THE LABEL: evidence required, never a filing, never counted
         label = {"quote": "used by school districts", "url": "https://acme.example/k12",
                  "by": "owner", "on": "2026-12-15"}
@@ -47695,6 +47784,13 @@ def _sandbox_admin(files: dict):
         tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
         for name, payload in files.items():
             (tmp / name).write_text(json.dumps(payload))
+        # THE EXTRAS FILED BEFORE THE 2026-12-15 RULING are a ruling about the
+        # real file's ids (placements.LEGACY_ALSO_FILE): a fixture copied from
+        # companies.json brings them, and validate() refuses them without the
+        # list, as the admin would. A check that means another list names it.
+        legacy = DATA / "placement_legacy_also.json"
+        if "placement_legacy_also.json" not in files and legacy.exists():
+            shutil.copy(legacy, tmp / legacy.name)
         # AND THE ARCHIVE. The old single archive file had its own path,
         # fixed at import, so moving DATA did not move it: a sandboxed write
         # that pruned - any fixture journal past KEEP - appended the pruned
@@ -48441,9 +48537,12 @@ def check_review_findings() -> int:
                 "category": "Police",
                 "also": [{"sector": "Courts & Justice",
                           "category": "Courts & Case Management"}]},
+               # an extra carries its evidence (an unquoted one filed before the
+               # 2026-12-15 ruling is refused by name: check_a_company_sits_...)
                {"id": "drop1", "name": "Drop", "sector": "General Gov",
                 "category": "Permitting & Licensing",
-                "also": [{"sector": "Public Works", "category": "Streets"}]}]
+                "also": [{"sector": "Public Works", "category": "Streets",
+                          "quote": "street departments", "url": "https://drop.example/s"}]}]
         admin.read_companies = lambda: cos
         admin.save_companies = lambda *a, **k: None
         admin.validate = lambda c: None
@@ -59515,6 +59614,7 @@ def check_rename_group_moves_every_stored_name() -> int:
     import admin
     import group_names as G
     import journal
+    import placements
     import rename_group as RG
     errors = 0
     schema = json.loads((ROOT / "data" / "schema.json").read_text())
@@ -59527,8 +59627,15 @@ def check_rename_group_moves_every_stored_name() -> int:
     def company(cid, s, c, also=()):
         return dict(copy.deepcopy(base), id=cid, name=cid.title(), sector=s, category=c,
                     also=[{"sector": a, "category": b} for a, b in also])
+    third = next(x for x in schema["sectors"]
+                 if x["name"] not in (n["old"], n["b"], tail["name"]) and len(x["categories"]) >= 2)
     cos = [company("alpha", n["old"], n["a_cat"]),
-           company("bravo", n["b"], n["moved"], also=[(n["old"], n["a_cat"])]),
+           # a named suite on four groups: two of them quoted, one from before
+           # the ruling (the legacy list moves with it)
+           dict(company("bravo", n["b"], n["moved"], also=[(n["old"], n["a_cat"])]),
+                also=[{"sector": n["old"], "category": n["a_cat"]}]
+                + [{"sector": third["name"], "category": k, "quote": f"{k} buyers",
+                    "url": "https://bravo.example/x"} for k in third["categories"][:2]]),
            company("charlie", n["b"], n["split"], also=[(n["b"], n["stay"])]),
            company("delta", n["b"], n["stay"], also=[(n["b"], n["split"])]),
            company("echo", tail["name"], keep_cat)]
@@ -59560,6 +59667,13 @@ def check_rename_group_moves_every_stored_name() -> int:
         "suppliers.json": [{"id": f"s{i}", "name": f"S{i}", "sector": n["old"], "category": None} for i in range(70)],
         "exhibitors_Sample_2026.json": {"exhibitors": [{"name": "X", "sector": n["old"]}]},
         ".profiles_read": {n["moved"]: "2026-12-01T00:00:00-05:00", n["stay"]: "2026-12-02T00:00:00-05:00"},
+        # the placement rulings validate() reads: without them in its sandbox
+        # the rename refused a suite on four groups and every extra from
+        # before 2026-12-15
+        "placement_suites.json": {"max": 5, "companies": ["bravo"]},
+        "placement_legacy_also.json": {"also": [["bravo", n["old"], n["a_cat"]],
+                                                ["charlie", n["b"], n["stay"]],
+                                                ["delta", n["b"], n["split"]]]},
     }
     with _alias_sandbox(files) as tmp:
         (tmp / "conference_intake" / "placements").mkdir(parents=True)
@@ -59635,7 +59749,8 @@ def check_rename_group_moves_every_stored_name() -> int:
                 errors += fail(f"schema.json `renamed` is not the old names of the regroup: {new.get('renamed')}")
             got = {c["id"]: c for c in json.loads((tmp / "companies.json").read_text())}
             expect = {"alpha": (n["new"], n["a_cat"], []),
-                      "bravo": (n["new"], n["moved"], [(n["new"], n["a_cat"])]),
+                      "bravo": (n["new"], n["moved"], [(n["new"], n["a_cat"])]
+                                + [(third["name"], k) for k in third["categories"][:2]]),
                       "charlie": ("Sample Libraries", "Library Systems", [(n["b"], "Sample Stay")]),
                       "delta": (n["b"], "Sample Stay", []),
                       "echo": ("Sample Libraries", "Library Systems", [])}
@@ -59653,6 +59768,12 @@ def check_rename_group_moves_every_stored_name() -> int:
                                    f"{admin.validate(list(got.values()))}")
             finally:
                 admin.DATA = keep
+            # the legacy list moved with its companies (a rename, and a split's
+            # member), so the extras from before the ruling keep their standing
+            leg = json.loads((tmp / "placement_legacy_also.json").read_text())["also"]
+            if leg != [["bravo", n["new"], n["a_cat"]], ["charlie", n["b"], "Sample Stay"],
+                       ["delta", n["b"], "Sample Stay"]]:
+                errors += fail(f"the legacy extras did not move with their companies: {leg}")
             man = json.loads((tmp / "manual.json").read_text())["postings"]
             if [(p["sector"], p["category"]) for p in man] != [(n["new"], n["moved"]), ("Sample Libraries", "Library Systems")]:
                 errors += fail(f"manual.json postings did not follow their companies: {man}")
@@ -59728,7 +59849,7 @@ def check_rename_group_moves_every_stored_name() -> int:
                 errors += fail("rename_group.py does not list an old name a page writes HTML-escaped")
             # and every real file it would rewrite keeps its own form, so the
             # migration's diff is the names that moved and nothing else
-            for pattern, _shape, _kind in RG.PLACES:
+            for pattern in [p for p, _s, _k in RG.PLACES] + [placements.LEGACY_ALSO_FILE]:
                 for f in sorted(DATA.glob(pattern)):
                     text = f.read_text()
                     if RG._dump_like(text, json.loads(text)) != text:

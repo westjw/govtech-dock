@@ -2022,12 +2022,18 @@ The owner's answers of 2026-12-15 (regroup, Option A), in `scripts/placements.py
   value there to be one company's ruling. `check_a_company_sits_on_at_most_three_shelves`,
   `check_the_suite_ruling_names_companies_on_file` (every id on file),
   `check_no_write_takes_a_named_suite_off_the_file`.
-- **An extra (`also` entry) may carry its evidence**: `{sector, category, quote,
-  url, by, on}`, each shape-checked where present (quote non-empty, url http(s),
-  on a YYYY-MM-DD day; any other key is refused). The 167 entries from before stay
-  valid without them; an extra ADDED at the desk must bring a quote and a url.
-  board.json carries `also` as `{sector, category}` only (`placements.also_pairs`),
-  so the evidence never grows the board. `check_an_extra_group_carries_its_evidence`.
+- **An extra (`also` entry) carries its evidence**: `{sector, category, quote,
+  url, by, on}`, each shape-checked (quote non-empty, url http(s), on a YYYY-MM-DD
+  day; any other key is refused). `validate()` requires the quote and the url of
+  EVERY writer - the desk, a script, a merge, a hand edit - with two exceptions:
+  the 167 extras on file before the ruling, listed by (id, sector, category) in
+  `data/placement_legacy_also.json` and read through schema.json `renamed`
+  (`rename_group.py` moves the list's entries with their companies), and a main
+  group demoted by Make main or a merge, marked `from_main: true`. A merge refuses,
+  by name, to carry an unquoted legacy extra of the dropped record to the survivor:
+  the list holds it under the drop's id. board.json carries `also` as `{sector,
+  category}` only (`placements.also_pairs`), so the evidence never grows the board.
+  `check_an_extra_group_carries_its_evidence`.
 - **The role rule**, the owner's words: "Its main group gets all roles; other
   groups get a role only when the job ad names that buyer". A posting keeps an
   extra group only where its own title or description names that group's buyer,
@@ -2042,6 +2048,10 @@ The owner's answers of 2026-12-15 (regroup, Option A), in `scripts/placements.py
   `matches()`, `totals.sectors` - so follows one rule. `buyers_in_ad` is dropped
   from the public copy. A NEW GROUP NEEDS ITS `buyer_words` the day it is added,
   or no role reaches it through an extra (`check_every_group_names_its_buyers`).
+  A REDRAW BEFORE THE NEXT NIGHTLY CRAWL files extras by title only: rows the
+  crawl read before `buyers_in_ad` existed carry none, and a redraw has no
+  description, so an ad whose description alone names the buyer leaves that
+  extra group until the crawl reads it again and restores the filing.
   `check_a_role_is_filed_where_its_ad_names_the_buyer` runs an offline crawl and a
   redraw both ways; `check_file_roles_reads_every_rows_title` drives `file_roles`
   alone on rows with no `buyers_in_ad`, an HQ job among them.
@@ -2073,7 +2083,9 @@ The owner's answers of 2026-12-15 (regroup, Option A), in `scripts/placements.py
   groups for school products"): an optional `schools_label` {quote, url, by, on}
   on a company, quote and url required. It is a label, never a filing: it does not
   count toward the cap and never files the company under K-12 Schools or Higher
-  Education. The card and both company pages say "Sells to: schools". No company
+  Education. A company carries the label OR a school filing, never both:
+  `validate()` refuses the label on a company filed under a school group, main or
+  extra. The card and both company pages say "Sells to: schools". No company
   carries one yet.
 - **The desk's verbs**: `/api/also` only ADDS (it was an add/remove toggle: pressed
   on a group the company held, it took it away), `/api/also-remove` takes one

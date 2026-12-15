@@ -270,6 +270,7 @@ def validate(companies: list) -> str | None:
     seen = set()
     this_year = dt.date.today().year
     suites = placements.suites(read)
+    legacy = placements.legacy_also(read(placements.LEGACY_ALSO_FILE, {}), renamed)
     for c in companies:
         who = c.get("name", "?")
         # AN INTEGER OR NOTHING. Two appliers once wrote str(year); validate()
@@ -336,6 +337,11 @@ def validate(companies: list) -> str | None:
                 return f"{who}: also: {c2} is not a category of {s2}"
             if (s2, c2) in filed:
                 return f"{who}: filed twice under {s2} / {c2}"
+            # ITS EVIDENCE, whoever wrote it: a quote and a url, unless it was
+            # filed before the ruling or was the company's main group
+            bad = placements.unquoted_problem(c["id"], extra, legacy)
+            if bad:
+                return f"{who}: {bad}"
             filed.add((s2, c2))
         # A FEW SHELVES, NOT A CATALOGUE. A vendor really can sell into more
         # than one department and filing it under one hides it from the
@@ -358,6 +364,16 @@ def validate(companies: list) -> str | None:
             bad = placements.schools_label_problem(c[placements.SCHOOLS_LABEL])
             if bad:
                 return f"{who}: {bad}"
+            # A LABEL OR A SCHOOL FILING, NEVER BOTH (review, 2026-12-15): the
+            # label is for a company the school groups do not hold. Filed under
+            # one, main or extra, it is in that group's list already, and the
+            # label beside it reads as a second, weaker claim about the same buyer
+            school = sorted({s for s, _k in filed if s in placements.SCHOOL_GROUPS})
+            if school:
+                return (f"{who}: carries a 'Sells to: schools' label and is filed under "
+                        f"{school[0]}. The label is for a company the school groups do "
+                        f"not hold (owner: \"keep the school groups for school "
+                        f"products\"): drop the label, or the {school[0]} filing")
         if (c.get("ats") or {}).get("type") not in ATS_TYPES:
             return f"{who}: bad ats type {(c.get('ats') or {}).get('type')}"
         if (c.get("hiring") or {}).get("status") not in STATUSES:
@@ -3637,10 +3653,11 @@ def act_also_promote(body: dict) -> dict:
     The verb act_move could not be: moving the main group onto a pair already
     in `also` was refused as "filed twice", and there was no other way to say
     "this one is what they lead with". The old main group keeps its place as
-    an extra, marked who moved it and when; it carries no quote because it was
-    never filed on one. The promoted entry's quote and url leave with it - the
-    main group carries no evidence keys - and the journal's before-image keeps
-    them.
+    an extra, marked who moved it and when and `from_main` (validate() takes an
+    extra with no quote only when it was filed before the ruling or was a main
+    group); it carries no quote because it was never filed on one. The
+    promoted entry's quote and url leave with it - the main group carries no
+    evidence keys - and the journal's before-image keeps them.
 
     A CATCH-ALL MAIN GROUP IS DROPPED, never kept as an extra (review,
     2026-12-15): Make main on a Wrong bucket row turned "Suppliers & Services"
@@ -3665,6 +3682,7 @@ def act_also_promote(body: dict) -> dict:
         kept = f"{was} was a catch-all, so it was dropped, not kept as an extra"
     else:
         also[i] = {"sector": c["sector"], "category": c["category"],
+                   placements.FROM_MAIN: True,
                    "by": (body.get("by") or "owner"), "on": dt.date.today().isoformat()}
         kept = f"{was} stays as an extra"
     c["sector"], c["category"] = sector, category
@@ -4623,7 +4641,9 @@ def act_merge(body: dict) -> dict:
                          f"that ruling first"}
     filled = []
     for k, v in drop.items():
-        if k in ("id", "name"):
+        # `also` is a UNION field, made below: inherited whole by a survivor
+        # with none, the drop's extras skipped the check made there
+        if k in ("id", "name", "also"):
             continue
         # A child folded into its own parent carries parent/board_owner
         # pointing AT the survivor. Inheriting one of those makes a company
@@ -4660,18 +4680,37 @@ def act_merge(body: dict) -> dict:
     # whenever keep already had any `also` list, so a filter on that shelf no
     # longer found the vendor. A placement is research about where a buyer
     # looks for them; a merge never loses research.
+    # THE DROP'S MAIN GROUP ARRIVES MARKED `from_main` (review, 2026-12-15):
+    # it was filed as a main home, never on a quote, and validate() takes an
+    # extra with no quote only when it was a main group or was filed before
+    # the ruling. An extra the drop holds from before the ruling, with no
+    # quote, is refused by name rather than carried: the legacy list holds it
+    # under the drop's id, so under the survivor's it is an extra nobody
+    # sourced, and dropping it quietly would lose research.
     merged_also = list(keep.get("also") or [])
     have = {(a.get("sector"), a.get("category")) for a in merged_also}
     have.add((keep.get("sector"), keep.get("category")))   # never also-yourself
-    for a in (drop.get("also") or []) + [{"sector": drop.get("sector"),
-                                          "category": drop.get("category")}]:
+    was_main = {"sector": drop.get("sector"), "category": drop.get("category"),
+                placements.FROM_MAIN: True, "by": (body.get("by") or "owner"),
+                "on": dt.date.today().isoformat()}
+    unsourced = []
+    for a in (drop.get("also") or []) + [was_main]:
         pair = (a.get("sector"), a.get("category"))
         if pair in have or not all(pair):
             continue
         have.add(pair)
+        if not ((a.get("quote") and a.get("url")) or a.get(placements.FROM_MAIN) is True):
+            unsourced.append(" / ".join(pair))
+            continue
         # its evidence travels with it (quote, url, by, on), where it has any
         merged_also.append({k: a[k] for k in placements.ALSO_KEYS if k in a})
         filled.append("also")
+    if unsourced:
+        return {"error": f"{drop['name']} is also filed under {', '.join(unsourced)} from "
+                         f"before 2026-12-15, with no quote, so it cannot move to "
+                         f"{keep['name']}: an extra group carries the company's own words "
+                         f"naming that buyer. Remove it from {drop['name']} first (or add it "
+                         f"to {keep['name']} with its quote and link), then merge"}
     if merged_also:
         keep["also"] = merged_also
     remaining = [c for c in companies if c["id"] != drop_id]
