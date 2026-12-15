@@ -94832,8 +94832,8 @@ def check_every_category_keeps_its_industry_key() -> int:
     given one. This fails while a schema category has no key, a key names a
     category the schema lacks, two share one, category_key() does not read
     the table, or a key shipped to HQ is gone for any reason but its category
-    being split or removed (schema.json `renamed` sends its old name to its
-    sector).
+    being split, removed or merged (schema.json `renamed` sends its old name
+    to its sector, or to a category HQ already joins on).
     """
     import group_names as G
     import supplier_categories as SC
@@ -94894,17 +94894,41 @@ def check_every_category_keeps_its_industry_key() -> int:
         shutil.rmtree(tmpd, ignore_errors=True)
     out = DATA / "supplier_categories.json"
     if out.exists():
-        doc = json.loads(out.read_text())
-        by_key = {v: s for s, v in SC.SECTOR_KEYS.items()}
-        renamed = G.renamed_of(schema)
-        for ind in doc.get("industries") or []:
-            if ind.get("slug") in keys.values():
-                continue
-            now = G.is_old(by_key.get(ind.get("sector"), ""), ind.get("name"), renamed)
-            if now is None or G.split(now)[1] is not None:
-                errors += fail(f"SLED HQ joins on industry {ind.get('slug')!r} ({ind.get('name')}), and "
-                               f"no category carries that key now")
+        for line in _industries_hq_loses(json.loads(out.read_text()), keys, SC.SECTOR_KEYS,
+                                         G.renamed_of(schema)):
+            errors += fail(line)
+    # a removed or merged category whose old name goes to a category HQ
+    # already joins on is not a key lost (Elections & Voting into Elections);
+    # one whose old name goes to a category with a key HQ never had is
+    probe = {"industries": [{"slug": "probe/kept", "name": "Kept", "sector": "probe"},
+                            {"slug": "probe/gone", "name": "Gone", "sector": "probe"}]}
+    pk = {("Probe", "Kept"): "probe/kept", ("Probe", "Fresh"): "probe/fresh"}
+    for m, want in (({"Probe / Gone": "Probe / Kept"}, 0), ({"Probe / Gone": "Probe"}, 0),
+                    ({"Probe / Gone": "Probe / Fresh"}, 1), ({}, 1)):
+        if len(_industries_hq_loses(probe, pk, {"Probe": "probe"}, m)) != want:
+            errors += fail(f"an industry SLED HQ joins on, its category gone and its old name sent to "
+                           f"{m.get('Probe / Gone', 'nowhere')}, is {'not ' if want else ''}reported lost")
     return errors
+
+
+def _industries_hq_loses(doc: dict, keys: dict, sector_keys: dict, renamed: dict) -> list[str]:
+    """The industries in a SLED HQ export that no category carries any more
+    for a reason other than its category being split, removed or merged:
+    a split or removed one's old name opens its sector, and a removed or
+    merged one's may open a category HQ already joins on. One sent to a
+    category with a key HQ has never seen is a rename that lost its key."""
+    import group_names as G
+    by_key = {v: s for s, v in sector_keys.items()}
+    shipped = {i.get("slug") for i in doc.get("industries") or []}
+    out = []
+    for ind in doc.get("industries") or []:
+        if ind.get("slug") in keys.values():
+            continue
+        now = G.is_old(by_key.get(ind.get("sector"), ""), ind.get("name"), renamed)
+        if now is None or (G.split(now)[1] is not None and keys.get(G.split(now)) not in shipped):
+            out.append(f"SLED HQ joins on industry {ind.get('slug')!r} ({ind.get('name')}), and "
+                       f"no category carries that key now")
+    return out
 
 def check_one_supplier_is_one_record_and_an_agency_is_none() -> int:
     """merge_supplier_records (owner, 2026-10-23: merge the duplicates and pull
