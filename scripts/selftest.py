@@ -33211,6 +33211,11 @@ def check_the_crawl_keeps_the_digest_of_the_ad_a_buyer_read_reads() -> int:
     same = dict(multi, id="selftest-shasame", name="Selftest Sha Same", website="https://ss.example.invalid",
                 ats={"type": "greenhouse", "ref": "selftestshasame"})
     same.pop("also")
+    # an extra in its own group only: the rule decides none of its roles, but a sector moved at
+    # the desk would put that extra in another group, and a redraw cannot draw a digest
+    own = dict(multi, id="selftest-shaown", name="Selftest Sha Own", website="https://so.example.invalid",
+               also=[{"sector": "Fixture Safety", "category": "Rescue"}],
+               ats={"type": "greenhouse", "ref": "selftestshaown"})
     long_ad = ("Our platform serves patrol agencies. " * 600)[:20000]
     ads = {"selftestshamulti": [
         {"title": "Account Executive", "location": "Austin, TX",
@@ -33222,13 +33227,17 @@ def check_the_crawl_keeps_the_digest_of_the_ad_a_buyer_read_reads() -> int:
          "url": "https://boards.example.invalid/sm/jobs/3", "jd": ""}],
         "selftestshasame": [
         {"title": "Account Executive", "location": "Austin, TX", "url": "https://boards.example.invalid/ss/jobs/1",
-         "jd": "Our platform serves higher education campuses across Texas."}]}
+         "jd": "Our platform serves higher education campuses across Texas."}],
+        "selftestshaown": [
+        {"title": "Account Executive", "location": "Austin, TX", "url": "https://boards.example.invalid/so/jobs/1",
+         "jd": "Our platform serves patrol agencies across Texas."}]}
     files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
-    files.update({"companies.json": [multi, same], "board.json": {"organizations": [], "postings": []},
+    files.update({"companies.json": [multi, same, own], "board.json": {"organizations": [], "postings": []},
                   "manual.json": {"postings": [], "checks": {}}, "scope_reviews.json": {},
                   "schema.json": schema, "scope_decisions.json": {}, "held_roles.json": {"roles": []},
                   "scope_profiles.json": {"selftest-shamulti": {"buyers": "government-first"},
-                                          "selftest-shasame": {"buyers": "government-first"}}})
+                                          "selftest-shasame": {"buyers": "government-first"},
+                                          "selftest-shaown": {"buyers": "government-first"}}})
     ae, se = "selftest-shamulti::Account Executive", "selftest-shamulti::Sales Engineer"
     with _board_sandbox(files) as tmp:
         (tmp / "history").mkdir()
@@ -33241,11 +33250,12 @@ def check_the_crawl_keeps_the_digest_of_the_ad_a_buyer_read_reads() -> int:
             crawled = json.loads((tmp / "board.json").read_text())
             rows = {p["opening_id"]: p for p in crawled["postings"]}
             # what the review's buyer read fetches for the same roles (fetch_ads, the feed's detail)
-            cos = {c["id"]: c for c in (multi, same)}
+            cos = {c["id"]: c for c in (multi, same, own)}
             got = rr.fetch_ads({k: [rows[k]] for k in (ae, se)}, cos)
         shas = {k: p.get(placements.AD_SHA) for k, p in rows.items()}
         want = {ae: rr.buyer_ad_sha(ads["selftestshamulti"][0]["jd"]), se: rr.ad_digest(long_ad[:rr.BUYER_AD_CAP]),
-                "selftest-shamulti::Solutions Consultant": None, "selftest-shasame::Account Executive": None}
+                "selftest-shamulti::Solutions Consultant": None, "selftest-shasame::Account Executive": None,
+                "selftest-shaown::Account Executive": rr.buyer_ad_sha("Our platform serves patrol agencies across Texas.")}
         if shas != want or want[se] == rr.ad_digest(long_ad):
             errors += fail(f"the crawl kept ad digests {shas}: the digest of the buyer read's cut of the ad on a "
                            f"row of a company with an extra group, none on a row with no ad or at a company "
@@ -33264,7 +33274,8 @@ def check_the_crawl_keeps_the_digest_of_the_ad_a_buyer_read_reads() -> int:
         rc, text = _redraw_quietly(["--write"])
         redrawn = json.loads((tmp / "board.json").read_text())
         # its extras taken off at the desk: a crawl would keep no digest on its rows, so the redraw drops it
-        (tmp / "companies.json").write_text(json.dumps([{k: v for k, v in multi.items() if k != "also"}, same]))
+        (tmp / "companies.json").write_text(json.dumps([{k: v for k, v in c.items() if k != "also"}
+                                                        for c in (multi, same, own)]))
         rc2, text2 = _redraw_quietly(["--write"])
         bare = json.loads((tmp / "board.json").read_text())
     if rc2 != 0 or any(placements.AD_SHA in p for p in bare["postings"]):
