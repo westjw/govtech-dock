@@ -15884,7 +15884,7 @@ def check_one_subscriber_never_silences_the_rest() -> int:
             get=fake.get, put=fake.put, post=fake.post,
             HTTPError=Fake.HTTPError, RequestException=Fake.RequestException)
         sd.time = types.SimpleNamespace(sleep=lambda *_: None)   # no real backoff
-        dg.build = lambda board, s, today: {"send": True, "why": "", "rows": []}
+        dg.build = lambda board, s, today, through=None: {"send": True, "why": "", "rows": []}
         dg.render = lambda d, s, board: ("subject", "text", "<p>html</p>")
         for k in ("CF_ACCOUNT_ID", "CF_KV_NAMESPACE_ID", "CF_API_TOKEN", "RESEND_KEY"):
             os.environ[k] = "test"
@@ -15974,6 +15974,607 @@ def check_one_subscriber_never_silences_the_rest() -> int:
                 os.environ.pop(k, None)
             else:
                 os.environ[k] = v
+    return errors
+
+
+class _DigestWorld:
+    """Cloudflare KV, Resend and the day's claim tag, in memory, for driving
+    send_digests.main() with no network: the morning-digest checks below.
+
+    `subs` is {KV key: subscription}; mail sent is kept with the day it was
+    sent and the sender that sent it. The claim is the tag's rule: the first
+    run to ask for a day has it, every later one is told it is taken."""
+    TOKENS = ("dddd" + "Q7xP2mK9vB3nR8tL5wH1jD6fG4sZ0cY2eU9iO3aT7",
+              "tttt" + "m3Kd8Lq2Zx7Vn4Rt9Wp1Hs6Gf5Jc0Yb3Eu8Io2Ay",
+              "wwww" + "T5nB2kR9xQ4mW7vL1pZ8hS3fG6jD0cY2eU9iO4aU")
+
+    class Resp:
+        def __init__(self, code=200, body=None):
+            self.status_code, self._b, self.ok = code, body, code < 400
+
+        def json(self):
+            return self._b
+
+        def raise_for_status(self):
+            if not self.ok:
+                raise RuntimeError(f"HTTP {self.status_code}")
+
+    def __init__(self, subs: dict, board: dict, root: pathlib.Path):
+        self.store = json.loads(json.dumps(subs))
+        self.root = root
+        (root / "data").mkdir(parents=True, exist_ok=True)
+        self.set_board(board)
+        self.mailed, self.puts, self.events = [], [], []
+        self.claims, self.claim_answer = {}, None
+        self.day, self.sender, self.when = None, None, None
+
+    def set_board(self, board: dict) -> None:
+        (self.root / "data" / "board.json").write_text(json.dumps(board))
+
+    def get(self, url, **kw):
+        if url.endswith("/keys"):
+            return self.Resp(200, {"result": [{"name": k} for k in sorted(self.store)],
+                                   "result_info": {}})
+        key = url.rsplit("/values/", 1)[1]
+        return self.Resp(200, self.store[key]) if key in self.store else self.Resp(404)
+
+    def put(self, url, **kw):
+        key = url.rsplit("/values/", 1)[1]
+        self.store[key] = json.loads(kw["files"]["value"][1])
+        self.puts.append((self.day, self.sender, key))
+        return self.Resp(200)
+
+    def post(self, url, **kw):
+        body = kw.get("json") or {}
+        ids = [up.unquote(m) for m in re.findall(r"/\?role=(\S+)", body.get("text", ""))]
+        self.mailed.append({"day": self.day, "sender": self.sender, "when": self.when,
+                            "to": body["to"][0], "roles": ids})
+        self.events.append(("mail", body["to"][0]))
+        return self.Resp(200, {"id": "m"})
+
+    def claim(self, day, note, cwd=None, remote=None):
+        self.events.append(("claim", day))
+        if self.claim_answer is not None:
+            return self.claim_answer
+        if day in self.claims:
+            return False, f"taken by {self.claims[day]}"
+        self.claims[day] = note
+        return True, "claimed (stub)"
+
+    def run(self, sender, day, switch, hour=None, send=True, output=None):
+        """send_digests.main() as `sender` ("nightly", "morning" or None for a
+        person's run) at `hour`:30 New York time on `day` (06:30 for the
+        morning, 18:30 for the nightly unless told), with MORNING_DIGESTS =
+        `switch` (None: unset). The hour is kept on the mail it sends."""
+        import send_digests as sd
+        hour = hour if hour is not None else {"morning": 6, "nightly": 18}.get(sender, 12)
+        self.day, self.sender, self.when = day, sender, hour
+        sd.eastern_now = lambda: dt.datetime.combine(dt.date.fromisoformat(day),
+                                                     dt.time(hour, 30))
+        sys.argv = (["send_digests.py"] + (["--send"] if send else [])
+                    + (["--sender", sender] if sender else []) + ["--today", day])
+        if switch is None:
+            os.environ.pop("MORNING_DIGESTS", None)
+        else:
+            os.environ["MORNING_DIGESTS"] = switch
+        if output:
+            os.environ["GITHUB_OUTPUT"] = str(output)
+        else:
+            os.environ.pop("GITHUB_OUTPUT", None)
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = sd.main()
+        return rc, out.getvalue(), err.getvalue()
+
+
+@contextlib.contextmanager
+def _digest_world(subs: dict, board: dict):
+    """A _DigestWorld wired into send_digests for the length of a with-block,
+    and everything it touched put back after: the transport, the claim, the
+    clock, ROOT, argv and the environment."""
+    import send_digests as sd
+    names = ("CF_ACCOUNT_ID", "CF_KV_NAMESPACE_ID", "CF_API_TOKEN", "RESEND_KEY",
+             "MORNING_DIGESTS", "GITHUB_OUTPUT", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT")
+    keep = (sd.requests, sd.time, sd.claim_day, sd.ROOT, list(sys.argv),
+            {k: os.environ.get(k) for k in names}, sd.eastern_now)
+    with tempfile.TemporaryDirectory() as tmp:
+        world = _DigestWorld(subs, board, pathlib.Path(tmp))
+        try:
+            sd.requests = types.SimpleNamespace(
+                get=world.get, put=world.put, post=world.post,
+                HTTPError=RuntimeError, RequestException=OSError)
+            sd.time = types.SimpleNamespace(sleep=lambda *_: None)
+            sd.claim_day = world.claim
+            sd.ROOT = world.root
+            for k in ("CF_ACCOUNT_ID", "CF_KV_NAMESPACE_ID", "CF_API_TOKEN", "RESEND_KEY"):
+                os.environ[k] = "selftest-not-a-secret"
+            for k in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"):
+                os.environ.pop(k, None)
+            yield world
+        finally:
+            sd.requests, sd.time, sd.claim_day, sd.ROOT = keep[0], keep[1], keep[2], keep[3]
+            sd.eastern_now = keep[6]
+            sys.argv = keep[4]
+            for k, v in keep[5].items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+
+
+def _digest_posting(pid: str, night: str) -> dict:
+    return {"id": pid, "opening_id": pid, "company_id": "acme-gov", "company": "Acme Gov",
+            "title": f"Account Executive {pid}", "sector": "General Gov",
+            "first_seen": night, "is_us": True, "family": "gtm", "work_mode": "remote"}
+
+
+def check_the_digest_switch_has_one_sender() -> int:
+    """MORNING_DIGESTS moves sending from the nightly to the morning, and no
+    value of it sends twice or not at all (owner, 2026-12-11: "Send them in
+    the morning").
+
+    The nightly (refresh.yml) sent the digests at the end of a run GitHub
+    started hours late; digest.yml sends at 06:30 Eastern. Both stay wired,
+    and the repository variable decides which sends: "1" the morning, any
+    other value or none the nightly. A switch read two ways (`== '1'` in one
+    workflow, `!= ''` in the other) is two digests for "true" and none for
+    "0", so both read it through send_digests.whose_turn, and this holds
+    that function, main() in both positions, and both workflows' wiring.
+    """
+    import send_digests as sd
+    errors = 0
+    # ---- the rule, over what a person might type into the variable ----------
+    for v in (None, "", "0", "1", " 1", "1 ", "1\n", "true", "True", "yes", "on",
+              "01", "1.0", "2", "11", "morning", "nightly"):
+        if sd.whose_turn("nightly", v) == sd.whose_turn("morning", v):
+            errors += fail(f"MORNING_DIGESTS={v!r}: the nightly and the morning "
+                           f"{'both send' if sd.whose_turn('nightly', v) else 'neither sends'}")
+    if not (sd.whose_turn("morning", "1") and sd.whose_turn("nightly", None)
+            and sd.whose_turn("nightly", "") and sd.whose_turn("nightly", "true")):
+        errors += fail("MORNING_DIGESTS='1' must hand sending to the morning, and unset, "
+                       "empty or anything else must leave it with the nightly")
+    try:
+        sd.whose_turn("evening", "1")
+        errors += fail("whose_turn answered for a sender that is neither job")
+    except ValueError:
+        pass
+
+    # ---- the stand-in: the nightly, from noon, when the morning has the turn ----
+    for v in (None, "", "1", "true"):
+        for hour in (0, 3, 6, 11, 12, 18, 23):
+            m, n = sd.role_of("morning", v, hour), sd.role_of("nightly", v, hour)
+            want_m = "send" if sd.morning_is_live(v) else "dry"
+            want_n = ("dry" if hour < 12 else "stand-in") if sd.morning_is_live(v) else "send"
+            if (m, n) != (want_m, want_n):
+                errors += fail(f"MORNING_DIGESTS={v!r} at {hour}:00: the morning would {m} and the "
+                               f"nightly {n}; {want_m} and {want_n} are due")
+
+    # ---- main(), in the order a day runs them: one subscriber, one mail -------
+    tok = _DigestWorld.TOKENS[0]
+    subs = {"sub:" + tok: {"email": "daily@example.org", "confirmed": True,
+                           "last_sent": "2026-12-13", "prefs": {"cadence": "daily"}}}
+    # Tuesday 2026-12-15: last night's role r1, tonight's r2
+    board = {"generated": "2026-12-15",
+             "postings": [_digest_posting("r1", "2026-12-14"), _digest_posting("r2", "2026-12-15")]}
+    OFF, ON = (None, "", "0", "true"), ("1", " 1 ")
+    days = [
+        # (switch values, the runs that day as (sender, hour), who mails, what)
+        (OFF, [("morning", 6), ("morning", 8), ("nightly", 18)], "nightly", ["r1", "r2"]),
+        (OFF, [("nightly", 3), ("morning", 6)], "nightly", ["r1", "r2"]),
+        (ON, [("morning", 6), ("morning", 8), ("nightly", 18)], "morning", ["r1", "r2"]),
+        (ON, [("nightly", 3), ("morning", 6), ("nightly", 18)], "morning", ["r1", "r2"]),
+        # no morning run at all: the nightly stands in with last night's roles only
+        (ON, [("nightly", 18)], "nightly", ["r1"]),
+        (ON, [("nightly", 11), ("nightly", 12)], "nightly", ["r1"]),
+    ]
+    for values, runs, due, roles in days:
+        for switch in values:
+            with _digest_world(subs, board) as w:
+                outfile = w.root / "out.txt"
+                outfile.write_text("")
+                said = [(sender, hour) + w.run(sender, "2026-12-15", switch, hour=hour,
+                                               output=outfile) for sender, hour in runs]
+                what = f"MORNING_DIGESTS={switch!r}, runs {runs}"
+                if [m["sender"] for m in w.mailed] != [due]:
+                    errors += fail(f"{what}: mail sent by {[m['sender'] for m in w.mailed] or 'nobody'}, "
+                                   f"where exactly one digest from the {due} was due")
+                elif sorted(w.mailed[0]["roles"]) != roles:
+                    errors += fail(f"{what}: the {due} mailed {w.mailed[0]['roles']}, not {roles}"
+                                   + (" - standing in, it sends what the morning would have, the "
+                                      "roles through last night" if roles == ["r1"] else ""))
+                if len(w.claims) != 1 or due not in next(iter(w.claims.values()), ""):
+                    errors += fail(f"{what}: the day was claimed by {list(w.claims.values())}")
+                if {s_ for _, s_, _ in w.puts} - {due}:
+                    errors += fail(f"{what}: a run that sent nothing wrote to KV")
+                for sender, hour, rc, out, err in said:
+                    if rc != 0:
+                        errors += fail(f"{what}: the {sender} at {hour}:30 exited {rc}: {err[-120:]!r}")
+                    if sd.role_of(sender, switch, hour) == "dry" and "not this job's turn" not in out:
+                        errors += fail(f"{what}: the {sender} at {hour}:30 sent nothing and did "
+                                       f"not say why")
+                lines = outfile.read_text().split()
+                stood = due == "nightly" and sd.morning_is_live(switch)
+                if lines != (["claimed=1", "stood_in=1"] if stood else ["claimed=1"]):
+                    errors += fail(f"{what}: the sending run told its workflow {lines}")
+                if stood and not any("::warning::" in out for *_, out, _ in said):
+                    errors += fail(f"{what}: the nightly stood in for the morning without a "
+                                   f"warning on the run")
+                if not w.events or w.events[0][0] != "claim" or \
+                        w.events.index(("claim", "2026-12-15")) > min(
+                            (i for i, e in enumerate(w.events) if e[0] == "mail"), default=99):
+                    errors += fail(f"{what}: the day was not claimed before the first mail: {w.events}")
+    # ---- a weekend: nothing can go out, so nothing is claimed -----------------
+    with _digest_world(subs, board) as w:
+        for sender, hour in (("morning", 6), ("nightly", 18)):
+            for switch in (None, "1"):
+                w.run(sender, "2026-12-19", switch, hour=hour)
+        if w.claims or w.mailed:
+            errors += fail(f"a Saturday was claimed ({list(w.claims)}) or mailed: no cadence "
+                           f"runs at a weekend, so a scheduled run claims nothing")
+
+    # ---- the claim decides: taken sends nothing, unknown sends nothing loudly --
+    for answer, rc_due, why in (((False, "taken by run 1"), 0, "another run holds the day"),
+                                ((None, "could not ask origin"), 1, "nobody could say")):
+        with _digest_world(subs, board) as w:
+            w.claim_answer = answer
+            rc, out, err = w.run("morning", "2026-12-14", "1")
+            if w.mailed or w.puts:
+                errors += fail(f"the morning sent {len(w.mailed)} mail(s) and wrote KV "
+                               f"{len(w.puts)} time(s) when {why}")
+            if rc != rc_due:
+                errors += fail(f"the morning exited {rc} when {why}; {rc_due} is due")
+            if answer[0] is None and "COULD NOT CLAIM" not in err:
+                errors += fail(f"a claim nobody could settle was not reported: {err[-160:]!r}")
+    # ---- and a person's run (no --sender) claims nothing, as before -----------
+    with _digest_world(subs, board) as w:
+        w.run(None, "2026-12-14", None)
+        if w.claims or ("claim", "2026-12-14") in w.events or len(w.mailed) != 1:
+            errors += fail("a person's --send with no --sender claimed a day or did not send")
+
+    # ---- the wiring: who runs --send, and with what ------------------------------
+    wf_dir = ROOT / ".github" / "workflows"
+    sending = {}
+    for f in sorted(wf_dir.glob("*.yml")):
+        text = re.sub(r"\\\n\s*", " ", f.read_text())
+        for line in text.splitlines():
+            if line.lstrip().startswith("#") or "send_digests.py" not in line:
+                continue
+            m = re.search(r"send_digests\.py([^\n|&;]*)", line)
+            args = (m.group(1) if m else "").split()
+            if "--send" in args:
+                sending.setdefault(f.name, []).append(args)
+            if "--sender" in args and f.name not in ("refresh.yml", "digest.yml"):
+                errors += fail(f"{f.name} runs send_digests.py as a scheduled sender")
+    if set(sending) != {"refresh.yml", "digest.yml"}:
+        errors += fail(f"send_digests.py --send is run by {sorted(sending)}; the nightly "
+                       f"(refresh.yml) and the morning (digest.yml) and nothing else")
+    for name, who in (("refresh.yml", "nightly"), ("digest.yml", "morning")):
+        wf = _mini_yaml((wf_dir / name).read_text()) if (wf_dir / name).exists() else {}
+        steps = [s for job in (wf.get("jobs") or {}).values() for s in (job.get("steps") or [])]
+        step = [s for s in steps if "send_digests.py" in str(s.get("run") or "")]
+        if len(step) != 1:
+            errors += fail(f"{name}: {len(step)} steps run send_digests.py; one is expected")
+            continue
+        run = re.sub(r"\\\n\s*", " ", str(step[0].get("run")))
+        calls = re.findall(r"send_digests\.py([^\n|&;]*)", run)
+
+        def sender_of(call):
+            a = call.split()
+            return a[a.index("--sender") + 1] if "--sender" in a[:-1] else None
+        if not calls or any(sender_of(c) != who for c in calls):
+            errors += fail(f"{name}: every send_digests.py call must name --sender {who} "
+                           f"(the dry run too, so it says whose turn it is): {calls}")
+        env = step[0].get("env") or {}
+        if str(env.get("MORNING_DIGESTS", "")).replace(" ", "") != "${{vars.MORNING_DIGESTS}}":
+            errors += fail(f"{name}'s send step does not hand it MORNING_DIGESTS from the "
+                           f"repository variable: {env.get('MORNING_DIGESTS')!r}")
+        if "git config user.email" not in run:
+            errors += fail(f"{name}'s send step sets no git identity, and the day's claim "
+                           f"is an annotated tag, which needs one")
+        if name == "refresh.yml":
+            sid = step[0].get("id")
+            later = steps[steps.index(step[0]) + 1:]
+            alarm = [s_ for s_ in later if f"steps.{sid}.outputs.stood_in" in str(s_.get("if") or "")]
+            if not sid or not alarm or "always()" not in str(alarm[0].get("if")) or \
+                    "exit 1" not in str(alarm[0].get("run")):
+                errors += fail("refresh.yml does not fail the run when the nightly stood in for "
+                               "the morning: a weekday the morning job never ran would pass "
+                               "unnoticed, with the digest back in the evening")
+    # ---- digest.yml, read as the structure it is ----------------------------------
+    path = wf_dir / "digest.yml"
+    if not path.exists():
+        return errors + fail("digest.yml, the morning digest workflow, is missing")
+    wf = _mini_yaml(path.read_text())
+    on = wf.get("on") or {}
+    if not isinstance(on, dict) or "workflow_dispatch" not in on or "schedule" not in on:
+        errors += fail("digest.yml must run on workflow_dispatch (the Worker's 06:30 call) "
+                       "and on a schedule (the fallback)")
+    else:
+        crons = [c.get("cron") for c in (on.get("schedule") or []) if isinstance(c, dict)]
+        if len(crons) != 1 or not re.fullmatch(r"\d+ (1[2-5]) \* \* 1-5", crons[0] or ""):
+            errors += fail(f"digest.yml's fallback schedule is {crons}: one weekday line, "
+                           f"after the 06:30 trigger in both seasons (12:00-15:59 UTC)")
+    if (wf.get("permissions") or {}) != {"contents": "write"}:
+        errors += fail(f"digest.yml asks for {wf.get('permissions')}: contents: write (the "
+                       f"claim tag) and nothing more")
+    conc = wf.get("concurrency") or {}
+    if not conc.get("group") or conc.get("group") == "govtech-dock-data" or \
+            str(conc.get("cancel-in-progress")).lower() != "false":
+        errors += fail(f"digest.yml's concurrency is {conc}: a group of its own (in "
+                       f"govtech-dock-data a pending digest is cancelled by the next data "
+                       f"job), never cancelling a run in progress")
+    job = next(iter((wf.get("jobs") or {}).values()), {}) or {}
+    steps = job.get("steps") or []
+    names = [str(s.get("run") or s.get("uses") or "") for s in steps]
+    co = [s for s in steps if str(s.get("uses", "")).startswith("actions/checkout")]
+    if not co or (co[0].get("with") or {}).get("ref") != "main":
+        errors += fail("digest.yml must check out main as it is when the job starts "
+                       "(ref: main), so a run that waited sends the newest board")
+    gate = [i for i, n in enumerate(names) if "build_site.py --check-only" in n]
+    send = [i for i, s in enumerate(steps) if "send_digests.py" in str(s.get("run") or "")]
+    if not gate or not send or gate[0] > send[0]:
+        errors += fail("digest.yml must run the sanity gate (build_site.py --check-only) "
+                       "before it sends: the site keeps the old board when the gate refuses")
+    if send and steps[send[0]].get("id") != "send":
+        errors += fail("digest.yml's send step has no id 'send', so nothing can read "
+                       "whether it claimed the day")
+    alarm = [s for s in steps[(send[0] + 1 if send else 0):]
+             if "steps.send.outputs.claimed" in str(s.get("if") or "")]
+    if not alarm or "github.event_name == 'schedule'" not in str(alarm[0].get("if")) or \
+            "always()" not in str(alarm[0].get("if")) or "exit 1" not in str(alarm[0].get("run")):
+        errors += fail("digest.yml does not fail the run when its fallback schedule was the "
+                       "one that sent: a broken 06:30 trigger would go unnoticed while the "
+                       "mail drifted back to the afternoon")
+    return errors
+
+
+def check_a_digest_day_is_claimed_once() -> int:
+    """Two runs that overlap cannot both claim a day's digests.
+
+    send_digests.claim_day creates the tag digests/<day> on the remote before
+    the first mail; git will not create a tag that exists, and only the run
+    whose own tag object the remote holds has the day. Driven here with real
+    git against a bare repository in a temporary folder (never this
+    repository's origin): a second run at the same commit, the same run asking
+    again, four runs racing, a tag somebody made by hand, and a remote that
+    cannot be reached.
+    """
+    import send_digests as sd
+    if not shutil.which("git"):
+        return fail("git is not installed here, so the day's claim was NOT PROVEN")
+    errors = 0
+    names = ("HOME", "GIT_CONFIG_GLOBAL", "GIT_CONFIG_NOSYSTEM", "GIT_TERMINAL_PROMPT",
+             "GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL")
+    keep = {k: os.environ.get(k) for k in names}
+    with tempfile.TemporaryDirectory() as tmp:
+        t = pathlib.Path(tmp)
+        try:
+            # no person's git settings (signing, hooks, a credential helper) reach this
+            os.environ.update(HOME=str(t), GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
+                              GIT_TERMINAL_PROMPT="0", GIT_AUTHOR_NAME="selftest",
+                              GIT_AUTHOR_EMAIL="selftest@example.org",
+                              GIT_COMMITTER_NAME="selftest",
+                              GIT_COMMITTER_EMAIL="selftest@example.org")
+
+            def git(*a, cwd=t):
+                r = subprocess.run(["git", *a], cwd=str(cwd), capture_output=True, text=True,
+                                   timeout=60)
+                if r.returncode:
+                    raise RuntimeError(f"git {' '.join(a)}: {r.stderr.strip()[-200:]}")
+                return r.stdout
+
+            git("init", "-q", "--bare", "origin.git")
+            git("init", "-q", "seed")
+            (t / "seed" / "board.json").write_text("{}")
+            git("add", "board.json", cwd=t / "seed")
+            git("commit", "-q", "-m", "a board", cwd=t / "seed")
+            git("push", "-q", str(t / "origin.git"), "HEAD:refs/heads/main", cwd=t / "seed")
+            git("--git-dir", str(t / "origin.git"), "symbolic-ref", "HEAD", "refs/heads/main")
+            for c in "abcdefg":
+                git("clone", "-q", str(t / "origin.git"), f"run_{c}")
+            run = {c: t / f"run_{c}" for c in "abcdefg"}
+
+            def claim(c, day):
+                return sd.claim_day(day, f"morning run {c}", cwd=run[c])
+
+            got = claim("a", "2026-12-15")
+            if got[0] is not True:
+                errors += fail(f"the first run could not claim an unclaimed day: {got}")
+            got = claim("b", "2026-12-15")
+            if got[0] is not False:
+                errors += fail(f"a second run at the same commit claimed a day already "
+                               f"claimed ({got}): two digests that day")
+            got = claim("a", "2026-12-15")
+            if got[0] is not False:
+                errors += fail(f"the same run asking again was given the day twice: {got}")
+            got = claim("b", "2026-12-16")
+            if got[0] is not True:
+                errors += fail(f"a claim on one day kept the next day from being claimed: {got}")
+            # four runs at once: exactly one has the day, and every other KNOWS it has not
+            barrier, res = threading.Barrier(4), {}
+
+            def race(c):
+                barrier.wait(timeout=30)
+                res[c] = claim(c, "2026-12-17")[0]
+            threads = [threading.Thread(target=race, args=(c,)) for c in "cdef"]
+            for th in threads:
+                th.start()
+            for th in threads:
+                th.join(timeout=120)
+            if sorted(map(str, res.values())) != ["False", "False", "False", "True"]:
+                errors += fail(f"four runs racing for one day were answered {res}: exactly one "
+                               f"True and three False, never a second True and never unsure")
+            # a tag made by hand (lightweight) holds the day too
+            git("push", "-q", "origin", "HEAD:refs/tags/digests/2026-12-18", cwd=run["a"])
+            got = claim("b", "2026-12-18")
+            if got[0] is not False:
+                errors += fail(f"a tag already on the remote did not hold the day: {got}")
+            # a remote nobody can reach: no claim, and no mail on its say
+            git("remote", "set-url", "origin", str(t / "nowhere.git"), cwd=run["g"])
+            got = claim("g", "2026-12-19")
+            if got[0] is not None:
+                errors += fail(f"a claim against a remote that cannot be reached answered "
+                               f"{got[0]}: it must be None, so the run sends nothing and fails")
+            # what the remote keeps: an annotated tag naming the run, and no address
+            body = git("--git-dir", str(t / "origin.git"), "cat-file", "-p",
+                       "refs/tags/digests/2026-12-15")
+            if not body.startswith("object ") or "morning run a" not in body or \
+                    "nonce " not in body:
+                errors += fail(f"the claim on the remote is not an annotated tag naming its "
+                               f"run and a nonce: {body[:200]!r}")
+            if re.search(r"Alert digests for 2026-12-15.*@", body, re.S):
+                errors += fail("the claim tag's message carries an address")
+            tags = git("--git-dir", str(t / "origin.git"), "tag", "--list").split()
+            if any(not re.fullmatch(r"digests/2026-12-1[5-8]", x) for x in tags):
+                errors += fail(f"claim_day pushed something other than a digests/<day> tag: {tags}")
+            heads = git("--git-dir", str(t / "origin.git"), "for-each-ref", "--format=%(refname)",
+                        "refs/heads").split()
+            if heads != ["refs/heads/main"] or git("--git-dir", str(t / "origin.git"), "rev-list",
+                                                   "--count", "main").strip() != "1":
+                errors += fail("claim_day changed a branch: it may only create a tag")
+        except (RuntimeError, subprocess.SubprocessError, OSError) as exc:
+            errors += fail(f"the claim could not be driven, so it was NOT PROVEN: {exc}")
+        finally:
+            for k, v in keep.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+    return errors
+
+
+def check_each_role_is_mailed_once_across_the_morning_move() -> int:
+    """Every role reaches each subscriber in exactly one digest, before, during
+    and after the move to the morning; never two digests in one day; and no
+    subscriber loses a digest day to the move.
+
+    Three weeks of December 2026 played through send_digests.main() for a
+    daily, a Tuesday-and-Thursday and a Wednesday subscriber. Each night the
+    crawl builds a board (generated = that night) with two new roles and the
+    nightly's send step runs at 18:30; on weekdays the morning runs at 06:30
+    from the board last night built and its fallback schedule at 08:30, and
+    once a person runs it by hand at noon. The switch goes to the morning on a
+    Wednesday at noon (after a dry morning, before the evening), back to the
+    nightly the next Monday at noon (after the morning sent), and to the
+    morning again the Wednesday after, once that evening's send is done; one
+    Friday no morning run happens at all. And a role a person captured and
+    redrew onto the board before a morning's send, with first_seen after the
+    board's night, waits for the next night's board.
+
+    The two weekdays a daily subscriber gets nothing are the move itself:
+    the evening digest carried that night's board, and the next one is the
+    following morning's, with the next night's.
+    """
+    import digest as dg
+    errors = 0
+    tok = _DigestWorld.TOKENS
+    cad = {tok[0]: "daily", tok[1]: "twice", tok[2]: "weekly"}
+    subs = {"sub:" + t: {"email": f"{c}@example.org", "confirmed": True,
+                         "last_sent": "2026-12-04", "prefs": {"cadence": c}}
+            for t, c in cad.items()}
+    # the switch flips at these moments, (day, hour)
+    flips = [((dt.date(2026, 12, 9), 12), "1"),       # Wednesday noon
+             ((dt.date(2026, 12, 14), 12), None),     # Monday noon, the morning sent
+             ((dt.date(2026, 12, 16), 20), "1")]      # Wednesday, after the 18:30 send
+
+    def switch(d, hour):
+        v = None
+        for at, to in flips:
+            if (d, hour) >= at:
+                v = to
+        return v
+    no_morning = dt.date(2026, 12, 11)                 # a Friday: trigger and fallback both missed
+    manual_day = dt.date(2026, 12, 22)                 # a Tuesday, the switch on the morning
+    nights = [dt.date(2026, 12, 5) + dt.timedelta(days=i) for i in range(21)]   # to 12-25
+    postings: list = []
+    errors_box: list = []
+    with _digest_world(subs, {"generated": "2026-12-04", "postings": []}) as w:
+        def run(sender, d, hour):
+            rc, out, err = w.run(sender, d.isoformat(), switch(d, hour), hour=hour)
+            if rc:
+                errors_box.append(f"{d} {sender} at {hour}:30 exited {rc}: {err[-160:]!r}")
+        for d in nights:
+            if d == manual_day:
+                # before 06:30 a person captures a role; the redraw keeps last
+                # night's `generated` and stamps the day it was found
+                postings.append(_digest_posting(f"manual-{d}", d.isoformat()))
+                w.set_board({"generated": (d - dt.timedelta(days=1)).isoformat(),
+                             "postings": list(postings)})
+            if d.weekday() < 5 and d != no_morning:
+                run("morning", d, 6)                   # the Worker's 06:30 run
+                run("morning", d, 8)                   # the fallback schedule, same board
+            if d == dt.date(2026, 12, 10):
+                run("morning", d, 12)                  # a person, by hand
+            postings += [_digest_posting(f"r-{d}-{n}", d.isoformat()) for n in "ab"]
+            w.set_board({"generated": d.isoformat(), "postings": list(postings)})
+            run("nightly", d, 18)
+        # no more nights: the last boards' roles go out on their next mornings
+        for d in (dt.date(2026, 12, 28), dt.date(2026, 12, 29), dt.date(2026, 12, 30)):
+            run("morning", d, 6)
+    for e in errors_box:
+        errors += fail(e)
+    first_seen = {p["id"]: p["first_seen"] for p in postings}
+    by = {c: [m for m in w.mailed if m["to"] == f"{c}@example.org"] for c in cad.values()}
+    for c, got in by.items():
+        twice = sorted(x for x, n in collections.Counter(m["day"] for m in got).items() if n > 1)
+        if twice:
+            errors += fail(f"{c}: two digests on {twice}")
+        roles = collections.Counter(r for m in got for r in m["roles"])
+        dup = sorted(r for r, n in roles.items() if n > 1)
+        if dup:
+            errors += fail(f"{c}: mailed twice: {dup[:6]}")
+        missing = sorted(set(first_seen) - set(roles))
+        if missing:
+            errors += fail(f"{c}: never mailed: {missing[:6]}")
+        off = [m["day"] for m in got if not dg.cadence_runs_today(c, dt.date.fromisoformat(m["day"]))]
+        if off:
+            errors += fail(f"{c}: mailed on {off}, which are not its days")
+        early = [(m["day"], r) for m in got for r in m["roles"] if first_seen[r] > m["day"]]
+        if early:
+            errors += fail(f"{c}: a digest carried a role first seen after it was sent: {early[:3]}")
+        # NOT ZERO: every one of its days in the three weeks had its digest,
+        # but the daily subscriber's two days of the move itself
+        mailed = {m["day"] for m in got}
+        due = [d.isoformat() for d in nights if dg.cadence_runs_today(c, d) and d.day >= 7]
+        lost = sorted(set(due) - mailed - ({"2026-12-09", "2026-12-17"} if c == "daily" else set()))
+        if lost:
+            errors += fail(f"{c}: no digest on {lost}, its days, with roles waiting")
+    # who sent when: the morning only on its turn; the nightly on its turn, or
+    # standing in from noon on a weekday no morning run claimed
+    stood = []
+    for m in w.mailed:
+        d = dt.date.fromisoformat(m["day"])
+        live = switch(d, m["when"]) == "1"
+        if m["sender"] == "morning" and not live:
+            errors += fail(f"{m['day']}: the morning sent while the switch was off")
+        if m["sender"] == "nightly" and live:
+            stood.append(m["day"])
+            if any(first_seen[r] >= m["day"] for r in m["roles"]):
+                errors += fail(f"{m['day']}: standing in, the nightly sent tonight's roles, which "
+                               f"are the next morning's")
+    if sorted(set(stood)) != ["2026-12-09", "2026-12-11"]:
+        errors += fail(f"the nightly stood in for the morning on {sorted(set(stood))}; due on the "
+                       f"Wednesday the switch moved at noon and the Friday no morning ran")
+    if not any(m["day"] == "2026-12-09" for m in by["weekly"]):
+        errors += fail("the weekly subscriber lost the Wednesday the switch moved at noon: "
+                       "a week without a digest")
+    if any(m["when"] == 12 and m["sender"] == "morning" for m in w.mailed):
+        errors += fail("a run by hand later the same morning sent a second digest")
+    mornings = [m["day"] for m in by["daily"] if m["sender"] == "morning"]
+    if "2026-12-10" not in mornings:
+        errors += fail(f"the daily subscriber had no morning digest the day after the switch "
+                       f"(mornings: {mornings})")
+    manual = [m["day"] for m in by["daily"] if f"manual-{manual_day}" in m["roles"]]
+    if manual != ["2026-12-23"]:
+        errors += fail(f"a role redrawn onto last night's board with a later first_seen went out "
+                       f"on {manual}; it waits for the next night's board (2026-12-23's morning)")
+    last = w.store["sub:" + tok[0]].get("last_sent")
+    if last != "2026-12-25":
+        errors += fail(f"the daily subscriber's last_sent is {last!r}: it records the night of "
+                       f"the board sent (2026-12-25), not the day it was sent")
+    if not any(m["sender"] == "nightly" and switch(dt.date.fromisoformat(m["day"]), 18) != "1"
+               for m in by["daily"]):
+        errors += fail("the nightly never sent on its own turn: the run is not measuring the move")
     return errors
 
 
@@ -93635,6 +94236,9 @@ def main() -> int:
     errors += check_a_proposal_is_about_the_company_it_was_asked_about()
     errors += check_federal_is_out_and_a_city_is_not_federal()
     errors += check_one_subscriber_never_silences_the_rest()
+    errors += check_the_digest_switch_has_one_sender()
+    errors += check_a_digest_day_is_claimed_once()
+    errors += check_each_role_is_mailed_once_across_the_morning_move()
     errors += check_an_alert_signup_keeps_its_promises()
     errors += check_saved_roles_follow_the_sign_in()
     errors += check_saved_roles_reach_only_the_hunter_origin()

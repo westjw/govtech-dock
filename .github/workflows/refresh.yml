@@ -13,6 +13,9 @@ on:
     # digest between about 05:30 and 10:30 ET. 05:23 UTC is after midnight ET
     # in both summer and winter, so even an on-time start never stamps
     # yesterday's date onto today's snapshot.
+    # The delays did not stay that short (12-05 to 12-10: 14:32 to 21:03 UTC),
+    # so the digests now have a morning job of their own, digest.yml, which
+    # takes over from the send step below on the MORNING_DIGESTS switch.
     - cron: "23 5 * * *"
   workflow_dispatch: {}
 
@@ -386,18 +389,47 @@ jobs:
       # prints that alerts are not configured and exits 0: a job board whose
       # daily refresh fails because nobody set up email would be a worse
       # trade than one that quietly sends no email.
+      #
+      # THE MORNING TAKES THIS OVER ON ONE SWITCH (owner, 2026-12-11: "Send
+      # them in the morning"). digest.yml sends at 06:30 Eastern from the
+      # board this run commits. Until the repository variable MORNING_DIGESTS
+      # is "1" this step sends, as it always has, and the morning job does a
+      # dry run; once it is "1", this step does the dry run and the morning
+      # sends. send_digests.py decides from that one value for both, so no
+      # value can make both send or neither, and each claims the day with the
+      # tag digests/<Eastern date> before the first mail, so a switch flipped
+      # between this evening and tomorrow morning cannot send twice in a day.
+      # And once the morning sends, this step from noon on STANDS IN for a
+      # weekday no morning run claimed, sending only what that morning would
+      # have (the roles through last night), so a switch flipped at noon or a
+      # morning that never ran costs nobody their digest.
       - name: Send alert digests
+        id: digests
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_KV_NAMESPACE_ID: ${{ secrets.CF_KV_NAMESPACE_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           RESEND_KEY: ${{ secrets.RESEND_KEY }}
+          MORNING_DIGESTS: ${{ vars.MORNING_DIGESTS }}
         run: |
+          git config user.name "govtech-dock-bot"
+          git config user.email "actions@users.noreply.github.com"
           if [ -n "$CF_API_TOKEN" ] && [ -n "$RESEND_KEY" ]; then
-            python scripts/send_digests.py --send
+            python scripts/send_digests.py --send --sender nightly
           else
-            python scripts/send_digests.py
+            python scripts/send_digests.py --sender nightly
           fi
+
+      - name: Say if the nightly stood in for the morning
+        # MORNING_DIGESTS is "1" and no morning run had claimed today's
+        # digests by this evening, so the step above sent them. The mail went
+        # out; this fails the run so the owner hears that digest.yml did not
+        # run on a weekday (the Worker's token, or GitHub dropping the
+        # fallback schedule). Nothing after it depends on it.
+        if: ${{ always() && steps.digests.outputs.stood_in == '1' }}
+        run: |
+          echo "::error::No morning run sent today's alert digests, so the nightly did. Check digest.yml's runs and the Worker sledjobs-digest-clock (deploy/digest-cron/README.md)."
+          exit 1
 
       # ---------------------------------------- the board this run built
       - name: Self-test the board this run built

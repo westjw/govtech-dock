@@ -32,11 +32,35 @@ Three rules that keep this from becoming a spam cannon:
      fails the step AFTER everybody has been served. There is nowhere safe to
      write it down - CI is ephemeral, and no address or token may enter a
      tracked file - so saying it plainly is the honest limit.
+  5. ONE DIGEST A DAY, AND ONE SENDER (owner, 2026-12-11: the alerts promise
+     "every weekday morning" and arrived in the afternoon or evening, because
+     GitHub starts the nightly hours late; "Send them in the morning").
+     Two scheduled jobs can send: the nightly (refresh.yml, at the end of its
+     run, as since 2026-09-01) and the morning (digest.yml, at 06:30 Eastern,
+     woken by deploy/digest-cron). `--sender` names which one is asking, and
+     the repository variable MORNING_DIGESTS decides whose turn it is: "1"
+     and the morning sends, anything else (unset included) and the nightly
+     does. Both ask the same question of the same value (whose_turn), so no
+     value of it makes both senders or neither. A sender sends only after
+     CLAIMING THE DAY: it creates the tag digests/<Eastern date> on GitHub,
+     and git refuses to create a tag that exists, so of two runs that overlap
+     (the morning trigger and its fallback schedule, a retried dispatch, a
+     switch flipped between the evening and the next morning) one claims and
+     the other sends nothing (claim_day).
+  6. NOT ZERO EITHER. Once the morning sends, the nightly STANDS IN for a
+     weekday the morning never claimed (its trigger broken and its fallback
+     not run, or the switch flipped at noon, after a dry morning and before
+     the evening's send): from noon New York time it claims the day itself
+     and sends exactly what that morning would have sent, the roles through
+     LAST night, so the next morning sends tonight's and nothing is mailed
+     twice (role_of). Without it, a Wednesday on which neither ran cost a
+     weekly subscriber a week. A stand-in that sent says so on the run.
 
 No address is ever printed in full: this runs in CI and CI logs are forever.
 
   python scripts/send_digests.py            # dry run, prints a plan
   python scripts/send_digests.py --send     # actually mails
+  python scripts/send_digests.py --send --sender morning   # what digest.yml runs
 """
 from __future__ import annotations
 
@@ -45,8 +69,11 @@ import datetime as dt
 import json
 import os
 import pathlib
+import re
+import subprocess
 import sys
 import time
+import uuid
 
 import requests
 
@@ -57,6 +84,157 @@ import digest  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CF = "https://api.cloudflare.com/client/v4"
 FROM = brand.FROM
+
+# The repository variable that moves sending from the nightly to the morning,
+# handed to both workflows' send steps as an environment variable.
+SWITCH = "MORNING_DIGESTS"
+SENDERS = ("nightly", "morning")
+# refs/tags/digests/2026-12-15: the day's claim (claim_day)
+CLAIM_PREFIX = "digests/"
+
+
+def morning_is_live(value: "str | None") -> bool:
+    """Whether MORNING_DIGESTS says the morning job sends. Exactly "1"
+    (spaces around it forgiven); "true", "yes", "0" and unset all leave the
+    nightly sending, as it did before the switch existed."""
+    return (value or "").strip() == "1"
+
+
+def whose_turn(sender: str, value: "str | None") -> bool:
+    """Whether `sender` ("nightly" or "morning") is the one that sends.
+
+    ONE FUNCTION FOR BOTH, ON PURPOSE. Two tests written separately (one in
+    each workflow, say `== '1'` in one and `!= ''` in the other) can both pass
+    for some value and both fail for another, which is two digests or none.
+    Asked of one value by one function, exactly one sender is true for every
+    value, and selftest drives it through the values a person might type."""
+    if sender not in SENDERS:
+        raise ValueError(f"unknown sender {sender!r}")
+    return morning_is_live(value) == (sender == "morning")
+
+
+# From this hour in New York a morning that has not claimed the day has
+# failed, and the nightly stands in for it (role_of). Before it, an on-time
+# nightly (GitHub does start it on time some nights, at 00:23) leaves the day
+# to the 06:30 run.
+STAND_IN_FROM_HOUR = 12
+
+
+def role_of(sender: str, value: "str | None", hour: int) -> str:
+    """What a scheduled run does: "send" on its turn; "stand-in" for the
+    nightly from noon when the morning has the turn (it sends only if it can
+    claim the day, which the morning has done by then on any morning it ran);
+    "dry" otherwise - the plan, no claim, no mail."""
+    if whose_turn(sender, value):
+        return "send"
+    if sender == "nightly" and hour >= STAND_IN_FROM_HOUR:
+        return "stand-in"
+    return "dry"
+
+
+def eastern_now() -> dt.datetime:
+    """Now in New York, whatever the machine's clock says: its date is the day
+    a subscriber reads the digest on, so the day the cadence and the claim are
+    about. Both workflows set TZ=America/New_York as well."""
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.datetime.now(ZoneInfo("America/New_York"))
+    except Exception:                                          # noqa: BLE001
+        return dt.datetime.now()
+
+
+def _git(args: list, cwd, timeout: int = 60) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=str(cwd), capture_output=True,
+                          text=True, timeout=timeout)
+
+
+def _said(r: subprocess.CompletedProcess) -> str:
+    """git's last line, with any credentials in an address taken out: the
+    Actions log is public."""
+    tail = (r.stderr or r.stdout or "").strip().splitlines()[-1:] or [""]
+    return re.sub(r"//[^/@\s]+@", "//", tail[0])[:200]
+
+
+def remote_tag(name: str, cwd=ROOT, remote: str = "origin") -> "tuple[bool, str]":
+    """(could we ask, the object id the remote holds for refs/tags/<name>, or ""
+    when it holds none)."""
+    ref = f"refs/tags/{name}"
+    try:
+        r = _git(["ls-remote", remote, ref], cwd)
+    except (OSError, subprocess.SubprocessError):
+        return False, ""
+    if r.returncode != 0:
+        return False, ""
+    for line in r.stdout.splitlines():
+        oid, _, got = line.partition("\t")
+        if got.strip() == ref:              # not the peeled "^{}" line
+            return True, oid.strip()
+    return True, ""
+
+
+def claim_day(day: str, note: str, cwd=ROOT, remote: str = "origin") -> "tuple[bool | None, str]":
+    """Claim `day`'s digests for this run: (True, why) only for the one run
+    whose tag the remote holds; (False, why) when another run claimed it;
+    (None, why) when we could not tell, and then nobody may send on our say.
+
+    A GIT TAG IS THE LOCK BECAUSE CREATING A REF IS A COMPARE-AND-SET. The
+    push asks GitHub to create refs/tags/digests/<day> where none exists; if
+    one does, git refuses without --force (never given here), and GitHub's
+    ref update is atomic, so of two runs racing only one push lands. The tag
+    is ANNOTATED with this run's id and a random nonce, so two runs at the
+    same commit make two different objects: a lightweight tag at one commit
+    would push as "up to date" for both, and both would send. After the push
+    the remote is read back, and only the run that finds its own object there
+    has claimed.
+
+    WHY NOT KV OR A FILE ON MAIN. Cloudflare KV has no compare-and-set and is
+    eventually consistent for up to a minute, so two runs can both read
+    "unsent" and both write "sent". A file committed to main must join the
+    govtech-dock-data concurrency group (check_data_writers_are_serialised),
+    where a digest would queue for hours behind a running refresh and be
+    CANCELLED as a pending run by the next data job that queues; it would
+    also start a Pages build every weekday. A tag is in git and public like
+    such a file, commits nothing to main, and builds nothing.
+
+    THE CLAIM COMES BEFORE THE FIRST MAIL, so a run that dies half-way leaves
+    the day claimed and nobody finishes it: the subscribers it never reached
+    keep their last_sent, and their roles ride into the next digest (rule 3).
+    Never two is the side to fail on; a day late is not a day lost."""
+    name = CLAIM_PREFIX + day
+    asked, held = remote_tag(name, cwd, remote)
+    if not asked:
+        return None, f"could not ask {remote} whether {day} is claimed"
+    if held:
+        return False, f"tag {name} already exists ({held[:12]})"
+    msg = f"Alert digests for {day}: {note}\n\nnonce {uuid.uuid4().hex}"
+    try:
+        # unsigned whatever the machine's git says: a signing prompt would hang
+        made = _git(["-c", "tag.gpgSign=false", "tag", "-a", "-f", "-m", msg, name, "HEAD"], cwd)
+        if made.returncode != 0:
+            return None, f"could not make tag {name} (is a git identity set?): {_said(made)}"
+        mine = _git(["rev-parse", f"refs/tags/{name}"], cwd).stdout.strip()
+        # NEVER --force: a tag that exists is refused, and that refusal IS the lock
+        pushed = _git(["push", "--porcelain", remote, f"refs/tags/{name}:refs/tags/{name}"],
+                      cwd, timeout=120)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return None, f"git failed: {type(exc).__name__}"
+    asked, held = remote_tag(name, cwd, remote)
+    if not asked:
+        return None, (f"pushed tag {name} (git exit {pushed.returncode}) and could not "
+                      f"read it back, so nobody can say this run holds the day")
+    if mine and held == mine:
+        return True, f"claimed with tag {name} ({mine[:12]})"
+    if held:
+        return False, f"another run claimed {day} first ({held[:12]})"
+    return None, f"the tag did not reach {remote}: {_said(pushed)}"
+
+
+def _tell_the_workflow(key: str, value: str) -> None:
+    """A step output (`steps.<id>.outputs.<key>`), when run by Actions."""
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a") as f:
+            f.write(f"{key}={value}\n")
 
 
 def label(key: str) -> str:
@@ -205,6 +383,10 @@ def main() -> int:
     ap.add_argument("--send", action="store_true",
                     help="actually send. Without it this is a dry run.")
     ap.add_argument("--today", help="pretend today is this date")
+    ap.add_argument("--sender", choices=list(SENDERS),
+                    help="the scheduled job asking (refresh.yml: nightly, digest.yml: "
+                         "morning). It sends only on its turn (MORNING_DIGESTS) and "
+                         "only after claiming the day; a person's run leaves it off.")
     a = ap.parse_args()
 
     need = ["CF_ACCOUNT_ID", "CF_KV_NAMESPACE_ID", "CF_API_TOKEN"]
@@ -212,19 +394,67 @@ def main() -> int:
     if missing:
         print(f"alerts not configured (missing {', '.join(missing)}) - nothing to do")
         return 0
+    now = eastern_now()
+    today = dt.date.fromisoformat(a.today) if a.today else now.date()
+    role = "send" if a.send else "dry"
+    if a.send and a.sender:
+        role = role_of(a.sender, os.environ.get(SWITCH), now.hour)
+        if role == "dry":
+            other = ("the morning job (digest.yml)" if a.sender == "nightly"
+                     else "the nightly (refresh.yml)")
+            print(f"{a.sender}: not this job's turn to send ({SWITCH} is "
+                  f"{os.environ.get(SWITCH)!r}); {other} sends. A dry run instead.", flush=True)
+        elif role == "stand-in":
+            print(f"nightly: the morning job sends ({SWITCH} is {os.environ.get(SWITCH)!r}); "
+                  f"this run sends only if no morning run claimed {today}.", flush=True)
+    if a.sender and role != "dry" and \
+            not any(digest.cadence_runs_today(c, today) for c in digest.CADENCE_DAYS):
+        # nothing can go out (no cadence runs at a weekend), so nothing is claimed
+        print(f"no digest goes out on a {today.strftime('%A')}. A dry run instead.", flush=True)
+        role = "dry"
+    send = role != "dry"
     resend = os.environ.get("RESEND_KEY")
-    if a.send and not resend:
+    if send and not resend:
         print("RESEND_KEY missing; refusing to run a send")
         return 1
 
     kv = KV(os.environ["CF_ACCOUNT_ID"], os.environ["CF_KV_NAMESPACE_ID"],
             os.environ["CF_API_TOKEN"])
     board = json.loads((ROOT / "data" / "board.json").read_text())
-    today = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
+    # the night this board was crawled: the window's last night, and what
+    # last_sent records (digest.board_through)
+    through = digest.board_through(board)
+    if role == "stand-in":
+        # WHAT THIS MORNING WOULD HAVE SENT, AND NO MORE: the roles through last
+        # night. Tonight's go out tomorrow morning, as they would have.
+        through = min(through or today, today - dt.timedelta(days=1))
 
     tokens = kv.keys("sub:")
-    print(f"{len(tokens)} subscriptions, {today} ({today.strftime('%A')})"
-          + ("" if a.send else "  [DRY RUN - no mail will be sent]"), flush=True)
+    print(f"{len(tokens)} subscriptions, {today} ({today.strftime('%A')}), "
+          f"roles through {through or 'the newest on the board'}"
+          + ("" if send else "  [DRY RUN - no mail will be sent]"), flush=True)
+    if send and a.sender:
+        claimed, why = claim_day(
+            today.isoformat(),
+            f"{a.sender} run {os.environ.get('GITHUB_RUN_ID', 'outside Actions')}"
+            f" (attempt {os.environ.get('GITHUB_RUN_ATTEMPT', '1')}), roles through {through}"
+            + (", standing in for the morning" if role == "stand-in" else ""))
+        if claimed is None:
+            print(f"COULD NOT CLAIM {today}: {why}. Nothing was sent; the roles wait for "
+                  f"the next digest.", file=sys.stderr)
+            return 1
+        if not claimed:
+            print(f"{today}'s digests are another run's ({why}). Nothing sent by this one."
+                  + (" The morning sent them, as it should." if role == "stand-in" else ""))
+            return 0
+        print(f"{today}: {why}", flush=True)
+        _tell_the_workflow("claimed", "1")
+        if role == "stand-in":
+            # LOUD: the morning's trigger and its fallback both missed a weekday
+            print(f"::warning::No morning run claimed {today}'s alert digests, so the nightly "
+                  f"is sending them (roles through {through}). Check digest.yml's runs and the "
+                  f"Worker sledjobs-digest-clock (deploy/digest-cron/README.md).", flush=True)
+            _tell_the_workflow("stood_in", "1")
 
     sent = skipped = failed = 0
     unreadable = 0
@@ -252,18 +482,22 @@ def main() -> int:
         s = dict(sub.get("prefs") or {})
         s["last_sent"] = sub.get("last_sent")
         s["token"] = key[4:]
-        d = digest.build(board, s, today)
+        d = digest.build(board, s, today, through=through)
         if not d["send"]:
             print(f"  {who}: {d['why']}", flush=True)
             skipped += 1
             continue
         subject, text, html = digest.render(d, s, board)
         print(f"  {who}: {subject}", flush=True)
-        if not a.send:
+        if not send:
             continue
         if send_mail(resend, sub["email"], subject, text, html, unsubscribe=key[4:]):
             sent += 1
-            sub["last_sent"] = today.isoformat()
+            # THE BOARD'S NIGHT, not the day it was sent: the next digest starts
+            # the night after the last one this mail carried (board_through).
+            # The nightly sends the board it built that evening, so the two
+            # are the same date there, as they always were.
+            sub["last_sent"] = (through or today).isoformat()
             # ONLY AFTER THE MAIL ACTUALLY LEFT - and the count above is
             # incremented BEFORE this, because it counts mail that left, which
             # is now true whatever the write does next.
@@ -274,7 +508,7 @@ def main() -> int:
 
     print(f"\n{sent} sent, {skipped} skipped, {failed} failed"
           + (f", {unreadable} unreadable" if unreadable else "")
-          + ("" if a.send else "  (dry run)"))
+          + ("" if send else "  (dry run)"))
     if at_risk:
         # NAMED, LOUD, AND THE RUN FAILS - after everybody has been served.
         # These people have the email; we could not record that they do, so

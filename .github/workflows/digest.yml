@@ -1,0 +1,108 @@
+name: morning-digests
+
+# ALERT DIGESTS ON WEEKDAY MORNINGS, EASTERN TIME (owner, 2026-12-11: the
+# alerts promise "every weekday morning" and arrived in the afternoon or
+# evening; "Send them in the morning").
+#
+# The nightly (refresh.yml) sent them at the end of its run, and GitHub starts
+# that run hours late: its runs of 12-05 to 12-10 started between 14:32 and
+# 21:03 UTC, and the 12-10 digest left at 22:21 UTC. This job sends from the
+# board the last COMPLETED nightly committed to main: it checks out main as it
+# is when the job starts, and a crawl still running has committed nothing.
+#
+# WHO STARTS IT. The Cloudflare Worker in deploy/digest-cron asks GitHub to
+# run it (workflow_dispatch) at 06:30 New York time on weekdays, because a
+# Cron Trigger starts on the minute and GitHub's schedule does not. The
+# schedule below is the FALLBACK for a morning the Worker did not ask (its
+# token expired, Cloudflare down): later, and as late as GitHub makes it, and
+# when it is the one that sends, its last step fails the run so the owner is
+# mailed. A person may run it by hand from the Actions tab; that is safe for
+# the reason below.
+#
+# IT SENDS ONLY WHEN IT IS ITS TURN, AND ONCE A DAY. The repository variable
+# MORNING_DIGESTS decides who sends: "1" and this job does, anything else (or
+# unset) and the nightly does, and this job does a dry run (the plan, no
+# mail). Both read it through the same function (send_digests.whose_turn), so
+# no value makes both send or neither. Before the first mail it claims the
+# day by creating the tag digests/<Eastern date> (send_digests.claim_day); git
+# will not create a tag that exists, so of two overlapping runs one sends and
+# the other says the day is taken. Each subscriber's last_sent is the night
+# of the board they were sent, so a board is never sent to anybody twice.
+# A weekday this job has not claimed by noon, the nightly stands in for, with
+# what this job would have sent (send_digests.role_of), and says so loudly.
+#
+# Every secret is optional, as in refresh.yml: with none set the step says
+# alerts are not configured and exits 0.
+on:
+  workflow_dispatch: {}
+  schedule:
+    # The fallback. 12:17 UTC is 07:17 EST / 08:17 EDT, after the Worker's
+    # 06:30, off the top of the hour (GitHub's busiest), Monday to Friday.
+    - cron: "17 12 * * 1-5"
+
+permissions:
+  # to push the day's claim tag; it commits nothing to any branch
+  contents: write
+
+concurrency:
+  # ONE DIGEST RUN AT A TIME, its own group and not govtech-dock-data: in that
+  # group a digest would wait hours behind a running refresh, and a pending
+  # run there is cancelled by the next data job that queues. A second run
+  # here waits for the first, then finds the day claimed.
+  group: alert-digests
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: America/New_York
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # main as it is NOW, not as it was when this run was queued: a run
+          # that waited behind another should send the newest board
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Refuse a board the site refused
+        # The Pages build runs the same sanity gate and keeps the old site up
+        # when it fails; the nightly never reached its digest step after one.
+        # A digest from a collapsed board would link roles the site does not
+        # show. Fails before anything is claimed, so a fixed board can still
+        # be sent the same morning by running this by hand.
+        run: python scripts/build_site.py --check-only
+
+      - name: Send alert digests
+        id: send
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_KV_NAMESPACE_ID: ${{ secrets.CF_KV_NAMESPACE_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          RESEND_KEY: ${{ secrets.RESEND_KEY }}
+          MORNING_DIGESTS: ${{ vars.MORNING_DIGESTS }}
+        run: |
+          git config user.name "govtech-dock-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if [ -n "$CF_API_TOKEN" ] && [ -n "$RESEND_KEY" ]; then
+            python scripts/send_digests.py --send --sender morning
+          else
+            python scripts/send_digests.py --sender morning
+          fi
+
+      - name: Say if the morning trigger did not start this
+        # The fallback schedule sent the day's digests, so the Worker did not
+        # ask at 06:30 (or GitHub started its run after this one). The mail
+        # went out; this fails the run so the owner hears that the clock is
+        # broken before the mornings drift back to the afternoon.
+        if: ${{ always() && steps.send.outputs.claimed == '1' && github.event_name == 'schedule' }}
+        run: |
+          echo "::error::Today's digests were sent by the fallback schedule at $(date '+%H:%M') Eastern, not by the 06:30 trigger. Check the Worker sledjobs-digest-clock (deploy/digest-cron/README.md): its GitHub token may have expired."
+          exit 1
