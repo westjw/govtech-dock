@@ -548,5 +548,22 @@
     "evidence": [
       "data/scope_profiles.json"
     ]
+  },
+  {
+    "id": "co-role-rule-matcher-frozen",
+    "area": "companies",
+    "topic": "process",
+    "kind": "pile",
+    "count": 30,
+    "subject": "The hand-written role rule still misreads about 30 known lines; it is frozen as the fallback",
+    "says": "The role rule files a role under a company's extra group only when the job ad names that group's buyer. Its hand-written matcher (scripts/placements.py) went through eight blind-reviewed rounds and is now frozen. It still misreads the 21 lines in selftest's known_misses, plus lines the last review found: staffing vendors recruiting candidates 'for their' roles; 'We welcome candidates who have sold to transit agencies'; pro bono and poll-worker perks with no own-voice marker; a second agency partnership in one clause; staff setting up volunteer days for customers in the product. The approved nightly buyer read (a model reads each whole ad, quote-checked) replaces it wherever an ad is read; the matcher stays for roles with no read.",
+    "next": "Nothing until the buyer read is switched on with the regroup. Then use the desk's model-vs-matcher disagreement list: if a pattern of disagreements shows up among roles the model cannot read, fix that one pattern in the matcher with a labelled line in check_a_job_ads_boilerplate_names_no_buyer.",
+    "filed_by": "agent:session-2026-12-15",
+    "filed_on": "2026-12-15",
+    "status": "open",
+    "evidence": [
+      "scripts/placements.py",
+      "scripts/selftest.py"
+    ]
   }
 ]
