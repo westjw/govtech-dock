@@ -543,6 +543,36 @@ export function unlisted(res, request) {
   return out;
 }
 
+/* VISITOR COUNTS, Cloudflare Web Analytics (owner, 2026-12-11: "Cloudflare
+ * Web Analytics (free, no cookies)"). Off until the owner sets the site's
+ * beacon token as CF_BEACON_TOKEN (Pages → Settings → Variables): with it
+ * unset, or not the 32 hex characters Cloudflare issues, nothing is added
+ * and every page is byte for byte what it was. With it set, the beacon goes
+ * at the end of the body of a 200 HTML page read with GET - and only where
+ * that page's OWN policy names the beacon's host (scripts/csp.py COUNTED:
+ * the board, the company, state and conference pages, the front page and
+ * the 404). The alerts, claim, sign-in, admin and beta pages' policies do
+ * not, so they never carry it, and the gate's sign-in card is a 403. The
+ * token is a public site key, not a secret: it is in every counted page.
+ *
+ * WHY A SNIPPET AND NOT CLOUDFLARE'S AUTOMATIC SETUP: the edge does copy the
+ * response's nonce onto a beacon it injects (DEPLOY.md, 2026-10-14), but it
+ * injected one on the signed-in board and none on the signed-out /, /signin
+ * or /alerts (the go-live audit's probes), and it would choose the pages
+ * itself, the alerts page included. Here the policy chooses. Automatic setup
+ * must be off once the token is set, or a page is counted twice. */
+export const BEACON = "https://static.cloudflareinsights.com/beacon.min.js";
+export function counted(res, request, env) {
+  const token = String((env && env.CF_BEACON_TOKEN) || "").trim();
+  if (!/^[0-9a-f]{32}$/i.test(token) || request.method !== "GET" || res.status !== 200
+      || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+  const script = (res.headers.get("content-security-policy") || "").split(";")
+    .map((d) => d.trim().split(/\s+/)).find((d) => d[0].toLowerCase() === "script-src") || [];
+  if (!script.includes(new URL(BEACON).origin)) return res;
+  const tag = `<script defer src="${BEACON}" data-cf-beacon='{"token": "${token}"}'></script>`;
+  return new HTMLRewriter().on("body", { element(el) { el.append(tag, { html: true }); } }).transform(res);
+}
+
 /* THE OUTERMOST LAYER. Everything above is the chain; this is what the browser
  * gets. For ONE request it says what the chain cannot say for itself: a GET of
  * /api/saved is the Job Hunter page's to read (functions/_cors.js). The
@@ -565,7 +595,7 @@ export async function onRequest(context) {
   // the old name first: nothing is served there, so nothing below runs
   const moved = movedHost(request);
   if (moved) return moved;
-  if (!readsSaved(request)) return unlisted(await serve(context), request);
+  if (!readsSaved(request)) return unlisted(counted(await serve(context), request, context.env), request);
   try {
     return unlisted(withCors(await serve(context), request), request);
   } catch (e) {

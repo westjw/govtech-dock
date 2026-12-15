@@ -16670,11 +16670,21 @@ def check_every_page_carries_a_policy_built_from_itself() -> int:
         if d.get("default-src") != ["'none'"]:
             errors += fail(f"{k}: default-src is {d.get('default-src')}, not 'none'")
         ss = d.get("script-src") or []
+        # VISITOR COUNTS (owner, 2026-12-11): Cloudflare's beacon may load,
+        # and report, on the pages a visitor reads (csp.COUNTED) and nowhere
+        # that takes an address or holds a person's own data
+        counts = k in csp.COUNTED
+        if counts != (k in ("app", "company", "static", "landing", "none", "holding")):
+            errors += fail(f"{k}: csp.COUNTED moved; the alerts, claim, sign-in, admin and beta pages "
+                           f"are never counted, and every page a visitor reads is")
         extra = [x for x in ss if not (x == "'nonce-{{NONCE}}'" or x == "{{ORIGIN}}/cdn-cgi/challenge-platform/"
-                                       or re.fullmatch(r"'sha256-[A-Za-z0-9+/]{43}='", x))]
-        if extra or "'nonce-{{NONCE}}'" not in ss:
+                                       or re.fullmatch(r"'sha256-[A-Za-z0-9+/]{43}='", x)
+                                       or (counts and x == "https://static.cloudflareinsights.com"))]
+        if extra or "'nonce-{{NONCE}}'" not in ss \
+                or counts != ("https://static.cloudflareinsights.com" in ss):
             errors += fail(f"{k}: script-src allows {extra or 'no nonce'}; only the nonce, "
-                           f"the challenge path and this kind's hashes may run")
+                           f"the challenge path, this kind's hashes and (on a counted page only) "
+                           f"Cloudflare's beacon may run: {ss}")
         for name in ("script-src-attr", "base-uri", "object-src"):
             if d.get(name) != ["'none'"]:
                 errors += fail(f"{k}: {name} is {d.get(name)}, not 'none'")
@@ -16698,7 +16708,7 @@ def check_every_page_carries_a_policy_built_from_itself() -> int:
         # hunter.<the brand's domain> for the Job Hunter panel from 2026-10-25;
         # since 2026-11-23 (design C) the panel asks this site's own
         # /api/jh/board-role and nothing on any page talks to Job Hunter
-        want_connect = ["'self'"]
+        want_connect = ["'self'"] + (["https://cloudflareinsights.com"] if counts else [])
         if d.get("img-src") != ["'self'"] or d.get("connect-src") != want_connect:
             errors += fail(f"{k}: img-src/connect-src widened: {d.get('img-src')} / {d.get('connect-src')}")
 
@@ -16846,6 +16856,27 @@ def check_every_page_carries_a_policy_built_from_itself() -> int:
         errors += fail(f"an SVG is served without its sandbox policy: {sv}")
     if "frame-ancestors 'none'" not in (C.get("holding_alerts") or {}).get("enforce", ""):
         errors += fail("the holding page for /alerts dropped frame-ancestors")
+    # THE BEACON GOES WHERE THE PAGE'S OWN POLICY ALLOWS IT, and only with a
+    # token (functions/_middleware.js counted): once, on a 200 read with GET,
+    # never on the alerts, claim, sign-in, admin or beta pages, the gate's
+    # card or a 404, and nowhere while CF_BEACON_TOKEN is unset or malformed
+    cn = C.get("counted") or {}
+    if not cn:
+        errors += fail("gate_harness asked no beacon case")
+    for k in ("board", "role", "company", "state", "conference", "front", "spaced"):
+        c = cn.get(k) or {}
+        if c.get("status") != 200 or c.get("beacons") != 1 or (k != "spaced" and not c.get("token")):
+            errors += fail(f"a page a visitor reads ({k}) does not carry Cloudflare's beacon once with its token: {c}")
+    for k in ("board", "company"):
+        if not (cn.get(k) or {}).get("at_end"):
+            errors += fail(f"the beacon is not the last thing in the body of a page ({k})")
+    for k in ("alerts", "alerts_token", "claim", "signin", "admin", "beta", "card", "missing", "head",
+              "unset", "short", "quoted"):
+        if (cn.get(k) or {}).get("beacons", 1) != 0:
+            errors += fail(f"Cloudflare's beacon was added where it must not be ({k}): {cn.get(k)}")
+    mw = (ROOT / "functions" / "_middleware.js").read_text()
+    if 'export const BEACON = "https://static.cloudflareinsights.com/beacon.min.js";' not in mw:
+        errors += fail("the middleware's beacon is not served from the host the policy names (csp.BEACON_SCRIPT)")
     if (C.get("plain") or {}).get("report") or (C.get("plain") or {}).get("enforce"):
         errors += fail("a text/plain response was given a page policy")
     ea = (C.get("enforce_alerts") or {}).get("enforce", "")

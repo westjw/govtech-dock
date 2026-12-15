@@ -413,6 +413,44 @@ if (process.env.CSP_MANIFEST) {
   }
   csp._reset();
   serve = () => new Response(real, { status: 200 });
+  /* VISITOR COUNTS (counted()): with a beacon token, which pages get the
+   * beacon. A rewriter that does what the real one does for a body append. */
+  globalThis.HTMLRewriter = class {
+    constructor() { this.h = []; }
+    on(sel, h) { if (sel === "body") this.h.push(h); return this; }
+    transform(r) {
+      const hs = this.h;
+      return new Response(new ReadableStream({ async start(c) {
+        let t = await r.text(), add = "";
+        for (const h of hs) h.element({ append: (x) => { add += x; } });
+        c.enqueue(new TextEncoder().encode(t.includes("</body>") ? t.replace("</body>", add + "</body>") : t + add));
+        c.close();
+      } }), r);
+    }
+  };
+  const TOKEN = "0123456789abcdef0123456789abcdef";
+  const counted = async (path, { signed = true, token = TOKEN, method = "GET", status = 200 } = {}) => {
+    const headers = new Headers();
+    if (signed) headers.set("Cookie", `CF_Authorization=${mint({})}`);
+    const req = new Request(`https://sledjobs.com${path}`, { headers, method });
+    const res = await onRequest({ request: req, env: { ...env, CF_BEACON_TOKEN: token },
+      next: async () => new Response("<!doctype html><body><p>page</p></body>", { status,
+        headers: { "content-type": "text/html; charset=utf-8" } }) });
+    const body = method === "HEAD" ? "" : await res.text();
+    return { status: res.status, beacons: body.split("static.cloudflareinsights.com/beacon.min.js").length - 1,
+             token: body.includes(`"token": "${token}"`), at_end: /<\/script><\/body>/.test(body) };
+  };
+  C.counted = {
+    board: await counted("/"), role: await counted("/?role=acme::ae"), company: await counted("/c/verkada"),
+    state: await counted("/s/tx"), conference: await counted("/e/gfoa-2026"), front: await counted("/", { signed: false }),
+    alerts: await counted("/alerts"), alerts_token: await counted("/alerts?t=" + "t".repeat(43), { signed: false }),
+    claim: await counted("/claim?co=acme"), signin: await counted("/signin", { signed: false }),
+    admin: await counted("/admin/"), beta: await counted("/beta/"),
+    card: await counted("/claim?co=acme", { signed: false }), missing: await counted("/nope", { status: 404 }),
+    head: await counted("/", { method: "HEAD" }),
+    unset: await counted("/", { token: "" }), short: await counted("/", { token: TOKEN.slice(1) }),
+    quoted: await counted("/", { token: `${TOKEN.slice(2)}'"` }), spaced: await counted("/", { token: ` ${TOKEN} ` }),
+  };
   out.csp = C;
   delete globalThis.HTMLRewriter;
 }

@@ -8400,6 +8400,15 @@ fires.
     page was enforced from the start. selftest refuses `GATED = false`
     while it only reports. Cloudflare's Web Analytics beacon runs on the
     nonce the edge copies onto it, not on a host entry.
+  - **Since 2026-12-14 the reading kinds name the beacon** (`csp.COUNTED`:
+    app, company, static, landing, none, holding): script-src
+    `https://static.cloudflareinsights.com`, connect-src
+    `https://cloudflareinsights.com`. Never alerts, claim, signin, admin or
+    beta, so the alerts page's "no tracking" holds. The beacon itself is
+    added by `counted()` in `functions/_middleware.js`, only with the
+    owner's `CF_BEACON_TOKEN` set and only where the page's own policy
+    names the host; unset, nothing changes. Automatic setup must be off
+    then, or a page counts twice.
   - **It never costs a page.** A missing, garbled or unreadable manifest
     sends the page untouched, keeping only the frame headers. Frame headers
     are on the token pages and, since this change, on `/admin` too, which
