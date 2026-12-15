@@ -16148,8 +16148,12 @@ def check_group_placer_spends_only_what_it_may() -> int:
                 errors += fail(f"a stopped run left the companies it never read off its results or sheet: "
                                f"{[(r['id'], r['v']['status']) for r in res['companies']]}")
             pg.run_pass(w.cos, scope, w.doc, out=out, mode="sheet", say=lambda s_: None)
-            if "STOPPED" in said and not json.loads((out / "results.json").read_text())["stopped"]:
+            res = json.loads((out / "results.json").read_text())
+            if "STOPPED" in said and not res["stopped"]:
                 errors += fail("--sheet-only forgot that the run it rebuilt from had stopped")
+            if [r["unread"] for r in res["companies"] if r["id"] in unread and "stopped" not in r["unread"]]:
+                errors += fail(f"--sheet-only lost why the companies it never read were not read: "
+                               f"{[r.get('unread') for r in res['companies'] if r['id'] in unread]}")
             rc, said = run(out, mode="run", max_usd=cap)
             if len(calls) != 4:
                 errors += fail(f"a second run into the same --out forgot what the first spent "
