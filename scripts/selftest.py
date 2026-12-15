@@ -44453,6 +44453,74 @@ def check_every_posting_is_filed_under_a_live_category() -> int:
     return errors
 
 
+def check_the_workbook_category_dropdowns_read_a_hidden_list() -> int:
+    """export_xlsx's Category dropdown on every sector tab reads a hidden list
+    sheet, never a literal list.
+
+    A literal list ('"Fire,Police,..."') is refused by Excel past 255
+    characters: Parks & Rec's ran to 355, four of its names carry a comma
+    that split each into two choices, and the dropdown stopped at row 500
+    while General Gov has 620 companies (2026-12-15). The workbook is written
+    from the real companies.json and schema.json into a scratch folder and
+    read back: every tab's one list validation must name a range on the
+    hidden LISTS sheet holding exactly its categories in schema order, cover
+    the Category column past its last row, and keep each string under
+    Excel's limits (formula 255, error message 225, its title 32)."""
+    import export_xlsx
+    import openpyxl
+    from openpyxl.utils.cell import range_boundaries
+    errors = 0
+    schema = json.loads((DATA / "schema.json").read_text())
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    keep = (export_xlsx.ROOT, export_xlsx.OUT)
+    try:
+        export_xlsx.ROOT, export_xlsx.OUT = tmp, tmp / "exports"
+        with contextlib.redirect_stdout(io.StringIO()):
+            export_xlsx.main()
+        wb = openpyxl.load_workbook(tmp / "exports" / "GovTech_Company_Tracker.xlsx")
+    finally:
+        export_xlsx.ROOT, export_xlsx.OUT = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+    names = [s["name"] for s in schema["sectors"]]
+    if wb.sheetnames != names + [export_xlsx.LISTS]:
+        return fail(f"the workbook's tabs are {wb.sheetnames}; one per sector in schema.json "
+                    f"order, then the list sheet {export_xlsx.LISTS!r}")
+    lists = wb[export_xlsx.LISTS]
+    if lists.sheet_state != "hidden" or wb.active.title != names[0]:
+        errors += fail(f"the list sheet is {lists.sheet_state} and the workbook opens on "
+                       f"{wb.active.title!r}; it is hidden and the first sector tab opens")
+    for sec in schema["sectors"]:
+        ws = wb[sec["name"]]
+        dvs = [dv for dv in ws.data_validations.dataValidation if dv.type == "list"]
+        if len(dvs) != 1:
+            errors += fail(f"the {sec['name']} tab carries {len(dvs)} list dropdowns, not one")
+            continue
+        dv = dvs[0]
+        f = dv.formula1 or ""
+        m = re.fullmatch(r"'?([^'!]+)'?!\$?([A-Z]+)\$?(\d+):\$?([A-Z]+)\$?(\d+)", f)
+        if not m or m.group(1) != export_xlsx.LISTS:
+            errors += fail(f"the {sec['name']} tab's Category dropdown is {f[:80]!r}, not a "
+                           f"range on the hidden {export_xlsx.LISTS!r} sheet: a literal list "
+                           f"breaks past 255 characters and splits a name at its comma")
+            continue
+        c1, r1, c2, r2 = range_boundaries(f.split("!", 1)[1].replace("$", ""))
+        got = [lists.cell(row=r, column=c).value
+               for c in range(c1, c2 + 1) for r in range(r1, r2 + 1)]
+        if got != sec["categories"]:
+            errors += fail(f"the {sec['name']} tab's dropdown offers {got}; schema.json files "
+                           f"{sec['categories']}")
+        cover = [range_boundaries(str(r)) for r in dv.sqref.ranges]
+        if not any(a == 4 == c and b <= 2 and d >= ws.max_row for a, b, c, d in cover):
+            errors += fail(f"the {sec['name']} tab's dropdown covers {dv.sqref}, short of its "
+                           f"Category column's {ws.max_row} rows")
+        for what, s, most in (("formula", f, 255), ("error message", dv.error or "", 225),
+                              ("error title", dv.errorTitle or "", 32)):
+            if len(s) > most:
+                errors += fail(f"the {sec['name']} tab's dropdown {what} runs {len(s)} "
+                               f"characters; Excel refuses one over {most}")
+    return errors
+
+
 # --- quick_rebuild: a redraw is the crawl without the fetch ----------------
 
 # The inputs a board is drawn from. detail/ is copied separately.
@@ -99182,6 +99250,7 @@ def main() -> int:
             errors += fail(f"{c.get('name', '???')}: export_xlsx.row_values "
                            f"crashed: {type(e).__name__}: {e}")
             break
+    errors += check_the_workbook_category_dropdowns_read_a_hidden_list()
 
     import roles as _roles
     for title, expected in FAMILY_CASES:
