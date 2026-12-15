@@ -2039,6 +2039,16 @@ The owner's answers of 2026-12-15 (regroup, Option A), in `scripts/placements.py
   or no role reaches it through an extra (`check_every_group_names_its_buyers`).
   `check_a_role_is_filed_where_its_ad_names_the_buyer` runs an offline crawl and a
   redraw both ways.
+- **Boilerplate names no buyer**: an ad is read clause by clause
+  (`placements.clauses`), and a clause about the job itself - the degree it asks
+  for, its benefits, the office and what is near it, its terms, its schedule
+  ("time permitting"), the EEO statement, a health policy, an invitation ("former
+  teachers welcome"), a volunteering programme (`placements.BOILERPLATE`) - names
+  nobody, whatever words it holds. A buyer word whose bare form has senses no such
+  rule can list is narrowed in `buyer_words` instead (a construction
+  "superintendent", a domain "registrar", the employer's own "finance department").
+  `check_a_job_ads_boilerplate_names_no_buyer` holds both ways: boilerplate that
+  must name no group, and at least as many buyer sentences that must name theirs.
 - **Every reader sees every group** (`placements.filings`, `coFilings`): the
   company story ("Also filed under ..."), the card, the posting search text, the
   jobs/companies/home group lists, Market intel (`totals.sectors` counts each

@@ -237,9 +237,130 @@ def buyer_patterns(schema: dict) -> dict[str, list[re.Pattern]]:
     return out
 
 
+# A JOB AD'S BOILERPLATE NAMES NO BUYER (review, 2026-12-15). The buyer words
+# name a group's buyer where the ad says who the company sells to; the same
+# words turn up in the parts of an ad that are about the job itself - the
+# degree it asks for ("an accredited institution of higher education"), the
+# benefits ("pre-tax public transportation passes"), the office ("close to
+# the airport", "access to tennis courts"), its terms ("a 90-day probation
+# period"), its schedule ("time permitting"), the EEO statement, a health
+# policy, a volunteering programme, an invitation ("former teachers
+# welcome"). The owner's rule files a role under another group "only when the
+# job ad names that buyer", so a CLAUSE of the ad that is any of these names
+# nobody, whatever words it holds. Precision over reach: a role no clause
+# files is still filed under its company's main group. selftest's
+# check_a_job_ads_boilerplate_names_no_buyer holds both lists.
+BOILERPLATE = (
+    ("the degree it asks for",
+     r"\bbachelor|\b(?:master|associate)(?:'s|s'|s) (?:degree|in)\b"
+     r"|\b(?:master|associate|bachelor) of (?:arts|science|applied|business|public|fine)\b"
+     r"|\bmba\b|\bph\.? ?d\b|\bdoctora(?:te|l)\b|\bged\b|\bdiplomas?\b|\bcoursework\b"
+     r"|\b(?:college|university|four-year|4-year|two-year|2-year|graduate|undergraduate"
+     r"|advanced|technical|relevant|related|equivalent) degrees?\b"
+     r"|\bdegrees? (?:in|from|required|preferred|or equivalent)\b"
+     r"|\b(?:from|of|at) (?:an? )?accredited\b|\baccredited (?:college|university|institution|school)"
+     r"|\bgraduat(?:e|es|ed|ing) (?:of|from)\b|\bequivalent combination of\b"),
+    ("its benefits",
+     r"\bpre-?tax\b|\bcommuter (?:benefits?|pass(?:es)?|programs?|checks?|subsid\w*)"
+     r"|\bcommuting (?:costs?|benefits?|allowance|reimburse\w*|stipend)"
+     r"|\b(?:transit|transportation|commute|parking|travel|mileage|gym|fitness|wellness|phone"
+     r"|internet|home office) (?:reimburse\w*|subsid\w*|allowance|stipend|benefits?|pass(?:es)?)\b"
+     r"|\b(?:reimburse\w*|subsidi[sz]ed|allowance|stipend) for (?:public |your )?(?:transportation"
+     r"|transit|parking|commut\w*)|\b401 ?\(?k\)?|\bpaid (?:time off|leave|holidays|parental)"
+     r"|\bpto\b|\bparental leave\b|\b(?:medical|health),? (?:and )?dental\b|\bdental,? (?:and )?vision\b"
+     r"|\b(?:dental|vision) (?:insurance|coverage|plans?|benefits)\b"
+     r"|\b(?:health|life|disability|medical) insurance\b|\b(?:medical|health) (?:coverage|benefits)\b"
+     r"|\bbehavioral health (?:coverage|benefits|plans?)\b|\btuition (?:reimbursement|assistance)"
+     r"|\bemployee assistance\b|\bperks?\b|\bbenefits? (?:package|include|includes|including)\b"
+     r"|\bcompetitive (?:salary|pay|compensation|benefits)\b"
+     r"|\b(?:employee|personal) (?:development|growth)\b|\b(?:professional|career) growth\b"
+     r"|\blearning and development\b"
+     r"|\bfor (?:every|each|all|our) (?:employees?|team members?|staff)\b"),
+    ("the office and what is near it",
+     r"\bclose to (?:the|our|a|an|major|downtown|public|several|two|three)\b"
+     r"|\bnear(?:by)? (?:the|our|a|an|major|downtown|several|two|three|light rail|public"
+     r"|transit|metro|commuter)\b|\bminutes (?:away )?(?:from|to) (?:the|our|downtown|campus|headquarters)\b"
+     r"|\bminutes away\b|\bwalking distance\b|\b(?:from|to) the airport\b"
+     r"|\bshort walk\b|\bsteps (?:from|away)\b|\baccessible (?:by|via)\b|\beasy access to\b"
+     r"|\blocated (?:in|at|near|on|off|across|next|downtown|just)\b"
+     r"|\bacross (?:the street )?from\b"
+     r"|\bconvenient(?:ly)? (?:located|to)\b|\b(?:office|offices|headquarters|hq) (?:is|are)"
+     r" (?:located|in|near|close)\b|\baccess to (?:an? |the |our )?(?:on-?site |free )?(?:gym"
+     r"|fitness|tennis|pool|aquatics|recreation|community|basketball|pickleball|amenit\w*|wellness)"
+     r"|\btennis\b|\bpickleball\b|\b(?:basketball|food|padel|squash|volleyball|sports?) courts?\b"
+     r"|\bamenit(?:y|ies)\b|\b(?:thriving|vibrant|booming|bustling) (?:[\w-]+ ){0,3}(?:scene|tourism"
+     r"|nightlife|culture)\b|\b(?:music|food|arts?|nightlife|restaurant) scenes?\b"
+     r"|\b(?:world-class|year-round|abundant) (?:[\w-]+ ){0,2}(?:outdoor|recreation|hiking|skiing|beaches)\b"
+     r"|\benjoy (?:the |our |easy )?(?:[\w-]+ ){0,2}(?:outdoors?|mountains|beaches|lifestyle|sunshine)\b"
+     r"|\b(?:top|leading|best|elite) (?:universities|colleges|schools)\b|\brecruit\w* (?:from|at|on)\b"
+     r"|\bcampus recruit\w*"
+     r"|\bfree (?:parking|lunch|lunches|snacks|meals)\b|\bon-?site (?:parking|gym|fitness|cafe"
+     r"|cafeteria|childcare)\b|\bfitness (?:center|membership|reimbursement|stipend)\b"
+     r"|\bparking (?:is |are )?(?:available|on-?site|provided)\b"),
+    ("its terms of employment",
+     r"\bprobation(?:ary)? period\b|\b(?:introductory|trial) period\b|\b\d+-(?:day|month)"
+     r" probation\b|\bat-will\b|\b(?:pass|undergo|complete|subject to|satisfactory|successful)"
+     r" (?:an? )?(?:[\w-]+ ){0,2}background (?:checks?|screening|investigation)\b"
+     r"|\bbackground (?:checks?|screening|investigation) (?:is |are |will be )?required\b"
+     r"|\bpolice (?:checks?|clearance|record)\b|\bcriminal (?:records?|history|background)"
+     r" (?:check|screening)|\bdrug (?:and alcohol )?(?:tests?|testing|screens?|screening)\b"
+     r"|\bmust pass\b"),
+    ("its schedule",
+     r"\b(?:time|weather|schedule|scheduling|budget|budgets|conditions|circumstances|workload"
+     r"|space|staffing|capacity|law|laws|travel|business needs) permitting\b"
+     r"|\bpermitted by (?:applicable )?law\b|\bwhere permitted\b"
+     r"|\bpermitting (?:you|employees|staff|team members|remote|hybrid|flexible|work|us|them)\b"),
+    ("its EEO statement",
+     r"\bequal (?:employment )?opportunity\b|\beeo\b|\baffirmative action\b|\bwithout regard to\b"
+     r"|\bprotected (?:veteran|class|characteristic|status)|\breasonable accommodation"
+     r"|\be-verify\b|\bfair chance\b|\bdiscriminat\w*|\bgenetic information\b|\bsexual orientation\b"
+     r"|\bgender identity\b|\bnational origin\b|\bpay transparency\b|\barrest (?:and|or) conviction\b"
+     r"|\bjustice-involved\b"),
+    ("a health policy",
+     r"\bvaccinated\b|\bproof of vaccination\b|\bvaccination (?:policy|requirement|status|mandate)"
+     r"|\bcovid(?:-19)? (?:policy|protocols?|safety|precautions|requirements?|guidelines)\b"
+     r"|\bmasks?\b|\bpublic health (?:guidance|guidelines|emergency|orders?|recommendations)\b"
+     r"|\b(?:follow|follows|following|per|according to|in line with|consistent with"
+     r"|in accordance with)\b[^.;]{0,60}\bguidance\b|\bguidance (?:from|of|issued by)\b"),
+    ("an invitation to apply",
+     r"\bto apply\b|\b(?:are|is|also|especially|all) (?:welcome|encouraged)\b|\bwelcome\W*$"
+     r"|\b(?:former|retired) (?:k-12 |school |public school |law enforcement |police )?(?:teachers?"
+     r"|educators?|principals?|officers?|firefighters?|librarians?|caseworkers?|case workers?"
+     r"|dispatchers?|nurses?|social workers?|administrators?|superintendents?)\b"),
+    ("a volunteering programme",
+     r"\bvolunteer(?:s|ing|ed)? (?:at|with|in|for|time|days?|hours|opportunit\w*|programs?"
+     r"|events?)\b|\bvto\b|\bgiv(?:e|ing) back\b|\bcommunity service\b|\bdonation matching\b"
+     r"|\bmatching gifts?\b|\bcharitable (?:giving|donations?|contributions?|match\w*)\b"
+     r"|\b(?:coach|coaches|coaching|sponsor|sponsors"
+     r"|sponsoring) (?:local |our )?(?:youth|little league|kids)"),
+)
+_BOILER = tuple((what, re.compile(src, re.I)) for what, src in BOILERPLATE)
+# Where one clause of an ad ends: a sentence end (not the dot of "U.S." or
+# "e.g."), a semicolon, a line, a bullet, a bar. plain_html already turned
+# each block of the ad into its own line.
+_CLAUSE_END = re.compile(r"(?<=[.!?;])(?<![A-Z]\.)(?<![a-z]\.[a-z]\.)\s+"
+                         r"|\s*[\n\r|\u2022\u00b7\u25aa\u25cf\u25e6]+\s*")
+
+
+def clauses(text: str) -> list[str]:
+    """The text's clauses, each as the words are matched against it."""
+    return [c for c in (_plain(x) for x in _CLAUSE_END.split(str(text or ""))) if c]
+
+
+def boilerplate(clause: str) -> str | None:
+    """What kind of boilerplate this clause is (BOILERPLATE), or None when it
+    is not - when it may name a buyer."""
+    for what, pat in _BOILER:
+        if pat.search(clause):
+            return what
+    return None
+
+
 def buyers_named(text: str, patterns: dict[str, list[re.Pattern]]) -> list[str]:
-    """The sectors whose buyer this text names, in schema order."""
-    t = _plain(text)
+    """The sectors whose buyer this text names, in schema order: read clause
+    by clause, a clause of boilerplate naming nobody. The clauses left are
+    joined by a bar, which no buyer word can match across."""
+    t = " | ".join(c for c in clauses(text) if not boilerplate(c))
     if not t:
         return []
     return [s for s, ps in patterns.items() if any(p.search(t) for p in ps)]

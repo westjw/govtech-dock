@@ -9752,6 +9752,169 @@ def check_every_group_names_its_buyers() -> int:
     return errors
 
 
+def check_a_job_ads_boilerplate_names_no_buyer() -> int:
+    """THE ROLE RULE READS THE AD'S BUYER, NOT ITS BOILERPLATE (review,
+    2026-12-15). The owner: "other groups get a role only when the job ad
+    names that buyer". The words that name a buyer also sit in the parts of
+    an ad about the job itself, and every one of these filed a role under
+    another group: "an accredited institution of higher education" (Higher
+    Education - the degree clause is in nearly every ad), "pre-tax public
+    transportation passes", "subject to a 90-day probation period", "access
+    to tennis courts", "time permitting", "public health guidance", "former
+    teachers welcome", "volunteer at your local community center", "close to
+    the airport". placements.buyers_named reads an ad clause by clause and a
+    clause of boilerplate (placements.BOILERPLATE) names nobody.
+
+    Held both ways against the LIVE buyer words in schema.json: every
+    sentence of boilerplate below names no group at all, and every sentence
+    that names a buyer as the company's customer or market names the group
+    given - "Sector / Category" as today, read through schema.json `renamed`,
+    so the regroup's own map carries each one to the group it becomes. There
+    are at least as many of the second as of the first: precision bought by
+    reading nobody would pass the first list alone."""
+    import group_names
+    import placements
+    schema = json.loads((DATA / "schema.json").read_text())
+    renamed = group_names.renamed_of(schema)
+    pats = placements.buyer_patterns(schema)
+    errors = 0
+    boilerplate = (
+        # the review's own phrases
+        "Bachelor's degree from an accredited institution of higher education",
+        "Bachelor's degree from accredited colleges and universities",
+        "Pre-tax public transportation passes",
+        "Easily accessible by public transit",
+        "Subject to a 90-day probation period",
+        "Access to tennis courts",
+        "Additional projects, time permitting",
+        "Team lunches outside, weather permitting",
+        "We follow public health guidance in our offices",
+        "Former teachers welcome",
+        "Volunteer at your local community center",
+        "Many of us coach youth sports on weekends",
+        "Close to the airport",
+        # the same kinds, in other words
+        "Degree in Criminal Justice, Public Administration or a related field",
+        "Bachelor's degree in Urban Planning or Public Health preferred",
+        "Associate's degree from a community college, or equivalent experience",
+        "Graduates of colleges and universities with a 3.0 GPA",
+        "Commuter benefits, including a monthly public transit pass",
+        "A short walk from light rail and city parks",
+        "Free on-street parking near our office",
+        "Located near City Hall in downtown Austin",
+        "Enjoy world-class outdoor recreation minutes from the office",
+        "Our hometown has a thriving tourism and music scene",
+        "Basketball courts and a gym on site",
+        "Comprehensive medical, dental, vision and behavioral health coverage",
+        "We invest in workforce development for every employee",
+        "Must pass a police background check",
+        "Subject to Department of Transportation drug and alcohol testing",
+        "A hybrid schedule permitting two remote days a week",
+        "In line with the Fair Chance Ordinance we consider qualified applicants with arrest "
+        "and conviction records, including people involved in the criminal justice system",
+        "We are an equal opportunity employer: all qualified applicants receive consideration "
+        "without regard to race, color or status as a recipient of public assistance or Medicaid",
+        "Fully vaccinated against COVID-19, per local health department guidance",
+        "Former police officers and firefighters are encouraged to apply",
+        "Paid volunteer days to serve in public schools and food banks",
+        # words whose bare form names no buyer: the employer's own office, a
+        # construction superintendent, a domain registrar
+        "Reports to the CFO and works closely with the Finance Department",
+        "Work with our procurement office to onboard new suppliers",
+        "Field Superintendent",
+        "Experience with DNS and domain registrars",
+        "We recruit from top universities",
+    )
+    buyers = (
+        ("We help school districts keep students safe", "K-12 Schools / Operations & SIS"),
+        ("Account Executive, K-12", "K-12 Schools / Operations & SIS"),
+        ("We sell to K-12 school districts and charter schools", "K-12 Schools / Operations & SIS"),
+        ("We partner with U.S. school districts in 40 states", "K-12 Schools / Operations & SIS"),
+        ("Routing for school buses and student transportation", "K-12 Schools / Transportation"),
+        ("Used by 300 transit agencies across North America", "Transit & Parking / Fleet & Operations"),
+        ("Fare payments for public transit agencies", "Transit & Parking / Fare & Payments"),
+        ("Account Executive - Public Transit", "Transit & Parking / Fleet & Operations"),
+        ("Near real-time vehicle location for transit agencies", "Transit & Parking / Fleet & Operations"),
+        ("We help transit agencies improve the daily commute for riders",
+         "Transit & Parking / Rider Experience"),
+        ("Curb management for cities and parking authorities", "Transit & Parking / Parking & Curb"),
+        ("Courts and clerks rely on our e-filing platform", "Courts & Justice / Courts & Case Management"),
+        ("Case management for state courts and court administrators",
+         "Courts & Justice / Courts & Case Management"),
+        ("Implementation Consultant-Enterprise Courts and Justice",
+         "Courts & Justice / Courts & Case Management"),
+        ("Supervision tools for probation departments", "Courts & Justice / Probation & Supervision"),
+        ("Built for public libraries", "General Gov / Libraries"),
+        ("Software for city governments and municipalities", "General Gov / Citizen Services"),
+        ("Permitting software for building departments", "General Gov / Permitting & Licensing"),
+        ("Election management for county clerks and election officials", "General Gov / Elections"),
+        ("Trusted by 400 police departments and sheriff's offices", "Public Safety / Police"),
+        ("3+ years selling SaaS to public safety agencies", "Public Safety / Police"),
+        ("Emergency notification for 911 centers and PSAPs", "Public Safety / EMS"),
+        ("Jail management for county detention centers", "Public Safety / Corrections"),
+        ("Our platform serves water and sewer utilities", "Public Works / Water"),
+        ("Fleet software for government fleets", "Public Works / Fleet & Asset Mgmt"),
+        ("Experience selling to transit agencies or state DOTs", "Public Works / Streets"),
+        ("Registration software for parks and recreation departments",
+         "Parks & Rec / Recreation Management"),
+        ("Scheduling software for youth sports leagues", "Parks & Rec / Youth Sports & Leagues"),
+        ("Volunteer management software for parks and recreation departments",
+         "Parks & Rec / Volunteer Management"),
+        ("Destination marketing for tourism boards and visitors bureaus",
+         "Parks & Rec / Destination Marketing & Tourism"),
+        ("Billing systems for municipal utilities and electric cooperatives",
+         "Utilities & Energy / Billing & Customer Systems"),
+        ("Our customers include public power utilities", "Utilities & Energy / Grid & Energy"),
+        ("Operations software used by airports and airport authorities",
+         "Airports & Aviation / Airfield & Operations"),
+        ("Eligibility systems for SNAP and WIC", "Health & Human Services / Benefits & Medicaid Systems"),
+        ("Benefits eligibility for Medicaid and SNAP",
+         "Health & Human Services / Benefits & Medicaid Systems"),
+        ("Disease surveillance for public health departments", "Health & Human Services / Public Health"),
+        ("Our team serves public health agencies; we offer 401(k) matching",
+         "Health & Human Services / Public Health"),
+        ("Child welfare case management for state agencies",
+         "Health & Human Services / Child & Family Services"),
+        ("Unemployment insurance modernization for state workforce agencies",
+         "Health & Human Services / Workforce & Labor"),
+        ("Our ERP serves colleges and universities", "Higher Education / Business & Finance"),
+        ("Sales Director - Higher Education", "Higher Education / IT & Administration"),
+        ("Admissions CRM for community colleges", "Higher Education / IT & Administration"),
+        ("Degree audit software for colleges and universities", "Higher Education / IT & Administration"),
+        ("Grants management for housing authorities", "Housing & Community Dev / Housing & Assistance"),
+    )
+    for text in boilerplate:
+        named = placements.buyers_named(text, pats)
+        if named:
+            errors += fail(f"boilerplate was read as naming a buyer, so the role rule would file "
+                           f"the role under {named}: {text!r}")
+    for text, group in buyers:
+        sec, cat = group_names.split(group)
+        want = group_names.resolve(sec, cat, renamed)[0]
+        named = placements.buyers_named(text, pats)
+        if want not in named:
+            errors += fail(f"{text!r} names {want}'s buyer, and the role rule does not read it "
+                           f"(read {named}; its clauses: "
+                           f"{[(c, placements.boilerplate(c)) for c in placements.clauses(text)]})")
+    if len(buyers) < len(boilerplate):
+        errors += fail(f"{len(buyers)} buyer sentences against {len(boilerplate)} of boilerplate: "
+                       f"the reach of the rule is checked less than its precision")
+    # every kind of boilerplate placements names is exercised above
+    kinds = {placements.boilerplate(c) for t in boilerplate for c in placements.clauses(t)}
+    unused = [what for what, _src in placements.BOILERPLATE if what not in kinds]
+    if unused:
+        errors += fail(f"no boilerplate sentence above is of the kind {unused}")
+    # A CLAUSE ends at a sentence, a line, a bullet or a bar - not at the dot of
+    # "U.S." - and no buyer word reads across two of them
+    ad = "Used by U.S. transit agencies. Dental\n• Pre-tax | K-12"
+    if placements.clauses(ad) != ["Used by U.S. transit agencies.", "Dental", "Pre-tax", "K-12"]:
+        errors += fail(f"clauses() splits an ad where it should not, or not where it should: "
+                       f"{placements.clauses(ad)}")
+    if placements.buyers_named("Built for the public\nTransit is a hobby of ours", pats):
+        errors += fail("a buyer word ('public transit') was read across the end of a line")
+    return errors
+
+
 def check_the_spreadsheet_says_where_else_a_company_is_filed() -> int:
     """The workbook puts each company on its main group's tab alone, so its
     other groups were invisible there. An "Also filed under" column carries
@@ -102120,6 +102283,7 @@ def main() -> int:
     errors += check_the_suite_ruling_names_companies_on_file()
     errors += check_a_role_is_filed_where_its_ad_names_the_buyer()
     errors += check_every_group_names_its_buyers()
+    errors += check_a_job_ads_boilerplate_names_no_buyer()
     errors += check_the_spreadsheet_says_where_else_a_company_is_filed()
     errors += check_every_reader_sees_every_group_a_company_is_filed_under()
     errors += check_the_desk_adds_removes_and_promotes_extra_groups()
