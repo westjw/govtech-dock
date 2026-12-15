@@ -177,10 +177,16 @@ def _provider_attr(path: pathlib.Path) -> bool:
 
 
 def synced_folder(path: pathlib.Path, provider=_provider_attr) -> str | None:
-    """Why `path` would leave the Mac, or None."""
+    """Why `path` would leave the Mac, or None. Judged where it really is, so
+    a symlink into iCloud Drive is iCloud Drive."""
     home = pathlib.Path.home()
     p = pathlib.Path(os.path.abspath(path))
+    try:
+        p = p.resolve()
+    except OSError:
+        pass
     for cloud in (home / "Library" / "Mobile Documents", home / "Library" / "CloudStorage"):
+        cloud = pathlib.Path(os.path.realpath(cloud))
         if p == cloud or cloud in p.parents:
             return f"it is inside {cloud}, which syncs off this Mac"
     for d in (p, *p.parents):
@@ -217,11 +223,10 @@ def make_private_dir(p: pathlib.Path) -> None:
 def write_private(path: pathlib.Path, text: str) -> None:
     """A new file, readable by the owner alone, on disk before it returns."""
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0), 0o600)
-    try:
-        os.write(fd, text.encode("utf-8"))
-        os.fsync(fd)
-    finally:
-        os.close(fd)
+    with os.fdopen(fd, "wb") as f:           # one os.write may write only part of it
+        f.write(text.encode("utf-8"))
+        f.flush()
+        os.fsync(f.fileno())
     os.chmod(path, 0o600)
 
 

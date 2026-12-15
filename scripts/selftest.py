@@ -15081,12 +15081,15 @@ def check_the_private_backup_writes_only_outside_the_repo() -> int:
         (busy / "2026-01-01").mkdir()
         icloud = w.tmp / "synced"
         icloud.mkdir()
+        (w.tmp / "link-to-synced").symlink_to(icloud)
         for dest, why, provider in (
                 (ROOT / "sledjobs-private-backup-probe", "this checkout", None),
                 (ROOT / "data" / "backup-probe", "this checkout's data/", None),
                 (other / "deep" / "backup", "another git repository", None),
                 (worktree / "backup", "a git worktree (.git is a file)", None),
                 (icloud / "backup", "a folder a file provider syncs", lambda d: d == icloud),
+                (w.tmp / "link-to-synced" / "backup", "a symlink into a synced folder",
+                 lambda d: d == icloud.resolve()),
                 (busy, "a folder holding somebody else's things", None)):
             before = _backup_tree(w.tmp)
             existed = os.path.lexists(dest)
