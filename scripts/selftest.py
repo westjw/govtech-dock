@@ -57370,6 +57370,551 @@ def check_queues_do_not_propose_deleted_categories() -> int:
     return errors
 
 
+def _alias_sample(schema: dict) -> tuple[dict, dict]:
+    """A sample regroup on a copy of the schema, whatever its names are today:
+    one sector renamed, one category moved into it from another sector, one
+    category split away (its old name opens its sector). Returns the new
+    schema and the names it used."""
+    import copy
+    s2 = copy.deepcopy(schema)
+    secs = s2["sectors"]
+    a = secs[0]
+    b = next(x for x in secs[1:] if len(x["categories"]) >= 4)
+    n = {"old": a["name"], "new": "Renamed Sample Sector", "b": b["name"], "a_cat": a["categories"][0]}
+    n["moved"] = next(c for c in b["categories"] if c not in a["categories"])
+    n["split"] = next(c for c in b["categories"] if c not in a["categories"] and c != n["moved"])
+    n["stay"] = next(c for c in b["categories"] if c not in (n["moved"], n["split"]))
+    a["name"] = n["new"]
+    a["categories"].append(n["moved"])
+    b["categories"] = [c for c in b["categories"] if c not in (n["moved"], n["split"])]
+    s2["renamed"] = {n["old"]: n["new"],
+                     f"{n['b']} / {n['moved']}": f"{n['new']} / {n['moved']}",
+                     f"{n['b']} / {n['split']}": n["b"]}
+    return s2, n
+
+
+def check_old_group_names_open_what_they_became() -> int:
+    """An old group name opens the group it became, wherever one is read.
+
+    The regroup the owner approved on 2026-12-15 renames, moves and splits
+    groups that live links, alert subscriptions (KV, free text the repo can
+    never rewrite), saved roles and pending proposals still name. schema.json
+    `renamed` keeps each old name (scripts/group_names.py), committed empty,
+    and every reader of a stored or linked name resolves through it. Proved
+    on a sample regroup of a copy of the schema, so it holds whatever the
+    live names are:
+      - problems() states each way a map breaks (an old name still live, a
+        target not live, a chain, a cycle, a sector renamed to a category, a
+        sector no spreadsheet tab can carry) and validate() refuses a broken
+        map and a company filed under an old name;
+      - the Python readers resolve: digest matching and the link it mails,
+        the proposals and miscategorized queues, an undo of a move made
+        before the rename; board.json carries the map only when it holds one;
+      - the page (oldGroup, ?sec=, ?csec=/&ccat=, saved rows) and the
+        Functions (an alert's settings, saved rows) do, run in node by
+        scripts/group_alias_harness.mjs - and do nothing with today's map;
+      - functions/_renamed.js restates schema.json's map exactly.
+    """
+    import copy
+    import admin
+    import build_board as bb
+    import digest
+    import group_names as G
+    import journal
+    errors = 0
+    schema = json.loads((ROOT / "data" / "schema.json").read_text())
+    if not isinstance(schema.get("renamed"), dict):
+        errors += fail("data/schema.json has no `renamed` map: old links and alerts have nothing to resolve through")
+    for p in G.problems(schema):
+        errors += fail(f"data/schema.json: {p}")
+    sample, n = _alias_sample(schema)
+    if G.problems(sample):
+        return errors + fail(f"the sample regroup is refused: {G.problems(sample)[0]}")
+
+    # 1. every way a map breaks is said
+    live_pair = f"{n['b']} / {n['stay']}"
+    for label, m, want in (
+            ("an old name still live", {live_pair: n["b"]}, "still a live name"),
+            ("a target not in the schema", {"Ghost Sector": "Nowhere Sector"}, "not in schema.json"),
+            ("a chain", {"Ghost Sector": n["old"], n["old"]: n["new"]}, "a chain"),
+            ("a cycle", {"Ghost A": "Ghost B", "Ghost B": "Ghost A"}, "a cycle"),
+            ("a sector renamed to a category", {"Ghost Sector": live_pair}, "a sector renames to a sector")):
+        bad = dict(sample, renamed=m)
+        if not any(want in p for p in G.problems(bad)):
+            errors += fail(f"group_names.problems() does not refuse {label}: {G.problems(bad)}")
+    for name in ("Public/Safety", "x" * 32):
+        bad = copy.deepcopy(sample)
+        bad["sectors"][0]["name"] = name
+        bad["renamed"] = {}
+        if not any("spreadsheet tab" in p for p in G.problems(bad)):
+            errors += fail(f"a sector named {name!r} is not refused, and export_xlsx.py cannot make its tab")
+
+    # 2. validate(): a broken map refuses every write; an old name is refused by name
+    co = copy.deepcopy(next(c for c in admin.read("companies.json", []) if isinstance(c, dict)))
+    co["also"] = []
+    co.update(sector=n["b"], category=n["stay"])
+    with _sandbox_admin({"schema.json": sample, "companies.json": [co]}) as tmp:
+        if admin.validate([co]):
+            errors += fail(f"validate() refuses a company under live names: {admin.validate([co])}")
+        old = dict(co, sector=n["old"], category=n["a_cat"])
+        if "old name" not in (admin.validate([old]) or ""):
+            errors += fail("validate() accepts a company filed under an old sector name")
+        old = dict(co, also=[{"sector": n["b"], "category": n["split"]}])
+        if "old name" not in (admin.validate([old]) or ""):
+            errors += fail("validate() accepts an `also` under a category since split")
+        (tmp / "schema.json").write_text(json.dumps(dict(sample, renamed={"Ghost A": "Ghost B", "Ghost B": "Ghost A"})))
+        if "schema.json" not in (admin.validate([co]) or ""):
+            errors += fail("validate() writes under a `renamed` map with a cycle in it")
+
+    # 3. the queues offer a proposal made before the rename under the name now
+    props = {f"bucket:{co['id']}": {"kind": "bucket", "id": co["id"], "status": "pending", "confidence": "high",
+                                   "why": "t", "sector": n["b"], "category": n["moved"]},
+             f"bucket:{co['id']}:2": {"kind": "bucket", "id": co["id"], "status": "pending", "confidence": "high",
+                                     "why": "t", "sector": n["b"], "category": n["split"]}}
+    with _sandbox_admin({"schema.json": sample, "companies.json": [co], "agent_proposals.json": props}) as tmp:
+        got = {r.get("key"): (r.get("proposed_sector"), r.get("proposed_category"))
+               for r in admin.q_proposals([co], {})}
+        k1 = f"bucket:{co['id']}"
+        if got.get(k1) != (n["new"], n["moved"]):
+            errors += fail(f"the proposals queue offers a move under an old name: {got.get(k1)}")
+        if got.get(k1 + ":2") != (None, None):
+            errors += fail("the proposals queue offers a move into a category since split, which validate() refuses")
+        (tmp / "conference_intake" / "placements").mkdir(parents=True)
+        (tmp / "conference_intake" / "placements" / "batch-1.json").write_text(json.dumps({"placements": [
+            {"id": co["id"], "name": co.get("name"), "proposed_sector": n["b"],
+             "proposed_category": n["moved"], "confidence": "high", "why": "t"}]}))
+        generic = next(c for c in sample["sectors"] if c["name"] == n["b"])["categories"]
+        bucket = dict(co, category="Suppliers & Services") if "Suppliers & Services" in generic else None
+        if bucket:
+            rows = admin.q_miscategorized([bucket], {"organizations": []})
+            got = [(r.get("proposed_sector"), r.get("proposed_category")) for r in rows if r.get("id") == co["id"]]
+            if got and got[0] != (n["new"], n["moved"]):
+                errors += fail(f"the miscategorized queue offers a placement under an old name: {got[0]}")
+
+    # 4. an undo of a move made before the rename comes back under the new name
+    mover = dict(co, category=n["moved"])
+    with _sandbox_admin({"schema.json": schema, "companies.json": [mover]}) as tmp:
+        before = admin.read_companies()
+        after = copy.deepcopy(before)
+        after[0]["category"] = n["stay"]
+        if admin.save_companies(after, "test-move", why="sample", by="owner"):
+            errors += fail("the sample move would not save")
+        e = journal._entries()[-1]
+        (tmp / "schema.json").write_text(json.dumps(sample))
+        r = admin.act_undo({"entries": [{"id": e["id"], "at": e["at"]}]})
+        now = json.loads((tmp / "companies.json").read_text())[0]
+        if not r.get("ok") or (now["sector"], now["category"]) != (n["new"], n["moved"]):
+            errors += fail(f"an undo of a move made before a rename is refused or restores the old name: "
+                           f"{r.get('error') or (now['sector'], now['category'])}")
+        e2 = {"action": G.RENAME_ACTION, "file": "companies.json", "changes": {co["id"]: {}}}
+        kept = {co["id"]: dict(co, sector=n["old"])}
+        if G.undo_restores(e2, dict(kept), sample["renamed"]) != kept:
+            errors += fail("an undo of a rename's own entry is resolved: it must restore the old names it took away")
+
+    # 5. digest matching, its link, and board.json read the same map
+    keep_data, keep_cache = G.DATA, G._CACHE
+    tmpd = pathlib.Path(tempfile.mkdtemp(prefix="gtd-alias-"))
+    try:
+        (tmpd / "schema.json").write_text(json.dumps(sample))
+        G.DATA, G._CACHE = tmpd, None
+        post = {"sector": n["new"], "category": n["a_cat"], "family": "gtm", "quota_carrying": True, "also": []}
+        if not digest.matches(post, {"sector": n["old"]}):
+            errors += fail("an alert saved under an old sector name stops matching once the sector is renamed")
+        if digest.matches(post, {"sector": "Ghost Sector"}):
+            errors += fail("digest.matches lets any sector through")
+        link = digest.board_link({"sector": n["old"]}, "2026-12-01", {})
+        if "sec=" + up.quote_plus(n["new"]) not in link:
+            errors += fail(f"the digest's 'and N more' link carries the old sector name: {link}")
+        payload = bb.board_payload("2026-12-14", [], [], {}, [], {"unreadable": 0, "rendered": 0}, 0, 0)
+        if payload.get("renamed") != sample["renamed"]:
+            errors += fail("board.json does not carry the `renamed` map, so the page cannot read an old link")
+    finally:
+        G.DATA, G._CACHE = keep_data, keep_cache
+        shutil.rmtree(tmpd, ignore_errors=True)
+    if "renamed" in bb.board_payload("2026-12-14", [], [], {}, [], {"unreadable": 0, "rendered": 0}, 0, 0) \
+            and not G.current():
+        errors += fail("board.json carries an empty `renamed` key: with nothing renamed it must be as it was")
+
+    # 6. functions/_renamed.js restates the map
+    js = (ROOT / "functions" / "_renamed.js").read_text()
+    m = re.search(r"/\* RENAMED \*/(.*?)/\* /RENAMED \*/", js, re.S)
+    try:
+        shipped = json.loads(m.group(1)) if m else None
+    except ValueError:
+        shipped = None
+    if shipped != G.renamed_of(schema):
+        errors += fail("functions/_renamed.js does not restate schema.json `renamed`: alerts and saved roles "
+                       "would read old names differently from the digest. Write it with scripts/rename_group.py")
+
+    # 7. the page and the Functions, run
+    if not shutil.which("node"):
+        return errors + fail("node is not installed, so the page's and the Functions' reading of old "
+                             "names was not run: this check cannot pass without running them")
+    orgs = [{"id": "o1", "sector": n["new"], "category": n["moved"], "also": []},
+            {"id": "o2", "sector": n["new"], "category": n["a_cat"], "also": []},
+            {"id": "o3", "sector": n["b"], "category": n["stay"], "also": []}]
+    q = up.urlencode
+    feed = {"renamed": sample["renamed"], "orgs": orgs,
+            "sectors": {n["new"]: [n["a_cat"], n["moved"]], n["b"]: [n["stay"]]},
+            "page": [["old", "?" + q({"sec": n["old"]})], ["live", "?" + q({"sec": n["b"]})],
+                     ["ghost", "?" + q({"sec": "Ghost Sector"})]],
+            "co": [["oldsec", "?" + q({"tab": "companies", "csec": n["old"], "ccat": n["a_cat"]})],
+                   ["moved", "?" + q({"tab": "companies", "csec": n["b"], "ccat": n["moved"]})],
+                   ["split", "?" + q({"tab": "companies", "csec": n["b"], "ccat": n["split"]})],
+                   ["splitcat", "?" + q({"tab": "companies", "ccat": n["split"]})],
+                   ["ghost", "?" + q({"tab": "companies", "csec": "Ghost Sector"})]],
+            "pairs": [[n["old"], n["a_cat"]], [n["b"], n["moved"]], [n["b"], n["split"]], [n["b"], n["stay"]]],
+            "saved": [{"sector": n["old"], "category": n["a_cat"]}, {"sector": n["b"], "category": n["split"]}],
+            "alert_sector": n["old"]}
+    r = subprocess.run(["node", str(ROOT / "scripts" / "group_alias_harness.mjs")], input=json.dumps(feed),
+                       capture_output=True, text=True, timeout=120, cwd=str(ROOT))
+    try:
+        d = json.loads(r.stdout)
+    except ValueError:
+        return errors + fail(f"group_alias_harness.mjs printed no JSON: {r.stderr[-300:]}")
+    for e in d.get("errors") or []:
+        errors += fail(f"group_alias_harness: {e[:200]}")
+    pg, today, fn = d.get("page") or {}, d.get("today") or {}, d.get("funcs") or {}
+    want = {f"{n['old']}|{n['a_cat']}": [n["new"], n["a_cat"]], f"{n['b']}|{n['moved']}": [n["new"], n["moved"]],
+            f"{n['b']}|{n['split']}": [n["b"], ""], f"{n['b']}|{n['stay']}": [n["b"], n["stay"]]}
+    if pg.get("oldGroup") != want:
+        errors += fail(f"index.html oldGroup() does not resolve the sample map: {pg.get('oldGroup')}")
+    if [list(v) for v in (today.get("oldGroup") or {}).values()] != [[s, c or ""] for s, c in feed["pairs"]]:
+        errors += fail("index.html oldGroup() changes a name while nothing is renamed")
+    sec = pg.get("sec") or {}
+    if (sec.get("old") or {}).get("value") != n["new"] or (sec.get("old") or {}).get("dropped"):
+        errors += fail(f"an old ?sec= link does not open the renamed sector on the job board: {sec.get('old')}")
+    if (sec.get("ghost") or {}).get("dropped") != ["Ghost Sector"]:
+        errors += fail("a ?sec= naming no sector at all is no longer reported as dropped")
+    co_ = pg.get("co") or {}
+    for label, s, c in (("oldsec", n["new"], n["a_cat"]), ("moved", n["new"], n["moved"]),
+                        ("split", n["b"], ""), ("splitcat", n["b"], "")):
+        got = co_.get(label) or {}
+        if (got.get("sec"), got.get("cat")) != (s, c) or got.get("notice"):
+            errors += fail(f"an old companies link ({label}) does not open {s} / {c or 'any'}: {got}")
+    if "Ghost Sector" not in ((co_.get("ghost") or {}).get("notice") or ""):
+        errors += fail("a companies link naming no sector at all still widens to every company without a word")
+    if "Ghost Sector" not in (((today.get("co") or {}).get("ghost") or {}).get("notice") or ""):
+        errors += fail("with nothing renamed, a companies link naming no sector still widens without a word")
+    if pg.get("saved") != [f"{n['new']} / {n['a_cat']}", n["b"]]:
+        errors += fail(f"a saved row names its group as it was when saved: {pg.get('saved')}")
+    if (fn.get("pairs") or {}).get(f"{n['b']}|{n['moved']}") != [n["new"], n["moved"]] \
+            or (fn.get("pairs") or {}).get(f"{n['b']}|{n['split']}") != [n["b"], None]:
+        errors += fail(f"functions/_renamed.js renamePair does not resolve the sample map: {fn.get('pairs')}")
+    if any(v != [k.split("|")[0], k.split("|")[1] or None] for k, v in (fn.get("today") or {}).items()):
+        errors += fail("functions/_renamed.js changes a name while nothing is renamed")
+    if [[r.get("sector"), r.get("category")] for r in fn.get("cleanSaved") or []] != [[n["new"], n["a_cat"]], [n["b"], None]]:
+        errors += fail(f"a saved role synced to the Functions keeps its old group: {fn.get('cleanSaved')}")
+    al = fn.get("alert") or {}
+    if al.get("status") != 200 or al.get("sector") != n["new"]:
+        errors += fail(f"an alert stored under an old sector shows something else on its settings page "
+                       f"(Any sector, and a save widens it): {al}")
+    if al.get("saved") != [[n["new"], n["a_cat"]], [n["b"], None]]:
+        errors += fail(f"an alert's saved roles come back under old names: {al.get('saved')}")
+    if al.get("stored") != n["old"]:
+        errors += fail("reading an alert's settings rewrote it in KV: a GET must not write")
+    return errors
+
+
+def _code_map_names(root: pathlib.Path = ROOT) -> list[tuple[str, str, str | None]]:
+    """(where, sector, category or None) for every group a code map names.
+    None of these maps resolves an old name when it is read: each is a
+    literal written to match schema.json's names."""
+    import add_company
+    import build_board as bb
+    import conference_sectors
+    import discover_ats
+    import semantic
+    import supplier_categories as SC
+    out = []
+    for (block, dept), (s, c) in conference_sectors.CROSSWALK.items():
+        out.append((f"conference_sectors.CROSSWALK[{block} / {dept}]", s, c))
+    for con in semantic.CONCEPTS:
+        for s, c in con["go"]:
+            out.append((f"semantic.CONCEPTS[{con['say'][0]!r}]", s, c))
+    for s, c, _rx in add_company.SECTOR_HINTS:
+        out.append(("add_company.SECTOR_HINTS", s, c))
+    for s, c in SC.V:
+        out.append(("supplier_categories.V", s, c))
+    for s in SC.SECTOR_WORDS:
+        out.append(("supplier_categories.SECTOR_WORDS", s, None))
+    for s in SC.SECTOR_KEYS:
+        out.append(("supplier_categories.SECTOR_KEYS", s, None))
+    for s, c in SC.CATEGORY_KEYS:
+        out.append(("supplier_categories.CATEGORY_KEYS", s, c))
+    for s in bb.TIER:
+        out.append(("build_board.TIER", s, None))
+    for s in discover_ats.SECTOR_ORDER:
+        out.append(("discover_ats.SECTOR_ORDER", s, None))
+    src = (root / "scripts" / "admin.py").read_text()
+    for m in re.finditer(r'c\["sector"\] in \(([^)]*)\)', src):
+        for s in re.findall(r'"([^"]+)"', m.group(1)):
+            out.append(("admin.py tier", s, None))
+    page = (root / "index.html").read_text()
+    m = re.search(r"const buyers=\{(.*?)\}\[o\.sector\]", page, re.S)
+    if not m:
+        out.append(("index.html companyStory buyers map (not found)", "", None))
+    else:
+        for s in re.findall(r'^\s*"([^"]+)":', m.group(1), re.M):
+            out.append(("index.html companyStory buyers", s, None))
+    return out
+
+
+def _dead_group_names(names, schema: dict) -> list[str]:
+    import group_names as G
+    live = G.live_names(schema)
+    renamed = G.renamed_of(schema)
+    out = []
+    for where, s, c in names:
+        now = G.is_old(s, c, renamed)
+        if now is not None:
+            out.append(f"{where} names {G.join(s, c)}, an old name: it is {now} now")
+        elif s not in live or (c is not None and c not in live[s]):
+            out.append(f"{where} names {G.join(s, c)}, which is not in schema.json")
+    return out
+
+
+def check_code_maps_name_only_live_groups() -> int:
+    """Every code map that names a group names one schema.json holds.
+
+    The conference crosswalk, the search phrases, add_company's hints, the
+    supplier vocabulary and SLED HQ keys, the board's tier and crawl orders
+    and the company page's buyer line each name sectors and categories as
+    literals, and none of them reads an old name through schema.json
+    `renamed`: a group renamed in the schema and not in one of them stops
+    matching in silence (a conference department files nowhere, a phrase
+    finds nothing). So this fails on a name that is not live, and on an OLD
+    name too: an alias is for what the repo cannot rewrite - links, alerts,
+    saved rows - and code it can. scripts/rename_group.py rewrites the simple
+    literals and lists the rest; this is what turns a half-done rename red
+    before refresh.yml's selftest lets the nightly crawl run. Proved on a
+    sample rename of a copy of the schema.
+    """
+    errors = 0
+    schema = json.loads((ROOT / "data" / "schema.json").read_text())
+    names = _code_map_names()
+    for line in _dead_group_names(names, schema):
+        errors += fail(line)
+    sample, n = _alias_sample(schema)
+    named = {s for _w, s, _c in names}
+    if n["old"] in named and not any(n["old"] in x for x in _dead_group_names(names, sample)):
+        errors += fail("a sector renamed in schema.json but not in the code maps is not caught")
+    if not _dead_group_names([("probe", "Ghost Sector", None), ("probe", n["b"], "Ghost Category")], schema) \
+            or len(_dead_group_names([("probe", "Ghost Sector", None), ("probe", n["b"], "Ghost Category")],
+                                     schema)) != 2:
+        errors += fail("a code map naming a sector or category schema.json lacks is not caught")
+    return errors
+
+
+def check_rename_group_moves_every_stored_name() -> int:
+    """scripts/rename_group.py moves a group everywhere its name is stored.
+
+    Run on a sandbox: a copy of the schema and of the code files it rewrites,
+    and small data files of every shape it reads. A sample regroup - a sector
+    renamed, a category moved into it, a new sector added, a category split
+    with every member listed, some companies moved, an empty category
+    removed - must: refuse a split that leaves a member out, a member listed
+    that is not filed there, a sector merged into another and a sector with
+    no spreadsheet colours, writing nothing; write nothing on a dry run; and
+    on --write land every place (companies primary and `also`, manual
+    postings, pending proposals but not decided ones, placements, rulings,
+    briefs, suppliers, exhibitors, the write-up gates) as ONE journalled batch
+    with the old names kept in `renamed`, keep every file in its own format,
+    land a big file in steps under the journal's runaway guard, and rewrite
+    the code: values in the crosswalk, a widened split, the SLED HQ keys kept,
+    dropped and added, and functions/_renamed.js.
+    """
+    import copy
+    import admin
+    import group_names as G
+    import journal
+    import rename_group as RG
+    errors = 0
+    schema = json.loads((ROOT / "data" / "schema.json").read_text())
+    sample, n = _alias_sample(schema)
+    tail = next(x for x in schema["sectors"] if x["name"] not in (n["old"], n["b"]) and len(x["categories"]) >= 3)
+    gone = next(c for c in tail["categories"] if c != "Suppliers & Services")
+    keep_cat = next(c for c in tail["categories"] if c not in (gone,))
+    base = next(c for c in admin.read("companies.json", []) if isinstance(c, dict))
+
+    def company(cid, s, c, also=()):
+        return dict(copy.deepcopy(base), id=cid, name=cid.title(), sector=s, category=c,
+                    also=[{"sector": a, "category": b} for a, b in also])
+    cos = [company("alpha", n["old"], n["a_cat"]),
+           company("bravo", n["b"], n["moved"], also=[(n["old"], n["a_cat"])]),
+           company("charlie", n["b"], n["split"], also=[(n["b"], n["stay"])]),
+           company("delta", n["b"], n["stay"], also=[(n["b"], n["split"])]),
+           company("echo", tail["name"], keep_cat)]
+    moves = [
+        {"op": "rename", "from": n["old"], "to": n["new"]},
+        {"op": "rename", "from": f"{n['b']} / {n['moved']}", "to": f"{n['new']} / {n['moved']}"},
+        {"op": "add", "sector": "Sample Libraries", "categories": ["Library Systems"],
+         "xlsx": {"head": "4B3F72", "band": "E9E4F2"}, "key": "sample-libraries"},
+        {"op": "split-to-sector", "from": f"{n['b']} / {n['split']}",
+         "members": {"charlie": "Sample Libraries / Library Systems", "delta": f"{n['b']} / {n['stay']}"}},
+        {"op": "move-members", "from": f"{tail['name']} / {keep_cat}", "to": "Sample Libraries / Library Systems",
+         "members": ["echo"]},
+        {"op": "remove", "from": f"{tail['name']} / {gone}"},
+        {"op": "rename", "from": f"{n['b']} / {n['stay']}", "to": f"{n['b']} / Sample Stay"},
+    ]
+    files = {
+        "schema.json": schema,
+        "companies.json": cos,
+        "manual.json": {"checks": {}, "postings": [
+            {"id": "p1", "company_id": "bravo", "sector": n["b"], "category": n["moved"], "title": "AE"},
+            {"id": "p2", "company_id": "charlie", "sector": n["b"], "category": n["split"], "title": "AE"}]},
+        "agent_proposals.json": {
+            "card:alpha": {"kind": "card", "id": "alpha", "status": "pending", "sector": n["old"], "category": n["a_cat"],
+                           "proposal": {"company": {"sector": n["old"], "category": n["a_cat"]}}},
+            "card:bravo": {"kind": "card", "id": "bravo", "status": "accepted", "sector": n["old"], "category": n["a_cat"]},
+            "card:zulu": {"kind": "card", "id": "zulu", "status": "pending", "sector": n["b"], "category": n["split"]}},
+        "placement_rulings.json": {"alpha": {"sector": n["b"], "category": n["moved"],
+                                             "saw": {"was": f"{n['b']} / {n['moved']}"}}},
+        "suppliers.json": [{"id": f"s{i}", "name": f"S{i}", "sector": n["old"], "category": None} for i in range(70)],
+        "exhibitors_Sample_2026.json": {"exhibitors": [{"name": "X", "sector": n["old"]}]},
+        ".profiles_read": {n["moved"]: "2026-12-01T00:00:00-05:00", n["stay"]: "2026-12-02T00:00:00-05:00"},
+    }
+    with _sandbox_admin(files) as tmp:
+        (tmp / "conference_intake" / "placements").mkdir(parents=True)
+        one_per_line = ('{"placements": [\n' + json.dumps({"id": "alpha", "proposed_sector": n["b"],
+                        "proposed_category": n["moved"]}, separators=(",", ":")) + "\n]}\n")
+        (tmp / "conference_intake" / "placements" / "batch-1.json").write_text(one_per_line)
+        (tmp / "proposals_in").mkdir()
+        (tmp / "proposals_in" / "profile-batch-00.json").write_text(json.dumps(
+            [{"id": "alpha", "company": {"sector": n["old"], "category": n["a_cat"]}}]))
+        (tmp / "companies.json").write_text(json.dumps(cos, indent=2) + "\n")
+        (tmp / "schema.json").write_text(json.dumps(schema, indent=1) + "\n")
+        root = pathlib.Path(tempfile.mkdtemp(prefix="gtd-rename-root-"))
+        try:
+            for rel in RG.CODE + (RG.RENAMED_JS,):
+                (root / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(ROOT / rel, root / rel)
+            disk = lambda: {p.relative_to(tmp).as_posix(): p.read_bytes()  # noqa: E731
+                            for p in tmp.rglob("*") if p.is_file()}
+            code = lambda: {rel: (root / rel).read_bytes() for rel in RG.CODE + (RG.RENAMED_JS,)}  # noqa: E731
+            was, was_code = disk(), code()
+            said = []
+
+            def run(mv, write):
+                said.clear()
+                return RG.run(mv, tmp, root, write, "owner", "sample regroup", out=said.append)
+            for label, bad in (
+                    ("a split that leaves a member out",
+                     [dict(moves[3], members={"charlie": f"{n['b']} / {n['stay']}"})]),
+                    ("a member listed that is not filed there",
+                     [dict(moves[3], members={"charlie": f"{n['b']} / {n['stay']}", "delta": f"{n['b']} / {n['stay']}",
+                                              "ghost": f"{n['b']} / {n['stay']}"})]),
+                    ("a sector merged into another", [{"op": "rename", "from": n["old"], "to": n["b"]}]),
+                    ("a new sector with no spreadsheet colours",
+                     [{"op": "add", "sector": "Sample Libraries", "categories": ["Library Systems"]}]),
+                    ("a name nobody can use for a tab", [{"op": "rename", "from": n["old"], "to": "Public/Safety"}])):
+                if run(bad, True) == 0 or disk() != was or code() != was_code:
+                    errors += fail(f"rename_group.py lands {label}, or writes something refusing it: {said[-1:]}")
+            if run(moves, False) != 0 or disk() != was or code() != was_code:
+                errors += fail(f"rename_group.py's dry run fails or writes: {said[-3:]}")
+            if run(moves, True) != 0:
+                return errors + fail(f"rename_group.py refused the sample regroup: {said[-6:]}")
+            new = json.loads((tmp / "schema.json").read_text())
+            if G.problems(new):
+                errors += fail(f"the schema rename_group.py wrote is refused: {G.problems(new)[0]}")
+            want = {n["old"]: n["new"], f"{n['b']} / {n['moved']}": f"{n['new']} / {n['moved']}",
+                    f"{n['b']} / {n['split']}": n["b"], f"{tail['name']} / {gone}": tail["name"],
+                    f"{n['b']} / {n['stay']}": f"{n['b']} / Sample Stay"}
+            if new.get("renamed") != want:
+                errors += fail(f"schema.json `renamed` is not the old names of the regroup: {new.get('renamed')}")
+            got = {c["id"]: c for c in json.loads((tmp / "companies.json").read_text())}
+            expect = {"alpha": (n["new"], n["a_cat"], []),
+                      "bravo": (n["new"], n["moved"], [(n["new"], n["a_cat"])]),
+                      "charlie": ("Sample Libraries", "Library Systems", [(n["b"], "Sample Stay")]),
+                      "delta": (n["b"], "Sample Stay", []),
+                      "echo": ("Sample Libraries", "Library Systems", [])}
+            for cid, (s, c, also) in expect.items():
+                r = got.get(cid) or {}
+                if (r.get("sector"), r.get("category"), [(a["sector"], a["category"]) for a in r.get("also") or []]) \
+                        != (s, c, also):
+                    errors += fail(f"companies.json {cid} is {r.get('sector')} / {r.get('category')} also "
+                                   f"{r.get('also')}, not {s} / {c} also {also}")
+            keep = admin.DATA
+            admin.DATA = tmp
+            try:
+                if admin.validate(list(got.values())):
+                    errors += fail(f"the companies rename_group.py wrote fail validate(): "
+                                   f"{admin.validate(list(got.values()))}")
+            finally:
+                admin.DATA = keep
+            man = json.loads((tmp / "manual.json").read_text())["postings"]
+            if [(p["sector"], p["category"]) for p in man] != [(n["new"], n["moved"]), ("Sample Libraries", "Library Systems")]:
+                errors += fail(f"manual.json postings did not follow their companies: {man}")
+            ap = json.loads((tmp / "agent_proposals.json").read_text())
+            if (ap["card:alpha"]["sector"], ap["card:alpha"]["proposal"]["company"]["sector"]) != (n["new"], n["new"]):
+                errors += fail("a pending proposal (or the company copy inside it) keeps the old sector name")
+            if ap["card:bravo"]["sector"] != n["old"]:
+                errors += fail("an accepted proposal was rewritten: what was decided is history")
+            if (ap["card:zulu"]["sector"], ap["card:zulu"]["category"]) != (n["b"], n["split"]):
+                errors += fail("a pending proposal into a split category was refiled on a guess")
+            if json.loads((tmp / "placement_rulings.json").read_text())["alpha"] != {
+                    "sector": n["new"], "category": n["moved"], "saw": {"was": f"{n['b']} / {n['moved']}"}}:
+                errors += fail("a placement ruling was not moved, or what the person saw was rewritten")
+            pl = (tmp / "conference_intake" / "placements" / "batch-1.json").read_text()
+            if pl != one_per_line.replace(json.dumps(n["b"]), json.dumps(n["new"]), 1):
+                errors += fail(f"a conference placement was not moved, or its file lost its one-per-line form: {pl[:160]}")
+            if json.loads((tmp / "proposals_in" / "profile-batch-00.json").read_text())[0]["company"]["sector"] != n["new"]:
+                errors += fail("a brief waiting in proposals_in keeps the old sector name")
+            if {s["sector"] for s in json.loads((tmp / "suppliers.json").read_text())} != {n["new"]}:
+                errors += fail("suppliers.json keeps the old sector name")
+            if json.loads((tmp / "exhibitors_Sample_2026.json").read_text())["exhibitors"][0]["sector"] != n["new"]:
+                errors += fail("a staged exhibitor list keeps the old sector name")
+            live_cats = {c for x in new["sectors"] for c in x["categories"]}
+            gate = {n["moved"]: "2026-12-01T00:00:00-05:00",
+                    (n["stay"] if n["stay"] in live_cats else "Sample Stay"): "2026-12-02T00:00:00-05:00"}
+            if json.loads((tmp / ".profiles_read").read_text()) != gate:
+                errors += fail(f"the write-up gates did not follow their categories: "
+                               f"{(tmp / '.profiles_read').read_text()[:200]}")
+            if not (tmp / "companies.json").read_text().startswith("[\n  {"):
+                errors += fail("companies.json was rewritten in another format than its own")
+            rows = journal._entries()
+            batch = {e.get("rename_batch") for e in rows}
+            if len(batch) != 1 or None in batch or {e["action"] for e in rows} != {G.RENAME_ACTION}:
+                errors += fail(f"the regroup is not one journalled batch: {sorted(map(str, batch))}")
+            if sum(1 for e in rows if e["file"] == "suppliers.json") < 3:
+                errors += fail("a rename touching most of a big file did not land in steps under the runaway guard")
+            if {e["file"] for e in rows} < {"companies.json", "manual.json", "agent_proposals.json", "schema.json",
+                                           "placement_rulings.json", "suppliers.json"}:
+                errors += fail(f"a file was written with no journal entry: {sorted({e['file'] for e in rows})}")
+            # the code
+            cs = (root / "scripts" / "conference_sectors.py").read_text()
+            sc = (root / "scripts" / "supplier_categories.py").read_text()
+            old_lit, new_lit = json.dumps(n["old"]), json.dumps(n["new"])
+            value = r":\s*\(\s*" + re.escape(old_lit) + r"\s*,"
+            if re.search(value, cs) or (re.search(value, (ROOT / "scripts" / "conference_sectors.py").read_text())
+                                        and new_lit not in cs):
+                errors += fail("the conference crosswalk still files departments under the old sector name")
+            old_key = RG._dict_literal((ROOT / "scripts" / "supplier_categories.py").read_text(),
+                                       "SECTOR_KEYS")[n["old"]]
+            if f'{new_lit}: "{old_key}"' not in sc:
+                errors += fail("a renamed sector lost its SLED HQ key")
+            k_moved = (ROOT / "scripts" / "supplier_categories.py").read_text()
+            m = re.search(re.escape(f'({json.dumps(n["b"])}, {json.dumps(n["moved"])}): ') + r'"([^"]+)"', k_moved)
+            if not m or f'({new_lit}, {json.dumps(n["moved"])}): "{m.group(1)}"' not in sc:
+                errors += fail("a moved category lost its SLED HQ key")
+            if f'({json.dumps(n["b"])}, {json.dumps(n["split"])}): "' in sc.split("CATEGORY_KEYS = {", 1)[1].split("\n}", 1)[0]:
+                errors += fail("a split category's SLED HQ key was not dropped")
+            if '("Sample Libraries", "Library Systems"): "sample-libraries/library-systems"' not in sc \
+                    or '"Sample Libraries": "sample-libraries"' not in sc:
+                errors += fail("a new sector or category was not given its SLED HQ key")
+            sem = (root / "scripts" / "semantic.py").read_text()
+            if re.search(r"\[\s*" + re.escape(json.dumps(n["b"])) + r"\s*,\s*" + re.escape(json.dumps(n["split"])), sem):
+                errors += fail("a search phrase still points at a split category (it widens to the sector)")
+            js = (root / RG.RENAMED_JS).read_text()
+            if json.loads(re.search(r"/\* RENAMED \*/(.*?)/\* /RENAMED \*/", js, re.S).group(1)) != want:
+                errors += fail("functions/_renamed.js was not written with the new map")
+            if not any("left for a person" in s for s in said):
+                errors += fail("rename_group.py does not list the old names it could not rewrite")
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+    return errors
+
+
 
 def check_a_count_is_never_a_job_title() -> int:
     """"Engineer jobs 555,845 open jobs" was a posting on the public board.
@@ -92547,6 +93092,53 @@ def check_suppliers_land_in_the_govtech_categories() -> int:
             errors += fail(f"a phone number is in data/supplier_categories.json: {phoned[:5]}")
     return errors
 
+
+def check_every_category_keeps_its_industry_key() -> int:
+    """Every category has a fixed SLED HQ key, and a key HQ joins on stays.
+
+    The industry slugs in data/supplier_categories.json were derived from the
+    names until 2026-12-15, so renaming a category or moving it to another
+    sector would have handed HQ a new industry and orphaned every supplier
+    under the old one. supplier_categories.CATEGORY_KEYS writes each down: a
+    renamed or moved category keeps its key under its new names, a new one is
+    given one. This fails while a schema category has no key, a key names a
+    category the schema lacks, two share one, category_key() does not read
+    the table, or a key shipped to HQ is gone for any reason but its category
+    being split or removed (schema.json `renamed` sends its old name to its
+    sector).
+    """
+    import group_names as G
+    import supplier_categories as SC
+    errors = 0
+    schema = json.loads((ROOT / "data" / "schema.json").read_text())
+    pairs = {(x["name"], c) for x in schema["sectors"] for c in x["categories"]}
+    keys = SC.CATEGORY_KEYS
+    for p in sorted(pairs - set(keys)):
+        errors += fail(f"{p[0]} / {p[1]} has no SLED HQ key in supplier_categories.CATEGORY_KEYS")
+    for p in sorted(set(keys) - pairs):
+        errors += fail(f"supplier_categories.CATEGORY_KEYS keys {p[0]} / {p[1]}, which schema.json lacks")
+    if len(set(keys.values())) != len(keys):
+        errors += fail("two categories share a SLED HQ key")
+    for p, k in keys.items():
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*", k):
+            errors += fail(f"{p[0]} / {p[1]} has a malformed SLED HQ key {k!r}")
+        elif p in pairs and SC.category_key(*p) != k:
+            errors += fail("supplier_categories.category_key() does not read CATEGORY_KEYS")
+            break
+    out = DATA / "supplier_categories.json"
+    if out.exists():
+        doc = json.loads(out.read_text())
+        by_key = {v: s for s, v in SC.SECTOR_KEYS.items()}
+        renamed = G.renamed_of(schema)
+        for ind in doc.get("industries") or []:
+            if ind.get("slug") in keys.values():
+                continue
+            now = G.is_old(by_key.get(ind.get("sector"), ""), ind.get("name"), renamed)
+            if now is None or G.split(now)[1] is not None:
+                errors += fail(f"SLED HQ joins on industry {ind.get('slug')!r} ({ind.get('name')}), and "
+                               f"no category carries that key now")
+    return errors
+
 def check_one_supplier_is_one_record_and_an_agency_is_none() -> int:
     """merge_supplier_records (owner, 2026-10-23: merge the duplicates and pull
     the agencies) and the bare-host re-read:
@@ -99560,6 +100152,9 @@ def main() -> int:
     errors += check_headline_counts_openings()
     errors += check_admin_blurbs_have_no_typed_counts()
     errors += check_queues_do_not_propose_deleted_categories()
+    errors += check_old_group_names_open_what_they_became()
+    errors += check_code_maps_name_only_live_groups()
+    errors += check_rename_group_moves_every_stored_name()
     errors += check_a_count_is_never_a_job_title()
     errors += check_a_card_link_yields_the_title_not_the_whole_card()
     errors += check_refresh_renders_a_shell_before_saying_unknown()
@@ -99820,6 +100415,7 @@ def main() -> int:
     errors += check_the_claude_inbox_lists_and_settles()
     errors += check_who_each_supplier_is()
     errors += check_suppliers_land_in_the_govtech_categories()
+    errors += check_every_category_keeps_its_industry_key()
     errors += check_one_supplier_is_one_record_and_an_agency_is_none()
     errors += check_a_person_can_release_a_held_supplier()
     errors += check_the_belt_says_when_nothing_publishes()
