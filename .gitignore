@@ -70,3 +70,14 @@ data/beta_codes.jsonl
 # `git add -A` must not pick up a copy somebody made locally.
 /trial-results.json
 /data/page_reads.tmp
+
+# THE PRIVATE BACKUP NEVER ENTERS THIS REPOSITORY (owner, 2026-12-14: "Your
+# Mac (nightly export, never in the public repo)"). Every alert subscriber's
+# address and token, every claim, every saved role. scripts/backup_private.py
+# refuses a folder inside any git work tree; these lines are the second lock,
+# for a copy somebody drags in by hand. Every file it writes ends in one of
+# these (check_a_private_backup_cannot_be_committed).
+sledjobs-private-backup/
+.sledjobs-private-backup
+*.private.json
+*.private.sql
