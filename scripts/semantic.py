@@ -308,14 +308,13 @@ CONCEPTS: list[dict[str, Any]] = [
              "community engagement", "public engagement", "surveys",
              "benchmarking", "reporting"],
      "go": [["General Gov", "Strategy & Performance"]]},
-    # schema.json carries BOTH "Elections" and "Elections & Voting" in General
-    # Gov. every company sits in the first one today, but a search that only
-    # knew one spelling would go blind the day a record lands in the other, and
-    # nothing would ever say so. the words reach both.
+    # schema.json carried BOTH "Elections" and "Elections & Voting" in General
+    # Gov, and these words reached both. The second never held a company and
+    # was deleted on 2026-12-15, so they reach the one.
     {"say": ["elections", "election", "voting", "vote", "ballot", "ballots",
              "voter", "voters", "voter registration", "poll worker",
              "poll workers", "polling place", "vote by mail", "redistricting"],
-     "go": [["General Gov", "Elections"], ["General Gov", "Elections & Voting"]]},
+     "go": [["General Gov", "Elections"]]},
     {"say": ["libraries", "library", "librarian", "librarians", "ils",
              "integrated library system", "ebooks", "e-books", "circulation",
              "makerspace", "cataloging", "interlibrary loan"],
