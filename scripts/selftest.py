@@ -14931,6 +14931,576 @@ def check_the_key_never_reaches_the_repository() -> int:
     return errors
 
 
+# ---- the private backup on the owner's Mac (owner, 2026-12-14) -------------------------
+# scripts/backup_private.py copies subscriptions, claims and saved roles out of
+# Cloudflare. Every check below drives it over _backup_world: a Cloudflare API
+# on no network, KV a dict and D1 a real SQLite database, so the paging, the
+# SQL and the restore run for real and nothing leaves this machine.
+
+def _backup_world(page: int = 2):
+    import sqlite3
+    import backup_private as bp
+    at = chr(64)
+    w = types.SimpleNamespace()
+    w.bp = bp
+    w.tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-backup-"))
+    # pages of three, so the eight saved roles take three D1 pages and the
+    # keyset paging runs across an owner boundary
+    page_was, bp.PAGE = bp.PAGE, 3
+
+    def close():
+        bp.PAGE = page_was
+        shutil.rmtree(w.tmp, ignore_errors=True)
+
+    w.close = close
+    w.token = "cfBACKUPTOKENMARK" + "q" * 31
+    # every string below that is a record's is a marker the log must never carry
+    w.marks = ["SUBTOKENMARK1", "SUBTOKENMARK2", "CLAIMTOKENMARK", "ADDRESSMARK",
+               "VALUEMARK", "ROWOWNERMARK", "ROWITEMMARK", "PROPMARK", "METAMARK", w.token]
+    w.address = "addressmark.person" + at + "mail.test"
+    w.marks.append(w.address)
+    sub = {"email": w.address, "confirmed": True, "families": ["VALUEMARK"]}
+    w.kv = {
+        "sub:SUBTOKENMARK1": (json.dumps(sub).encode(), None, None),
+        "sub:SUBTOKENMARK2": (json.dumps(dict(sub, confirmed=False)).encode(), 1_999_999_000, None),
+        "em:" + "ab" * 32: (b"SUBTOKENMARK1", None, None),
+        "claim:CLAIMTOKENMARK": (json.dumps({"company_id": "acme", "email": w.address}).encode(),
+                                 None, {"note": "METAMARK"}),
+        "claimco:acme": (b"\xff\xfeCLAIMTOKENMARK", None, None),          # not UTF-8
+        "claimprop:acme:1:ab12cd34": (b'{"text": "PROPMARK"}', 1_000_000_000, None),  # long expired
+        "rl:ADDRESSMARK": (b"3", 1_999_999_000, None),
+        "cap:signin:x": (b"1", 1_999_999_000, None),
+        "beta:codes": (b"{}", None, None),
+        "worth:tag": (b"1", None, None),
+    }
+    w.db = sqlite3.connect(":memory:")
+    for s in bp.D1_SCHEMA:
+        w.db.execute(s)
+    w.rows = [(f"ROWOWNERMARK{i % 3}", f"role-{i}", f"ROWITEMMARK {i} it's a \"quote\"; -- not a comment\n",
+               f"2026-12-0{1 + i % 5}T00:00:00Z", None if i % 4 else "2026-11-01T00:00:00Z")
+              for i in range(8)]
+    w.db.executemany("INSERT INTO saved_roles VALUES (?, ?, ?, ?, ?)", w.rows)
+    w.owners = [(f"ROWOWNERMARK{i}", 3 + i, "2026-12-01", 2) for i in range(3)]
+    w.db.executemany("INSERT INTO saved_owners VALUES (?, ?, ?, ?)", w.owners)
+    w.calls = []
+    w.fail = None
+
+    def http(method, url, *, headers, params=None, json_body=None):
+        w.calls.append((method, url))
+        if headers.get("authorization") != "Bearer " + w.token:
+            return 401, b'{"success": false, "errors": [{"code": 10000, "message": "Authentication error"}]}', {}
+        if w.fail:
+            got = w.fail(method, url, params, json_body)
+            if got is not None:
+                return got
+        if method == "GET" and url.endswith("/keys"):
+            names = sorted(w.kv)
+            start = int((params or {}).get("cursor") or 0)
+            chunk, nxt = names[start:start + page], start + page
+            res = []
+            for n in chunk:
+                d = {"name": n}
+                if w.kv[n][1]:
+                    d["expiration"] = w.kv[n][1]
+                if w.kv[n][2]:
+                    d["metadata"] = w.kv[n][2]
+                res.append(d)
+            return 200, json.dumps({"success": True, "result": res, "result_info": {
+                "count": len(chunk), "cursor": str(nxt) if nxt < len(names) else ""}}).encode(), {}
+        m = re.search(r"/storage/kv/namespaces/[^/]+/values/([^/]+)$", url)
+        if method == "GET" and m:
+            n = up.unquote(m.group(1))
+            if n not in w.kv:
+                return 404, b'{"success": false, "errors": [{"code": 10009, "message": "key not found"}]}', {}
+            return 200, w.kv[n][0], {}
+        if method == "POST" and url.endswith("/query"):
+            cur = w.db.execute(json_body["sql"], json_body["params"])
+            cols = [d[0] for d in cur.description or []]
+            rows = [dict(zip(cols, r)) for r in cur.fetchall()]
+            return 200, json.dumps({"success": True, "errors": [], "messages": [], "result": [
+                {"results": rows, "success": True, "meta": {}}]}).encode(), {}
+        return 404, b'{"success": false, "errors": [{"code": 7003, "message": "Could not route"}]}', {}
+
+    w.http = http
+    w.cfg = w.tmp / "settings" / "cf_backup.json"
+    w.tok = w.tmp / "settings" / "cf_backup_token"
+    w.cfg.parent.mkdir(mode=0o700)
+    w.cfg.write_text(json.dumps({"account_id": "a" * 32, "kv_namespace_id": "b" * 32,
+                                 "d1_database_id": "12345678-9abc-def0-1234-56789abcdef0"}))
+    w.tok.write_text(w.token + "\n")
+    os.chmod(w.tok, 0o600)
+    w.dest = w.tmp / "local" / "sledjobs-private-backup"
+
+    def run(*args, dest=None, today=dt.date(2026, 12, 14), provider=lambda d: False,
+            paste=None, now=None):
+        argv = list(args)
+        if "--restore-kit" not in argv and "--save-token" not in argv:
+            argv += ["--dest", str(dest or w.dest)]
+        argv += ["--config", str(w.cfg), "--token-file", str(w.tok)]
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+            rc = bp.main(argv, http=w.http, sleep=lambda n: None, today=today,
+                         provider=provider, paste=paste or (lambda: ""), now=now)
+        return rc, buf.getvalue()
+
+    w.run = run
+    return w
+
+
+def _backup_tree(root: pathlib.Path) -> set:
+    return {str(p.relative_to(root)) for p in root.rglob("*")} if root.exists() else set()
+
+
+def check_the_private_backup_writes_only_outside_the_repo() -> int:
+    """The backup holds every subscriber's address and token; the repository
+    is public (owner, 2026-12-14: "never in the public repo").
+
+    backup_private refuses a folder inside this checkout, inside ANY git work
+    tree (a .git folder, or the .git file a worktree has), inside a folder that
+    syncs off the Mac (iCloud's Desktop & Documents is the case on his Mac: the
+    owner's answer was "Your Mac"), or a folder already holding other things.
+    Each refusal happens before a single request is sent and leaves nothing on
+    disk. A good run writes the night under the folder it was given and
+    nowhere else, folders 700 and files 600, and the checkout's git status
+    does not move.
+    """
+    errors = 0
+    w = _backup_world()
+    bp = w.bp
+    try:
+        st0 = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"],
+                             cwd=ROOT, capture_output=True, text=True).stdout
+        other = w.tmp / "another-repo"
+        (other / ".git").mkdir(parents=True)
+        worktree = w.tmp / "a-worktree"
+        worktree.mkdir()
+        (worktree / ".git").write_text("gitdir: elsewhere\n")
+        busy = w.tmp / "busy"
+        busy.mkdir()
+        (busy / "somebody-elses.txt").write_text("x")
+        (busy / "2026-01-01").mkdir()
+        icloud = w.tmp / "synced"
+        icloud.mkdir()
+        for dest, why, provider in (
+                (ROOT / "sledjobs-private-backup-probe", "this checkout", None),
+                (ROOT / "data" / "backup-probe", "this checkout's data/", None),
+                (other / "deep" / "backup", "another git repository", None),
+                (worktree / "backup", "a git worktree (.git is a file)", None),
+                (icloud / "backup", "a folder a file provider syncs", lambda d: d == icloud),
+                (busy, "a folder holding somebody else's things", None)):
+            before = _backup_tree(w.tmp)
+            existed = os.path.lexists(dest)
+            w.calls.clear()
+            try:
+                rc, out = w.run(dest=dest, provider=provider or (lambda d: False))
+            finally:
+                left_behind = os.path.lexists(dest) and not existed
+                if left_behind and dest.name.endswith("backup-probe"):
+                    shutil.rmtree(dest, ignore_errors=True)     # never leave it in the checkout
+            if rc != 1 or "refused" not in out:
+                errors += fail(f"backup_private wrote into {why} (exit {rc}): {out.strip()[:160]!r}")
+            if w.calls:
+                errors += fail(f"backup_private asked Cloudflare {len(w.calls)} time(s) before "
+                               f"refusing {why}: the destination is checked first")
+            if left_behind or _backup_tree(w.tmp) != before:
+                errors += fail(f"refusing {why} still left something on disk")
+        if sorted(p.name for p in busy.iterdir()) != ["2026-01-01", "somebody-elses.txt"]:
+            errors += fail("a refused folder's own contents changed")
+        # the cloud folders by name, whatever the file provider says
+        home = pathlib.Path.home()
+        for p in (home / "Library" / "Mobile Documents" / "com~apple~CloudDocs" / "b",
+                  home / "Library" / "CloudStorage" / "Dropbox" / "b"):
+            if not bp.synced_folder(p, provider=lambda d: False):
+                errors += fail(f"{p} syncs off the Mac and backup_private would write there")
+        # the default is local: not ~/Documents or ~/Desktop (iCloud on his Mac), not the repo
+        d = bp.default_dest()
+        if (home / "Documents") in d.parents or (home / "Desktop") in d.parents \
+                or bp.git_tree_above(d) is not None or "Application Support" not in d.parts:
+            errors += fail(f"the default backup folder is {d}: it belongs in "
+                           f"~/Library/Application Support, on this Mac and outside every repo")
+        if bp.config_dir() != home / ".config" / "sledjobs":
+            errors += fail(f"the token and ids are looked for in {bp.config_dir()}, not "
+                           f"~/.config/sledjobs beside the other keys")
+        # a token anybody on the Mac can read, or kept in a repository, is refused
+        os.chmod(w.tok, 0o644)
+        w.calls.clear()
+        rc, out = w.run()
+        if rc != 1 or "chmod 600" not in out or w.calls:
+            errors += fail(f"a token file readable by others was used (exit {rc}, "
+                           f"{len(w.calls)} request(s)): {out.strip()[:160]!r}")
+        os.chmod(w.tok, 0o600)
+        try:
+            bp.read_token(other / "cf_backup_token")
+            errors += fail("read_token accepted a token file inside a git repository")
+        except bp.Refused:
+            pass
+        # the good run
+        before = _backup_tree(w.tmp)
+        rc, out = w.run()
+        made = _backup_tree(w.tmp) - before
+        outside = sorted(p for p in made if not (w.tmp / p).resolve().is_relative_to(w.dest.resolve())
+                         and (w.tmp / p) not in w.dest.parents)
+        if rc != 0:
+            errors += fail(f"the backup did not run over a working API (exit {rc}): {out.strip()[:200]!r}")
+        elif outside:
+            errors += fail(f"backup_private wrote outside its folder: {outside[:5]}")
+        night = w.dest / "2026-12-14"
+        for p in (w.dest, night):
+            if p.is_dir() and p.stat().st_mode & 0o777 != 0o700:
+                errors += fail(f"{p.name} is mode {p.stat().st_mode & 0o777:o}, not 700")
+        files = [p for p in w.dest.rglob("*") if p.is_file()]
+        if not files or not (w.dest / bp.MARKER).is_file():
+            errors += fail("the good run left no files, or no marker of whose folder this is")
+        for p in files:
+            if p.stat().st_mode & 0o777 != 0o600:
+                errors += fail(f"{p.name} is mode {p.stat().st_mode & 0o777:o}, not 600")
+        st1 = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"],
+                             cwd=ROOT, capture_output=True, text=True).stdout
+        if st0 != st1:
+            errors += fail("a backup run changed this checkout's git status")
+    finally:
+        w.close()
+    return errors
+
+
+def check_the_private_backup_keeps_n_nights() -> int:
+    """--keep N nights, and never fewer because something went wrong.
+
+    Pruning removes only real date-named folders in its own (marked) folder,
+    oldest first, never tonight's, never through a symlink, and never anything
+    else that sits there. A run that could not read Cloudflare - a 403, a
+    database that answers 500 every time - writes no night and prunes nothing,
+    so a week of failures still leaves the last good copies. A second run on
+    the same day replaces that night whole. A night with less than half the
+    records of the one before says so (a wipe is what this exists for).
+    """
+    errors = 0
+    w = _backup_world()
+    bp = w.bp
+    try:
+        bp.prepare_root(w.dest)
+        for day in range(1, 7):
+            n = w.dest / f"2026-12-0{day}"
+            bp.make_private_dir(n)
+            bp.write_private(n / bp.SUMMARY_FILE, json.dumps({"kv_records": 5, "d1_rows": 5}))
+        (w.dest / "notes.txt").write_text("mine")
+        (w.dest / "2026-13-45").mkdir()                      # not a date
+        (w.dest / "keepme").mkdir()
+        target = w.tmp / "elsewhere"
+        target.mkdir()
+        (target / "precious").write_text("x")
+        (w.dest / "2026-11-30").symlink_to(target)          # oldest name, and a symlink
+        (w.dest / ".2026-12-05.partial-123").mkdir()        # a run that died mid-write
+        rc, out = w.run("--keep", "3", today=dt.date(2026, 12, 7))
+        left = sorted(p.name for p in w.dest.iterdir())
+        want = sorted([bp.MARKER, "notes.txt", "2026-13-45", "keepme", "2026-11-30",
+                       "2026-12-05", "2026-12-06", "2026-12-07"])
+        if rc != 0 or left != want:
+            errors += fail(f"--keep 3 left {left} (exit {rc}); it keeps the three newest nights "
+                           f"and touches nothing that is not one")
+        if not (target / "precious").exists():
+            errors += fail("pruning followed a symlink and deleted what it pointed at")
+        if "removed 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04" not in out:
+            errors += fail(f"the log does not name the nights it removed: {out.strip()[-200:]!r}")
+        # the same day again, after a change: replaced whole, nothing left over
+        w.kv["sub:SUBTOKENMARK3"] = (b'{"email": "x"}', None, None)
+        rc, out = w.run("--keep", "3", today=dt.date(2026, 12, 7))
+        got = json.loads((w.dest / "2026-12-07" / bp.KV_FILE).read_text())
+        if rc != 0 or "sub:SUBTOKENMARK3" not in {r["key"] for r in got}:
+            errors += fail("a second run on the same day did not replace that night")
+        if any(p.name.startswith(".2026") for p in w.dest.iterdir()):
+            errors += fail("a run left a half-written dot-folder behind")
+        # failures write nothing and prune nothing
+        snapshot = sorted(p.name for p in w.dest.iterdir())
+        for label, hook, want_rc, must in (
+                ("a revoked token", lambda m, u, p, b: (403, b'{"success": false, "errors": '
+                                                         b'[{"code": 10000, "message": "Authentication error"}]}', {})
+                 if u.endswith("/keys") else None, 2, bp.KV_NEED),
+                ("a database that is down", lambda m, u, p, b: (500, b"{}", {})
+                 if u.endswith("/query") else None, 2, "gave up"),
+                ("a wrong namespace id", lambda m, u, p, b: (404, b"{}", {})
+                 if u.endswith("/keys") else None, 2, "cf_backup.json"),
+                ("no answer at all", lambda m, u, p, b: (_ for _ in ()).throw(OSError("down")),
+                 2, "no answer"),
+                ("D1 refused", lambda m, u, p, b: (403, b"{}", {})
+                 if u.endswith("/query") else None, 2, bp.D1_NEED)):
+            w.fail = hook
+            rc, out = w.run("--keep", "1", today=dt.date(2026, 12, 9))
+            w.fail = None
+            now_there = sorted(p.name for p in w.dest.iterdir())
+            if rc != want_rc or now_there != snapshot:
+                errors += fail(f"with {label} the backup exited {rc} and the folder went from "
+                               f"{snapshot} to {now_there}: a failed read writes and prunes nothing")
+            if must not in out or "No night was written" not in out:
+                errors += fail(f"with {label} the message does not say what to do: {out.strip()[:200]!r}")
+        rc, out = w.run("--keep", "0")
+        if rc != 1:
+            errors += fail(f"--keep 0 was accepted (exit {rc}); it would prune every night")
+        # a sharp fall says so
+        n = w.dest / "2026-12-08"
+        bp.make_private_dir(n)
+        bp.write_private(n / bp.SUMMARY_FILE, json.dumps({"kv_records": 400, "d1_rows": 100}))
+        rc, out = w.run("--keep", "30", today=dt.date(2026, 12, 9))
+        if rc != 0 or "WARNING" not in out or "500" not in out:
+            errors += fail(f"a night with a fraction of the last night's records passed without "
+                           f"a word: {out.strip()[-200:]!r}")
+    finally:
+        w.close()
+    return errors
+
+
+def check_the_private_backup_never_prints_a_record() -> int:
+    """Counts, prefixes and table names; never a key, a value, an address, a
+    token or a row - in a good run, --check, --save-token, --restore-kit, or
+    any failure.
+
+    A subscription's KV key IS the subscriber's credential, and a KV value's
+    URL carries the key, so an exception's own text (requests puts the URL in
+    it) is never printed: a failed request is named by its status and
+    Cloudflare's numeric code; Cloudflare's own words are never quoted,
+    since an error can repeat what it was handed. The files themselves must hold every record, or a backup that saved
+    nothing would pass this.
+    """
+    import base64
+    errors = 0
+    w = _backup_world()
+    bp = w.bp
+    said = []
+    try:
+        said.append(("a good run", *w.run()))
+        said.append(("--check", *w.run("--check")))
+        night = w.dest / "2026-12-14"
+        said.append(("--restore-kit", *w.run("--restore-kit", str(night))))
+        said.append(("--save-token", *w.run("--save-token", paste=lambda: w.token)))
+        # the request that dies with the URL in its message
+        boom = lambda m, u, p, b: (_ for _ in ()).throw(
+            ConnectionError(f"HTTPSConnectionPool: Max retries exceeded with url: {u}")) \
+            if "/values/" in u else None
+        w.fail = boom
+        said.append(("a value read that raised", *w.run(today=dt.date(2026, 12, 15))))
+        # Cloudflare's own words, carrying what must not be repeated
+        loud = json.dumps({"success": False, "errors": [{"code": 10000, "message":
+                           f"denied for {w.address} with {w.token}"}]}).encode()
+        w.fail = lambda m, u, p, b: (403, loud, {}) if u.endswith("/keys") else None
+        said.append(("a refusal quoting a token", *w.run(today=dt.date(2026, 12, 15))))
+        w.fail = lambda m, u, p, b: (400, json.dumps({"success": False, "errors": [
+            {"code": 7500, "message": "near ROWITEMMARK: syntax error"}]}).encode(), {}) \
+            if u.endswith("/query") else None
+        w.calls.clear()
+        said.append(("a D1 error", *w.run(today=dt.date(2026, 12, 15))))
+        asked = sum(1 for m, u in w.calls if u.endswith("/query"))
+        if asked != 1:
+            errors += fail(f"a D1 query Cloudflare refused as malformed (HTTP 400) was sent "
+                           f"{asked} times: only 429 and 5xx are worth asking again")
+        w.fail = lambda m, u, p, b: (500, loud, {}) if "/values/" in u else None
+        said.append(("a value read that failed", *w.run(today=dt.date(2026, 12, 15))))
+        # a record deleted between the list and the read is left out, and counted
+        gone_key = "claim:CLAIMTOKENMARK"
+        w.fail = lambda m, u, p, b: (404, b'{"success": false, "errors": [{"code": 10009}]}', {}) \
+            if u.endswith("/values/" + up.quote(gone_key, safe="")) else None
+        said.append(("a record deleted mid-read", *w.run(today=dt.date(2026, 12, 16))))
+        later = {r["key"] for r in json.loads((w.dest / "2026-12-16" / bp.KV_FILE).read_text())}
+        if said[-1][1] != 0 or gone_key in later or "1 deleted while it read" not in said[-1][2]:
+            errors += fail(f"a KV record deleted between the list and the read was kept, or not "
+                           f"counted (exit {said[-1][1]}): {said[-1][2].strip()[:160]!r}")
+        w.fail = None
+        for label, rc, out in said:
+            leaked = [m for m in w.marks if m in out]
+            if leaked:
+                errors += fail(f"backup_private printed record contents in {label}: {leaked}")
+        rcs = {label: rc for label, rc, _ in said}
+        ok = ("a good run", "--check", "--restore-kit", "--save-token", "a record deleted mid-read")
+        if [rcs[k] for k in ok] != [0] * len(ok) or any(rcs[k] != 2 for k in rcs if k not in ok):
+            errors += fail(f"exit codes were {rcs}: 0 for the five that work, 2 for every "
+                           f"failed read")
+        if "403" not in said[5][2] or bp.KV_NEED not in said[5][2]:
+            errors += fail(f"a refused token is not named as one: {said[5][2].strip()[:200]!r}")
+        # the files hold every record the log left out
+        kv = {r["key"]: r for r in json.loads((night / bp.KV_FILE).read_text())}
+        want = {k for k in w.kv if k.split(":", 1)[0] in bp.KV_PREFIXES}
+        if set(kv) != want:
+            errors += fail(f"the KV copy holds {sorted(kv)}, not every subscription and claim "
+                           f"record ({sorted(want)}) and nothing else")
+        else:
+            for k, (raw, exp, meta) in w.kv.items():
+                if k not in kv:
+                    continue
+                r = kv[k]
+                back = base64.b64decode(r["value"]) if r.get("base64") else r["value"].encode()
+                if back != raw or r.get("expiration") != exp or r.get("metadata") != meta:
+                    errors += fail(f"the KV copy of a {k.split(':')[0]} record is not the record")
+        d1 = json.loads((night / bp.D1_FILE).read_text())
+        roles = sorted(tuple(r[c] for c in bp.D1_COLUMNS["saved_roles"]) for r in d1["saved_roles"])
+        owners = sorted(tuple(r[c] for c in bp.D1_COLUMNS["saved_owners"]) for r in d1["saved_owners"])
+        if roles != sorted(w.rows) or owners != sorted(w.owners):
+            errors += fail(f"the D1 copy holds {len(roles)} saved roles and {len(owners)} owners, "
+                           f"not the database's {len(w.rows)} and {len(w.owners)}")
+        stored = w.tok.read_text().strip()
+        if stored != w.token or w.tok.stat().st_mode & 0o777 != 0o600:
+            errors += fail("--save-token did not store the clipboard's token, alone, mode 600")
+        for bad in ("", "two words " + "x" * 40, "short"):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                rc = bp.save_token(w.tmp / "settings" / "other_token", paste=lambda: bad)
+            if rc == 0 or (w.tmp / "settings" / "other_token").exists() \
+                    or (bad and bad in buf.getvalue()):
+                errors += fail(f"--save-token stored, or echoed, a clipboard that is not a token "
+                               f"({len(bad)} characters)")
+    finally:
+        w.close()
+    return errors
+
+
+def check_the_private_backup_restores_what_it_saved() -> int:
+    """The restore kit puts back what the night held, and nothing newer is lost.
+
+    KV: wrangler's bulk format exactly (key, value, expiration, metadata,
+    base64 and no other field, which wrangler refuses), minus what has expired
+    since: Cloudflare refuses an expiration under a minute ahead and one
+    refusal fails the whole write. --prefix narrows it. D1: the SQL runs on a
+    real SQLite. Into an empty database it makes the tables (as saved.js
+    makes them; the two copies of the schema must agree) and every row comes
+    back byte for byte; into a database that holds a newer row it leaves that
+    row alone and moves every owner's version on, so a page that read before
+    the restore reads again instead of writing over it.
+    """
+    import sqlite3
+    errors = 0
+    w = _backup_world()
+    bp = w.bp
+    try:
+        js = (ROOT / "functions" / "api" / "saved.js").read_text()
+        for table in bp.D1_COLUMNS:
+            m = re.search(r"`(CREATE TABLE IF NOT EXISTS %s \([^`]*)`" % table, js)
+            mine = [s for s in bp.D1_SCHEMA if f"EXISTS {table} " in s]
+            if not m or len(mine) != 1 or " ".join(m.group(1).split()) != " ".join(mine[0].split()):
+                errors += fail(f"backup_private's {table} schema is not saved.js's: a restore "
+                               f"into a fresh database would make a different table")
+        rc, out = w.run()
+        night = w.dest / "2026-12-14"
+        now = 1_500_000_000.0
+        rc2, out2 = w.run("--restore-kit", str(night), now=now)
+        kit = night / bp.RESTORE_DIR
+        if rc != 0 or rc2 != 0:
+            return errors + fail(f"the backup or its restore kit did not run: {(out + out2)[-300:]!r}")
+        if kit.stat().st_mode & 0o777 != 0o700 or any(
+                p.stat().st_mode & 0o777 != 0o600 for p in kit.iterdir()):
+            errors += fail("the restore kit's files are readable by others")
+        kv = json.loads((kit / bp.RESTORE_KV).read_text())
+        keys = {r["key"] for r in kv}
+        if "claimprop:acme:1:ab12cd34" in keys:
+            errors += fail("the restore kit kept a record that had expired; wrangler would refuse "
+                           "the whole bulk write")
+        if keys != {k for k in w.kv if k.split(":", 1)[0] in bp.KV_PREFIXES} - {"claimprop:acme:1:ab12cd34"}:
+            errors += fail(f"the restore kit holds {sorted(keys)}")
+        if any(set(r) - {"key", "value", "expiration", "metadata", "base64"} for r in kv) \
+                or not all(isinstance(r["value"], str) for r in kv) \
+                or not any(r.get("base64") is True for r in kv):
+            errors += fail("the restore kit's records are not in wrangler's bulk format")
+        if "wrangler kv bulk put --remote" not in out2 or "wrangler d1 execute" not in out2:
+            errors += fail(f"the restore kit does not say what to run: {out2.strip()[-200:]!r}")
+        rc3, out3 = w.run("--restore-kit", str(night), "--prefix", "sub", "--prefix", "em", now=now)
+        only = {r["key"].split(":")[0] for r in json.loads((kit / bp.RESTORE_KV).read_text())}
+        if rc3 != 0 or only != {"sub", "em"}:
+            errors += fail(f"--prefix sub --prefix em gave {sorted(only)}")
+        # D1 into an empty database
+        sql = (kit / bp.RESTORE_D1).read_text()
+        fresh = sqlite3.connect(":memory:")
+        fresh.executescript(sql)
+        got = sorted(fresh.execute("SELECT owner, id, item, saved_at, removed_at FROM saved_roles"))
+        if got != sorted(w.rows):
+            errors += fail(f"restored into an empty database, {len(got)} of {len(w.rows)} saved "
+                           f"roles came back as they were")
+        v = dict(fresh.execute("SELECT owner, v FROM saved_owners"))
+        if v != {o: n + 1 for o, n, _, _ in w.owners}:
+            errors += fail(f"restored owners' versions are {v}: each moves on by one")
+        # D1 into a database that has moved on
+        live = sqlite3.connect(":memory:")
+        for s in bp.D1_SCHEMA:
+            live.execute(s)
+        newer = (w.rows[0][0], w.rows[0][1], "NEWER", "2026-12-20T00:00:00Z", None)
+        live.execute("INSERT INTO saved_roles VALUES (?, ?, ?, ?, ?)", newer)
+        live.execute("INSERT INTO saved_owners VALUES (?, 40, '2026-12-20', 1)", (w.rows[0][0],))
+        live.executescript(sql)
+        row = live.execute("SELECT owner, id, item, saved_at, removed_at FROM saved_roles "
+                           "WHERE owner = ? AND id = ?", newer[:2]).fetchone()
+        if row != newer:
+            errors += fail("a restore overwrote a saved role that was newer than the backup")
+        if live.execute("SELECT count(*) FROM saved_roles").fetchone()[0] != len(w.rows):
+            errors += fail("a restore did not put back the rows that were missing")
+        if live.execute("SELECT v FROM saved_owners WHERE owner = ?", (w.rows[0][0],)).fetchone()[0] != 41:
+            errors += fail("a restore did not move a live owner's version on by one")
+        if bp.sql_literal("it's") != "'it''s'" or bp.sql_literal(None) != "NULL" \
+                or bp.sql_literal(7) != "7":
+            errors += fail("sql_literal does not write SQLite literals")
+    finally:
+        w.close()
+    return errors
+
+
+def check_a_private_backup_cannot_be_committed() -> int:
+    """The second lock, for a copy somebody drags into a checkout by hand, and
+    the launchd job that runs the first.
+
+    .gitignore ignores the backup folder's name and every file name the
+    script writes, anywhere in the tree (backup_private's first lock is that
+    it refuses a folder inside any work tree). The plist template runs the
+    script itself, nightly, with arguments its parser accepts and the default
+    folder (no --dest), and logs under ~/Library/Logs.
+    """
+    import plistlib
+    import backup_private as bp
+    errors = 0
+    names = [bp.KV_FILE, bp.D1_FILE, bp.SUMMARY_FILE, bp.RESTORE_KV, bp.RESTORE_D1, bp.MARKER]
+    paths = [f"{where}{n}" for n in names
+             for where in ("", "data/", "scratch/sledjobs-private-backup/2026-12-14/",
+                           "copy/2026-12-14/restore/")]
+    paths += ["sledjobs-private-backup/2026-12-14/notes.txt", "x/sledjobs-private-backup/a"]
+    got = subprocess.run(["git", "check-ignore", "--no-index", "--stdin"], cwd=ROOT,
+                         input="\n".join(paths) + "\n", capture_output=True, text=True)
+    missed = sorted(set(paths) - set(got.stdout.split()))
+    if got.returncode not in (0, 1) or missed:
+        errors += fail(f".gitignore lets a private backup file be committed: {missed[:6]}")
+    tracked = subprocess.run(["git", "ls-files", "*.private.json", "*.private.sql",
+                              "*sledjobs-private-backup*"], cwd=ROOT,
+                             capture_output=True, text=True).stdout.split()
+    if tracked:
+        errors += fail(f"a private backup file is tracked: {tracked[:5]}")
+    plist = ROOT / "deploy" / "launchd" / "com.sledjobs.backup.plist"
+    if not plist.exists():
+        return errors + fail(f"{plist.relative_to(ROOT)} is missing: the nightly job's template")
+    home = "/owner-home"
+    doc = plistlib.loads(plist.read_text().replace("__HOME__", home)
+                         .replace("__PYTHON__", "/usr/bin/python3").encode())
+    args = doc.get("ProgramArguments") or []
+    if doc.get("Label") != plist.stem:
+        errors += fail(f"the backup plist's Label is {doc.get('Label')!r}, not {plist.stem}")
+    if len(args) < 2 or not args[1].endswith("/scripts/backup_private.py") \
+            or not args[1].startswith(home + "/"):
+        errors += fail(f"the backup plist does not run scripts/backup_private.py: {args}")
+    else:
+        try:
+            with contextlib.redirect_stderr(io.StringIO()):
+                a = bp.parser().parse_args(args[2:])
+            if a.check or a.save_token or a.restore_kit:
+                errors += fail(f"the nightly job runs a one-off mode: {args[2:]}")
+            # THE DEFAULT FOLDER, ALWAYS: it is the one the check above holds to the
+            # rules, and a --dest here could not be checked until the Mac runs it
+            # (in the job's own worktree, for one, which backup_private would refuse
+            # every night)
+            if a.dest:
+                errors += fail(f"the nightly job names its own folder ({a.dest}); it uses "
+                               f"the default, ~/Library/Application Support")
+        except SystemExit:
+            errors += fail(f"backup_private refuses the plist's arguments {args[2:]}")
+    if not doc.get("StartCalendarInterval"):
+        errors += fail("the backup plist has no StartCalendarInterval: it would never run")
+    for k in ("StandardOutPath", "StandardErrorPath"):
+        if not str(doc.get(k, "")).startswith(home + "/Library/Logs/"):
+            errors += fail(f"the backup plist's {k} is {doc.get(k)!r}, not under ~/Library/Logs")
+    return errors
+
+
 def check_every_workflow_command_would_parse() -> int:
     """A scheduled job must not die on a flag that does not exist.
 
@@ -93630,6 +94200,11 @@ def main() -> int:
     errors += check_a_cap_stops_the_call_it_would_pay_for()
     errors += check_an_override_cannot_beat_a_working_rule()
     errors += check_the_key_never_reaches_the_repository()
+    errors += check_the_private_backup_writes_only_outside_the_repo()
+    errors += check_the_private_backup_keeps_n_nights()
+    errors += check_the_private_backup_never_prints_a_record()
+    errors += check_the_private_backup_restores_what_it_saved()
+    errors += check_a_private_backup_cannot_be_committed()
     errors += check_every_workflow_command_would_parse()
     errors += check_both_asks_reach_the_door_with_an_answer_in_them()
     errors += check_a_proposal_is_about_the_company_it_was_asked_about()
