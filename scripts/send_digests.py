@@ -162,24 +162,37 @@ SWITCHED_ON = "the switch was turned on after this morning's run; nothing is wro
 
 
 def morning_ran_dry(day: str, cwd=ROOT) -> "bool | None":
-    """Whether GitHub lists a MORNING_WORKFLOW run created on `day` that
-    succeeded (`gh run list`, with the workflow's token in GH_TOKEN and
-    `actions: read`): True when it does, False when it lists none, None when
-    it cannot say (no gh, no token, no answer). NEVER RAISES: the send step
-    must not fail over a question it asks only to choose its words, and a None
-    gets the warning, as a False does."""
+    """Whether GitHub lists a MORNING_WORKFLOW run created on `day` in New
+    York that succeeded (`gh run list`, with the workflow's token in GH_TOKEN
+    and `actions: read`): True when it does, False when it lists none, None
+    when it cannot say (no gh, no token, no answer). NEVER RAISES: the send
+    step must not fail over a question it asks only to choose its words, and
+    a None gets the warning, as a False does.
+
+    THE DAY IS NEW YORK'S (review, 2026-12-14). GitHub reads a bare
+    `--created <date>` as a UTC day, so a digest.yml run that succeeded after
+    19:00 (EST) or 20:00 (EDT) the evening before passed for this morning's
+    dry run and hid a real warning. The query names New York's day with its
+    own offsets, and each run listed is held to it again here (created that
+    New York day, and succeeded), whatever GitHub made of the range."""
     try:
-        r = subprocess.run(["gh", "run", "list", "--workflow", MORNING_WORKFLOW, "--created", day,
-                            "--status", "success", "--json", "databaseId", "--jq", "length"],
+        from zoneinfo import ZoneInfo
+        ny, on = ZoneInfo("America/New_York"), dt.date.fromisoformat(day)
+        span = "..".join(dt.datetime.combine(on, t, ny).isoformat()
+                         for t in (dt.time(0, 0, 0), dt.time(23, 59, 59)))
+        r = subprocess.run(["gh", "run", "list", "--workflow", MORNING_WORKFLOW, "--created", span,
+                            "--status", "success", "--json", "createdAt,conclusion"],
                            cwd=str(cwd), capture_output=True, text=True, timeout=60)
-    except (OSError, subprocess.SubprocessError, ValueError):
+    except (OSError, subprocess.SubprocessError, ValueError, LookupError, ImportError):
         return None
     if r.returncode != 0:
         return None
     try:
-        return int(r.stdout.strip()) > 0
-    except ValueError:
+        runs = [(dt.datetime.fromisoformat(str(x["createdAt"]).replace("Z", "+00:00"))
+                 .astimezone(ny).date(), x.get("conclusion")) for x in json.loads(r.stdout)]
+    except (ValueError, TypeError, KeyError, AttributeError):
         return None
+    return any(d == on and c == "success" for d, c in runs)
 
 
 def eastern_now() -> dt.datetime:

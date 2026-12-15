@@ -16486,8 +16486,10 @@ def check_the_day_the_switch_is_turned_on_is_a_notice_not_an_alarm() -> int:
     is claimed, and then nobody stands in) and the alarm step reads its answer
     (the output morning_dry), so the two never disagree. Held here:
       - the question, over a stand-in `gh`: one or two runs listed, none, a gh that
-        fails, prints nothing it can count, is missing or hangs; today's successful
-        digest.yml runs are asked for once, and it never raises;
+        fails, prints nothing it can read, is missing or hangs; today's successful
+        digest.yml runs are asked for once, by the New York day with its offset (EST
+        and EDT), and a run created at 23:30 New York time the day before, or one
+        that failed, is not this morning's dry run; it never raises;
       - main() as the nightly standing in: after one or two dry mornings, the
         notice, morning_dry=1 and no warning; with no morning run, a morning that
         should have sent and failed, or GitHub unable to say, the warning as
@@ -16507,9 +16509,20 @@ def check_the_day_the_switch_is_turned_on_is_a_notice_not_an_alarm() -> int:
                  '  if [ "$FAKE_RUNS" = "fail" ]; then echo "HTTP 403" >&2; exit 1; fi\n'
                  '  echo "$FAKE_RUNS"\nfi\nexit 0\n')
 
+    # THE NEW YORK DAY, NOT GITHUB'S (review, 2026-12-14): a bare `--created <date>`
+    # is a UTC day to GitHub, so a run that succeeded at 23:30 New York time the
+    # evening before passed for this morning's dry run. The query names the day with
+    # its offsets (EST in December, EDT in July), and this gh lists every run it is
+    # handed whatever the range, so each run must be held to the day again.
+    spans = {day: "2026-12-15T00:00:00-05:00..2026-12-15T23:59:59-05:00",
+             "2026-07-14": "2026-07-14T00:00:00-04:00..2026-07-14T23:59:59-04:00"}
+
+    def ran(*created: str, conclusion: str = "success") -> str:
+        return json.dumps([{"createdAt": c, "conclusion": conclusion} for c in created])
+
     def asks_for_the_day(a: str, on: str) -> bool:
         return (a.startswith("run list") and "--workflow digest.yml" in a
-                and f"--created {on}" in a and "--status success" in a)
+                and f"--created {spans[on]}" in a and "--status success" in a)
 
     # ---- the question, asked of a stand-in gh -----------------------------------
     with tempfile.TemporaryDirectory(prefix="selftest-digest-gh-") as t:
@@ -16522,17 +16535,25 @@ def check_the_day_the_switch_is_turned_on_is_a_notice_not_an_alarm() -> int:
         keep = {n: os.environ.get(n) for n in ("PATH", "GH_LOG", "FAKE_RUNS")}
         try:
             os.environ["GH_LOG"] = str(log)
-            for label, runs, where, due in (
-                    ("one successful run listed", "1", bin_, True),
-                    ("two listed, the 06:30 run and its fallback", "2", bin_, True),
-                    ("none listed", "0", bin_, False),
-                    ("gh refused (no token, HTTP 403)", "fail", bin_, None),
-                    ("gh said nothing it can count", "[]", bin_, None),
-                    ("no gh at all", "1", empty, None)):
+            for label, on, runs, where, due in (
+                    ("one successful run listed, at 06:31", day, ran("2026-12-15T11:31:02Z"), bin_, True),
+                    ("two listed, the 06:30 run and its fallback", day,
+                     ran("2026-12-15T11:31:02Z", "2026-12-15T12:17:40Z"), bin_, True),
+                    ("none listed", day, "[]", bin_, False),
+                    ("only a run created at 23:30 New York time the day before (04:30 UTC "
+                     "today), which is NOT this morning's run", day, ran("2026-12-15T04:30:00Z"), bin_, False),
+                    ("in July (EDT), only a run at 23:30 the evening before", "2026-07-14",
+                     ran("2026-07-14T03:30:00Z"), bin_, False),
+                    ("in July (EDT), the 06:31 run", "2026-07-14", ran("2026-07-14T10:31:00Z"), bin_, True),
+                    ("a run that day that failed, which was no dry run", day,
+                     ran("2026-12-15T11:31:02Z", conclusion="failure"), bin_, False),
+                    ("gh refused (no token, HTTP 403)", day, "fail", bin_, None),
+                    ("gh said nothing it can read", day, "not json", bin_, None),
+                    ("no gh at all", day, ran("2026-12-15T11:31:02Z"), empty, None)):
                 os.environ["PATH"], os.environ["FAKE_RUNS"] = str(where), runs
                 log.write_text("")
                 try:
-                    got = sd.morning_ran_dry(day, cwd=t)
+                    got = sd.morning_ran_dry(on, cwd=t)
                 except Exception as exc:                        # noqa: BLE001
                     errors += fail(f"send_digests.morning_ran_dry raised {type(exc).__name__} when "
                                    f"{label}: the nightly's send step must never fail over it")
@@ -16541,9 +16562,10 @@ def check_the_day_the_switch_is_turned_on_is_a_notice_not_an_alarm() -> int:
                 if got is not due:
                     errors += fail(f"send_digests.morning_ran_dry answered {got!r} when {label}; "
                                    f"{due!r} is due ({'a dry morning' if due else 'the warning'})")
-                if where == bin_ and (len(asked) != 1 or not asks_for_the_day(asked[0], day)):
+                if where == bin_ and (len(asked) != 1 or not asks_for_the_day(asked[0], on)):
                     errors += fail(f"send_digests.morning_ran_dry asked gh {asked} when {label}: "
-                                   f"today's ({day}) successful digest.yml runs, once")
+                                   f"the successful digest.yml runs of {on} in New York "
+                                   f"(--created {spans[on]}), once")
         finally:
             for n, v in keep.items():
                 if v is None:
