@@ -57448,6 +57448,13 @@ def check_old_group_names_open_what_they_became() -> int:
         bad["renamed"] = {}
         if not any("spreadsheet tab" in p for p in G.problems(bad)):
             errors += fail(f"a sector named {name!r} is not refused, and export_xlsx.py cannot make its tab")
+    twice = copy.deepcopy(sample)
+    twice["sectors"].append(copy.deepcopy(twice["sectors"][0]))
+    twice["sectors"][1]["categories"].append(n["b"])
+    if not any("twice" in p for p in G.problems(twice)) \
+            or not any("never also a category" in p for p in G.problems(twice)):
+        errors += fail("a sector in schema.json twice, or a sector's name as a category, is not refused: "
+                       "nobody could tell which group a link means")
 
     # 2. validate(): a broken map refuses every write; an old name is refused by name
     co = copy.deepcopy(next(c for c in admin.read("companies.json", []) if isinstance(c, dict)))
@@ -57828,18 +57835,33 @@ def check_rename_group_moves_every_stored_name() -> int:
             def run(mv, write):
                 said.clear()
                 return RG.run(mv, tmp, root, write, "owner", "sample regroup", out=said.append)
-            for label, bad in (
+            both = {"charlie": f"{n['b']} / {n['stay']}", "delta": f"{n['b']} / {n['stay']}"}
+            for label, bad, why, ghost in (
                     ("a split that leaves a member out",
-                     [dict(moves[3], members={"charlie": f"{n['b']} / {n['stay']}"})]),
+                     [dict(moves[3], members={"charlie": f"{n['b']} / {n['stay']}"})], "moves do not say where", 0),
+                    ("a split that leaves a manual posting's company out", [dict(moves[3], members=both)],
+                     "manual.json posting p9", 1),
                     ("a member listed that is not filed there",
-                     [dict(moves[3], members={"charlie": f"{n['b']} / {n['stay']}", "delta": f"{n['b']} / {n['stay']}",
-                                              "ghost": f"{n['b']} / {n['stay']}"})]),
-                    ("a sector merged into another", [{"op": "rename", "from": n["old"], "to": n["b"]}]),
+                     [dict(moves[3], members=dict(both, ghost=f"{n['b']} / {n['stay']}"))], "are not filed under", 0),
+                    ("a sector merged into another", [{"op": "rename", "from": n["old"], "to": n["b"]}],
+                     "already a sector", 0),
                     ("a new sector with no spreadsheet colours",
-                     [{"op": "add", "sector": "Sample Libraries", "categories": ["Library Systems"]}]),
-                    ("a name nobody can use for a tab", [{"op": "rename", "from": n["old"], "to": "Public/Safety"}])):
-                if run(bad, True) == 0 or disk() != was or code() != was_code:
-                    errors += fail(f"rename_group.py lands {label}, or writes something refusing it: {said[-1:]}")
+                     [{"op": "add", "sector": "Sample Libraries", "categories": ["Library Systems"]}],
+                     "needs its xlsx colours", 0),
+                    ("a name nobody can use for a tab", [{"op": "rename", "from": n["old"], "to": "Public/Safety"}],
+                     "spreadsheet tab", 0)):
+                man = tmp / "manual.json"
+                kept_manual = man.read_bytes()
+                if ghost:
+                    m = json.loads(kept_manual)
+                    m["postings"].append({"id": "p9", "company_id": "ghost", "sector": n["b"],
+                                          "category": n["split"], "title": "AE"})
+                    man.write_text(json.dumps(m))
+                rc = run(bad, True)
+                man.write_bytes(kept_manual)
+                if rc == 0 or disk() != was or code() != was_code or not any(why in s for s in said):
+                    errors += fail(f"rename_group.py does not refuse {label} for that reason, or writes "
+                                   f"something refusing it: {said[-2:]}")
             if run(moves, False) != 0 or disk() != was or code() != was_code:
                 errors += fail(f"rename_group.py's dry run fails or writes: {said[-3:]}")
             if run(moves, True) != 0:

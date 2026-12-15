@@ -209,6 +209,20 @@ def problems(schema: dict) -> list[str]:
                        f"{'over ' + str(SHEET_MAX) + ' characters' if len(s) > SHEET_MAX else ''}"
                        f"{' and ' if len(s) > SHEET_MAX and bad else ''}"
                        f"{'it contains ' + ' '.join(bad) if bad else ''}")
+    # one name, one group: a name in twice, or a sector's name as a category,
+    # and nobody can tell which group a link or an alert means
+    names = [x.get("name") for x in (schema or {}).get("sectors") or [] if isinstance(x, dict)]
+    for s in sorted({n for n in names if names.count(n) > 1}):
+        out.append(f"sector {s!r} is in schema.json twice")
+    for s, cats in live.items():
+        for c in sorted({c for c in cats if cats.count(c) > 1}):
+            out.append(f"{s} / {c} is in schema.json twice")
+        for c in cats:
+            if c in live:
+                out.append(f"{s} / {c}: a sector is never also a category")
+            if SEP in c:
+                out.append(f"{s} / {c}: a category name cannot hold ' / ', which separates "
+                           f"a sector from its category")
     m = (schema or {}).get("renamed", {})
     if not isinstance(m, dict):
         return out + ["schema.json `renamed` must be a map of old name -> new name"]
