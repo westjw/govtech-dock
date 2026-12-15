@@ -875,6 +875,23 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
 - **`data/schema.json` is the source of truth** for sector/category names and
   xlsx tab colors. To add a sector/category: edit schema.json, then move/add
   companies, then run `python3 scripts/selftest.py` (it enforces consistency).
+  **To rename, move, split or remove one, never hand-edit: run
+  `scripts/rename_group.py MOVES.json`** (dry run by default; `--write --why
+  "..."` lands it as one journalled batch, chunked under the runaway guard).
+  It rewrites every stored copy of the name (companies primary and `also`,
+  manual postings, pending proposals, placements, rulings, briefs, suppliers,
+  exhibitors, the write-up gates), the simple code literals, the SLED HQ keys
+  (`CATEGORY_KEYS` in `supplier_categories.py`: a renamed category keeps its
+  old key) and `functions/_renamed.js`, and prints each line left for a
+  person. A split must list every member company with its new place. Old
+  names are kept in schema.json `renamed` (`scripts/group_names.py`): links,
+  KV alerts, saved rows, queues and undo resolve through it, so no old link
+  or alert breaks and KV is never migrated. A map key is never live, a
+  target always is, there are no chains. `functions/_renamed.js` restates the
+  map (a Function cannot read the repo); selftest fails while they differ,
+  and while any code map names a group that is not live
+  (`check_code_maps_name_only_live_groups`, old names included). Undo a
+  regroup with `git revert`, not the desk.
 - Keep `refresh.py` deterministic. AI-judgment work (finding a new company's
   ATS, deciding whether an odd title is an AE req) happens interactively, and
   its *conclusions* get written into `data/companies.json` (an `ats` entry, a
