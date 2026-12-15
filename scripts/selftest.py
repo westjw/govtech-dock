@@ -33909,8 +33909,9 @@ def check_a_buyer_answer_cut_off_is_asked_again_in_halves_without_a_try() -> int
     opening (never past llm.MAX_OUTPUT), quotes asked at 25 words or fewer; and an answer
     cut off at max_tokens (llm.LAST_STOP) is asked again in halves with NO try counted, down
     to one opening, where a cut-off answer is a try like any other (bounded: each re-ask is
-    of fewer openings). With a stubbed model that cuts off any answer about more than two
-    openings, or any that names the Sales Engineer."""
+    of fewer openings), and with no call left for the halves still no try is counted. With a
+    stubbed model that cuts off any answer about more than two openings, or any that names
+    the Sales Engineer."""
     import llm
     import review_roles as rr
     errors = 0
@@ -33955,6 +33956,19 @@ def check_a_buyer_answer_cut_off_is_asked_again_in_halves_without_a_try() -> int
                 or any("named" not in reads[k] for k in (_BR_AE, _BR_CSM, _BR_DA)) or sorted(sizes) != [1, 1, 1, 2, 2, 4]:
             errors += fail(f"an opening whose answer is cut off even alone kept {reads[_BR_SE]} after calls of {sizes}: "
                            f"one try for it (asked alone), the rest read in halves")
+        # NO CALL LEFT FOR THE HALVES (blind review, 2026-12-15): a cut-off answer counts no try
+        # even when the halves are never asked - they stay absent, asked on the next night
+        llm.LAST_STOP = ""
+        with _buyer_phase_on(), _rr_world(_br_files(), cutting(2), ads=_BR_ADS) as w:
+            rep = rr.run(budget=rr.Budget(max_usd=5, max_calls=1), dry_run=False, by="agent:role-review-ci-selftest")
+            sizes = [len(_rr_openings(u)) for k, u in w.asks if k == rr.KIND_BUYER]
+            path = w.tmp / "buyer_reads.json"
+            reads = json.loads(path.read_text()) if path.exists() else {}
+        tried = sorted(k for k in multi if "tries" in (reads.get(k) or {}))
+        if sizes != [4] or tried or rep["buyer"]["cut_off"] != 1 or rep["buyer"]["no_answer"]:
+            errors += fail(f"with one call, an answer about four openings cut off at max_tokens (calls {sizes}, cut "
+                           f"off {rep['buyer']['cut_off']}) kept a try for {tried}: no try counted, the halves left "
+                           f"for the next night")
     finally:
         llm.LAST_STOP = keep
     return errors
