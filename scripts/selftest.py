@@ -58925,7 +58925,15 @@ def check_old_group_names_open_what_they_became() -> int:
                    ["ghost", "?" + q({"tab": "companies", "csec": "Ghost Sector"})]],
             "pairs": [[n["old"], n["a_cat"]], [n["b"], n["moved"]], [n["b"], n["split"]], [n["b"], n["stay"]]],
             "saved": [{"sector": n["old"], "category": n["a_cat"]}, {"sector": n["b"], "category": n["split"]}],
-            "alert_sector": n["old"]}
+            "alert_sector": n["old"],
+            # saved searches in localStorage: one saved under the old sector,
+            # one under a live one, one saved since under the new name
+            "searches": [{"qs": "?" + q({"sec": n["old"], "quota": "1"}), "name": f"quota-carrying · {n['old']}",
+                          "on": "2026-12-01", "v": 2},
+                         {"qs": "?" + q({"sec": n["b"], "st": "TX"}), "name": f"{n['b']} · TX", "on": "2026-12-01",
+                          "v": 2},
+                         {"qs": "?" + q({"sec": n["new"], "quota": "1"}), "name": "mine", "on": "2026-12-16", "v": 2}],
+            "search_here": "?" + q({"sec": n["new"], "quota": "1"})}
     r = subprocess.run(["node", str(ROOT / "scripts" / "group_alias_harness.mjs")], input=json.dumps(feed),
                        capture_output=True, text=True, timeout=120, cwd=str(ROOT))
     try:
@@ -58973,6 +58981,27 @@ def check_old_group_names_open_what_they_became() -> int:
         errors += fail(f"an alert's saved roles come back under old names: {al.get('saved')}")
     if al.get("stored") != n["old"]:
         errors += fail("reading an alert's settings rewrote it in KV: a GET must not write")
+    # a signed-in person's saved roles, stored in D1 before the rename
+    d1 = fn.get("d1") or {}
+    if d1.get("skip"):
+        note(f"GET /api/saved under old names not run: {d1['skip']}")
+    elif d1.get("status") != 200 or d1.get("saved") != [[n["new"], n["a_cat"]], [n["b"], None]]:
+        errors += fail(f"GET /api/saved hands a signed-in person (and Job Hunter) their saved roles under old "
+                       f"group names: {d1}")
+    elif json.loads(d1.get("stored") or "{}").get("sector") != n["old"]:
+        errors += fail("GET /api/saved rewrote a stored row: a GET must not write")
+    # saved searches: rewritten to the new name, the duplicate it makes
+    # dropped, and the one the board settles on found again
+    want_s = [{"qs": "?" + q({"sec": n["new"], "quota": "1"}), "name": f"quota-carrying · {n['new']}"},
+              {"qs": "?" + q({"sec": n["b"], "st": "TX"}), "name": f"{n['b']} · TX"}]
+    if pg.get("searches") != want_s or pg.get("searchesStored") != [x["qs"] for x in want_s]:
+        errors += fail(f"a search saved under an old sector keeps the old name in its link and label, so the "
+                       f"board stops recognising it and a second save duplicates it: {pg.get('searches')}")
+    if pg.get("current") != feed["search_here"]:
+        errors += fail(f"currentSavedSearch does not find a search saved before the rename at the address "
+                       f"the board settles on: {pg.get('current')}")
+    if [x["qs"] for x in today.get("searches") or []] != [x["qs"] for x in feed["searches"]]:
+        errors += fail("saved searches are rewritten while nothing is renamed")
     return errors
 
 

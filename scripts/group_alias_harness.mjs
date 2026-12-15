@@ -7,15 +7,20 @@
  *           runs it), with the few controls the URL handlers touch made real
  *           enough to refuse a value no option holds, as a <select> does:
  *           oldGroup, ?sec= through applyUrl, ?csec=/&ccat= through
- *           applyCoUrl (and its notice when nothing matches), saved rows;
+ *           applyCoUrl (and its notice when nothing matches), saved rows,
+ *           saved searches kept in localStorage (searchesAll, and
+ *           currentSavedSearch at the address the board settles on);
  *   funcs - a copy of functions/ in a temp folder, with the map written
  *           between _renamed.js's markers as rename_group.py writes it:
- *           renamePair, renameSaved/cleanSaved, and an alert's settings
- *           (GET /api/alerts) for a subscription stored under an old name.
+ *           renamePair, renameSaved/cleanSaved, an alert's settings
+ *           (GET /api/alerts) for a subscription stored under an old name,
+ *           and a signed-in person's saved roles stored in D1 under old
+ *           names (GET /api/saved, on node:sqlite as saved_harness runs it).
  *
  * Input: {"renamed": {...}, "orgs": [...], "sectors": {sector: [cats]},
  *         "page": [[label, query]], "co": [[label, query]],
- *         "pairs": [[sector, category]], "saved": [row], "alert_sector": str}
+ *         "pairs": [[sector, category]], "saved": [row], "alert_sector": str,
+ *         "searches": [stored search], "search_here": query}
  */
 import { readFileSync, cpSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -123,6 +128,21 @@ function page(renamed) {
     res.co[label] = { sec: ELS["#c-sec"].value, cat: ELS["#c-cat"].value, notice: notices.join(" ") };
   }
   for (const row of input.saved) res.saved.push(unesc(run(`savedGroup(${JSON.stringify(row)})`)));
+  // saved searches, stored before the rename, read back as the page reads them
+  const kept = new Map([[run("SEARCH_KEY"), JSON.stringify(input.searches || [])]]);
+  ctx.localStorage = { getItem: (k) => (kept.has(k) ? kept.get(k) : null),
+    setItem: (k, v) => { kept.set(k, String(v)); }, removeItem: (k) => { kept.delete(k); },
+    clear() { kept.clear(); }, key: () => null, length: 0 };
+  try {
+    res.searches = run("searchesAll()").map(x => ({ qs: x.qs, name: x.name }));
+    res.searchesStored = JSON.parse(kept.get(run("SEARCH_KEY")) || "[]").map(x => x.qs);
+    ctx.location.search = input.search_here || "";
+    const cur = run("currentSavedSearch()");
+    res.current = cur ? cur.qs : null;
+  } finally {
+    ctx.localStorage = storage;
+    ctx.location.search = "";
+  }
   return res;
 }
 try {
@@ -168,6 +188,43 @@ try {
   out.funcs.alert = { status: res.status, sector: body.prefs && body.prefs.sector,
                       saved: (body.saved || []).map(r => [r.sector, r.category ?? null]),
                       stored: JSON.parse(KV.get("sub:" + token)).prefs.sector };
+  // a signed-in person's saved roles, stored in D1 before the rename, read
+  // back by GET /api/saved (the board and Job Hunter both read this)
+  let DatabaseSync = null;
+  try { ({ DatabaseSync } = await import("node:sqlite")); } catch { /* older node: said below */ }
+  if (!DatabaseSync) {
+    out.funcs.d1 = { skip: `node:sqlite is not available in node ${process.version}` };
+  } else {
+    const db = new DatabaseSync(":memory:");
+    const stmt = (sql, params = []) => ({ _sql: sql, _params: params, bind: (...p) => stmt(sql, p),
+      async all() { return { results: db.prepare(sql).all(...params), success: true }; },
+      async first() { return db.prepare(sql).get(...params) ?? null; },
+      async run() { db.prepare(sql).run(...params); return { success: true }; } });
+    const DB = { prepare: (sql) => stmt(sql), async batch(list) {
+      return list.map(s => (/^\s*SELECT/i.test(s._sql) ? { results: db.prepare(s._sql).all(...s._params) }
+        : (db.prepare(s._sql).run(...s._params), { success: true }))); } };
+    const SESSION_SECRET = "x".repeat(48);
+    const sess = await import(base + "_session.js");
+    const api = await import(base + "api/saved.js");
+    const who = "pat@example.org";
+    const cookie = (await sess.sessionCookie({ SESSION_SECRET }, who, "email")).split(";")[0];
+    const get = async () => {
+      const r = await api.onRequestGet({ env: { SESSION_SECRET, DB },
+        request: new Request("https://example.org/api/saved", { headers: { cookie } }) });
+      return { status: r.status, body: await r.json() };
+    };
+    await get();                       // the endpoint makes its own tables
+    const owner = await api.ownerKey(who);
+    input.saved.forEach((r, i) => db.prepare(
+      "INSERT INTO saved_roles (owner, id, item, saved_at, removed_at) VALUES (?, ?, ?, ?, NULL)")
+      .run(owner, `role-${i}`, JSON.stringify({ id: `role-${i}`, title: "AE", company: "Acme",
+        saved_at: "2026-12-01T00:00:00.000Z", ...r }), "2026-12-01T00:00:00.000Z"));
+    const got = await get();
+    out.funcs.d1 = { status: got.status, saved: (got.body.saved || [])
+      .sort((a, b) => String(a.id).localeCompare(String(b.id)))
+      .map(r => [r.sector, r.category ?? null]),
+      stored: db.prepare("SELECT item FROM saved_roles WHERE id = 'role-0'").get().item };
+  }
 } catch (e) {
   out.errors.push(`functions: ${e && e.stack}`);
 } finally {

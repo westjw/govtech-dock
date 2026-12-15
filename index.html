@@ -4714,7 +4714,49 @@ function searchesAll(){
     // the same records the same way: never twice
     writeSearches(v);
   }
+  const moved=searchesRenamed(v);
+  if(moved){v=moved;writeSearches(v);}
   return v;
+}
+/* A SEARCH SAVED BEFORE A GROUP WAS RENAMED (2026-12-15, the regroup: "old
+   links redirected"). applyUrl opens the group its ?sec= became (oldGroup),
+   then writeUrl puts the new name in the address, so the stored qs no longer
+   matched it: currentSavedSearch lost the search (its "first read since you
+   saved this" count went), a second save stored a duplicate, and the Saved
+   tab kept the old name. So once board.json carries the map, each stored
+   sec (and a companies search's csec/ccat) is rewritten through oldGroup in
+   place, the name's sector bit with it, a search that becomes one already
+   saved is dropped, and the store is written. Null when nothing changed. */
+function searchesRenamed(v){
+  if(!Object.keys((D&&D.renamed)||{}).length)return null;
+  const seen=new Set(), out=[];
+  let changed=false;
+  for(const x of v){
+    let u=new URLSearchParams(x.qs.slice(1)), name=x.name;
+    const was=u.get("sec");
+    if(was){const now=oldGroup(was,"")[0];
+      if(now&&now!==was){u.set("sec",now);
+        if(typeof name==="string")name=name.split(" · ").map(b=>b===was?now:b).join(" · ");}}
+    if(u.has("csec")||u.has("ccat")){
+      const [s,c]=oldGroup(u.get("csec"),u.get("ccat"));
+      if(s!==(u.get("csec")||"")||c!==(u.get("ccat")||"")){
+        // csec before ccat, where writeUrl writes them
+        const kept=[];let put=false;
+        for(const [k,val] of u){
+          if(k!=="csec"&&k!=="ccat"){kept.push([k,val]);continue}
+          if(put)continue;
+          put=true;if(s)kept.push(["csec",s]);if(c)kept.push(["ccat",c]);
+        }
+        u=new URLSearchParams(kept);
+      }
+    }
+    const qs="?"+u.toString();
+    if(qs!==x.qs||name!==x.name)changed=true;
+    if(seen.has(qs)){changed=true;continue}
+    seen.add(qs);
+    out.push(qs===x.qs&&name===x.name?x:{...x,qs,name});
+  }
+  return changed?out.filter(x=>okQs(x.qs)):null;
 }
 function writeSearches(v){
   try{localStorage.setItem(SEARCH_KEY,JSON.stringify(v.slice(0,40)));return true}catch{return false}
