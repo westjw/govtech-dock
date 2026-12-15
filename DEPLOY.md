@@ -86,10 +86,15 @@ it until step 1.
 `data/brand.json` and `FROM` in `functions/_brand.js` were changed together
 and pushed. Nothing here still sends from solesourcejobs.com.
 
+**Since 2026-12-14 the old name serves nothing** (owner: "Redirect it to
+sledjobs.com and lock its mail records now"): the code sends every request
+on it to the same address on sledjobs.com, and its mail records are yours
+to lock (§2b).
+
 **Later, when the federal board takes solesourcejobs.com**, remove it from
-this Pages project's custom domains first. Every alert link already mailed
-breaks at that moment; one confirmation email has ever been sent, so that is
-one address.
+this Pages project's custom domains first, and take the §2b mail lock off.
+Every alert link already mailed breaks at that moment; one confirmation
+email has ever been sent, so that is one address.
 
 ## 1c. The pages.dev alias was never behind Access — and now it does not matter
 
@@ -572,10 +577,10 @@ live site. Alert digests also keep going: one subscriber, and its links work
 once signed in.
 **What stops:** search indexing, because every page answers with a sign-in,
 and the public forms (alerts, add a company, claim).
-**At launch:** run `python3 scripts/selftest.py` and see "all checks
-passed" (Pages deploys a push without running it; `selftest.yml` reports on
-the push afterwards), set `GATED = false` in `functions/_gate.js`, push, wait
-for the deploy, then put path `admin` back on the three hostnames.
+**At launch: see §5.** Since 2026-12-11 launch is `BOARDS_OPEN = true`, not
+`GATED = false` (owner: "Open the job and company pages, keep the landing
+page as the front door"). Access stays on `/admin` throughout; its Path is
+already `admin` and must never be cleared.
 **Before that, enforce the content security policy** (added 2026-10-09). It
 ships REPORTING: browsers run everything and print what they would block in
 the console. While still signed in, open the board, a company page, a
@@ -602,18 +607,52 @@ on the host list. It runs because the edge copies the response's nonce
 onto it: a script carrying that nonce raised nothing, and a wrong one was
 caught.
 
-**Going private again, if launch shows a problem (about two minutes):**
-1. Set `GATED = true` in `functions/_gate.js` and push. Every page, data file
-   and endpoint shows the holding page again one deploy later. Or, faster
-   and with no push: Pages → Deployments → the last gated deployment →
-   **Rollback to this deployment**.
-2. Leave Access alone: it stays on `/admin`. Since 2026-11-13 members sign
-   in with the site's own sign-in, so the gate alone makes the boards
-   private again. Clearing the Path would lock every member out (§3).
-3. Check: `curl -s -o /dev/null -w "%{http_code}\n" "https://sledjobs.com/?tab=jobs"`
-   answers 403 (the sign-in card); `/` answers 200, the public landing page.
+**Going private again** is §5's rollback: `BOARDS_OPEN = false`, push.
 
-## 2b. www.solesourcejobs.com loops on sign-in — OPEN, verified 2026-09-03
+## 2b. solesourcejobs.com: redirected in code (2026-12-14); its mail is yours to lock
+
+**The redirect (code, live on the next deploy).** Every request on
+`solesourcejobs.com` or `www.solesourcejobs.com` that reaches the Pages
+project gets a 301 (a 308 for a POST, so a mail client's one-click
+unsubscribe stays a POST) to the same path and query on
+`https://sledjobs.com`, before the gate runs, marked `no-store` so no
+browser keeps it after the federal board takes the name. `movedHost()` in
+`functions/_middleware.js`; held by
+`check_the_site_is_signed_in_only_until_launch`. Two things answer before
+the code and are left as they are:
+- the zone's own redirect rule sends `www.solesourcejobs.com` to the apex
+  first, so a www link takes two hops (www → apex → sledjobs.com), never a
+  loop. For one hop, point that rule at `https://sledjobs.com` with the
+  path and query kept, or delete it: Rules → Redirect Rules on the
+  `solesourcejobs.com` zone.
+- Access still answers `solesourcejobs.com/admin` itself (the existing
+  application has that row). Sign in at `sledjobs.com/admin`. Do not edit
+  the application for this, and never make a second one.
+The `*.pages.dev` addresses are not redirected: they get `X-Robots-Tag:
+noindex` instead, because the same suffix carries the per-deployment and
+preview addresses, and a redirect would send every preview to production.
+
+**Lock its mail (owner, about 3 minutes; DNS, so not something the code
+can do).** Nothing sends from solesourcejobs.com since 2026-09-03 (§1b), so
+say so to every receiving server, and nobody can send mail as it:
+dash.cloudflare.com → the `solesourcejobs.com` zone → **DNS** → **Records**:
+1. Look first. A name may carry only one SPF record, so an existing `TXT`
+   starting `v=spf1` is edited to the value in step 2, not added beside.
+   An `MX` record means mail to the old name still arrives somewhere:
+   delete it unless that mailbox is still read. The old sending records
+   (`resend._domainkey` and anything named `send`) go too, and the domain
+   comes off Resend → **Domains**: a DKIM key left published would still
+   pass DMARC for whoever holds it. Leave the Pages and Access records alone.
+2. **Add record** → Type `TXT`, Name `@`, Content `v=spf1 -all`.
+3. **Add record** → Type `TXT`, Name `_dmarc`, Content
+   `v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s`.
+4. Optional, the "no mail here" record: Type `MX`, Name `@`, Mail server
+   `.`, Priority `0`.
+Verify: `dig +short TXT solesourcejobs.com` shows `"v=spf1 -all"` and
+`dig +short TXT _dmarc.solesourcejobs.com` shows the `p=reject` line.
+Take these off when the federal board takes the name: it will want its own.
+
+**History: the www sign-in loop (OPEN 2026-09-03, moot since the redirect).**
 Signing in at `www.solesourcejobs.com/admin` ends in ERR_TOO_MANY_REDIRECTS.
 A redirect rule on that zone sends every www path to the apex, **including
 Access's own callback**:
@@ -681,41 +720,112 @@ The CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets are now unused by
 any workflow. Nothing breaks if you leave them, but deleting them removes two
 credentials that no longer do anything.
 
-## 5. Going public (~5 min)
+## 5. Going public: launch option C (~10 minutes, after the legal pages)
 
-Do these in order. The first one matters most.
+The owner's pick, 2026-12-11: "Open the job and company pages, keep the
+landing page as the front door". It is ONE line: `BOARDS_OPEN` in
+`functions/_gate.js`, committed `false`. `GATED` stays `true`: `false`
+would be option B, every page and endpoint public, which was not picked.
 
-1. **Delete the stale deployments.** Pages → the project → Deployments:
-   remove `eaffc723` and `5394c974`. Those were built by a workaround that
-   published the whole repo rather than the allowlisted `public/`, and each
-   Cloudflare deployment keeps its own permanent hash URL. Behind Access that
-   was contained. Without Access it is a live copy of everything.
-2. **Repo → Settings → General → bottom → Change visibility → Public.**
-   Audited 2026-08-23: no tokens or keys in the tree or in the whole git
-   history, no `.env` ever committed, no per-company prospecting notes, no
-   personal email in the data. What becomes readable is company facts, public
-   job postings, and the conference catalog.
+**What opens when `BOARDS_OPEN = true`** (GET and HEAD, to anyone, no sign-in):
+- the board at every address except the bare `/`: `/?tab=jobs`,
+  `/?tab=companies`, `/?tab=conferences`, `/?role=<id>`. Jobs, companies and
+  conferences are one app, so the conference board opens with the other two.
+- the company pages `/c/<id>`, state pages `/s/<state>`, conference pages
+  `/e/<conference>` and their `.ics`, `/cal/<sector>.ics`,
+  `/conferences.ics` and `/feed.xml`;
+- what the board draws from: `/data/board.json`, `/data/detail/<id>.json`,
+  `/data/company-names.json`, the logos and the share cards;
+- at build time, from the same line: the front page's tickers and its three
+  board buttons open the board directly and its copy stops saying a board
+  needs a sign-in; `robots.txt` and `sitemap.xml` offer the board, and keep
+  crawlers off the doors below.
 
-   **Re-check three files that did not exist when that audit ran.** All three
-   are committed, so making the repo public publishes them and their history:
-   `data/admin_journal.jsonl` (a before-image plus a free-text `why` for every
-   admin write), `data/identity_labels.jsonl` (what you said when the website
-   check was wrong), and the `notes` field on companies in
-   `data/companies.json` (free text you type while ruling). They are clean as
-   of 2026-08-24 — no notes recorded at all, and the journal `why` lines are
-   plain facts — but they are the three places a private thought would land
-   from now on. Skim them before you flip, and again before any later flip.
-   None of the three reach the website: `build_site.py` ships `board.json`,
-   `sectors.json` and `brand.json` and nothing else.
-3. **Take the sign-in off the site (§3, "At launch").** Set `GATED = false`
-   in `functions/_gate.js` and push. Once it has deployed, put path `admin`
-   back on the Access application's three hostnames. Do NOT delete the
-   application: it still guards `/admin`. Do this last, after 1 and 2.
+**What does not change:** a signed-out visitor at `/` (with or without
+tracking parameters) still gets the arrivals-board landing page. A sign-in
+is still required for job alerts (`/alerts` without a subscriber's own
+link), `/claim`, saved roles (`/api/saved`), `/api/me`, ratings, Job Hunter
+(`/beta/` and `/api/jh/*`) and every other `/api/` endpoint. `/admin` stays
+behind Access and the admin door. A subscriber's `/alerts?t=` link and a
+mail client's one-click unsubscribe work as they do today.
+`check_launch_opens_the_boards_and_nothing_else` drives the gate with the
+switch each way, and `check_the_build_follows_the_launch_switch` builds the
+front page and crawl files each way, so the flip needs no test edit.
 
-Making the repo public is also what switches ON public submissions: the
-`add-company` issue template and its workflow (issue → a bot researches the
-company and opens a pull request → you merge) cannot be used by anyone who
-cannot see the repo.
+**In this order:**
+1. **The legal pages are live** (privacy, terms, contact). Not before.
+2. **Workers Paid, and keep Fail closed** (§3 step 1). Every request
+   already runs the Function; opening the boards invites every visitor and
+   every crawler to thousands of pages. On the free plan's 100,000 requests
+   a day, a busy day or one crawl ends with everyone meeting a Cloudflare
+   error page until midnight UTC. dash.cloudflare.com →
+   **Workers & Pages** → **Plans** → **Workers Paid**. Leave **Settings →
+   Runtime → Fail closed** as it is.
+3. **Delete the stale deployments**, if they are still listed: Pages →
+   `solesource` → **Deployments** → remove `eaffc723` and `5394c974`. They
+   were built by a workaround that published the whole repo rather than the
+   allowlisted `public/`, and each deployment keeps its own permanent hash URL.
+4. ~~Make the repo public~~: done. The repo is public; nothing to do here.
+   (That is also what switched on public submissions: the `add-company`
+   issue template and its workflow need a repo the visitor can see.)
+5. **selftest green on main**: the latest `selftest.yml` run on GitHub →
+   Actions passed, or `python3 scripts/selftest.py` prints "all checks
+   passed" (Pages deploys a push without running it).
+6. **Flip the line**: in `functions/_gate.js` set
+   `export const BOARDS_OPEN = true;`, commit, push to main, and wait for
+   the Pages deploy (a minute or two).
+7. **Verify, from any machine, signed out:**
+   ```
+   curl -s -o /dev/null -w "%{http_code}\n" "https://sledjobs.com/?tab=jobs"     # 200 (403 before)
+   curl -s -o /dev/null -w "%{http_code}\n" https://sledjobs.com/c/axon           # 200
+   curl -s -o /dev/null -w "%{http_code}\n" https://sledjobs.com/data/board.json  # 200
+   curl -s https://sledjobs.com/ | grep -c "Open to all"                         # 1: the landing page, open copy
+   curl -s -o /dev/null -w "%{http_code}\n" "https://sledjobs.com/claim?co=axon"  # 403: the sign-in card
+   curl -s -o /dev/null -w "%{http_code}\n" https://sledjobs.com/api/me           # 403
+   curl -s -o /dev/null -w "%{http_code}\n" https://sledjobs.com/admin/           # 302 to Access
+   curl -s https://sledjobs.com/robots.txt | grep -c "^Disallow"                 # 7
+   ```
+
+**Rollback (about two minutes):** set `BOARDS_OPEN = false`, commit, push.
+One deploy later the boards, the company pages and their data ask for a
+sign-in again, and `robots.txt` and the sitemap go back to the front page
+alone. A dashboard rollback (Pages → Deployments → an earlier deployment →
+**Rollback to this deployment**) is faster, but the next push to main (the
+daily refresh workflow pushes every morning) deploys whatever main says, so
+commit the switch back as well.
+
+**Never, at launch or in a rollback:** clear the Path on the Access
+application (it must stay `admin`: cleared, Access would answer every page
+with a policy that admits only you, and lock every member, the landing page,
+`/signin` and every alert's "Stop these emails" link out), or create a
+second Access application (the code accepts exactly one audience tag,
+`functions/_access.js`). Access stays on `/admin` throughout.
+
+## 5b. Visitor counts: Cloudflare Web Analytics (~5 minutes, any time)
+
+The owner's pick, 2026-12-11: "Cloudflare Web Analytics (free, no
+cookies)". The code is in and OFF: with no token set, no page changes.
+Once set, the beacon goes on the pages a visitor reads (the board, the
+company, state and conference pages, the front page, the 404) and never on
+the alerts, claim, sign-in, admin or beta pages. Each counted page's policy
+names the beacon's two hosts (`scripts/csp.py` `COUNTED`). Why a snippet
+rather than automatic setup: `counted()` in `functions/_middleware.js`.
+1. dash.cloudflare.com → **Analytics & Logs** → **Web Analytics** →
+   **Add a site** → `sledjobs.com`. Choose the **JS snippet** setup, not
+   automatic, and copy the token from the snippet it shows (the 32 letters
+   and digits after `"token":`). If `sledjobs.com` is already listed with
+   automatic setup on, open it → **Manage site** and turn automatic setup
+   off. Also check Workers & Pages → `solesource` → **Metrics** → Web
+   Analytics is not enabled there. Either one left on counts a page twice
+   and puts a beacon on the alerts page.
+2. Workers & Pages → `solesource` → **Settings** → **Variables and Secrets**
+   → **Production** → **Add** → Type **Text**, Name `CF_BEACON_TOKEN`,
+   Value the token → **Save**. Then push or retry the latest deployment: a
+   Function reads a new variable only after the next deployment (§3b).
+3. Verify: `curl -s https://sledjobs.com/ | grep -c beacon.min.js` answers
+   `1`; `curl -s https://sledjobs.com/signin | grep -c beacon.min.js` answers
+   `0`. Counts appear under Web Analytics within minutes.
+To stop: delete the variable and redeploy.
 
 ## 6. The in-page submission form (~3 min, optional)
 
