@@ -109,7 +109,8 @@ words or fifteen characters, found as whole words in THAT opening's title and ad
 one of that group's buyer words; a failed quote voids that group alone. A read is kept in
 data/buyer_reads.json by opening, with the digest of the ad it read, and is read again only
 when that ad changes or the company gains a group it was not asked about (an ad the crawl
-never has, on a detail-only board, is fetched again every BUYER_RECHECK_DAYS to see); a
+never has, on a detail-only board, is fetched again every BUYER_RECHECK_DAYS to see, and
+stamped `checked` whether it is unchanged or its feed gives no ad that night); a
 paid answer that left an opening out is asked once more (BUYER_TRIES), one cut off at
 max_tokens is asked again in halves with no try counted; a call that failed keeps
 nothing. Its own share (BUYER_USD, --buyer-usd, ROLE_REVIEW_BUYER_USD; $0.25), a day's on a
@@ -1910,7 +1911,7 @@ def _buyer_report() -> dict:
     counts only, never an ad or a quote)."""
     return {"off": False, "wanted": 0, "read": 0, "named": 0, "no_answer": 0, "no_ad": 0, "unchanged": 0,
             "unreadable": 0, "fell_back": 0, "voided": collections.Counter(), "cut_off": 0, "usd": 0.0,
-            "share": 0.0, "stopped": "", "landed": False}
+            "share": 0.0, "stopped": "", "landed": False, "kept": False}
 
 
 def ask_buyers(co: dict, buy: list, system: str, groups, patterns: dict, budget: Budget, kind: str,
@@ -1959,6 +1960,21 @@ def ask_buyers(co: dict, buy: list, system: str, groups, patterns: dict, budget:
     return got, tried
 
 
+def _checked(rec, item: dict, renamed, today: str) -> dict | None:
+    """A detail-only opening's read STAMPED `checked` today, when the stamp makes it wait
+    BUYER_RECHECK_DAYS (buyer_due says it is not due with it), else None: its feed was
+    fetched tonight and gave its read's own ad, or no ad at all (blind review, 2026-12-15: a
+    stale read whose feed gave no ad was stamped nothing and fetched again every night).
+    None for an opening the crawl digests (its digest says when its ad changed), one with
+    no read, one stamped today, and one that is due all the same (a try with tries left, an
+    extra it was not asked about): a stamp would make it wait for nothing and be written
+    every night."""
+    if item.get("shas") or not isinstance(rec, dict) or rec.get("checked") == today:
+        return None
+    stamped = dict(rec, checked=today)
+    return None if buyer_due(stamped, item["extras"], set(), renamed, today=today) else stamped
+
+
 def read_buyers(co: dict, items: list, groups: list, patterns: dict, renamed, reads: dict, budget: Budget,
                 bp: dict, cos: dict, system: str, today: str) -> dict:
     """One company's buyer reads: its ads (tonight's, else its feed), then the reads of the
@@ -1966,7 +1982,8 @@ def read_buyers(co: dict, items: list, groups: list, patterns: dict, renamed, re
     call that failed or was not made keeps nothing (a key or credit failure leaves reads
     ABSENT, never stored empty); a paid answer that read an opening keeps its read; a
     paid answer that left it out keeps a try (_tried). An ad no crawl digests, fetched and
-    found unchanged, keeps its read with `checked` set to today (buyer_due).
+    found unchanged, or whose feed gave no ad tonight, keeps its read with `checked` set to
+    today (_checked), so it is fetched again only in BUYER_RECHECK_DAYS.
 
     THE FETCH IS INSIDE THE SHARE AND THE CLOCK: when not even this company's smallest read
     (its first opening, with no ad) fits what is left (a $0 share on a day's second
@@ -1988,15 +2005,19 @@ def read_buyers(co: dict, items: list, groups: list, patterns: dict, renamed, re
     buy = []
     for it in items:
         ad = buyer_ad(NIGHT_ADS.get(it["opening_id"]) or "")
+        rec = reads.get(it["opening_id"])
         if not ad.strip():
             bp["no_ad"] += 1                  # waits on the matcher; read the night its feed gives an ad
+            stamped = _checked(rec, it, renamed, today)
+            if stamped:
+                out[it["opening_id"]] = stamped   # a read on file stands; due again in BUYER_RECHECK_DAYS
             continue
         sha = ad_digest(ad)
-        rec = reads.get(it["opening_id"])
         if not buyer_buy(rec, it["extras"], sha, renamed):
             bp["unchanged"] += 1              # the same ad, read already: never bought twice
-            if not it.get("shas") and isinstance(rec, dict) and rec.get("checked") != today:
-                out[it["opening_id"]] = dict(rec, checked=today)   # due again in BUYER_RECHECK_DAYS
+            stamped = _checked(rec, it, renamed, today)
+            if stamped:
+                out[it["opening_id"]] = stamped   # due again in BUYER_RECHECK_DAYS
             continue
         buy.append(dict(it, ad=ad, ad_sha=sha))
     got, tried = ask_buyers(co, buy, system, groups, patterns, budget, KIND_BUYER, bp)
@@ -2034,7 +2055,9 @@ def buyer_phase(cos: dict, budget: Budget, report: dict, dry_run: bool) -> None:
     in data/buyer_reads.json by opening and by the digest of the ad read; build_board.
     file_roles and the desk apply them (placements.ad_names). A dry run writes nothing.
     report["buyer"] says what happened, in counts; report["landed"] turns true when reads
-    were written, so the workflow redraws the board with them.
+    were written, so the workflow redraws the board with them, and report["kept"] when only
+    the days reads were `checked` changed (no role files otherwise: the workflow commits
+    data/buyer_reads.json with no redraw, even on a night that bills $0).
 
     SWITCHED OFF (BUYER_PHASE False) it says so in one line and asks, fetches and spends
     nothing."""
@@ -2091,10 +2114,15 @@ def buyer_phase(cos: dict, budget: Budget, report: dict, dry_run: bool) -> None:
         if merged != reads:
             store_reads(path, merged)
             # A READ WRITTEN LANDS: the workflow redraws the board by it. A `checked` day
-            # alone files no role otherwise, so it asks for no redraw
+            # alone files no role otherwise, so it asks for no redraw - but it is KEPT
+            # (role-review.yml commits it, $0 billed or not; blind review, 2026-12-15: a
+            # quiet night's stamps were dropped and every stale ad fetched again next night)
             if any(_filing_part(merged.get(k)) != _filing_part(reads.get(k)) for k in fresh):
                 bp["landed"] = True
                 report["landed"] = True
+            else:
+                bp["kept"] = True
+                report["kept"] = True
         reads = merged
     bp["fell_back"] = fell_back(board, cos, reads, renamed)
     _say(report, f"buyer reads: {bp['read']} read, {bp['named']} group(s) named, {bp['fell_back']} fell back"
@@ -2106,7 +2134,7 @@ def run(*, budget: Budget, dry_run: bool, by: str, require_key: bool = False) ->
     report = {"log": [], "pending": 0, "waiting": 0, "verdicts": [], "accepted": [], "refused": [],
               "profiles": [], "profiles_skipped": [], "grounding": collections.Counter(),
               "with_ad": 0, "with_page": 0, "unanswered": 0, "skipped": 0, "skeptic_changed": 0,
-              "listing_skipped": 0, "workday_again": 0, "landed": False, "refused_to_start": "",
+              "listing_skipped": 0, "workday_again": 0, "landed": False, "kept": False, "refused_to_start": "",
               "no_key": False, "rc": 0, "unclear_line": "", "dry_run": dry_run}
     budget.dry_run = dry_run
     NIGHT_ADS.clear()
@@ -2475,7 +2503,7 @@ def main(argv: list | None = None) -> int:
     ap.add_argument("--require-key", dest="require_key", action="store_true",
                     help="no key is a misconfiguration: say so, write the alarm, exit 1 (CI)")
     ap.add_argument("--github-output", dest="github_output",
-                    help="append landed=true|false here (GitHub's $GITHUB_OUTPUT)")
+                    help="append landed=true|false and keep=true|false here (GitHub's $GITHUB_OUTPUT)")
     ap.add_argument("--summary", help="append the run's summary (markdown) to this file")
     ap.add_argument("--commit-message", dest="commit_message", help="write a one-line commit message here")
     ap.add_argument("--alarm", help="write why here when the model stopped answering")
@@ -2516,9 +2544,11 @@ def main(argv: list | None = None) -> int:
         # THE REDRAW FOLLOWS ONLY A RUN THAT LANDED SOMETHING: a night that read nothing
         # commits only its billed spend lines, and nothing at all when every new line bills
         # $0 (role-review.yml's commit step reads `landed` too), never a board redrawn for
-        # no reason
+        # no reason. `keep`: only the days buyer reads were checked changed, which the
+        # commit step keeps (data/buyer_reads.json alone on a $0 night) with no redraw
         with open(a.github_output, "a") as fh:
-            fh.write(f"landed={'true' if report.get('landed') else 'false'}\n")
+            fh.write(f"landed={'true' if report.get('landed') else 'false'}\n"
+                     f"keep={'true' if report.get('kept') else 'false'}\n")
     return 1 if report["rc"] == 2 or report.get("refused_to_start") else 0
 
 
