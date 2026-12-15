@@ -32764,6 +32764,13 @@ def check_the_buyer_read_files_a_role_only_on_a_quote_the_code_finds() -> int:
     if kept != {"a": [{"group": "Fixture Works", "quote": "We partner with pipe districts"}], "b": []}:
         errors += fail(f"ground_buyers kept {kept}: a quote is found in THAT opening's ad, never in the "
                        f"chunk's others")
+    # a group the read was not asked about is no group, whatever its quote
+    kept, n = rr.ground_buyers([{"opening_id": "a", "groups": [{"group": "Fixture Works",
+                                                               "quote": "We partner with pipe districts"}]}],
+                               {"a": sent}, ["Fixture Gov"], pats)
+    if kept != {"a": []} or n.get("voided: not a group in the list") != 1:
+        errors += fail(f"ground_buyers kept {kept} ({dict(n)}) of a group it was not asked about: a group not "
+                       f"in the list asked is voided, its quote unread")
     # the question: the rule word for word, every group, the ad fenced
     system = rr.buyer_system(schema)
     lines = [ln for ln in system.splitlines() if ln.startswith("- ")]
@@ -32839,8 +32846,13 @@ def check_the_buyer_read_files_a_role_only_on_a_quote_the_code_finds() -> int:
         if words in public:
             errors += fail(f"the public summary or commit message carries an ad's or a quote's words "
                            f"({words[:40]!r}): counts only")
-    if "Code check, buyer reads:" not in said or "not word for word" not in said:
-        errors += fail("the summary does not count the groups the code check voided")
+    # the invented quotes (AE's, and the misled CSM's), the words with no buyer word (SE's, and
+    # the injected instruction's own), TWO's unlisted group and its second quote for one group
+    for why in ("2 group(s) voided: not word for word in that opening's title and ad",
+                "2 group(s) voided: holds none of that group's buyer words",
+                "1 group(s) voided: not a group in the list", "1 group(s) voided: a group named twice"):
+        if f"- Code check, buyer reads: {why}." not in said:
+            errors += fail(f"the summary does not count the groups the code check voided ({why!r})")
     return errors
 
 
@@ -33055,7 +33067,17 @@ def check_the_buyer_reads_with_no_key_change_nothing_and_the_matcher_files_as_to
     import placements
     import review_roles as rr
     errors = 0
-    files = _br_files()
+
+    def titled(f):
+        """... and a role whose TITLE names a group's buyer, no ad read: the matcher reads titles"""
+        f["board.json"]["postings"].append(dict(copy.deepcopy(f["board.json"]["postings"][0]),
+                                                id=f"{_BR_MULTI}::AE HE::x",
+                                                opening_id=f"{_BR_MULTI}::Account Executive, Higher Education",
+                                                title="Account Executive, Higher Education"))
+        for k in (placements.AD_NAMES, placements.AD_SHA):
+            f["board.json"]["postings"][-1].pop(k, None)
+        return f
+    files = titled(_br_files())
 
     def answer(system, user, kind):
         raise AssertionError("a model was asked with no key")
@@ -33075,10 +33097,12 @@ def check_the_buyer_reads_with_no_key_change_nothing_and_the_matcher_files_as_to
         also = placements.role_also(copy.deepcopy(cos[p["company_id"]].get("also")) or None, p["sector"], named)
         return sorted(a["sector"] for a in also or [])
     today = {p["opening_id"]: matcher(p) for p in files["board.json"]["postings"]}
+    if today.get(f"{_BR_MULTI}::Account Executive, Higher Education") != ["Fixture Campus", "Fixture Safety"]:
+        errors += fail(f"the fixture's titled role is filed {today}: its title names Fixture Campus's buyer")
     tries_only = {_BR_AE: {"ad_sha": rr.buyer_ad_sha(_BR_ADS[_BR_AE]), "asked": ["Fixture Campus"],
                            "tries": 1, "on": "2026-12-15", "model": rr.MODEL}}
     for label, reads in (("absent", None), ("empty", {}), ("unreadable", "{not json"), ("tries only", tries_only)):
-        f = _br_files()
+        f = titled(_br_files())
         f.pop("buyer_reads.json", None)
         with _sandbox_admin(f) as tmp:
             if reads is not None:
