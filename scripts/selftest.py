@@ -10071,9 +10071,11 @@ def check_a_job_ads_boilerplate_names_no_buyer() -> int:
     market, never an occupation ("experience in law enforcement"). A bare
     "youth sports" is a buyer word again, read as a market ("the platform
     for youth sports") and not as a perk ("supporters of local youth
-    sports"). The lists hold every sentence of the three reviews, both
-    ways, and two held-out sets written before the frames were tuned on
-    them.
+    sports"). A role's title - the first line, short and in capitals - is
+    read whole: it holds no boilerplate, and its buyer word is the line of
+    work ("Regional Account Executive EMS/Fire"). The lists hold every
+    sentence of the three reviews, both ways, and two held-out sets written
+    before the frames were tuned on them.
 
     Held both ways against the LIVE buyer words in schema.json: every
     sentence of boilerplate below names no group at all, and every sentence
@@ -10222,6 +10224,10 @@ def check_a_job_ads_boilerplate_names_no_buyer() -> int:
         "Data in transit is encrypted",
         "SENIOR ENGINEER, PAYMENT SYSTEMS",
         "Jailbreak detection for mobile apps",
+        # a title is the FIRST line only, and its boilerplate is still cut
+        "Account Executive\nPublic Transit Passes For Every Employee",
+        "Free Parking Near The Airport",
+        "Paid Time Off To Volunteer At Public Schools",
         # the third review (2026-12-15): what design (2) still read as a buyer
         "Public transit passes provided.",
         "Benefits include medical, dental, and a public transit pass.",
@@ -10654,6 +10660,18 @@ def check_a_job_ads_boilerplate_names_no_buyer() -> int:
         ("Tuition reimbursement software for universities.", "Higher Education / Business & Finance"),
         ("We serve courts. Our offices are close to the courthouse.",
          "Courts & Justice / Courts & Case Management"),
+        # a role's title is read whole: the title alone (admin, a title-only row) or the
+        # first line of "<title>\n<ad>" (build_board) - titles off today's board
+        ("Regional Account Executive EMS/Fire - (East)", "Public Safety / EMS"),
+        ("Senior Account Executive- Public Safety (Remote- Mountain West / US)",
+         "Public Safety / Police"),
+        ("State and Local Government (SLG) Account Executive", "General Gov / Citizen Services"),
+        ("Medicaid Call Center Representative - Team Lead",
+         "Health & Human Services / Benefits & Medicaid Systems"),
+        ("Regional Account Executive EMS/Fire\nWe offer a 401(k) and dental.",
+         "Public Safety / EMS"),
+        ("About the role\nYou will join us as Sales Director, Higher Education.",
+         "Higher Education / IT & Administration"),
         # read by one frame alone: a market cue, a product line for its buyers, a market
         # named first, and the cues and subjects a company profile uses
         ("Knowledge of public transit is a must.", "Transit & Parking / Fleet & Operations"),

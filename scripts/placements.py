@@ -898,6 +898,31 @@ def _first_word(p: re.Pattern) -> str:
     return w
 
 
+# A ROLE'S TITLE IS READ WHOLE. The first line of an ad - or a title read
+# alone - is its title when it reads like one: twenty words at most, no
+# sentence ends in it, and its words in capitals, as a title's are
+# ("Regional Account Executive EMS/Fire", "Senior Account Executive- Public
+# Safety", "State and Local Government (SLG) Account Executive", "Medicaid
+# Call Center Representative"). A title holds no boilerplate, and every
+# buyer word in it names the line of work the role is hired for. An ad's
+# sentences are not written so, and only its first line can be its title
+# (build_board reads "<title>\n<ad>", admin the title alone).
+_SENTENCE_END = re.compile(r"[.!?][\"')\]]*\s*$|[a-z]{3,}[.!?]\s+[A-Z]")
+_SMALL = {"a", "an", "and", "or", "of", "the", "for", "to", "in", "at", "on", "with", "by", "from",
+          "&", "-", "|", "/", "+", "–", "—", "nor", "per", "vs", "via", "into"}
+
+
+def _title(text: str) -> str:
+    """The text's first line if it reads as a role's title, else ""."""
+    head = str(text or "").split("\n", 1)[0].strip()
+    words = [w for w in re.findall(r"[^\s]+", head) if w.lower() not in _SMALL]
+    alpha = [w for w in words if re.match(r"[\W\d]*[A-Za-z]", w)]
+    if not alpha or len(head.split()) > 20 or _SENTENCE_END.search(head):
+        return ""
+    caps = sum(1 for w in alpha if re.match(r"[\W\d]*[A-Z]", w))
+    return head if caps >= 0.75 * len(alpha) else ""
+
+
 def buyers_named(text: str, patterns: dict[str, list[re.Pattern]]) -> list[str]:
     """The sectors whose buyer this text names, in schema order: read clause
     by clause, each clause's boilerplate cut out (buyer_text), and a buyer
@@ -908,7 +933,11 @@ def buyers_named(text: str, patterns: dict[str, list[re.Pattern]]) -> list[str]:
     f = None
     named = []
     low = t.lower()
+    title = " | ".join(buyer_text(c) for c in clauses(_title(text)))
     for s, ps in patterns.items():
+        if title and any(p.search(title) for p in ps):
+            named.append(s)
+            continue
         for p in ps:
             if _first_word(p) not in low:
                 continue
@@ -929,8 +958,9 @@ def buyer_frames(text: str, patterns: dict[str, list[re.Pattern]]) -> list[tuple
     what buyers_named read and why, for a check's message or a person."""
     t = f" {_CLAUSE} ".join(x for x in (buyer_text(c) for c in clauses(text)) if x.strip(" |"))
     f = _frames(t)
-    return [(s, m.group(0), _framed(t, m, f)) for s, ps in patterns.items() for p in ps
-            for m in p.finditer(t)]
+    title = " | ".join(buyer_text(c) for c in clauses(_title(text)))
+    return [(s, m.group(0), _framed(t, m, f) or ("title" if title and m.group(0) in title else None))
+            for s, ps in patterns.items() for p in ps for m in p.finditer(t)]
 
 
 def role_also(also, primary: str | None, named) -> list[dict] | None:
