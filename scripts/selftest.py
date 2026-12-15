@@ -14812,6 +14812,14 @@ def check_merge_repoints_hand_captures() -> int:
     journalled action, the build leaves both captures off, what the survivor
     already holds is never overwritten, and two scope rulings that disagree
     refuse the merge with nothing written.
+
+    NOR DOES A COPIED OPENING RULING OR READ DECIDE THE SURVIVOR'S OWN ROLES
+    (review, 2026-12-15, round 3). An opening id is company::title: the
+    twin's ruling out took the survivor's own capture of that title off the
+    board, and at a held survivor the twin's ruling in and SLED read showed
+    its own waiting rows, unread. The merge is refused by those titles with
+    nothing written (a posting id's ruling always carries), and lands once a
+    person has ruled the survivor's own (_merge_never_decides_the_survivors_own_roles).
     """
     import admin
     import build_board as bb
@@ -14873,7 +14881,8 @@ def check_merge_repoints_hand_captures() -> int:
                                              "Sales Engineer", "Sales Engineer"]:
         errors += fail(f"the build draws {sorted(r['title'] for r in rows)} under the survivor; "
                        f"its two captures and the twin's two it did not hold")
-    return errors + _merge_keeps_a_ruled_out_capture_off(base, schema)
+    return errors + _merge_keeps_a_ruled_out_capture_off(base, schema) \
+        + _merge_never_decides_the_survivors_own_roles(base, schema)
 
 
 def _merge_keeps_a_ruled_out_capture_off(base: dict, schema: dict) -> int:
@@ -14957,6 +14966,137 @@ def _merge_keeps_a_ruled_out_capture_off(base: dict, schema: dict) -> int:
         errors += fail(f"after the merges the build draws {sorted((r['company_id'], r['title']) for r in rows)}; "
                        f"the two captures ruled out of scope stay off under the survivor, the one "
                        f"ruled in shows")
+    return errors
+
+
+def _merge_never_decides_the_survivors_own_roles(base: dict, schema: dict) -> int:
+    """check_merge_repoints_hand_captures, the survivor's own roles (review,
+    2026-12-15, round 3). An opening id is company::title, so the twin's
+    ruling or read on a title, copied, decided every role the survivor has
+    with that title, unread. (a) The survivor's own capture, on the board
+    before the merge, went off on the twin's ruling out. (b) At a held
+    survivor, its own waiting rows showed on the twin's ruling in and its
+    SLED read. Now the merge is refused by title with nothing written, a
+    posting id's ruling is never in the way, and once a person has ruled the
+    survivor's own (its rows by posting id, or its opening) the merge lands,
+    the twin's opening ruling carried for the twin's capture."""
+    import admin
+    import build_board as bb
+    import roles
+    errors = 0
+    pairs = (("denver", "Denver Co"), ("denver-twin", "Denver Twin"),
+             ("held", "Held Co"), ("held-twin", "Held Twin"))
+    companies = [dict(base, id=i, name=n, website=f"https://{i}.example") for i, n in pairs]
+    ae, se, sc, fe = "Account Executive", "Sales Engineer", "Solutions Consultant", "Field Engineer"
+    rsm = "Regional Sales Manager"
+
+    def cap(cid, name, title, n, loc):
+        return {"id": f"{cid}::{title}", "company": name, "company_id": cid, "title": title,
+                "url": f"https://{cid}.example/j/{n}", "location": loc,
+                "sector": "Public Safety", "category": "Police", "first_seen": "2026-12-01"}
+
+    def row(cid, title, n):
+        return {"id": bb.posting_id(cid, title, f"https://{cid}.example/r/{n}", "Remote"),
+                "opening_id": bb.opening_id(cid, title), "company_id": cid, "title": title,
+                "url": f"https://{cid}.example/r/{n}", "location": "Remote"}
+    own_cap = cap("denver", "Denver Co", ae, 1, "Denver, CO")
+    twin_cap = cap("denver-twin", "Denver Twin", ae, 2, "Austin, TX")
+    man = {"checks": {}, "postings": [own_cap, twin_cap]}
+    # the held survivor has one Regional Sales Manager posting on the board,
+    # ruled in by its posting id, and the opening's other rows wait
+    board = {"postings": [row("denver", sc, 3), row("denver", se, 4), row("held", rsm, 7)]}
+    held = {"generated": "2026-12-15", "roles": [row("held", ae, 5), row("held", rsm, 6)], "let_in": []}
+
+    def ruling(keep):
+        return {"in_scope": keep, "on": "2026-12-15", "by": "owner", "why": "fixture", "saw": {"title": "x"}}
+    twin_se = bb.posting_id("denver-twin", se, "https://denver-twin.example/r/9", "Remote")
+    scope = {f"denver-twin::{ae}": ruling(False), twin_se: ruling(False), f"denver-twin::{fe}": ruling(False),
+             f"held-twin::{ae}": ruling(True), board["postings"][2]["id"]: ruling(True)}
+    reads = {f"denver-twin::{sc}": {"verdict": "B2B", "quote": "retail chains", "by": "agent:x"},
+             f"held-twin::{rsm}": {"verdict": "SLED", "quote": "county governments", "by": "agent:x"}}
+    files = {"companies.json": companies, "schema.json": schema, "manual.json": man, "board.json": board,
+             "held_roles.json": held, "scope_decisions.json": scope, "scope_reviews.json": reads}
+    orgs = [{"id": i, "name": n, "sector": "Public Safety", "category": "Police"} for i, n in pairs[::2]]
+    hold = roles.Hold(sellers=True, staff=True)
+
+    def drawn(m, s):
+        rows: list = []
+        with contextlib.redirect_stdout(io.StringIO()):
+            bb.merge_manual(rows, m, orgs, s)
+        return sorted((r["company_id"], r["title"], r["location"]) for r in rows)
+    with _alias_sandbox(files) as tmp:
+        def disk():
+            return {n: (tmp / n).read_bytes() for n in files}
+
+        def ldf(n):
+            return json.loads((tmp / n).read_text())
+        was = disk()
+        if ("denver", ae, "Denver, CO") not in drawn(man, scope):
+            errors += fail("the fixture's own capture is not on the board before the merge")
+        # (a) the twin rules its Account Executive out and reads a Solutions
+        # Consultant: the survivor has a capture and a board row of its own
+        # titled so. Its Sales Engineer row is no reason: the twin's ruling is
+        # a posting's. Field Engineer: the survivor has none of its own.
+        r1 = admin.act_merge({"keep": "denver", "drop": "denver-twin", "why": "fixture", "by": "owner"})
+        e1 = r1.get("error") or ""
+        if not all(repr(t) in e1 for t in (ae, sc)) or any(repr(t) in e1 for t in (se, fe)) \
+                or "rule these under Denver Co first (the Scope tab), then merge" not in e1 \
+                or disk() != was:
+            errors += fail(f"a merge whose twin's opening ruling or read would decide the survivor's "
+                           f"own roles of that title was not refused by those titles alone, with "
+                           f"nothing written: {r1}")
+        if ("denver", ae, "Denver, CO") not in drawn(ldf("manual.json"), ldf("scope_decisions.json")):
+            errors += fail("after the refused merge the survivor's own capture is off the board")
+        # (b) a held survivor: its own rows wait, the twin ruled one title in
+        # and read the other SLED with a quote
+        r2 = admin.act_merge({"keep": "held", "drop": "held-twin", "why": "fixture", "by": "owner"})
+        e2 = r2.get("error") or ""
+        if not all(repr(t) in e2 for t in (ae, rsm)) or disk() != was:
+            errors += fail(f"a merge whose twin ruled in, and read SLED, titles a held survivor's own "
+                           f"rows wait under was not refused by both titles with nothing written: {r2}")
+        s2, rd2 = ldf("scope_decisions.json"), ldf("scope_reviews.json")
+        read_in = {k for k, v in rd2.items() if v.get("verdict") in ("SLED", "MIXED") and v.get("quote")}
+        shown = [t for t in (ae, rsm)
+                 if bb.out_of_scope(t, bb.posting_id("held", t, "https://held.example/r/x", "Remote"),
+                                    bb.opening_id("held", t), s2, False, hold, read_in) != "unread"]
+        if shown:
+            errors += fail(f"after the refused merge the held survivor's own {shown} no longer wait "
+                           f"to be read")
+        # a person rules the survivor's own: the capture and the board row by
+        # their posting ids (as the Scope tab keys one), one held title by its
+        # opening - which leaves the other held title still to rule, though
+        # its posting on the board and the one noted waiting are ruled: a
+        # waiting role is noted once per opening, not once per row
+        own_rid = bb.posting_id("denver", ae, own_cap["url"], own_cap["location"])
+        for pid, keep in ((own_rid, True), (board["postings"][0]["id"], True), (f"held::{ae}", True),
+                          (held["roles"][1]["id"], True)):
+            admin.act_scope({"id": pid, "in_scope": keep, "by": "owner", "why": "fixture"})
+        r3 = admin.act_merge({"keep": "held", "drop": "held-twin", "why": "fixture", "by": "owner"})
+        if repr(ae) in (r3.get("error") or "") or repr(rsm) not in (r3.get("error") or ""):
+            errors += fail(f"a held title ruled under the survivor's opening still blocks the merge, or "
+                           f"the one not ruled by its opening no longer does: {r3}")
+        # ruled by its opening, the twin's SLED read on it stays behind: the
+        # person's ruling decides every row of the title
+        admin.act_scope({"id": f"held::{rsm}", "in_scope": False, "by": "owner", "why": "fixture"})
+        r5 = admin.act_merge({"keep": "held", "drop": "held-twin", "why": "fixture", "by": "owner"})
+        if r5.get("error") or r5.get("warning") or f"held::{rsm}" in ldf("scope_reviews.json") \
+                or ldf("scope_decisions.json").get(f"held::{rsm}", {}).get("in_scope") is not False:
+            errors += fail(f"once the held survivor's titles are ruled by their openings the merge does "
+                           f"not land, or the twin's read is carried onto an opening a person ruled: {r5}")
+        r4 = admin.act_merge({"keep": "denver", "drop": "denver-twin", "why": "fixture", "by": "owner"})
+        if r4.get("error") or r4.get("warning"):
+            errors += fail(f"once the survivor's own roles are ruled by posting id the merge is still "
+                           f"refused: {r4}")
+        s4, m4 = ldf("scope_decisions.json"), ldf("manual.json")
+    want = {f"denver::{ae}": (False, f"denver-twin::{ae}"), f"denver::{fe}": (False, f"denver-twin::{fe}"),
+            bb.posting_id("denver", se, "https://denver-twin.example/r/9", "Remote"): (False, twin_se),
+            own_rid: (True, None)}
+    got = {k: (s4.get(k, {}).get("in_scope"), s4.get(k, {}).get("merged_from")) for k in want}
+    if got != want:
+        errors += fail(f"after the merge the survivor's ids are ruled {got}, not {want}")
+    if drawn(m4, s4) != [("denver", ae, "Denver, CO")]:
+        errors += fail(f"after the merge the build draws {drawn(m4, s4)}: the survivor's own capture "
+                       f"(ruled in by its posting) shows, the twin's (its opening ruled out) stays off")
     return errors
 
 

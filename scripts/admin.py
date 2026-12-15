@@ -4756,13 +4756,22 @@ def act_merge(body: dict) -> dict:
         return {"error": err}
     # THE TWIN'S RULINGS ON ITS ROLES go to the survivor's ids (_twin_rulings),
     # and two that disagree are a person's to settle before anything is written
-    carry, clash = _twin_rulings(drop_id, keep_id)
+    carry, clash, unruled = _twin_rulings(drop_id, keep_id)
     if clash:
         return {"error": f"{drop['name']} and {keep['name']} hold scope rulings on the same "
                          f"role that disagree: {'; '.join(clash[:4])}"
                          + (f" and {len(clash) - 4} more" if len(clash) > 4 else "")
                          + f". Rule each the same way under both (the Scope tab), then merge. "
                            f"Nothing was written"}
+    # ...and an opening's ruling or read never decides the survivor's own roles
+    # with that title, which nobody read under it (review, 2026-12-15, round 3)
+    if unruled:
+        return {"error": f"{keep['name']} has roles of its own titled "
+                         + ", ".join(repr(t) for t in unruled[:8])
+                         + (f" and {len(unruled) - 8} more" if len(unruled) > 8 else "")
+                         + f", and {drop['name']}'s scope rulings or role reads on those titles "
+                           f"would decide them unread: rule these under {keep['name']} first "
+                           f"(the Scope tab), then merge. Nothing was written"}
     if repointed:
         filled.append(f"repointed {repointed} competitor edge(s)")
     bad = save_companies(remaining, "merge", why=(body.get("why") or ""),
@@ -4810,15 +4819,33 @@ TWIN_RULINGS = (("scope_decisions.json", "scope ruling(s)"),
                 ("scope_reviews.json", "role read(s)"))
 
 
-def _twin_rulings(drop_id: str, keep_id: str) -> tuple[dict, list[str]]:
+def _twin_rulings(drop_id: str, keep_id: str) -> tuple[dict, list[str], list[str]]:
     """What a merge copies to the survivor: ({file: {survivor's key: record}},
-    clashes). Every record keyed by one of the drop's posting or opening ids
-    is copied to the same id under the survivor, as written plus `merged_from`
-    (the key it was ruled under); the drop's stay. One the survivor already
-    holds is never overwritten: a reader's read stays the survivor's own, and
-    a person's scope ruling that says the other way is a clash, named."""
+    clashes, titles a person rules first). Every record keyed by one of the
+    drop's posting or opening ids is copied to the same id under the survivor,
+    as written plus `merged_from` (the key it was ruled under); the drop's
+    stay. One the survivor already holds is never overwritten: a reader's read
+    stays the survivor's own, and a person's scope ruling that says the other
+    way is a clash, named.
+
+    AN OPENING'S RULING OR READ NEVER DECIDES THE SURVIVOR'S OWN ROLES UNREAD
+    (review, 2026-12-15, round 3). An opening id is company::title, so the
+    drop's ruling or read on a title, copied, became the ruling on every role
+    the survivor has with that title, which nobody read: a capture of its own
+    went off the board on the drop's ruling out, and at a held survivor its
+    own crawled rows showed on the drop's ruling in or SLED read. A posting
+    id's record always carries: it names one requisition (title::hash), the
+    drop's, never a bare title. An opening's carries only where the survivor
+    has no role of its own with that title (_own_titles). Where it has one,
+    the title is returned for a person to rule under the survivor first, and
+    the merge is refused: ruled by its opening, that ruling decides every row
+    of the title, the drop's moved ones too, and the drop's opening record
+    stays behind; ruled row by row (each on the board or captured, by posting
+    id - the Scope tab keys one so), the drop's carries for the drop's rows."""
     pre = f"{drop_id}::"
-    carry, clash = {}, []
+    carry, clash, unruled = {}, [], set()
+    decided = read("scope_decisions.json", {})
+    own = None
     for name, _what in TWIN_RULINGS:
         d = read(name, {})
         for k, v in d.items():
@@ -4827,13 +4854,47 @@ def _twin_rulings(drop_id: str, keep_id: str) -> tuple[dict, list[str]]:
             rest = k[len(pre):]
             have = d.get(f"{keep_id}::{rest}")
             if have is None:
+                own = _own_titles(keep_id) if own is None else own
+                if rest in own:
+                    if f"{keep_id}::{rest}" in decided:
+                        continue                # a person ruled the survivor's opening
+                    if not (own[rest] and all(i in decided for i in own[rest])):
+                        unruled.add(rest)       # its own rows, not all ruled: a person's
+                        continue
                 carry.setdefault(name, {})[f"{keep_id}::{rest}"] = {**v, "merged_from": k}
             elif name == "scope_decisions.json" and isinstance(have, dict) \
                     and bool(have.get("in_scope")) != bool(v.get("in_scope")):
                 side = {True: "in scope", False: "out of scope"}
                 clash.append(f"{rest!r} is {side[bool(v.get('in_scope'))]} under {drop_id} "
                              f"and {side[bool(have.get('in_scope'))]} under {keep_id}")
-    return carry, clash
+    return carry, clash, sorted(unruled)
+
+
+def _own_titles(company_id: str) -> dict:
+    """{title: posting ids} for the roles a company has of its own: its rows on
+    the board (board.json), its hand captures (manual.json, keyed as the build
+    keys one) and its roles noted in held_roles.json (waiting to be read, or
+    let in by the review). A noted role is noted once per opening, so its
+    other rows have no id here: a title with one is ruled by its opening only
+    (its ids come back empty). A row a crawl cut as federal or off-topic is
+    on no file, so it is not here."""
+    import build_board as bb
+    out: dict = {}
+    held = set()
+    for p in (read("board.json", {}).get("postings") or []):
+        if isinstance(p, dict) and p.get("company_id") == company_id and p.get("title"):
+            out.setdefault(p["title"], set()).add(p.get("id"))
+    for p in (read("manual.json", {"checks": {}, "postings": []}).get("postings") or []):
+        if isinstance(p, dict) and p.get("company_id") == company_id and p.get("title"):
+            t = ats.plain(p["title"])
+            out.setdefault(t, set()).add(bb.posting_id(company_id, t, p.get("url"),
+                                                       p.get("location") or ""))
+    notes = read("held_roles.json", {})
+    for p in (notes.get("roles") or []) + (notes.get("let_in") or []):
+        if isinstance(p, dict) and p.get("company_id") == company_id and p.get("title"):
+            out.setdefault(p["title"], set())
+            held.add(p["title"])
+    return {t: (set() if t in held else ids) for t, ids in out.items()}
 
 
 def _carry_twin_rulings(carry: dict, why: str, by: str) -> tuple[dict, str | None]:
