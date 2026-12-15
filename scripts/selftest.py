@@ -10464,6 +10464,8 @@ def check_a_job_ads_boilerplate_names_no_buyer() -> int:
         ("Our offices are near Chicago, and police departments in 40 states use our RMS.",
          "Public Safety / Police"),
         ("On-site deployments at 300 transit agencies.", "Transit & Parking / Fleet & Operations"),
+        ("We stay close to the 300 transit agencies that rely on us.",
+         "Transit & Parking / Fleet & Operations"),
         ("Transportation benefits for Medicaid members.",
          "Health & Human Services / Benefits & Medicaid Systems"),
         ("Employee discounts for school district staff.", "K-12 Schools / Operations & SIS"),
