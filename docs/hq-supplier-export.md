@@ -102,7 +102,12 @@ branch.
 `higher-education`, `housing-community-dev`. An industry's `slug` is
 `<sector key>/<category slug>`, so one category name under two sectors is two
 industries. Every sector has a `<key>/suppliers-and-services` industry for a
-supplier whose sector is known and whose category is not.
+supplier whose sector is known and whose category is not. Since 2026-12-15 a
+slug is fixed too (`supplier_categories.CATEGORY_KEYS`): a category renamed, or
+moved to another sector, keeps the slug it had, so its `name` and `sector` may
+change under the same slug, and an industry that still has suppliers is never
+removed. An industry with none may leave the list: `general-gov/elections-and-voting`,
+an empty duplicate deleted on 2026-12-15, goes at the next build.
 
 ### A supplier
 

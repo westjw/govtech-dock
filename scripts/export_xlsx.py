@@ -31,6 +31,16 @@ STATUS_COLOR = {"Yes": "1E8449", "Sales (non-AE)": "B9770E",
 THIN = Side(style="thin", color="D9D9D9")
 BORDER = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 
+# THE CATEGORY DROPDOWNS READ A HIDDEN SHEET (2026-12-15). Each list was a
+# literal formula, '"Fire,Police,..."', and Excel refuses one over 255
+# characters: Parks & Rec's ran to 355, and four of its names carry a comma,
+# which split each into two choices. A list read off cells has neither limit.
+# LISTS holds one column per sector tab, its name in row 1 and its categories
+# below, in schema.json order. The dropdown covers the Category column to the
+# sheet's last row (it stopped at row 500, and General Gov has 620 companies).
+LISTS = "Lists"
+LAST_ROW = 1048576            # Excel's last row
+
 
 def row_values(comp: dict) -> list:
     """One spreadsheet row. Optional fields render blank rather than crashing
@@ -60,7 +70,8 @@ def main() -> None:
     wb = openpyxl.Workbook()
     wb.remove(wb.active)
 
-    for sec in schema["sectors"]:
+    for k, sec in enumerate(schema["sectors"], start=1):
+        col = get_column_letter(k)        # this tab's column on LISTS
         head, band = sec["xlsx"]["head"], sec["xlsx"]["band"]
         ws = wb.create_sheet(sec["name"])
         ws.sheet_properties.tabColor = head
@@ -101,15 +112,23 @@ def main() -> None:
         ws.freeze_panes = "A2"
 
         dv = DataValidation(type="list",
-                            formula1='"' + ",".join(sec["categories"]) + '"',
+                            formula1=f"'{LISTS}'!${col}$2:${col}${len(sec['categories']) + 1}",
                             allow_blank=True)
-        dv.error = "Pick one of: " + ", ".join(sec["categories"])
+        # one short line: Excel's error message holds 225 characters, and a
+        # list of every category ran past it
+        dv.error = f"Pick a category from the {sec['name']} list."
         dv.errorTitle = "Invalid category"
         ws.add_data_validation(dv)
-        dv.add("D2:D500")
+        dv.add(f"D2:D{LAST_ROW}")
         ws.cell(row=1, column=1).comment = Comment(
             "Exported from the govtech-dock repo - edit data/companies.json and re-run "
             "scripts/export_xlsx.py rather than editing this file.", "govtech-dock")
+
+    lists = wb.create_sheet(LISTS)
+    lists.sheet_state = "hidden"
+    for k, sec in enumerate(schema["sectors"], start=1):
+        for r, v in enumerate([sec["name"]] + sec["categories"], start=1):
+            lists.cell(row=r, column=k, value=v)
 
     path = OUT / "GovTech_Company_Tracker.xlsx"
     wb.save(path)

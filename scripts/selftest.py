@@ -45472,6 +45472,199 @@ def check_manual_merge_never_doubles_a_fetched_row() -> int:
     return errors
 
 
+def check_every_posting_is_filed_under_a_live_category() -> int:
+    """Every posting the next build draws is filed under a (sector, category)
+    data/schema.json holds, and a hand capture under its company's filing now.
+
+    A capture kept the name, sector and category manual.json stamped the day
+    it was captured, and nothing restamped it: six greehill postings were
+    published under "Parks & Rec / Park Ops & Safety Tech", a category the
+    schema had dropped, and three of CourtReserve's under the category it had
+    left (2026-12-15). build_board.merge_manual restamps each capture from its
+    organization now, in the crawl and the redraw alike.
+
+    1. THE RESTAMP: a capture stamped with a dead category, a company name
+       since changed and no `also` takes its organization's four; one whose
+       company has no organization keeps what it was stamped with.
+    2. THE REAL INPUTS: quick_rebuild.redraw() draws the board from the
+       committed data/ in a sandbox (the crawl's own merge, filters and
+       stamping, without the fetch), and every posting's pair and every
+       `also` pair must be in schema.json; every capture must carry its
+       company's filing. Never asserted against the committed board.json:
+       the nightly runs this suite BEFORE the crawl that redraws it, so a
+       category renamed at the desk today would stop the very build that
+       carries the rename onto the board (see the golden's docstring).
+    """
+    import build_board as bb
+    import quick_rebuild as qr
+    errors = 0
+    also = [{"sector": "K-12 Schools", "category": "Operations & SIS"}]
+    org = {"id": "acme", "name": "Acme Now", "ats": "html", "enumerable": False,
+           "sector": "Parks & Rec", "category": "Recreation Management", "also": also}
+    stamped = {"company": "Acme Then", "title": "Account Executive", "location": "Austin, TX",
+               "sector": "Parks & Rec", "category": "Park Ops & Safety Tech"}
+    man = {"postings": [dict(stamped, company_id="acme", url="https://acme.test/j/1"),
+                        dict(stamped, company_id="gone-co", url="https://gone.test/j/1")]}
+    rows: list = []
+    with contextlib.redirect_stdout(io.StringIO()):
+        bb.merge_manual(rows, man, [org], {})
+    got = {r["company_id"]: (r.get("company"), r.get("sector"), r.get("category"), r.get("also"))
+           for r in rows}
+    if got.get("acme") != ("Acme Now", "Parks & Rec", "Recreation Management", also):
+        errors += fail(f"a capture published as {got.get('acme')}, the name and filing manual.json "
+                       f"stamped the day it was captured; it takes its company's as they stand "
+                       f"tonight (build_board.merge_manual)")
+    if got.get("gone-co") != ("Acme Then", "Parks & Rec", "Park Ops & Safety Tech", None):
+        errors += fail(f"a capture whose company has no organization tonight published as "
+                       f"{got.get('gone-co')}; with nothing to take, it keeps its own stamp")
+
+    schema = json.loads((DATA / "schema.json").read_text())
+    pairs = {(s["name"], c) for s in schema["sectors"] for c in s["categories"]}
+    record = {c["id"]: c for c in json.loads((DATA / "companies.json").read_text())}
+    files = {name: None for name in _BOARD_INPUTS}
+    files.update({"hq_jobs.json": None, "link_health.json": None})
+    with _board_sandbox(files):
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), qr.no_network():
+                postings = qr.redraw()["payload"]["postings"]
+        except Exception as exc:  # noqa: BLE001 - a crash is a failure to report
+            return errors + fail(f"quick_rebuild.redraw() could not draw the board from the "
+                                 f"committed inputs: {type(exc).__name__}: {exc}")
+    if not postings:
+        return errors + fail("the redraw of the committed inputs drew no posting, so nothing "
+                             "was checked against schema.json")
+    dead: collections.Counter = collections.Counter()
+    stale: collections.Counter = collections.Counter()
+    for p in postings:
+        for s, c in [(p.get("sector"), p.get("category"))] + \
+                [(a.get("sector"), a.get("category")) for a in p.get("also") or []]:
+            if (s, c) not in pairs:
+                dead[f"{p.get('source')} {p.get('company_id')}: {s} / {c}"] += 1
+        rec = record.get(p.get("company_id"))
+        if p.get("source") == "manual" and rec is not None and \
+                (p.get("sector"), p.get("category"), p.get("also") or None) != \
+                (rec["sector"], rec["category"], rec.get("also") or None):
+            stale[p.get("company_id")] += 1
+    if dead:
+        errors += fail(f"{sum(dead.values())} posting(s) the next build draws are filed under a "
+                       f"pair data/schema.json does not hold, so no filter, shelf or alert finds "
+                       f"them: {dict(dead.most_common(5))}")
+    if stale:
+        errors += fail(f"capture(s) the next build draws are not filed where their company is "
+                       f"now: {dict(stale.most_common(5))}")
+    return errors
+
+
+def check_the_workbook_category_dropdowns_read_a_hidden_list() -> int:
+    """export_xlsx's Category dropdown on every sector tab reads a hidden list
+    sheet, never a literal list.
+
+    A literal list ('"Fire,Police,..."') is refused by Excel past 255
+    characters: Parks & Rec's ran to 355, four of its names carry a comma
+    that split each into two choices, and the dropdown stopped at row 500
+    while General Gov has 620 companies (2026-12-15). The workbook is written
+    from the real companies.json and schema.json into a scratch folder and
+    read back: every tab's one list validation must name a range on the
+    hidden LISTS sheet holding exactly its categories in schema order, cover
+    the Category column past its last row, and keep each string under
+    Excel's limits (formula 255, error message 225, its title 32)."""
+    import export_xlsx
+    import openpyxl
+    from openpyxl.utils.cell import range_boundaries
+    errors = 0
+    schema = json.loads((DATA / "schema.json").read_text())
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    keep = (export_xlsx.ROOT, export_xlsx.OUT)
+    try:
+        export_xlsx.ROOT, export_xlsx.OUT = tmp, tmp / "exports"
+        with contextlib.redirect_stdout(io.StringIO()):
+            export_xlsx.main()
+        wb = openpyxl.load_workbook(tmp / "exports" / "GovTech_Company_Tracker.xlsx")
+    finally:
+        export_xlsx.ROOT, export_xlsx.OUT = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+    names = [s["name"] for s in schema["sectors"]]
+    if wb.sheetnames != names + [export_xlsx.LISTS]:
+        return fail(f"the workbook's tabs are {wb.sheetnames}; one per sector in schema.json "
+                    f"order, then the list sheet {export_xlsx.LISTS!r}")
+    lists = wb[export_xlsx.LISTS]
+    if lists.sheet_state != "hidden" or wb.active.title != names[0]:
+        errors += fail(f"the list sheet is {lists.sheet_state} and the workbook opens on "
+                       f"{wb.active.title!r}; it is hidden and the first sector tab opens")
+    for sec in schema["sectors"]:
+        ws = wb[sec["name"]]
+        dvs = [dv for dv in ws.data_validations.dataValidation if dv.type == "list"]
+        if len(dvs) != 1:
+            errors += fail(f"the {sec['name']} tab carries {len(dvs)} list dropdowns, not one")
+            continue
+        dv = dvs[0]
+        f = dv.formula1 or ""
+        m = re.fullmatch(r"'?([^'!]+)'?!\$?([A-Z]+)\$?(\d+):\$?([A-Z]+)\$?(\d+)", f)
+        if not m or m.group(1) != export_xlsx.LISTS:
+            errors += fail(f"the {sec['name']} tab's Category dropdown is {f[:80]!r}, not a "
+                           f"range on the hidden {export_xlsx.LISTS!r} sheet: a literal list "
+                           f"breaks past 255 characters and splits a name at its comma")
+            continue
+        c1, r1, c2, r2 = range_boundaries(f.split("!", 1)[1].replace("$", ""))
+        got = [lists.cell(row=r, column=c).value
+               for c in range(c1, c2 + 1) for r in range(r1, r2 + 1)]
+        if got != sec["categories"]:
+            errors += fail(f"the {sec['name']} tab's dropdown offers {got}; schema.json files "
+                           f"{sec['categories']}")
+        cover = [range_boundaries(str(r)) for r in dv.sqref.ranges]
+        if not any(a == 4 == c and b <= 2 and d >= ws.max_row for a, b, c, d in cover):
+            errors += fail(f"the {sec['name']} tab's dropdown covers {dv.sqref}, short of its "
+                           f"Category column's {ws.max_row} rows")
+        for what, s, most in (("formula", f, 255), ("error message", dv.error or "", 225),
+                              ("error title", dv.errorTitle or "", 32)):
+            if len(s) > most:
+                errors += fail(f"the {sec['name']} tab's dropdown {what} runs {len(s)} "
+                               f"characters; Excel refuses one over {most}")
+    return errors
+
+
+def check_the_sector_maps_follow_the_schema() -> int:
+    """Every map keyed by a sector name holds every sector data/schema.json
+    names, and nothing else; and no page types a count of them.
+
+    build_board.TIER had no entry for Courts & Justice, Health & Human
+    Services, Higher Education or Housing & Community Dev, so 368 companies
+    printed no tier and sorted last on the desk's worklists; companyStory's
+    buyers clause in index.html ("sells into X - <who buys>") had no guard
+    at all. A sector added or renamed in schema.json left both silently
+    short. And the Companies tab said "12 sectors and 69 categories" while
+    the map it describes reached 77; it counts them off the map now
+    (2026-12-15)."""
+    import build_board as bb
+    errors = 0
+    schema = json.loads((DATA / "schema.json").read_text())
+    names = {s["name"] for s in schema["sectors"]}
+    if set(bb.TIER) != names:
+        errors += fail(f"build_board.TIER and schema.json differ: no tier for "
+                       f"{sorted(names - set(bb.TIER))}, a tier for no sector "
+                       f"{sorted(set(bb.TIER) - names)}")
+    odd = {k: v for k, v in bb.TIER.items() if v not in (1, 2)}
+    if odd:
+        errors += fail(f"build_board.TIER holds {odd}; a tier is 1 (municipal) or 2 (adjacent)")
+    page = (ROOT / "index.html").read_text()
+    m = re.search(r"function companyStory\(.*?const buyers=\{(.*?)\}\[o\.sector\]", page, re.S)
+    if not m:
+        errors += fail("index.html's companyStory no longer carries its buyers map "
+                       "(const buyers={...}[o.sector]), so it cannot be held to schema.json")
+    else:
+        keys = set(re.findall(r'"([^"]+)"\s*:', m.group(1)))
+        if keys != names:
+            errors += fail(f"companyStory's buyers map and schema.json differ: no buyers for "
+                           f"{sorted(names - keys)}, buyers for no sector {sorted(keys - names)}")
+    for name in ("index.html", "landing.html", "alerts.html"):
+        typed = re.findall(r"\d+\s+sectors\s+and\s+(?:about\s+|~)?\d+\s+categories",
+                           (ROOT / name).read_text())
+        if typed:
+            errors += fail(f"{name} types a count of the schema ({typed[0]!r}); it goes stale "
+                           f"the day a category is added, split or deleted. Count it")
+    return errors
+
+
 # --- quick_rebuild: a redraw is the crawl without the fetch ----------------
 
 # The inputs a board is drawn from. detail/ is copied separately.
@@ -93986,7 +94179,8 @@ def check_suppliers_land_in_the_govtech_categories() -> int:
         a registrar's for-sale page never publishes;
       - junk and duplicates keep their step 1 status, a duplicate of a board
         company names kind "company";
-      - no address in any quote; sector keys are fixed and never removed.
+      - no address in any quote; sector keys are fixed and never removed, and
+        so are the slugs of the industries suppliers are filed under.
     """
     import shutil
     import tempfile
@@ -94269,6 +94463,16 @@ def check_suppliers_land_in_the_govtech_categories() -> int:
                        f"{sorted(set(pairs) ^ set(SC.SECTOR_KEYS))}")
     if len(set(SC.SECTOR_KEYS.values())) != len(SC.SECTOR_KEYS):
         errors += fail("two sectors share a key")
+    # THE CATEGORY SLUGS ARE FIXED TOO (2026-12-15): one entry for every category
+    # schema.json files, none for a category it does not, so a rename must say
+    # which slug the renamed category keeps rather than mint a new industry
+    held = {(n, c) for n, cats in pairs.items() for c in cats}
+    if held != set(SC.CATEGORY_KEYS):
+        errors += fail(f"schema categories and CATEGORY_KEYS differ: no slug for "
+                       f"{sorted(held - set(SC.CATEGORY_KEYS))[:5]}, a slug for no category "
+                       f"{sorted(set(SC.CATEGORY_KEYS) - held)[:5]}")
+    if any(not re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+", v) for v in SC.CATEGORY_KEYS.values()):
+        errors += fail("a CATEGORY_KEYS slug is not 'sector-key/category-slug'")
     slugs = [SC.category_key(n, c) for n, cats in pairs.items() if n in SC.SECTOR_KEYS for c in cats]
     if len(slugs) != len(set(slugs)):
         errors += fail("two categories share an industry slug")
@@ -94279,6 +94483,12 @@ def check_suppliers_land_in_the_govtech_categories() -> int:
         gone = shipped - set(SC.SECTOR_KEYS.values())
         if gone:
             errors += fail(f"sector key(s) SLED HQ joins on were removed: {sorted(gone)}")
+        # an industry HQ files suppliers under keeps its slug; an empty one may go
+        filed = {x.get("industry") for x in doc.get("assignments") or []}
+        lost = filed - set(SC.CATEGORY_KEYS.values())
+        if lost:
+            errors += fail(f"industry slug(s) SLED HQ files suppliers under were removed "
+                           f"or renamed: {sorted(lost)[:5]}")
         known = {x["slug"] for x in doc.get("industries") or []}
         bad = [x for x in doc.get("assignments") or [] if x.get("industry") not in known]
         if bad:
@@ -100939,6 +101149,7 @@ def main() -> int:
             errors += fail(f"{c.get('name', '???')}: export_xlsx.row_values "
                            f"crashed: {type(e).__name__}: {e}")
             break
+    errors += check_the_workbook_category_dropdowns_read_a_hidden_list()
 
     import roles as _roles
     for title, expected in FAMILY_CASES:
@@ -101584,6 +101795,8 @@ def main() -> int:
                 f"ats.card_fields({lines!r}) = {(title, loc, pay)!r}, "
                 f"expected {(w_title, w_loc, w_pay)!r}")
     errors += check_manual_merge_never_doubles_a_fetched_row()
+    errors += check_every_posting_is_filed_under_a_live_category()
+    errors += check_the_sector_maps_follow_the_schema()
     errors += check_a_redraw_is_the_crawl_without_the_fetch()
     errors += check_a_board_taken_over_hands_over_its_waiting_roles()
     errors += check_a_role_shown_after_a_takeover_is_mailed_once()
