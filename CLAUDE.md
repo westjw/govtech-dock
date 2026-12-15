@@ -2013,10 +2013,15 @@ The owner's answers of 2026-12-15 (regroup, Option A), in `scripts/placements.py
   is 3). The suites the owner named - Tyler, Esri, Axon, CentralSquare, Conduent,
   Granicus - may hold 5, and the list is DATA: `data/placement_suites.json`
   (`companies` ids, `max`, and the ruling). `validate()` holds every company to
-  `placements.cap_for()` and refuses a suite list naming an id not on file. It is
+  `placements.cap_for()`. No write takes a named suite off `companies.json`: the
+  journal's `check()` refuses any that would - a merge, a move to the supplier
+  registry, a new id, an undo, a desk batch - before anything is written, force or
+  not (`placements.suites_dropped`; `validate()` cannot, since it is shown one list
+  and never what was there before). It is
   its own file and not a row of `placement_rulings.json`, whose readers take every
   value there to be one company's ruling. `check_a_company_sits_on_at_most_three_shelves`,
-  `check_the_suite_ruling_names_companies_on_file`.
+  `check_the_suite_ruling_names_companies_on_file` (every id on file),
+  `check_no_write_takes_a_named_suite_off_the_file`.
 - **An extra (`also` entry) may carry its evidence**: `{sector, category, quote,
   url, by, on}`, each shape-checked where present (quote non-empty, url http(s),
   on a YYYY-MM-DD day; any other key is refused). The 167 entries from before stay

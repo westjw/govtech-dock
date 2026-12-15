@@ -190,6 +190,33 @@ def suites_problem(doc: dict, known_ids, default_cap: int) -> str | None:
     return None
 
 
+def suites_dropped(doc: dict, before, after) -> str | None:
+    """A refusal when a write of companies.json takes a named suite off it,
+    or None.
+
+    THE RULING NAMES IDS, so a write that removes one - a merge, a move to the
+    supplier registry, a new id - leaves it naming a company not on file: it
+    caps nothing, and the nightly selftest (check_the_suite_ruling_names_
+    companies_on_file) stops the board. validate() cannot see it (it is shown
+    one list, often a check's fixture, never what was there before), so the
+    journal's check() asks this of every companies.json write - the desk's,
+    a script's, an undo, a desk batch - before anything is written."""
+    ids = [x for x in (doc or {}).get("companies") or [] if isinstance(x, str)]
+    if not ids:
+        return None
+    had = {c.get("id") for c in before or () if isinstance(c, dict)}
+    has = {c.get("id") for c in after or () if isinstance(c, dict)}
+    gone = [x for x in ids if x in had and x not in has]
+    if not gone:
+        return None
+    one = len(gone) == 1
+    return (f"refusing: {', '.join(gone)} {'is' if one else 'are'} named in data/{SUITES_FILE} "
+            f"as {'a suite' if one else 'suites'} that may hold {doc.get('max')} groups, and this "
+            f"write takes {'it' if one else 'them'} off companies.json (a merge, a move to the "
+            f"supplier registry, a new id). Merge the other way, or change that ruling first. "
+            f"Nothing was written.")
+
+
 def cap_for(cid: str, doc: dict, default_cap: int) -> int:
     """How many filings, main home included, this company may hold."""
     m = doc.get("max")

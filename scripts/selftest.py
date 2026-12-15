@@ -9574,6 +9574,74 @@ def check_the_suite_ruling_names_companies_on_file() -> int:
     return errors
 
 
+def check_no_write_takes_a_named_suite_off_the_file() -> int:
+    """A company named in data/placement_suites.json never leaves
+    companies.json, by any path (review, 2026-12-15).
+
+    Only act_merge refused it. The page belt's supplier demotion took
+    Conduent off the map in a sandbox ("moved to the supplier registry"), and
+    the ruling then named a company not on file - which the nightly selftest
+    refuses, and refresh.yml runs it before the crawl, so the board stops. A
+    script's own save, a new id, an undo and a desk batch (which checks with
+    force) were the same. The journal's check() now refuses every
+    companies.json write that takes a named suite off (placements.
+    suites_dropped), force or not, before anything is written; a company
+    that is NOT a suite still leaves as it did."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import admin
+    import admin_undo
+    import journal
+    import page_belt as pb
+    errors = 0
+    files = _belt_fixture()
+    files["placement_suites.json"] = {"max": 5, "companies": ["supply-co"]}
+    with _sandbox_admin(files) as tmp:
+        before_sup = admin.read("suppliers.json", [])
+        r = pb.act_supplier({"id": "supply-co", "choice": "supplier", "confirm": True,
+                             "by": "owner", "why": "sells pool chemicals"})
+        if not r.get("error") or "placement_suites.json" not in r["error"] \
+                or not any(c["id"] == "supply-co" for c in admin.read_companies()):
+            errors += fail(f"the page belt moved a named suite off the map: {r}")
+        if admin.read("suppliers.json", []) != before_sup:
+            errors += fail("a refused suite demotion still wrote its supplier record")
+        cos = admin.read_companies()
+        bad = admin.save_companies([c for c in cos if c["id"] != "supply-co"], "test-drop")
+        if not bad or not any(c["id"] == "supply-co" for c in admin.read_companies()):
+            errors += fail(f"a script's save took a named suite off the file: {bad}")
+        cos = admin.read_companies()
+        for c in cos:
+            if c["id"] == "supply-co":
+                c["id"] = "supply-co-2"
+        if not admin.save_companies(cos, "test-reid"):
+            errors += fail("a new id for a named suite was saved")
+        cos = admin.read_companies()
+        _ch, refusal = journal.check("companies.json", cos,
+                                     [c for c in cos if c["id"] != "supply-co"], force=True)
+        if not refusal:
+            errors += fail("force lifted the suite guard (a desk batch checks with force)")
+        # an undo whose before-image has no suite: the add of one, undone
+        cos = admin.read_companies()
+        added = dict(next(c for c in cos if c["id"] == "rival-co"), id="new-suite", name="New Suite")
+        eid, _r = journal.record("companies.json", cos, cos + [added], "test-add", "owner", "x")
+        admin.write_atomic("companies.json", cos + [added])
+        (tmp / "placement_suites.json").write_text(json.dumps(
+            {"max": 5, "companies": ["supply-co", "new-suite"]}))
+        keep_au = admin_undo.DATA
+        admin_undo.DATA = tmp
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = admin_undo.apply(journal.find(eid), drop=False, force=True)
+        finally:
+            admin_undo.DATA = keep_au
+        if rc == 0 or not any(c["id"] == "new-suite" for c in admin.read_companies()):
+            errors += fail("an undo took a named suite off the file")
+        # and a company that is not a suite leaves as before
+        r = pb.act_supplier({"id": "rival-co", "choice": "supplier", "confirm": True, "by": "owner"})
+        if r.get("error") or any(c["id"] == "rival-co" for c in admin.read_companies()):
+            errors += fail(f"a company that is not a suite could not be demoted: {r}")
+    return errors
+
+
 def check_a_role_is_filed_where_its_ad_names_the_buyer() -> int:
     """THE ROLE RULE (owner, 2026-12-15): "Its main group gets all roles; other
     groups get a role only when the job ad names that buyer".
@@ -102281,6 +102349,7 @@ def main() -> int:
     errors += check_a_company_sits_on_at_most_three_shelves()
     errors += check_an_extra_group_carries_its_evidence()
     errors += check_the_suite_ruling_names_companies_on_file()
+    errors += check_no_write_takes_a_named_suite_off_the_file()
     errors += check_a_role_is_filed_where_its_ad_names_the_buyer()
     errors += check_every_group_names_its_buyers()
     errors += check_a_job_ads_boilerplate_names_no_buyer()

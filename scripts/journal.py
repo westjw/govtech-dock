@@ -478,11 +478,32 @@ def next_id(rows: list[dict] | None = None, archive=None, lines=(), space: str =
     return f"{today}#{space}{n}"
 
 
+def _suite_dropped(before, after) -> str | None:
+    """placements.suites_dropped against the suite ruling in this journal's
+    own data folder (DATA, which a sandboxed test moves with LOG)."""
+    import placements
+    p = DATA / placements.SUITES_FILE
+    try:
+        doc = json.loads(p.read_text()) if p.exists() else {}
+    except (OSError, ValueError):
+        doc = {}
+    return placements.suites_dropped(doc if isinstance(doc, dict) else {}, before, after)
+
+
 def check(name: str, before, after, force: bool = False) -> tuple[dict, str | None]:
     """Look at what an action would change. Returns (changes, refusal)."""
     changes = diff(before, after, name)
     if not changes:
         return changes, None
+    # A NAMED SUITE NEVER LEAVES companies.json (owner, 2026-12-15: "up to 5
+    # for big multi-line suites you name"). Every journalled write of the file
+    # comes through here - the desk's, a script's, an undo, a desk batch - so
+    # this is where a merge, a supplier demotion or a new id is refused for
+    # taking one off; force does not lift it (placements.suites_dropped).
+    if name == "companies.json":
+        lost = _suite_dropped(before, after)
+        if lost:
+            return changes, lost
     # REWRITING, NOT APPENDING. The share is taken over records that already
     # existed and were changed or removed, against the file as it was. A pure
     # addition is not a rewrite and must not trip this: the first bulk ruling
