@@ -16073,6 +16073,9 @@ def check_merge_repoints_hand_captures() -> int:
     its own waiting rows, unread. The merge is refused by those titles with
     nothing written (a posting id's ruling always carries), and lands once a
     person has ruled the survivor's own (_merge_never_decides_the_survivors_own_roles).
+    Where the twin holds an opening ruling on such a title, the title's row
+    names both openings, so the desk rules them alike and the next press
+    merges (round 5, _merge_rules_the_twins_opening_alike).
     """
     import admin
     import build_board as bb
@@ -16135,7 +16138,8 @@ def check_merge_repoints_hand_captures() -> int:
         errors += fail(f"the build draws {sorted(r['title'] for r in rows)} under the survivor; "
                        f"its two captures and the twin's two it did not hold")
     return errors + _merge_keeps_a_ruled_out_capture_off(base, schema) \
-        + _merge_never_decides_the_survivors_own_roles(base, schema)
+        + _merge_never_decides_the_survivors_own_roles(base, schema) \
+        + _merge_rules_the_twins_opening_alike(base, schema)
 
 
 def _merge_keeps_a_ruled_out_capture_off(base: dict, schema: dict) -> int:
@@ -16309,8 +16313,10 @@ def _merge_never_decides_the_survivors_own_roles(base: dict, schema: dict) -> in
         # 2026-12-15, round 4): it said "(the Scope tab)", which lists none of
         # these. Each title's opening id is named, and `rule_first` carries
         # them for the rows the Duplicates tab draws under the pair
+        # - with the twin's own opening id where it holds a ruling on the
+        # title (round 5), so the row rules both alike: a read is no ruling
         first = [(x.get("title"), x.get("ids")) for x in r1.get("rule_first") or []]
-        if first != [(t, [f"denver::{t}"]) for t in sorted((ae, sc))] \
+        if first != [(ae, [f"denver-twin::{ae}", f"denver::{ae}"]), (sc, [f"denver::{sc}"])] \
                 or not all(f"denver::{t}" in e1 for t in (ae, sc)) or "the Scope tab" in e1 \
                 or "Duplicates tab" not in e1:
             errors += fail(f"a merge refused until the survivor's own titles are ruled does not name "
@@ -16368,6 +16374,54 @@ def _merge_never_decides_the_survivors_own_roles(base: dict, schema: dict) -> in
     if drawn(m4, s4) != [("denver", ae, "Denver, CO")]:
         errors += fail(f"after the merge the build draws {drawn(m4, s4)}: the survivor's own capture "
                        f"(ruled in by its posting) shows, the twin's (its opening ruled out) stays off")
+    return errors
+
+
+def _merge_rules_the_twins_opening_alike(base: dict, schema: dict) -> int:
+    """check_merge_repoints_hand_captures, a title ruled at the desk (review,
+    2026-12-15, round 5). The survivor has its own Account Executive capture
+    and the twin's opening is ruled out of scope: the merge is refused until
+    the survivor's title is ruled. Its rule_first row named only the
+    survivor's opening; ruled in at the desk (the usual reason to rule it at
+    all), the next press was refused as rulings that disagree, with a second
+    set of rows, and the merge finished on the third. The row names the
+    twin's opening too, and the desk posts each id a row names alike
+    (drawRuleFirst), so the second press merges."""
+    import admin
+    errors = 0
+    ae = "Account Executive"
+    companies = [dict(base, id=i, name=n, website=f"https://{i}.example")
+                 for i, n in (("denver", "Denver Co"), ("denver-twin", "Denver Twin"))]
+    own = {"id": f"denver::{ae}", "company": "Denver Co", "company_id": "denver", "title": ae,
+           "url": "https://denver.example/j/1", "location": "Denver, CO", "sector": "Public Safety",
+           "category": "Police", "first_seen": "2026-12-01"}
+    scope = {f"denver-twin::{ae}": {"in_scope": False, "on": "2026-12-15", "by": "owner", "why": "fixture",
+                                    "saw": {"title": ae}}}
+    files = {"companies.json": companies, "schema.json": schema, "manual.json": {"checks": {}, "postings": [own]},
+             "scope_decisions.json": scope, "scope_reviews.json": {}}
+    with _alias_sandbox(files) as tmp:
+        presses = []
+        for _ in range(3):
+            r = admin.act_merge({"keep": "denver", "drop": "denver-twin", "why": "fixture", "by": "owner"})
+            presses.append(r)
+            if not r.get("error"):
+                break
+            for row in r.get("rule_first") or []:
+                for i in row.get("ids") or []:
+                    admin.act_scope({"id": i, "in_scope": True, "title": row.get("title"), "by": "owner"})
+        s = json.loads((tmp / "scope_decisions.json").read_text())
+    first = presses[0].get("rule_first") or []
+    if [(x.get("title"), x.get("ids")) for x in first] != [(ae, [f"denver-twin::{ae}", f"denver::{ae}"])] \
+            or "Denver Twin has it out of scope" not in (first[0].get("says") or "") \
+            or f"denver-twin::{ae}" not in (presses[0].get("error") or ""):
+        errors += fail(f"a merge refused until the survivor rules a title the twin's opening ruling would "
+                       f"decide does not name the twin's opening in that row, so ruling it the other way "
+                       f"is refused again as rulings that disagree: {presses[0]}")
+    if len(presses) != 2 or presses[-1].get("error") or presses[-1].get("warning") \
+            or {k: s.get(k, {}).get("in_scope") for k in (f"denver::{ae}", f"denver-twin::{ae}")} \
+            != {f"denver::{ae}": True, f"denver-twin::{ae}": True}:
+        errors += fail(f"ruling the title's row in, as the desk posts it, does not merge on the second "
+                       f"press: {len(presses)} press(es), the last {presses[-1]}")
     return errors
 
 

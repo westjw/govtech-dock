@@ -4776,18 +4776,37 @@ def act_merge(body: dict) -> dict:
     # ...and an opening's ruling or read never decides the survivor's own roles
     # with that title, which nobody read under it (review, 2026-12-15, round 3):
     # a person's ruling on the survivor's opening (company::title) settles it
+    # THE TWIN'S OPENING RULING ON THAT TITLE IS RULED WITH IT (review,
+    # 2026-12-15, round 5). The survivor's opening ruled the other way from
+    # the twin's - the usual reason to rule it at all - and the next press was
+    # refused again as rulings that disagree, a second set of rows to rule: the
+    # merge finished on the third press. Where the twin holds a ruling on the
+    # title's opening, its row names both ids, and one press rules them alike.
     if unruled:
-        ids = [f"{keep_id}::{t}" for t in unruled]
+        decided = read("scope_decisions.json", {})
+        side = {True: "in scope", False: "out of scope"}
+
+        def twin_ruled(t):
+            v = decided.get(f"{drop_id}::{t}")
+            return side[bool(v.get("in_scope"))] if isinstance(v, dict) else None
+
+        def first_ids(t):
+            return ([f"{drop_id}::{t}"] if twin_ruled(t) else []) + [f"{keep_id}::{t}"]
+        ids = [i for t in unruled for i in first_ids(t)]
         return {"error": f"{keep['name']} has roles of its own titled "
                          + ", ".join(repr(t) for t in unruled[:8])
                          + (f" and {len(unruled) - 8} more" if len(unruled) > 8 else "")
                          + f", and {drop['name']}'s scope rulings or role reads on those titles "
                            f"would decide them unread: rule each title under {keep['name']} first, "
                            f"by its opening id ({_ids_said(ids)}) - In scope or Not this board on its "
-                           f"row under this pair in the Duplicates tab - then merge. Nothing was written",
-                "rule_first": [{"title": t, "ids": [f"{keep_id}::{t}"],
+                           f"row under this pair in the Duplicates tab, which rules {drop['name']}'s "
+                           f"opening the same way where it holds a ruling on the title - then merge. "
+                           f"Nothing was written",
+                "rule_first": [{"title": t, "ids": first_ids(t),
                                 "says": f"{keep['name']}'s own roles titled so, which {drop['name']}'s "
-                                        f"ruling or read would decide unread"} for t in unruled]}
+                                        f"ruling or read would decide unread"
+                                        + (f"; {drop['name']} has it {twin_ruled(t)}, and this rules "
+                                           f"both alike" if twin_ruled(t) else "")} for t in unruled]}
     if repointed:
         filled.append(f"repointed {repointed} competitor edge(s)")
     bad = save_companies(remaining, "merge", why=(body.get("why") or ""),

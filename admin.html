@@ -3770,8 +3770,9 @@ RENDER.duplicates = g => {
    none of these: the merge could be finished only by a hand-made /api/scope
    call with an id this page never showed. Its rule_first rows are drawn here,
    under the pair. In scope / Not this board posts /api/scope on each id a row
-   names - two when the twins' rulings disagree, both ruled alike - and then
-   Keep this one merges. */
+   names - two when the twins' rulings disagree, or when the twin holds a
+   ruling on a title the survivor must rule (round 5), both ruled alike - and
+   then Keep this one merges. */
 function drawRuleFirst(item, rows) {
   const old = item.querySelector('.rulefirst');
   if (old) old.remove();
