@@ -75551,8 +75551,10 @@ def check_the_careers_rules_hold_where_the_first_two_checks_did_not_reach() -> i
 
     def results_file(tmp, name, recs):
         p = tmp / name
-        p.write_text(json.dumps({"generated": "2026-11-29T00:00:00Z", "mode": "render",
-                                 "companies": recs}))
+        # dated now: file_careers_pages refuses a results file over MAX_AGE_DAYS old, so a fixed
+        # date here turned this check red on its own 14 days later (2026-12-13)
+        p.write_text(json.dumps({"generated": dt.datetime.now(dt.timezone.utc).isoformat(
+            timespec="seconds"), "mode": "render", "companies": recs}))
         return p
     other = _wb_co("doorother", "Door Other", kind="unknown")
     bad = _wb_co("doorbad", "Door Bad", kind="unknown", year_founded=1500)
