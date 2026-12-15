@@ -100,9 +100,11 @@ def file_roles(postings: list[dict]) -> None:
     kept the list. A second sub-group of the main group stays, because the
     main group gets every role. `also` leaves here as {sector, category}
     only: the evidence on a company's extras never rides on a posting. A
-    HAND CAPTURE takes none: it keeps no ad text (manual_row drops it), so no
-    ad of its names a buyer, and it leaves here with `also` None however it
-    arrived (merge_manual draws it with none).
+    HAND CAPTURE is filed here as any row whose description the board does
+    not hold (review, 2026-12-15): it keeps no ad text (manual_row drops it),
+    so it keeps its main group's own sub-groups and another group only where
+    its title names that buyer (merge_manual stamps it with its company's
+    `also` and files it through here).
 
     The board's sector filter (index.html inSector) and the alert digest
     (digest.matches) both read this `also`, so a group's view and its email
@@ -111,9 +113,6 @@ def file_roles(postings: list[dict]) -> None:
     pats = None
     for p in postings:
         if not isinstance(p, dict) or not p.get("also"):
-            continue
-        if p.get("source") == "manual":
-            p["also"] = None
             continue
         if pats is None:
             pats = buyer_patterns()
@@ -2389,10 +2388,16 @@ def merge_manual(postings: list[dict], man: dict | None,
     a category schema.json no longer holds, and three of CourtReserve's sat
     under the category it had left. Each takes its organization's name,
     sector and category, as a crawled row takes its company's, so a desk move
-    or a rename reaches a capture on the next build. IT TAKES NO EXTRA GROUP:
-    the owner's role rule (2026-12-15, file_roles) gives a role another group
-    only when its job ad names that buyer, and a capture keeps no ad text
-    (manual_row drops it), so its `also` is None, as it always was.
+    or a rename reaches a capture on the next build. ITS GROUPS FOLLOW THE
+    ROLE RULE AS A CRAWLED ROW'S DO (review, 2026-12-15): "Its main group gets
+    all roles; other groups get a role only when the job ad names that buyer".
+    A capture is stamped with its company's `also` and filed by file_roles, as
+    a crawled row whose description the board does not hold: it keeps a
+    second sub-group of its main group, and another group only where its own
+    title names that buyer (a capture keeps no ad text: manual_row drops it).
+    With `also` None, CourtReserve's three captures left its second Parks &
+    Rec sub-group's filter and EverDriven's twelve its Transportation one,
+    where a crawled row of either stays.
 
     A CAPTURE WHOSE COMPANY HAS NO ORGANIZATION TONIGHT IS LEFT OFF, as a
     ruled-out company's are (ruled_out): it would publish under a company the
@@ -2437,7 +2442,8 @@ def merge_manual(postings: list[dict], man: dict | None,
         row = manual_row(mp)
         row["company"] = o.get("name") or row.get("company")
         row["sector"], row["category"] = o.get("sector"), o.get("category")
-        row["also"] = None
+        row["also"] = o.get("also") or None
+        file_roles([row])
         # (A hand capture is exempt from HOLD UNTIL READ: a person looked at the page and
         # captured it, which is a reading of its own.)
         if scope is not None and out_of_scope(row["title"], row["id"], row["opening_id"],

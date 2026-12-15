@@ -856,6 +856,13 @@ def plan_code(root: pathlib.Path, plan: dict) -> dict:
         for (s, c), key in plan["ck_add"].items():
             new[sc] = _insert(new[sc], "CATEGORY_KEYS",
                               f'    ({json.dumps(s)}, {json.dumps(c)}): {json.dumps(key)},\n')
+    # THE BOARD'S TIER: a renamed sector's key was rewritten above and keeps its
+    # value; a new sector gets a key with None (no tier printed), as a tier is
+    # printed on every company page and only the owner rules one
+    tier_added = []
+    if "scripts/build_board.py" in new and plan["sk_add"]:
+        new["scripts/build_board.py"], tier_added = _tier_add(new["scripts/build_board.py"],
+                                                              sorted(plan["sk_add"]))
     js = root / RENAMED_JS
     if js.exists():
         t = js.read_text()
@@ -866,7 +873,7 @@ def plan_code(root: pathlib.Path, plan: dict) -> dict:
         if new[rel] != texts[rel]:
             out[rel] = (texts[rel], new[rel])
     left = leftovers(root, plan, {rel: v[1] for rel, v in out.items()})
-    return {"files": out, "left": left, "retargeted": retargeted}
+    return {"files": out, "left": left, "retargeted": retargeted, "tier_added": tier_added}
 
 
 def _insert(text: str, name: str, line: str) -> str:
@@ -874,6 +881,30 @@ def _insert(text: str, name: str, line: str) -> str:
     if not m:
         raise Refused(f"no {name} block to add a key to")
     return text[:m.start(1)] + line + text[m.start(1):]
+
+
+def _tier_add(text: str, sectors: list) -> tuple[str, list]:
+    """build_board.py with a TIER key, None, for each of these sectors it has
+    none for, and those sectors. TIER's closing brace ends its last entry's
+    line, so _insert's block form cannot find it: the dict is found by ast."""
+    node = next((n for n in ast.parse(text).body if isinstance(n, ast.Assign)
+                 and [getattr(x, "id", None) for x in n.targets] == ["TIER"]
+                 and isinstance(n.value, ast.Dict)), None)
+    if node is None:
+        raise Refused("scripts/build_board.py has no TIER = {...} to give a new sector its key")
+    have = {k.value for k in node.value.keys if isinstance(k, ast.Constant)}
+    add = [s for s in sectors if s not in have]
+    if not add:
+        return text, []
+    raw = text.encode()
+    starts = [0]
+    for line in raw.splitlines(keepends=True):
+        starts.append(starts[-1] + len(line))
+    close = starts[node.value.end_lineno - 1] + node.value.end_col_offset - 1
+    head = raw[:close].rstrip()
+    lines = ",\n        ".join(f"{json.dumps(s, ensure_ascii=False)}: None" for s in add)
+    return ((head + (b"" if head.endswith((b",", b"{")) else b",") + b"\n        "
+             + lines.encode() + raw[close:]).decode(), add)
 
 
 def leftovers(root: pathlib.Path, plan: dict, rewritten: dict) -> list[str]:
@@ -1149,6 +1180,9 @@ def run(moves: list, data_dir: pathlib.Path, root: pathlib.Path, do_write: bool,
     out("code:")
     for rel in sorted(code["files"]):
         out(f"  {rel}: rewritten")
+    if code.get("tier_added"):
+        out(f"  build_board.TIER: {', '.join(code['tier_added'])} added with no tier printed "
+            f"(None) until the owner rules one; a renamed sector keeps its tier")
     if plan["ck_drop"]:
         out(f"  SLED HQ keys dropped with their categories: "
             f"{', '.join(G.join(*p) for p in plan['ck_drop'])}")

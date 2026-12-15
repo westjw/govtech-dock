@@ -4746,6 +4746,15 @@ def act_merge(body: dict) -> dict:
     err = validate(remaining)
     if err:
         return {"error": err}
+    # THE TWIN'S RULINGS ON ITS ROLES go to the survivor's ids (_twin_rulings),
+    # and two that disagree are a person's to settle before anything is written
+    carry, clash = _twin_rulings(drop_id, keep_id)
+    if clash:
+        return {"error": f"{drop['name']} and {keep['name']} hold scope rulings on the same "
+                         f"role that disagree: {'; '.join(clash[:4])}"
+                         + (f" and {len(clash) - 4} more" if len(clash) > 4 else "")
+                         + f". Rule each the same way under both (the Scope tab), then merge. "
+                           f"Nothing was written"}
     if repointed:
         filled.append(f"repointed {repointed} competitor edge(s)")
     bad = save_companies(remaining, "merge", why=(body.get("why") or ""),
@@ -4754,6 +4763,17 @@ def act_merge(body: dict) -> dict:
         return {"error": bad}
     msg = f"merged {drop['name']} into {keep['name']}" + (
         f", inherited {', '.join(sorted(set(filled)))}" if filled else "")
+    carried, bad = _carry_twin_rulings(carry, why=(body.get("why") or ""),
+                                       by=(body.get("by") or "owner"))
+    if bad:
+        # the captures stay under the drop's id, which the build leaves off:
+        # under the survivor's, one ruled out of scope would publish
+        return {"ok": True, "warning": bad,
+                "message": f"{msg} - but its rulings on its roles, and its hand captures, "
+                           f"stay under {drop_id}, which the build leaves off: {bad}"}
+    if carried:
+        msg += ", carried " + " and ".join(
+            f"{n} {what}" for what, n in carried.items() if n) + f" to {keep['name']}'s ids"
     moved, same, bad = _repoint_captures(drop_id, keep, why=(body.get("why") or ""),
                                          by=(body.get("by") or "owner"))
     if bad:
@@ -4764,6 +4784,68 @@ def act_merge(body: dict) -> dict:
         msg += f", moved {moved} hand capture(s)" + (
             f" ({same} the survivor already held)" if same else "")
     return {"ok": True, "message": msg}
+
+
+# THE RULINGS KEYED BY A POSTING OR AN OPENING (review, 2026-12-15). A person's
+# scope ruling (scope_decisions.json) and a reader's role read (scope_reviews.json:
+# "a role is read once", and a SLED or MIXED read with the role's own words is the
+# ruling in at a held company, build_board.read_in_ids) are keyed by a posting id
+# or an opening id, and both begin with the company id (build_board.opening_id).
+# A merge files the twin's hand captures - and, where the survivor inherits its
+# board, its crawled rows - under the survivor's id, where a ruling keyed by the
+# drop's no longer matches: a capture ruled out of scope is exempt from HOLD UNTIL
+# READ, so it went straight back on the board. SAP Concur's "SMB Premier" and
+# Nearmap's "Enterprise Account Executive, Insurance" are captures ruled out today.
+TWIN_RULINGS = (("scope_decisions.json", "scope ruling(s)"),
+                ("scope_reviews.json", "role read(s)"))
+
+
+def _twin_rulings(drop_id: str, keep_id: str) -> tuple[dict, list[str]]:
+    """What a merge copies to the survivor: ({file: {survivor's key: record}},
+    clashes). Every record keyed by one of the drop's posting or opening ids
+    is copied to the same id under the survivor, as written plus `merged_from`
+    (the key it was ruled under); the drop's stay. One the survivor already
+    holds is never overwritten: a reader's read stays the survivor's own, and
+    a person's scope ruling that says the other way is a clash, named."""
+    pre = f"{drop_id}::"
+    carry, clash = {}, []
+    for name, _what in TWIN_RULINGS:
+        d = read(name, {})
+        for k, v in d.items():
+            if not (isinstance(k, str) and k.startswith(pre) and isinstance(v, dict)):
+                continue
+            rest = k[len(pre):]
+            have = d.get(f"{keep_id}::{rest}")
+            if have is None:
+                carry.setdefault(name, {})[f"{keep_id}::{rest}"] = {**v, "merged_from": k}
+            elif name == "scope_decisions.json" and isinstance(have, dict) \
+                    and bool(have.get("in_scope")) != bool(v.get("in_scope")):
+                side = {True: "in scope", False: "out of scope"}
+                clash.append(f"{rest!r} is {side[bool(v.get('in_scope'))]} under {drop_id} "
+                             f"and {side[bool(have.get('in_scope'))]} under {keep_id}")
+    return carry, clash
+
+
+def _carry_twin_rulings(carry: dict, why: str, by: str) -> tuple[dict, str | None]:
+    """Write what _twin_rulings found, each file journalled under the merge's
+    action (one undo takes back the whole merge). FORCE, as for the captures:
+    the count is the merge's, which a person chose; additions are never a
+    rewrite, so RUNAWAY cannot trip. Returns ({what: copied}, refusal)."""
+    done = {}
+    for name, what in TWIN_RULINGS:
+        add = carry.get(name) or {}
+        if not add:
+            continue
+        d = read(name, {})
+        new = {k: v for k, v in add.items() if k not in d}
+        if not new:
+            continue
+        d.update(new)
+        bad = save_decisions(name, d, "merge", why=why, by=by, force=True)
+        if bad:
+            return done, f"{name}: {bad}"
+        done[what] = len(new)
+    return done, None
 
 
 def _repoint_captures(drop_id: str, keep: dict, why: str, by: str) -> tuple[int, int, str | None]:

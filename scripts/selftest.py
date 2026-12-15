@@ -14474,6 +14474,17 @@ def check_merge_repoints_hand_captures() -> int:
     survivor already holds (same title, link and place) is not doubled,
     another company's are untouched, the build then draws every one under
     the survivor, and a merge whose twin has no capture writes nothing.
+
+    A CAPTURE RULED OUT OF SCOPE STAYS OFF (review, 2026-12-15). A scope
+    ruling and a role read are keyed by a posting or opening id, which begins
+    with the company id, and a capture is exempt from HOLD UNTIL READ: moved
+    under the survivor's id with its ruling left under the drop's, a capture
+    ruled out went straight back on the board. On fixtures shaped like SAP
+    Concur's (ruled out by opening id) and Nearmap's (by posting id), each
+    ruling and read is copied to the survivor's same id in the merge's own
+    journalled action, the build leaves both captures off, what the survivor
+    already holds is never overwritten, and two scope rulings that disagree
+    refuse the merge with nothing written.
     """
     import admin
     import build_board as bb
@@ -14535,6 +14546,90 @@ def check_merge_repoints_hand_captures() -> int:
                                              "Sales Engineer", "Sales Engineer"]:
         errors += fail(f"the build draws {sorted(r['title'] for r in rows)} under the survivor; "
                        f"its two captures and the twin's two it did not hold")
+    return errors + _merge_keeps_a_ruled_out_capture_off(base, schema)
+
+
+def _merge_keeps_a_ruled_out_capture_off(base: dict, schema: dict) -> int:
+    """check_merge_repoints_hand_captures, its ruled-out capture case."""
+    import admin
+    import build_board as bb
+    import journal
+    errors = 0
+    pairs = (("concur", "SAP Concur"), ("concur-twin", "SAP Concur Twin"),
+             ("nearmap", "Nearmap"), ("nearmap-twin", "Nearmap Twin"),
+             ("clash", "Clash"), ("clash-twin", "Clash Twin"))
+    companies = [dict(base, id=i, name=n, website=f"https://{i}.example") for i, n in pairs]
+
+    def cap(cid, name, title, n, loc="Lehi, UT"):
+        return {"id": f"{cid}::{title}", "company": name, "company_id": cid, "title": title,
+                "url": f"https://{cid}.example/j/{n}", "location": loc,
+                "sector": "Public Safety", "category": "Police", "first_seen": "2026-12-01"}
+    smb = "SAP Concur-Senior Solution Sales Executive, SMB Premier"
+    ins = "Enterprise Account Executive, Insurance"
+    gov = "Account Executive, State & Local Government"
+    ins_cap = cap("nearmap-twin", "Nearmap Twin", ins, 2)
+    man = {"checks": {}, "postings": [cap("concur-twin", "SAP Concur Twin", smb, 1), ins_cap,
+                                      cap("nearmap-twin", "Nearmap Twin", gov, 3),
+                                      cap("clash-twin", "Clash Twin", "Account Executive", 4)]}
+
+    def ruling(keep):
+        return {"in_scope": keep, "on": "2026-10-27", "by": "owner", "why": "fixture",
+                "saw": {"title": "x"}}
+    # SAP Concur's is keyed by its opening, Nearmap's by its posting, as the
+    # desk keys a ruling by the id it saw; the survivor already holds one
+    # ruling (the same way) and one read (its own) the twin holds too
+    ins_rid = bb.posting_id("nearmap-twin", ins, ins_cap["url"], ins_cap["location"])
+    scope = {f"concur-twin::{smb}": ruling(False), ins_rid: ruling(False),
+             f"nearmap-twin::{gov}": ruling(True), f"nearmap::{gov}": ruling(True),
+             "clash-twin::Account Executive": ruling(False), "clash::Account Executive": ruling(True)}
+    reads = {f"nearmap-twin::{ins}": {"verdict": "B2B", "quote": "insurance carriers", "by": "agent:x"},
+             f"nearmap-twin::{gov}": {"verdict": "SLED", "quote": "state and local", "by": "agent:x"},
+             f"nearmap::{gov}": {"verdict": "MIXED", "quote": "its own read", "by": "agent:y"}}
+    files = {"companies.json": companies, "schema.json": schema, "manual.json": man,
+             "scope_decisions.json": scope, "scope_reviews.json": reads}
+    with _sandbox_admin(files) as tmp:
+        def disk():
+            return {n: (tmp / n).read_bytes() for n in files}
+        was = disk()
+        r0 = admin.act_merge({"keep": "clash", "drop": "clash-twin", "why": "fixture", "by": "owner"})
+        if "disagree" not in (r0.get("error") or "") or "'Account Executive'" not in r0["error"] \
+                or disk() != was:
+            errors += fail(f"a merge whose twins hold scope rulings on one role that disagree was "
+                           f"not refused by name with nothing written: {r0}")
+        r1 = admin.act_merge({"keep": "concur", "drop": "concur-twin", "why": "fixture", "by": "owner"})
+        r2 = admin.act_merge({"keep": "nearmap", "drop": "nearmap-twin", "why": "fixture", "by": "owner"})
+        if any(r.get("error") or r.get("warning") for r in (r1, r2)):
+            return errors + fail(f"a merge of a twin with ruled captures failed: {r1} {r2}")
+        after = json.loads((tmp / "manual.json").read_text())
+        scope2 = json.loads((tmp / "scope_decisions.json").read_text())
+        reads2 = json.loads((tmp / "scope_reviews.json").read_text())
+        entries = [e for e in journal._entries() if e.get("file") in ("scope_decisions.json",
+                                                                      "scope_reviews.json")]
+    keep_rid = bb.posting_id("nearmap", ins, ins_cap["url"], ins_cap["location"])
+    want = {f"concur::{smb}": (False, f"concur-twin::{smb}"), keep_rid: (False, ins_rid),
+            f"nearmap::{gov}": (True, None)}
+    got = {k: (scope2.get(k, {}).get("in_scope"), scope2.get(k, {}).get("merged_from")) for k in want}
+    if got != want or any(k not in scope2 for k in scope):
+        errors += fail(f"the merge left the survivor's ids ruled {got}; each of the twin's scope "
+                       f"rulings is copied to the survivor's same opening or posting id (marked "
+                       f"merged_from), the survivor's own is never overwritten, and the twin's "
+                       f"stay: {want}")
+    if (reads2.get(f"nearmap::{ins}", {}).get("verdict"), reads2.get(f"nearmap::{gov}", {}).get("by")) \
+            != ("B2B", "agent:y"):
+        errors += fail(f"the twin's role reads did not follow it, or one overwrote the survivor's "
+                       f"own: {sorted(reads2)}")
+    if {(e["file"], e["action"], e["by"]) for e in entries} != \
+            {("scope_decisions.json", "merge", "owner"), ("scope_reviews.json", "merge", "owner")}:
+        errors += fail(f"the copied rulings were not journalled as the merge's own action: "
+                       f"{[(e['file'], e['action'], e['by']) for e in entries]}")
+    rows: list = []
+    with contextlib.redirect_stdout(io.StringIO()):
+        bb.merge_manual(rows, after, [{"id": i, "name": n, "sector": "Public Safety",
+                                       "category": "Police"} for i, n in pairs[::2]], scope2)
+    if sorted((r["company_id"], r["title"]) for r in rows) != [("nearmap", gov)]:
+        errors += fail(f"after the merges the build draws {sorted((r['company_id'], r['title']) for r in rows)}; "
+                       f"the two captures ruled out of scope stay off under the survivor, the one "
+                       f"ruled in shows")
     return errors
 
 
@@ -46584,11 +46679,13 @@ def check_every_posting_is_filed_under_a_live_category() -> int:
 
     1. THE RESTAMP: a capture stamped with a dead category and a company name
        since changed takes its organization's name, sector and category, and
-       NO extra group, though its title names an extra's buyer: the owner's
-       role rule gives a role another group only when its job ad names that
-       buyer, and a capture keeps no ad text. file_roles agrees (a capture
-       handed to it with an `also` leaves with None; a crawled row with the
-       same title keeps the extra its title names). A capture whose title is
+       its extras BY THE ROLE RULE, as a crawled row whose description the
+       board does not hold (review, 2026-12-15): a second sub-group of its
+       main group always, another group only where its own title names that
+       buyer (a capture keeps no ad text). file_roles agrees: a capture and a
+       crawled row with one title are filed alike, a title naming K-12 under
+       the K-12 extra and one naming nobody under the main group's own. A
+       capture whose title is
        the company's name TONIGHT is no listing (roles.not_a_listing asked
        with the organization's name, not only the one stamped that day). A
        capture whose company has no organization is left off, and said.
@@ -46596,21 +46693,28 @@ def check_every_posting_is_filed_under_a_live_category() -> int:
        committed data/ in a sandbox (the crawl's own merge, filters and
        stamping, without the fetch), and every posting's pair and every
        `also` pair must be in schema.json; every capture must name a company
-       on file and on the board, carry its name and filing, and no `also`.
+       on file and on the board, carry its name and filing, and the extras
+       the role rule gives a row with its title at that company.
        Never asserted against the committed board.json:
        the nightly runs this suite BEFORE the crawl that redraws it, so a
        category renamed at the desk today would stop the very build that
        carries the rename onto the board (see the golden's docstring).
     """
     import build_board as bb
+    import placements
     import quick_rebuild as qr
     errors = 0
-    also = [{"sector": "K-12 Schools", "category": "Operations & SIS"}]
+    k12 = {"sector": "K-12 Schools", "category": "Operations & SIS"}
+    own = {"sector": "Parks & Rec", "category": "Aquatics"}
+    # the evidence an extra carries never rides on a row
+    also = [dict(k12, quote="used by school districts", url="https://acme.test/k12"), own]
     org = {"id": "acme", "name": "Acme Now", "ats": "html", "enumerable": False,
            "sector": "Parks & Rec", "category": "Recreation Management", "also": also}
     stamped = {"company": "Acme Then", "title": "Account Executive, K-12", "location": "Austin, TX",
                "sector": "Parks & Rec", "category": "Park Ops & Safety Tech"}
     man = {"postings": [dict(stamped, company_id="acme", url="https://acme.test/j/1"),
+                        dict(stamped, company_id="acme", title="Sales Engineer",
+                             url="https://acme.test/j/2"),
                         dict(stamped, company_id="acme", title="Acme Now",
                              url="https://acme.test/careers"),
                         dict(stamped, company_id="gone-co", url="https://gone.test/j/1")]}
@@ -46622,10 +46726,13 @@ def check_every_posting_is_filed_under_a_live_category() -> int:
                                            r.get("also"))
            for r in rows}
     if got.get(("acme", "Account Executive, K-12")) != \
-            ("Acme Now", "Parks & Rec", "Recreation Management", None):
-        errors += fail(f"a capture published as {got.get(('acme', 'Account Executive, K-12'))}; it "
-                       f"takes its company's name and filing as they stand tonight, and no extra "
-                       f"group: a capture keeps no ad text to name that buyer "
+            ("Acme Now", "Parks & Rec", "Recreation Management", [k12, own]) \
+            or got.get(("acme", "Sales Engineer")) != \
+            ("Acme Now", "Parks & Rec", "Recreation Management", [own]):
+        errors += fail(f"captures published as {got.get(('acme', 'Account Executive, K-12'))} and "
+                       f"{got.get(('acme', 'Sales Engineer'))}; each takes its company's name and "
+                       f"filing as they stand tonight, its main group's second sub-group, and the "
+                       f"K-12 extra only where its title names that buyer, as a crawled row would "
                        f"(build_board.merge_manual)")
     if ("acme", "Acme Now") in got:
         errors += fail("a capture titled with its company's name tonight was published; "
@@ -46637,12 +46744,15 @@ def check_every_posting_is_filed_under_a_live_category() -> int:
                        f"{got.get(('gone-co', 'Account Executive, K-12'))}, or left off unsaid; it "
                        f"is left off as a ruled-out company's are, and counted")
     twin = {"title": "Account Executive, K-12", "sector": "Parks & Rec", "also": also}
-    filed = [dict(twin, source="manual"), dict(twin, source="ats")]
+    filed = [dict(twin, source="manual"), dict(twin, source="ats"),
+             dict(twin, source="manual", title="Sales Engineer"),
+             dict(twin, source="ats", title="Sales Engineer")]
     bb.file_roles(filed)
-    if [r.get("also") for r in filed] != [None, also]:
-        errors += fail(f"file_roles filed a capture and a crawled row with one title as "
-                       f"{[r.get('also') for r in filed]}; the crawled row keeps the extra its "
-                       f"title names, the capture takes none (it keeps no ad text)")
+    if [r.get("also") for r in filed] != [[k12, own], [k12, own], [own], [own]]:
+        errors += fail(f"file_roles filed a capture and a crawled row titled 'Account Executive, "
+                       f"K-12', then two titled 'Sales Engineer', as {[r.get('also') for r in filed]}; "
+                       f"a capture is filed as a crawled row with its title: the K-12 extra where "
+                       f"the title names that buyer, the main group's own sub-group always")
 
     schema = json.loads((DATA / "schema.json").read_text())
     pairs = {(s["name"], c) for s in schema["sectors"] for c in s["categories"]}
@@ -46675,7 +46785,10 @@ def check_every_posting_is_filed_under_a_live_category() -> int:
         if rec is None or p.get("company_id") not in drawn:
             unfiled[p.get("company_id")] += 1
         elif (p.get("company"), p.get("sector"), p.get("category"), p.get("also")) != \
-                (rec["name"], rec["sector"], rec["category"], None):
+                (rec["name"], rec["sector"], rec["category"],
+                 placements.role_also(rec.get("also"), rec["sector"],
+                                      placements.buyers_named(p.get("title") or "",
+                                                              bb.buyer_patterns()))):
             stale[p.get("company_id")] += 1
     if dead:
         errors += fail(f"{sum(dead.values())} posting(s) the next build draws are filed under a "
@@ -46683,7 +46796,8 @@ def check_every_posting_is_filed_under_a_live_category() -> int:
                        f"them: {dict(dead.most_common(5))}")
     if stale:
         errors += fail(f"capture(s) the next build draws do not carry their company's name and "
-                       f"filing now, or carry an extra group: {dict(stale.most_common(5))}")
+                       f"filing now, or the extras the role rule gives a row with their title "
+                       f"there: {dict(stale.most_common(5))}")
     if unfiled:
         errors += fail(f"capture(s) the next build draws name a company not on file or not on "
                        f"the board: {dict(unfiled.most_common(5))}")
@@ -46823,6 +46937,69 @@ def check_the_sector_maps_follow_the_schema() -> int:
         if typed:
             errors += fail(f"{name} types a count of the schema ({typed[0]!r}); it goes stale "
                            f"the day a category is added, split or deleted. Count it")
+    return errors
+
+
+def check_rename_group_carries_the_tier() -> int:
+    """scripts/rename_group.py keeps build_board.TIER whole (review, 2026-12-15).
+
+    A tier is printed on every company page, and each one is the owner's
+    ruling (check_the_sector_maps_follow_the_schema pins them). A renamed
+    sector's key is rewritten with its value, so its tier goes with it; a
+    sector the run adds gets a key with None, no tier printed until he rules
+    one, and the run says so. It got no key before: the page printed no tier
+    for it, as now, but the regroup left TIER short of the schema with
+    nothing in the run's report to say so. Planned on a copy of the code
+    files (plan_code writes nothing): a tiered sector and an untiered one
+    renamed, two sectors added (one renamed after), and the rewritten TIER
+    must hold exactly the new schema's sectors, the renamed at their old
+    values, the added at None, every other as it was."""
+    import ast
+    import build_board as bb
+    import rename_group as RG
+    errors = 0
+    schema = json.loads((DATA / "schema.json").read_text())
+    tiered = next(s for s, v in bb.TIER.items() if v is not None)
+    untiered = next(s for s, v in bb.TIER.items() if v is None)
+    moves = [{"op": "rename", "from": tiered, "to": "Sample Tiered"},
+             {"op": "rename", "from": untiered, "to": "Sample Untiered"},
+             {"op": "add", "sector": "Sample Libraries", "categories": ["Sample Systems"],
+              "xlsx": {"head": "4B3F72", "band": "E9E4F2"}, "key": "sample-libraries"},
+             {"op": "add", "sector": "Sample Roads", "categories": ["Sample Signals"],
+              "xlsx": {"head": "3F724B", "band": "E4F2E9"}, "key": "sample-roads"},
+             {"op": "rename", "from": "Sample Roads", "to": "Sample Traffic"}]
+    sc = (ROOT / "scripts" / "supplier_categories.py").read_text()
+    root = pathlib.Path(tempfile.mkdtemp(prefix="gtd-tier-root-"))
+    try:
+        for rel in RG.CODE + (RG.RENAMED_JS,):
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / rel, root / rel)
+        plan = RG.plan_schema(schema, moves, RG._dict_literal(sc, "SECTOR_KEYS"),
+                              RG._dict_literal(sc, "CATEGORY_KEYS"))
+        code = RG.plan_code(root, plan)
+    except RG.Refused as e:
+        return fail(f"rename_group.py refused the sample regroup: {e}")
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+    text = (code["files"].get("scripts/build_board.py") or (None, None))[1]
+    node = next((n for n in ast.parse(text or "").body if isinstance(n, ast.Assign)
+                 and [getattr(x, "id", None) for x in n.targets] == ["TIER"]), None)
+    if node is None:
+        return fail("rename_group.py did not rewrite build_board.py's TIER, or left no TIER")
+    tier = ast.literal_eval(node.value)
+    want = {{tiered: "Sample Tiered", untiered: "Sample Untiered"}.get(k, k): v
+            for k, v in bb.TIER.items()}
+    want.update({"Sample Libraries": None, "Sample Traffic": None})
+    if tier != want:
+        errors += fail(f"after the sample regroup build_board.TIER is {tier}; a renamed sector "
+                       f"keeps its tier, an added one is None until the owner rules: {want}")
+    names = {s["name"] for s in plan["schema"]["sectors"]}
+    if set(tier) != names:
+        errors += fail(f"after the sample regroup build_board.TIER and the schema differ: "
+                       f"{sorted(set(tier) ^ names)}")
+    if code.get("tier_added") != ["Sample Libraries", "Sample Traffic"]:
+        errors += fail(f"rename_group.py does not say which sectors it gave no tier: "
+                       f"{code.get('tier_added')}")
     return errors
 
 
@@ -103565,6 +103742,7 @@ def main() -> int:
     errors += check_manual_merge_never_doubles_a_fetched_row()
     errors += check_every_posting_is_filed_under_a_live_category()
     errors += check_the_sector_maps_follow_the_schema()
+    errors += check_rename_group_carries_the_tier()
     errors += check_a_redraw_is_the_crawl_without_the_fetch()
     errors += check_a_board_taken_over_hands_over_its_waiting_roles()
     errors += check_a_role_shown_after_a_takeover_is_mailed_once()
