@@ -454,7 +454,7 @@ _FORMER = (r"(?:(?:k-12|school|public school|law enforcement|police|fire) )?(?:t
 # agency leaders", seventh review)
 _FORMER_MORE = (r"(?:(?:,| and| or|, and|, or) (?:[\w-]+ ){0,2}(?:" + _FORMER
                 + r"|staff|managers?|officials?|employees|planners?|clerks?|personnel|professionals?"
-                r"|workers?|leaders?|executives?|directors?|chiefs?))")
+                r"|workers?|leaders?|executives?|directors?|chiefs?|members?|trustees?|commissioners?))")
 # who conducts or grants it ("a background check conducted by the state
 # police"), and what a check is for ("a TSA background check for airport
 # access")
@@ -480,15 +480,9 @@ BOILERPLATE = (
      r"|\bequivalent combination of\b"),
     ("its benefits",
      r"\bpre-?tax\b(?:" + _NP + r")?"
-     r"|\b(?:commut(?:er|ing) (?:benefits?|pass(?:es)?|programs?|checks?|subsid\w*|costs?"
-     r"|allowance|reimburse\w*|stipend)|(?:public )?(?:transit|transportation|commute|parking"
-     r"|travel|mileage) (?:benefits?|subsid\w*|allowance|reimburse\w*|stipend))\b" + _COMMUTE +
      r"|\b(?:gym|fitness|wellness|phone|internet|home office) (?:reimburse\w*|subsid\w*|allowance"
      r"|stipend|benefits?)\b(?: for\b(?!(?:\s+[\w'-]+){0,4}?\s+(?:employees|staff|agencies"
      r"|departments|districts|members|workers|personnel|teams)\b)" + _NP + r")?"
-     r"|(?<![\w-])(?:subsidi[sz]ed|free|discounted|reduced|monthly|annual|reimbursed"
-     r"|company-paid|employer-paid) (?:public )?(?:transit|transportation|bus|rail|metro"
-     r"|commuter|parking|train)(?: and (?:parking|transit))? (?:pass(?:es)?|cards?)\b" + _COMMUTE +
      r"|\b(?:reimburse\w*|subsidi[sz]ed|allowance|stipend) for (?:public |your )?"
      r"(?:transportation|transit|parking|commut\w*)\b(?!\s+(?:agenc|authorit|operator|district"
      r"|provider|system|rider|user|customer|employer)\w*)"
@@ -606,7 +600,7 @@ _PERK_WORDS = (r"(?:stipends?|reimburse(?:s|d|ment|ments)?|allowances?|subsid(?:
                r"|flexible spending accounts?|health savings accounts?|(?:care|spending|savings)"
                r" accounts?|(?:registration|entry|league|camp|membership|program|tuition) fees?)")
 _PERK_UNTIL = (r"(?:,?\s+(?:is|are|can|may|could|be|also|used|use|usable|you|they|employees|that"
-               r"|which|available|paid|including))*")
+               r"|which|available|paid|including|dollars|funds|money|pay|pays|cover|covers))*")
 # A giving campaign or drive, and whom it serves - "hosted" when the company
 # holds it ("Blood drives hosted in partnership with the public health
 # department")
@@ -672,11 +666,36 @@ BOILERPLATE_OWN = (
      r"|\b(?:(?:employee|exclusive|member|staff|corporate) discounts?"
      r"|discounts?(?= (?:at|on) (?:local|nearby|area|partner|select|participating|popular)\b))"
      r" (?:at|on|for|to)\b" + _NOT_ORGS + _NPS +
+     # what a perk covers ("Our childcare stipend covers summer camps run by
+     # city parks departments", seventh review)
+     r"|\b" + _PERK_WORDS + r"\s+(?:(?:can|may|also|will)\s+)?(?:covers?|pays? for)\b" + _NOT_ORGS + _NPS +
+     r"(?:\s+(?:run|operated|offered|hosted|organi[sz]ed|provided) by\b" + _NPS + r")?"
+     # backup care, and through whom ("backup child care through our
+     # partnership with family services providers", seventh review)
+     r"|\bback-?up (?:child |elder |dependent |family )?care\b(?:\s+(?:through|via|from|with)\b"
+     r"(?:\s+(?:a|an|our)\s+(?:[\w-]+\s+)?partnerships?\s+with\b)?" + _NPS + r")?"
+     # a perk for the families of anyone ("Tutoring stipends for families of
+     # school district employees", seventh review)
+     r"|\b" + _PERK_WORDS + _PERK_UNTIL + r"\s+for\s+(?:the\s+)?(?:families|dependents|children|kids)"
+     r"\s+of\b" + _NPS +
      # an employee assistance program, unless "for" says whom it serves
      # ("Employee assistance programs for first responders" is a product)
      r"|\bemployee assistance(?! programs? for\b)(?! for\b)(?: programs?)?\b"
-     # a pass for the commute, named after the pass ("Discounted passes for
-     # public transit users"), not a fare a product discounts ("discounted
+     # a commuter benefit, and for what - not the programs a product sells
+     # ("We sell commuter pass programs to employers and universities",
+     # "We sell commuter benefits programs to transit agencies", seventh
+     # review)
+     r"|\b(?:commut(?:er|ing) (?:benefits?|pass(?:es)?|programs?|checks?|subsid\w*|costs?"
+     r"|allowance|reimburse\w*|stipend)|(?:public )?(?:transit|transportation|commute|parking"
+     r"|travel|mileage) (?:benefits?|subsid\w*|allowance|reimburse\w*|stipend))\b" + _COMMUTE +
+     # a discounted pass for the commute ("a subsidized transit pass") - not
+     # the passes a product sells ("We sell discounted transit passes to
+     # employers and universities", seventh review) -
+     r"|(?<![\w-])(?:subsidi[sz]ed|free|discounted|reduced|monthly|annual|reimbursed"
+     r"|company-paid|employer-paid) (?:public )?(?:transit|transportation|bus|rail|metro"
+     r"|commuter|parking|train)(?: and (?:parking|transit))? (?:pass(?:es)?|cards?)\b" + _COMMUTE +
+     # ... and named after the pass ("Discounted passes for public transit
+     # users"), not a fare a product discounts ("discounted
      # fares for paratransit riders") nor the riders a product sells passes
      # to ("Our mobile ticketing app sells discounted passes for public
      # transit riders", seventh review)
@@ -724,7 +743,23 @@ BOILERPLATE_OWN = (
      # utilities")
      r"|\b(?:our|we|whose)\s+(?:[\w-]+\s+)?(?:people|team|teams|employees|staff|engineers|founders"
      r"|leaders|team members|colleagues)\s+(?:all\s+)?(?:come|came|hail)\s+from\b" + _NPS +
-     r"|\b(?:previously|formerly)\s+(?:worked|served|interned)\s+(?:at|in|for|with)\b" + _NPS),
+     r"|\b(?:previously|formerly)\s+(?:worked|served|interned)\s+(?:at|in|for|with)\b" + _NPS +
+     # ... and where they went next ("Former colleagues have gone on to work
+     # at public health departments", seventh review)
+     r"|\b(?:gone|went|go|going|moved|move) on to (?:work|serve|lead|careers?|roles?|jobs?)\b"
+     r"(?:\s+(?:at|in|for|with)\b)?" + _NPS +
+     # its recruiters and recruiting partners, and whom they work with ("our
+     # recruiters partner with community colleges and universities", "Our
+     # recruiting partners include public universities", seventh review)
+     r"|\b(?:recruiters?|recruiting (?:team|partners?)|talent (?:acquisition )?(?:team|partners?)"
+     r"|hiring (?:team|managers?)|campus team|university relations(?: team)?)\s+(?:also\s+)?"
+     r"(?:partner|work|team)(?:s|ed)?\s+(?:up\s+)?with\b" + _NPS +
+     r"|\b(?:recruiting|recruitment|hiring|campus|talent|internship|apprenticeship|university)"
+     r" partners\s+(?:include|including|are|such as)\b" + _NPS +
+     # the credit its interns earn ("we partner with universities to provide
+     # academic credit", seventh review)
+     r"|\bpartner(?:s|ed|ing)? with\b" + _NP + r" to (?:offer|provide|award|grant|give)"
+     r" (?:academic|course|college) credit\b"),
     ("its terms of employment",
      # what an applicant's check reads ("a check of the national sex offender
      # registry and state court records") - not a product's checks
@@ -734,6 +769,7 @@ BOILERPLATE_OWN = (
      r" (?:of|against)\b" + _NPS),
     ("a volunteering programme",
      r"\b(?:paid )?volunteer(?:ing)? (?:time(?: off)?|days?|hours|opportunit\w*|events?|leave)\b"
+     r"(?: (?:a|per|each|every) (?:year|month|quarter|week))?"
      r"(?: to (?:serve|volunteer|help|support|give back|work)(?: (?:in|at|with|for)\b)?"
      + _NPS +
      r"| (?:at|with|in|for)\b" + _NPS + r")?"
@@ -743,6 +779,18 @@ BOILERPLATE_OWN = (
      # departments", "helps volunteers at ...")
      r"|(?<!\bhelp )(?<!\bhelps )(?<!helping )(?<!manage )(?<!manages )"
      r"(?:(?<!\bfor )\bvolunteers|\bvolunteer(?:ing|ed)?) (?:at|with|in)\b" + _NPS +
+     # ... a group named for a cause, and whom it helps ("volunteer with Code
+     # for America brigades helping city governments", seventh review)
+     r"(?:\s+for\s+(?-i:[A-Z])[\w-]*(?:\s+[\w-]+)?)?(?:,?\s+(?:helping|supporting|serving"
+     r"|benefiting)\b" + _NPS + r")?"
+     # pro bono work, and for whom ("pro bono projects for public health
+     # departments", seventh review), and serving at an election ("serve as
+     # poll workers for local election officials")
+     r"|\bpro[- ]bono\b(?:\s+(?:[\w-]+\s+){0,2}?(?:projects?|work|engagements?|hours|services"
+     r"|consulting))?(?:\s+(?:for|with|at|to)\b" + _NPS + r")?"
+     r"|\b(?:serve|serves|serving|served|work|works|working|volunteer\w*)\s+as\s+(?:an?\s+)?"
+     r"(?:poll workers?|poll watchers?|election (?:judges?|workers?|officials?)|jurors?)\b"
+     r"(?:\s+(?:for|at|with|in)\b" + _NPS + r")?" +
      # giving back, to whom, and - after a colon - how ("We believe in giving
      # back: our team has built playgrounds with city parks departments",
      # sixth review); never a product or a company named after the colon
@@ -754,6 +802,15 @@ BOILERPLATE_OWN = (
      r"|(?-i:[A-Z])[\w&.-]*(?:'s\b|\s+(?:" + _PRODUCT_NOUNS + r")\b)))(?:\s+[^\s|]+){1,40}"
      r"|\s+to\b" + _NP + r")?"
      r"|\bcommunity service\b|\bdonation matching(?: programs?)?\b"
+     # a giving budget, and what it supports ("Each team gets a giving
+     # budget to support public schools", seventh review)
+     r"|\b(?:giving|donation|charity|volunteer\w*) (?:budgets?|funds?|stipends?|grants?|allowances?"
+     r"|credits?)\b(?:\s+(?:to|for)(?:\s+(?:support|help|give to|donate to))?\b" + _NPS + r")?"
+     # a giving programme's partners ("Our community impact program partners
+     # with public libraries on digital literacy", seventh review)
+     r"|\b(?:(?-i:CSR)|community impact|social impact|giving|volunteer\w*|philanthrop\w*"
+     r"|corporate (?:social )?responsibility)\s+(?:programs?|initiatives?|teams?|arm|efforts?)\s+"
+     r"(?:also\s+)?(?:partner|work)(?:s|ed)?\s+with\b" + _NPS +
      r"|\bmatching gifts?(?: programs?)?\b"
      # a giving campaign and whom it is for - not the organisations a product
      # raises money for ("online fundraising campaigns for school districts
@@ -783,7 +840,7 @@ BOILERPLATE_OWN = (
      r"|institutions|associations)\s+(?:nationwide|worldwide|statewide|across the (?:country|nation)"
      r"|in \d+ states|in all 50 states))" + _NP +
      r"|\b(?:coach|coaches|coaching|sponsor|sponsors|sponsoring)"
-     r" (?:local |our |my |their |kids'? )?(?:youth|little league"
+     r" (?:(?:local|our|my|their|your|kids'?|children's|child's) ){0,2}(?:youth|little league"
      r"|kids|high school|club)\b(?:" + _NP + r")?"
      # running for office ("we encourage employees to run for school board
      # or city council", "paid leave to campaign for city council")
@@ -825,6 +882,10 @@ BOILERPLATE_OWN_VOICE = (
      # what professional development pays for ("including conferences,
      # certifications and community college courses")
      r"|\bprofessional development,? (?:including|such as|like)\b" + _NPS +
+     # a perk had through a partner ("We offer discounted fares for employees
+     # through our partnership with the regional transit authority", seventh
+     # review)
+     r"|\b(?:through|via)\s+(?:a|an|our)\s+(?:[\w-]+\s+)?partnerships?\s+with\b" + _NPS +
      # what its paid leave is for
      r"|\b(?:paid (?:time off|leave|holidays|parental leave|sick leave|sabbaticals?)|pto"
      r"|sabbaticals?) (?:for|to)\b" + _NOT_ORGS + _NPS),
@@ -834,7 +895,8 @@ BOILERPLATE_OWN_VOICE = (
      r"\bhir(?:e|es|ed|ing) (?:from|out of)\b" + _NPS +
      # where it holds career fairs (a product runs them too: "Career fairs at
      # community colleges and universities, run end to end by Acme")
-     r"|\b(?:career|job) (?:events?|fairs?|days?|sessions?|open houses?)\b"
+     r"|\b(?:career|job|info|information|informational) (?:events?|fairs?|days?|sessions?|nights?"
+     r"|open houses?)\b"
      r"(?: (?:are|is|will be|were))?(?: (?:held|hosted|run))?"
      r"(?: (?:at|in|across|throughout)\b" + _NPS + r")?"
      # whom it partners with for its interns ("we partner with local
@@ -842,15 +904,21 @@ BOILERPLATE_OWN_VOICE = (
      # product runs ("Our account managers partner with school districts to
      # run mentoring programs on our platform", seventh review)
      r"|\bpartner(?:s|ed|ing)? with\b" + _NP + r" (?:for|on|through|to (?:offer|host|run|provide"
-     r"|create)) (?:(?:our|their|an?|paid"
+     r"|create|teach|lead|hold|organi[sz]e)) (?:(?:our|their|an?|paid|free"
      r"|summer) )*(?:[\w-]+ ){0,2}?(?:internships?|interns?|apprenticeships?|externships?"
-     r"|co-?ops?|hiring|recruiting|recruitment|mentorships?|mentoring|scholarships?)\b"
+     r"|co-?ops?|hiring|recruiting|recruitment|mentorships?|mentoring|scholarships?|camps?|clubs?"
+     r"|classes|workshops?|bootcamps?|hackathons?|drives?)\b"
      r"(?!(?:\s+programs?)?\s+(?:on|through|with|using|via|in)\s+(?:our|its|the)\s+(?:[\w-]+\s+){0,2}?"
      r"(?:" + _PRODUCT_NOUNS + r")\b)(?: programs?)?"),
     ("a volunteering programme",
      # giving, and to whom ("our foundation donates to affordable housing
      # nonprofits", "we donate to public schools")
-     r"\bdonat(?:e|es|ed|ing) (?:[\w$%.,-]+ ){0,4}?(?:to|toward|towards)\b" + _NPS +
+     r"\bdonat(?:e|es|ed|ing|ions) (?:(?!(?:" + _PRODUCT_NOUNS + r")\b)[\w$%.,-]+ ){0,4}?(?:to|toward"
+     r"|towards)\b" + _NPS +
+     # the scholarships it funds ("We sponsor a scholarship for students at
+     # community colleges", seventh review)
+     r"|\b(?:sponsor|fund|endow|award|offer)(?:s|ed|ing)?\s+(?:(?:an?|our|the|annual|two|three)\s+)*"
+     r"(?:[\w-]+\s+){0,2}?scholarships?\b(?:\s+(?:for|at|to|with|through)\b" + _NPS + r")?" +
      # volunteering in a role ("Our engineers volunteer as mentors in K-12
      # STEM programs"), building with a community ("spent the summer
      # building playgrounds with city parks departments"), the classes and
@@ -861,8 +929,12 @@ BOILERPLATE_OWN_VOICE = (
      r"|\b(?:build|builds|built|building) (?:playgrounds?|homes|houses|gardens|trails)\b"
      r"(?: (?:with|for|at|in)\b" + _NPS + r")?"
      r"|\b(?:run|runs|ran|running|host|hosts|hosted|hosting|teach|teaches|taught|teaching|lead"
-     r"|leads|led|leading)\s+(?:(?:an?|free|weekly|monthly|annual|summer)\s+)*(?:[\w-]+\s+){0,2}?"
-     r"(?:camps?|clubs?|classes|workshops?|bootcamps?|hackathons?)\s+(?:for|at|in|with)\b" + _NPS +
+     r"|leads|led|leading|sponsor|sponsors|sponsored|sponsoring)\s+(?:(?:an?|free|weekly|monthly|annual|summer)\s+)*(?:[\w-]+\s+){0,2}?"
+     r"(?:camps?|clubs?|class(?:es)?|workshops?|bootcamps?|hackathons?)\s+(?:for|at|in|with)\b" + _NPS +
+     # the meals its people pack ("our employees packed 20,000 meals for SNAP
+     # recipients", seventh review)
+     r"|\b(?:pack|packs|packed|packing|cook|cooked|prepare|prepared|assemble|assembled)\s+(?:[\d,]+\s+)?"
+     r"(?:meals|lunches|food boxes|care packages|hygiene kits)\b(?:\s+(?:for|to|at|with)\b" + _NPS + r")?" +
      r"|\b(?:build|builds|built|building|made|make|makes|making|creat(?:e|es|ed|ing)|develop"
      r"(?:s|ed|ing)?)\b(?:\s+[\w'-]+){1,12}?\s+as\s+(?:a|an|our)\s+(?:giving[- ]back|pro[- ]bono"
      r"|volunteer|charity|community[- ]service)\s+(?:project|effort|initiative)\b"
@@ -948,7 +1020,7 @@ _IMPERATIVE = (r"collect|manage|automate|discover|run(?!\s+for\b)|track|process|
                r"|verify|screen|streamline|simplify|digitize|modernize|administer|distribute"
                r"|disburse|launch|reconcile|monitor")
 # what a product does, after its name
-_DOES = (r"(?:collect|manage|automate|run|track|process|accept|issue|verify|screen|streamline"
+_DOES = (r"(?:collect|manage|automate|run|track|process|accept|issue|verif(?:y|ie)|screen|streamline"
          r"|digitize|modernize|administer|distribute|disburse|launch|reconcile|monitor|help|let"
          r"|bring|offer|provide|deliver|power|handle|support|host|take|capture|enable|make|keep"
          r"|give|send|calculate|connect|match|schedule|route|book|sell|build|organi[sz]e"
@@ -1032,15 +1104,18 @@ _OWN_VOICE = re.compile(
     # "we hold", "the company hosts", "Our ERGs", "our own technicians", "all
     # staff", "run by Acme volunteers", "are run by Acme every quarter", "to
     # provide internships"
-    r"|we\s+(?:also\s+)?(?:hold|host|run|organi[sz]e)|(?:the|our)\s+company\s+(?:also\s+)?(?:holds"
-    r"|hosts|runs|organi[sz]es|sponsors)|(?:employee|business)\s+resource\s+groups?|(?-i:ERGs?)"
+    r"|we\s+(?:also\s+)?(?:hold|host|run|organi[sz]e)|(?:the|our)\s+(?:company|office|offices|hq"
+    r"|headquarters)\s+(?:also\s+)?(?:holds|hosts|runs|organi[sz]es|sponsors)|(?:employee|business)\s+resource\s+groups?|(?-i:ERGs?)"
     r"|our\s+own|(?:all|full-time)\s+(?:staff|employees)"
     r"|(?:run|hosted|held|organi[sz]ed|led)\s+by\s+(?:(?-i:[A-Z])[\w&.-]*\s+)?(?:volunteers|employees"
     r"|staff|team members|teammates)"
     r"|(?:is|are|was|were)\s+(?:run|hosted|held|organi[sz]ed|sponsored|led)\s+by\s+(?:us|our"
     r"|(?-i:[A-Z])[\w&.-]*\b(?!'s))"
     r"|(?:offer|provide|host|create)\s+(?:paid\s+|summer\s+)?(?:internships|apprenticeships"
-    r"|externships))\b"
+    r"|externships)"
+    # ... and its causes ("we put our software to work for good causes", "Our
+    # CSR program")
+    r"|good\s+causes|(?-i:CSR)|corporate\s+(?:social\s+)?responsibility|(?:community|social)\s+impact)\b"
     # ("Acme holds food drives for SNAP families", "The Company hosts")
     r"|^\W*(?-i:[A-Z])[\w&.'-]*(?:\s+(?-i:[A-Z])[\w&.'-]*){0,2}\s+(?:also\s+)?(?:holds|hosts"
     r"|organi[sz]es|sponsors)\b", re.I)
@@ -1337,6 +1412,11 @@ _HEAD_VERB = re.compile(r"\W*(?:" + _DOES + r")\b", re.I)
 # for law enforcement, fire and EMS" are product lines. In a product line no
 # "for" is a perk's (_voice).
 _FOR = re.compile(r"\bfor\b", re.I)
+# In a product line, whom donations go to is its customer ("Process
+# donations to public schools and education foundations through one portal",
+# seventh review); elsewhere it is a cause the company gives to.
+_DONATIONS_TO = re.compile(r"\bdonat(?:e|es|ed|ing|ions?)\s+(?:[\w$%.,'-]+\s+){0,4}?(?:to|toward|towards)\b",
+                           re.I)
 # what may stand between a perk and its "for" ("paid parental leave,
 # including for", "a dependent care account you can use for")
 _PERK_FILL = (r"(?:,?\s+(?:is|are|be|also|can|may|could|used|use|usable|you|employees|including"
@@ -1525,6 +1605,7 @@ def _frames(t: str, perks=(), voices=(), former=()) -> dict:
         return bool(i) and starts[i - 1] in heads
     heads = {n for n in starts if _HEAD_VERB.match(t, n)}
     gov += [m.end() for m in _FOR.finditer(t) if not _perk_for(t, m, perks, voice(m.start()))]
+    gov += [m.end() for m in _DONATIONS_TO.finditer(t) if voice(m.start()) == "product"]
     gov = [e for e in gov if not (_OWN_PEOPLE.match(t, e)
                                   or (_FAMILIES.match(t, e) and voice(e) != "product"
                                       and not verb_head(e)))]
