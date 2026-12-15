@@ -449,9 +449,12 @@ _FORMER = (r"(?:(?:k-12|school|public school|law enforcement|police|fire) )?(?:t
            r"|prosecutors?|police|cops?)")
 # ... and the later items of their list, each with a word or two of where
 # they served ("former city managers, county administrators and transit
-# agency staff", sixth review)
-_FORMER_MORE = (r"(?:(?:,| and| or|, and|, or) (?:[\w-]+ ){0,2}?(?:" + _FORMER
-                + r"|staff|managers?|officials?|employees|planners?|clerks?))")
+# agency staff", sixth review), by the same titles as the list's first item
+# ("police chiefs and transit agency staff", "county executives and transit
+# agency leaders", seventh review)
+_FORMER_MORE = (r"(?:(?:,| and| or|, and|, or) (?:[\w-]+ ){0,2}(?:" + _FORMER
+                + r"|staff|managers?|officials?|employees|planners?|clerks?|personnel|professionals?"
+                r"|workers?|leaders?|executives?|directors?|chiefs?))")
 # who conducts or grants it ("a background check conducted by the state
 # police"), and what a check is for ("a TSA background check for airport
 # access")
@@ -489,13 +492,6 @@ BOILERPLATE = (
      r"|\b(?:reimburse\w*|subsidi[sz]ed|allowance|stipend) for (?:public |your )?"
      r"(?:transportation|transit|parking|commut\w*)\b(?!\s+(?:agenc|authorit|operator|district"
      r"|provider|system|rider|user|customer|employer)\w*)"
-     # ... and a pass for the commute, named after the pass ("Discounted
-     # passes for public transit users"), not a fare a product discounts
-     # ("discounted fares for paratransit riders")
-     r"|(?<![\w-])(?:subsidi[sz]ed|free|discounted|reduced|reimbursed|company-paid|employer-paid)"
-     r" (?:pass(?:es)?|cards?) for (?:public |your |daily )?(?:transit|transportation|commut\w*"
-     r"|the bus|buses|rail|trains?)\b(?!\s+(?:agenc|authorit|operator|district|provider|system"
-     r"|customer|employer)\w*)"
      r"|\b40[13] ?\(?[kb]\)?|\bpaid (?:time off|leave|holidays|parental|sick)\b|\bpto\b"
      r"|\bparental leave\b|\b(?:medical|health),? (?:and )?dental\b|\bdental,? (?:and )?vision\b"
      r"|\b(?:dental|vision) (?:insurance|coverage|plans?|benefits)\b"
@@ -513,17 +509,7 @@ BOILERPLATE = (
      r"|\blearning and development\b"
      r"|\binvest(?:s|ing|ment)? in (?:your |our |the )?(?:people|team|employees?|staff|workforce"
      r"|careers?|professional|personal|growth|development|learning|training)\b(?:" + _NP + r")?"
-     r"|\bfor (?:every|each|all|our) (?:employees?|team members?|staff(?: members?)?)\b"
-     # the company's employee resource groups and whom they support ("Our
-     # employee resource groups support veterans, parents, and the families
-     # of first responders", sixth review)
-     r"|(?:\b(?:employee|business) resource groups?|(?-i:\bERGs?))\b(?:\s+(?:that|which|who))?"
-     r"(?:\s+(?:support|serve|celebrate|champion|represent|include|connect)\w*\b" + _NPS + r")?"
-     # what its people use a perk for ("Paid sabbatical after five years,
-     # which many employees use for teaching at universities", sixth review)
-     r"|\b(?:employees|staff|team members|teammates|you)\s+(?:can\s+|may\s+|often\s+|typically\s+"
-     r"|usually\s+)?(?:use|uses|used)\s+(?:it\s+|them\s+|this\s+|these\s+)?(?:for|to|at|toward)\b"
-     + _NPS),
+     r"|\bfor (?:every|each|all|our) (?:employees?|team members?|staff(?: members?)?)\b"),
     ("the office and what is near it",
      r"\b(?:close|next|adjacent) to\b" + _PLACE + _NPL +
      r"|\bnear(?:by)?\b" + _PLACE + _NPL +
@@ -600,7 +586,7 @@ BOILERPLATE = (
      r"|mandates?|protocols)\b"
      r"|\b(?:cdc|osha) (?:guidance|guidelines)\b"),
     ("an invitation to apply",
-     r"\b(?:former|retired|ex-)\s*(?:[\w-]+\s+){0,3}?(?:" + _FORMER + r"|employees?|staff|personnel"
+     r"\b(?:former|retired|ex-)\s*(?:[\w-]+\s+){0,3}(?:" + _FORMER + r"|employees?|staff|personnel"
      r"|professionals?|workers?|leaders?|officials?|executives?|directors?|chiefs?|managers?)"
      + _FORMER_MORE + r"{0,15}\b"),
 )
@@ -627,6 +613,9 @@ _PERK_UNTIL = (r"(?:,?\s+(?:is|are|can|may|could|be|also|used|use|usable|you|the
 _GIVING_NOUN = (r"(?:giving|donation|fundraising|charity|charitable|toy|food|coat|book|blood"
                 r"|clothing|school supply|backpack|canned food)"
                 r" (?:campaigns?|programs?|drives?|days?|events?|matches|efforts?)\b")
+# ... a drive of goods, which only a company holds
+_DRIVE = (r"(?:toy|food|coat|book|blood|clothing|school supply|supply|backpack|canned food|holiday)"
+          r" drives?\b")
 _GIVING_TO = (r"(?:in partnership with|in support of|on behalf of|with|for|to|at|through"
               r"|benefit(?:s|ing|ting|ed)?|support(?:s|ing|ed)?|help(?:s|ing|ed)?"
               r"|rais(?:e|es|ing|ed) (?:money |funds )?for)\b")
@@ -639,6 +628,17 @@ _GIVING_HOSTED = (_GIVING_NOUN + r",? (?:(?:is|are|was|were) )?"
 # programs")
 _PERK_USED = (r"(?:,?\s+(?:is|are|can|may|could|be|also|you|they|employees|that|which|available"
               r"|paid|including))*,?\s+(?:used|use|usable)")
+# The words that name a product (_voice)
+_PRODUCT_NOUNS = (r"software|platforms?|apps?|applications?|systems?|solutions?|tools?|products?"
+                  r"|portals?|suites?|engines?|marketplaces?|technolog(?:y|ies)|(?-i:SaaS)")
+# the people a product word may name ("Our software engineers", "Our
+# solutions architects", "Our product team")
+_PEOPLE = (r"engineers?|engineering|developers?|designers?|managers?|management|leaders?|leadership"
+           r"|architects?|scientists?|analysts?|specialists?|consultants?|executives?|reps?"
+           r"|representatives?|marketers?|marketing|recruiters?|strategists?|owners?|leads?|teams?"
+           r"|staff|people|experts?|advocates?|admins?|administrators?|trainers?|writers?"
+           r"|testers?|members?|employees|directors?|officers?|vps?|heads?|chiefs?|interns?|crews?"
+           r"|groups?|org|organi[sz]ation|folks|support|ops|operations|sales|success|evangelists?")
 # THE COMPANY'S OWN PEOPLE AND ITS GIVING (fifth and sixth reviews,
 # 2026-12-15). What a perk pays for, where the team volunteers, what it gives
 # to, whom it hires from, what an applicant's check reads: each of these cuts
@@ -674,7 +674,31 @@ BOILERPLATE_OWN = (
      r" (?:at|on|for|to)\b" + _NOT_ORGS + _NPS +
      # an employee assistance program, unless "for" says whom it serves
      # ("Employee assistance programs for first responders" is a product)
-     r"|\bemployee assistance(?! programs? for\b)(?! for\b)(?: programs?)?\b"),
+     r"|\bemployee assistance(?! programs? for\b)(?! for\b)(?: programs?)?\b"
+     # a pass for the commute, named after the pass ("Discounted passes for
+     # public transit users"), not a fare a product discounts ("discounted
+     # fares for paratransit riders") nor the riders a product sells passes
+     # to ("Our mobile ticketing app sells discounted passes for public
+     # transit riders", seventh review)
+     r"|(?<![\w-])(?:subsidi[sz]ed|free|discounted|reduced|reimbursed|company-paid|employer-paid)"
+     r" (?:pass(?:es)?|cards?) for (?:public |your |daily )?(?:transit|transportation|commut\w*"
+     r"|the bus|buses|rail|trains?)\b(?!\s+(?:agenc|authorit|operator|district|provider|system"
+     r"|customer|employer|rider)\w*)"
+     # the company's employee resource groups and whom they support ("Our
+     # employee resource groups support veterans, parents, and the families
+     # of first responders", sixth review) - not the groups a product serves
+     # ("Our platform helps employee resource groups support veterans at
+     # state government agencies", seventh review)
+     r"|(?:\b(?:employee|business) resource groups?|(?-i:\bERGs?))\b(?:\s+(?:that|which|who))?"
+     r"(?:\s+(?:support|serve|celebrate|champion|represent|include|connect)\w*\b" + _NPS + r")?"
+     # what its own people use a perk for ("Paid sabbatical after five years,
+     # which many employees use for teaching at universities", sixth review)
+     # - not what a customer's staff use the product for ("Front-desk staff
+     # use it at recreation centers", "Caseworkers and staff use it for
+     # child welfare", seventh review)
+     r"|(?:\b(?:employees|team members|teammates|you)|\b(?:our|all|many|most|some|your)\s+staff)"
+     r"\s+(?:can\s+|may\s+|often\s+|typically\s+|usually\s+)?(?:use|uses|used)\s+(?:it\s+|them\s+"
+     r"|this\s+|these\s+)?(?:for|to|at|toward)\b" + _NPS),
     ("its hiring",
      # the schools it hires and recruits from and at
      r"\b(?:recruit\w* (?:from|at|on)|hir(?:e|es|ed|ing) (?:from|out of)|(?:guest )?(?:speakers?"
@@ -721,8 +745,14 @@ BOILERPLATE_OWN = (
      r"(?:(?<!\bfor )\bvolunteers|\bvolunteer(?:ing|ed)?) (?:at|with|in)\b" + _NPS +
      # giving back, to whom, and - after a colon - how ("We believe in giving
      # back: our team has built playgrounds with city parks departments",
-     # sixth review)
-     r"|\bvto\b|\bgiv(?:e|es|ing) back\b(?:\s*:(?:\s+[^\s|]+){1,40}|\s+to\b" + _NP + r")?"
+     # sixth review); never a product or a company named after the colon
+     # ("Built for giving back: our donation platform helps public
+     # libraries", "Our mission is giving back: Acme's fundraising platform
+     # helps school districts", seventh review)
+     r"|\bvto\b|\bgiv(?:e|es|ing) back\b(?:\s*:(?!\s+(?:(?:our|the|its|this|their|a|an|one)\s+"
+     r"(?:[\w'&.-]+\s+){0,3}?(?:" + _PRODUCT_NOUNS + r")\b(?!\s+(?:" + _PEOPLE + r")\b)"
+     r"|(?-i:[A-Z])[\w&.-]*(?:'s\b|\s+(?:" + _PRODUCT_NOUNS + r")\b)))(?:\s+[^\s|]+){1,40}"
+     r"|\s+to\b" + _NP + r")?"
      r"|\bcommunity service\b|\bdonation matching(?: programs?)?\b"
      r"|\bmatching gifts?(?: programs?)?\b"
      # a giving campaign and whom it is for - not the organisations a product
@@ -808,12 +838,15 @@ BOILERPLATE_OWN_VOICE = (
      r"(?: (?:are|is|will be|were))?(?: (?:held|hosted|run))?"
      r"(?: (?:at|in|across|throughout)\b" + _NPS + r")?"
      # whom it partners with for its interns ("we partner with local
-     # community colleges for our internship program")
+     # community colleges for our internship program") - not programs its
+     # product runs ("Our account managers partner with school districts to
+     # run mentoring programs on our platform", seventh review)
      r"|\bpartner(?:s|ed|ing)? with\b" + _NP + r" (?:for|on|through|to (?:offer|host|run|provide"
      r"|create)) (?:(?:our|their|an?|paid"
      r"|summer) )*(?:[\w-]+ ){0,2}?(?:internships?|interns?|apprenticeships?|externships?"
      r"|co-?ops?|hiring|recruiting|recruitment|mentorships?|mentoring|scholarships?)\b"
-     r"(?: programs?)?"),
+     r"(?!(?:\s+programs?)?\s+(?:on|through|with|using|via|in)\s+(?:our|its|the)\s+(?:[\w-]+\s+){0,2}?"
+     r"(?:" + _PRODUCT_NOUNS + r")\b)(?: programs?)?"),
     ("a volunteering programme",
      # giving, and to whom ("our foundation donates to affordable housing
      # nonprofits", "we donate to public schools")
@@ -833,10 +866,13 @@ BOILERPLATE_OWN_VOICE = (
      r"|\b(?:build|builds|built|building|made|make|makes|making|creat(?:e|es|ed|ing)|develop"
      r"(?:s|ed|ing)?)\b(?:\s+[\w'-]+){1,12}?\s+as\s+(?:a|an|our)\s+(?:giving[- ]back|pro[- ]bono"
      r"|volunteer|charity|community[- ]service)\s+(?:project|effort|initiative)\b"
-     # the company's drives and campaigns ("a book drive for the public
-     # library", "toy drives for foster families") - not the organisations a
-     # product raises money for ("online fundraising campaigns for school
-     # districts and PTAs")
+     # the company's drives, whomever they are for ("a book drive for the
+     # public library", "toy drives for foster care agencies", "a coat drive
+     # for school districts in our area", seventh review), and its campaigns
+     # - not the organisations a product raises money for ("online
+     # fundraising campaigns for school districts and PTAs")
+     r"|\b" + _DRIVE + r"(?:,? (?:(?:is|are|was|were) )?(?:(?:hosted|held|run|organi[sz]ed"
+     r"|sponsored|coordinated) )?" + _GIVING_TO + _NPS + r")?"
      r"|\b" + _GIVING_NOUN + r"(?:,? (?:(?:is|are|was|were) )?(?:(?:hosted|held|run|organi[sz]ed"
      r"|sponsored|coordinated) )?" + _GIVING_TO + _NOT_ORGS + _NPS + r")?"),
 )
@@ -898,16 +934,16 @@ def clauses(text: str) -> list[str]:
 # is not made (_governed). A clause is in the company's OWN VOICE when it is
 # about its people or giving (_OWN_VOICE), and only there are the cuts of
 # BOILERPLATE_OWN_VOICE made. A clause in neither voice is cut as before.
-_PRODUCT_NOUNS = (r"software|platforms?|apps?|applications?|systems?|solutions?|tools?|products?"
-                  r"|portals?|suites?|engines?|marketplaces?|technolog(?:y|ies)|(?-i:SaaS)")
-# the people a product word may name ("Our software engineers", "Our
-# solutions architects", "Our product team")
-_PEOPLE = (r"engineers?|engineering|developers?|designers?|managers?|management|leaders?|leadership"
-           r"|architects?|scientists?|analysts?|specialists?|consultants?|executives?|reps?"
-           r"|representatives?|marketers?|marketing|recruiters?|strategists?|owners?|leads?|teams?"
-           r"|staff|people|experts?|advocates?|admins?|administrators?|trainers?|writers?"
-           r"|testers?|members?|employees|directors?|officers?|vps?|heads?|chiefs?|interns?|crews?"
-           r"|groups?|org|organi[sz]ation|folks|support|ops|operations|sales|success|evangelists?")
+# Only the verb's OBJECT is asked for the company's own (seventh review,
+# same day): it ends where an adjunct or the next thought starts
+# (_OBJECT_END), so "through our mobile checkout", "on behalf of our agency
+# customers" and "so our customers can report impact" leave a product line
+# one, and any cut that starts inside that object is the verb's ("Our app
+# makes it easy to collect registration fees for", "Our software lets
+# agencies set up and run fundraising campaigns for"). What a product IS
+# heads a product line too ("Our recruiting platform is built for"), and so
+# do the company's customer-facing people at a product's work ("Our
+# solutions engineers configure", _STAFF).
 _IMPERATIVE = (r"collect|manage|automate|discover|run(?!\s+for\b)|track|process|accept|issue"
                r"|verify|screen|streamline|simplify|digitize|modernize|administer|distribute"
                r"|disburse|launch|reconcile|monitor")
@@ -920,25 +956,63 @@ _DOES = (r"(?:collect|manage|automate|run|track|process|accept|issue|verify|scre
          r"|unif(?:y|ie)|appl(?:y|ie))(?:s|es)?")
 _HEAD_IMPERATIVE = re.compile(r"\W*(?:" + _IMPERATIVE + r")\b"
                               r"(?:,?\s+(?:and|or|&)\s+[a-z][\w-]*\b)?", re.I)
+# the company's customer-facing people at a product's work for its customers
+# ("Our solutions engineers configure team discounts for youth sports
+# leagues", "Our implementation consultants set up donation programs for
+# public libraries", "Our customer success managers help agencies collect
+# registration fees", seventh review) - never its people at their giving
+# ("Our solutions engineers coach youth sports on weekends")
+_STAFF = (r"account (?:managers?|executives?|teams?)|solutions? (?:engineers?|consultants?"
+          r"|architects?|teams?)|implementation (?:consultants?|specialists?|managers?|engineers?"
+          r"|teams?)|(?:customer|client) success (?:managers?|teams?)|professional services"
+          r" (?:consultants?|teams?)|onboarding (?:specialists?|teams?)")
+_STAFF_DOES = (r"(?:configur|implement|deploy|onboard|integrat|migrat)\w*|launch(?:es)?"
+               r"|sets?\s+up|rolls?\s+out|helps?\s+(?:agencies|customers|clients|cities|counties"
+               r"|districts|departments|governments|utilities|courts|schools|colleges|universities)")
+# A product's head: its name and what it does ("Our software tracks"), or
+# what it is ("Our recruiting platform is built for campus recruiting", "Our
+# donation platform is how parents donate", seventh review)
 _HEAD_PRODUCT = re.compile(
     r"\W*(?:(?:our|the|its|this|their|a|an|one)\s+(?:(?!(?:own|internal)\b)[\w'&.-]+\s+){0,3}?"
     r"(?:" + _PRODUCT_NOUNS + r")\b(?!\s+(?:" + _PEOPLE + r")\b)(?:\s+(?:that|which))?"
     r"|(?:[\w'&.-]+\s+){0,3}?(?:" + _PRODUCT_NOUNS + r")\s+(?:that|which))"
-    r"\s+(?:also\s+|now\s+)?" + _DOES + r"\b"
+    r"\s+(?:also\s+|now\s+)?(?:" + _DOES + r"|is|are)\b"
+    r"|\W*(?:our|the|its|their)\s+(?:[\w-]+\s+){0,2}?(?:" + _STAFF + r")\s+(?:also\s+)?(?:"
+    + _STAFF_DOES + r")\b"
     r"|\W*(?:[\w'&.-]+\s+){0,2}?we\s+(?:connect|build|develop|design|sell)\b"
     r"|\W*(?-i:[A-Z])[\w&.'-]*(?:\s+(?-i:[A-Z])[\w&.'-]*){0,2}\s+(?:builds|develops|designs|sells"
     r"|connects|powers|automates|digitizes|modernizes)\b", re.I)
+# Where the object of a product verb ends: at a clause mark, or at a word
+# that starts an adjunct or the next thought - so "through our mobile
+# checkout", "on behalf of our agency customers", "without a trip to the
+# front office" and "so our customers can report impact" are no part of it
+# (seventh review)
+_OBJECT_END = re.compile(
+    r"\s*[;:()]|,\s+(?:and\s+|but\s+)?(?:we|our|you|it|they|then|so|which|who|while|plus)\b"
+    r"|\s+(?:so|because|while|whereas|without|through|via|using|on behalf of|in order to"
+    r"|which|who|whose|where|when|but|then|thanks to|instead of)\b", re.I)
 # what a product verb never acts on: the company's own people, hires and
 # offices, or a thing of its own ("Run our internal giving campaign", "Run
-# the annual giving campaign")
+# the annual giving campaign", "Our platform runs company giving campaigns",
+# "Manage flexible scheduling for parents") - not a customer's public, its
+# customers or its office ("Our platform lets parents pay registration
+# fees", "stipends for foster care providers and kinship caregivers", "our
+# agency customers", "a trip to the front office", seventh review)
 _OWN_OBJECT = re.compile(
-    r"\b(?:candidates?|applicants?|new hires|parents|caregivers)\b"
+    r"\b(?:candidates?|applicants?|new hires)\b"
+    r"|\bfor\s+(?:(?:working|new|busy|all)\s+)?(?:parents|caregivers)\b"
     r"|(?<!state )(?<!agency )(?<!city )(?<!county )(?<!district )(?<!government )(?<!public )"
     r"(?<!school )\b(?:employees|staff members|team members|teammates|coworkers)\b"
-    r"|\b(?:our|your|my)\s+(?!(?:[\w'&.-]+\s+){0,2}?(?:" + _PRODUCT_NOUNS + r")\b)"
+    r"|\b(?:our|your|my)\s+(?!(?:[\w'&.-]+\s+){0,2}?(?:" + _PRODUCT_NOUNS + r"|customers?"
+    r"|clients?|users?|partners?|checkout)\b)"
     r"|\b(?:our|your|my)\s+(?:own|internal)\b"
-    r"|\bthe\s+(?:[\w'&.-]+\s+){0,2}?(?:office|offices|headquarters|hq)\b"
-    r"|\b(?:the|our)\s+(?:annual|holiday|company|company-wide|employee|internal)\b", re.I)
+    r"|\bthe\s+(?!front\b)(?:[\w'&.-]+\s+){0,2}?(?:office|offices|headquarters|hq)\b"
+    r"|\b(?:the|our)\s+(?:annual|holiday|company|company-wide|employee|internal)\b"
+    r"|\b(?:company|company-wide|team|staff|employee)\s+(?:[\w-]+\s+)?(?:giving|volunteer\w*"
+    r"|donations?|charit\w*|drives?|matching|matches|picnics?|retreats?|outings?)\b"
+    r"|\b(?:company|company-wide|staff|employee)\s+(?:[\w-]+\s+)?(?:stipends?|benefits?|perks?"
+    r"|discounts?|reimburse\w*|allowances?)\b"
+    r"|\bthe\s+(?:whole|entire)\s+(?:company|team)\b", re.I)
 _OWN_VOICE = re.compile(
     r"\b(?:employees|staff members|team members|teammates|interns|coworkers|colleagues"
     r"|our\s+(?:[\w-]+\s+){0,2}?(?:team|teams|people|employees|staff|crew|colleagues|benefits?"
@@ -953,7 +1027,23 @@ _OWN_VOICE = re.compile(
     r"|(?:competitive|comprehensive|generous|great|full)\s+benefits?"
     r"|benefits?\s+(?:include|including|package)|join us|proud(?:ly)?\s+(?:to\s+)?(?:sponsor"
     r"|support)|perks?|giv(?:e|es|ing)\s+back|paid\s+(?:internships?|apprenticeships?"
-    r"|externships?|co-?ops?))\b", re.I)
+    r"|externships?|co-?ops?)"
+    # ... and the giving it holds and the people it hires (seventh review):
+    # "we hold", "the company hosts", "Our ERGs", "our own technicians", "all
+    # staff", "run by Acme volunteers", "are run by Acme every quarter", "to
+    # provide internships"
+    r"|we\s+(?:also\s+)?(?:hold|host|run|organi[sz]e)|(?:the|our)\s+company\s+(?:also\s+)?(?:holds"
+    r"|hosts|runs|organi[sz]es|sponsors)|(?:employee|business)\s+resource\s+groups?|(?-i:ERGs?)"
+    r"|our\s+own|(?:all|full-time)\s+(?:staff|employees)"
+    r"|(?:run|hosted|held|organi[sz]ed|led)\s+by\s+(?:(?-i:[A-Z])[\w&.-]*\s+)?(?:volunteers|employees"
+    r"|staff|team members|teammates)"
+    r"|(?:is|are|was|were)\s+(?:run|hosted|held|organi[sz]ed|sponsored|led)\s+by\s+(?:us|our"
+    r"|(?-i:[A-Z])[\w&.-]*\b(?!'s))"
+    r"|(?:offer|provide|host|create)\s+(?:paid\s+|summer\s+)?(?:internships|apprenticeships"
+    r"|externships))\b"
+    # ("Acme holds food drives for SNAP families", "The Company hosts")
+    r"|^\W*(?-i:[A-Z])[\w&.'-]*(?:\s+(?-i:[A-Z])[\w&.'-]*){0,2}\s+(?:also\s+)?(?:holds|hosts"
+    r"|organi[sz]es|sponsors)\b", re.I)
 # A headline whose product predicate follows it: "Donation programs for
 # public libraries and animal shelters, built into one app", "Stipends for
 # foster care families and kinship caregivers are disbursed on time",
@@ -964,34 +1054,34 @@ _OWN_VOICE = re.compile(
 _TRAIL = re.compile(r"(?:,\s*|\s+(?:are|is)\s+(?:all\s+)?)"
                     r"(?:(?:built|baked|integrated)\s+in(?:to)?\b|disbursed\b"
                     r"|calculated\s+(?:automatically|instantly|in real time)\b)", re.I)
-# the words between a product verb and the cut it governs: two at most, none
-# of them the company's own ("Manage reduced-fare | subsidies for", "Our
-# platform runs online | fundraising campaigns for")
 _TRAIL_OWN = re.compile(r"\b(?:our|your|my|interns|employees|staff|team members|teammates"
                         r"|payroll|paychecks?)\b", re.I)
-_GOVERNED_GAP = re.compile(r"(?:\s+(?!(?:our|your|their|my|own|internal|company|employees?|staff"
-                           r"|team)\b)[\w'-]+){0,2}\s+", re.I)
 
 
-def _voice(clause: str) -> tuple[str | None, int, bool]:
+def _voice(clause: str) -> tuple[str | None, int, int, bool]:
     """The clause's voice - "product", "own" or None - with where its
-    product head ends (-1 for none) and whether that head is an imperative
-    (see _OWN_VOICE)."""
+    product head ends and where that verb's object ends (-1 for none), and
+    whether the head is an imperative (see _OWN_VOICE). Only the object is
+    asked for the company's own people and things (_OWN_OBJECT)."""
     m = _HEAD_IMPERATIVE.match(clause)
     imperative = bool(m)
     m = m or _HEAD_PRODUCT.match(clause)
-    if m and not _OWN_OBJECT.search(clause, m.end()):
-        return "product", m.end(), imperative
-    return ("own" if _OWN_VOICE.search(clause) else None), -1, False
+    if m:
+        stop = _OBJECT_END.search(clause, m.end())
+        end = stop.start() if stop else len(clause)
+        if not _OWN_OBJECT.search(clause, m.end(), end):
+            return "product", m.end(), end, imperative
+    return ("own" if _OWN_VOICE.search(clause) else None), -1, -1, False
 
 
-def _governed(clause: str, a: int, what: str, head: int, imperative: bool) -> bool:
+def _governed(a: int, what: str, head: int, end: int, imperative: bool) -> bool:
     """Whether the product verb heading the clause (ending at head) governs
-    the cut that starts at a: the cut is its object, two words at most
-    after it. An imperative governs no hiring ("Manage campus recruiting at
-    universities" is the company's own)."""
-    return (0 <= head <= a and a - head <= 40 and not (imperative and what == "its hiring")
-            and bool(_GOVERNED_GAP.fullmatch(clause, head, a)))
+    the cut that starts at a: the cut starts inside the verb's object, which
+    ends at end ("Our app makes it easy to collect | registration fees for",
+    "Our software lets agencies set up and run | fundraising campaigns for",
+    seventh review). An imperative governs no hiring ("Manage campus
+    recruiting at universities" is the company's own)."""
+    return 0 <= head <= a < end and not (imperative and what == "its hiring")
 
 
 def _spans(clause: str) -> tuple[list[tuple], str | None]:
@@ -999,7 +1089,7 @@ def _spans(clause: str) -> tuple[list[tuple], str | None]:
     order, overlapping ones too - in "pre-tax commuter benefits for public
     transportation" one kind's "pre-tax ..." stops at "for", and its
     "commuter benefits for ..." starts inside it - and the clause's voice."""
-    voice, head, imperative = _voice(clause)
+    voice, head, end, imperative = _voice(clause)
     first = re.search(r"\w", clause)
     lead = first.start() if first else 0
     spans = []
@@ -1012,7 +1102,7 @@ def _spans(clause: str) -> tuple[list[tuple], str | None]:
                 if (kind and a == lead and _TRAIL.search(clause, a)
                         and not _TRAIL_OWN.search(clause)):
                     voice = "product"
-                elif not (kind and voice == "product" and _governed(clause, a, what, head,
+                elif not (kind and voice == "product" and _governed(a, what, head, end,
                                                                      imperative)):
                     spans.append((a, b, what))
             m = pat.search(clause, a + 1)
@@ -1218,10 +1308,11 @@ _CUE = re.compile("(?=(" + "|".join(_CUES) + "))", re.I)
 # ... and none of them frames the company's own people ("we support
 # employees who coach youth sports", "a program for employees of public
 # universities"): a cue followed by them names no customer. Families are its
-# own in its own voice ("Our holiday giving drive collects toys for families
-# served by the county's child welfare office"), and a product's public
-# elsewhere ("Help families enroll in Medicaid and SNAP with one
-# application", sixth review).
+# own too ("Our holiday giving drive collects toys for families served by the
+# county's child welfare office", "Backup care and tutoring for families with
+# children in public schools", seventh review) - but a product's public where
+# a product verb heads the clause ("Help families enroll in Medicaid and SNAP
+# with one application", sixth review).
 _OWN_PEOPLE = re.compile(r"\s+(?:(?:our|all|every|each|eligible|new|full-time|its|your)\s+)?"
                          r"(?:employees?|staff|team ?members?|team|people|you|yourself|everyone"
                          r"|new hires)\b"
@@ -1230,6 +1321,8 @@ _OWN_PEOPLE = re.compile(r"\s+(?:(?:our|all|every|each|eligible|new|full-time|it
                          r"|\s+your\s+(?:local|own|nearby|neighborhood|child's|kids'?|children's)\b",
                          re.I)
 _FAMILIES = re.compile(r"\s+(?:families|dependents)\b", re.I)
+# ... a product verb heading the clause ("Help families enroll")
+_HEAD_VERB = re.compile(r"\W*(?:" + _DOES + r")\b", re.I)
 # "for" presents its object as the customer ("software for transit
 # agencies"), unless what comes before it is a perk or a sum ("a stipend
 # for", "commuter benefits for", "time off for", "$100 a month for", "an FSA
@@ -1426,14 +1519,20 @@ def _frames(t: str, perks=(), voices=(), former=()) -> dict:
     def voice(at: int) -> str | None:
         i = bisect.bisect_right(starts, at)
         return voices[i - 1][1] if i else None
+
+    def verb_head(at: int) -> bool:
+        i = bisect.bisect_right(starts, at)
+        return bool(i) and starts[i - 1] in heads
+    heads = {n for n in starts if _HEAD_VERB.match(t, n)}
     gov += [m.end() for m in _FOR.finditer(t) if not _perk_for(t, m, perks, voice(m.start()))]
     gov = [e for e in gov if not (_OWN_PEOPLE.match(t, e)
-                                  or (_FAMILIES.match(t, e) and voice(e) == "own"))]
+                                  or (_FAMILIES.match(t, e) and voice(e) != "product"
+                                      and not verb_head(e)))]
     market += [m.end() for m in _MARKET_CUE.finditer(t)]
     bars = [i for i, ch in enumerate(t) if ch == "|"]
     return {"gov": sorted(gov), "market": sorted(market), "perks": set(perks), "bars": bars,
             "stops": [q for q in bars if (q + 2 in perks and _PERKS_OBJECT.match(t, q + 1))
-                      or (q + 2 in former and _LIST_ON.match(t, q + 1))],
+                      or (q + 2 in former and _FORMER_ON.match(t, q + 1))],
             "subject": sorted([m.start() for m in _SUBJECT.finditer(t)]
                               + [m.start() for m in _SUBJECT_PRODUCT.finditer(t)
                                  if voice(m.start()) != "own"]),
@@ -1465,6 +1564,14 @@ _OBJECT = re.compile(r"(?:\s+(?:to|for|with|by|at|on|in|into|of|from|among|acros
                      r"|annually|weekly|yearly|regular|paid|free|company|team|employee|holiday|up"
                      r"|\d[\d,.]*%?|hours?|days?))*\s*", re.I)
 _PERKS_OBJECT = re.compile(r"\s*(?:for|to|toward|towards|on|at)\b", re.I)
+# ... and a former list goes on past its bar only into more people (", and
+# EMS crews", ", and EMS chiefs"), never into a customer list it sat inside
+# ("Our customers include school districts that hired former teachers, and
+# public libraries", seventh review)
+_FORMER_ON = re.compile(r"\s*(?:,\s*)?(?:(?:and|or|nor|plus)\s+)?(?:[\w'-]+\s+){0,3}?(?:" + _FORMER
+                        + r"|staff|crews?|chiefs?|workers?|personnel|officials?|managers?|employees"
+                        r"|leaders?|executives?|directors?|professionals?|veterans?|responders?"
+                        r"|paramedics?|emts?|deputies|troopers?|clerks?|planners?|colleagues)\b", re.I)
 
 
 def _governs(t: str, ends: list[int], start: int, a: int, f: dict) -> bool:
@@ -1496,7 +1603,10 @@ def _governs(t: str, ends: list[int], start: int, a: int, f: dict) -> bool:
 # subject ("Employees who are volunteer EMS responders get paid time off",
 # sixth review).
 _OWN_SUBJECT = re.compile(r"[\s|]*(?:(?:our|all|many|most|some|the)\s+)?(?:employees|staff members"
-                          r"|team members|teammates|colleagues|coworkers|interns)\b", re.I)
+                          r"|team members|teammates|colleagues|coworkers|interns)\b"
+                          # ... but a customer's are no own people ("Employees at school
+                          # districts and transit agencies use our app", seventh review)
+                          r"(?!\s+(?:at|of)\s+(?!our\b|(?-i:[A-Z])))", re.I)
 
 
 def _framed(t: str, m: re.Match, f: dict) -> str | None:
