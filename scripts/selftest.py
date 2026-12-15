@@ -23740,7 +23740,8 @@ def check_a_capture_answers_to_the_scope_rulings() -> int:
                              for i, t in enumerate(titles)]}
     def merged(man, scope, orgs=None):
         out = []
-        bb.merge_manual(out, man, orgs or [], scope)
+        # the company is on the board (a capture of one that is not is left off)
+        bb.merge_manual(out, man, orgs or [{"id": "capco", "name": "Cap Co"}], scope)
         return sorted(p["title"] for p in out)
     man = caps("Account Executive, SMB", "Account Executive, SLED")
     ruled = {"capco::Account Executive, SMB": {"in_scope": False}}
@@ -30823,7 +30824,8 @@ def check_no_listing_is_a_non_job() -> int:
         {"id": "acme::Exciting opportunities await you.", "company": "Acme", "company_id": "acme",
          "title": "Exciting opportunities await you."},
         {"id": "acme::Account Executive", "title": "Account Executive", "company": "Acme",
-         "company_id": "acme", "url": "https://acme.test/j/2"}]})
+         "company_id": "acme", "url": "https://acme.test/j/2"}]},
+        [{"id": "acme", "name": "Acme"}])
     if [r["title"] for r in rows] != ["Account Executive"]:
         errors += fail(f"merge_manual published {[r['title'] for r in rows]}; a capture "
                        f"made before today's rule must be filtered by it")
@@ -45483,14 +45485,22 @@ def check_every_posting_is_filed_under_a_live_category() -> int:
     left (2026-12-15). build_board.merge_manual restamps each capture from its
     organization now, in the crawl and the redraw alike.
 
-    1. THE RESTAMP: a capture stamped with a dead category, a company name
-       since changed and no `also` takes its organization's four; one whose
-       company has no organization keeps what it was stamped with.
+    1. THE RESTAMP: a capture stamped with a dead category and a company name
+       since changed takes its organization's name, sector and category, and
+       NO extra group, though its title names an extra's buyer: the owner's
+       role rule gives a role another group only when its job ad names that
+       buyer, and a capture keeps no ad text. file_roles agrees (a capture
+       handed to it with an `also` leaves with None; a crawled row with the
+       same title keeps the extra its title names). A capture whose title is
+       the company's name TONIGHT is no listing (roles.not_a_listing asked
+       with the organization's name, not only the one stamped that day). A
+       capture whose company has no organization is left off, and said.
     2. THE REAL INPUTS: quick_rebuild.redraw() draws the board from the
        committed data/ in a sandbox (the crawl's own merge, filters and
        stamping, without the fetch), and every posting's pair and every
-       `also` pair must be in schema.json; every capture must carry its
-       company's filing. Never asserted against the committed board.json:
+       `also` pair must be in schema.json; every capture must name a company
+       on file and on the board, carry its name and filing, and no `also`.
+       Never asserted against the committed board.json:
        the nightly runs this suite BEFORE the crawl that redraws it, so a
        category renamed at the desk today would stop the very build that
        carries the rename onto the board (see the golden's docstring).
@@ -45501,22 +45511,41 @@ def check_every_posting_is_filed_under_a_live_category() -> int:
     also = [{"sector": "K-12 Schools", "category": "Operations & SIS"}]
     org = {"id": "acme", "name": "Acme Now", "ats": "html", "enumerable": False,
            "sector": "Parks & Rec", "category": "Recreation Management", "also": also}
-    stamped = {"company": "Acme Then", "title": "Account Executive", "location": "Austin, TX",
+    stamped = {"company": "Acme Then", "title": "Account Executive, K-12", "location": "Austin, TX",
                "sector": "Parks & Rec", "category": "Park Ops & Safety Tech"}
     man = {"postings": [dict(stamped, company_id="acme", url="https://acme.test/j/1"),
+                        dict(stamped, company_id="acme", title="Acme Now",
+                             url="https://acme.test/careers"),
                         dict(stamped, company_id="gone-co", url="https://gone.test/j/1")]}
     rows: list = []
-    with contextlib.redirect_stdout(io.StringIO()):
+    said = io.StringIO()
+    with contextlib.redirect_stdout(said):
         bb.merge_manual(rows, man, [org], {})
-    got = {r["company_id"]: (r.get("company"), r.get("sector"), r.get("category"), r.get("also"))
+    got = {(r["company_id"], r["title"]): (r.get("company"), r.get("sector"), r.get("category"),
+                                           r.get("also"))
            for r in rows}
-    if got.get("acme") != ("Acme Now", "Parks & Rec", "Recreation Management", also):
-        errors += fail(f"a capture published as {got.get('acme')}, the name and filing manual.json "
-                       f"stamped the day it was captured; it takes its company's as they stand "
-                       f"tonight (build_board.merge_manual)")
-    if got.get("gone-co") != ("Acme Then", "Parks & Rec", "Park Ops & Safety Tech", None):
-        errors += fail(f"a capture whose company has no organization tonight published as "
-                       f"{got.get('gone-co')}; with nothing to take, it keeps its own stamp")
+    if got.get(("acme", "Account Executive, K-12")) != \
+            ("Acme Now", "Parks & Rec", "Recreation Management", None):
+        errors += fail(f"a capture published as {got.get(('acme', 'Account Executive, K-12'))}; it "
+                       f"takes its company's name and filing as they stand tonight, and no extra "
+                       f"group: a capture keeps no ad text to name that buyer "
+                       f"(build_board.merge_manual)")
+    if ("acme", "Acme Now") in got:
+        errors += fail("a capture titled with its company's name tonight was published; "
+                       "roles.not_a_listing is asked with the organization's name, not only the "
+                       "name stamped the day it was captured")
+    if any(cid == "gone-co" for cid, _t in got) or \
+            "1 captured posting(s) left off: their company is not on this board" not in said.getvalue():
+        errors += fail(f"a capture whose company has no organization tonight was published as "
+                       f"{got.get(('gone-co', 'Account Executive, K-12'))}, or left off unsaid; it "
+                       f"is left off as a ruled-out company's are, and counted")
+    twin = {"title": "Account Executive, K-12", "sector": "Parks & Rec", "also": also}
+    filed = [dict(twin, source="manual"), dict(twin, source="ats")]
+    bb.file_roles(filed)
+    if [r.get("also") for r in filed] != [None, also]:
+        errors += fail(f"file_roles filed a capture and a crawled row with one title as "
+                       f"{[r.get('also') for r in filed]}; the crawled row keeps the extra its "
+                       f"title names, the capture takes none (it keeps no ad text)")
 
     schema = json.loads((DATA / "schema.json").read_text())
     pairs = {(s["name"], c) for s in schema["sectors"] for c in s["categories"]}
@@ -45526,32 +45555,41 @@ def check_every_posting_is_filed_under_a_live_category() -> int:
     with _board_sandbox(files):
         try:
             with contextlib.redirect_stdout(io.StringIO()), qr.no_network():
-                postings = qr.redraw()["payload"]["postings"]
+                payload = qr.redraw()["payload"]
+                postings = payload["postings"]
         except Exception as exc:  # noqa: BLE001 - a crash is a failure to report
             return errors + fail(f"quick_rebuild.redraw() could not draw the board from the "
                                  f"committed inputs: {type(exc).__name__}: {exc}")
     if not postings:
         return errors + fail("the redraw of the committed inputs drew no posting, so nothing "
                              "was checked against schema.json")
+    drawn = {o.get("id") for o in payload.get("organizations") or []}
     dead: collections.Counter = collections.Counter()
     stale: collections.Counter = collections.Counter()
+    unfiled: collections.Counter = collections.Counter()
     for p in postings:
         for s, c in [(p.get("sector"), p.get("category"))] + \
                 [(a.get("sector"), a.get("category")) for a in p.get("also") or []]:
             if (s, c) not in pairs:
                 dead[f"{p.get('source')} {p.get('company_id')}: {s} / {c}"] += 1
+        if p.get("source") != "manual":
+            continue
         rec = record.get(p.get("company_id"))
-        if p.get("source") == "manual" and rec is not None and \
-                (p.get("sector"), p.get("category"), p.get("also") or None) != \
-                (rec["sector"], rec["category"], rec.get("also") or None):
+        if rec is None or p.get("company_id") not in drawn:
+            unfiled[p.get("company_id")] += 1
+        elif (p.get("company"), p.get("sector"), p.get("category"), p.get("also")) != \
+                (rec["name"], rec["sector"], rec["category"], None):
             stale[p.get("company_id")] += 1
     if dead:
         errors += fail(f"{sum(dead.values())} posting(s) the next build draws are filed under a "
                        f"pair data/schema.json does not hold, so no filter, shelf or alert finds "
                        f"them: {dict(dead.most_common(5))}")
     if stale:
-        errors += fail(f"capture(s) the next build draws are not filed where their company is "
-                       f"now: {dict(stale.most_common(5))}")
+        errors += fail(f"capture(s) the next build draws do not carry their company's name and "
+                       f"filing now, or carry an extra group: {dict(stale.most_common(5))}")
+    if unfiled:
+        errors += fail(f"capture(s) the next build draws name a company not on file or not on "
+                       f"the board: {dict(unfiled.most_common(5))}")
     return errors
 
 
