@@ -15074,6 +15074,24 @@ def check_a_job_ads_boilerplate_names_no_buyer() -> int:
         ("Applicants must pass a background check, including state court and sex offender "
          "registry records.",
          ()),
+        # the eighth review's verifier: a staffing vendor recruits FOR the
+        # buyer it names; its own hiring "to fill our ... roles" names none;
+        # a Higher Ed staffing line keeps its buyer past the hiring-source cut
+        ("We partner with transit agencies to recruit veterans as bus operators.",
+         ("Transit & Parking",)),
+        ("We partner with police departments to recruit veterans into patrol jobs.",
+         ("Public Safety",)),
+        ("Our recruiters partner with workforce development boards to fill our open roles.", ()),
+        ("Our hiring team partners with workforce development boards to fill our support roles.",
+         ()),
+        ("Our recruiters partner with community colleges to staff adjunct faculty openings.",
+         ("Higher Education",)),
+        ("We run workshops for public school teachers on financial literacy as a give-back "
+         "program.",
+         ()),
+        ("Through our partnership with the parks and recreation department, our team gets free "
+         "gym access.",
+         ()),
     )
     # what the rule still misreads in the sets above, each with why no narrow
     # rule reads it: said out loud rather than failed (eighth review). A rule

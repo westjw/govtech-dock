@@ -762,6 +762,10 @@ BOILERPLATE_OWN = (
      # enrollment product's to recruit
      r"|\bpartner(?:s|ed|ing)? with\b" + _NPS + r" to recruit (?:[\w-]+ ){0,2}?(?:apprentices"
      r"|interns|graduates|grads|veterans)\b"
+     # ... for itself: the hire ends the clause or joins its own program, never
+     # a customer's ("to recruit veterans as bus operators", "to recruit
+     # graduates into teaching roles" name the buyer; ninth review)
+     r"(?=\s*(?:[.;:!?,)]|$)|\s+(?:for|into|to\s+join|in|on)\s+(?:our|its|us)\b)"
      # where its people come from and once worked ("our people come from
      # police departments, hospitals and city governments", "many of our
      # engineers previously worked at airports, transit agencies and
@@ -922,6 +926,7 @@ _OWN_FOLK = (r"(?<!state )(?<!agency )(?<!city )(?<!county )(?<!district )(?<!go
              r"|employees|engineers|developers|designers|managers|leaders|architects|scientists"
              r"|analysts|interns|team members|teammates|volunteers)\b"
              r"|\byou(?:'ll|\s+will)?\s+(?:get|receive|enjoy|earn|have|ride|save)\b"
+             r"|\bour\s+teams?\s+(?:also\s+)?(?:gets?|receives?|enjoys?|earns?|rides?|saves?)\b"
              r"|\byour\s+(?:family|families|kids|children|dependents|commute)\b")
 BOILERPLATE_OWN_VOICE = (
     ("its benefits",
@@ -971,7 +976,7 @@ BOILERPLATE_OWN_VOICE = (
      r"|\b(?:recruiters?|recruiting (?:team|partners?)|talent (?:acquisition )?(?:team|partners?)"
      r"|hiring (?:team|managers?)|campus team|university relations(?: team)?)\s+(?:also\s+)?"
      r"(?:partner|work|team)(?:s|ed)?\s+(?:up\s+)?with\b(?:\s+" + _HIRING_SOURCES
-     + r"(?![^.;:!?]{0,200}\b(?:to|for)\s)|" + _NPS + r"(?=\s+" + _OWN_HIRE + r"))"
+     + r"(?![^.;:!?]{0,200}\b(?:to|for)\s)|" + _NPS + r"(?=\s+(?:" + _OWN_HIRE + r")))"
      # whom it partners with for its interns ("we partner with local
      # community colleges for our internship program") - not programs its
      # product runs ("Our account managers partner with school districts to
@@ -1248,7 +1253,7 @@ _OWN_VOICE = re.compile(
     r"|encourage|hire|recruit|pay\s+for)"
     r"|(?:competitive|comprehensive|generous|great|full)\s+benefits?"
     r"|benefits?\s+(?:include|including|package)|join us|proud(?:ly)?\s+(?:to\s+)?(?:sponsor"
-    r"|support)|perks?|giv(?:e|es|ing)\s+back|paid\s+(?:internships?|apprenticeships?"
+    r"|support)|perks?|giv(?:e|es|ing)[\s-]?back|paid\s+(?:internships?|apprenticeships?"
     r"|externships?|co-?ops?)"
     # ... and the giving it holds and the people it hires (seventh review):
     # "we hold", "the company hosts", "Our ERGs", "our own technicians", "all
