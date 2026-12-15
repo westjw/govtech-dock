@@ -11696,6 +11696,50 @@ def check_a_sales_ad_files_the_role_under_the_buyer_it_names() -> int:
     return errors
 
 
+def check_the_role_rule_reads_a_long_ad_in_linear_time() -> int:
+    """THE ROLE RULE READS A LONG AD IN LINEAR TIME (fifth review,
+    2026-12-15). build_board reads each posting's title and description
+    through placements.buyers_named, and the admin reads a title as it is
+    typed. Three shapes were quadratic: the fourth review's cuts ended in an
+    unbounded list and were searched again from inside each match (25,000
+    characters of "checks of the public schools, ..." took 1.1 to 1.5 s of
+    CPU against 0.1 s before them); a first line of 25,000 characters with
+    no space took 2.8 s (the title's sentence-end search rescanned each run
+    of letters); and a cue before a long list whose items hold benefit terms
+    walked every bar again for each word. Each shape is read at two sizes,
+    the second four times the first, best of three in CPU time: linear work
+    takes about four times as long, quadratic about fifteen, and the check
+    fails at eight."""
+    import time
+    import placements
+    pats = placements.buyer_patterns(json.loads((DATA / "schema.json").read_text()))
+    errors = 0
+    shapes = (("an applicant's checks", "", "checks of the public schools, "),
+              ("whom the company hires from", "", "hire from public schools, "),
+              ("where its team volunteers", "", "volunteer days at public schools, "),
+              ("a first line with no space", "", "x"),
+              ("a customer list of benefit terms", "We sell to employers with ",
+               "PTO and public schools, "))
+
+    def cpu(text: str) -> float:
+        best = None
+        for _ in range(3):
+            t0 = time.process_time()
+            placements.buyer_frames(text, pats)
+            took = time.process_time() - t0
+            best = took if best is None else min(best, took)
+        return max(best, 1e-4)
+
+    for what, head, unit in shapes:
+        small = cpu(head + unit * (6000 // len(unit)))
+        large = cpu(head + unit * (24000 // len(unit)))
+        if large / small > 8:
+            errors += fail(f"the role rule reads {what} in more than linear time: 6,000 characters "
+                           f"took {small:.3f}s of CPU and 24,000 took {large:.3f}s "
+                           f"({large / small:.1f} times as long)")
+    return errors
+
+
 def check_the_spreadsheet_says_where_else_a_company_is_filed() -> int:
     """The workbook puts each company on its main group's tab alone, so its
     other groups were invisible there. An "Also filed under" column carries
@@ -106061,6 +106105,7 @@ def main() -> int:
     errors += check_every_group_names_its_buyers()
     errors += check_a_job_ads_boilerplate_names_no_buyer()
     errors += check_a_sales_ad_files_the_role_under_the_buyer_it_names()
+    errors += check_the_role_rule_reads_a_long_ad_in_linear_time()
     errors += check_the_spreadsheet_says_where_else_a_company_is_filed()
     errors += check_every_reader_sees_every_group_a_company_is_filed_under()
     errors += check_the_desk_adds_removes_and_promotes_extra_groups()

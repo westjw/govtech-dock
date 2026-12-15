@@ -413,8 +413,12 @@ _NEXT = (r"we|our|us|you|they|it|that|which|who|whose|where|when|while|if|becaus
 _NP = (r"(?:\s+(?:the|a|an|our|your|their|its|this|local|major|several|two|three)\b)*"
        r"(?:\s+(?!(?:" + _NEXT + r")\b)(?!\d[\d,.]*%?(?![\w-]))[\w'/.&-]+){1,8}")
 # a list of them, as a degree names its fields: "in Criminal Justice, Public
-# Administration or a related field"
-_NPS = _NP + r"(?:\s*,(?:\s+(?:and|or)\b)?" + _NP + r")*"
+# Administration or a related field" - of at most sixteen items, so a cut is
+# linear on a long comma list: _cut searches again from inside each match,
+# and an unbounded list made every search run to the list's end (fifth
+# review: 1.1 to 1.5 s of CPU on 25,000 characters of "checks of the public
+# schools, ...", against 0.1 s before the fourth review's cuts)
+_NPS = _NP + r"(?:\s*,(?:\s+(?:and|or)\b)?" + _NP + r"){0,15}"
 # a list of places ("near the state capitol, city hall and public library"):
 # past a comma only into the item that ends the list - one holding "and" or
 # "or" and running to the next mark - so "Located in Austin, police
@@ -1111,7 +1115,10 @@ def _first_word(p: re.Pattern) -> str:
 # buyer word in it names the line of work the role is hired for. An ad's
 # sentences are not written so, and only its first line can be its title
 # (build_board reads "<title>\n<ad>", admin the title alone).
-_SENTENCE_END = re.compile(r"[.!?][\"')\]]*\s*$|[a-z]{3,}[.!?]\s+[A-Z]")
+# (three letters before the stop are as good as more for a search, and do
+# not rescan a long run of letters from each of its letters: 25,000
+# characters with no space took 2.8 s of CPU)
+_SENTENCE_END = re.compile(r"[.!?][\"')\]]*\s*$|[a-z]{3}[.!?]\s+[A-Z]")
 _SMALL = {"a", "an", "and", "or", "of", "the", "for", "to", "in", "at", "on", "with", "by", "from",
           "&", "-", "|", "/", "+", "–", "—", "nor", "per", "vs", "via", "into"}
 
