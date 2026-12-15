@@ -171,7 +171,14 @@ CATEGORY_KEYS = {
 # category with a key HQ never had. Only this table says which: selftest
 # (check_every_category_keeps_its_industry_key) holds a key not written here
 # to the category it went to, however few suppliers HQ joins on it. A line
-# stays for good, so rename_group never gives out a key named here again.
+# stays for good, and no category may carry a key named here again: HQ's
+# last export may still name it, and a later rename that lost it would read
+# as dropped. Two things hold that: rename_group refuses an add whose key is
+# named here, and selftest (check_every_category_keeps_its_industry_key)
+# FAILS any CATEGORY_KEYS value named here, or any key a schema.json
+# category resolves to through category_key() - a category added by hand
+# included. Give that category another key, or delete its line here only if
+# the category really is the industry HQ knew by that key.
 DROPPED_KEYS = {
 }
 
