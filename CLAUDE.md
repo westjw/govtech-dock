@@ -1379,6 +1379,28 @@ subscribe", and anyone may sign in, free (email and one-time code).
     the backstop, a Durable Object the firm fix. Every POST that
     sends mail or sets a cookie must come from our own page (`fromOurPage`:
     Origin, else Sec-Fetch-Site). Refusals mention Google only when it is on.
+    `SIGNIN_MAILS_PER_DAY` is the owner's number: on Resend's paid plan (no
+    daily cap) it goes up, after Workers Paid (DEPLOY.md §3a step 8).
+  - **The bot check: Cloudflare Turnstile on the email (owner, 2026-12-11:
+    "Upgrade Resend (~$20/month) and add Cloudflare Turnstile (free) to
+    sign-in").** `functions/_turnstile.js`. OFF until BOTH
+    `TURNSTILE_SITE_KEY` (plain variable) and `TURNSTILE_SECRET` (secret) are
+    set; with either missing every page, policy and answer is byte-for-byte
+    what it was (never one alone: a secret with no widget refuses everyone).
+    ON: the widget and Cloudflare's `api.js` sit inside the email form
+    (`emailForm`'s third argument) on `/signin`, every refusal and the gate's
+    card, in the reader's theme; `_csp.js` adds `https://challenges.cloudflare.com`
+    to script-src and frame-src of the `signin` and `holding` kinds only;
+    the sign-in pages send `strict-origin-when-cross-origin` (the widget's
+    frame must learn the page's host; still never no-referrer).
+    `signin/email.js` asks Siteverify server to server after the address
+    is read and BEFORE any allowance is: action `signin`, hostname = the
+    host posted to, success exactly true, 10 s deadline. It FAILS CLOSED:
+    no or bad token 403, Siteverify erroring, down, not JSON or naming our
+    secret 503, and nothing sent, set, read or spent. Guard:
+    `check_the_bot_check_guards_the_sign_in_email_once_both_values_are_set`
+    (`scripts/turnstile_harness.mjs`). Needs JavaScript: with it off a person
+    cannot pass, and the refusal says so.
   - Our cookies are read by `_session.ours()`: ASCII-trimmed, and a name that
     arrives twice is no cookie (a sibling host cannot set `__Host-`, so a
     duplicate is a plant). `/api/whoami` prefers a verified Access sign-in
@@ -1397,7 +1419,7 @@ subscribe", and anyone may sign in, free (email and one-time code).
     code first; elsewhere it links to the site's sign-in. It refuses to be
     framed wherever it is served (`secure`: holding and not 200).
   - The sign-in pages and the gate's card are the `signin` and `holding`
-    CSP kinds: no script, and the ONLY kinds whose `form-action` is
+    CSP kinds: no script (but Turnstile's, once it is on), and the ONLY kinds whose `form-action` is
     `'self'` (`csp.FORMS`). **Their Referrer-Policy is
     `same-origin`, NEVER `no-referrer`**: under no-referrer a browser sends
     every POST with `Origin: null`, and the first version refused every

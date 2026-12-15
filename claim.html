@@ -90,9 +90,10 @@
 <!-- ── starting a claim ────────────────────────────────────────────────── -->
 <div id="start" hidden>
   <h1>Claim your company's page</h1>
-  <p class="sub">If you work at the company, you can keep its page accurate:
-    correct what it says, post your open roles, and tell us when we have filed
-    you in the wrong place.</p>
+  <p class="sub">If you work at the company, claim its page now to keep it
+    accurate: correct what it says, link roles from your own careers site, and
+    tell us when we have filed you in the wrong place. Posting jobs is coming
+    soon.</p>
   <div class="panel">
     <h2 id="co-h">Which company</h2>
     <!-- the heading names the field; a placeholder is not a label -->
@@ -108,9 +109,9 @@
   </div>
   <div class="flag">Confirm your address, then we check you over by hand &mdash;
     usually a day or two. After that your description, your write-up, your logo
-    and your roles go straight onto your page, and posting roles is free. What
-    never changes hands: who your competitors are, and which category you are
-    filed under.</div>
+    and the roles you link go straight onto your page. Posting jobs is coming
+    soon. What never changes hands: who your competitors are, and which
+    category you are filed under.</div>
 </div>
 
 <!-- ── the claimant's page ─────────────────────────────────────────────── -->
@@ -158,9 +159,9 @@
   </div>
 
   <div class="panel" id="pane-job" hidden>
-    <h2>Post a role</h2>
+    <h2>Link a role</h2>
     <p class="note">Link it on your own site or your applicant tracking system.
-      We cannot show a job we cannot check is yours. Posted roles expire after
+      We cannot show a job we cannot check is yours. Linked roles expire after
       60 days unless your board still carries them.</p>
     <label for="f-title">Title</label>
     <input id="f-title" maxlength="120" placeholder="Account Executive, State &amp; Local">
@@ -353,7 +354,7 @@ function portal(r) {
   });
 
   const PANES = [["description", "Description"], ["profile", "Longer description"],
-                 ["logo", "Logo"], ["job", "Post a role"],
+                 ["logo", "Logo"], ["job", "Link a role"],
                  ["category", "Where you are filed"],
                  ["contact", "Something else"]];
   const tabs = $("#tabs");

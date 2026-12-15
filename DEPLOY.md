@@ -167,10 +167,18 @@ keeps `/admin` for you and the admins you list: a handful of seats.
     sealed with `SESSION_SECRET`. Nothing is stored: no accounts, no
     passwords, no table. Changing `SESSION_SECRET` signs everybody out.
   - Email sign-ins share the free Resend allowance (100 a day) with the alert
-    digests, so they are capped: 8 a day per network (an IPv6 /48), 4 per
+    digests, so they are capped: 20 a day per network (an IPv6 /48), 4 per
     inbox (`+tags` and Gmail dots count as one), 60 in all
-    (`SIGNIN_MAILS_PER_DAY` overrides the 60). A refused request writes
-    nothing to KV. Google costs no email. Resend's click and open tracking
+    (`SIGNIN_MAILS_PER_DAY` overrides the 60; step 8). A refused request writes
+    nothing to KV.
+  - **A bot check on the email, built and OFF** (2026-12-14, your 12-11
+    answer: "add Cloudflare Turnstile (free) to sign-in"):
+    `functions/_turnstile.js`. It switches on only when BOTH
+    `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET` are set (step 7); with
+    either missing the sign-in is exactly what it was. On, the email form
+    shows Cloudflare's widget, and no email is sent until Cloudflare confirms
+    a person pressed the button: no check, a failed one, or Cloudflare not
+    answering, and the page says so and sends nothing. Google costs no email. Resend's click and open tracking
     are OFF on sledjobs.com (checked 2026-11-13); keep them off, or every
     sign-in link would pass through Resend's redirector.
 - **`/admin` reads Access alone.** The site's own sign-in never opens it, not
@@ -218,6 +226,41 @@ keeps `/admin` for you and the admins you list: a handful of seats.
    and Resend's own 100 a day is untouched past that. Google sign-in is the
    way in no allowance limits. A firm count would need a Durable Object, a
    small separate Worker; not worth it until abuse is seen.
+
+7. **The bot check (Turnstile, free, ~10 minutes).**
+   - Cloudflare dashboard → your account → **Turnstile** (left sidebar; type
+     "Turnstile" in the dashboard search if it has moved) → **Add widget**.
+     Name `SLED JOBS sign-in`. Hostnames: `sledjobs.com` only (not
+     `localhost`, not the pages.dev alias). Widget mode **Managed**.
+     Pre-clearance **No**. Create.
+   - Copy the **Site Key** into Workers & Pages → `solesource` → Settings →
+     Variables and secrets → **Add** → Type **Text**, name
+     `TURNSTILE_SITE_KEY`, for **Production**. (It is printed into the page,
+     so it is not a secret.)
+   - Copy the **Secret Key** into another **Add** → Type **Secret**, name
+     `TURNSTILE_SECRET`, for **Production**. Paste it nowhere else.
+   - Leave both off **Preview**: a preview's address is not on the widget's
+     hostname list, so every sign-in there would be refused.
+   - A new deployment (step 4), then **you, in a private window**: open
+     `https://sledjobs.com/signin`, wait for the widget to say it is done,
+     ask for the email, and sign in. If the widget shows an error or the
+     email never comes, delete `TURNSTILE_SECRET` and redeploy: the sign-in
+     goes back to exactly what it was while you look.
+   - The check needs JavaScript; a visitor with it switched off cannot sign
+     in by email once this is on, and the page tells them why.
+
+8. **More sign-in emails a day (once the account is on Workers Paid).**
+   - Resend → Settings → Billing → upgrade to **Pro** (about $20 a month,
+     50,000 emails a month, no daily limit). Every app on that Resend
+     account shares the 50,000.
+   - Then Workers & Pages → `solesource` → Settings → Variables and secrets →
+     **Add** → Type **Text**, name `SIGNIN_MAILS_PER_DAY`, value **500**, for
+     **Production**, and a new deployment. 500 a day at most is 15,000 a
+     month, under a third of Pro's, so the alert digests keep the rest.
+   - Only after the Workers Paid switch: every sign-in email spends three KV
+     writes, and the free plan has 1,000 a day for sign-ins, alerts, claims
+     and ratings together, so 500 would empty them on a busy day. Until
+     then leave it unset (60).
 
 **Check it afterwards** (Claude can run the curls):
 - `curl -sI https://sledjobs.com/` → `200`, no `location:` to cloudflareaccess.com
