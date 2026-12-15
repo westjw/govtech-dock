@@ -14523,7 +14523,9 @@ def _groups_fake_model(w, usd=0.01, broken=(), billed_none=True):
         read = kind.rsplit("-", 1)[1].upper()
         calls.append({"kind": kind, "thinking": thinking, "model": model, "user": user, "system": system,
                       "max_tokens": max_tokens, "names": [r["name"] for r in rows]})
-        ids = [next(c["id"] for c in w.cos if c["name"] == r["name"]) for r in rows]
+        ids = [next((c["id"] for c in w.cos if c["name"] == r["name"]), None) for r in rows]
+        if None in ids:
+            return None                 # a company not in this world: answered like no key
         if any(i in broken for i in ids):
             if billed_none:
                 llm._calls += 1
@@ -14595,6 +14597,15 @@ def check_group_placer_believes_only_quotes_it_finds() -> int:
         errors += fail(f"a company's text broke its budget ({sent}) or kept the conference tail")
     if any(len(ln) < pg.CUT_MIN and ln not in flat + ["Radios for agencies"] for s in ev for ln in s["lines"]):
         errors += fail(f"a cut left a fragment too short to be evidence: {ev}")
+    words = " ".join(["Radios for fire departments and courts."] * 40)
+    full = dict(c, description=words, buyer=words, profile={
+        "paragraphs": [words], "quote": {"text": words, "url": "https://fx.example.org/"},
+        "provenance": [{"url": "https://fx.example.org/b", "quote": words}]})
+    for pg_ in (pages, []):
+        sent = sum(len(ln) for s in pg.evidence(full, {"does": words, "gov_line": [words]}, pg_, budget=800)
+                   for ln in s["lines"])
+        if not 600 < sent <= 800:
+            errors += fail(f"a company with plenty to say was sent {sent} characters on a budget of 800")
     return errors
 
 
@@ -14676,16 +14687,26 @@ def check_group_placer_spends_only_what_it_may() -> int:
     with tempfile.TemporaryDirectory() as td:
         out = pathlib.Path(td) / "out"
         with _groups_fake_model(w) as calls:
-            for argv in (["--run", "--max-usd", "17", "--out", str(out)],
-                         ["--run", "--out", str(out)],
-                         ["--run", "--max-usd", "5", "--out", str(DATA / "groups-out")],
-                         ["--run", "--max-usd", "nan", "--out", str(out)]):
-                try:
-                    with contextlib.redirect_stderr(io.StringIO()):
-                        pg.main(argv)
-                    errors += fail(f"place_groups ran with {argv}")
-                except SystemExit:
-                    pass
+            inside = ROOT / "out" / f"groups-selftest-{os.getpid()}"     # /out is ignored by git
+            made_out = not inside.parent.exists()
+            try:
+                for argv in (["--run", "--max-usd", "17", "--out", str(out)],
+                             ["--run", "--out", str(out)],
+                             ["--run", "--max-usd", "5", "--out", str(inside)],
+                             ["--run", "--max-usd", "nan", "--out", str(out)]):
+                    try:
+                        with contextlib.redirect_stderr(io.StringIO()), \
+                                contextlib.redirect_stdout(io.StringIO()):
+                            pg.main(argv)
+                        errors += fail(f"place_groups ran with {argv}")
+                    except SystemExit:
+                        pass
+            finally:
+                shutil.rmtree(inside.parent if made_out else inside, ignore_errors=True)
+                shutil.rmtree(out, ignore_errors=True)
+            if calls:
+                errors += fail(f"a refused --run still asked the model ({len(calls)} calls)")
+                calls.clear()
             rc, said = run(out, mode="dry")
             if calls or out.exists() or "calls       2 " not in said:
                 errors += fail(f"a dry run asked the model, wrote a file or miscounted: {len(calls)} calls\n{said}")
