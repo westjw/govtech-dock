@@ -10136,6 +10136,28 @@ def check_a_job_ads_boilerplate_names_no_buyer() -> int:
     and hunts, the sixth review's own lines and probes, and a held-out set of
     138 lines written before these frames were tuned on it.
 
+    ONLY THE VERB'S OBJECT DECIDES A PRODUCT LINE (seventh review, same
+    day). The sixth review asked the whole clause for the company's own, so
+    "Our platform lets parents pay registration fees for youth sports
+    leagues", "Collect registration fees ... through our mobile checkout",
+    "Manage reduced-fare subsidies for transit riders on behalf of our
+    agency customers" and "... without a trip to the front office" lost
+    their buyer; it kept only a cut within two words of the verb ("Our app
+    makes it easy to collect registration fees for youth sports leagues"),
+    and it cut "discounted passes for public transit riders" and "Front-desk
+    staff use it at recreation centers" in any voice. Now only the verb's
+    object is asked (it ends at an adjunct or the next thought), any cut
+    inside it is the verb's, parents, caregivers and customers are no
+    company's own, what a product is and customer-facing staff at a
+    product's work head a product line, and the pass, ERG and "employees use
+    it for" cuts are made only outside one. Own voice covers giving the
+    company holds, hosts or runs ("Each quarter we hold book drives for
+    public libraries", "Acme holds food drives", "run by Acme volunteers",
+    "our own technicians", "all staff"). The `labelled` list adds that
+    review's verifier's blind set and probes, the seventh review's own
+    lines, and a held-out set of 140 lines written before these frames were
+    tuned on it.
+
     Held both ways against the LIVE buyer words in schema.json: every
     sentence of boilerplate below names no group at all, and every sentence
     that names a buyer as the company's customer or market names the group
@@ -13315,6 +13337,949 @@ def check_a_job_ads_boilerplate_names_no_buyer() -> int:
          ("Transit & Parking",)),
         ("We help public schools hire from teacher residency programs.", ("K-12 Schools",)),
         ("Our marketplace connects school districts with substitute teachers.", ("K-12 Schools",)),
+        # the sixth review's verifier's blind set, each with every group it names
+        ("We partner with school districts to run before- and after-school enrichment programs.",
+         ("K-12 Schools",)),
+        ("Our fare collection platform lets transit agencies offer discounted fares for riders "
+         "who qualify for reduced fare programs.",
+         ("Transit & Parking",)),
+        ("Our recreation software helps parks and recreation departments collect registration "
+         "fees at rec centers and community centers.",
+         ("Parks & Rec",)),
+        ("Our volunteer management software is used by public libraries to schedule volunteers "
+         "and track hours.",
+         ("General Gov",)),
+        ("We build background-check software for courts and clerks of court to process criminal "
+         "record requests.",
+         ("Courts & Justice",)),
+        ("Our scheduling product helps fire departments staff crews, track overtime and manage "
+         "shift trades.",
+         ("Public Safety",)),
+        ("Our donation tools help school districts and PTAs raise funds for classrooms.",
+         ("K-12 Schools",)),
+        ("Sell our case management platform to child welfare agencies and human services "
+         "departments across the Southeast.",
+         ("Health & Human Services",)),
+        ("Manage a territory of cities and counties, selling our permitting and code enforcement "
+         "software.",
+         ("General Gov", "Housing & Community Dev")),
+        ("You will run implementations for 911 centers and PSAPs migrating to our NG911 "
+         "call-handling platform.",
+         ("Public Safety",)),
+        ("Drive new business with transit authorities and parking authorities for our mobile "
+         "ticketing and parking payments app.",
+         ("Transit & Parking",)),
+        ("Our platform helps electric utilities and municipal utilities manage outage "
+         "communications.",
+         ("Utilities & Energy",)),
+        ("We sell airside operations software to airports and airport authorities across North "
+         "America.",
+         ("Airports & Aviation",)),
+        ("Lead onboarding for community colleges and public universities adopting our financial "
+         "aid tools.",
+         ("Higher Education",)),
+        ("Our software helps housing authorities manage waitlists, inspections and HUD reporting.",
+         ("Housing & Community Dev",)),
+        ("Own the full sales cycle with police departments and sheriff's offices for our "
+         "body-worn camera program.",
+         ("Public Safety",)),
+        ("Our stipend disbursement platform helps workforce development boards pay training "
+         "stipends to job seekers.",
+         ("Health & Human Services",)),
+        ("We help public health departments run vaccine clinics and schedule volunteers.",
+         ("Health & Human Services",)),
+        ("Partner with state DOTs and public works departments to deploy our pavement condition "
+         "analytics.",
+         ("Public Works",)),
+        ("Our applicant tracking product helps police departments and fire departments recruit "
+         "and hire new officers and firefighters.",
+         ("Public Safety",)),
+        ("Our background check platform helps school districts screen volunteers and coaches "
+         "before they work with students.",
+         ("K-12 Schools",)),
+        ("We offer discounted pricing for school districts through cooperative purchasing "
+         "contracts.",
+         ("K-12 Schools",)),
+        ("Our online payments product lets courts collect fines and fees, and lets parks and "
+         "recreation departments collect program registration fees.",
+         ("Courts & Justice", "Parks & Rec")),
+        ("Help election officials and county clerks recruit, train and schedule poll workers with "
+         "our software.",
+         ("General Gov",)),
+        ("Our nutrition software helps school districts run school meals and helps WIC and SNAP "
+         "agencies manage benefits.",
+         ("Health & Human Services", "K-12 Schools")),
+        ("Sell our donation and fundraising platform to public libraries, library foundations and "
+         "parks departments.",
+         ("General Gov", "Parks & Rec")),
+        ("Our team implements our toy and coat drive module for human services agencies running "
+         "holiday giving programs.",
+         ("Health & Human Services",)),
+        ("We help transit agencies run reduced-fare programs for seniors, students and low-income "
+         "riders.",
+         ("Transit & Parking",)),
+        ("Our scheduling software is used by 911 dispatch centers, EMS agencies and fire "
+         "departments to build rosters.",
+         ("Public Safety",)),
+        ("We are the leading provider of jail management systems for sheriffs and departments of "
+         "corrections.",
+         ("Public Safety",)),
+        ("As a Customer Success Manager you will support our K-12 customers, school districts and "
+         "charter schools, through renewal.",
+         ("K-12 Schools",)),
+        ("Manage relationships with probation and parole departments that use our electronic "
+         "monitoring services.",
+         ("Courts & Justice",)),
+        ("We build tools that let city clerks and election administrators process voter "
+         "registration and absentee ballots.",
+         ("General Gov",)),
+        ("Our platform connects public utilities with customers who qualify for bill assistance "
+         "and discounted rates.",
+         ("Utilities & Energy",)),
+        ("Partner with parks and recreation departments to run youth sports leagues, camps and "
+         "aquatics programs on our platform.",
+         ("Parks & Rec",)),
+        ("Our mentoring and internship management platform helps workforce development agencies "
+         "and community colleges place apprentices.",
+         ("Health & Human Services", "Higher Education")),
+        ("We provide scholarship management software to colleges and universities and community "
+         "foundations.",
+         ("Higher Education",)),
+        ("Sell parking enforcement and permit management solutions to municipal parking "
+         "departments and universities.",
+         ("Higher Education", "Transit & Parking")),
+        ("Our transit scheduling and paratransit dispatch software serves more than 300 transit "
+         "agencies.",
+         ("Transit & Parking",)),
+        ("Implement our utility billing system for water utilities and municipal utilities "
+         "converting from legacy systems.",
+         ("Public Works", "Utilities & Energy")),
+        ("Our emergency notification platform helps emergency management agencies and school "
+         "districts alert their communities.",
+         ("K-12 Schools", "Public Safety")),
+        ("We sell court case management and e-filing to state courts and trial courts.",
+         ("Courts & Justice",)),
+        ("Our grants management software helps local governments and state government agencies "
+         "apply for and manage federal funding.",
+         ("General Gov",)),
+        ("Run product demos for public works directors and city engineers evaluating our asset "
+         "management system.",
+         ("Public Works",)),
+        ("Our platform helps school districts manage student transportation, school bus routing "
+         "and driver scheduling.",
+         ("K-12 Schools",)),
+        ("We help cities and counties run volunteer programs, from park cleanups to library "
+         "tutoring, with our volunteer management tool.",
+         ("General Gov",)),
+        ("Our software helps public defenders and prosecutors manage discovery and case files.",
+         ("Courts & Justice",)),
+        ("Sell our behavioral health EHR to county behavioral health departments and community "
+         "mental health centers.",
+         ("Health & Human Services",)),
+        ("We provide drug and alcohol testing and background screening services for departments "
+         "of transportation and transit authorities.",
+         ("Public Works", "Transit & Parking")),
+        ("Our reservation platform helps state parks and campgrounds collect reservation fees.",
+         ("Parks & Rec",)),
+        ("Lead implementation of our point-of-sale and membership software for recreation centers "
+         "and aquatics facilities.",
+         ("Parks & Rec",)),
+        ("Our AI platform helps state and local government agencies answer resident questions "
+         "around the clock.",
+         ("General Gov",)),
+        ("Our firm partners with economic development organizations and planning departments to "
+         "run site selection studies.",
+         ("Housing & Community Dev",)),
+        ("Our software helps tourism offices and visitors bureaus run destination marketing "
+         "campaigns.",
+         ("Parks & Rec",)),
+        ("Grow our footprint with airports and transit agencies that use our curbside management "
+         "product.",
+         ("Airports & Aviation", "Transit & Parking")),
+        ("Our donation processing tools help public schools and school districts accept online "
+         "gifts from parents.",
+         ("K-12 Schools",)),
+        ("Our team helps child support agencies and Medicaid programs modernize eligibility "
+         "systems.",
+         ("Health & Human Services",)),
+        ("Support customers including police departments, campus safety teams and higher "
+         "education institutions.",
+         ("Higher Education", "Public Safety")),
+        ("We build workforce scheduling software for jails and juvenile detention centers that "
+         "run around-the-clock shifts.",
+         ("Public Safety",)),
+        ("Our product lets public libraries offer free digital books and manage library card "
+         "registration.",
+         ("General Gov",)),
+        ("Sales Executive selling our fleet telematics to government fleet managers and public "
+         "works departments.",
+         ("Public Works",)),
+        ("We work with electric cooperatives and public power utilities to plan grid upgrades.",
+         ("Utilities & Energy",)),
+        ("Our software helps school districts run background checks on substitute teachers and "
+         "volunteers.",
+         ("K-12 Schools",)),
+        ("Our stipend payments product lets universities pay graduate student stipends and "
+         "research participant incentives.",
+         ("Higher Education",)),
+        ("We help courts and pretrial services agencies schedule hearings and send court date "
+         "reminders.",
+         ("Courts & Justice",)),
+        ("Our platform lets municipalities collect property tax payments, utility bills and "
+         "recreation registration fees online.",
+         ("General Gov",)),
+        ("Account Executive, Public Sector: sell to city government and county government "
+         "agencies in Texas.",
+         ("General Gov",)),
+        ("Help higher education institutions and school districts manage campus recruiting events "
+         "and college fairs with our event software.",
+         ("Higher Education", "K-12 Schools")),
+        ("We sell discounted transit passes to employers and universities on behalf of transit "
+         "agencies.",
+         ("Higher Education", "Transit & Parking")),
+        ("Our team partners with public housing authorities to run resident services programs.",
+         ("Housing & Community Dev",)),
+        ("Our coaching and professional development platform is used by school districts to train "
+         "teachers.",
+         ("K-12 Schools",)),
+        ("We provide 911 call recording, logging and quality assurance to PSAPs and emergency "
+         "communications centers.",
+         ("Public Safety",)),
+        ("Our software helps animal shelters and animal services agencies manage adoptions and "
+         "donations.",
+         ("General Gov",)),
+        ("Our crowdfunding platform helps school districts and public school teachers fund "
+         "classroom projects.",
+         ("K-12 Schools",)),
+        ("Work with transit agencies and microtransit operators to launch on-demand service zones.",
+         ("Transit & Parking",)),
+        ("Our cemetery management software is used by cities, towns and cemetery districts.",
+         ("General Gov",)),
+        ("Our inspection app helps building departments and code enforcement officers schedule "
+         "inspections.",
+         ("General Gov", "Housing & Community Dev")),
+        ("We provide food drive and pantry management software to human services departments and "
+         "food banks.",
+         ("Health & Human Services",)),
+        ("Our volunteer firefighter management system helps fire departments track training hours "
+         "and certifications.",
+         ("Public Safety",)),
+        ("Our platform helps juvenile probation departments and child welfare agencies coordinate "
+         "services.",
+         ("Courts & Justice", "Health & Human Services")),
+        ("We help community colleges run workforce development and apprenticeship programs.",
+         ("Health & Human Services", "Higher Education")),
+        ("Our platform helps parks departments and youth sports organizations run background "
+         "checks on coaches.",
+         ("Parks & Rec",)),
+        ("We power reduced-fare enrollment for transit riders on behalf of public transportation "
+         "agencies.",
+         ("Transit & Parking",)),
+        ("We sell license plate recognition and parking enforcement technology to cities, "
+         "universities and airports.",
+         ("Airports & Aviation", "Higher Education", "Transit & Parking")),
+        ("Customer Success: onboard election offices and county clerks to our ballot tracking "
+         "product.",
+         ("General Gov",)),
+        ("Our team builds the payment portal that public utilities use to offer discounted rates "
+         "and payment plans.",
+         ("Utilities & Energy",)),
+        ("We help departments of corrections manage inmate commissary deposits and video "
+         "visitation.",
+         ("Public Safety",)),
+        ("Our scheduling platform helps hospitals and EMS agencies schedule paramedics and EMTs.",
+         ("Public Safety",)),
+        ("We build donor management software for public universities, community colleges and "
+         "their foundations.",
+         ("Higher Education",)),
+        ("Partner with school districts to provide tutoring, mentoring and internship programs "
+         "for students through our platform.",
+         ("K-12 Schools",)),
+        ("Acme serves more than 2,000 school districts and 400 public libraries across the "
+         "country.",
+         ("General Gov", "K-12 Schools")),
+        ("Our customers include transit agencies, airports and parking operators across North "
+         "America.",
+         ("Airports & Aviation", "Transit & Parking")),
+        ("Using our scheduling software, fire departments cut overtime by 20 percent.",
+         ("Public Safety",)),
+        ("Our volunteer screening service helps youth sports leagues and parks and recreation "
+         "departments run background checks.",
+         ("Parks & Rec",)),
+        ("Donate-a-ride: our app lets transit agencies collect rider donations for fare "
+         "assistance programs.",
+         ("Transit & Parking",)),
+        ("Our recruiting marketing platform helps school districts attract and hire teachers.",
+         ("K-12 Schools",)),
+        ("Our team donates implementation hours to help public libraries go live on our catalog "
+         "system.",
+         ("General Gov",)),
+        ("We offer a $500 annual stipend for home office equipment and a monthly wellness stipend.",
+         ()),
+        ("Employees receive discounted transit passes and commuter benefits.", ()),
+        ("Our team volunteers with local school districts to mentor students in STEM.", ()),
+        ("Every employee gets 16 hours of paid volunteer time off to support causes like public "
+         "libraries, food banks and animal shelters.",
+         ()),
+        ("We donate to public schools and children's hospitals through our annual giving campaign.",
+         ()),
+        ("Join our employee resource groups, including our Veterans and First Responders ERG.", ()),
+        ("Many of our engineers coach youth sports and volunteer as firefighters in their "
+         "hometowns.",
+         ()),
+        ("Our product managers have volunteered as EMS responders and served on local school "
+         "boards.",
+         ()),
+        ("Our team includes former police officers, firefighters, teachers and city managers.", ()),
+        ("Before joining us, our founders worked at transit agencies, public utilities and the "
+         "Department of Transportation.",
+         ()),
+        ("We recruit from universities, community colleges and coding bootcamps.", ()),
+        ("Our recruiting team attends career fairs at colleges and universities nationwide.", ()),
+        ("As part of our hiring process, candidates undergo a background check, which may include "
+         "a review of state court records.",
+         ()),
+        ("We participate in E-Verify. All offers are contingent on a background check and drug "
+         "screening.",
+         ()),
+        ("Acme is an equal opportunity employer and considers qualified applicants with criminal "
+         "histories consistent with the Fair Chance Ordinance.",
+         ()),
+        ("We provide team discounts for gym memberships, recreation centers and theme parks.", ()),
+        ("Enjoy perks like discounted tickets to sporting events and reduced fares on public "
+         "transit.",
+         ()),
+        ("We match employee donations to public schools, public libraries and food banks up to "
+         "$1,000 a year.",
+         ()),
+        ("Each quarter we hold book drives for public libraries and toy drives for foster care "
+         "agencies.",
+         ()),
+        ("Our people coach Little League, volunteer at community centers and serve meals at "
+         "shelters.",
+         ()),
+        ("We offer tuition reimbursement for courses at accredited colleges and universities.", ()),
+        ("Professional development, including conference attendance and courses at community "
+         "colleges.",
+         ()),
+        ("We partner with local universities to provide internships and apprenticeships for "
+         "students.",
+         ()),
+        ("We partner with workforce development boards to create apprenticeship programs for our "
+         "own technicians.",
+         ()),
+        ("Our employee resource groups support military families and the families of first "
+         "responders.",
+         ()),
+        ("Employees who serve as volunteer firefighters or EMS responders receive paid time off "
+         "for calls.",
+         ()),
+        ("Giving back: last year our team partnered with city parks departments on tree plantings "
+         "and packed SNAP-eligible meals.",
+         ()),
+        ("Take a paid sabbatical after five years to teach at universities or volunteer abroad.",
+         ()),
+        ("Our software engineers love to tinker; several volunteer with Code for America brigades "
+         "helping city governments.",
+         ()),
+        ("Our solutions engineers previously worked as 911 dispatchers, paramedics and police "
+         "officers.",
+         ()),
+        ("Our product designers spend one Friday a month volunteering at public libraries.", ()),
+        ("Our platform engineers organize a coat drive for local school districts every winter.",
+         ()),
+        ("Technology leaders at Acme mentor students at community colleges and public "
+         "universities.",
+         ()),
+        ("Manage campus recruiting at universities and community colleges to build our "
+         "early-career pipeline.",
+         ()),
+        ("Process background checks of candidates against state court records and coordinate drug "
+         "testing.",
+         ()),
+        ("Administer stipends for interns and coordinate our apprenticeship program with "
+         "community colleges.",
+         ()),
+        ("We put our software to work for good causes, donating licenses to public libraries and "
+         "animal shelters.",
+         ()),
+        ("Our team volunteers at food banks, using our own scheduling software to coordinate "
+         "shifts.",
+         ()),
+        ("Comprehensive benefits: medical, dental, vision, 401(k) match, and discounts at partner "
+         "campgrounds and state parks.",
+         ()),
+        ("Free parking at our office, plus a transit subsidy for employees who take light rail or "
+         "commuter rail.",
+         ()),
+        ("Our office is a short walk from the light rail station and the city hall plaza.", ()),
+        ("We're headquartered near the airport and offer free parking.", ()),
+        ("Employees get a discount on registration fees at local rec centers and youth sports "
+         "leagues.",
+         ()),
+        ("Our wellness program reimburses gym, yoga and aquatics center memberships.", ()),
+        ("Paid parental leave, plus backup child care through our partnership with family "
+         "services providers.",
+         ()),
+        ("Former colleagues have gone on to work at public health departments, school districts "
+         "and state government.",
+         ()),
+        ("Alumni of our team include former teachers, librarians, social workers and caseworkers.",
+         ()),
+        ("We believe in giving back: our employees tutor students at public schools and volunteer "
+         "at animal shelters.",
+         ()),
+        ("Join a team of engineers who build delightful software and coach their kids' youth "
+         "sports teams on weekends.",
+         ()),
+        ("Our hiring partners include veterans organizations, HBCUs and community colleges.", ()),
+        ("We source candidates through job boards, referrals, LinkedIn and university career "
+         "centers.",
+         ()),
+        ("Applicants must pass a background check; prior employment with law enforcement is not "
+         "required.",
+         ()),
+        ("Our CSR program sponsors STEM camps with public libraries and parks and recreation "
+         "departments.",
+         ()),
+        ("Each employee receives $250 per year to donate to the nonprofit or public school of "
+         "their choice.",
+         ()),
+        ("Volunteer days: our team has built playgrounds with city parks and painted classrooms "
+         "in public schools.",
+         ()),
+        ("We offer discounted fares for employees through our partnership with the regional "
+         "transit authority.",
+         ()),
+        ("Our customer success managers include a former school superintendent and a former city "
+         "clerk.",
+         ()),
+        ("Perks: commuter benefits, discounted museum and zoo passes, and a library of "
+         "professional development books.",
+         ()),
+        ("We are proud to employ veterans, military spouses and former first responders.", ()),
+        ("We consider for employment qualified applicants with arrest and conviction records in "
+         "accordance with the Los Angeles Fair Chance Initiative.",
+         ()),
+        ("Pursuant to the San Francisco Fair Chance Ordinance, we will consider for employment "
+         "qualified applicants with arrest and conviction records.",
+         ()),
+        ("Acme is an equal opportunity employer. We do not discriminate on the basis of race, "
+         "religion, veteran status, or disability.",
+         ()),
+        ("Our ERGs host food drives for SNAP recipients and coat drives for foster care families.",
+         ()),
+        ("Our engineers volunteer as coaches for youth sports leagues run by the local parks and "
+         "recreation department.",
+         ()),
+        ("You'll join a team of designers and engineers, several of whom previously worked at "
+         "transit agencies.",
+         ()),
+        ("Annual learning stipend of $1,500 for conferences, courses or certifications at "
+         "community colleges.",
+         ()),
+        ("We give every employee a day off to vote and to serve as poll workers for local "
+         "election officials.",
+         ()),
+        ("We celebrate public service: employees can take paid leave to serve on school boards or "
+         "city councils.",
+         ()),
+        ("Interns are paid and receive housing stipends; we partner with universities to provide "
+         "academic credit.",
+         ()),
+        ("Our team includes former Medicaid program directors, public health nurses and child "
+         "welfare caseworkers.",
+         ()),
+        ("Employees enjoy free airport parking when traveling for work.", ()),
+        ("Our people managers attend leadership training, including courses at universities like "
+         "Stanford and Berkeley.",
+         ()),
+        ("Our team partners with public libraries to run free coding workshops for kids.", ()),
+        ("We sponsor a scholarship for students at community colleges who are pursuing careers in "
+         "technology.",
+         ()),
+        ("Our product managers mentor high school students through a partnership with public "
+         "schools in our city.",
+         ()),
+        ("Recruiting events at HBCUs, community colleges and public universities help us build a "
+         "diverse workforce.",
+         ()),
+        ("Our talent team partners with workforce development agencies to hire apprentices into "
+         "IT support roles.",
+         ()),
+        ("Our sales engineers volunteer with fire departments as reserve firefighters.", ()),
+        ("We match up to $2,000 in charitable donations, including donations to public libraries "
+         "and fire departments.",
+         ()),
+        ("Employees receive free passes to state parks and discounted registration fees at the "
+         "community center.",
+         ()),
+        ("Our team includes former city managers, county administrators, police chiefs and "
+         "transit agency staff.",
+         ()),
+        ("Working parents can use our backup care benefit, which includes summer camps at "
+         "recreation centers.",
+         ()),
+        ("Our data scientists spend 10 percent of their time on pro bono projects for public "
+         "health departments and human services nonprofits.",
+         ()),
+        ("Our offices are located in Austin, near the University of Texas and the state capitol.",
+         ()),
+        ("We offer a referral bonus for every hire, and our recruiters partner with community "
+         "colleges and universities.",
+         ()),
+        ("Our benefits include a 529 college savings match and discounts on tuition at partner "
+         "universities.",
+         ()),
+        ("Our culture: engineers, designers and product managers who volunteer as soccer coaches, "
+         "scout leaders and library tutors.",
+         ()),
+        ("We support employees who serve in the National Guard or as volunteer EMS and fire "
+         "responders.",
+         ()),
+        ("Our platform team runs an annual toy drive for the local fire department and a book "
+         "drive for public libraries.",
+         ()),
+        ("Our product managers volunteer with transit agencies to improve rider experience on "
+         "weekends.",
+         ()),
+        ("Our recruiting partners include public universities, community colleges and workforce "
+         "development boards.",
+         ()),
+        # that verifier's probes: product lines the sixth review's voice lost, and own-voice,
+        # giving and perk lines it still read
+        ("Our platform lets parents pay registration fees for youth sports leagues and summer "
+         "camps.",
+         ("Parks & Rec",)),
+        ("Our app lets parents and caregivers pay registration fees for recreation centers and "
+         "community centers.",
+         ("Parks & Rec",)),
+        ("Our platform manages stipends for foster care providers and kinship caregivers.",
+         ("Health & Human Services",)),
+        ("Collect registration fees for youth sports leagues and aquatics programs through our "
+         "mobile checkout.",
+         ("Parks & Rec",)),
+        ("Manage reduced-fare subsidies for transit riders on behalf of our agency customers.",
+         ("Transit & Parking",)),
+        ("Track volunteer hours for public libraries and parks departments alongside our "
+         "customers' existing systems.",
+         ("General Gov", "Parks & Rec")),
+        ("Collect registration fees for youth sports leagues without a trip to the front office.",
+         ("Parks & Rec",)),
+        ("Our software tracks volunteer hours for parks and recreation departments so our "
+         "customers can report impact.",
+         ("Parks & Rec",)),
+        ("Our platform runs online and in-person fundraising campaigns for school districts and "
+         "PTAs.",
+         ("K-12 Schools",)),
+        ("Our software lets agencies set up and run fundraising campaigns for public libraries "
+         "and animal shelters.",
+         ("General Gov",)),
+        ("Our platform helps agencies offer and manage stipends for workforce development "
+         "programs.",
+         ("Health & Human Services",)),
+        ("Our app makes it easy to collect registration fees for youth sports leagues and camps.",
+         ("Parks & Rec",)),
+        ("Our solutions engineers configure team discounts for youth sports leagues and "
+         "recreation centers.",
+         ("Parks & Rec",)),
+        ("Our account managers partner with school districts to run mentoring programs on our "
+         "platform.",
+         ("K-12 Schools",)),
+        ("Our implementation consultants set up donation programs for public libraries and animal "
+         "shelters.",
+         ("General Gov",)),
+        ("Our customer success managers help agencies collect registration fees at recreation "
+         "centers.",
+         ("Parks & Rec",)),
+        ("Our mobile ticketing app sells discounted passes for public transit riders.",
+         ("Transit & Parking",)),
+        ("Our fare system issues reduced passes for public transit riders, seniors and students.",
+         ("Transit & Parking",)),
+        ("Our platform lets employers buy subsidized passes for public transit on behalf of their "
+         "staff.",
+         ("Transit & Parking",)),
+        ("Our platform helps school districts run food drives, and our team volunteers at public "
+         "libraries.",
+         ("K-12 Schools",)),
+        ("Our software helps transit agencies run reduced-fare programs; employees get discounted "
+         "passes for public transit.",
+         ("Transit & Parking",)),
+        ("We serve transit agencies led by former city managers, and airports across the country.",
+         ("Airports & Aviation", "Transit & Parking")),
+        ("Our customers include school districts that hired former teachers, and public libraries.",
+         ("General Gov", "K-12 Schools")),
+        ("Backup care and tutoring for families with children in public schools.", ()),
+        ("Tutoring stipends for families of school district employees.", ()),
+        ("Our app helps human services agencies deliver benefits for families enrolled in SNAP "
+         "and WIC.",
+         ("Health & Human Services",)),
+        ("Toy drives for foster care agencies are run by Acme volunteers each December.", ()),
+        ("Volunteer days at public schools are hosted by Acme employees each spring.", ()),
+        ("Donations to public libraries flow through our giving program each year.", ()),
+        ("Book drives for public libraries are run by Acme every quarter.", ()),
+        ("We run toy drives for foster care agencies and coat drives for public schools every "
+         "winter.",
+         ()),
+        ("Every winter the company hosts a coat drive for school districts in our area.", ()),
+        ("Acme holds food drives for SNAP families and book drives for public libraries.", ()),
+        ("We partner with community colleges to offer paid apprenticeships to our field "
+         "technicians.",
+         ()),
+        ("Last year we donated to public schools, public libraries and animal shelters.", ()),
+        ("Our company donates to school districts and public libraries every year.", ()),
+        ("Team discounts for local youth sports leagues are part of our perks.", ()),
+        ("Discounted fares for public transit are available to all staff.", ()),
+        ("Registration fees at local recreation centers are covered for full-time staff.", ()),
+        ("Professional development, including courses at community colleges and universities.", ()),
+        ("Giving back: we partnered with city parks departments on tree plantings.", ()),
+        ("Built for giving back: our donation platform helps public libraries and animal shelters "
+         "raise funds.",
+         ("General Gov",)),
+        ("Our mission is giving back: Acme's fundraising platform helps school districts and PTAs "
+         "raise money.",
+         ("K-12 Schools",)),
+        ("Our ERGs volunteer with the families of first responders.", ()),
+        ("Our employee resource group software helps state government and county government "
+         "agencies run ERGs.",
+         ("General Gov",)),
+        ("ERGs at school districts and public universities run on our platform.",
+         ("Higher Education", "K-12 Schools")),
+        ("Employees at school districts and transit agencies use our app to track their benefits.",
+         ("K-12 Schools", "Transit & Parking")),
+        ("Our team includes former teachers, and we sell to school districts and public libraries.",
+         ("General Gov", "K-12 Schools")),
+        ("Employees of police departments and fire departments use our scheduling software every "
+         "shift.",
+         ("Public Safety",)),
+        ("Staff at public libraries use our app for volunteer scheduling.", ("General Gov",)),
+        ("Teammates at transit agencies use it to plan service changes, and our platform powers "
+         "paratransit dispatch.",
+         ("Transit & Parking",)),
+        ("Our recruiting platform is built for campus recruiting at universities and community "
+         "colleges.",
+         ("Higher Education",)),
+        ("Our donation platform is how parents donate to school districts and PTAs.",
+         ("K-12 Schools",)),
+        ("Our volunteer platform is trusted for volunteers at public libraries and animal "
+         "shelters nationwide.",
+         ("General Gov",)),
+        ("Our giving software is the easiest way to run giving campaigns for public libraries and "
+         "animal shelters.",
+         ("General Gov",)),
+        ("Our hiring platform is purpose-built to hire from public universities and community "
+         "colleges for state government agencies.",
+         ("General Gov", "Higher Education")),
+        ("Acme's scheduling software is used by fire departments to give firefighters flexible "
+         "scheduling for every shift.",
+         ("Public Safety",)),
+        ("Our platform's donation module handles book drives for public libraries.",
+         ("General Gov",)),
+        ("With our app, parks and recreation departments collect registration fees at recreation "
+         "centers.",
+         ("Parks & Rec",)),
+        ("Our app is used to collect registration fees for youth sports leagues and summer camps.",
+         ("Parks & Rec",)),
+        ("Our team implements fare systems that support discounted fares for paratransit riders.",
+         ("Transit & Parking",)),
+        ("Front-desk staff use it at recreation centers and community centers to check in members.",
+         ("Parks & Rec",)),
+        ("Caseworkers and staff use it for child welfare and foster care cases.",
+         ("Health & Human Services",)),
+        ("Dispatchers and staff use it at 911 centers and PSAPs across 30 states.",
+         ("Public Safety",)),
+        ("Our platform helps employee resource groups support veterans at state government "
+         "agencies.",
+         ("General Gov",)),
+        ("Our team includes former city managers, police chiefs and transit agency staff.", ()),
+        ("Our team includes former city managers, fire chiefs and EMS directors.", ()),
+        ("Our team includes former teachers, principals and school district administrators.", ()),
+        ("Our team includes former county executives and transit agency leaders.", ()),
+        ("Our office sits near city hall, and we sell to city government and county government "
+         "agencies.",
+         ("General Gov",)),
+        ("Our office is near city hall and the public library.", ()),
+        # the seventh review's: a verb's object alone decides a product line, the moved pass,
+        # ERG and use cuts, own voice for held giving, and its nits
+        ("Our software tracks volunteer hours for parks and recreation departments.",
+         ("Parks & Rec",)),
+        ("Each quarter we hold book drives for public libraries and toy drives for affordable "
+         "housing nonprofits.",
+         ()),
+        ("Built for giving back: our donation platform helps community development nonprofits and "
+         "housing authorities raise funds.",
+         ("Housing & Community Dev",)),
+        # a held-out set written before the seventh review's frames were tuned on it
+        ("Our fare app sells reduced passes for seniors and students on behalf of transit "
+         "agencies.",
+         ("Transit & Parking",)),
+        ("Riders buy discounted passes through the mobile wallet we build for transit authorities.",
+         ("Transit & Parking",)),
+        ("Issue free passes for paratransit riders and their attendants from one back office.",
+         ("Transit & Parking",)),
+        ("We sell commuter pass programs to employers and universities in partnership with "
+         "transit agencies.",
+         ("Transit & Parking", "Higher Education")),
+        ("Our ticketing platform powers student passes for school districts and universities.",
+         ("K-12 Schools", "Higher Education")),
+        ("Our fare engine applies senior and veteran discounts for transit agencies automatically.",
+         ("Transit & Parking",)),
+        ("Student ID and bus pass programs for school districts and pupil transportation "
+         "contractors.",
+         ("K-12 Schools",)),
+        ("Our software lets transit agencies run employee discount and commuter pass programs for "
+         "local employers.",
+         ("Transit & Parking",)),
+        ("Our payments platform lets families pay lunch fees and field trip fees to school "
+         "districts online.",
+         ("K-12 Schools",)),
+        ("Collect camp and league registration fees for parks and recreation departments with one "
+         "checkout.",
+         ("Parks & Rec",)),
+        ("Parks departments use our software to waive registration fees for low-income families.",
+         ("Parks & Rec",)),
+        ("Our platform handles membership fees and day passes at recreation centers and aquatics "
+         "facilities.",
+         ("Parks & Rec",)),
+        ("Our e-payment portal lets each clerk of court set convenience fees for court payments.",
+         ("Courts & Justice",)),
+        ("Courts use our e-filing system to collect filing fees and process fee waivers.",
+         ("Courts & Justice",)),
+        ("Our software helps probation departments collect supervision fees and restitution.",
+         ("Courts & Justice",)),
+        ("Our platform helps school districts organize food drives and coat drives for families "
+         "in need.",
+         ("K-12 Schools",)),
+        ("Food bank and food drive logistics software for human services agencies.",
+         ("Health & Human Services",)),
+        ("Public libraries use our app to run book drives and summer reading challenges.",
+         ("General Gov",)),
+        ("We help animal shelters run donation drives and adoption events from one dashboard.",
+         ("General Gov",)),
+        ("Blood drive scheduling for public health departments and hospitals.",
+         ("Health & Human Services",)),
+        ("Our donation platform lets residents give to public libraries and animal shelters in a "
+         "few taps.",
+         ("General Gov",)),
+        ("Accept donations for city parks and tree-planting programs online.", ("Parks & Rec",)),
+        ("Process donations to public schools and education foundations through one portal.",
+         ("K-12 Schools",)),
+        ("Our giving software helps school districts and PTAs collect donations for field trips.",
+         ("K-12 Schools",)),
+        ("Donors give to child welfare nonprofits and foster care agencies through our "
+         "fundraising tools.",
+         ("Health & Human Services",)),
+        ("Our donor management platform helps public libraries and their foundations run annual "
+         "giving campaigns.",
+         ("General Gov",)),
+        ("Our volunteer management software helps parks departments schedule volunteers for park "
+         "cleanups.",
+         ("Parks & Rec",)),
+        ("Recruit, screen and schedule volunteers for youth sports leagues and school districts.",
+         ("Parks & Rec", "K-12 Schools")),
+        ("Public libraries use our app to track volunteer hours and background checks.",
+         ("General Gov",)),
+        ("Our software verifies volunteers at youth sports leagues against state sex offender "
+         "registries.",
+         ("Parks & Rec",)),
+        ("Help volunteer fire departments recruit and retain firefighters.", ("Public Safety",)),
+        ("Volunteer firefighter departments use our app to track training hours and stipends.",
+         ("Public Safety",)),
+        ("Our recruiting software helps police departments and sheriff's offices hire officers "
+         "faster.",
+         ("Public Safety",)),
+        ("We help school districts recruit and onboard substitute teachers.", ("K-12 Schools",)),
+        ("Campus recruiting software for universities and community colleges.",
+         ("Higher Education",)),
+        ("Our recruiting CRM helps universities and community colleges recruit and enroll "
+         "students.",
+         ("Higher Education",)),
+        ("Hiring software for police departments, fire departments and 911 centers.",
+         ("Public Safety",)),
+        ("Our team builds onboarding tools that help school districts hire and retain teachers.",
+         ("K-12 Schools",)),
+        ("We help parks departments recruit seasonal lifeguards and camp counselors.",
+         ("Parks & Rec",)),
+        ("Acme hosts virtual career fairs for state government agencies and public universities.",
+         ("General Gov", "Higher Education")),
+        ("Run background checks on coaches and volunteers for youth sports leagues.",
+         ("Parks & Rec",)),
+        ("Our screening platform runs fingerprint-based background checks for school districts "
+         "and child care providers.",
+         ("K-12 Schools",)),
+        ("Automate background checks of foster parents against state child abuse registries for "
+         "child welfare agencies.",
+         ("Health & Human Services",)),
+        ("We sell background screening to school districts, transit agencies and county "
+         "governments.",
+         ("K-12 Schools", "Transit & Parking", "General Gov")),
+        ("Disburse foster care stipends and kinship care payments for child welfare agencies.",
+         ("Health & Human Services",)),
+        ("Our platform pays stipends to workforce development trainees on behalf of state "
+         "agencies.",
+         ("Health & Human Services",)),
+        ("Manage stipends for student teachers and mentor teachers in school districts.",
+         ("K-12 Schools",)),
+        ("Our grants platform calculates stipends and reimbursements for AmeriCorps members "
+         "serving public schools.",
+         ("K-12 Schools",)),
+        ("Our platform lets school districts reimburse mileage and stipends for bus drivers and "
+         "coaches.",
+         ("K-12 Schools",)),
+        ("Help caseworkers issue gift cards and stipends to youth in foster care.",
+         ("Health & Human Services",)),
+        ("Our staffing app brings flexible scheduling to fire departments and EMS agencies.",
+         ("Public Safety",)),
+        ("Our scheduling software lets parks and recreation departments book fields and pavilions.",
+         ("Parks & Rec",)),
+        ("Schedule substitute teachers and paraprofessionals for school districts.",
+         ("K-12 Schools",)),
+        ("Automate shift bidding and overtime scheduling for police departments and sheriff's "
+         "offices.",
+         ("Public Safety",)),
+        ("Track paid leave and overtime for transit operators and bus drivers.",
+         ("Transit & Parking",)),
+        ("Our platform tracks PTO, stipends and certifications for volunteer firefighters.",
+         ("Public Safety",)),
+        ("We partner with transit agencies to launch reduced-fare programs for low-income riders.",
+         ("Transit & Parking",)),
+        ("We partner with community colleges to deliver workforce training for state workforce "
+         "development boards.",
+         ("Higher Education", "Health & Human Services")),
+        ("Our implementation team partners with county governments to migrate land records.",
+         ("General Gov",)),
+        ("Our account executives partner with school districts and charter schools to roll out "
+         "our student safety platform.",
+         ("K-12 Schools",)),
+        ("Partner with public health departments to run vaccination clinics on our scheduling "
+         "platform.",
+         ("Health & Human Services",)),
+        ("Set up family discounts and scholarships for youth sports leagues and summer camps.",
+         ("Parks & Rec",)),
+        ("Our platform lets recreation centers offer member discounts at partner businesses.",
+         ("Parks & Rec",)),
+        ("Our benefits administration software serves school districts, counties and municipal "
+         "utilities.",
+         ("K-12 Schools", "Utilities & Energy")),
+        ("We sell commuter benefits programs to transit agencies and the employers they serve.",
+         ("Transit & Parking",)),
+        ("Our pre-tax transit benefit platform is used by transit authorities and regional "
+         "employers.",
+         ("Transit & Parking",)),
+        ("Our wellness app gives firefighters and police officers confidential peer support.",
+         ("Public Safety",)),
+        ("Peer support and employee assistance programs for sheriff's offices and fire "
+         "departments.",
+         ("Public Safety",)),
+        ("Coordinate meal deliveries for SNAP recipients and seniors on behalf of human services "
+         "agencies.",
+         ("Health & Human Services",)),
+        ("We connect food banks and SNAP retailers with state human services agencies.",
+         ("Health & Human Services",)),
+        ("Our software helps housing authorities run landlord incentive programs and track "
+         "security deposits.",
+         ("Housing & Community Dev",)),
+        ("We cover the full cost of a monthly public transit pass.", ()),
+        ("Free passes for public transit and bike share for every employee.", ()),
+        ("Discounted passes for public transit riders are one of our commuter perks.", ()),
+        ("Public transit passes are reimbursed through our commuter benefits program.", ()),
+        ("Employees get a reduced-fare transit card through the regional transit authority's "
+         "employer program.",
+         ()),
+        ("Commuter perks include a parking stipend near the light rail station.", ()),
+        ("Each new hire gets a stipend for a bike or a public transit pass.", ()),
+        ("We reimburse registration fees for your kids' youth sports leagues and summer camps.",
+         ()),
+        ("A $500 annual stipend you can use toward recreation center memberships or youth sports "
+         "fees.",
+         ()),
+        ("Our childcare stipend covers summer camps run by city parks departments.", ()),
+        ("Tuition reimbursement is available for courses at community colleges and public "
+         "universities.",
+         ()),
+        ("Teammates can put their wellness stipend toward classes at the local recreation center.",
+         ()),
+        ("Dependent care FSA dollars can pay for after-school programs at public schools.", ()),
+        ("Every December our office hosts a toy drive for foster care agencies.", ()),
+        ("We host quarterly blood drives with the county public health department.", ()),
+        ("Our people organize a coat drive for public schools every winter.", ()),
+        ("Acme runs a holiday food drive for SNAP families in our hometown.", ()),
+        ("The company organizes book drives for public libraries twice a year.", ()),
+        ("Our ERGs run school supply drives for public schools in Title I neighborhoods.", ()),
+        ("Employees can donate PTO to colleagues and give to public schools through our matching "
+         "program.",
+         ()),
+        ("We match employee gifts to public libraries, animal shelters and food banks.", ()),
+        ("Each team gets a giving budget to support public schools and animal shelters.", ()),
+        ("Our foundation funds scholarships for students at community colleges.", ()),
+        ("Proceeds from our annual 5K go to the public library foundation.", ()),
+        ("Last year our employees packed 20,000 meals for SNAP recipients with local food banks.",
+         ()),
+        ("We give every employee two volunteer days a year to serve at food banks, animal "
+         "shelters and public schools.",
+         ()),
+        ("Our holiday giving campaign raised $20,000 for children in foster care.", ()),
+        ("We hold quarterly volunteer days at public schools, food banks and animal shelters.", ()),
+        ("As part of our pledge 1% commitment, we donate software licenses to public libraries "
+         "and nonprofits.",
+         ()),
+        ("Our employees volunteer with Habitat for Humanity and the local housing authority.", ()),
+        ("We sponsor the Little League team and the public library's summer reading program.", ()),
+        ("Our community impact program partners with public libraries on digital literacy.", ()),
+        ("Our software engineers mentor students at community colleges and public universities.",
+         ()),
+        ("Our platform team volunteers with the parks and recreation department on trail cleanups.",
+         ()),
+        ("Our product managers spend a Saturday each month coaching youth sports at the community "
+         "center.",
+         ()),
+        ("Our data engineers taught a free coding class for teachers at public schools.", ()),
+        ("Our solutions architects serve on the boards of local food banks and public library "
+         "foundations.",
+         ()),
+        ("Our implementation consultants volunteer as tutors in public schools.", ()),
+        ("Our account managers help coach youth sports leagues on weekends.", ()),
+        ("Our customer success team partners with public schools to run a coat drive every winter.",
+         ()),
+        ("Our sales engineers have coached Little League and volunteered at the public library.",
+         ()),
+        ("Our people run a free summer coding camp for kids at the public library.", ()),
+        ("We recruit at universities, community colleges and coding bootcamps across the state.",
+         ()),
+        ("Our talent team attends career fairs at public universities and community colleges.", ()),
+        ("Our recruiters partner with workforce development boards to find great candidates.", ()),
+        ("We partner with community colleges to offer paid internships to their students.", ()),
+        ("Interns from public universities join our engineering team each summer.", ()),
+        ("Background checks for all new hires are run through the state police.", ()),
+        ("Candidates must pass a background check that includes state court and police records.",
+         ()),
+        ("Our hiring team works with veterans' organizations and workforce development agencies.",
+         ()),
+        ("We hire graduates of public universities and community colleges.", ()),
+        ("Our engineering apprenticeship is run with the local community college.", ()),
+        ("Many of our engineers previously worked at transit agencies and police departments.", ()),
+        ("Our recruiting team hosts info sessions at universities and community colleges.", ()),
+        ("Our team includes former police chiefs, fire chiefs and 911 directors.", ()),
+        ("Former city managers and county administrators sit on our advisory board.", ()),
+        ("Our sales leaders include former superintendents and school board members.", ()),
+        ("Health, dental and vision coverage, plus an EAP through a behavioral health provider.",
+         ()),
+        ("Paid leave for jury duty, voting and service as a volunteer firefighter.", ()),
+        ("We offer backup child care through our partnership with local family services providers.",
+         ()),
+        ("Our parental leave policy covers foster care placements and adoptions.", ()),
+        ("Employees get a discount on season passes to state parks and public pools.", ()),
+        ("Generous PTO, including time off to coach youth sports or volunteer at public schools.",
+         ()),
+        ("Team members can take paid time off to serve as poll workers for county election "
+         "officials.",
+         ()),
+        ("Ask about our employee discounts at state parks and campgrounds.", ()),
+        ("Many of us coach youth sports or volunteer at community centers on weekends.", ()),
+        ("Our CEO serves on the board of the regional transit authority.", ()),
+        ("Giving back: Acme volunteers built a playground with the city parks department.", ()),
+        ("We believe in giving back: last year we raised $50,000 for public schools in our city.",
+         ()),
     )
     boilerplate += tuple(text for text, groups in labelled if not groups)
     buyers += tuple((text, g) for text, groups in labelled for g in groups)
@@ -13401,7 +14366,19 @@ def check_a_sales_ad_files_the_role_under_the_buyer_it_names() -> int:
     "Process background checks of candidates against state court records";
     and its new own cuts filed conduent's "Support discounted fares for
     paratransit riders" and sagitec's "We partner with workforce development
-    boards on apprenticeship programs" under their main groups alone."""
+    boards on apprenticeship programs" under their main groups alone.
+
+    THE SEVENTH REVIEW'S RECORDS: the sixth review's voice filed nothing for
+    conduent's "Our mobile ticketing app sells discounted passes for public
+    transit riders", granicus' "Front-desk staff use it at recreation
+    centers", sagitec's "Caseworkers and staff use it for child welfare
+    cases" or i3 verticals' "Our account managers partner with school
+    districts to run mentoring programs on our platform", and still filed
+    sagitec's ERG drives, ecivis' quarterly book and toy drives and conduent's
+    "discounted fares for public transit are available to all staff" under
+    their extras. Only lines that name the record's extra are kept: equifax's
+    "Our ERGs host food drives for SNAP recipients" names its main group
+    alone, so no reading could file it elsewhere."""
     import group_names
     import placements
     schema = json.loads((DATA / "schema.json").read_text())
@@ -13473,7 +14450,41 @@ def check_a_sales_ad_files_the_role_under_the_buyer_it_names() -> int:
         ("i3-verticals", "We partner with school districts to provide tutoring and mentoring for "
                          "students.", True),
         ("i3-verticals", "Professional development, including coaching and courses, for "
-                         "teachers.", True))
+                         "teachers.", True),
+        # the seventh review's, and that review's verifier's
+        ("conduent", "We offer discounted fares for employees through our partnership with the "
+                     "regional transit authority.", False),
+        ("sagitec-solutions", "We partner with workforce development boards to create "
+                              "apprenticeship programs for our own technicians.", False),
+        ("sagitec-solutions", "Our talent team partners with workforce development agencies to "
+                              "hire apprentices into IT support roles.", False),
+        ("ecivis", "Each quarter we hold book drives for public libraries and toy drives for "
+                   "affordable housing nonprofits.", False),
+        ("i3-verticals", "We partner with school districts to run coding camps for our employees' "
+                         "kids.", False),
+        ("conduent", "Our mobile ticketing app sells discounted passes for public transit riders.",
+         True),
+        ("conduent", "Manage reduced-fare subsidies for transit riders on behalf of our agency "
+                     "customers.", True),
+        ("granicus", "Our app makes it easy to collect registration fees for youth sports leagues "
+                     "and camps.", True),
+        ("granicus", "Our platform lets parents pay registration fees for youth sports leagues and "
+                     "summer camps.", True),
+        ("granicus", "Our solutions engineers configure team discounts for youth sports leagues "
+                     "and recreation centers.", True),
+        ("granicus", "Front-desk staff use it at recreation centers and community centers to check "
+                     "in members.", True),
+        ("sagitec-solutions", "Caseworkers and staff use it for child welfare and foster care "
+                              "cases.", True),
+        ("i3-verticals", "Our account managers partner with school districts to run mentoring "
+                         "programs on our platform.", True),
+        ("sagitec-solutions", "Our ERGs host food drives for SNAP recipients and coat drives for "
+                              "foster care families.", False),
+        ("i3-verticals", "Backup care and tutoring for families with children in public schools.",
+         False),
+        ("conduent", "Discounted fares for public transit are available to all staff.", False),
+        ("ecivis", "Built for giving back: our donation platform helps community development "
+                   "nonprofits and housing authorities raise funds.", True))
     for cid, line, files in lines:
         main, extra = (group_names.resolve(s, None, renamed)[0] for s in records[cid])
         also = [{"sector": extra, "category": "Fixture Extra"}]
