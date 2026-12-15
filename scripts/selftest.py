@@ -9430,6 +9430,15 @@ def check_a_company_sits_on_at_most_three_shelves() -> int:
         other = dict(five, id="notasuite")
         if not admin.validate([other]):
             errors += fail("a company not named a suite was let onto five shelves")
+    # and a merge never takes a named suite off the file: the ruling would name
+    # a company that is not there
+    small = dict(base, id="smallco", name="Small Co", sector="General Gov",
+                 category="Finance & ERP")
+    with _sandbox_admin({"companies.json": [five, small], "schema.json": schema,
+                         "placement_suites.json": ruling}):
+        r = admin.act_merge({"keep": "smallco", "drop": "bigsuite"})
+        if not r.get("error") or "placement_suites.json" not in r["error"]:
+            errors += fail(f"a merge took a named suite off the file: {r}")
     # THE LIVE FILE OBEYS IT. A rule the data breaks is a rule that blocks
     # every write until somebody notices, which is exactly what it did.
     live = admin.validate(admin.read_companies())

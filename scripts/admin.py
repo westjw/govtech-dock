@@ -4566,6 +4566,13 @@ def act_merge(body: dict) -> dict:
     drop = next((c for c in companies if c["id"] == drop_id), None)
     if not keep or not drop:
         return {"error": "company not found"}
+    # A NAMED SUITE (placement_suites.json) is the owner's ruling about that id:
+    # merged away, the ruling would name a company not on file and cap nothing.
+    # The ruling is changed first, by a person.
+    if drop_id in (placements.suites(read).get("companies") or []):
+        return {"error": f"{drop['name']} is named in data/{placements.SUITES_FILE} as a "
+                         f"suite that may hold five groups; merge the other way, or change "
+                         f"that ruling first"}
     filled = []
     for k, v in drop.items():
         if k in ("id", "name"):
