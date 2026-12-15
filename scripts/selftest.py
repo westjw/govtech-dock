@@ -2629,7 +2629,7 @@ console.log(JSON.stringify(out));"""
     return errors
 
 
-def check_the_bot_check_guards_the_sign_in_email_once_both_values_are_set() -> int:
+def check_the_bot_check_guards_the_sign_in_email_once_both_values_are_set(o: dict | None = None) -> int:
     """Cloudflare Turnstile on the sign-in email (owner, 2026-12-11: "Upgrade
     Resend (~$20/month) and add Cloudflare Turnstile (free) to sign-in").
 
@@ -2656,27 +2656,41 @@ def check_the_bot_check_guards_the_sign_in_email_once_both_values_are_set() -> i
         day's allowance (SIGNIN_MAILS_PER_DAY) still counts after it;
       - a bad address and another site's POST are refused before Siteverify
         is asked at all.
+
+    Driven with BOARDS_OPEN each way, on a copy of functions/ (final review,
+    2026-12-14): the gate's card is asked for at a door that keeps its
+    sign-in in that position (the board until launch, /claim once the boards
+    are open). Asked at the board with the switch on, the gate let the
+    request through to the page rewrite and the harness died, so flipping the
+    launch switch would have turned this check, and the nightly's Self-test
+    step, red.
     """
     import shutil
-    import subprocess
     import csp as _csp
     errors = 0
-    if not shutil.which("node"):
-        print("  note: node is not installed; the sign-in bot check was not driven")
-        return 0
-    kinds = [k for k, _ in _csp.ROUTES] + ["holding"]
-    manifest = {"routes": [[k, rx] for k, rx in _csp.ROUTES],
-                "policies": {k: _csp.policy([], "'self'", _csp.FORMS.get(k, "'none'")) for k in kinds}}
-    with tempfile.TemporaryDirectory() as tmp:
-        mf = pathlib.Path(tmp) / "meta-csp.json"
-        mf.write_text(json.dumps(manifest))
-        r = subprocess.run(["node", str(ROOT / "scripts" / "turnstile_harness.mjs")],
-                           capture_output=True, text=True, timeout=120,
-                           env={**os.environ, "TS_MANIFEST": str(mf)})
-    try:
-        o = json.loads(r.stdout.strip().splitlines()[-1])
-    except (ValueError, IndexError) as exc:
-        return fail(f"turnstile_harness.mjs printed no JSON ({exc}): {r.stderr[-400:]}")
+    if o is None:
+        if not shutil.which("node"):
+            print("  note: node is not installed; the sign-in bot check was not driven")
+            return 0
+        kinds = [k for k, _ in _csp.ROUTES] + ["holding"]
+        manifest = {"routes": [[k, rx] for k, rx in _csp.ROUTES],
+                    "policies": {k: _csp.policy([], "'self'", _csp.FORMS.get(k, "'none'")) for k in kinds}}
+        with tempfile.TemporaryDirectory() as tmp:
+            mf = pathlib.Path(tmp) / "meta-csp.json"
+            mf.write_text(json.dumps(manifest))
+            for open_ in _BOARDS_BOTH_WAYS:
+                label = f"BOARDS_OPEN {str(open_).lower()}"
+                got = _harness_with("turnstile_harness.mjs", {"TS_MANIFEST": str(mf)}, BOARDS_OPEN=open_)
+                if isinstance(got, str):
+                    errors += fail(f"with {label}: {got}")
+                    continue
+                if got.get("boards_open") is not open_:
+                    errors += fail(f"turnstile_harness ran with {label} but read boards_open="
+                                   f"{got.get('boards_open')}; the copy was not switched")
+                    continue
+                print(f"  driving the sign-in bot check with {label} (the card at {got.get('door')})")
+                errors += check_the_bot_check_guards_the_sign_in_email_once_both_values_are_set(got)
+        return errors
     K = o.get("keys") or {}
     ORIGIN, SCRIPT = "https://challenges.cloudflare.com", "https://challenges.cloudflare.com/turnstile/v0/api.js"
     if (K.get("origin"), K.get("script"), K.get("field"), K.get("action")) != (
