@@ -2983,6 +2983,29 @@ anchoring produces agreement for free. Reordering it would cost the owner
 ruling speed, so it is his call; it is written down here so the next person
 notices rather than trusting the number.
 
+### The regroup's placement pass (owner, 2026-12-15)
+
+He approved new groups (Roads & Traffic; "Clerk, Records & Elections (this
+exact name)"; Libraries; Courts renamed "Courts, Corrections & Justice"),
+the cap "Main group plus 2, and up to 5 for big multi-line suites you name
+(Tyler, Esri, Axon, CentralSquare, Conduent, Granicus)", and "Place every
+company with two blind reads on API credit (~$12, range $9-16)" with
+"Nothing lands until you OK a review sheet, like the buyer answers".
+
+- **The scheme is `data/groups_proposed.json`**, not `schema.json`: codes,
+  names exactly as he saw them, one neutral sentence each, and the old pairs
+  each sub-group draws from (the migration's redirects come from those).
+  `check_groups_proposed_is_well_formed` keeps every live pair accounted for.
+- **`scripts/place_groups.py` is the council rule run at scale**: two reads
+  that never see each other or the current filing, every quote found by code
+  in the company's own words or the placement is void, agreement decided by
+  code. A dry run is the default; `--run` needs `--max-usd` (16 at most,
+  counted across runs into one `--out`) and `--out` outside the repo, since
+  the cache holds other companies' page text. Run a `--limit` trial first.
+- **Nothing it writes lands.** The owner ticks `review.html` (a private
+  artifact) and pastes "Copy my answers" back; the migration applies only
+  that, and only then do the new groups reach `schema.json`.
+
 ## The 2026-09-02 review, and what it found about the guards
 
 A 12-agent adversarial pass over the two days of work before it: 38 confirmed

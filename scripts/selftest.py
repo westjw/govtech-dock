@@ -14997,6 +14997,514 @@ def check_no_model_call_inherits_a_costly_default() -> int:
     return 0
 
 
+def check_groups_proposed_is_well_formed() -> int:
+    """data/groups_proposed.json is the scheme the owner approved on 2026-12-15.
+
+    The placement pass reads it, and the migration will build schema.json and every
+    old link's redirect from its 'from' lists - so a sub-group named twice, a code
+    used twice, or a live 'Sector / Category' nobody draws from (its companies and
+    its links would go nowhere) has to fail here, before anybody pays for a read.
+    The names are the ones the owner saw; the four he named in his answers must be
+    there exactly. And each check below is shown a broken copy, so it is known to bite.
+    """
+    import copy
+    import place_groups as pg
+    errors = 0
+    doc = pg.load_scheme()
+    schema = json.loads((DATA / "schema.json").read_text())
+    ids = {c["id"] for c in json.loads((DATA / "companies.json").read_text())}
+    for why in pg.scheme_problems(doc, schema, ids):
+        errors += fail(f"groups_proposed.json: {why}")
+    first = doc["sectors"][0]["subgroups"][0]
+    proposed = {f"{s['name']} / {g['name']}" for s in doc["sectors"] for g in s["subgroups"]}
+    retired = {r["old"] for r in doc.get("retired") or []}
+    lone = next(f for s in doc["sectors"] for g in s["subgroups"] for f in g["from"]
+                if f not in proposed and f not in retired)
+    broken = {
+        "a code used twice": lambda d: d["sectors"][1]["subgroups"][0].update(code=first["code"]),
+        "a sub-group named twice": lambda d: d["sectors"][0]["subgroups"][1].update(name=first["name"]),
+        "a live pair nobody draws from": lambda d: [g.update({"from": [f for f in g["from"] if f != lone] or ["X / Y"]})
+                                                    for s in d["sectors"] for g in s["subgroups"]],
+        "the owner's 'Clerk, Records & Elections' renamed": lambda d: [
+            s.update(name="Clerk & Records") for s in d["sectors"] if s["name"] == "Clerk, Records & Elections"],
+        "a 'says' of two sentences": lambda d: first.update(says="One. Two."),
+        "a catch-all as a destination": lambda d: first.update(name=pg.CATCH_ALL),
+        "the cap widened": lambda d: d["cap"].update(extras=3),
+    }
+    for what, breaks in broken.items():
+        d = copy.deepcopy(doc)
+        first = d["sectors"][0]["subgroups"][0]
+        breaks(d)
+        if not pg.scheme_problems(d, schema, ids):
+            errors += fail(f"groups_proposed.json's check passed {what}")
+    return errors
+
+
+def _groups_world():
+    """A small world for scripts/place_groups.py: the real proposed scheme, five
+    made-up companies (one of them a suite, by id), and what each blind read says
+    about each. Nothing here is a real company's words."""
+    import place_groups as pg
+    doc = pg.load_scheme()
+    groups = pg.groups_of(doc)
+    seen, pick = set(), []
+    for code, g in groups.items():
+        if g["from"] and g["sector"] not in seen and g["sector"] not in pg.SCHOOL_SECTORS:
+            seen.add(g["sector"])
+            pick.append(code)
+    X, Y, Z, W, V, U = pick[:6]
+    old = next(f for f in groups[X]["from"] if not any(f in groups[c]["from"] for c in (Y, Z, W, V, U)))
+    osec, ocat = old.split(" / ")
+
+    def co(cid, name, lines, **kw):
+        site = f"https://{cid}.example.org/"
+        return dict({"id": cid, "name": name, "website": site, "sector": osec, "category": ocat,
+                     "description": f"Software {name} sells to agencies - exhibited at Some Expo 2026",
+                     "buyer": "agencies of several kinds",
+                     "profile": {"paragraphs": [f"{name} makes software for public agencies."],
+                                 "quote": {"text": lines[0], "url": site},
+                                 "provenance": [{"p": 0, "s": 0, "url": site + "who-we-serve", "quote": ln}
+                                                for ln in lines[1:]]}}, **kw)
+
+    cos = [
+        co("fx-agree", "Docketly <script>alert(1)</script>",
+           ["Case software for public agencies",
+            "Clerks of court use Docketly Courts to run their dockets every day"],
+           also=[{"sector": osec, "category": ocat}, {"sector": "Nowhere", "category": "Gone"}]),
+        co("fx-split", "Splitwise Gov", ["Permits and parks in one place", "Park districts book shelters with it"]),
+        co("tyler-technologies", "A Suite Co", ["One platform for every department",
+                                                "Courts, utilities, schools and police all run on our suite"]),
+        co("fx-plain", "Plainview", ["Fleet and asset software",
+                                     "Public works crews and transit agencies track every asset with it"]),
+        co("fx-schools", "Learnsafe Cloud", ["Cloud security for agencies",
+                                             "Trusted by 400 school districts and universities"]),
+    ]
+    q = {c["id"]: c["profile"]["provenance"][0]["quote"] for c in cos}
+    u = {c["id"]: c["website"] + "who-we-serve" for c in cos}
+
+    def ex(cid, *codes, quote=None):
+        return [{"g": g, "q": quote or q[cid], "u": u[cid]} for g in codes]
+
+    say = {
+        ("A", "fx-agree"): {"main": X, "extra": ex("fx-agree", Y), "schools": None},
+        ("B", "fx-agree"): {"main": X, "extra": ex("fx-agree", Y), "schools": None},
+        ("A", "fx-split"): {"main": Y, "extra": ex("fx-split", W, quote="words that are not on any page of theirs")},
+        ("B", "fx-split"): {"main": Z, "extra": []},
+        ("A", "tyler-technologies"): {"main": X, "extra": ex("tyler-technologies", Y, Z, W, V, U)},
+        ("B", "tyler-technologies"): {"main": X, "extra": ex("tyler-technologies", Y, Z, W, V)},
+        ("A", "fx-plain"): {"main": Z, "extra": ex("fx-plain", Z, Y, W, V)},
+        ("B", "fx-plain"): {"main": Z, "extra": ex("fx-plain", Y, U)},
+        ("A", "fx-schools"): {"main": U, "extra": [], "schools": {"q": q["fx-schools"], "u": u["fx-schools"]}},
+        ("B", "fx-schools"): {"main": U, "extra": [],
+                              "schools": {"q": "Software Learnsafe Cloud sells to agencies", "u": "our description"}},
+    }
+    return types.SimpleNamespace(pg=pg, doc=doc, groups=groups, cos=cos, say=say, old=old,
+                                 X=X, Y=Y, Z=Z, W=W, V=V, U=U, q=q, u=u)
+
+
+@contextlib.contextmanager
+def _groups_fake_model(w, usd=0.01, broken=(), billed_none=True):
+    """llm.ask replaced by w.say: each call bills `usd` (under any call's ceiling, as a
+    real call's bill is); a batch holding a company in
+    `broken` comes back unreadable (billed, like a real garbled answer) or, with
+    billed_none False, comes back with nothing and bills nothing (no key)."""
+    import llm
+    calls = []
+    keep = (llm.ask, llm._calls, llm._spent, w.pg.BATCH)
+
+    def ask(system, user, kind, *, thinking, model=llm.DEFAULT_MODEL, max_tokens=4000, tools=None):
+        rows = json.loads(user)["companies"]
+        read = kind.rsplit("-", 1)[1].upper()
+        calls.append({"kind": kind, "thinking": thinking, "model": model, "user": user, "system": system,
+                      "max_tokens": max_tokens, "names": [r["name"] for r in rows]})
+        ids = [next((c["id"] for c in w.cos if c["name"] == r["name"]), None) for r in rows]
+        if None in ids:
+            return None                 # a company not in this world: answered like no key
+        if any(i in broken for i in ids):
+            if billed_none:
+                llm._calls += 1
+                llm._spent += usd
+            return None
+        llm._calls += 1
+        llm._spent += usd
+        return {"companies": [dict({"k": r["k"], "why": "a fixture's reason"}, **w.say[(read, i)])
+                              for r, i in zip(rows, ids)]}
+    llm.ask = ask
+    try:
+        yield calls
+    finally:
+        llm.ask, llm._calls, llm._spent, w.pg.BATCH = keep
+
+
+def check_group_placer_believes_only_quotes_it_finds() -> int:
+    """A placement stands on the company's own words, found by code, or not at all.
+
+    The owner's rule for an extra group: the company's own words naming that buyer.
+    A model can write a sentence the page never said, stitch two lines together, cut
+    a word in half, or quote OUR note about the company back as if the company said
+    it. Each of those has to fail, and typography (curly quotes, case, spacing) must
+    not fail a quote that is really there.
+    """
+    import place_groups as pg
+    errors = 0
+    srcs = [{"url": "https://a.example.org/", "by": "company",
+             "lines": ["We serve “City Clerks”  and   courts in 40 states.", "Our second line."]},
+            {"url": "https://a.example.org/about", "by": "company", "lines": ["Transit agencies ride on it."]},
+            {"url": "our write-up", "by": "us", "lines": ["It sells to libraries across the state."]}]
+    cases = [
+        ('"we serve "City Clerks" and courts', "https://a.example.org/", True, "typography and case"),
+        ("and courts in 40 state", "https://a.example.org/", False, "half a word"),
+        ("courts in 40 states. Our second line", "https://a.example.org/", False, "two lines stitched"),
+        ("we serve police and courts", "https://a.example.org/", False, "a sentence the page never said"),
+        ("sells to libraries across the state", "our write-up", False, "our own note quoted back"),
+        ("ab", "https://a.example.org/", False, "two letters"),
+        ("x" * 500, "https://a.example.org/", False, "a whole page pasted"),
+    ]
+    for quote, url, ok, what in cases:
+        got = pg.check_quote(quote, url, srcs)
+        if got["ok"] != ok:
+            errors += fail(f"place_groups' quote check got {what} wrong: {got}")
+    moved = pg.check_quote("Transit agencies ride on it", "https://a.example.org/", srcs)
+    if not moved["ok"] or moved["u"] != "https://a.example.org/about" \
+            or moved.get("u_given") != "https://a.example.org/":
+        errors += fail(f"a real quote under the wrong url was not credited to the page it is on: {moved}")
+    if "only in our own notes" not in pg.check_quote("sells to libraries across the state",
+                                                     "our write-up", srcs)["fail"]:
+        errors += fail("a quote of our own note does not say so when it fails")
+    # THE TEXT A READ IS GIVEN: stored words only, the conference tail cut, short
+    # page chrome dropped, a page's repeated line kept once, no fragment of a cut
+    with tempfile.TemporaryDirectory() as td:
+        (pathlib.Path(td) / "fx.json").write_text(json.dumps({"about": [
+            {"url": "https://fx.example.org/", "text": "Home\nAbout us\nWe build radios for fire departments.\n" + "y " * 900},
+            {"url": "https://fx.example.org/about", "text": "We build radios for fire departments.\nLibraries lend our hotspots to patrons."}]}))
+        pages = pg.site_pages("fx", pathlib.Path(td))
+        if pg.site_pages("nobody", pathlib.Path(td)) != [] or pg.site_pages("fx", None) != []:
+            errors += fail("place_groups reads site pages that are not there")
+    flat = [ln for p_ in pages for ln in p_["lines"]]
+    if "Home" in flat or flat.count("We build radios for fire departments.") != 1 \
+            or "Libraries lend our hotspots to patrons." not in flat:
+        errors += fail(f"the stored pages are not read as sentences, each once: {flat[:6]}")
+    c = {"id": "fx", "name": "Fx", "description": "Radios for agencies - exhibited at Some Expo 2026"}
+    ev = pg.evidence(c, None, pages, budget=500)
+    sent = sum(len(ln) for s in ev for ln in s["lines"])
+    if sent > 500 or any("exhibited" in ln for s in ev for ln in s["lines"]):
+        errors += fail(f"a company's text broke its budget ({sent}) or kept the conference tail")
+    if any(len(ln) < pg.CUT_MIN and ln not in flat + ["Radios for agencies"] for s in ev for ln in s["lines"]):
+        errors += fail(f"a cut left a fragment too short to be evidence: {ev}")
+    words = " ".join(["Radios for fire departments and courts."] * 40)
+    full = dict(c, description=words, buyer=words, profile={
+        "paragraphs": [words], "quote": {"text": words, "url": "https://fx.example.org/"},
+        "provenance": [{"url": "https://fx.example.org/b", "quote": words}]})
+    for pg_ in (pages, []):
+        sent = sum(len(ln) for s in pg.evidence(full, {"does": words, "gov_line": [words]}, pg_, budget=800)
+                   for ln in s["lines"])
+        if not 600 < sent <= 800:
+            errors += fail(f"a company with plenty to say was sent {sent} characters on a budget of 800")
+    return errors
+
+
+def check_group_placer_agrees_only_where_both_reads_do() -> int:
+    """Two blind reads, compared by code: what both say lands, the rest is the owner's.
+
+    The cap is the owner's (main plus 2; up to 4 extras for the six suites he named),
+    applied to the reader's own order. An extra repeating the main group is no extra.
+    Each extra already on file is confirmed only when BOTH reads, on their own, put
+    the company in a sub-group drawing from that old one.
+    """
+    errors = 0
+    w = _groups_world()
+    pg = w.pg
+    cap, suite_cap, _ = pg.cap_of(w.doc)
+    src = {c["id"]: pg.evidence(c, None, []) for c in w.cos}
+    reads = {(r, i): pg.check_read(dict(w.say[(r, i)], why="x"), src[i], i == "tyler-technologies",
+                                   w.groups, cap, suite_cap) for r, i in w.say}
+    suite_a = reads[("A", "tyler-technologies")]
+    if [x["g"] for x in suite_a["extras"]] != [w.Y, w.Z, w.W, w.V] or not any("cap" in f for f in suite_a["flags"]):
+        errors += fail(f"a suite's fifth extra was kept or not flagged: {suite_a}")
+    plain_a = reads[("A", "fx-plain")]
+    if [x["g"] for x in plain_a["extras"]] != [w.Y, w.W] or not any("cap" in f for f in plain_a["flags"]) \
+            or not any("repeated the main" in f for f in plain_a["flags"]):
+        errors += fail(f"a company that is not a suite kept more than {cap} extras, or its main as one: {plain_a}")
+    v = {i: pg.agree(reads.get(("A", i)), reads.get(("B", i))) for i in {i for _, i in w.say}}
+    want = {"fx-agree": ("agree", [w.Y], False), "fx-split": ("disagree", [], True),
+            "tyler-technologies": ("agree", [w.Y, w.Z, w.W, w.V], False),
+            "fx-plain": ("agree", [w.Y], False), "fx-schools": ("agree", [], True)}
+    for i, (status, extras, pick) in want.items():
+        got = (v[i]["status"], [x["g"] for x in v[i]["extras"]], v[i]["needs_pick"])
+        if got != (status, extras, pick):
+            errors += fail(f"{i}: the reads compared as {got}, not {(status, extras, pick)}")
+    if [(x["g"], x["read"]) for x in v["fx-plain"]["one_read"]] != [(w.W, "A"), (w.U, "B")]:
+        errors += fail(f"an extra only one read found was not set apart: {v['fx-plain']['one_read']}")
+    if v["fx-schools"]["schools"] != "one" or [f["fail"] for f in v["fx-schools"]["failed"]] != \
+            ["only in our own notes, not the company's words"]:
+        errors += fail(f"a schools label quoted from our note counted: {v['fx-schools']}")
+    if [f["read"] for f in v["fx-split"]["failed"]] != ["A"]:
+        errors += fail(f"a quote that is not on the page was not flagged: {v['fx-split']['failed']}")
+    if pg.agree(reads[("A", "fx-agree")], None)["status"] != "missing":
+        errors += fail("a company one read never answered for counts as agreed")
+    t = pg.old_targets(w.groups, w.doc)
+    if w.X not in t.get(w.old, set()):
+        errors += fail(f"the old pair {w.old} does not lead to {w.X}, which draws from it")
+    also = pg.confirm_also(w.cos[0], reads[("A", "fx-agree")], reads[("B", "fx-agree")], t)
+    if [e["status"] for e in also] != ["confirmed", "not confirmed"]:
+        errors += fail(f"the extras on file were not confirmed only where both reads agree: {also}")
+    one = pg.confirm_also(w.cos[0], reads[("A", "fx-agree")], reads[("B", "fx-split")], t)
+    if one[0]["status"] != "one read":
+        errors += fail(f"an extra on file only one read confirmed was called {one[0]['status']}")
+    return errors
+
+
+def check_group_placer_spends_only_what_it_may() -> int:
+    """The placement pass costs real money; every way it could overspend is shut.
+
+    The owner approved "~$12, range $9-16". So: a dry run is the default and asks
+    nothing; --run needs --max-usd and refuses one over 16; a run stops before the
+    call that could cross its cap, counting what earlier runs into the same --out
+    spent; every answered batch is cached, so a re-run pays only for what is missing;
+    an unreadable answer is asked once more, then reported and left uncached; an
+    empty, unbilled answer (no key) stops the pass at once; nothing lands in data/.
+    Every call states thinking off and the house model, and no read is shown the
+    company's current filing or the other read's answer.
+    """
+    import llm
+    errors = 0
+    w = _groups_world()
+    pg = w.pg
+    scope = {}
+
+    def run(out, **kw):
+        said = []
+        rc = pg.run_pass(w.cos, scope, w.doc, out=out, say=said.append, **kw)
+        return rc, "\n".join(said)
+
+    stamp = {f.name: f.stat().st_mtime_ns for f in DATA.iterdir() if f.is_file()}
+    with tempfile.TemporaryDirectory() as td:
+        out = pathlib.Path(td) / "out"
+        with _groups_fake_model(w) as calls:
+            inside = ROOT / "out" / f"groups-selftest-{os.getpid()}"     # /out is ignored by git
+            made_out = not inside.parent.exists()
+            try:
+                for argv in (["--run", "--max-usd", "17", "--out", str(out)],
+                             ["--run", "--out", str(out)],
+                             ["--run", "--max-usd", "5", "--out", str(inside)],
+                             ["--run", "--max-usd", "nan", "--out", str(out)]):
+                    try:
+                        with contextlib.redirect_stderr(io.StringIO()), \
+                                contextlib.redirect_stdout(io.StringIO()):
+                            pg.main(argv)
+                        errors += fail(f"place_groups ran with {argv}")
+                    except SystemExit:
+                        pass
+            finally:
+                shutil.rmtree(inside.parent if made_out else inside, ignore_errors=True)
+                shutil.rmtree(out, ignore_errors=True)
+            if calls:
+                errors += fail(f"a refused --run still asked the model ({len(calls)} calls)")
+                calls.clear()
+            rc, said = run(out, mode="dry")
+            if calls or out.exists() or "calls       2 " not in said:
+                errors += fail(f"a dry run asked the model, wrote a file or miscounted: {len(calls)} calls\n{said}")
+            base = llm.spent()[1]
+            pg.BATCH = 1
+            plan = pg.plan(w.cos, scope, w.doc)
+            top = max(pg.ceiling(plan["system"], b["user"], b["max_tokens"]) for b in plan["batches"])
+            cap = 3 * 0.01 + top
+            rc, said = run(out, mode="run", max_usd=cap)
+            if len(calls) != 4 or rc == 0 or "STOPPED" not in said or llm.spent()[1] - base > cap + 1e-9:
+                errors += fail(f"a run with ${cap:.3f} to spend made {len(calls)} calls (want 4, then a stop)"
+                               f" or crossed its cap: {said}")
+            if abs(pg.ledger_total(out) - 0.04) > 1e-9:
+                errors += fail(f"the ledger under --out did not keep what was spent: {pg.ledger_total(out)}")
+            rc, said = run(out, mode="run", max_usd=cap)
+            if len(calls) != 4:
+                errors += fail(f"a second run into the same --out forgot what the first spent "
+                               f"({len(calls) - 4} more calls)")
+            rc, said = run(out, mode="run", max_usd=5)
+            if len(calls) != 10 or rc != 0:
+                errors += fail(f"a re-run asked again for batches it had cached ({len(calls)} calls; want 10)")
+            rc, said = run(out, mode="run", max_usd=5)
+            if len(calls) != 10:
+                errors += fail(f"a third run of a finished pass paid again ({len(calls)} calls)")
+            if any(c["thinking"] is not False or c["model"] != llm.DEFAULT_MODEL
+                   or c["kind"] not in ("groups-a", "groups-b") for c in calls):
+                errors += fail(f"a read was not asked as stated (thinking off, {llm.DEFAULT_MODEL}): "
+                               f"{[(c['kind'], c['thinking'], c['model']) for c in calls][:3]}")
+            filed = f"{w.cos[0]['sector']} / {w.cos[0]['category']}"
+            if any(filed in c["user"] or "exhibited at" in c["user"] or "a fixture's reason" in c["user"]
+                   for c in calls):
+                errors += fail("a read was shown the company's current filing, its conference tail, "
+                               "or another read's words")
+            order = {r: [c["names"][0] for c in calls if c["kind"] == f"groups-{r.lower()}"] for r in "AB"}
+            if sorted(order["A"]) != sorted(order["B"]) or order["A"] == order["B"]:
+                errors += fail(f"the two reads did not read the same companies in different orders: {order}")
+            res = json.loads((out / "results.json").read_text())
+            if res["summary"].get("main_agree") != 4 or res["summary"].get("main_disagree") != 1:
+                errors += fail(f"the pass's results do not add up: {res['summary']}")
+        with tempfile.TemporaryDirectory() as td2, _groups_fake_model(w, broken={"fx-split"}) as calls:
+            out2 = pathlib.Path(td2)
+            pg.BATCH = 1
+            rc, said = run(out2, mode="run", max_usd=5)
+            res = json.loads((out2 / "results.json").read_text())
+            bad = [f for f in res["failed_batches"] if f["ids"] == ["fx-split"]]
+            if len(calls) != 12 or len(bad) != 2 or rc == 0:
+                errors += fail(f"an unreadable batch was not asked exactly twice, then reported "
+                               f"({len(calls)} calls, {res['failed_batches']})")
+            run(out2, mode="run", max_usd=5)
+            if len(calls) != 16:
+                errors += fail(f"a re-run did not ask again for the batches that failed ({len(calls)} calls)")
+        with tempfile.TemporaryDirectory() as td3, \
+                _groups_fake_model(w, broken={c["id"] for c in w.cos}, billed_none=False) as calls:
+            rc, said = run(pathlib.Path(td3), mode="run", max_usd=5)
+            if len(calls) != 1 or "nothing was billed" not in said:
+                errors += fail(f"an empty, unbilled answer (no key) did not stop the pass: {len(calls)} calls")
+    after = {f.name: f.stat().st_mtime_ns for f in DATA.iterdir() if f.is_file()}
+    if after != stamp:
+        errors += fail("the placement pass wrote into data/: "
+                       + ", ".join(sorted(k for k in set(after) | set(stamp) if after.get(k) != stamp.get(k))))
+    return errors
+
+
+_GROUPS_SHEET_HARNESS = r"""
+const fs = require('fs');
+const {code, inputs, others, overs, meta} = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const els = inputs.map((a) => ({tagName: 'INPUT', type: a.type, value: a.value || 'on', checked: 'checked' in a,
+  dataset: {a: a['data-a'], k: a['data-k'], d: a['data-d']}}));
+const span = (k, key) => ({dataset: {[key]: k}, hidden: true, querySelector: () => null, appendChild() {}});
+const otherEls = others.map((k) => span(k, 'other')), overEls = overs.map((k) => span(k, 'over'));
+const byId = {meta: {textContent: JSON.stringify(meta)}, out: {value: ''}, tally: {textContent: ''},
+  opts: {innerHTML: ''}};
+let onchange = null;
+globalThis.document = {
+  getElementById: (id) => byId[id] || null,
+  querySelectorAll: (sel) => {
+    if (sel === 'input[data-a]') return els;
+    const m = sel.match(/^input\[data-a="(\w+)"\]$/);
+    if (m) return els.filter((e) => e.dataset.a === m[1]);
+    return sel === '[data-other]' ? otherEls : sel === '[data-over]' ? overEls : [];
+  },
+  addEventListener: (t, fn) => { if (t === 'change') onchange = fn; },
+  createElement: (t) => ({tagName: t.toUpperCase(), dataset: {}, setAttribute() {}, value: ''}),
+};
+(0, eval)(code);
+const read = () => JSON.parse(byId.out.value);
+const fire = (el) => onchange({target: el});
+const res = {initial: read(), compact: !/\s/.test(byId.out.value)};
+const ex = els.find((e) => e.dataset.a === 'extra' && e.checked);
+ex.checked = false; fire(ex); res.untick = read(); res.untick_k = ex.dataset.k;
+ex.checked = true; fire(ex); res.back = read();
+const r = els.find((e) => e.dataset.a === 'pick' && !['hold', 'other'].includes(e.value));
+r.checked = true; fire(r); res.pick = read(); res.pick_k = r.dataset.k; res.pick_v = r.value;
+const box = (k) => ({checked: true, dataset: {k}});
+res.over = groupsSheet.overCap(meta, [box('fx-plain|A'), box('fx-plain|B'), box('fx-plain|C')]);
+res.suite = groupsSheet.overCap(meta, ['A', 'B', 'C', 'D'].map((g) => box('tyler-technologies|' + g)));
+res.tally = byId.tally.textContent;
+console.log(JSON.stringify(res));
+"""
+
+
+def check_group_placer_review_sheet() -> int:
+    """The owner decides on this page, so it must show him everything and change nothing on its own.
+
+    Its rules as a private claude.ai artifact: no doctype, html, head or body of its
+    own and a <title> first; CSS and JS inline, nothing fetched but the Google Fonts
+    stylesheet; localStorage only inside try; colours as tokens with a dark scheme
+    both automatic and forced. Its content: the counts first; what needs his pick
+    before what is agreed; every quote with its url as text; a company's name shown
+    as text, never run as markup. And its JS, run in node against the page's own
+    controls: the answers it copies are only what he changed from the defaults.
+    """
+    import html.parser
+    errors = 0
+    w = _groups_world()
+    pg = w.pg
+    with tempfile.TemporaryDirectory() as td, _groups_fake_model(w):
+        out = pathlib.Path(td)
+        pg.run_pass(w.cos, {}, w.doc, out=out, mode="run", max_usd=5, say=lambda s: None)
+        (out / "review.html").unlink()
+        rc = pg.run_pass(w.cos, {}, w.doc, out=out, mode="sheet", say=lambda s: None)
+        page = (out / "review.html").read_text() if (out / "review.html").exists() else ""
+        res = json.loads((out / "results.json").read_text())
+    if rc != 0 or not page:
+        return fail("--sheet-only did not rebuild the review sheet from the cached reads")
+    if not page.startswith("<title>"):
+        errors += fail("the review sheet does not open with its <title>")
+    if re.search(r"<\s*(!doctype|html|head|body)\b", page, re.I):
+        errors += fail("the review sheet carries a doctype, html, head or body of its own")
+    hosts = {up.urlsplit(u).hostname for u in re.findall(r"""(?:src|href)\s*=\s*["'](https?://[^"']+)""", page)}
+    if hosts - {"fonts.googleapis.com", "fonts.gstatic.com"} or re.search(r"\bfetch\(|XMLHttpRequest|@import", page):
+        errors += fail(f"the review sheet fetches from somewhere other than Google Fonts: {hosts}")
+    if any("try {" not in ln for ln in page.splitlines() if "localStorage" in ln):
+        errors += fail("the review sheet touches localStorage outside a try")
+    for want in (':root{--bg:', '@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:',
+                 ':root[data-theme="dark"]{--bg:', "background:var(--bg)"):
+        if want not in page:
+            errors += fail(f"the review sheet's colours are not tokens with both dark schemes: no {want!r}")
+    if "<script>alert(1)" in page or "Docketly &lt;script&gt;alert(1)&lt;/script&gt;" not in page:
+        errors += fail("a company's name reached the review sheet as markup, not text")
+    marks = [page.find(m) for m in ('class="nums"', 'id="pick"', 'id="one"', 'id="agreed"', 'id="also"',
+                                    'id="schools"', 'id="answers"')]
+    if -1 in marks or marks != sorted(marks):
+        errors += fail(f"the review sheet's sections are missing or out of order: {marks}")
+    shown = []
+    for r in res["companies"]:
+        v = r["v"]
+        shown += [(x[k]["q"], x[k]["u"]) for x in v["extras"] for k in ("a", "b")]
+        shown += [(x["x"]["q"], x["x"]["u"]) for x in v["one_read"]]
+        shown += [(f["q"], f["u"]) for f in v["failed"]]
+        shown += [(s["q"], s["u"]) for s in v["schools_quotes"].values()]
+    missing = [(q, u_) for q, u_ in shown if html.escape(q) not in page or html.escape(u_) not in page]
+    if missing or not shown:
+        errors += fail(f"quotes or their urls are not on the review sheet as text: {missing[:3]}")
+
+    if not shutil.which("node"):
+        note("node is not installed; the review sheet's answers box was not driven")
+        return errors
+
+    class Inputs(html.parser.HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.inputs, self.others, self.overs = [], [], []
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if tag == "input" and "data-a" in a:
+                self.inputs.append(a)
+            if "data-other" in a:
+                self.others.append(a["data-other"])
+            if "data-over" in a:
+                self.overs.append(a["data-over"])
+    p = Inputs()
+    p.feed(page)
+    code = re.findall(r"<script>(.*?)</script>", page, re.S)
+    meta = re.search(r'<script type="application/json" id="meta">(.*?)</script>', page, re.S)
+    if len(code) != 1 or not meta:
+        return errors + fail("the review sheet does not carry one script and its meta block")
+    with tempfile.TemporaryDirectory() as td:
+        (pathlib.Path(td) / "h.js").write_text(_GROUPS_SHEET_HARNESS)
+        (pathlib.Path(td) / "in.json").write_text(json.dumps(
+            {"code": code[0], "inputs": p.inputs, "others": p.others, "overs": p.overs,
+             "meta": json.loads(meta.group(1))}))
+        r = subprocess.run(["node", str(pathlib.Path(td) / "h.js"), str(pathlib.Path(td) / "in.json")],
+                           capture_output=True, text=True, timeout=60)
+    try:
+        got = json.loads(r.stdout.strip().splitlines()[-1])
+    except Exception as exc:                                    # noqa: BLE001
+        return errors + fail(f"the review sheet's script did not run in node ({exc}): {r.stderr[:300]}")
+    if got["initial"].get("changes") != 0 or set(got["initial"]) != {"sheet", "run", "scheme", "changes"}:
+        errors += fail(f"untouched, the answers box says something changed: {got['initial']}")
+    if got["untick"].get("extra_off") != [got["untick_k"]] or got["untick"].get("changes") != 1:
+        errors += fail(f"unticking an agreed extra is not the one answer copied: {got['untick']}")
+    if got["back"].get("changes") != 0:
+        errors += fail(f"ticking it back did not return the answers to none: {got['back']}")
+    if got["pick"].get("pick") != {got["pick_k"]: got["pick_v"]}:
+        errors += fail(f"a pick where the reads split is not in the answers: {got['pick']}")
+    if not got["compact"]:
+        errors += fail("the copied answers are not compact JSON")
+    if got["over"] != ["fx-plain"] or got["suite"] != []:
+        errors += fail(f"the sheet's cap warning is wrong (plain {got['over']}, suite {got['suite']})")
+    return errors
+
+
 def check_news_extractor_refuses_undated() -> int:
     """A news item is a headline the site printed and a date the site stated.
 
@@ -101428,6 +101936,11 @@ def main() -> int:
     errors += check_deploy_doc_claims_are_dated()
     errors += check_conference_counts_reach_both_events()
     errors += check_no_model_call_inherits_a_costly_default()
+    errors += check_groups_proposed_is_well_formed()
+    errors += check_group_placer_believes_only_quotes_it_finds()
+    errors += check_group_placer_agrees_only_where_both_reads_do()
+    errors += check_group_placer_spends_only_what_it_may()
+    errors += check_group_placer_review_sheet()
     errors += check_news_extractor_refuses_undated()
     errors += check_a_web_competitor_needs_a_source_somebody_fetched()
     errors += check_the_watch_sweep_works_without_the_bodies()
