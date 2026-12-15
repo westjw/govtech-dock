@@ -33183,10 +33183,12 @@ def check_the_crawl_keeps_the_digest_of_the_ad_a_buyer_read_reads() -> int:
     """THE CRAWL KEEPS WHICH AD A ROLE HAD (ad_sha), so a read of an older ad is never applied.
 
     On an OFFLINE crawl under the placement checks' own groups: a row of a company with an
-    extra in another group, whose feed gave its ad, carries `ad_sha`, the digest of the SAME
-    cut of the ad the review's buyer read sends (review_roles.buyer_ad_sha: the first
+    extra group, whose feed gave its ad, carries `ad_sha`, the digest of the SAME cut of
+    the ad the review's buyer read sends (review_roles.buyer_ad_sha: the first
     BUYER_AD_CAP characters, which review_roles.fetch_ads keeps of the feed's ad); a row
-    with no ad, and every row of a company with no extra elsewhere, carries none. A read in
+    with no ad, and every row of a company with no extra, carries none (the rows
+    buyers_in_ad may be kept on, so a sector moved at the desk changes nothing a redraw
+    cannot draw). A read in
     data/buyer_reads.json of that digest files the role, on the redraw as on the crawl; a
     read of another digest does not; and ad_sha never reaches the public copy
     (build_site.DROP_POSTING)."""
@@ -33207,8 +33209,8 @@ def check_the_crawl_keeps_the_digest_of_the_ad_a_buyer_read_reads() -> int:
                  ats={"type": "greenhouse", "ref": "selftestshamulti"},
                  hiring={"status": "Unknown", "roles": [], "checked": None})
     same = dict(multi, id="selftest-shasame", name="Selftest Sha Same", website="https://ss.example.invalid",
-                also=[{"sector": "Fixture Safety", "category": "Rescue"}],
                 ats={"type": "greenhouse", "ref": "selftestshasame"})
+    same.pop("also")
     long_ad = ("Our platform serves patrol agencies. " * 600)[:20000]
     ads = {"selftestshamulti": [
         {"title": "Account Executive", "location": "Austin, TX",
@@ -33246,8 +33248,8 @@ def check_the_crawl_keeps_the_digest_of_the_ad_a_buyer_read_reads() -> int:
                 "selftest-shamulti::Solutions Consultant": None, "selftest-shasame::Account Executive": None}
         if shas != want or want[se] == rr.ad_digest(long_ad):
             errors += fail(f"the crawl kept ad digests {shas}: the digest of the buyer read's cut of the ad on a "
-                           f"row of a company with an extra in another group, none on a row with no ad or at a "
-                           f"company with no extra elsewhere: {want}")
+                           f"row of a company with an extra group, none on a row with no ad or at a company "
+                           f"with no extra: {want}")
         if {k: rr.buyer_ad_sha(v) for k, v in got.items()} != {ae: shas[ae], se: shas[se]}:
             errors += fail(f"the review's buyer read would read ads whose digests are "
                            f"{ {k: rr.buyer_ad_sha(v) for k, v in got.items()} }, not the crawl's {shas}: the "
@@ -33261,6 +33263,14 @@ def check_the_crawl_keeps_the_digest_of_the_ad_a_buyer_read_reads() -> int:
                  "named": [{"group": "Fixture Campus", "quote": "an older ad"}]}}))
         rc, text = _redraw_quietly(["--write"])
         redrawn = json.loads((tmp / "board.json").read_text())
+        # its extras taken off at the desk: a crawl would keep no digest on its rows, so the redraw drops it
+        (tmp / "companies.json").write_text(json.dumps([{k: v for k, v in multi.items() if k != "also"}, same]))
+        rc2, text2 = _redraw_quietly(["--write"])
+        bare = json.loads((tmp / "board.json").read_text())
+    if rc2 != 0 or any(placements.AD_SHA in p for p in bare["postings"]):
+        errors += fail(f"a redraw (rc {rc2}) after a company's extras were taken off keeps ad_sha on "
+                       f"{[p['opening_id'] for p in bare['postings'] if placements.AD_SHA in p]}: a crawl keeps it only "
+                       f"where the company has an extra, and a redraw draws what a crawl would\n{text2[-300:]}")
     after = {p["opening_id"]: sorted(a["sector"] for a in p.get("also") or []) for p in redrawn["postings"]}
     if before.get(ae) != ["Fixture Campus", "Fixture Safety"] or rc != 0 \
             or after.get(ae) != ["Fixture Safety"] or not (after.get(se) == before.get(se) == ["Fixture Safety"]):

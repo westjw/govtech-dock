@@ -478,6 +478,12 @@ def redraw() -> dict:
             p["company"] = c["name"]
             p["sector"], p["category"] = c["sector"], c["category"]
             p["also"] = c.get("also") or None
+            # THE AD DIGEST IS KEPT WHERE A CRAWL KEEPS IT, on the rows of a company
+            # with an extra (build_board.main): a row that passed to a company with
+            # none (a board's heir, an extra taken off) drops it, as the crawl would
+            # draw it (2026-12-15, the model's buyer read)
+            if not p["also"]:
+                p.pop(bb.placements.AD_SHA, None)
             # filed by the role rule now, as board_payload will, so a row whose
             # groups did not change is not counted as re-stamped
             bb.file_roles([p])

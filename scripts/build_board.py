@@ -3843,11 +3843,14 @@ def main() -> int:
                 named = placements.buyers_named(f"{title}\n{jd}", buyer_patterns())
                 if named:
                     postings[-1][placements.AD_NAMES] = named
-                # AND WHICH AD IT WAS, where an extra sits in another group (the
-                # extras the rule decides): the digest of the same cut of the ad the
-                # role review sends its buyer read (review_roles.buyer_ad_sha), so a
-                # read of an older ad is never applied to this one (placements.read_of)
-                if jd.strip() and placements.cross_groups(c):
+                # AND WHICH AD IT WAS: the digest of the same cut of the ad the role
+                # review sends its buyer read (review_roles.buyer_ad_sha), so a read of
+                # an older ad is never applied to this one (placements.read_of). On the
+                # rows buyers_in_ad may be kept on (the company has an extra), not only
+                # where an extra sits in another group: a sector moved at the desk
+                # changes which extras are in another group, and a redraw, which has
+                # no ad, must keep exactly the rows a crawl would draw
+                if jd.strip():
                     import review_roles                    # noqa: E402 - it imports this module
                     sha = review_roles.buyer_ad_sha(jd)
                     if sha:

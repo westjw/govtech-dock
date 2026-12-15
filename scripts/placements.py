@@ -75,7 +75,7 @@ SUITES_FILE = "placement_suites.json"
 # named, kept only where the company has an extra group for it to matter.
 AD_NAMES = "buyers_in_ad"
 # ... and the digest of the ad the crawl read (review_roles.buyer_ad_sha), on rows
-# of companies with an extra in another group: a model's read of the role applies
+# of companies with an extra group, as buyers_in_ad: a model's read of the role applies
 # only while its ad is the one the read was made from (ad_names). Dropped from the
 # public copy (build_site.DROP_POSTING), like buyers_in_ad.
 AD_SHA = "ad_sha"
