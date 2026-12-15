@@ -121,7 +121,7 @@ SUITE_SCALE = 2                 # the six suites' budget, in budgets: they sell 
 PAGE_SHARE = 0.25               # of the budget kept for the company's own pages, when it has any
 QUOTE_SHARE = 0.4               # of the budget the quotes from its own pages may take, before the pages...
 QUOTE_SHARE_ALONE = 0.5         # ...and when it has no stored pages to share the room with
-QUOTE_PER_URL = 400             # characters of those quotes one page may take
+QUOTE_PER_URL = 400             # characters of those quotes one page may take, a BUDGET's worth (a suite: 800)
 PAGES_MAX = 4                   # pages a company
 SEED = "groups-2026-12-15"
 MAX_USD = 16.0                  # the top of the owner's approved range ($9-16)
@@ -454,7 +454,7 @@ def evidence(c: dict, scope: dict | None, pages: list[dict], budget: int = BUDGE
         ours_add("our scope note", [_one_line(scope.get("does")), f"Government lines: {line}" if line else ""], 300)
     ours_add("our write-up", [_one_line(" ".join(prof.get("paragraphs") or []))], 400 if pages else 1000)
     for url, qs in quotes.items():
-        q_room -= add(url, "company", qs, min(QUOTE_PER_URL, q_room))
+        q_room -= add(url, "company", qs, min(QUOTE_PER_URL * max(1, budget // BUDGET), q_room))
     sent = {ln for s in out for ln in s["lines"]}
     share = left
     for i, pg in enumerate(pages):
