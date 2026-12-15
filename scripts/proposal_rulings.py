@@ -302,6 +302,7 @@ def _accept_claim(p: dict, by: str, why: str, force: bool) -> dict:
     """
     import notes as _notes
     import promote_profiles as _pp
+    import sync_claims as _sc
 
     edit = p.get("edit") if isinstance(p.get("edit"), dict) else {}
     kind = edit.get("kind")
@@ -314,6 +315,17 @@ def _accept_claim(p: dict, by: str, why: str, force: bool) -> dict:
         # company's own words and nothing can say whose they were.
         return {"error": "no claimant domain survived intake, so nothing here "
                          "can be attributed to the company. Refuse it."}
+    if kind in ("category", "competitors", "contact"):
+        pass        # refused below whatever they wrote, so their words are not read
+    elif edit.get("held"):
+        # THEIR WORDS ARE IN KV, NOT IN THE ROW (owner, 2026-11-25: "Private
+        # until reviewed"; sync_claims.public_edit writes a stub). Read back
+        # into a COPY, so the row the store saves after this ruling still
+        # holds none of them: what this ruling lands is public from now on,
+        # as a page is; what it refuses never was.
+        edit, unread = _sc.held_edit(edit)
+        if unread:
+            return {"error": f"nothing was landed: {unread}"}
 
     if kind == "category":
         return {"error": "a category is a REQUEST, not an edit - claim.js says "
@@ -396,6 +408,15 @@ def _accept_claim(p: dict, by: str, why: str, force: bool) -> dict:
 
     if kind == "contact":
         text = (edit.get("note") or "").strip()
+        if "note" in (edit.get("private") or []):
+            # KEPT IN KV, NOT IN THE REPO (sync_claims.public_edit): a message
+            # to a person is not copied into a public company record by a
+            # click. Read it, act on it by hand, then close the row.
+            return {"error": "their note is kept private, off the public repo: "
+                             "read it on this row or with python3 "
+                             "scripts/private_notes.py, act on it by hand, "
+                             "then close this row with Reject, saying what "
+                             "you did"}
         if not text:
             return {"error": "nothing was written"}
         try:

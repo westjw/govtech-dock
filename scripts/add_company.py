@@ -24,6 +24,18 @@ worse than not being added.
 --write appends to data/companies.json after the checks pass. Without it, the
 proposal is printed for review, which is what the public flow uses: an Action
 runs this on an issue submission and opens a pull request.
+
+--review asks first whether the company belongs on SLED JOBS at all: whether
+its own site says it sells to US state and local government or to schools
+(scripts/sled_review.py, one model call, a verdict only on a quote checked
+against the page). A submission is a suggestion, not a claim to own the
+company, so what it is and whether it belongs are read off the company's own
+words, never off the submitter's (owner, 2026-11-24). With no model key the
+review is switched off and every suggestion waits for a person (owner,
+2026-11-25); the ANTHROPIC_API_KEY repository secret turns it on. --gate is
+what the workflow decided before it handed this step the key: only "run"
+lets the review ask (launch, 2026-12-14: the form's and the maintainers'
+issues, under the day's cap).
 """
 from __future__ import annotations
 
@@ -39,8 +51,24 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import ats            # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-# The public form's workflow reads this: 0 proposed, 1 could not, 3 we have it.
+# The public form's workflow reads this: 0 proposed, 1 could not, 3 we have it,
+# and with --review: 4 its own site names only private buyers (the issue is
+# closed), 5 the review could not tell (a person decides, no pull request),
+# and three answers that hold the issue for a person in a sentence of their
+# own: 6 the review is switched off (no model key; owner, 2026-11-25), 7 the
+# site reads as federal-only and 8 as selling only outside the US (owner,
+# 2026-11-25, "No, SLED only": held, never closed on that alone); and two
+# the workflow's gate decides before any key reaches the review (launch,
+# 2026-12-14): 9 the issue did not come from the site's form or a maintainer,
+# 10 today's reviews are used up.
 ALREADY_TRACKED = 3
+NOT_SLED = 4
+NEEDS_PERSON = 5
+REVIEW_OFF = 6
+FEDERAL_ONLY = 7
+ABROAD_ONLY = 8
+NOT_FROM_THE_FORM = 9
+DAY_IS_FULL = 10
 
 DATA = ROOT / "data"
 
@@ -422,6 +450,18 @@ def main() -> int:
     ap.add_argument("--by", default=None,
                     help='who is adding it: "owner", or "bot:<label>"')
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--review", action="store_true",
+                    help="first ask whether the company's own site says it sells "
+                         "to US state and local government or schools "
+                         "(scripts/sled_review.py); the public form's workflow "
+                         "passes it, the --write pass does not")
+    ap.add_argument("--reviews-today", dest="reviews_today", type=int, default=None,
+                    help="submissions reviewed today, counted by the workflow; "
+                         "over sled_review.MAX_PER_DAY no model is asked")
+    ap.add_argument("--gate", default=None,
+                    help='what add-company.yml decided before this step got the '
+                         'model key: "run", "off", "stranger" or "cap"; anything '
+                         'but "run" reads nothing and asks nothing')
     a = ap.parse_args()
 
     url = a.url if a.url.startswith("http") else "https://" + a.url
@@ -444,6 +484,24 @@ def main() -> int:
         # being broken when the board is simply already right.
         print(f"already tracked: {dupe['name']} ({dupe['id']})")
         return ALREADY_TRACKED
+
+    if a.review:
+        # BEFORE ANYTHING IS PROPOSED, and after the duplicate check, so a
+        # company already on file costs no model call. Only "belongs" goes on
+        # to a proposal; the other two are answered here and nothing is
+        # written, whatever the rest of this function would have found.
+        import sled_review
+        got = sled_review.review(url, reviews_today=a.reviews_today, gate=a.gate)
+        print(sled_review.report(got))
+        print()
+        if got["verdict"] == sled_review.NOT_SLED:
+            return NOT_SLED
+        if got["verdict"] != sled_review.BELONGS:
+            return {sled_review.OFF: REVIEW_OFF,
+                    sled_review.FEDERAL_ONLY: FEDERAL_ONLY,
+                    sled_review.ABROAD_ONLY: ABROAD_ONLY,
+                    sled_review.STRANGER: NOT_FROM_THE_FORM,
+                    sled_review.CAP: DAY_IS_FULL}.get(got.get("held"), NEEDS_PERSON)
 
     home, fetch_note = fetch(url)
     if not home:

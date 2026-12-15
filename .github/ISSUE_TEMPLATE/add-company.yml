@@ -6,9 +6,25 @@ body:
   - type: markdown
     attributes:
       value: |
-        Submit a company URL. A bot works out the name, sector, category and
-        applicant-tracking system, verifies the board can actually be read, and
-        opens a pull request. A person reviews it before anything is added.
+        Suggest a company by its website. This is a suggestion, not a claim to
+        own or speak for the company, and this issue is public: everything you
+        type here can be read by anyone. The form on the SLED JOBS site
+        posts only the website and keeps a note private.
+
+        If we already list the company, the issue is closed. If not, a person
+        looks at it: the automatic check runs only on suggestions sent through
+        the form on the SLED JOBS site and on issues opened by this
+        repository's maintainers, while it is switched on and for up to 10 a
+        day, never on an issue anyone else opens here. That check first reads
+        the company's own site to check that it sells to US state and local
+        government or to schools. If the site's own words name only private
+        buyers, the issue is closed with the quote; if the site reads as
+        selling only to the federal government or only outside the US, or the
+        bot cannot check or cannot tell, a person looks. Otherwise it works out
+        the name, sector, category and applicant-tracking system, verifies the
+        board can actually be read, and opens a pull request. While the check
+        is switched off, a person looks at every suggestion. A person reviews
+        it before anything is added.
 
         It will not add a company whose sector cannot be inferred confidently or
         whose job board cannot be read, because a company that looks monitored
@@ -23,7 +39,7 @@ body:
   - type: textarea
     id: context
     attributes:
-      label: Anything the bot will get wrong
-      description: Sector, what they actually sell, or where their board really lives.
+      label: A note for the person who reviews it
+      description: Sector, what they actually sell, or where their board really lives. Public, like the rest of this issue - no personal details. The bot does not read it.
     validations:
       required: false
