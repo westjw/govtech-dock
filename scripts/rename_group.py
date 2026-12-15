@@ -72,7 +72,11 @@ each as a note with that step, where schema.json `renamed` sends the dropped
 category to a live group (check_suppliers_land_in_the_govtech_categories,
 check_every_category_keeps_its_industry_key); it FAILS for a dropped key
 `renamed` sends nowhere live, and for a category carrying a key `renamed`
-never sent there where HQ joins more suppliers on one that was.
+never sent there where HQ joins more suppliers on one that was. Every key a
+run drops is written to supplier_categories.DROPPED_KEYS: once committed, an
+empty category removed into one the run adds reads exactly as an empty one
+renamed and given a new key, and only that table tells a key dropped from a
+key a rename lost - which selftest FAILS, however few suppliers HQ joins on it.
 
 IN CODE, the simple literals are rewritten in a fixed list of files (CODE):
 a renamed sector's "Name" wherever it is a whole string, a renamed or moved
@@ -398,9 +402,17 @@ def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dic
     if unheld:
         raise Refused(f"a category this run adds does not carry the SLED HQ key HQ joins the most "
                       f"suppliers on - a fault in rename_group.py, not in the moves: {unheld[0]}")
+    # THE KEYS THIS RUN DROPPED, by value: every key there before that no
+    # category carries after (a rename moved its key, a carry kept it). Written
+    # to supplier_categories.DROPPED_KEYS, the one place a key dropped is told
+    # from a key a rename lost once the run is committed (review, 2026-12-15,
+    # round 6)
+    kept = set(ck.values())
+    keys_dropped = sorted({k for k in category_keys.values() if k not in kept})
     return {"schema": new, "steps": steps, "aliases": aliases, "renamed": renamed,
             "sector_keys": sk, "sk_add": {x: sk[x] for x in made_sec}, "category_keys": ck,
-            "ck_add": {p: ck[p] for p in made}, "ck_drop": ck_drop, "ck_carry": ck_carry}
+            "ck_add": {p: ck[p] for p in made}, "ck_drop": ck_drop, "ck_carry": ck_carry,
+            "keys_dropped": keys_dropped}
 
 
 def _carry_unheld(category_keys: dict, renamed: dict, keys_now: dict, added, weight: dict) -> list[str]:
@@ -897,6 +909,14 @@ def plan_code(root: pathlib.Path, plan: dict) -> dict:
         for (s, c), key in plan["ck_add"].items():
             new[sc] = _insert(new[sc], "CATEGORY_KEYS",
                               f'    ({json.dumps(s)}, {json.dumps(c)}): {json.dumps(key)},\n')
+        # every key the run dropped, so selftest tells it from a key a rename
+        # lost (a rename keeps its key): see supplier_categories.DROPPED_KEYS
+        if plan.get("keys_dropped"):
+            had = _dict_literal(new[sc], "DROPPED_KEYS")
+            day = dt.date.today().isoformat()
+            for key in plan["keys_dropped"]:
+                if key not in had:
+                    new[sc] = _insert(new[sc], "DROPPED_KEYS", f'    {json.dumps(key)}: {json.dumps(day)},\n')
     # THE BOARD'S TIER: a renamed sector's key was rewritten above and keeps its
     # value; a new sector gets a key with None (no tier printed), as a tier is
     # printed on every company page and only the owner rules one

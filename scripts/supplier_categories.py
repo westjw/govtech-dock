@@ -162,6 +162,18 @@ CATEGORY_KEYS = {
     ("Housing & Community Dev", "Suppliers & Services"): "housing-community-dev/suppliers-and-services",
 }
 
+# THE KEYS A REGROUP DROPPED, each with the day it went (scripts/rename_group.py
+# writes the line). A category split, removed or merged takes its key with
+# it; one renamed or moved keeps its key. The two read alike until the export
+# is rebuilt: an empty category removed into a category the same run adds,
+# and an empty category renamed and given a new key, each leave HQ's last
+# export an industry no category carries, sent by schema.json `renamed` to a
+# category with a key HQ never had. Only this table says which: selftest
+# (check_every_category_keeps_its_industry_key) holds a key not written here
+# to the category it went to, however few suppliers HQ joins on it.
+DROPPED_KEYS = {
+}
+
 
 def slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower().replace("&", "and")).strip("-")
