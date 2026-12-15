@@ -1609,19 +1609,30 @@ def _buyer_rows(answer) -> list | None:
     return answer if isinstance(answer, list) else None
 
 
+# page_reader._norm's table (typographic quotes and dashes made plain, the soft hyphen
+# dropped), ONE constant for the two that spell an ad as norm() does: _norm_at, and
+# ad_slices, which hands the buyer words the ad's slice so spelled and NOT case-folded
+NORM_TABLE = {0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"', 0x2013: "-", 0x2014: "-", 0x2011: "-",
+              0x00AD: None}
+
+
+def _spelled(text: str) -> str:
+    """`text` in norm()'s spelling but its case: compatibility forms folded (NFKC: the
+    ligature U+FB01 is "fi", a full-width U+FF2B is "K"), NORM_TABLE applied."""
+    import unicodedata
+    return unicodedata.normalize("NFKC", text or "").translate(NORM_TABLE)
+
+
 @functools.lru_cache(maxsize=64)
 def _norm_at(text: str) -> tuple[str, tuple] | None:
     """norm(text) built a character at a time, and for each of its characters the index in
     `text` it came from; None when that spelling is not norm(text) (a combining mark NFKC
     joins only across characters), and the caller cannot map a match back."""
-    import unicodedata
-    table = {0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"', 0x2013: "-", 0x2014: "-", 0x2011: "-",
-             0x00AD: None}
     out: list = []
     at: list = []
     space = False
     for i, ch in enumerate(text or ""):
-        for c in unicodedata.normalize("NFKC", ch).translate(table):
+        for c in _spelled(ch):
             if c.isspace():                       # what norm's \s+ is (str.isspace)
                 space = bool(out)                 # leading space is stripped, a run is one
                 continue
@@ -1640,7 +1651,13 @@ def ad_slices(quote, text: str) -> list[str]:
     """THE AD'S OWN WORDS a quote was found as (found: whole words, page_reader's spelling,
     case folded), each place it is found, in the AD'S spelling: what a group's buyer words
     are tested on, never the model's copy of them (blind review, 2026-12-15: "close deals in
-    a snap" quoted as "a SNAP" named the benefits programme's buyer). [] when not found."""
+    a snap" quoted as "a SNAP" named the benefits programme's buyer). [] when not found.
+
+    Each slice is spelled as norm() spells it BUT FOR ITS CASE (_spelled: NFKC, NORM_TABLE),
+    so what found() matched the buyer words match too - "dis" U+00AD "trict" (a soft hyphen)
+    is "district", the ligature U+FB01 in "fire department" is "fi", a full-width "EMS"
+    (U+FF25 U+FF2D U+FF33) is "EMS" (blind review, 2026-12-15: the raw slice voided those
+    quotes) - while a capital only the model wrote still names nothing (the acronym rule)."""
     q = _bare_quote(quote)
     if len(q.replace(" ", "")) < QUOTE_MIN:
         return []
@@ -1653,7 +1670,7 @@ def ad_slices(quote, text: str) -> list[str]:
         # the model wrote names nothing (an acronym's buyer word matches capitals only)
         return [q] if pat.search(norm(src)) else []
     t, at = mapped
-    return [src[at[m.start()]:at[m.end() - 1] + 1] for m in pat.finditer(t)]
+    return [_spelled(src[at[m.start()]:at[m.end() - 1] + 1]) for m in pat.finditer(t)]
 
 
 def _phone_like(text: str) -> bool:

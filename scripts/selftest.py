@@ -33721,6 +33721,54 @@ def check_a_buyer_quote_is_tested_in_the_ads_own_capitals_and_holds_no_phone() -
     return errors
 
 
+def check_a_buyer_quote_is_tested_in_the_ads_spelling_soft_hyphen_ligature_and_wide_letters() -> int:
+    """THE AD'S SLICE IS SPELLED AS THE QUOTE WAS FOUND, BUT FOR ITS CASE (blind review,
+    2026-12-15).
+
+    A quote is found in the ad in page_reader's spelling (review_roles.found: NFKC, curly
+    quotes and dashes made plain, the soft hyphen dropped, case folded), and its group's
+    buyer words were then tested on the ad's RAW slice, which keeps what that spelling
+    folds: an ad's "every school dis<U+00AD>trict in Ohio" quoted "every school district
+    in Ohio", "<U+FB01>re department" (a ligature) and a full-width "K-12" or "EMS" were
+    voided, quotes the version before accepted. ad_slices now gives each slice NFKC'd
+    with NORM_TABLE (review_roles._spelled) and NOT case-folded, so all four are kept, an
+    acronym the ad wrote in full-width capitals counts whatever case the model copied it
+    in, and a capital only the model wrote still names nothing ("close deals in a SNAP")."""
+    import placements
+    import review_roles as rr
+    errors = 0
+    schema = _placement_schema()
+    words = {"Fixture Schools": ["school district", "K-12"], "Fixture Safety": ["fire department", "EMS"],
+             "Fixture Parks": ["pool districts", "SNAP"]}
+    for g in schema["sectors"]:
+        g["buyer_words"] = words.get(g["name"], g["buyer_words"])
+    pats = placements.buyer_patterns(schema)
+    ad = ("Account Executive\nWe serve every school dis\u00adtrict in Ohio. We sell to every \ufb01re department "
+          "in Texas. We build software for \uff2b-12 districts and for \uff25\uff2d\uff33 agencies. You will "
+          "close deals in a snap.")
+    for quote, group, slices, want in (
+            ("every school district in Ohio", "Fixture Schools", ["every school district in Ohio"], ""),
+            ("We sell to every fire department", "Fixture Safety", ["We sell to every fire department"], ""),
+            ("software for K-12 districts", "Fixture Schools", ["software for K-12 districts"], ""),
+            ("for EMS agencies", "Fixture Safety", ["for EMS agencies"], ""),
+            ("for ems agencies", "Fixture Safety", ["for EMS agencies"], ""),
+            ("close deals in a SNAP", "Fixture Parks", ["close deals in a snap"],
+             "holds none of that group's buyer words")):
+        got = rr.check_buyer_quote(quote, group, ad, pats)
+        if got != want or rr.ad_slices(quote, ad) != slices:
+            errors += fail(f"check_buyer_quote({quote!r}, {group}) says {got!r} on ad slices "
+                           f"{rr.ad_slices(quote, ad)}: want {want!r} on {slices} - the ad's own words in "
+                           f"page_reader's spelling (soft hyphen dropped, ligature and full-width letters "
+                           f"folded) and its own case, so a capital only the model wrote names nothing")
+    # the slice's spelling IS page_reader's but for case and spaces: one table, theirs
+    import page_reader
+    odd = "\u2018It\u2019s\u201d \u2013 a \u2014 non\u2011stop dis\u00adtrict \ufb01re \uff2b-12\u00a0EMS"
+    if re.sub(r"\s+", " ", rr._spelled(odd)).strip().casefold() != page_reader._norm(odd):
+        errors += fail(f"review_roles._spelled gives {rr._spelled(odd)!r} of {odd!r}: page_reader's spelling "
+                       f"(its _norm) but for case and spaces, NORM_TABLE its table")
+    return errors
+
+
 def check_a_detail_only_ad_is_read_again_when_it_changes() -> int:
     """A READ OF AN AD THE CRAWL NEVER HAS IS NOT KEPT FOR GOOD (blind review, 2026-12-15).
 
@@ -111846,6 +111894,7 @@ def main() -> int:
     errors += check_with_no_buyer_reads_the_real_board_files_every_role_as_the_matcher_did()
     errors += check_the_buyer_read_trial_asks_the_phases_question_and_prints_the_disagreements()
     errors += check_a_buyer_quote_is_tested_in_the_ads_own_capitals_and_holds_no_phone()
+    errors += check_a_buyer_quote_is_tested_in_the_ads_spelling_soft_hyphen_ligature_and_wide_letters()
     errors += check_a_detail_only_ad_is_read_again_when_it_changes()
     errors += check_a_buyer_answer_cut_off_is_asked_again_in_halves_without_a_try()
     errors += check_the_buyer_reads_fetch_nothing_with_no_share_and_always_say_it()
