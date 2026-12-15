@@ -3959,7 +3959,16 @@ starts, the 12-10 digest at 22:21 UTC). What holds now:
   morning did a dry run too, and nobody was sent that weekday. A switch
   flipped between 06:30 and 09:00 on a weekday can still cost that day when
   GitHub reaches the nightly's send step before 09:00, so DEPLOY.md §3g says
-  not to flip it then.
+  not to flip it then. **The day the switch is turned on after that
+  morning's dry runs is no alarm** (review 2026-12-14, twice): standing in,
+  the send step asks GitHub once (`morning_ran_dry`: `gh run list` of the
+  day's digest.yml runs that SUCCEEDED, which were dry runs; GH_TOKEN and
+  `actions: read`) and, when one is listed, prints a `::notice::` ("the switch
+  was turned on after this morning's run; nothing is wrong") and hands the
+  alarm step `morning_dry=1`, which writes the line to the summary and opens
+  no issue. None listed, or GitHub cannot say: the warning and the issue, as
+  before. The alarm step asked GitHub itself for a day, and the send step
+  still warned.
 - **A window is nights, not days.** `last_sent` is the night of the board
   that was sent (`digest.board_through` = board.json `generated`), and a
   digest carries first_seen from the night after `last_sent` through that
@@ -3989,7 +3998,11 @@ starts, the 12-10 digest at 22:21 UTC). What holds now:
   alarm never fails the run, and DEPLOY.md §3g: the tag-ruleset step before
   the merge, the 06:30-09:00 window named, one section numbered 3g, and every
   §3g a file names in a paragraph about the digests, since two launch
-  branches each added a "## 3g." and the backup's became §3h), `check_a_digest_day_is_claimed_once` (real git
+  branches each added a "## 3g." and the backup's became §3h),
+  `check_the_day_the_switch_is_turned_on_is_a_notice_not_an_alarm`
+  (`morning_ran_dry` over a stand-in gh, main() standing in after dry
+  mornings and after none, the alarm step's own shell, §3g step 4's words),
+  `check_a_digest_day_is_claimed_once` (real git
   on a bare repo in a temp folder: same commit, four runs racing, a
   hand-made tag, a look and a push that fail once, a push refused every
   time, an unreachable origin), `check_each_role_is_mailed_once_across_the_morning_move`

@@ -23,7 +23,8 @@ permissions:
   contents: write
   issues: write
   # to ask whether this morning's digest.yml runs were dry runs (the digests'
-  # alarm step: the day the switch is turned on is not a broken trigger)
+  # send step, send_digests.morning_ran_dry: the day the switch is turned on
+  # is not a broken trigger)
   actions: read
 
 concurrency:
@@ -406,7 +407,9 @@ jobs:
       # morning window has passed) STANDS IN for a weekday no morning run
       # claimed, sending only what that morning would have (the roles through
       # last night), so a switch flipped after a dry morning or a morning that
-      # never ran costs nobody their digest.
+      # never ran costs nobody their digest. Standing in, it asks GitHub whether
+      # this morning's digest.yml runs were dry runs (gh run list, so GH_TOKEN):
+      # the day the switch is turned on, which is a notice and not a warning.
       - name: Send alert digests
         id: digests
         env:
@@ -415,6 +418,7 @@ jobs:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           RESEND_KEY: ${{ secrets.RESEND_KEY }}
           MORNING_DIGESTS: ${{ vars.MORNING_DIGESTS }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "govtech-dock-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -449,13 +453,17 @@ jobs:
         # SUCCEEDED was such a dry run: a sending one succeeds only after claiming
         # the day or finding it claimed, and then the nightly could not have stood
         # in (a claim nobody could settle fails the morning's run; with no secrets
-        # set neither job sends, so none stands in). So when GitHub
-        # lists one, this says so in a notice and opens no issue; when it lists
-        # none, or cannot say, the warning and the issue stand.
+        # set neither job sends, so none stands in). The send step asks GitHub
+        # ONCE (send_digests.morning_ran_dry) and, when it lists one, leaves the
+        # run's notice and tells this step (morning_dry=1), which puts the same
+        # line in the summary and opens no issue; when it lists none, or cannot
+        # say, both steps warn and the issue stands. One answer, so the send
+        # step's words and this step's never disagree.
         if: ${{ always() && (steps.digests.outputs.stood_in == '1' || steps.digests.outputs.claim_trouble != '') }}
         env:
           GH_TOKEN: ${{ github.token }}
           TROUBLE: ${{ steps.digests.outputs.claim_trouble }}
+          MORNING_DRY: ${{ steps.digests.outputs.morning_dry }}
         run: |
           DAY=$(date +%F)
           if [ "$TROUBLE" = "sent" ]; then
@@ -463,11 +471,10 @@ jobs:
           elif [ "$TROUBLE" = "held" ]; then
             SAID="$DAY: no morning run had claimed the day's alert digests by the nightly's send step, and the nightly could not claim the day either (three tries), so it sent nothing: a morning run may have. If none did, those roles go out in the next digest. Check digest.yml's runs and the Worker sledjobs-digest-clock (deploy/digest-cron/README.md)."
           else
-            DRY=$(gh run list --workflow digest.yml --created "$DAY" --status success --json databaseId \
-                    --jq 'length' 2>/dev/null || true)
-            if [ -n "$DRY" ] && [ "$DRY" != "0" ]; then
+            if [ "$MORNING_DRY" = "1" ]; then
+              # the send step left the run's notice; this is its line in the summary
               SAID="$DAY: this morning's alert digest run (digest.yml) was a dry run, because MORNING_DIGESTS was not yet 1 when it ran, so the nightly sent the day's digests (the roles through last night): the switch was turned on after this morning's run; nothing is wrong."
-              echo "::notice::$SAID"
+              echo "$SAID"
               echo "$SAID" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi

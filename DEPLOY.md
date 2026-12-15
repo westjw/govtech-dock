@@ -515,9 +515,16 @@ sends as it always has and the morning job does a dry run.
    nobody is mailed that day. Expect one weekday with no digest for daily
    subscribers: the evening digest carried that night's roles, and the next
    one is the following morning's. Flipped after 09:00 but before that day's
-   nightly sends, the nightly sends that day's digests itself and its run shows
-   a notice, "the switch was turned on after this morning's run; nothing is
-   wrong", and no issue.
+   nightly sends, the nightly sends that day's digests itself (the roles
+   through the night before), and its run (Actions → **daily-refresh**) says
+   so in one notice, on its "Send alert digests" step, with the same line in
+   the run's summary: this morning's digest.yml run was a dry run because
+   `MORNING_DIGESTS` was not yet 1 when it ran, and "the switch was turned on
+   after this morning's run; nothing is wrong". No warning, and no issue. Only
+   if GitHub could not list that morning's runs does the run show the
+   warnings instead ("No morning run claimed ...", "GitHub could not say
+   whether this morning's runs were dry runs") and open the issue "The alert
+   digests need a look"; that day it means nothing, so close it.
 
 **To hand it back to the nightly:** delete the variable, or set it to
 anything but `1`. Do it in the evening, after that day's nightly has run, or

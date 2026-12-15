@@ -59,7 +59,9 @@ Three rules that keep this from becoming a spam cannon:
      and sends exactly what that morning would have sent, the roles through
      LAST night, so the next morning sends tonight's and nothing is mailed
      twice (role_of). Without it, a Wednesday on which neither ran cost a
-     weekly subscriber a week. A stand-in that sent says so on the run.
+     weekly subscriber a week. A stand-in that sent says so on the run: a
+     warning, or a notice on the day the switch was turned on after that
+     morning's dry run, when nothing is wrong (morning_ran_dry).
 
 No address is ever printed in full: this runs in CI and CI logs are forever.
 
@@ -144,6 +146,40 @@ def role_of(sender: str, value: "str | None", hour: int) -> str:
     if sender == "nightly" and hour >= STAND_IN_FROM_HOUR:
         return "stand-in"
     return "dry"
+
+
+# THE DAY THE SWITCH IS TURNED ON IS NO ALARM (review, 2026-12-14). Turned on
+# after that morning's digest.yml runs, they did dry runs (the switch was off
+# when they ran), and the nightly rightly stands in: no trigger broke. A
+# digest.yml run that day that SUCCEEDED was such a dry run: a sending one
+# succeeds only after claiming the day or finding it claimed, and then the
+# nightly cannot stand in (a claim nobody could settle fails the morning's
+# run). So the stand-in asks GitHub once (morning_ran_dry) and, when one is
+# listed, says so in a notice; refresh.yml's alarm step reads the same answer
+# (the step output morning_dry) and opens no issue, so the two never disagree.
+MORNING_WORKFLOW = "digest.yml"
+SWITCHED_ON = "the switch was turned on after this morning's run; nothing is wrong"
+
+
+def morning_ran_dry(day: str, cwd=ROOT) -> "bool | None":
+    """Whether GitHub lists a MORNING_WORKFLOW run created on `day` that
+    succeeded (`gh run list`, with the workflow's token in GH_TOKEN and
+    `actions: read`): True when it does, False when it lists none, None when
+    it cannot say (no gh, no token, no answer). NEVER RAISES: the send step
+    must not fail over a question it asks only to choose its words, and a None
+    gets the warning, as a False does."""
+    try:
+        r = subprocess.run(["gh", "run", "list", "--workflow", MORNING_WORKFLOW, "--created", day,
+                            "--status", "success", "--json", "databaseId", "--jq", "length"],
+                           cwd=str(cwd), capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+    if r.returncode != 0:
+        return None
+    try:
+        return int(r.stdout.strip()) > 0
+    except ValueError:
+        return None
 
 
 def eastern_now() -> dt.datetime:
@@ -528,10 +564,21 @@ def main() -> int:
             print(f"{today}: {why}", flush=True)
             _tell_the_workflow("claimed", "1")
         if role == "stand-in":
-            # LOUD: the morning's trigger and its fallback both missed a weekday
-            print(f"::warning::No morning run claimed {today}'s alert digests, so the nightly "
-                  f"is sending them (roles through {through}). Check digest.yml's runs and the "
-                  f"Worker sledjobs-digest-clock (deploy/digest-cron/README.md).", flush=True)
+            dry = morning_ran_dry(today.isoformat())
+            if dry:
+                # THE SWITCH WAS TURNED ON AFTER THIS MORNING'S DRY RUN: nothing broke
+                print(f"::notice::{today}: this morning's alert digest run ({MORNING_WORKFLOW}) was a "
+                      f"dry run, because {SWITCH} was not yet 1 when it ran, so the nightly is sending "
+                      f"the day's digests (roles through {through}): {SWITCHED_ON}.", flush=True)
+                _tell_the_workflow("morning_dry", "1")
+            else:
+                # LOUD: a morning run should have sent, and the trigger and its
+                # fallback both missed the weekday (or GitHub could not say)
+                print(f"::warning::No morning run claimed {today}'s alert digests, so the nightly "
+                      f"is sending them (roles through {through}). Check digest.yml's runs and the "
+                      f"Worker sledjobs-digest-clock (deploy/digest-cron/README.md)."
+                      + (" GitHub could not say whether this morning's runs were dry runs."
+                         if dry is None else ""), flush=True)
             _tell_the_workflow("stood_in", "1")
 
     sent = skipped = failed = 0
