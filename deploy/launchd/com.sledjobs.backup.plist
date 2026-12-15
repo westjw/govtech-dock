@@ -19,7 +19,7 @@
   job when it wakes. It runs from its own worktree, ~/govtech-dock-backup,
   never a checkout anyone edits in.
 
-  Install, run now, read the log, update: DEPLOY.md section 3g has the
+  Install, run now, read the log, update: DEPLOY.md section 3h has the
   commands. They are not written here because an XML comment cannot hold a
   double hyphen, and every one of them has a flag.
   Its log: ~/Library/Logs/sledjobs-backup.log

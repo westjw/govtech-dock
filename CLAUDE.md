@@ -7919,7 +7919,7 @@ and `saved_owners` to `~/Library/Application Support/sledjobs-private-backup/
 <date>/` (folders 700, files 600, the last 14 nights). launchd runs it at
 03:30 (`deploy/launchd/com.sledjobs.backup.plist`, from its own worktree
 `~/govtech-dock-backup`, which the owner installs). Setup and RESTORE are in
-DEPLOY.md §3g.
+DEPLOY.md §3h.
 
 - **Never `~/Documents`.** iCloud's Desktop & Documents syncs it on his Mac
   (the folder carries the file-provider attribute), and "Your Mac" means the
@@ -7966,15 +7966,22 @@ DEPLOY.md §3g.
 - Checks: `check_the_private_backup_writes_only_outside_the_repo`,
   `check_the_private_backup_keeps_n_nights`,
   `check_the_private_backup_never_prints_a_record`,
-  `check_the_private_backup_restores_what_it_saved` and
-  `check_a_private_backup_cannot_be_committed`. They run over a stubbed
+  `check_the_private_backup_restores_what_it_saved`,
+  `check_a_private_backup_cannot_be_committed` and
+  `check_the_private_backup_points_at_its_own_section`. They run over a stubbed
   Cloudflare (KV a dict, D1 a real SQLite). Deliberate breakages on
   2026-12-14: 40 against the script, 39 caught (the survivor opens a file 644
   and then chmods it 600, which is the same file); 10 against `.gitignore` and
   the plist, all caught once the plist was held to the default folder.
+- **The backup is DEPLOY.md §3h, not §3g** (review, 2026-12-14): the morning
+  digests' branch added its own '## 3g.' the same day, so every "DEPLOY.md §"
+  the script, the plist and this section print would have sent the owner to
+  the digests. `check_the_private_backup_points_at_its_own_section` holds
+  every one of them to the heading titled "The private backup", and fails
+  when another heading carries its number.
 - **Not yet run against the real API:** this Mac had no Cloudflare token when
   it was built. Whether a token with D1 Read alone may call D1's query endpoint
-  is open (DEPLOY.md §3g, "If the D1 read is refused").
+  is open (DEPLOY.md §3h, "If the D1 read is refused").
 
 ## Build order (owner, 2026-08-23)
 

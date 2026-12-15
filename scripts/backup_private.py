@@ -9,7 +9,7 @@ Mac (nightly export, never in the public repo)").
     python3 scripts/backup_private.py --accept-fall  # tonight's copy, and a fall in it is real
     python3 scripts/backup_private.py --restore-kit NIGHT_FOLDER
                                                      # the files that put records back
-                                                     # (DEPLOY.md §3g, RESTORE)
+                                                     # (DEPLOY.md §3h, RESTORE)
 
 WHY IT EXISTS. Subscriptions and claims live in the ALERTS KV namespace and
 saved roles in the D1 database bound as DB. KV has no undo: a namespace
@@ -274,7 +274,7 @@ def token_problem(t: str) -> str | None:
 def read_token(path) -> str:
     p = pathlib.Path(path).expanduser()
     if not p.is_file():
-        raise Refused(f"no token at {p}. Make the read-only token (DEPLOY.md §3g), copy it, "
+        raise Refused(f"no token at {p}. Make the read-only token (DEPLOY.md §3h), copy it, "
                       f"then run: python3 scripts/backup_private.py --save-token")
     if git_tree_above(p) is not None:
         raise Refused(f"the token file {p} is inside a git work tree; keep it in {config_dir()}")
@@ -293,7 +293,7 @@ def read_config(path) -> dict:
     p = pathlib.Path(path).expanduser()
     if not p.is_file():
         raise Refused(f"no settings at {p}. It holds three ids, none of them secret "
-                      f"(DEPLOY.md §3g): {CONFIG_EXAMPLE}")
+                      f"(DEPLOY.md §3h): {CONFIG_EXAMPLE}")
     try:
         cfg = json.loads(p.read_text())
     except ValueError:
@@ -415,7 +415,7 @@ class Cloudflare:
                 why = f"HTTP {status}{_codes(content)}"
                 if status in (401, 403):
                     raise Unreadable(f"{what}: {why}. The token was refused: it needs {need} "
-                                     f"on this account (DEPLOY.md §3g)")
+                                     f"on this account (DEPLOY.md §3h)")
                 if status == 404:
                     raise Unreadable(f"{what}: {why}. Cloudflare knows no such {thing} on this "
                                      f"account: check the ids in {config_dir() / 'cf_backup.json'}")
@@ -708,7 +708,7 @@ def backup(cfg: dict, token: str, root: pathlib.Path, keep: int, today: dt.date,
     if summary["fell"]:
         print(f"  {pinned} is the newest night that held them. It is kept, whatever --keep "
               f"says, until a night holds them again. If something was lost, restore from it "
-              f"(DEPLOY.md §3g). If the fall is real, run once with --accept-fall.")
+              f"(DEPLOY.md §3h). If the fall is real, run once with --accept-fall.")
         return 4
     return 0
 
@@ -809,7 +809,7 @@ def restore_kit(night_dir, prefixes: list[str] | None, now: float, cfg: dict | N
     print(f"D1: {rows['saved_roles']} saved_roles rows, {rows['saved_owners']} saved_owners rows"
           + ("; skipped " + ", ".join(f"{k} {v}" for k, v in rows.items() if "skipped" in k)
              if any("skipped" in k for k in rows) else ""))
-    print("Read DEPLOY.md §3g first: a KV write replaces a record of the same name, and anyone "
+    print("Read DEPLOY.md §3h first: a KV write replaces a record of the same name, and anyone "
           "who stopped their alerts after this night comes back. Then:")
     print(f"  npx wrangler kv bulk put --remote --namespace-id {ns} '{out / RESTORE_KV}'")
     print(f"  npx wrangler d1 execute sledjobs --remote --file '{out / RESTORE_D1}'")

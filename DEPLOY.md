@@ -250,7 +250,7 @@ your sign-in". Save a role, then open the board signed in on another browser
 whoever signs in after you never sees your list: it is set aside for you
 until you sign in there again. The list itself stays with the sign-in.
 
-## 3g. The private backup on your Mac (2026-12-14, ~10 minutes)
+## 3h. The private backup on your Mac (2026-12-14, ~10 minutes)
 
 Your answer: "Your Mac (nightly export, never in the public repo)".
 `scripts/backup_private.py` copies the alert subscriptions and claims (the

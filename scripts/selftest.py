@@ -15587,6 +15587,45 @@ def check_a_private_backup_cannot_be_committed() -> int:
     return errors
 
 
+def check_the_private_backup_points_at_its_own_section() -> int:
+    """Every place that sends the owner to DEPLOY.md about the backup names
+    the backup's own section, and no other heading carries its number.
+
+    The backup's refusals, its WARNING, its restore kit, the plist and
+    CLAUDE.md all say "DEPLOY.md §<n>". launch-backup and launch-digests each
+    added a '## 3g.' on the same day (review, 2026-12-14), so after the merge
+    every one of them would have sent the owner to the morning digests while
+    he was setting up, or restoring, the backup. The backup is §3h.
+    """
+    errors = 0
+    heads = re.findall(r"(?m)^## (\w+)\. (.*)$", (ROOT / "DEPLOY.md").read_text())
+    mine = [n for n, title in heads if title.startswith("The private backup")]
+    if len(mine) != 1:
+        return fail(f"DEPLOY.md has {len(mine)} sections titled 'The private backup', not one")
+    sec = mine[0]
+    same = [title for n, title in heads if n == sec]
+    if len(same) != 1:
+        errors += fail(f"DEPLOY.md has {len(same)} sections numbered {sec} ({same}): the "
+                       f"backup's messages would send the owner to the wrong one")
+    claude = (ROOT / "CLAUDE.md").read_text()
+    block = re.search(r"(?ms)^## The private backup lives on the owner's Mac.*?(?=^## )", claude)
+    sources = {
+        "scripts/backup_private.py": ((ROOT / "scripts" / "backup_private.py").read_text(),
+                                      r"DEPLOY\.md\s+§(\w+)"),
+        "the backup plist": ((ROOT / "deploy" / "launchd" / "com.sledjobs.backup.plist").read_text(),
+                             r"DEPLOY\.md\s+section\s+(\w+)"),
+        "CLAUDE.md's backup section": (block.group(0) if block else "", r"DEPLOY\.md\s+§(\w+)"),
+    }
+    for where, (text, pat) in sources.items():
+        got = re.findall(pat, text)
+        if not got:
+            errors += fail(f"{where} no longer names a DEPLOY.md section for the backup; this "
+                           f"check would pass by finding nothing")
+        for n in sorted(set(got) - {sec}):
+            errors += fail(f"{where} sends the owner to DEPLOY.md §{n}; the private backup is §{sec}")
+    return errors
+
+
 def check_every_workflow_command_would_parse() -> int:
     """A scheduled job must not die on a flag that does not exist.
 
@@ -94291,6 +94330,7 @@ def main() -> int:
     errors += check_the_private_backup_never_prints_a_record()
     errors += check_the_private_backup_restores_what_it_saved()
     errors += check_a_private_backup_cannot_be_committed()
+    errors += check_the_private_backup_points_at_its_own_section()
     errors += check_every_workflow_command_would_parse()
     errors += check_both_asks_reach_the_door_with_an_answer_in_them()
     errors += check_a_proposal_is_about_the_company_it_was_asked_about()
