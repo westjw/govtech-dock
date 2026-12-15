@@ -40,6 +40,7 @@ coFilings is filings() below in JavaScript.
 """
 from __future__ import annotations
 
+import bisect
 import datetime as dt
 import json
 import pathlib
@@ -363,6 +364,18 @@ def buyer_patterns(schema: dict) -> dict[str, list[re.Pattern]]:
 # "near the airport", "a background check by the state police", "community
 # college coursework", "two years of police experience" name nobody.
 #
+# FOURTH REVIEW (same day). The sales and implementation lines of an ad are
+# frames too - "call on", "prospect into", "RFPs from", "calls with", "train
+# ... on", "a network among", "the sales cycle with", "revenue comes from",
+# "<buyer> go-to-market", "customer base is" - and so is a product line
+# followed by the functions it covers ("software: permitting, licensing,
+# code enforcement"). Giving is no buyer: a sponsor or supporter OF anything
+# is cut, unless a count, a reach or a list of organisations follows; what
+# a perk pays for is cut ("a stipend for public transit users", "an FSA can
+# be used for youth sports programs"). The perk before "for" is read in the
+# text before the cuts ("paid leave | for foster care placement"), and a
+# cue stops at a cut bar unless the cut was an aside (_governs).
+#
 # THE BOILERPLATE IS STILL CUT FIRST, so a frame word inside a job term
 # reads nothing - "commuter benefits for public transit", "paid volunteer
 # days to serve in public schools", "proud supporters of local youth
@@ -465,6 +478,23 @@ BOILERPLATE = (
      r"|\b(?:reimburse\w*|subsidi[sz]ed|allowance|stipend) for (?:public |your )?"
      r"(?:transportation|transit|parking|commut\w*)\b(?!\s+(?:agenc|authorit|operator|district"
      r"|provider|system|rider|user|customer|employer)\w*)"
+     # what a perk pays for, or what the employee may spend it on ("a
+     # stipend for public transit users", "our dependent care FSA can be used
+     # for summer camps and youth sports programs", "we reimburse
+     # registration fees for kids' youth sports programs") - not the
+     # organisations a company sells a benefit to ("stipends for agencies")
+     r"|\b(?:stipends?|reimburse(?:s|d|ment|ments)?|allowances?|subsid(?:y|ies)"
+     r"|(?:dependent care |health care |limited purpose )?(?:fsa|hsa)s?"
+     r"|flexible spending accounts?|health savings accounts?|(?:care|spending|savings) accounts?"
+     r"|(?:registration|entry|league|camp|membership|program|tuition) fees?)"
+     r"(?:,?\s+(?:is|are|can|may|could|be|also|used|use|usable|you|available|paid|including))*"
+     r"\s+for\b(?!(?:\s+[\w'&-]+){0,4}?\s+(?:agencies|departments|districts|authorities|governments"
+     r"|municipalities|cities|counties|utilities|operators|customers|clients)\b)" + _NPS +
+     r"(?:\s+(?:run|operated|offered|hosted|organi[sz]ed|provided) by\b" + _NPS + r")?"
+     # a flexible schedule, and what it is for ("flexible schedules for school
+     # bus pickups and teacher conferences")
+     r"|\bflexible (?:work(?:ing)? )?(?:schedules?|scheduling|hours|arrangements?|time off|pto)\b"
+     r"(?: for\b" + _NPS + r")?"
      r"|\b40[13] ?\(?[kb]\)?|\bpaid (?:time off|leave|holidays|parental|sick)\b|\bpto\b"
      r"|\bparental leave\b|\b(?:medical|health),? (?:and )?dental\b|\bdental,? (?:and )?vision\b"
      r"|\b(?:dental|vision) (?:insurance|coverage|plans?|benefits)\b"
@@ -512,7 +542,9 @@ BOILERPLATE = (
      r"|recreation|hiking|skiing|beaches)\b"
      r"|\benjoy (?:the |our |easy )?(?:[\w-]+ ){0,2}(?:outdoor recreation|outdoors?|mountains"
      r"|beaches|lifestyle|sunshine)\b"
-     r"|\brecruit\w* (?:from|at|on)\b(?=(?:\s+[\w'-]+){0,3}?\s+(?:universities|colleges|campus"
+     r"|\b(?:recruit\w* (?:from|at|on)|hir(?:e|es|ed|ing) (?:from|out of)|(?:guest )?(?:speakers?"
+     r"|instructors?|mentors?|interns?|graduates?|grads|talent|hires) (?:from|of|at))\b"
+     r"(?=(?:\s+[\w'-]+){0,3}?\s+(?:universities|colleges|campus"
      r"|campuses|schools|programs|bootcamps|academies|hbcus)\b)" + _NPS + r"|\bcampus recruit\w*"
      r"|\b(?:alumni|alums|grads) (?:of|from)\b" + _NPS +
      r"|(?<![\w-])free (?:on-street |on-site |covered |garage |street |employee )?(?:parking"
@@ -527,6 +559,13 @@ BOILERPLATE = (
      r"|\bat-will\b"
      r"|\b(?:pass|passing|undergo|complete|satisfactory|successful(?:ly)?)\b(?: (?:an?|the)\b)?"
      r"(?: [\w-]+){0,2} background (?:checks?|screening|investigation)\b" + _CHECK_BY +
+     # what a check reads and who sees it ("a check of the national sex
+     # offender registry and state court records", "background check results
+     # may be shared with law enforcement agencies")
+     r"|\bchecks? (?:of|against)\b" + _NPS +
+     r"|\bbackground (?:checks?|screening|investigation)(?: results?| reports?)?"
+     r"\s+(?:may|will|can|must)\s+be\s+(?:shared|reported|provided|disclosed|sent)\s+(?:with|to)\b"
+     + _NPS +
      r"|\bbackground (?:checks?|screening|investigation) (?:is |are |will be )?(?:required\b"
      r"|(?:conducted|administered|performed|completed|run|processed|done)\b" + _CHECK_BY + r")"
      r"|\b(?:security |cjis |tsa |police )?clearances? (?:from|by|through|with|for|to (?:work|access"
@@ -560,16 +599,34 @@ BOILERPLATE = (
      r"(?:(?:,| and| or|, and|, or) " + _FORMER + r")*\b"),
     ("a volunteering programme",
      r"\b(?:paid )?volunteer(?:ing)? (?:time(?: off)?|days?|hours|opportunit\w*|events?|leave)\b"
-     r"(?: to (?:serve|volunteer|help|support|give back|work)(?: (?:in|at|with|for)\b)?" + _NPS + r")?"
-     r"|(?<!\bhelp )(?<!\bhelps )(?<!helping )(?<!\bfor )(?<!manage )(?<!manages )"
-     r"\bvolunteer(?:s|ing|ed)? (?:at|with|in)\b" + _NP +
+     r"(?: to (?:serve|volunteer|help|support|give back|work)(?: (?:in|at|with|for)\b)?" + _NPS +
+     r"| (?:at|with|in|for)\b" + _NPS + r")?"
+     # volunteering, and where ("at food banks, animal shelters, and public
+     # schools", "grants for volunteering at public schools") - but not the
+     # volunteers a product serves ("software for volunteers at parks
+     # departments", "helps volunteers at ...")
+     r"|(?<!\bhelp )(?<!\bhelps )(?<!helping )(?<!manage )(?<!manages )"
+     r"(?:(?<!\bfor )\bvolunteers|\bvolunteer(?:ing|ed)?) (?:at|with|in)\b" + _NPS +
      r"|\bvto\b|\bgiv(?:e|es|ing) back\b(?: to\b" + _NP + r")?"
      r"|\bcommunity service\b|\bdonation matching\b|\bmatching gifts?\b"
+     r"|\b(?:employee |annual |holiday |workplace |corporate )?(?:giving|donation|fundraising|charity)"
+     r" (?:campaigns?|programs?|drives?|days?|events?|matches)\b(?:\s+(?:supports?|benefits?"
+     r"|helps?|raises? (?:money|funds) for|for|to)\b" + _NPS + r")?"
      r"|\b(?:charitable (?:giving|donations?|contributions?|match\w*)|match(?:es|ing)? (?:your |our |"
      r"employees'? |employee )?(?:charitable )?(?:donations?|gifts?|contributions?))\b"
      r"(?: (?:to|for)\b" + _NPS + r")?"
-     r"|\b(?:proud )?(?:sponsors?|supporters?) of(?=\s+(?:our |the |a )?(?:local|community|area"
-     r"|neighborhood|kids|hometown)\b)" + _NP +
+     # a sponsor or supporter of anything is giving ("proud supporters of
+     # youth sports in our hometown", "big supporters of public libraries and
+     # the arts", "of the Denver Public Schools Foundation") - unless what
+     # follows is plainly a list of customers, a count of them or their reach
+     # ("supporters of 300 transit agencies", "youth sports leagues
+     # nationwide"), which another frame reads
+     r"|\b(?:proud )?(?:sponsors?|supporters?) of\b"
+     r"(?!(?:\s+(?:the|our|a|an|over|more than|nearly|about|some))*\s+(?:\d|hundreds|thousands"
+     r"|dozens)|(?:\s+[\w'&.-]+){1,10}?\s+(?:agencies|departments|districts|authorities|leagues"
+     r"|utilities|operators|organi[sz]ations|cities|counties|municipalities|governments"
+     r"|institutions|associations)\s+(?:nationwide|worldwide|statewide|across the (?:country|nation)"
+     r"|in \d+ states|in all 50 states))" + _NP +
      r"|\b(?:coach|coaches|coaching|sponsor|sponsors|sponsoring)"
      r" (?:local |our |my |their |kids'? )?(?:youth|little league"
      r"|kids|high school|club)\b(?:" + _NP + r")?"),
@@ -626,28 +683,65 @@ def buyer_text(clause: str) -> str:
     """The clause as the buyer words read it: every span of boilerplate cut
     out, a bar in its place (no buyer word reads across one), or nothing at
     all when the clause is an EEO statement or an invitation to apply."""
+    return _cut(clause)[0]
+
+
+# The kinds of boilerplate after which a "for" names no customer, whatever
+# the cut ended on: "volunteer with Habitat | for Humanity and local
+# affordable housing nonprofits".
+_PERK_KINDS = ("its benefits", "a volunteering programme")
+
+
+def _cut(clause: str) -> tuple[str, list[int]]:
+    """buyer_text, and where in it each bar ends that stands for a perk -
+    a benefit or volunteering, or a cut whose own words end in a perk
+    (_PERK, read in the clause BEFORE the cut: "paid leave", "tuition
+    reimbursement", "an employee assistance program"). A "for" right after
+    such a bar is the perk's, not a customer cue (_frames)."""
     if any(pat.search(clause) for _what, pat in _BOILER_CLAUSES):
-        return ""
+        return "", []
     # every match, overlapping ones too: in "pre-tax commuter benefits for
     # public transportation" one kind's "pre-tax ..." stops at "for", and its
     # "commuter benefits for ..." starts inside it
     spans = []
-    for _what, pat in _BOILER:
+    for what, pat in _BOILER:
         m = pat.search(clause)
         while m:
             if m.end() > m.start():
-                spans.append(m.span())
+                spans.append((m.start(), m.end(), what))
             m = pat.search(clause, m.start() + 1)
     spans.sort()
-    out, at = [], 0
-    for a, b in spans:
+    out, perks, at, n = [], [], 0, 0
+    for a, b, what in spans:
         if b <= at:
             continue
-        out += [clause[at:a]] if a > at else []
+        if a > at:
+            out.append(clause[at:a])
+            n += a - at
         out.append(" | ")
+        n += 3
+        if what in _PERK_KINDS or _PERK.search(clause[max(0, b - 40):b] + " "):
+            perks.append(n)
         at = b
     out.append(clause[at:])
-    return "".join(out)
+    return "".join(out), perks
+
+
+def _read(text: str) -> tuple[str, list[int]]:
+    """The text as the frames read it - its clauses, each cut (_cut), joined
+    by _CLAUSE - and where each perk's bar ends in it."""
+    sep = f" {_CLAUSE} "
+    parts, perks, n = [], [], 0
+    for c in clauses(text):
+        x, ends = _cut(c)
+        if not x.strip(" |"):
+            continue
+        if parts:
+            n += len(sep)
+        perks += [n + e for e in ends]
+        parts.append(x)
+        n += len(x)
+    return sep.join(parts), perks
 
 
 # ------------------------------------------------- the frames that name a buyer
@@ -665,7 +759,9 @@ _OCCUPATION = re.compile(
 _CUES = (
     # what the company does for them
     r"\bserv(?:e|es|ed|ing)\b(?!\s+(?:as|on|in)\b)",
-    r"\bhelp(?:s|ed|ing)?\b",
+    # not the help a perk gives ("help finding affordable housing near the
+    # office")
+    r"\bhelp(?:s|ed|ing)?\b(?!\s+(?:finding|find|locating|locate|you find|with relocation)\b)",
     r"(?<!public )\bpower(?:s|ed|ing)?\b",
     r"\bsupport(?:s|ed|ing|ers? of)?\b(?!\s+(?:our |the )?local\s+(?!(?:governments?|agencies"
     r"|jurisdictions|municipalities|law enforcement|public sector)\b))",
@@ -681,21 +777,55 @@ _CUES = (
     r"\bsell(?:s|ing)?\b|\bsold\b|\bsales (?:to|into)\b",
     r"\b(?:provid|deliver|bring|market|pitch|present|demo)\w*\s+(?:[\w'/.&-]+\s+){0,6}?(?:to|into)\b",
     r"\bappl(?:ies|ied|ying)\s+(?:[\w'/.&-]+\s+){1,6}?to\b",
-    r"\b(?:provid|offer|giv|equip|furnish)\w*\b(?=(?:\s+[\w'/.&-]+){1,8}?\s+with\b)",
+    # ("provides state and local governments with AI tools"; not the "with"
+    # of another verb: "offer pet insurance and partner with a local
+    # animal shelter")
+    r"\b(?:provid|offer|giv|equip|furnish)\w*\b(?=(?:\s+(?!(?:partner|work|collaborat|engag|connect"
+    r"|meet|volunteer)\w*\b)[\w'/.&-]+){1,8}?\s+with\b)",
     r"\btarget(?:s|ed|ing)?\b|\baim(?:s|ed|ing)?\s+(?:\w+\s+)?at\b|\bcater(?:s|ed|ing)?\s+to\b"
     r"|\b(?:geared|oriented)\s+(?:to|toward|towards|for)\b|\baddress(?:es|ed|ing)\b"
     r"|\bpitch(?:es|ed|ing)\b|\b(?:lists|names)\b(?!\s+of\b)",
     r"\b(?:implementations?|deployments?|installations?|rollouts?|pilots?)\s+(?:\w+\s+){0,2}?"
     r"(?:at|with|in|across|for)\b",
-    r"\bpartner(?:s|ed|ing|ships?)?\s+(?:\w+\s+)?(?:with|of|to|for)\b",
+    # not one local charity a team gives time to ("partner with a local animal
+    # shelter for adoption days")
+    r"\bpartner(?:s|ed|ing|ships?)?\s+(?:\w+\s+)?(?:with|of|to|for)\b"
+    r"(?!\s+an?\s+(?:local|nearby|neighborhood)\b)",
     r"\b(?:work|works|working|worked)\s+(?:\w+\s+){0,3}?(?:with|alongside)\b",
     r"\b(?:relationships?|engage\w*|collaborat\w*|footprint)\s+(?:\w+\s+)?(?:with|among)\b",
     r"\b(?:advisor|adviser|partner|provider|vendor|supplier)\s+(?:to|of|for)\b",
     r"\b(?:customers?|clients?|buyers?|audiences?|markets?|sectors?|segments?|verticals?|industries"
     r"|settings|spaces|site types|uses|use cases|sector headings|customer base|client base|user base"
     r"|users|kinds of (?:clients|customers|buyers))"
-    r"\s+(?:\w+\s+){0,6}?(?:include|includes|included|including|such as|like|are|range|ranging|span"
-    r"|spanning|across|in|from|cover|covers|counts?|as)\b",
+    r"\s+(?:\w+\s+){0,6}?(?:include|includes|included|including|such as|like|are|is|was|were|range"
+    r"|ranges|ranging|span|spans|spanning|across|in|from|cover|covers|counts?|as)\b",
+    # the lines of a sales or implementation ad (fourth review): "call on
+    # planning directors", "prospect into community colleges", "respond to
+    # RFPs from housing authorities", "run discovery calls with economic
+    # development directors", "train judges and court clerks on our e-filing
+    # system", "deep network among police chiefs", "the full sales cycle
+    # with", "over half of our revenue comes from K-12"
+    r"\bcall(?:s|ed|ing)?\s+on\b|\bengages?\b(?!\s+in\b)",
+    r"\b(?:new\s+|net-new\s+)?(?:business|deals|contracts|logos)\s+(?:with|from|across|among|at)\b",
+    r"\b(?:procurement|pipeline|purchasing|buying)\s+(?:\w+\s+){0,2}?(?:with|among|across|at|within)\b",
+    r"\bprospect(?:s|ed|ing)?\s+(?:in|into|to|across|within|among)\b",
+    r"\b(?:rfps?|rfqs?|rfis?|rfos?|bids?|solicitations?|tenders?)\s+(?:\w+\s+){0,2}?"
+    r"from\b",
+    r"\b(?:calls?|meetings?|demos?|demonstrations?|conversations?|discussions?)\s+(?:\w+\s+){0,2}?"
+    r"with\b",
+    r"\b(?:train|trains|trained|training|onboard|onboards|onboarded|onboarding)\b"
+    r"(?=(?:\s+[\w'/.&-]+){1,8}?\s+on\b)",
+    r"\b(?:networks?|contacts|connections|rolodex)\s+(?:of\s+(?:\w+\s+){1,2})?(?:in|among|across"
+    r"|within)\b",
+    r"\bsales cycles?\s+(?:\w+\s+){0,2}?(?:with|for|in|at|into)\b",
+    r"\b(?:revenue|bookings|business|sales|growth|arr)\s+(?:\w+\s+){0,2}?"
+    r"(?:comes?|came|coming|derives?|derived|split|splits|divided)\s+(?:\w+\s+)?"
+    r"(?:from|between|across|among)\b",
+    # a product line and the functions it covers ("Municipal operations
+    # software: permitting, licensing, code enforcement", "management
+    # software including permits, licenses and code enforcement")
+    r"\b(?:software|platforms?|solutions?|suites?|systems?|modules?|products?|applications?"
+    r"|apps?)\s*(?::|\s(?:including|includes|such as|covering|spanning)\b)",
     r"\b(?:customers?|clients?|buyers?|markets?|sectors?|segments?|verticals?|industries|audiences?)"
     r"\s*:",
     r"\b(?:case stud(?:y|ies)|customer stor(?:y|ies)|testimonials?)\b",
@@ -703,26 +833,47 @@ _CUES = (
     r"\b(?:expand|grow)\w*\s+(?:\w+\s+){0,2}?(?:into|in|across|within)\b",
     r"\b(?:focus(?:ed|es|ing)?|speciali[sz]\w+|dedicated|exclusively)\s+(?:on|in|to)\b",
     r"\b(?:territory|territories|book of business|accounts?|portfolio)\s+(?:of|across|in|covering"
-    r"|with|at|including)\b",
+    r"|covers|with|at|including|includes|include|spans|spanning)\b"
+    r"|\b(?:territory|territories|book of business)\s*:",
     r"\bacross\b(?!\s+(?:the street\s+)?from\b)",
     r"\bthroughout\b",
 )
-_CUE = re.compile("|".join(_CUES), re.I)
+# Every cue is found, overlapping ones too: in "our Public Sector team
+# selling to cities and counties in ..." the market cue "Sector team ... in"
+# must not swallow "selling to" (each match is the group inside a lookahead).
+_CUE = re.compile("(?=(" + "|".join(_CUES) + "))", re.I)
 # ... and none of them frames the company's own people ("we support
 # employees who coach youth sports", "a program for employees of public
 # universities"): a cue followed by them names no customer.
 _OWN_PEOPLE = re.compile(r"\s+(?:(?:our|all|every|each|eligible|new|full-time|its|your)\s+)?"
                          r"(?:employees?|staff|team ?members?|team|people|you|yourself|everyone"
-                         r"|families|dependents)\b", re.I)
+                         r"|families|dependents)\b"
+                         r"|\s+your\s+(?:local|own|nearby|neighborhood|child's|kids'?|children's)\b",
+                         re.I)
 # "for" presents its object as the customer ("software for transit
 # agencies"), unless what comes before it is a perk or a sum ("a stipend
-# for", "commuter benefits for", "time off for", "$100 a month for").
+# for", "commuter benefits for", "time off for", "$100 a month for", "an FSA
+# can be used for", "registration fees for", "grants for", "qualify for") -
+# read in the text BEFORE its cuts, so "paid leave for", "tuition
+# reimbursement for" and "an employee assistance program for" are perks too
+# (_read) - and unless what follows is the organisations a company sells to
+# ("employee assistance programs for state government and school districts").
 _FOR = re.compile(r"\bfor\b", re.I)
+# what may stand between a perk and its "for" ("paid parental leave,
+# including for", "a dependent care account you can use for")
+_PERK_FILL = (r"(?:,?\s+(?:is|are|be|also|can|may|could|used|use|usable|you|employees|including"
+              r"|incl\.|even|especially))*")
 _PERK = re.compile(
     r"(?:\b(?:stipends?|reimburse\w*|allowances?|subsid\w*|budgets?|credits?|discounts?|pass(?:es)?"
     r"|cards?|benefits?|insurance|coverage|leave|off|pto|days?|hours?|weeks?|months?|years?"
     r"|available|eligible|covered|paid|memberships?|match(?:es|ing)?|perks?|funds?|dollars|money"
-    r"|time)|\$[\d,.]+k?|\b\d[\d,.]*k?)\s+(?:(?:is|are|be|also)\s+)*$", re.I)
+    r"|time|fsas?|hsas?|fees?|grants?|qualif(?:y|ies|ied)|(?:care|spending|savings) accounts?"
+    r"|(?:assistance|discount|perks?|benefits?|wellness|rewards?|recognition|referral|giving"
+    r"|matching) programs?)|\$[\d,.]+k?|\b\d[\d,.]*k?)" + _PERK_FILL + r",?\s+$", re.I)
+_PERK_ONLY = re.compile(_PERK_FILL + r",?\s*", re.I)
+_FOR_ORGS = re.compile(r"(?:\s+[\w'&-]+){0,4}?\s+(?:agencies|departments|districts|governments?"
+                       r"|municipalities|cities|counties|authorities|utilities|jurisdictions|operators"
+                       r"|courts|co-ops|cooperatives)\b", re.I)
 # A market cue: a market, never an occupation ("experience in K-12", not
 # "experience in law enforcement").
 _MARKET_CUE = re.compile(
@@ -788,12 +939,14 @@ _MARKETS = (r"sales|selling|markets?|marketplace|customers?|clients?|accounts?|v
             r"|communications|notifications?|data|courseware|curriculum|content|equipment|devices"
             r"|hardware|vehicles|cameras|radios|drones|signage|displays|kiosks|sensors|assessments"
             r"|reports|report writing|call handling|enrollment|eligibility|records management"
-            r"|broadband|modules|programs"
+            r"|broadband|modules|programs|go-to-market|go to market|copilots?|plan review"
             r"|account (?:executives?|managers?|directors?)|business development|(?-i:BDRs?|SDRs?)"
             r"|customer success|client success|solutions? (?:engineers?|consultants?|architects?)"
             r"|implementations?|consultants?|specialists?|strategists?|(experience)")
-_GAP = (r"(?:'s|s')?(?:,?\s+(?!(?:for|to|at|in|with|by|from|near|of|on|is|are|was|were|be|has|have"
-        r"|that|which|who|we|our|you|the|a|an|its|their)\b)[\w'/-]+){0,4}?")
+# (never past a perk: "youth sports discounts and family programs")
+_GAP = (r"(?:'s|s')?(?:(?:,?\s+|/)(?!(?:for|to|at|in|with|by|from|near|of|on|is|are|was|were|be|has|have"
+        r"|that|which|who|we|our|you|the|a|an|its|their|discounts?|stipends?|reimbursements?"
+        r"|allowances?|subsid(?:y|ies)|perks?|memberships?)\b)[\w'/-]+){0,4}?")
 _AFTER = re.compile(_GAP + r"\s+(?:" + _MARKETS + r")\b", re.I)
 # How many of them ("300 transit agencies", "hundreds of colleges"), not a
 # span of time or distance ("5 years of", "50 miles of").
@@ -826,25 +979,75 @@ _FOR_GOV = re.compile(
 # it supports ..."), never after a cut (what a cut leaves may be its tail).
 _IN = re.compile(r"\s*in\s+(?:the\s+)?", re.I)
 # Organisations named after "at" ("pricing at airport parking facilities").
+# ... never where someone worked ("previously worked at transit agencies")
+_WORKED = re.compile(r"\b(?:work|works|worked|working|employed|employment|interned|internships?"
+                     r"|careers?|tenure|stints?|previously|formerly)\s+(?:\w+\s+){0,2}?$", re.I)
 _AT = re.compile(r"\bat\s+(?:[\w'&-]+\s+){0,5}?(?:departments|agencies|districts|authorities"
                  r"|facilities|offices|organi[sz]ations|orgs|institutions|operators|providers"
                  r"|governments)\b", re.I)
 
 
-def _frames(t: str) -> dict:
+def _perk_for(t: str, m: re.Match, perks) -> bool:
+    """Whether the "for" m of t is a perk's (_PERK, before or across its
+    cut) rather than a customer cue - which it still is when the
+    organisations a company sells to follow it (_FOR_ORGS)."""
+    s = m.start()
+    # only the nearest bar before it can be a perk's: a bar between them
+    # stops the filler
+    i = bisect.bisect_right(perks, s)
+    perk = _PERK.search(t, max(0, s - 40), s) or (i and _PERK_ONLY.fullmatch(t, perks[i - 1], s))
+    if not perk:
+        return False
+    end = t.find("|", m.end())
+    org = _FOR_ORGS.match(t, m.end(), len(t) if end < 0 else end)
+    return not (org and _CLAUSE not in org.group(0))
+
+
+def _frames(t: str, perks=()) -> dict:
     """Where the frames sit in t, a text of clauses joined by _CLAUSE (each
     clause's boilerplate already cut to a bar): the ends of the governing
-    cues, the starts of the subject predicates, and the spans after "at"."""
+    cues, the starts of the subject predicates, and the spans after "at".
+    perks: where in t each perk's bar ends (_read)."""
     gov, market = [], []
     for pat in _GOVERNING:
-        gov += [m.end() for m in pat.finditer(t)]
-    gov += [m.end() for m in _FOR.finditer(t) if not _PERK.search(t, max(0, m.start() - 40), m.start())]
+        gov += [m.end(1) if pat is _CUE else m.end() for m in pat.finditer(t)]
+    perks = sorted(perks)
+    gov += [m.end() for m in _FOR.finditer(t) if not _perk_for(t, m, perks)]
     gov = [e for e in gov if not _OWN_PEOPLE.match(t, e)]
     market += [m.end() for m in _MARKET_CUE.finditer(t)]
-    return {"gov": sorted(gov), "market": sorted(market),
+    return {"gov": sorted(gov), "market": sorted(market), "perks": set(perks),
             "subject": sorted(m.start() for m in _SUBJECT.finditer(t)),
             "for_gov": sorted(m.start() for m in _FOR_GOV.finditer(t)),
-            "at": [m.span() for m in _AT.finditer(t)]}
+            "at": [m.span() for m in _AT.finditer(t)
+                   if not _WORKED.search(t, max(0, m.start() - 40), m.start())]}
+
+
+# A CUE STOPS AT A CUT BAR (fourth review, 2026-12-15) - the cut may have
+# been the very thing it governed - unless the cut was an aside inside its
+# phrase: the cue stands outside the cut, the cut is no benefit or
+# volunteering (a perk's bar, _cut), and the words after the bar begin the
+# cue's own object rather than carry on the cut's list. "Our customers are |
+# : transit agencies and MPOs" reads (the cut was "subject to Title VI");
+# "Join us for | : food banks, animal shelters and public schools" (the cut
+# was "quarterly volunteer days at local nonprofits") and "We support | and
+# EMS crews" (the cut was "former police officers, firefighters") do not.
+_LIST_ON = re.compile(r"\s*(?:,|(?:and|or|nor|plus)\b)", re.I)
+
+
+def _governs(t: str, ends: list[int], start: int, a: int, perks) -> bool:
+    """Whether a cue in its clause (ends: where the cues end, sorted; start:
+    where the clause starts) governs the word at a. Only the nearest cue
+    before the word need be asked: a bar that stops it stops every cue
+    before it too."""
+    i = bisect.bisect_right(ends, a)
+    if not i or ends[i - 1] < start:
+        return False
+    q = t.find("|", ends[i - 1], a)
+    while q >= 0:
+        if q + 2 in perks or _LIST_ON.match(t, q + 1):
+            return False
+        q = t.find("|", q + 1, a)
+    return True
 
 
 def _framed(t: str, m: re.Match, f: dict) -> str | None:
@@ -854,9 +1057,10 @@ def _framed(t: str, m: re.Match, f: dict) -> str | None:
     end = t.find(_CLAUSE, b)
     end = len(t) if end < 0 else end
     job = bool(_OCCUPATION.search(m.group(0)))
-    if any(start <= e <= a for e in f["gov"]):
+    perks = f.get("perks") or ()
+    if _governs(t, f["gov"], start, a, perks):
         return "cue"
-    if not job and any(start <= e <= a for e in f["market"]):
+    if not job and _governs(t, f["market"], start, a, perks):
         return "market cue"
     cut = max(t.rfind("|", 0, a), start)
     if any(b <= s < end and "|" not in t[b:s] for s in f["subject"]):
@@ -925,9 +1129,9 @@ def _title(text: str) -> str:
 
 def buyers_named(text: str, patterns: dict[str, list[re.Pattern]]) -> list[str]:
     """The sectors whose buyer this text names, in schema order: read clause
-    by clause, each clause's boilerplate cut out (buyer_text), and a buyer
-    word counted only in a frame that presents it as a buyer (_framed)."""
-    t = f" {_CLAUSE} ".join(x for x in (buyer_text(c) for c in clauses(text)) if x.strip(" |"))
+    by clause, each clause's boilerplate cut out (_read), and a buyer word
+    counted only in a frame that presents it as a buyer (_framed)."""
+    t, perks = _read(text)
     if not t:
         return []
     f = None
@@ -943,7 +1147,7 @@ def buyers_named(text: str, patterns: dict[str, list[re.Pattern]]) -> list[str]:
                 continue
             for m in p.finditer(t):
                 if f is None:
-                    f = _frames(t)
+                    f = _frames(t, perks)
                 if _framed(t, m, f):
                     break
             else:
@@ -956,8 +1160,8 @@ def buyers_named(text: str, patterns: dict[str, list[re.Pattern]]) -> list[str]:
 def buyer_frames(text: str, patterns: dict[str, list[re.Pattern]]) -> list[tuple]:
     """Every buyer word in the text as (sector, the words, its frame or None):
     what buyers_named read and why, for a check's message or a person."""
-    t = f" {_CLAUSE} ".join(x for x in (buyer_text(c) for c in clauses(text)) if x.strip(" |"))
-    f = _frames(t)
+    t, perks = _read(text)
+    f = _frames(t, perks)
     title = " | ".join(buyer_text(c) for c in clauses(_title(text)))
     return [(s, m.group(0), _framed(t, m, f) or ("title" if title and m.group(0) in title else None))
             for s, ps in patterns.items() for p in ps for m in p.finditer(t)]
