@@ -508,11 +508,19 @@ sends as it always has and the morning job does a dry run.
    ruleset there is nothing to do.
 
 **To hand it back to the nightly:** delete the variable, or set it to
-anything but `1`. **If a run goes red:** "sent by the fallback schedule" or
-"the nightly stood in" means the mail went out late and the Worker did not
-ask GitHub that morning (its token expires: README step 1 again). "COULD NOT
-CLAIM" means nothing was sent; those roles go out in the next digest. Never
-re-run refresh.yml to send a digest: it re-runs the whole night.
+anything but `1`. **If morning-digests goes red:** "sent by the fallback
+schedule" means the mail went out late and the Worker did not ask GitHub
+that morning (its token expires: README step 1 again); "COULD NOT CLAIM"
+means nothing was sent, and those roles go out in the next digest. **The
+nightly never goes red over the digests' claim** (the role review runs only
+after a nightly that succeeded): it says so in a warning and in one issue
+assigned to you, "The alert digests need a look". "The nightly did" there
+means the morning sent nothing that day and the nightly sent last night's
+roles instead (the Worker again); "sent them anyway" means the day could
+not be claimed before the morning was live (a tag ruleset, step 5); "sent nothing" means
+it could not tell whether a morning run had. Close the issue when you have
+looked. Never re-run refresh.yml to send a digest: it re-runs the whole
+night.
 
 ## 3. Signed-in only until launch (decided 2026-10-05)
 **Read §3a first. Since 2026-11-13 Access covers `/admin` ONLY, for good.**

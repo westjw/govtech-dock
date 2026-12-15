@@ -3931,8 +3931,14 @@ starts, the 12-10 digest at 22:21 UTC). What holds now:
   runs one sends and the other sends nothing. Not KV (no compare-and-set,
   eventually consistent) and not a file on main (it would have to join
   `govtech-dock-data`, where a pending digest is cancelled by the next data
-  job, and it would build Pages every weekday). A claim nobody can settle
-  (origin unreachable) sends nothing and fails the run. The claim comes
+  job, and it would build Pages every weekday). Every look at origin and the
+  tag's push are tried three times (`CLAIM_TRIES`, `CLAIM_WAITS`); one dropped
+  answer made the day unclaimable until review 2026-12-14. A claim still
+  unsettled (origin unreachable, a tag ruleset): the morning sends nothing
+  and fails its own run; a nightly standing in sends nothing; the nightly on
+  its own turn (the morning not live) SENDS ANYWAY with a warning, as it did
+  before the claim existed (owner's rule for the move: the lock only has to
+  hold once the morning job is live). The claim comes
   first, so a run that dies half-way leaves its unreached subscribers'
   roles to the next digest; never two is the side it fails on. No claim at
   a weekend (no cadence runs).
@@ -3941,8 +3947,13 @@ starts, the 12-10 digest at 22:21 UTC). What holds now:
   window has passed) claims a weekday no morning run claimed (the Worker's
   token expired and GitHub dropped the fallback; the switch flipped after a
   dry morning) and sends what that morning would have, the roles through
-  LAST night (`role_of`); its next step then fails
-  the run so the owner hears. Without it a Wednesday flip cost a weekly
+  LAST night (`role_of`); its next step says so and NEVER FAILS THE RUN: a
+  `::warning::`, the run's summary, and one assigned issue ("The alert
+  digests need a look", a comment for each later night while it is open),
+  the same for a claim the nightly could not settle. It ended in `exit 1`
+  until review 2026-12-14, and role-review.yml runs only after a
+  daily-refresh that SUCCEEDED, so every stand-in night skipped the role
+  review. Without it a Wednesday flip cost a weekly
   subscriber a week. It began at noon until review 2026-12-14: a nightly
   reaching its send step at 10 or 11 on the day the switch moved after a dry
   morning did a dry run too, and nobody was sent that weekday. A switch
@@ -3972,10 +3983,13 @@ starts, the 12-10 digest at 22:21 UTC). What holds now:
   claim makes a second run that day a no-op. **refresh.yml still may not**:
   it re-runs the whole night.
 - Checks: `check_the_digest_switch_has_one_sender` (the rule over typed
-  values, main() in both positions and in a day's order, the wiring of both
-  workflows), `check_a_digest_day_is_claimed_once` (real git on a bare repo in
-  a temp folder: same commit, four runs racing, a hand-made tag, an
-  unreachable origin), `check_each_role_is_mailed_once_across_the_morning_move`
+  values, main() in both positions and in a day's order, a switch flipped at
+  09:00 with the nightly sending at 10 or 11, an unsettled claim in each
+  sender's position, the wiring of both workflows and that refresh.yml's
+  alarm never fails the run), `check_a_digest_day_is_claimed_once` (real git
+  on a bare repo in a temp folder: same commit, four runs racing, a
+  hand-made tag, a look and a push that fail once, a push refused every
+  time, an unreachable origin), `check_each_role_is_mailed_once_across_the_morning_move`
   (three weeks of December through main(): every role once to a daily, a
   twice and a weekly subscriber, never two digests a day, no cadence day
   lost but the daily's two days of the move itself),

@@ -46,7 +46,11 @@ Three rules that keep this from becoming a spam cannon:
      and git refuses to create a tag that exists, so of two runs that overlap
      (the morning trigger and its fallback schedule, a retried dispatch, a
      switch flipped between the evening and the next morning) one claims and
-     the other sends nothing (claim_day).
+     the other sends nothing (claim_day). A claim nobody can settle, after
+     three tries: the morning sends nothing and fails its run; a nightly
+     standing in sends nothing; the nightly on its own turn (the morning not
+     live) sends anyway, as it did before the claim existed. Neither nightly
+     case fails daily-refresh, which the role review waits on.
   6. NOT ZERO EITHER. Once the morning sends, the nightly STANDS IN for a
      weekday the morning never claimed (its trigger broken and its fallback
      not run, or the switch flipped after a dry morning and before the
@@ -487,16 +491,42 @@ def main() -> int:
             f"{a.sender} run {os.environ.get('GITHUB_RUN_ID', 'outside Actions')}"
             f" (attempt {os.environ.get('GITHUB_RUN_ATTEMPT', '1')}), roles through {through}"
             + (", standing in for the morning" if role == "stand-in" else ""))
-        if claimed is None:
+        # A CLAIM NOBODY COULD SETTLE (claim_day has tried three times) is the
+        # sender's own rule, and the nightly's NEVER FAILS ITS RUN (review,
+        # 2026-12-14): role-review.yml runs only after a daily-refresh that
+        # succeeded, so a red nightly costs the night's role review as well.
+        if claimed is None and a.sender == "nightly" and role == "send":
+            # BEFORE THE MORNING IS LIVE the nightly sends, as it did every
+            # weekday before the claim existed (owner's rule for the move): no
+            # other job sends while MORNING_DIGESTS is off, so the lock has
+            # nothing to hold yet, and a tag ruleset or a GitHub outage must
+            # not cost subscribers their day.
+            print(f"::warning::Could not claim {today}'s alert digests ({why}). The morning "
+                  f"job is not sending ({SWITCH} is {os.environ.get(SWITCH)!r}), so the nightly "
+                  f"sends them anyway, as it did before the claim existed.", flush=True)
+            _tell_the_workflow("claim_trouble", "sent")
+        elif claimed is None and a.sender == "nightly":
+            # STANDING IN, THE LOCK HOLDS: the morning may have sent them, and
+            # two digests in a day is the side not to fail on. Last night's
+            # roles wait for the next digest. Said, not failed.
+            print(f"::warning::Could not claim {today}'s alert digests ({why}), so the nightly "
+                  f"did not stand in for the morning: a morning run may have sent them. If "
+                  f"none did, those roles go out in the next digest.", flush=True)
+            _tell_the_workflow("claim_trouble", "held")
+            return 0
+        elif claimed is None:
+            # the morning's own workflow, which nothing waits on: fail it, so
+            # the owner is mailed that a weekday morning sent nothing
             print(f"COULD NOT CLAIM {today}: {why}. Nothing was sent; the roles wait for "
                   f"the next digest.", file=sys.stderr)
             return 1
-        if not claimed:
+        elif not claimed:
             print(f"{today}'s digests are another run's ({why}). Nothing sent by this one."
                   + (" The morning sent them, as it should." if role == "stand-in" else ""))
             return 0
-        print(f"{today}: {why}", flush=True)
-        _tell_the_workflow("claimed", "1")
+        else:
+            print(f"{today}: {why}", flush=True)
+            _tell_the_workflow("claimed", "1")
         if role == "stand-in":
             # LOUD: the morning's trigger and its fallback both missed a weekday
             print(f"::warning::No morning run claimed {today}'s alert digests, so the nightly "

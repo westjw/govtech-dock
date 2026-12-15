@@ -421,18 +421,47 @@ jobs:
             python scripts/send_digests.py --sender nightly
           fi
 
-      - name: Say if the nightly stood in for the morning
-        # MORNING_DIGESTS is "1" and no morning run had claimed today's
-        # digests by this evening, so the step above sent them. The mail went
-        # out; this fails the run so the owner hears that digest.yml did not
-        # run on a weekday (the Worker's token, or GitHub dropping the
-        # fallback schedule). The steps after it each carry their own if:
-        # (!cancelled() or always()), so they still run; a step added after it
-        # without one would be skipped on such a night.
-        if: ${{ always() && steps.digests.outputs.stood_in == '1' }}
+      - name: Say if the nightly stood in for the morning or could not claim the day
+        # SAID, NEVER FAILED (review, 2026-12-14). This step ended in exit 1,
+        # and role-review.yml runs only after a daily-refresh that SUCCEEDED,
+        # so every night the nightly stood in also skipped the role review and
+        # its quick rebuild. What the owner needs is to hear it: a warning on
+        # the run, a line in its summary, and ONE open issue, assigned (GitHub
+        # mails the owner about an issue only when assigned), with a comment
+        # for each later night until it is closed. Nothing here can fail.
+        #   stood_in=1          MORNING_DIGESTS is "1", no morning run had
+        #                       claimed today by the send step, so the nightly
+        #                       sent them (the Worker's token, or GitHub
+        #                       dropping the fallback schedule)
+        #   claim_trouble=sent  the morning is not live and the day could not
+        #                       be claimed after three tries, so the nightly
+        #                       sent anyway, as before the claim existed (a tag
+        #                       ruleset: DEPLOY.md §3g)
+        #   claim_trouble=held  standing in, the day could not be claimed, so
+        #                       nothing was sent: a morning run may have
+        if: ${{ always() && (steps.digests.outputs.stood_in == '1' || steps.digests.outputs.claim_trouble != '') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TROUBLE: ${{ steps.digests.outputs.claim_trouble }}
         run: |
-          echo "::error::No morning run sent today's alert digests, so the nightly did. Check digest.yml's runs and the Worker sledjobs-digest-clock (deploy/digest-cron/README.md)."
-          exit 1
+          DAY=$(date +%F)
+          if [ "$TROUBLE" = "sent" ]; then
+            SAID="$DAY: the nightly could not claim the day's alert digests (the tag digests/$DAY) after three tries, and sent them anyway, as before the morning job existed. If a repository ruleset covers tags, let GitHub Actions create digests/* (DEPLOY.md §3g); if not, GitHub did not answer and nothing is needed."
+          elif [ "$TROUBLE" = "held" ]; then
+            SAID="$DAY: no morning run had claimed the day's alert digests by the nightly's send step, and the nightly could not claim the day either (three tries), so it sent nothing: a morning run may have. If none did, those roles go out in the next digest. Check digest.yml's runs and the Worker sledjobs-digest-clock (deploy/digest-cron/README.md)."
+          else
+            SAID="$DAY: no morning run sent the day's alert digests, so the nightly did (the roles through last night). Check digest.yml's runs and the Worker sledjobs-digest-clock (deploy/digest-cron/README.md): its GitHub token may have expired."
+          fi
+          echo "::warning::$SAID"
+          echo "$SAID" >> "$GITHUB_STEP_SUMMARY"
+          TITLE="The alert digests need a look"
+          N=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ -n "$N" ]; then
+            gh issue comment "$N" --body "$SAID" || echo "Could not comment on issue #$N; the warning above stands."
+          else
+            gh issue create --title "$TITLE" --body "$SAID" --assignee "$GITHUB_REPOSITORY_OWNER" \
+              || echo "Could not open an issue; the warning above stands."
+          fi
 
       # ---------------------------------------- the board this run built
       - name: Self-test the board this run built

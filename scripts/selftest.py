@@ -16246,6 +16246,36 @@ def check_the_digest_switch_has_one_sender() -> int:
                 errors += fail(f"the morning exited {rc} when {why}; {rc_due} is due")
             if answer[0] is None and "COULD NOT CLAIM" not in err:
                 errors += fail(f"a claim nobody could settle was not reported: {err[-160:]!r}")
+    # ---- the nightly never fails daily-refresh on a claim nobody could settle --
+    # (review, 2026-12-14: it exited 1, and role-review.yml runs only after a
+    # refresh that succeeded). Before the morning is live it sends anyway, as
+    # it did before the claim existed; standing in it holds the lock and sends
+    # nothing. Either way a warning, the workflow told, and exit 0.
+    for switch, hour, answer, mails, said in (
+            (None, 18, (None, "could not ask origin"), 1, "claim_trouble=sent"),
+            ("0", 3, (None, "the tag did not reach origin"), 1, "claim_trouble=sent"),
+            ("1", 18, (None, "could not ask origin"), 0, "claim_trouble=held"),
+            ("1", 10, (None, "the tag did not reach origin"), 0, "claim_trouble=held"),
+            (None, 18, (False, "taken by run 1"), 0, ""),
+            ("1", 18, (False, "taken by the morning"), 0, "")):
+        with _digest_world(subs, board) as w:
+            w.claim_answer = answer
+            outfile = w.root / "out.txt"
+            outfile.write_text("")
+            rc, out, err = w.run("nightly", "2026-12-15", switch, hour=hour, output=outfile)
+            what = f"the nightly at {hour}:30 with MORNING_DIGESTS={switch!r} and the claim {answer[0]}"
+            lines = outfile.read_text().split()
+            if rc != 0:
+                errors += fail(f"{what} exited {rc}: daily-refresh fails and the night's role "
+                               f"review is skipped ({err[-120:]!r})")
+            if len(w.mailed) != mails:
+                errors += fail(f"{what} sent {len(w.mailed)} mail(s); {mails} due"
+                               + (" - before the morning is live the nightly sends as it always "
+                                  "did" if mails else " - standing in, the lock holds"))
+            if lines != ([said] if said else []):
+                errors += fail(f"{what} told its workflow {lines}, not {[said] if said else []}")
+            if said and "::warning::" not in out:
+                errors += fail(f"{what} gave no warning on the run")
     # ---- and a person's run (no --sender) claims nothing, as before -----------
     with _digest_world(subs, board) as w:
         w.run(None, "2026-12-14", None)
@@ -16293,14 +16323,23 @@ def check_the_digest_switch_has_one_sender() -> int:
             errors += fail(f"{name}'s send step sets no git identity, and the day's claim "
                            f"is an annotated tag, which needs one")
         if name == "refresh.yml":
+            # SAID, NEVER FAILED (review, 2026-12-14): role-review.yml runs only
+            # after a daily-refresh that succeeded, so an alarm that exits 1
+            # skipped the night's role review on every stand-in night
             sid = step[0].get("id")
             later = steps[steps.index(step[0]) + 1:]
             alarm = [s_ for s_ in later if f"steps.{sid}.outputs.stood_in" in str(s_.get("if") or "")]
-            if not sid or not alarm or "always()" not in str(alarm[0].get("if")) or \
-                    "exit 1" not in str(alarm[0].get("run")):
-                errors += fail("refresh.yml does not fail the run when the nightly stood in for "
-                               "the morning: a weekday the morning job never ran would pass "
-                               "unnoticed, with the digest back in the evening")
+            cond, body = (str(alarm[0].get("if")), str(alarm[0].get("run"))) if alarm else ("", "")
+            if not sid or not alarm or "always()" not in cond or \
+                    f"steps.{sid}.outputs.claim_trouble" not in cond or "::warning::" not in body \
+                    or "gh issue create" not in body or "gh issue comment" not in body:
+                errors += fail("refresh.yml does not say, on the run and in one assigned issue, "
+                               "that the nightly stood in for the morning or could not claim the "
+                               "day: a weekday the morning job never ran would pass unnoticed")
+            if re.search(r"\bexit\s+[1-9]|::error::", body):
+                errors += fail("refresh.yml's stand-in alarm fails the run: daily-refresh then "
+                               "concludes as a failure and role-review.yml, which runs only after "
+                               "one that succeeded, skips the night")
     # ---- digest.yml, read as the structure it is ----------------------------------
     path = wf_dir / "digest.yml"
     if not path.exists():
