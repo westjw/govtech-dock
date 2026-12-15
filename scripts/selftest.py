@@ -18916,7 +18916,9 @@ def check_the_ci_role_review_reads_other_roles_out_of_their_own_share_after_the_
     share that pays for one chunk and a little reads the oldest twelve and never spends
     past it;
     a run the sellers stopped at its cap reads none; a run with no seller waiting that its
-    cap stops before the first call says NOTHING WAS READ; and on a refresh's run the share
+    cap stops before the first call says NOTHING WAS READ, and with only second looks says
+    it only when one's ad CHANGED (buyable), never for the same ad or a feed that gave none
+    (review, 2026-12-14); and on a refresh's run the share
     is the day's, less what those reads spent today (and the day's cap counts them)."""
     import copy
     import llm
@@ -18924,8 +18926,9 @@ def check_the_ci_role_review_reads_other_roles_out_of_their_own_share_after_the_
     errors = 0
     files = _rr_staff_files()
 
-    def run_with(share, files_=None, max_usd=5.0, bill_worst=False):
-        with _rr_world(files_ or files, _rr_staff_answer, ads={**_RR_ADS, **_RR_STAFF_ADS}) as w:
+    def run_with(share, files_=None, max_usd=5.0, bill_worst=False, ads=None):
+        with _rr_world(files_ or files, _rr_staff_answer,
+                       ads={**_RR_ADS, **_RR_STAFF_ADS} if ads is None else ads) as w:
             if bill_worst:
                 stub = llm.ask
 
@@ -18984,6 +18987,40 @@ def check_the_ci_role_review_reads_other_roles_out_of_their_own_share_after_the_
         errors += fail(f"with no seller waiting and no room for a call the review asked {len(asks)} and said "
                        f"{said.split(chr(10))[2][:160]!r}: the roles that are not sellers' waiting are a night "
                        f"lost too, and it says so")
+    # SECOND LOOKS ONLY (review, 2026-12-14): every role that is not a seller's was read a
+    # fortnight and more ago. With no room for a call, a night whose second looks had nothing
+    # new (the same ad, or no ad from the feed) lost nothing: no NOTHING WAS READ, and no stop
+    # for a chunk it would not send; a night with one whose ad CHANGED lost a buyable read
+    old = {"verdict": "UNCLEAR", "why": "no buyer named", "quote": None, "on": "2026-10-01", "by": "agent:x"}
+    looks = copy.deepcopy(lone)
+    looks["scope_reviews.json"] = {k: dict(old, ad_sha=rr.ad_digest(_RR_STAFF_ADS[k]))
+                                   for k in (_RR_IMPL, _RR_PAYROLL, _RR_DATA)}
+    no_data = {k: v for k, v in {**_RR_ADS, **_RR_STAFF_ADS}.items() if k != _RR_DATA}
+    rep, b, asks, reviews, said = run_with(5.0, looks, max_usd=0.0001, ads=no_data)
+    st = rep["staff"]
+    if asks or "NOTHING WAS READ" in said or b.stopped or st.get("changed") or st["unchanged"] != 2 \
+            or st.get("no_ad") != 1:
+        errors += fail(f"with only second looks whose ad had not changed (or whose feed gave none) and no room "
+                       f"for a call, the review asked {len(asks)}, stopped {b.stopped!r}, counted "
+                       f"{st.get('changed')} changed, {st['unchanged']} unchanged, {st.get('no_ad')} with no ad, "
+                       f"and said NOTHING WAS READ: {'NOTHING WAS READ' in said}: nothing buyable waited, so "
+                       f"nothing was lost and nothing is said")
+    looks["scope_reviews.json"][_RR_IMPL] = dict(old, ad_sha=rr.ad_digest("An older ad."))
+    rep, b, asks, reviews, said = run_with(5.0, looks, max_usd=0.0001, ads=no_data)
+    head = said.split("\n- Waiting", 1)[0]
+    if asks or "NOTHING WAS READ" not in head or "The 1 opening(s) waiting (1 of them read before" not in head \
+            or rep["staff"].get("changed") != 1 or reviews != looks["scope_reviews.json"]:
+        errors += fail(f"with a second look whose ad CHANGED and no room for a call the review asked "
+                       f"{len(asks)} and led its summary with {head.strip()[-200:]!r}: a buyable read was lost, "
+                       f"so it says NOTHING WAS READ (and writes nothing)")
+    # the feed is asked first only while the run may still ask: past its minutes, nothing is fetched
+    with _rr_world(looks, _rr_staff_answer, ads=no_data) as w:
+        b = rr.Budget(max_usd=5, max_profiles=0, max_minutes=0)
+        rr.run(budget=b, dry_run=False, by="agent:role-review-ci-selftest")
+        fetched_ads = [k for kind, k in w.fetched if kind == "ads"]
+    if fetched_ads or w.asks or "minute" not in b.stopped:
+        errors += fail(f"a run past its minutes fetched {fetched_ads} and stopped {b.stopped!r}: second looks "
+                       f"have their feed asked first only while the run may still ask")
     # PER DAY: what those reads spent today comes off the share, and off the day's cap too
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     keep_env = {k: os.environ.pop(k, None) for k in ("ROLE_REVIEW_STAFF_USD", "ROLE_REVIEW_PER_DAY",

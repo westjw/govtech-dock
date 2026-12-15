@@ -1128,7 +1128,17 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
     reader_sys, skeptic_sys = (STAFF_READER_SYSTEM, STAFF_SKEPTIC_SYSTEM) if staff else (READER_SYSTEM,
                                                                                          SKEPTIC_SYSTEM)
     kind_read, kind_skeptic = (KIND_STAFF, KIND_STAFF_SKEPTIC) if staff else (KIND_READ, KIND_SKEPTIC)
-    why = budget.room(_pair_cost(co, profile, held, items[:CHUNK], staff=staff), calls=2)
+    # A SECOND LOOK IS BOUGHT ONLY FOR NEW WORDS, and which words are new only tonight's ads
+    # can say (asking a feed costs no model call). So a company whose roles that are not
+    # sellers' include second looks has its feed asked FIRST, and the cap is asked about
+    # what would be sent: a capped night then knows a second look it could have bought (its
+    # ad CHANGED: `changed`, which nothing_read counts as a night lost) from one with
+    # nothing new (nothing lost, no warning), and a company of unchanged ads never stops
+    # the share for a chunk it would not send (review, 2026-12-14)
+    look_first = staff and any(it.get("earlier_read") and not sr.retry_due(it["earlier_read"])
+                               for it in items)
+    why = budget.room(0.0, calls=0) if look_first else \
+        budget.room(_pair_cost(co, profile, held, items[:CHUNK], staff=staff), calls=2)
     if why:                              # not even the first chunk, with no ad: fetch nothing
         budget.stopped = why
         return []
@@ -1159,8 +1169,12 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
             report["no_ad"] = report.get("no_ad", 0) + no_ad
             report["never"] = report.get("never", 0) + no_ad
             report["again"] = max(0, report.get("again", 0) - no_ad)
+        # the second looks tonight's ads made buyable (not a one more try: that is `pending`)
+        report["changed"] = report.get("changed", 0) + sum(
+            1 for it in fresh if it.get("earlier_read") and not sr.retry_due(it["earlier_read"]))
         items = fresh
         boiler = boilerplate(sent_ads, {it["opening_id"]: it.get("title") or "" for it in items})
+    # (the cap is asked about each chunk below, its ads counted, before any call is made)
 
     def unread(chunk_: list, why_: str) -> list:
         """(staff only) UNCLEAR rows for the openings of a chunk whose read was PAID FOR and
@@ -1299,12 +1313,13 @@ def _staff_report(log: list) -> dict:
     again (scope_review.no_new_words: a Workday board, a page-read role's second look),
     which are no second look at all, and with them `no_ad`, the second looks whose feed gave
     no ad tonight (read_company: nothing to check, so neither unchanged nor offered again
-    tonight; read the night their feed gives a changed ad); `no_verdict` the paid reads
-    that gave no verdict."""
+    tonight; read the night their feed gives a changed ad); `changed` the second looks whose
+    ad had changed tonight, so buyable (nothing_read counts them); `no_verdict` the paid
+    reads that gave no verdict."""
     return {"log": log, "grounding": collections.Counter(), "with_ad": 0, "with_page": 0, "unanswered": 0,
             "skipped": 0, "skeptic_changed": 0, "listing_skipped": 0, "unchanged": 0, "pending": 0,
-            "again": 0, "never": 0, "no_ad": 0, "ids": set(), "usd": 0.0, "share": 0.0, "stopped": "",
-            "no_verdict": 0}
+            "again": 0, "never": 0, "no_ad": 0, "changed": 0, "ids": set(), "usd": 0.0, "share": 0.0,
+            "stopped": "", "no_verdict": 0}
 
 
 def no_answer(r: dict) -> bool:
@@ -1544,16 +1559,22 @@ def nothing_read(report: dict, budget: Budget) -> str:
     day's reading is lost with nobody told. A request that failed made its call (the
     alarm says that), and a night with nothing to read loses nothing."""
     # the roles that are not sellers' count too (2026-12-11): a run its cap stopped before
-    # their first call, with no seller to read, lost them a night as well
-    waiting = (report.get("pending") or 0) + ((report.get("staff") or {}).get("pending") or 0)
+    # their first call, with no seller to read, lost them a night as well. So do their
+    # second looks whose ad CHANGED tonight (read_company's `changed`): those were buyable,
+    # and a night lost; one whose ad had not changed, or whose feed gave none, lost
+    # nothing and needs no warning (review, 2026-12-14)
+    st = report.get("staff") or {}
+    changed = st.get("changed") or 0
+    waiting = (report.get("pending") or 0) + (st.get("pending") or 0) + changed
     if not waiting or budget.calls or not budget.stopped:
         return ""
+    also = f" ({changed} of them read before, their ad changed since)" if changed else ""
     if budget.day_note:
         return (f"NOTHING WAS READ: ${budget.day_spent:.2f} of today's ${budget.day_cap:.2f} cap was spent by "
                 f"an earlier run today, and the ${budget.max_usd:.2f} left could not pay for this run's first "
-                f"call. The {waiting} opening(s) waiting are read on the next run")
+                f"call. The {waiting} opening(s) waiting{also} are read on the next run")
     return (f"NOTHING WAS READ: this run's ${budget.max_usd:.2f} cap could not pay for its first call. The "
-            f"{waiting} opening(s) waiting are read on the next run")
+            f"{waiting} opening(s) waiting{also} are read on the next run")
 
 
 def summary(report: dict, budget: Budget, today: str) -> str:

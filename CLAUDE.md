@@ -2588,6 +2588,12 @@ rulings on those counts:
     old) reaches the model only when the feed now gives an ad whose digest differs
     (`ad_changed`): never the same ad, never one the feed did not give that night, never a
     Workday role (CI reads no Workday ad); a read with no digest on file is read once more.
+    Which ads changed only tonight's feed can say, so a company whose waiting roles include
+    second looks has its feed asked BEFORE the cap (free; not once the run may not ask, e.g.
+    past its minutes), and a company whose second looks have nothing new never stops the
+    share. A second look whose ad CHANGED is buyable (`changed`): a run its cap stops before
+    its first call counts it in NOTHING WAS READ; one with the same ad, or none, lost
+    nothing and is not counted (review, 2026-12-14).
     A READ PAID FOR WITH NO VERDICT IS KEPT TOO (review, 2026-12-14): an opening sent to the
     model whose answer gave it no usable verdict (left out, an answer that is no list, a
     skeptic silent on it) is written UNCLEAR with its ad's `ad_sha` and `tries`
