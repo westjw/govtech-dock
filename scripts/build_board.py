@@ -71,7 +71,16 @@ TIER = {"General Gov": 1, "Public Works": 1, "Parks & Rec": 1,
         "Public Safety": 2, "Transit & Parking": 2, "K-12 Schools": 2,
         # Municipal utilities and airports are public-sector buyers with the same
         # procurement motion, one step further from the city-hall relationship.
-        "Utilities & Energy": 2, "Airports & Aviation": 2}
+        "Utilities & Energy": 2, "Airports & Aviation": 2,
+        # FOUR SECTORS HAD NO ENTRY (2026-12-15), so 368 companies printed no
+        # tier and sorted last on the desk's worklists. Courts, human services
+        # and colleges buy at a county, a state or a campus: adjacent. Housing
+        # & Community Dev is city hall's planning and development office, and
+        # the owner's ruling of 2026-12-15 moves Permitting (tier 1 under
+        # General Gov) into it.
+        # selftest holds a key for every sector schema.json names.
+        "Courts & Justice": 2, "Health & Human Services": 2, "Higher Education": 2,
+        "Housing & Community Dev": 1}
 
 # Which applicant-tracking systems actually rank applicants. A resume seeded with
 # exact keywords helps on the first two and does close to nothing on the third.

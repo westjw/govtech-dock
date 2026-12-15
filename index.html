@@ -6550,7 +6550,7 @@ function companies(){
     dispatch&rdquo;, &ldquo;school buses&rdquo; &mdash; resolves to the sector and
     category this board files companies under, and returns everyone in that bucket
     rather than everyone whose description happens to contain the word. It is a written
-    map of about 800 phrases onto 12 sectors and 69 categories, not a language model:
+    map of about 800 phrases onto ${new Set(COCONCEPTS.flatMap(c=>c.go.map(g=>g[0]))).size} sectors and ${new Set(COCONCEPTS.flatMap(c=>c.go.filter(g=>g[1]).map(g=>g[0]+" / "+g[1]))).size} categories, not a language model:
     the same query returns the same companies every time, it can tell you which bucket
     it chose, and it only knows the words somebody wrote down. Words it does not know
     are matched as plain text, and when it does resolve, whatever the words landed on

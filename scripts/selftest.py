@@ -44521,6 +44521,48 @@ def check_the_workbook_category_dropdowns_read_a_hidden_list() -> int:
     return errors
 
 
+def check_the_sector_maps_follow_the_schema() -> int:
+    """Every map keyed by a sector name holds every sector data/schema.json
+    names, and nothing else; and no page types a count of them.
+
+    build_board.TIER had no entry for Courts & Justice, Health & Human
+    Services, Higher Education or Housing & Community Dev, so 368 companies
+    printed no tier and sorted last on the desk's worklists; companyStory's
+    buyers clause in index.html ("sells into X - <who buys>") had no guard
+    at all. A sector added or renamed in schema.json left both silently
+    short. And the Companies tab said "12 sectors and 69 categories" while
+    the map it describes reached 77; it counts them off the map now
+    (2026-12-15)."""
+    import build_board as bb
+    errors = 0
+    schema = json.loads((DATA / "schema.json").read_text())
+    names = {s["name"] for s in schema["sectors"]}
+    if set(bb.TIER) != names:
+        errors += fail(f"build_board.TIER and schema.json differ: no tier for "
+                       f"{sorted(names - set(bb.TIER))}, a tier for no sector "
+                       f"{sorted(set(bb.TIER) - names)}")
+    odd = {k: v for k, v in bb.TIER.items() if v not in (1, 2)}
+    if odd:
+        errors += fail(f"build_board.TIER holds {odd}; a tier is 1 (municipal) or 2 (adjacent)")
+    page = (ROOT / "index.html").read_text()
+    m = re.search(r"function companyStory\(.*?const buyers=\{(.*?)\}\[o\.sector\]", page, re.S)
+    if not m:
+        errors += fail("index.html's companyStory no longer carries its buyers map "
+                       "(const buyers={...}[o.sector]), so it cannot be held to schema.json")
+    else:
+        keys = set(re.findall(r'"([^"]+)"\s*:', m.group(1)))
+        if keys != names:
+            errors += fail(f"companyStory's buyers map and schema.json differ: no buyers for "
+                           f"{sorted(names - keys)}, buyers for no sector {sorted(keys - names)}")
+    for name in ("index.html", "landing.html", "alerts.html"):
+        typed = re.findall(r"\d+\s+sectors\s+and\s+(?:about\s+|~)?\d+\s+categories",
+                           (ROOT / name).read_text())
+        if typed:
+            errors += fail(f"{name} types a count of the schema ({typed[0]!r}); it goes stale "
+                           f"the day a category is added, split or deleted. Count it")
+    return errors
+
+
 # --- quick_rebuild: a redraw is the crawl without the fetch ----------------
 
 # The inputs a board is drawn from. detail/ is copied separately.
@@ -99894,6 +99936,7 @@ def main() -> int:
                 f"expected {(w_title, w_loc, w_pay)!r}")
     errors += check_manual_merge_never_doubles_a_fetched_row()
     errors += check_every_posting_is_filed_under_a_live_category()
+    errors += check_the_sector_maps_follow_the_schema()
     errors += check_a_redraw_is_the_crawl_without_the_fetch()
     errors += check_a_board_taken_over_hands_over_its_waiting_roles()
     errors += check_a_role_shown_after_a_takeover_is_mailed_once()
