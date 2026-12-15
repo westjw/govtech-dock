@@ -136,9 +136,9 @@ try {
   cpSync(new URL("../functions", import.meta.url), join(tmp, "functions"), { recursive: true });
   const rp = join(tmp, "functions", "_renamed.js");
   const src = readFileSync(rp, "utf8");
-  const filled = src.replace(/(\/\* RENAMED \*\/)[\s\S]*?(\/\* \/RENAMED \*\/)/,
-    (_m, a, b) => a + JSON.stringify(input.renamed, null, 1) + b);
-  if (filled === src) out.errors.push("functions/_renamed.js has no RENAMED markers to write between");
+  const MARKS = /(\/\* RENAMED \*\/)[\s\S]*?(\/\* \/RENAMED \*\/)/;
+  if (!MARKS.test(src)) out.errors.push("functions/_renamed.js has no RENAMED markers to write between");
+  const filled = src.replace(MARKS, (_m, a, b) => a + JSON.stringify(input.renamed, null, 1) + b);
   writeFileSync(rp, filled);
   const base = "file://" + tmp + "/functions/";
   const R = await import(base + "_renamed.js");

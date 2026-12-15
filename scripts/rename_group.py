@@ -632,7 +632,7 @@ def leftovers(root: pathlib.Path, plan: dict, rewritten: dict) -> list[str]:
                 hit = (re.search(_lit(s) + r"\s*,\s*" + _lit(c), line) if c else
                        (re.search(r"(?<![\w\"])" + _lit(s) + r"(?![\w\"])", line)
                         or re.search(r"(?<![\w'])" + re.escape(f"'{s}'"), line)
-                        or (p.suffix == ".html" and s in line)))
+                        or (p.suffix == ".html" and (s in line or s.replace("&", "&amp;") in line))))
                 if hit:
                     out.append(f"{rel}:{n}: {G.join(s, c)}: {line.strip()[:110]}")
                     break

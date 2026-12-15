@@ -57987,6 +57987,11 @@ def check_rename_group_moves_every_stored_name() -> int:
                 errors += fail("functions/_renamed.js was not written with the new map")
             if not any("left for a person" in s for s in said):
                 errors += fail("rename_group.py does not list the old names it could not rewrite")
+            # a page's prose names a sector as HTML writes it (landing.html: "Courts &amp; Justice")
+            (root / "sample.html").write_text("<li>From General Gov to Sample &amp; Old.</li>\n")
+            if not any(x.startswith("sample.html:1:") for x in RG.leftovers(
+                    root, {"steps": [("sector", "Sample & Old", "Sample New")]}, {})):
+                errors += fail("rename_group.py does not list an old name a page writes HTML-escaped")
             # and every real file it would rewrite keeps its own form, so the
             # migration's diff is the names that moved and nothing else
             for pattern, _shape, _kind in RG.PLACES:
