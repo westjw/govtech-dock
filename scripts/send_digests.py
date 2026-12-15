@@ -182,6 +182,32 @@ def remote_tag(name: str, cwd=ROOT, remote: str = "origin") -> "tuple[bool, str]
     return True, ""
 
 
+# HOW OFTEN THE CLAIM ASKS BEFORE IT SAYS IT CANNOT TELL (review, 2026-12-14).
+# One `git ls-remote` or one push that GitHub dropped made the whole day
+# unclaimable: the morning sent nothing, and the nightly failed daily-refresh
+# and with it the night's role review. Each look at the remote and the tag's
+# push now get CLAIM_TRIES tries, CLAIM_WAITS seconds apart. Retrying is safe
+# both ways: a look reads, and the push sends the SAME tag object every time,
+# so a push that landed and lost its answer says "up to date" the second time.
+CLAIM_TRIES = 3
+CLAIM_WAITS = (5, 15)           # seconds before the second try, and the third
+
+
+def _pause(tried: int) -> None:
+    time.sleep(CLAIM_WAITS[min(tried, len(CLAIM_WAITS)) - 1])
+
+
+def _look(name: str, cwd, remote: str) -> "tuple[bool, str]":
+    """remote_tag, asked up to CLAIM_TRIES times before "could not ask"."""
+    for tried in range(CLAIM_TRIES):
+        if tried:
+            _pause(tried)
+        asked, held = remote_tag(name, cwd, remote)
+        if asked:
+            return True, held
+    return False, ""
+
+
 def claim_day(day: str, note: str, cwd=ROOT, remote: str = "origin") -> "tuple[bool | None, str]":
     """Claim `day`'s digests for this run: (True, why) only for the one run
     whose tag the remote holds; (False, why) when another run claimed it;
@@ -209,11 +235,16 @@ def claim_day(day: str, note: str, cwd=ROOT, remote: str = "origin") -> "tuple[b
     THE CLAIM COMES BEFORE THE FIRST MAIL, so a run that dies half-way leaves
     the day claimed and nobody finishes it: the subscribers it never reached
     keep their last_sent, and their roles ride into the next digest (rule 3).
-    Never two is the side to fail on; a day late is not a day lost."""
+    Never two is the side to fail on; a day late is not a day lost.
+
+    EVERY ASK IS TRIED CLAIM_TRIES TIMES before the answer is None, and what
+    the caller does with a None is its own rule (main: the morning and a
+    nightly standing in send nothing; the nightly on its own turn sends
+    anyway, as it did before the claim existed)."""
     name = CLAIM_PREFIX + day
-    asked, held = remote_tag(name, cwd, remote)
+    asked, held = _look(name, cwd, remote)
     if not asked:
-        return None, f"could not ask {remote} whether {day} is claimed"
+        return None, f"could not ask {remote} whether {day} is claimed ({CLAIM_TRIES} tries)"
     if held:
         return False, f"tag {name} already exists ({held[:12]})"
     msg = f"Alert digests for {day}: {note}\n\nnonce {uuid.uuid4().hex}"
@@ -223,20 +254,27 @@ def claim_day(day: str, note: str, cwd=ROOT, remote: str = "origin") -> "tuple[b
         if made.returncode != 0:
             return None, f"could not make tag {name} (is a git identity set?): {_said(made)}"
         mine = _git(["rev-parse", f"refs/tags/{name}"], cwd).stdout.strip()
-        # NEVER --force: a tag that exists is refused, and that refusal IS the lock
-        pushed = _git(["push", "--porcelain", remote, f"refs/tags/{name}:refs/tags/{name}"],
-                      cwd, timeout=120)
     except (OSError, subprocess.SubprocessError) as exc:
         return None, f"git failed: {type(exc).__name__}"
-    asked, held = remote_tag(name, cwd, remote)
-    if not asked:
-        return None, (f"pushed tag {name} (git exit {pushed.returncode}) and could not "
-                      f"read it back, so nobody can say this run holds the day")
-    if mine and held == mine:
-        return True, f"claimed with tag {name} ({mine[:12]})"
-    if held:
-        return False, f"another run claimed {day} first ({held[:12]})"
-    return None, f"the tag did not reach {remote}: {_said(pushed)}"
+    why = "no push was tried"
+    for tried in range(CLAIM_TRIES):
+        if tried:
+            _pause(tried)
+        try:
+            # NEVER --force: a tag that exists is refused, and that refusal IS the lock
+            pushed = _git(["push", "--porcelain", remote, f"refs/tags/{name}:refs/tags/{name}"],
+                          cwd, timeout=120)
+            said = f"git exit {pushed.returncode}: {_said(pushed)}"
+        except (OSError, subprocess.SubprocessError) as exc:
+            said = f"git failed: {type(exc).__name__}"
+        asked, held = _look(name, cwd, remote)
+        if asked and held:
+            if mine and held == mine:
+                return True, f"claimed with tag {name} ({mine[:12]})"
+            return False, f"another run claimed {day} first ({held[:12]})"
+        why = (f"pushed tag {name} ({said}) and could not read it back" if not asked
+               else f"the tag did not reach {remote} ({said})")
+    return None, f"{why}; {CLAIM_TRIES} tries, so nobody can say this run holds the day"
 
 
 def _tell_the_workflow(key: str, value: str) -> None:

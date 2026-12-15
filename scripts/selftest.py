@@ -16357,8 +16357,9 @@ def check_a_digest_day_is_claimed_once() -> int:
     whose own tag object the remote holds has the day. Driven here with real
     git against a bare repository in a temporary folder (never this
     repository's origin): a second run at the same commit, the same run asking
-    again, four runs racing, a tag somebody made by hand, and a remote that
-    cannot be reached.
+    again, four runs racing, a tag somebody made by hand, a look and a push
+    that each fail once and are tried again, a push refused every time (a tag
+    ruleset), and a remote that cannot be reached.
     """
     import send_digests as sd
     if not shutil.which("git"):
@@ -16367,9 +16368,11 @@ def check_a_digest_day_is_claimed_once() -> int:
     names = ("HOME", "GIT_CONFIG_GLOBAL", "GIT_CONFIG_NOSYSTEM", "GIT_TERMINAL_PROMPT",
              "GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL")
     keep = {k: os.environ.get(k) for k in names}
+    keep_waits, keep_git, keep_look = sd.CLAIM_WAITS, sd._git, sd.remote_tag
     with tempfile.TemporaryDirectory() as tmp:
         t = pathlib.Path(tmp)
         try:
+            sd.CLAIM_WAITS = (0, 0)             # the tries, without their pauses
             # no person's git settings (signing, hooks, a credential helper) reach this
             os.environ.update(HOME=str(t), GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
                               GIT_TERMINAL_PROMPT="0", GIT_AUTHOR_NAME="selftest",
@@ -16445,6 +16448,61 @@ def check_a_digest_day_is_claimed_once() -> int:
                                f"{got[0]}, and the day's tag on the remote "
                                f"{'is still' if 'morning run a' in kept else 'is no longer'} "
                                f"run a's: the push must refuse a tag that exists, never replace it")
+            # ONE DROPPED ANSWER IS NOT AN UNCLAIMABLE DAY (review, 2026-12-14): a
+            # transient ls-remote or push failure made the claim None, so the
+            # morning sent nothing and the nightly failed daily-refresh. A look
+            # that fails once and a push that fails once are tried again.
+            real_git, real_look, flaky, pushes = sd._git, sd.remote_tag, [1], []
+
+            def look_fails_once(*a, **k):
+                if flaky:
+                    flaky.pop()
+                    return False, ""
+                return real_look(*a, **k)
+
+            def push_fails(times):
+                def g(args, cwd, timeout=60):
+                    if args[:1] == ["push"]:
+                        pushes.append(1)
+                        if len(pushes) <= times:
+                            return subprocess.CompletedProcess(
+                                ["git", *args], 128, "", "fatal: unable to access 'https://"
+                                "x-access-token:not-a-real-token@github.com/o/r/': The requested "
+                                "URL returned error: 500")
+                    return real_git(args, cwd, timeout)
+                return g
+            sd.remote_tag = look_fails_once
+            try:
+                got = claim("d", "2026-12-20")
+            finally:
+                sd.remote_tag = real_look
+            if got[0] is not True or flaky:
+                errors += fail(f"a look at the remote that failed once was not tried again: "
+                               f"{got}, so one dropped answer cost the day")
+            sd._git = push_fails(1)
+            try:
+                got = claim("e", "2026-12-21")
+            finally:
+                sd._git = real_git
+            if got[0] is not True or len(pushes) != 2:
+                errors += fail(f"a push that failed once was not tried again ({len(pushes)} "
+                               f"push(es)): {got}")
+            # refused every time (a tag ruleset): unknown after CLAIM_TRIES pushes,
+            # nothing on the remote, and no credentials in what it says
+            pushes.clear()
+            sd._git = push_fails(99)
+            try:
+                got = claim("f", "2026-12-22")
+            finally:
+                sd._git = real_git
+            if got[0] is not None or len(pushes) != sd.CLAIM_TRIES:
+                errors += fail(f"a push refused every time answered {got[0]} after "
+                               f"{len(pushes)} push(es): None after {sd.CLAIM_TRIES}")
+            if "not-a-real-token" in got[1]:
+                errors += fail(f"the claim's reason carries the credentials in git's address: "
+                               f"{got[1]!r} (the Actions log is public)")
+            if git("--git-dir", str(t / "origin.git"), "tag", "--list", "digests/2026-12-22").strip():
+                errors += fail("a push the remote refused left a claim on it")
             # a tag made by hand (lightweight) holds the day too
             git("push", "-q", "origin", "HEAD:refs/tags/digests/2026-12-18", cwd=run["a"])
             got = claim("b", "2026-12-18")
@@ -16466,7 +16524,7 @@ def check_a_digest_day_is_claimed_once() -> int:
             if re.search(r"Alert digests for 2026-12-15.*@", body, re.S):
                 errors += fail("the claim tag's message carries an address")
             tags = git("--git-dir", str(t / "origin.git"), "tag", "--list").split()
-            if any(not re.fullmatch(r"digests/2026-12-1[5-8]", x) for x in tags):
+            if any(not re.fullmatch(r"digests/2026-12-\d\d", x) for x in tags):
                 errors += fail(f"claim_day pushed something other than a digests/<day> tag: {tags}")
             heads = git("--git-dir", str(t / "origin.git"), "for-each-ref", "--format=%(refname)",
                         "refs/heads").split()
@@ -16476,6 +16534,7 @@ def check_a_digest_day_is_claimed_once() -> int:
         except (RuntimeError, subprocess.SubprocessError, OSError) as exc:
             errors += fail(f"the claim could not be driven, so it was NOT PROVEN: {exc}")
         finally:
+            sd.CLAIM_WAITS, sd._git, sd.remote_tag = keep_waits, keep_git, keep_look
             for k, v in keep.items():
                 if v is None:
                     os.environ.pop(k, None)
