@@ -19248,6 +19248,134 @@ def check_the_subscription_list_is_asked_again() -> int:
     return errors
 
 
+def check_a_kv_blip_never_fails_the_nightly() -> int:
+    """A subscription Cloudflare KV would not read or record, or a list of
+    subscriptions it would not give, never fails the nightly: it is said, on
+    the run and to the owner (review, 2026-12-14).
+
+    send_digests.main() exited 1 for any of them, so one KV blip failed
+    daily-refresh, and role-review.yml, which runs only after a refresh that
+    succeeded, skipped the night's role review and its quick rebuild. Driven
+    through main() in the _DigestWorld (no network), on a Tuesday:
+      - the nightly, on its turn and standing in, with a subscription it
+        cannot read, a send it cannot record (at risk), both, and the list
+        refused three times: exit 0, everybody else served, a ::warning::, and
+        the outputs digest_trouble (the kinds) and digest_said (the words, one
+        line: for at risk the wording of 2026-09-17, the KV keys, "WERE SENT
+        MAIL that could not be recorded", "Advance last_sent in KV by hand, or
+        accept the repeat", and never more of a token than its label); the
+        list refused claims nothing and mails nobody;
+      - a dry run (the nightly before 09:00 with the morning live, the morning
+        before the switch, a person's plan): exit 0, and nothing told;
+      - the morning on its turn and a person's --send: exit 1, as before, and
+        nothing told (only the nightly has an alarm step to tell).
+    refresh.yml's half, the alarm step that turns digest_trouble into the
+    issue, is held in check_the_digest_switch_has_one_sender and here.
+    """
+    errors = 0
+    day = "2026-12-15"                                          # a Tuesday
+    toks = _DigestWorld.TOKENS
+    subs = {"sub:" + t: {"email": f"{n}@example.org", "confirmed": True,
+                         "last_sent": "2026-12-13", "prefs": {"cadence": "daily"}}
+            for t, n in zip(toks, ("one", "two", "three"))}
+    board = {"generated": day,
+             "postings": [_digest_posting("r1", "2026-12-14"), _digest_posting("r2", day)]}
+
+    def drive(sender, switch, hour, send=True, unreadable=False, at_risk=False, keys_down=False):
+        with _digest_world(subs, board) as w:
+            if unreadable:
+                w.unreadable = {"sub:" + toks[1]}
+            if at_risk:
+                w.put_status = 503
+            if keys_down:
+                w.keys_answers = [503, 503, 503]
+            outfile = w.root / "out.txt"
+            outfile.write_text("")
+            try:
+                rc, out, err = w.run(sender, day, switch, hour=hour, send=send, output=outfile)
+            except Exception as exc:                            # noqa: BLE001
+                rc, out, err = f"by raising {type(exc).__name__}", "", str(exc)
+            told = dict(ln.split("=", 1) for ln in outfile.read_text().splitlines() if "=" in ln)
+            return rc, out, err, told, len(w.mailed), dict(w.claims)
+
+    # ---- the nightly: said, never failed -------------------------------------
+    for label, switch, kw, kinds, mailed in (
+            ("on its turn, one subscription unreadable", None, {"unreadable": True}, "unreadable", 2),
+            ("on its turn, its sends unrecorded", None, {"at_risk": True}, "at_risk", 3),
+            ("on its turn, both", None, {"unreadable": True, "at_risk": True}, "at_risk,unreadable", 2),
+            ("on its turn, the list refused three times", None, {"keys_down": True}, "keys", 0),
+            ("standing in, one subscription unreadable", "1", {"unreadable": True}, "unreadable", 2),
+            ("standing in, its sends unrecorded", "1", {"at_risk": True}, "at_risk", 3),
+            ("standing in, the list refused three times", "1", {"keys_down": True}, "keys", 0)):
+        rc, out, err, told, sent, claims = drive("nightly", switch, 18, **kw)
+        said = told.get("digest_said", "")
+        what = f"the nightly {label}"
+        if rc != 0:
+            errors += fail(f"{what} exited {rc}: daily-refresh fails, and role-review.yml, which runs "
+                           f"only after a refresh that succeeded, skips the night ({err[-160:]!r})")
+        if sent != mailed:
+            errors += fail(f"{what} mailed {sent}; {mailed} due")
+        if told.get("digest_trouble") != kinds or not said:
+            errors += fail(f"{what} told its workflow {told}: digest_trouble={kinds} and the words "
+                           f"(digest_said), for the alarm step's issue")
+        if "::warning::" not in out:
+            errors += fail(f"{what} gave no warning on the run")
+        if kinds == "keys" and (claims or "claimed" in told or "could not be read" not in said
+                                or "503" not in said):
+            errors += fail(f"{what}: claimed {list(claims)}, told {told}; nothing claimed (nobody was "
+                           f"read), and words naming the list and the 503")
+        if kinds != "keys" and told.get("claimed") != "1":
+            errors += fail(f"{what} served subscribers without its claim reaching the workflow: {told}")
+        if switch == "1" and kinds != "keys" and told.get("stood_in") != "1":
+            errors += fail(f"{what}: stood in without telling the alarm step (stood_in): {told}")
+        if "at_risk" in kinds:
+            for w_ in ("repeat in their next digest", "WERE SENT MAIL that could not be recorded",
+                       f"sub:{toks[0][:4]}", "does NOT fix it",
+                       "Advance last_sent in KV by hand, or accept the repeat"):
+                if w_ not in said:
+                    errors += fail(f"{what}: the owner's words lack {w_!r}, the at-risk report of "
+                                   f"2026-09-17: {said[:240]!r}")
+        if "unreadable" in kinds and ("1 subscription(s) could not be read" not in said
+                                      or "next one" not in said):
+            errors += fail(f"{what}: the owner's words do not say how many were skipped and that "
+                           f"their roles go out next time: {said[:240]!r}")
+        if "example.org" in said + out or \
+                any(t[i:i + 5] in said for t in toks for i in range(len(t) - 4)):
+            errors += fail(f"{what}: the words for a public issue carry an address or more of a "
+                           f"subscription token than its label")
+
+    # ---- the rest: a dry run never fails; the morning sending and a person do --
+    for label, sender, switch, hour, send, kw, rc_due in (
+            ("the nightly before 09:00 with the morning live (a dry run)", "nightly", "1", 8, True,
+             {"unreadable": True}, 0),
+            ("the nightly's dry run, the list refused", "nightly", "1", 8, True, {"keys_down": True}, 0),
+            ("the morning before the switch (a dry run)", "morning", None, 6, True, {"unreadable": True}, 0),
+            ("the morning before the switch, the list refused", "morning", None, 6, True,
+             {"keys_down": True}, 0),
+            ("a person's plan (no --send)", None, None, 12, False, {"unreadable": True}, 0),
+            ("the morning on its turn, one subscription unreadable", "morning", "1", 6, True,
+             {"unreadable": True}, 1),
+            ("the morning on its turn, its sends unrecorded", "morning", "1", 6, True, {"at_risk": True}, 1),
+            ("the morning on its turn, the list refused", "morning", "1", 6, True, {"keys_down": True}, 1),
+            ("a person's --send, its sends unrecorded", None, None, 12, True, {"at_risk": True}, 1),
+            ("a person's --send, the list refused", None, None, 12, True, {"keys_down": True}, 1)):
+        rc, out, err, told, sent, claims = drive(sender, switch, hour, send=send, **kw)
+        what = f"{label}"
+        if rc != rc_due:
+            errors += fail(f"{what} exited {rc}; {rc_due} is due"
+                           + (" - a dry run mailed nobody, so nothing is at stake" if not rc_due else
+                              " - nothing waits on that run, and red is how the owner hears")
+                           + f" ({err[-120:]!r})")
+        if "digest_trouble" in told or "digest_said" in told:
+            errors += fail(f"{what} told its workflow {told}: only the nightly's has an alarm step")
+        if rc_due and "could not be" not in err:
+            errors += fail(f"{what} exited 1 without saying why: {err[-160:]!r}")
+        if kw.get("keys_down") and claims:
+            errors += fail(f"{what} claimed the day ({list(claims)}) with no list to send to: a hand "
+                           f"run or the fallback could no longer send it")
+    return errors
+
+
 def check_one_subscriber_never_silences_the_rest() -> int:
     """A KV write that fails after the mail left must not end the run.
 
@@ -19465,6 +19593,9 @@ class _DigestWorld:
         # Cloudflare's answers to the next requests for the list of keys (a
         # status, or an exception to raise), before it answers with the list
         self.keys_answers, self.keys_asked = [], 0
+        # subscriptions whose every read fails, and the status of every write
+        # (a 503 leaves the mail sent and last_sent unrecorded: at risk)
+        self.unreadable, self.put_status = set(), 200
 
     def set_board(self, board: dict) -> None:
         (self.root / "data" / "board.json").write_text(json.dumps(board))
@@ -19480,10 +19611,14 @@ class _DigestWorld:
             return self.Resp(200, {"result": [{"name": k} for k in sorted(self.store)],
                                    "result_info": {}})
         key = url.rsplit("/values/", 1)[1]
+        if key in self.unreadable:
+            raise OSError("KV unreachable")
         return self.Resp(200, self.store[key]) if key in self.store else self.Resp(404)
 
     def put(self, url, **kw):
         key = url.rsplit("/values/", 1)[1]
+        if self.put_status >= 300:
+            return self.Resp(self.put_status)
         self.store[key] = json.loads(kw["files"]["value"][1])
         self.puts.append((self.day, self.sender, key))
         return self.Resp(200)
@@ -99255,6 +99390,7 @@ def main() -> int:
     errors += check_federal_is_out_and_a_city_is_not_federal()
     errors += check_one_subscriber_never_silences_the_rest()
     errors += check_the_subscription_list_is_asked_again()
+    errors += check_a_kv_blip_never_fails_the_nightly()
     errors += check_the_digest_switch_has_one_sender()
     errors += check_the_day_the_switch_is_turned_on_is_a_notice_not_an_alarm()
     errors += check_a_digest_day_is_claimed_once()

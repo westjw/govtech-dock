@@ -28,10 +28,16 @@ Three rules that keep this from becoming a spam cannon:
      either following day - luck, not a guard.
 
      So: the KV write RETRIES, it never raises, one subscriber's failure never
-     ends the loop, and a send we could not record is named on stderr and
-     fails the step AFTER everybody has been served. There is nowhere safe to
-     write it down - CI is ephemeral, and no address or token may enter a
-     tracked file - so saying it plainly is the honest limit.
+     ends the loop, and a send we could not record is named on stderr AFTER
+     everybody has been served. There is nowhere safe to write it down - CI
+     is ephemeral, and no address or token may enter a tracked file - so
+     saying it plainly is the honest limit. Who hears it, and whether the run
+     fails, is kv_trouble's rule: the nightly NEVER fails over it (a warning,
+     and one assigned issue from refresh.yml's alarm step), since a red
+     daily-refresh also skips the night's role review; the morning on its
+     turn and a person's --send fail; a dry run, which sent nothing, never
+     does. The same for a subscription that could not be read, and for the
+     list of subscriptions itself (KV.keys, asked three times).
   5. ONE DIGEST A DAY, AND ONE SENDER (owner, 2026-12-11: the alerts promise
      "every weekday morning" and arrived in the afternoon or evening, because
      GitHub starts the nightly hours late; "Send them in the morning").
@@ -331,11 +337,13 @@ def claim_day(day: str, note: str, cwd=ROOT, remote: str = "origin") -> "tuple[b
 
 
 def _tell_the_workflow(key: str, value: str) -> None:
-    """A step output (`steps.<id>.outputs.<key>`), when run by Actions."""
+    """A step output (`steps.<id>.outputs.<key>`), when run by Actions. One
+    line, whatever `value` holds: a line break would end it and start another
+    output."""
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
         with open(out, "a") as f:
-            f.write(f"{key}={value}\n")
+            f.write(f"{key}={' '.join(str(value).split())}\n")
 
 
 def label(key: str) -> str:
@@ -526,6 +534,40 @@ def send_mail(key: str, to: str, subject: str, text: str, html: str,
     return False
 
 
+def kv_trouble(sender: "str | None", send: bool, kinds: list, said: str) -> int:
+    """The exit code of a run that met subscriptions it could not list, read
+    or record (`kinds`, any of "keys", "at_risk", "unreadable"), after it
+    served everybody it could; `said` is what happened and what to do, in
+    plain words.
+
+    THE NIGHTLY NEVER FAILS OVER THEM (review, 2026-12-14). It exited 1, and
+    role-review.yml runs only after a daily-refresh that SUCCEEDED, so one
+    Cloudflare blip on one subscription cost the night's role review and its
+    quick rebuild, as an unsettled claim did before it. So, by who asked:
+      - the nightly, sending or standing in: a ::warning:: on the run, and the
+        step outputs digest_trouble (the kinds, comma-joined) and digest_said
+        (`said`), which refresh.yml's alarm step puts in the run's summary and
+        on the one issue assigned to the owner ("The alert digests need a
+        look"); exit 0;
+      - a dry run, whoever asked (the morning before MORNING_DIGESTS is 1, a
+        weekend, a person's plan): exit 0. It mailed nobody, so nothing is at
+        stake;
+      - the morning on its turn, and a person's --send: exit 1, as before.
+        digest.yml is the morning's own workflow, which nothing waits on, so
+        going red is how GitHub mails the owner; a person is watching."""
+    if not kinds:
+        return 0
+    if not send:
+        print("A dry run mailed nobody, so this fails nothing.", flush=True)
+        return 0
+    if sender == "nightly":
+        print(f"::warning::{said}", flush=True)
+        _tell_the_workflow("digest_trouble", ",".join(kinds))
+        _tell_the_workflow("digest_said", said)
+        return 0
+    return 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--send", action="store_true",
@@ -577,7 +619,18 @@ def main() -> int:
         # night. Tonight's go out tomorrow morning, as they would have.
         through = min(through or today, today - dt.timedelta(days=1))
 
-    tokens = kv.keys("sub:")
+    try:
+        tokens = kv.keys("sub:")
+    except KVUnreadable as exc:
+        # NOBODY WAS READ, SO NOBODY WAS MAILED AND NOTHING WAS CLAIMED (the
+        # claim comes after the list): every last_sent stands, and each
+        # subscriber's roles ride into their next digest (rule 3).
+        said = (f"The list of alert subscriptions could not be read from Cloudflare KV ({exc}): "
+                f"nobody was sent a digest for {today} and the day was not claimed, so every "
+                f"subscriber's roles go out in their next digest. If it happens again, check the "
+                f"repository secret CF_API_TOKEN (a 401 or a 403 says it is wrong or revoked) or Cloudflare's status.")
+        print(f"\n{said}", file=sys.stderr)
+        return kv_trouble(a.sender, send, ["keys"], said)
     print(f"{len(tokens)} subscriptions, {today} ({today.strftime('%A')}), "
           f"roles through {through or 'the newest on the board'}"
           + ("" if send else "  [DRY RUN - no mail will be sent]"), flush=True)
@@ -694,28 +747,42 @@ def main() -> int:
     print(f"\n{sent} sent, {skipped} skipped, {failed} failed"
           + (f", {unreadable} unreadable" if unreadable else "")
           + ("" if send else "  (dry run)"))
+    kinds, said = [], []
     if at_risk:
-        # NAMED, LOUD, AND THE RUN FAILS - after everybody has been served.
-        # These people have the email; we could not record that they do, so
-        # the next digest that clears their volume floor will send the same
-        # window again. There is nowhere safe to write this down: CI is
-        # ephemeral, and no address or token may enter a tracked file. Saying
-        # it plainly and failing the step is the honest limit.
-        print(f"\n{len(at_risk)} subscriber(s) WERE SENT MAIL that could not be "
-              f"recorded: {', '.join(at_risk)}", file=sys.stderr)
-        print(f"  Their last_sent is stale, so the next digest clearing their "
-              f"floor repeats this window. Re-running this script does NOT fix "
-              f"it - it would send again. Advance last_sent in KV by hand, or "
-              f"accept the repeat.", file=sys.stderr)
+        # NAMED AND LOUD - after everybody has been served. These people have
+        # the email; we could not record that they do, so the next digest that
+        # clears their volume floor will send the same window again. There is
+        # nowhere safe to write this down: CI is ephemeral, and no address or
+        # token may enter a tracked file. Saying it plainly is the honest
+        # limit, and the SAME words reach the owner's issue (kv_trouble): the
+        # 2026-09-17 run said them only in a log.
+        what = (f"{len(at_risk)} subscriber(s) WERE SENT MAIL that could not be "
+                f"recorded: {', '.join(at_risk)}")
+        todo = ("Their last_sent is stale, so the next digest clearing their floor "
+                "repeats this window. Re-running send_digests.py or the nightly does "
+                "NOT fix it - it would send again. Advance last_sent in KV by hand, or "
+                "accept the repeat.")
+        print(f"\n{what}", file=sys.stderr)
+        print(f"  {todo}", file=sys.stderr)
+        kinds.append("at_risk")
+        said.append(f"Some subscribers may get a repeat in their next digest. {what} (the first "
+                    f"characters of each KV key, which the KV dashboard finds). {todo}")
     if unreadable:
         print(f"\n{unreadable} subscription(s) could not be READ and got "
               f"nothing. That is a fact about the KV API today, not about "
               f"whether they had roles waiting.", file=sys.stderr)
+        kinds.append("unreadable")
+        said.append(f"{unreadable} subscription(s) could not be read from Cloudflare KV (three "
+                    f"tries each) and were skipped: they got no digest for {today}, and their roles "
+                    f"go out in their next one (their last_sent did not move). Nothing to do unless "
+                    f"it happens again; then check Cloudflare's status, or the repository secret "
+                    f"CF_API_TOKEN.")
     # A FAILED SEND IS STILL NOT A BROKEN BUILD - the roles carry to the next
     # digest, which is what `failed` counts and why it is not here. A send we
     # could not RECORD is different: nothing carries it, and a person has to
-    # know. Same for a subscriber we could not read at all.
-    return 1 if (at_risk or unreadable) else 0
+    # know. Same for a subscriber we could not read at all. Whether the run
+    # FAILS over them is kv_trouble's rule: never the nightly, never a dry run.
+    return kv_trouble(a.sender, send, kinds, " ".join(said))
 
 
 if __name__ == "__main__":
