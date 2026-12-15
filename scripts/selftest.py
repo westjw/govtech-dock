@@ -15201,7 +15201,8 @@ def check_the_private_backup_keeps_n_nights() -> int:
     AND THE NEWEST NIGHT TOO, while a night is pinned (third review), in
     _backup_keeps_what_came_after_the_pin: (F) a second wipe of the people
     who signed up after the first pins the night that held them as well, and
-    restoring the first night does not let it go.
+    restoring the first night does not let it go; 3 of 4 of them leaving
+    does not pin it (max(10, half) for those, SINCE_FALL_RULE).
     """
     errors = 0
     w = _backup_world()
@@ -15516,7 +15517,14 @@ def _backup_keeps_what_came_after_the_pin() -> int:
     so the earlier one stays while the later does: 100 subscriptions, 30
     wiped, 20 sign up, the 20 wiped, the 100 restored. Let the first night go
     then, and the second, counted whole, holds 70 of its 90 (over three
-    quarters) and is let go too, with the 20 on no night."""
+    quarters) and is let go too, with the 20 on no night.
+
+    But a few unsubscribes among the sign-ups since the fall are no second
+    fall (fourth review, 2026-12-14): 42 wiped, 4 sign up, 3 of them leave.
+    By (3, a quarter) the night of the 4 was pinned, and as the 3 never come
+    back it was kept, with exit 4, even after the 42 were restored. The
+    newest night falls at max(10, half) (SINCE_FALL_RULE): it is not pinned,
+    and restoring the 42 lets the first night go."""
     errors = 0
     yes = b'{"confirmed": true}'
 
@@ -15627,6 +15635,33 @@ def _backup_keeps_what_came_after_the_pin() -> int:
                 not in ran[5][2]:
             errors += fail(f"(F) the log does not say why a night held again is still kept: "
                            f"{ran[5][2].strip()[-400:]!r}")
+    finally:
+        w.close()
+
+    w = _backup_world()
+    try:
+        w.kv.update(subs("WIPED", 41))                       # and SUBTOKENMARK1: 42
+        ran = run_nights(w, [None,
+                             drop(w),                                    # 12-02: 0
+                             lambda: w.kv.update(subs("RECENT", 4)),     # 12-03: 4 sign up
+                             lambda: [w.kv.pop(f"sub:RECENT{i:02d}") for i in range(3)],
+                             restore(w, "2026-12-01")])                  # 12-05: the 42 back
+        got = [(n, rc, pin) for n, rc, _, pin in ran]
+        want = [("2026-12-01", 0, []), ("2026-12-02", 4, ["2026-12-01"]),
+                ("2026-12-03", 4, ["2026-12-01"]), ("2026-12-04", 4, ["2026-12-01"]),
+                ("2026-12-05", 0, [])]
+        if got != want or "2026-12-03 held" in ran[3][2] \
+                or [d.name for d in w.bp.nights(w.dest)] != ["2026-12-05"]:
+            errors += fail(f"(F) 3 of 4 sign-ups since a fall unsubscribing kept their night "
+                           f"as a second fall: (night, exit, pinned) {got}, not {want}: "
+                           f"{ran[3][2].strip()[-300:]!r}")
+        # the rule's edges, max(10, half): 9 of 12 gone is no fall, 10 of 20 is, 14 of 30 not
+        held = lambda n: {"KV sub": {f"k{i:02d}" for i in range(n)}}
+        edges = [bool(w.bp.fallen(held(n - gone), held(n), since=True))
+                 for n, gone in ((12, 9), (20, 10), (30, 14))]
+        if edges != [False, True, False]:
+            errors += fail(f"(F) the records since a fall are not held to max(10, half): 9 of "
+                           f"12, 10 of 20 and 14 of 30 gone read as falls {edges}")
     finally:
         w.close()
     for e in errors_:

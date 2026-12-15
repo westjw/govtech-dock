@@ -292,8 +292,10 @@ before it. While a night is kept for a fall, tonight against:
   by the records the earlier ones do not hold;
 - **the newest night before tonight**, counting only the records no kept
   night holds: people who signed up or saved roles after the fall. If
-  tonight is missing those, that night is kept as well, and the WARNING
-  names each kept night and what it holds that tonight lacks.
+  tonight is missing at least 10 and half of one kind of those (so a few
+  unsubscribes among a handful of new sign-ups are not a second fall), that
+  night is kept as well, and the WARNING names each kept night and what it
+  holds that tonight lacks.
 
 A kept night is let go when a night holds three quarters of those records
 again, in every kind. An earlier one stays as long as a later one does, since
@@ -312,7 +314,9 @@ nothing is written or pruned, and it exits 4 with a WARNING; `--accept-fall`
 replaces it. What this does not catch: a
 loss spread over many nights, each one below those thresholds, so after a few
 weeks of that no night in the 14 may hold the records, and only Time
-Machine, if it is on, reaches further back.
+Machine, if it is on, reaches further back. Nor does it catch a second wipe,
+while a night is kept for a fall, of fewer than 10 records made since that
+fall.
 
 **Your steps:**
 1. **Its own copy of the code**, which nothing else edits:

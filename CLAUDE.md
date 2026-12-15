@@ -7960,7 +7960,10 @@ DEPLOY.md §3h.
   pinned night the pin let go and their last copy aged out). `references()`
   gives the pinned nights and the newest night before tonight; `judge()`
   counts each by its own keys, those no older one of them holds. A fall
-  against the newest night pins it beside the first, and the WARNING names
+  against the newest night (max(10, half) of a set, `SINCE_FALL_RULE`;
+  fourth review, 2026-12-14: by (3, a quarter), 3 of 4 sign-ups since the
+  fall unsubscribing pinned their night for good) pins it beside the first;
+  a second wipe of fewer than 10 is the accepted residual. The WARNING names
   each pinned night and what it holds that tonight lacks. Every night older
   than the last one still short stays pinned, held again or not, since a
   later night's own keys are counted apart from its: let the earlier go and

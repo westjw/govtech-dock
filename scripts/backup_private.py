@@ -60,7 +60,9 @@ WHAT IT NEVER DOES.
     and a wipe in two steps pins the night before the first. While a night
     is pinned, tonight is ALSO measured against the newest night, by the
     records it holds that no pinned night does (sign-ups since the fall): if
-    those go too, that night is pinned as well, and each pinned night is let
+    max(10, half) of one kind of those go too, that night is pinned as well
+    (a few unsubscribes among a handful of new sign-ups are not a fall, so a
+    second wipe of fewer than 10 is not caught), and each pinned night is let
     go only when a night holds its records again. When the fall
     is real (a purge, say), one run with --accept-fall makes that night the
     one the next are measured against. A slow loss, each night below the
@@ -119,6 +121,12 @@ KEEP = 14
 FALL_WATCH = ("sub", "em", "claim", "claimco")
 FALL_RULE = (3, 0.25)
 FALL_RULES = {"D1 saved_roles": (10, 0.50)}
+# While a night is pinned, the newest night is judged on the records no pinned
+# night holds (the sign-ups since the fall), and those fall only at max(10,
+# half) of a set (fourth review, 2026-12-14): a handful of recent sign-ups met
+# (3, a quarter) with ordinary unsubscribes, which never come back, so that
+# night was pinned for good. A second wipe of fewer than 10 is not caught.
+SINCE_FALL_RULE = (10, 0.50)
 # A fall pins the night before it, and that night is kept past --keep until a
 # later night holds this share of ITS keys again in every set (keys it never
 # held do not count), or the owner runs --accept-fall.
@@ -693,14 +701,18 @@ def references(root: pathlib.Path, tonight: str) -> list[tuple[pathlib.Path, dic
     return sorted(out, key=lambda r: r[0].name)
 
 
-def fallen(now: dict[str, set], before: dict[str, set]) -> list[tuple[str, int, int]]:
+def fallen(now: dict[str, set], before: dict[str, set],
+           since: bool = False) -> list[tuple[str, int, int]]:
     """(set, keys `before` held, how many of them `now` lacks) for each set
     `now` lacks at least max(floor, share) of. New keys never make up for
-    missing ones."""
+    missing ones. `since`: `before` is the records since an open fall,
+    held to SINCE_FALL_RULE where it is the stricter."""
     out = []
     for name, had in before.items():
         lacks = len(had - now.get(name, set()))
         floor, share = FALL_RULES.get(name, FALL_RULE)
+        if since:
+            floor, share = max(floor, SINCE_FALL_RULE[0]), max(share, SINCE_FALL_RULE[1])
         if lacks and lacks >= floor and lacks >= share * len(had):
             out.append((name, len(had), lacks))
     return out
@@ -731,11 +743,12 @@ def judge(now: dict[str, set], refs) -> list[dict]:
     does not yet hold three quarters of them again. A later night's own
     records are only ever the ones an earlier night did not hold, so it never
     pins again what an earlier pin keeps (a wipe in two steps), and one wiped
-    again is not let go because tonight holds what the earlier night held."""
+    again is not let go because tonight holds what the earlier night held.
+    The newest night, judged after a pinned one, falls by SINCE_FALL_RULE."""
     out, older = [], {}
     for d, keys, was in refs:
         own = {k: v - older.get(k, set()) for k, v in keys.items()}
-        fall = fallen(now, own)
+        fall = fallen(now, own, since=not was and any(j["was"] for j in out))
         out.append({"night": d.name, "own": own, "was": was, "fall": fall,
                     "over": [j["night"] for j in out], "older": dict(older),
                     "short": bool(fall) or (was and not held_again(now, own))})
