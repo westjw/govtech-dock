@@ -57506,10 +57506,40 @@ def check_old_group_names_open_what_they_became() -> int:
         if not r.get("ok") or (now["sector"], now["category"]) != (n["new"], n["moved"]):
             errors += fail(f"an undo of a move made before a rename is refused or restores the old name: "
                            f"{r.get('error') or (now['sector'], now['category'])}")
-        e2 = {"action": G.RENAME_ACTION, "file": "companies.json", "changes": {co["id"]: {}}}
-        kept = {co["id"]: dict(co, sector=n["old"])}
-        if G.undo_restores(e2, dict(kept), sample["renamed"]) != kept:
-            errors += fail("an undo of a rename's own entry is resolved: it must restore the old names it took away")
+    # ... and so it does through scripts/admin_undo.py and a desk batch's undo
+    import admin_undo
+    import desk
+    for how in ("admin_undo", "batch"):
+        with _sandbox_admin({"schema.json": schema, "companies.json": [mover]}) as tmp:
+            keep_au = admin_undo.DATA
+            admin_undo.DATA = tmp
+            try:
+                before = admin.read_companies()
+                after = copy.deepcopy(before)
+                after[0]["category"] = n["stay"]
+                extra = {"batch": "b1", "batch_ruling": "r1"} if how == "batch" else None
+                eid, _r = journal.record("companies.json", before, after, "test-move", "owner", "sample",
+                                         True, extra)
+                admin.write_atomic("companies.json", after)
+                (tmp / "schema.json").write_text(json.dumps(sample))
+                if how == "batch":
+                    admin.write_atomic(desk.AUDITS, {"p": {"queue": "q", "pile": "p", "rulings": [
+                        {"id": "r1", "ruling": "accept", "journal": [eid]}]}})
+                    r = desk.act_batch_undo({"batch_ruling": "r1"})
+                    ok = r.get("ok")
+                else:
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        ok = admin_undo.apply(journal.find(eid), drop=False, force=False) == 0
+                now = json.loads((tmp / "companies.json").read_text())[0]
+                if not ok or (now["sector"], now["category"]) != (n["new"], n["moved"]):
+                    errors += fail(f"{how}: an undo of a move made before a rename is refused or restores "
+                                   f"the old name: {now['sector']} / {now['category']}")
+            finally:
+                admin_undo.DATA = keep_au
+    e2 = {"action": G.RENAME_ACTION, "file": "companies.json", "changes": {co["id"]: {}}}
+    kept = {co["id"]: dict(co, sector=n["old"])}
+    if G.undo_restores(e2, dict(kept), sample["renamed"]) != kept:
+        errors += fail("an undo of a rename's own entry is resolved: it must restore the old names it took away")
 
     # 5. digest matching, its link, and board.json read the same map
     keep_data, keep_cache = G.DATA, G._CACHE
@@ -93122,9 +93152,19 @@ def check_every_category_keeps_its_industry_key() -> int:
     for p, k in keys.items():
         if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*", k):
             errors += fail(f"{p[0]} / {p[1]} has a malformed SLED HQ key {k!r}")
-        elif p in pairs and SC.category_key(*p) != k:
-            errors += fail("supplier_categories.category_key() does not read CATEGORY_KEYS")
-            break
+    # the export reads the table, not the names: a probe key comes back as written
+    probe = next(iter(sorted(pairs)))
+    was = keys.get(probe)
+    keys[probe] = "probe-sector/probe-key"
+    try:
+        if SC.category_key(*probe) != "probe-sector/probe-key":
+            errors += fail("supplier_categories.category_key() derives the key from the names, so a "
+                           "renamed category would hand SLED HQ a new industry")
+    finally:
+        if was is None:
+            keys.pop(probe, None)
+        else:
+            keys[probe] = was
     out = DATA / "supplier_categories.json"
     if out.exists():
         doc = json.loads(out.read_text())
