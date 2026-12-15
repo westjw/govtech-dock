@@ -99302,10 +99302,10 @@ def check_every_category_keeps_its_industry_key() -> int:
     # a removed or merged category whose old name goes to a category HQ
     # already joins on is not a key lost (Elections & Voting into Elections);
     # one HQ joins suppliers on whose old name goes to a category with a key
-    # HQ never had is. AN EMPTY ONE IS NOT (review, 2026-12-15, round 5): a
-    # remove carries only a key HQ joins suppliers on, so an empty category
-    # removed into one the run adds leaves that one a key HQ never had. One
-    # sent nowhere live is lost, empty or not.
+    # HQ never had is. AN EMPTY ONE IS NOT where a regroup dropped its key
+    # (review, 2026-12-15, round 5): a remove carries only a key HQ joins
+    # suppliers on, so an empty category removed into one the run adds leaves
+    # that one a key HQ never had. One sent nowhere live is lost, empty or not.
     probe = {"industries": [{"slug": "probe/kept", "name": "Kept", "sector": "probe"},
                             {"slug": "probe/gone", "name": "Gone", "sector": "probe"}]}
     pk = {("Probe", "Kept"): "probe/kept", ("Probe", "Fresh"): "probe/fresh"}
