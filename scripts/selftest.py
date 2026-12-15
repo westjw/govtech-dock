@@ -100313,6 +100313,24 @@ def check_every_category_keeps_its_industry_key() -> int:
             errors += fail(f"an industry SLED HQ joins {'a supplier' if doc is filed else 'no supplier'} on, its "
                            f"category gone, its old name sent to {m.get('Probe / Gone', 'nowhere')} and its key "
                            f"{'in' if dropped else 'not in'} DROPPED_KEYS, is {'not ' if want else ''}reported lost")
+    # AN EMPTY ONE DROPPED BY HAND SAYS THE WAY OUT (review, 2026-12-15, round
+    # 7): run the regroup through rename_group.py, or write its key to
+    # DROPPED_KEYS - or, renamed, give it its key back. One HQ joins a
+    # supplier on is lost whatever DROPPED_KEYS says, so its line never
+    # points there.
+    fresh = {"Probe / Gone": "Probe / Fresh"}
+    said = _industries_hq_loses(probe, pk, {"Probe": "probe"}, fresh, None, {})
+    if len(said) != 1 or not all(x in said[0] for x in (
+            "run the regroup through scripts/rename_group.py",
+            "add 'probe/gone' to supplier_categories.DROPPED_KEYS with the day it was dropped",
+            "a rename keeps its key: give Probe / Fresh 'probe/gone' back in supplier_categories.CATEGORY_KEYS")):
+        errors += fail(f"an empty industry sent to a category with a key HQ never had, its key not in "
+                       f"DROPPED_KEYS, is not said with the way out (run the regroup through rename_group.py, "
+                       f"or add its key to supplier_categories.DROPPED_KEYS): {said}")
+    said = _industries_hq_loses(filed, pk, {"Probe": "probe"}, fresh, None, gone)
+    if len(said) != 1 or "DROPPED_KEYS" in said[0]:
+        errors += fail(f"an industry HQ joins a supplier on, sent to a category with a key HQ never had, is "
+                       f"not reported lost, or its line points to DROPPED_KEYS, which never clears it: {said}")
     # ...and the nightly reads the table: an export, a schema and a keys
     # module as the committed ones are, through the call the check makes
     errors += _live_reads_dropped_keys(probe, pk)
@@ -100665,6 +100683,17 @@ def _industries_hq_loses(doc: dict, keys: dict, sector_keys: dict, renamed: dict
         # category, it is lost either way.
         if now is None or to[1] is not None and keys.get(to) not in shipped \
                 and (weight[slug] or to not in keys or slug not in dropped):
+            # AN EMPTY ONE, ITS KEY NOT IN DROPPED_KEYS, SAYS THE WAY OUT
+            # (review, 2026-12-15, round 7): a regroup done by hand reads as a
+            # rename that lost its key, and the bare line named no step
+            if now is not None and to in keys and not weight[slug]:
+                lost += (f": schema.json `renamed` sends it to {now}, which carries {keys[to]!r}, a key HQ "
+                         f"never had, and supplier_categories.DROPPED_KEYS does not name {slug!r}. If "
+                         f"{ind.get('name')} was dropped by hand (removed, split or merged, not through "
+                         f"rename_group.py), run the regroup through scripts/rename_group.py, which writes "
+                         f"each key it drops, or add {slug!r} to supplier_categories.DROPPED_KEYS with the "
+                         f"day it was dropped. If it was renamed, a rename keeps its key: give {now} "
+                         f"{slug!r} back in supplier_categories.CATEGORY_KEYS")
             out.append(lost)
             continue
         if to[1] is None or not weight[slug]:
