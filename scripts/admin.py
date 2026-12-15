@@ -4835,7 +4835,7 @@ TWIN_RULINGS = (("scope_decisions.json", "scope ruling(s)"),
                 ("scope_reviews.json", "role read(s)"))
 
 
-def _twin_rulings(drop_id: str, keep_id: str) -> tuple[dict, list[str], list[str]]:
+def _twin_rulings(drop_id: str, keep_id: str) -> tuple[dict, list[tuple[str, str]], list[str]]:
     """What a merge copies to the survivor: ({file: {survivor's key: record}},
     clashes as (what follows the company id, said), titles a person rules
     first). Every record keyed by one of the
