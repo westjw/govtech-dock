@@ -9648,6 +9648,14 @@ def check_a_role_is_filed_where_its_ad_names_the_buyer() -> int:
     if rc != 0 or groups(redrawn) != want:
         errors += fail(f"the redraw (rc {rc}) filed roles {groups(redrawn)}, not the crawl's "
                        f"{want}:\n{text[-300:]}")
+    if "re-stamped" in text:
+        errors += fail(f"a redraw of an unchanged board counts rows as re-stamped: the "
+                       f"restamp files a row by the rule before comparing:\n{text[-300:]}")
+    # the public copy carries the rule's result, never its working
+    import build_site as bs
+    public, _ = bs.sanitize(json.loads(json.dumps(crawled)))
+    if any(placements.AD_NAMES in p for p in public["postings"]):
+        errors += fail("the public board carries buyers_in_ad (build_site.DROP_POSTING)")
     org = next((o for o in crawled["organizations"] if o["id"] == "selftest-multi"), {})
     if org.get("also") != [{"sector": a["sector"], "category": a["category"]} for a in multi["also"]]:
         errors += fail(f"the organization's also is not its extras as {{sector, category}}: "

@@ -1297,14 +1297,6 @@ def manual_row(mp: dict) -> dict:
     `jd_read` marker; derived() has already taken the two facts worth keeping
     off them."""
     row = {**mp, "source": "manual", **derived(mp)}
-    # and the groups its text names the buyer of, for file_roles(): a third
-    # fact off the text, which goes in the bin with the rest below. Only on a
-    # row with an extra group for it to decide, as on a crawled row.
-    named = placements.buyers_named(" ".join(
-        mp[k] for k in ("title", "jd", "jd_text") if isinstance(mp.get(k), str)),
-        buyer_patterns()) if mp.get("also") else []
-    if named:
-        row[placements.AD_NAMES] = named
     for k in ("jd", "jd_text", "pay_text", "jd_read"):
         row.pop(k, None)
     row["title"] = ats.plain(mp.get("title") or "")
