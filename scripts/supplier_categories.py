@@ -170,7 +170,8 @@ CATEGORY_KEYS = {
 # export an industry no category carries, sent by schema.json `renamed` to a
 # category with a key HQ never had. Only this table says which: selftest
 # (check_every_category_keeps_its_industry_key) holds a key not written here
-# to the category it went to, however few suppliers HQ joins on it.
+# to the category it went to, however few suppliers HQ joins on it. A line
+# stays for good, so rename_group never gives out a key named here again.
 DROPPED_KEYS = {
 }
 

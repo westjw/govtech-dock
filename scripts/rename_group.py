@@ -77,6 +77,10 @@ run drops is written to supplier_categories.DROPPED_KEYS: once committed, an
 empty category removed into one the run adds reads exactly as an empty one
 renamed and given a new key, and only that table tells a key dropped from a
 key a rename lost - which selftest FAILS, however few suppliers HQ joins on it.
+Its lines stay, so a key it names is never given out again: an add whose key
+(the default, "<sector key>/<category slug>", or its "category_keys") is one
+is refused with the day it was dropped. Given out again, a later rename that
+lost it would read as dropped, and pass.
 
 IN CODE, the simple literals are rewritten in a fixed list of files (CODE):
 a renamed sector's "Name" wherever it is a whole string, a renamed or moved
@@ -170,11 +174,13 @@ def _dict_literal(text: str, name: str) -> dict:
 # --------------------------------------------------------------- the schema
 
 def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dict,
-                weight: dict | None = None) -> dict:
+                weight: dict | None = None, dropped_keys: dict | None = None) -> dict:
     """Apply the moves to schema.json's names. Returns the new schema, the
     steps the data is put through, the aliases, and the key changes.
     `weight`: the suppliers SLED HQ joins on each key (hq_weight()), which
-    decides the key a category this run adds carries."""
+    decides the key a category this run adds carries. `dropped_keys`:
+    supplier_categories.DROPPED_KEYS ({key: the day it was dropped}), the
+    keys an add may never give out again."""
     if not isinstance(moves, list) or not moves:
         raise Refused("the moves file must be a JSON list of moves")
     new = copy.deepcopy(schema)
@@ -190,6 +196,7 @@ def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dic
     # (rank, the category the key came from).
     made_sec, made, carried = set(), set(), {}
     weight = weight or {}
+    dropped_keys = dropped_keys or {}
 
     def sector(name):
         return next((x for x in sectors if x["name"] == name), None)
@@ -249,6 +256,18 @@ def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dic
                 key = (mv.get("category_keys") or {}).get(c) or f"{sk[s]}/{_slug(c)}"
                 if key in ck.values():
                     raise Refused(f"{what}: the SLED HQ key {key!r} for {s} / {c} is taken")
+                # A DROPPED KEY IS NEVER GIVEN OUT AGAIN (review, 2026-12-15,
+                # round 7): DROPPED_KEYS lines stay, so a key given out again
+                # still reads as dropped there, and a later rename that lost
+                # it would pass selftest as a drop
+                if key in dropped_keys:
+                    raise Refused(
+                        f"{what}: the SLED HQ key {key!r} for {s} / {c} was dropped on "
+                        f"{dropped_keys[key]} (supplier_categories.DROPPED_KEYS), and a dropped key is "
+                        f"never given out again: HQ's last export may still name it, and a later rename "
+                        f"that lost it would read as dropped. Give the category another name, or keep "
+                        f"the name and give it another key: \"category_keys\": "
+                        f"{{{json.dumps(c, ensure_ascii=False)}: \"{sk[s]}/<another slug>\"}}")
                 sector(s)["categories"].append(c)
                 ck[(s, c)] = key
                 made.add((s, c))
@@ -1219,7 +1238,8 @@ def run(moves: list, data_dir: pathlib.Path, root: pathlib.Path, do_write: bool,
     try:
         weight = hq_weight(data_dir)
         plan = plan_schema(schema, moves, _dict_literal(sc_text, "SECTOR_KEYS"),
-                           _dict_literal(sc_text, "CATEGORY_KEYS"), weight)
+                           _dict_literal(sc_text, "CATEGORY_KEYS"), weight,
+                           _dict_literal(sc_text, "DROPPED_KEYS"))
         data = plan_data(data_dir, plan)
         data["files"].update(gates(data_dir, plan))
         code = plan_code(root, plan)

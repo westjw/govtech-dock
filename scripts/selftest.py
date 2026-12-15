@@ -64888,6 +64888,145 @@ def check_rename_group_carries_the_key_hq_joins_on() -> int:
     return errors
 
 
+def check_rename_group_never_gives_out_a_dropped_key() -> int:
+    """rename_group's add never gives out a key supplier_categories.DROPPED_KEYS
+    names.
+
+    Review of the 2026-12-15 regroup tooling, round 7: a DROPPED_KEYS line
+    stays for good, and an add checked its key only against the keys in use
+    now. After General Gov / Elections & Voting was removed into an added
+    Voting Systems (its key general-gov/elections-and-voting written to
+    DROPPED_KEYS), adding General Gov / Elections and Voting handed that key
+    out again, by its default slug - and a later rename that lost it read as
+    dropped, so check_every_category_keeps_its_industry_key passed it. On a
+    copy of the schema with sample categories, whatever the live names are:
+      - an add whose key is in DROPPED_KEYS - its default, or its
+        "category_keys" - is refused, naming the key, the day it was dropped
+        and how to choose another; under another name, or with another key,
+        it is not;
+      - run() reads DROPPED_KEYS from the checkout's supplier_categories.py;
+      - the round-5 and round-6 runs are as they were with DROPPED_KEYS
+        filled: an empty category removed into a category the run adds drops
+        its key and the add gets a fresh one; a plain rename keeps its key
+        and drops none, and given a new key by hand after, that key is
+        reported lost, with the way out.
+    """
+    import copy
+    import group_names as G
+    import rename_group as RG
+    errors = 0
+    schema = copy.deepcopy(json.loads((ROOT / "data" / "schema.json").read_text()))
+    sec = next(x for x in schema["sectors"] if len(x["categories"]) >= 2)
+    s = sec["name"]
+    sc_text = (ROOT / "scripts" / "supplier_categories.py").read_text()
+    sk, ck = RG._dict_literal(sc_text, "SECTOR_KEYS"), RG._dict_literal(sc_text, "CATEGORY_KEYS")
+    committed = RG._dict_literal(sc_text, "DROPPED_KEYS")
+    old = (s, "Sample & Voting")
+    old_key = f"{sk[s]}/sample-and-voting"      # its own key, as the default would give it
+    if old_key in ck.values():
+        return fail(f"the probe key {old_key} is a live key; pick another probe name")
+    base = copy.deepcopy(schema)
+    sec["categories"].append(old[1])
+    ck[old] = old_key
+    made = (s, "Sample Systems")
+    add = {"op": "add", "sector": s, "categories": [made[1]]}
+    voting = {"op": "remove", "from": G.join(*old), "to": G.join(*made)}
+    stale = {**committed, "sample-probe/stale": "2026-12-01"}
+    # round 5, with the table filled: the empty one's key is dropped, the add
+    # gets a fresh one
+    try:
+        plan = RG.plan_schema(schema, [add, voting], sk, ck, {}, stale)
+        if (plan["keys_dropped"], plan["category_keys"].get(made)) != ([old_key], f"{sk[s]}/sample-systems"):
+            errors += fail(f"an empty category removed into a category the run adds, DROPPED_KEYS filled: dropped "
+                           f"{plan['keys_dropped']} and gave {G.join(*made)} {plan['category_keys'].get(made)!r}, "
+                           f"not [{old_key!r}] and {sk[s]}/sample-systems")
+    except RG.Refused as e:
+        errors += fail(f"rename_group.py refused an empty category removed into a category the run adds, "
+                       f"DROPPED_KEYS filled: {e}")
+        return errors
+    after, ck_after = plan["schema"], plan["category_keys"]
+    dropped = {**stale, old_key: "2026-12-15"}
+    # ...and the next run may not give that key out again: not by the default
+    # slug of a name that slugs alike (Elections and Voting), nor by
+    # category_keys. Without the table, it would (the probe probes)
+    again = {"op": "add", "sector": s, "categories": ["Sample and Voting"]}
+    named = {"op": "add", "sector": s, "categories": ["Sample Ballot Lines"],
+             "category_keys": {"Sample Ballot Lines": old_key}}
+    for label, mv in (("by its default slug", again), ("by category_keys", named)):
+        try:
+            got = RG.plan_schema(after, [mv], sk, ck_after, {}, {})["ck_add"]
+            if list(got.values()) != [old_key]:
+                errors += fail(f"the probe add {label} does not give out {old_key} without DROPPED_KEYS: {got}")
+        except RG.Refused as e:
+            errors += fail(f"the probe add {label} is refused without DROPPED_KEYS, so this probes nothing: {e}")
+        try:
+            got = RG.plan_schema(after, [mv], sk, ck_after, {}, dropped)["ck_add"]
+            errors += fail(f"rename_group.py gives out {old_key}, a key supplier_categories.DROPPED_KEYS says "
+                           f"was dropped on 2026-12-15, {label}: {got}")
+        except RG.Refused as e:
+            need = (repr(old_key), "dropped on 2026-12-15", "supplier_categories.DROPPED_KEYS",
+                    "another name", '"category_keys"')
+            if not all(x in str(e) for x in need):
+                errors += fail(f"rename_group.py's refusal of {old_key} {label} does not name the key, the day it "
+                               f"was dropped and how to choose another name or key: {e}")
+    for label, mv, want in (
+            ("under another name", {"op": "add", "sector": s, "categories": ["Sample Ballot Lines"]},
+             f"{sk[s]}/sample-ballot-lines"),
+            ("with another key", {"op": "add", "sector": s, "categories": ["Sample and Voting"],
+                                  "category_keys": {"Sample and Voting": f"{sk[s]}/sample-ballots"}},
+             f"{sk[s]}/sample-ballots")):
+        try:
+            got = RG.plan_schema(after, [mv], sk, ck_after, {}, dropped)["ck_add"]
+            if list(got.values()) != [want]:
+                errors += fail(f"an add {label} gets {got}, not {want}")
+        except RG.Refused as e:
+            errors += fail(f"rename_group.py refuses an add {label}, its key not dropped: {e}")
+    # round 6, with the table filled: a plain rename keeps its key and drops
+    # none - and given a new key by hand after, that key is lost, said with
+    # the way out
+    records = (s, "Sample Records")
+    try:
+        plan = RG.plan_schema(schema, [{"op": "rename", "from": G.join(*old), "to": G.join(*records)}],
+                              sk, ck, {}, stale)
+        if (plan["category_keys"].get(records), plan["keys_dropped"]) != (old_key, []):
+            errors += fail(f"an empty category renamed, DROPPED_KEYS filled: {G.join(*records)} carries "
+                           f"{plan['category_keys'].get(records)!r} and the run dropped {plan['keys_dropped']}; "
+                           f"a rename keeps its key and drops none")
+        ks = {**plan["category_keys"], records: f"{sk[s]}/sample-records"}
+        export = {"industries": [{"slug": old_key, "name": old[1], "sector": sk[s]}], "assignments": []}
+        lost = _industries_hq_loses(export, ks, plan["sector_keys"], plan["renamed"], None, stale)
+        if len(lost) != 1 or not all(x in lost[0] for x in (
+                f"industry {old_key!r}", "run the regroup through scripts/rename_group.py",
+                f"add {old_key!r} to supplier_categories.DROPPED_KEYS", "a rename keeps its key")):
+            errors += fail(f"an empty category renamed and given a new key by hand, DROPPED_KEYS filled with "
+                           f"other keys: reported {lost}, not its key lost with the way out")
+    except RG.Refused as e:
+        errors += fail(f"rename_group.py refused an empty category renamed, DROPPED_KEYS filled: {e}")
+    # run() reads DROPPED_KEYS from the checkout it runs against
+    with _alias_sandbox({"schema.json": base}) as tmp:
+        root = pathlib.Path(tempfile.mkdtemp(prefix="gtd-rename-dropped-"))
+        try:
+            for rel in RG.CODE + (RG.RENAMED_JS,):
+                (root / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(ROOT / rel, root / rel)
+            sc_p = root / "scripts" / "supplier_categories.py"
+            plain = sc_p.read_text()
+            for label, text, want in (
+                    ("without the line", plain, 0),
+                    ("with the line", RG._insert(plain, "DROPPED_KEYS",
+                                                 f"    {json.dumps(old_key)}: \"2026-12-15\",\n"), 1)):
+                sc_p.write_text(text)
+                said: list = []
+                rc = RG.run([again], tmp, root, False, out=said.append)
+                if rc != want or want and not any("refused:" in x and repr(old_key) in x
+                                                  and "dropped on 2026-12-15" in x for x in said):
+                    errors += fail(f"rename_group.run, {old_key} in the checkout's DROPPED_KEYS {label}, returns "
+                                   f"{rc}, not {want}: {[x for x in said if 'refused' in x] or said[:2]}")
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+    return errors
+
+
 def check_a_count_is_never_a_job_title() -> int:
     """"Engineer jobs 555,845 open jobs" was a posting on the public board.
 
@@ -107758,6 +107897,7 @@ def main() -> int:
     errors += check_rename_group_moves_every_stored_name()
     errors += check_rename_group_sends_old_names_where_members_went()
     errors += check_rename_group_carries_the_key_hq_joins_on()
+    errors += check_rename_group_never_gives_out_a_dropped_key()
     errors += check_a_count_is_never_a_job_title()
     errors += check_a_card_link_yields_the_title_not_the_whole_card()
     errors += check_refresh_renders_a_shell_before_saying_unknown()
