@@ -74,7 +74,10 @@ answered batch is cached under --out by its read, its companies and the prompt i
 asked under, so a crash or a re-run never pays for a batch twice, and an answer given
 under another version of the groups is set aside, never re-mapped. The first --run
 freezes the plan (--out/plan.json: the seed, the batch size, the order), so a company
-added or edited later cannot re-shuffle and re-price finished batches. A batch that
+added or edited later cannot re-shuffle and re-price finished batches: one added is
+read in batches of its own after that order (the run that first sees it freezes it
+there, as one more of plan.json's "waves"), under the same ledger and --max-usd; one
+deleted keeps its place in its batch, unsent, and nothing is asked again. A batch that
 comes back unreadable is asked once more, then reported; one whose answer leaves
 companies out is asked once more for those, then reported, and its unread companies
 are on the sheet as "not read"; a call that comes back with nothing and costs nothing
@@ -536,14 +539,21 @@ def prompt_hash(system: str) -> str:
 
 def plan(companies: list[dict], scope: dict, doc: dict, pages_dir=None, budget: int = BUDGET,
          seed: str = SEED, limit: int | None = None, batch: int | None = None,
-         order: list[str] | None = None) -> dict:
+         order: list[str] | None = None, waves: list[list[str]] | None = None) -> dict:
     """Both reads' batches, each with the exact prompt it would send.
 
     `order` is a frozen plan's read-A order (plan.json under --out); without one it is
-    every company on file, shuffled by the seed. A FROZEN ORDER IS NEVER RE-SHUFFLED: a
-    company added since is left out (and said so: "added"), one gone since keeps its
-    place in its batch and is simply not sent ("gone"), so no finished batch changes
-    its companies and none is asked twice.
+    every company on file, shuffled by the seed. A FROZEN ORDER IS NEVER RE-SHUFFLED: one
+    gone since keeps its place in its batch and is simply not sent ("gone"), so no
+    finished batch changes its companies and none is asked twice.
+
+    A COMPANY ADDED SINCE IS READ IN BATCHES OF ITS OWN, after the frozen order (review
+    2026-12-15). `waves` are plan.json's later groups, each the companies one run found
+    added and froze; each is read in its own runs of BATCH, its read B shuffled among
+    itself. The companies on file in neither the order nor a wave are one more wave
+    ("added"), which the next --run freezes. So a finished batch never gains a company,
+    nothing is re-priced, and every company on file is read by some run into the same
+    --out, under its one ledger and --max-usd.
 
     --limit N reads the first N of read A's order (a sample, not the first N names),
     and both reads read the same N. Read A's batches ARE that order in runs of BATCH,
@@ -554,7 +564,15 @@ def plan(companies: list[dict], scope: dict, doc: dict, pages_dir=None, budget: 
     by_id = {c["id"]: c for c in companies}
     _, _, suites = cap_of()
     full = list(order) if order is not None else shuffled(by_id, f"{seed}:A")
-    chosen = full[:limit] if limit else full
+    waves = [list(w) for w in waves or []] if order is not None else []
+    added = sorted(set(by_id) - set(full).union(*waves)) if order is not None else []
+    if added:
+        waves.append(shuffled(added, f"{seed}:A:{len(waves) + 1}"))
+    parts, room = [], limit
+    for seg in [full, *waves]:
+        parts.append(seg[:max(room, 0)] if room is not None else seg)
+        room = room - len(parts[-1]) if room is not None else None
+    chosen = [cid for part in parts for cid in part]
     sent, with_pages = {}, 0
     for cid in chosen:
         if cid not in by_id:
@@ -566,9 +584,11 @@ def plan(companies: list[dict], scope: dict, doc: dict, pages_dir=None, budget: 
     prompt = prompt_hash(system)
     batches = []
     for read in READS:
-        order_r = chosen if read == READS[0] else shuffled(chosen, f"{seed}:{read}")
-        for n, start in enumerate(range(0, len(order_r), batch), 1):
-            ids = order_r[start:start + batch]
+        runs = []                       # the frozen order, then each wave; read B shuffles within each
+        for w_i, part in enumerate(parts):
+            order_r = part if read == READS[0] else shuffled(part, f"{seed}:{read}" + (f":{w_i}" if w_i else ""))
+            runs += [order_r[start:start + batch] for start in range(0, len(order_r), batch)]
+        for n, ids in enumerate(runs, 1):
             every = {f"c{i:02d}": cid for i, cid in enumerate(ids, 1)}
             keys = {k: cid for k, cid in every.items() if cid in by_id}
             if not keys:
@@ -588,9 +608,8 @@ def plan(companies: list[dict], scope: dict, doc: dict, pages_dir=None, budget: 
                             "user": user_prompt(rows), "members": members, "prompt": prompt,
                             "max_tokens": max_tokens_for(len(keys))})
     return {"system": system, "prompt": prompt, "batches": batches, "chosen": chosen, "order": full,
-            "sent": sent, "with_pages": with_pages, "seed": seed, "batch": batch,
-            "gone": [cid for cid in chosen if cid not in by_id],
-            "added": sorted(set(by_id) - set(full)) if order is not None else []}
+            "waves": waves, "sent": sent, "with_pages": with_pages, "seed": seed, "batch": batch,
+            "gone": [cid for cid in chosen if cid not in by_id], "added": added}
 
 
 def cache_path(out: pathlib.Path, b: dict) -> pathlib.Path:
@@ -632,11 +651,23 @@ def frozen(out) -> dict | None:
     return doc if isinstance(doc, dict) and isinstance(doc.get("order"), list) else None
 
 
-def freeze(out, p: dict) -> None:
+def waves_of(fz: dict | None) -> list[list[str]]:
+    """plan.json's waves: the companies later runs found added, each read in batches of its own."""
+    return [list(w["order"]) for w in (fz or {}).get("waves") or []
+            if isinstance(w, dict) and isinstance(w.get("order"), list)]
+
+
+def freeze(out, p: dict, fz: dict | None = None) -> None:
+    """Write --out/plan.json: the first run's order, and every wave (a run that finds
+    companies added since freezes them as one more, keeping the waves before it)."""
     f = pathlib.Path(out) / PLAN_FILE
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps({"made_at": _now(), "seed": p["seed"], "batch": p["batch"],
-                             "companies": len(p["order"]), "order": p["order"]}, indent=0))
+    at = {tuple(w["order"]): w.get("at") for w in (fz or {}).get("waves") or []
+          if isinstance(w, dict) and isinstance(w.get("order"), list)}
+    f.write_text(json.dumps({"made_at": (fz or {}).get("made_at") or _now(), "seed": p["seed"], "batch": p["batch"],
+                             "companies": len(p["order"]), "order": p["order"],
+                             "waves": [{"at": at.get(tuple(w)) or _now(), "order": w} for w in p["waves"]]},
+                            indent=0))
 
 
 def costs(p: dict) -> dict:
@@ -1028,11 +1059,12 @@ def assemble(cache: list[dict], companies: list[dict], doc: dict, planned: dict 
 
     ONLY READS ASKED UNDER TODAY'S PROMPT COUNT: a cached batch asked under another
     version of the groups (its codes meant other sub-groups) is set aside and counted,
-    never re-mapped. `planned` is the plan's {"order": ids, "added": ids}: every company
-    in it is a row, read or not - a company the run never reached (a failed or short
-    batch, a stop, a --limit) is "not read", with the reason, and so is one added to
-    companies.json after the plan was frozen. `status` is the last run's
-    {failed_batches, stopped}, for those reasons."""
+    never re-mapped. `planned` is the plan's {"order": ids, "later": ids, "added": ids}:
+    every company in it is a row, read or not - a company the run never reached (a
+    failed or short batch, a stop, a --limit) is "not read", with the reason, and so is
+    one added to companies.json since the last run froze the plan ("added": the next
+    --run reads it in a batch of its own; "later": the waves already frozen). `status`
+    is the last run's {failed_batches, stopped}, for those reasons."""
     groups = groups_of(doc)
     cap, suite_cap, suites = cap_of()
     prompt = prompt_hash(system_prompt(doc))
@@ -1069,14 +1101,19 @@ def assemble(cache: list[dict], companies: list[dict], doc: dict, planned: dict 
                "suite": cid in suites, "a": a, "b": b, "v": agree(a, b),
                "also": confirm_also(c, a, b, targets) if (a or b) else []}
         if row["v"]["status"] == "not read":
-            row["unread"] = ("added to companies.json after this pass's plan was frozen: not in it"
-                             if cid in added else why_not.get(cid) or
+            row["unread"] = ("added to companies.json since this pass's last run: the next --run into this "
+                             "folder reads it in a batch of its own" if cid in added else why_not.get(cid) or
                              (f"the run stopped before its batch: {status['stopped']}" if status.get("stopped")
                               else "not asked yet"))
         row["defaults"] = defaults(row)
         rows.append(row)
     s = summary(rows, groups)
     s["set_aside_batches"] = set_aside
+    if planned.get("later") or added:
+        s["added_after_freeze"] = len({i for i in planned.get("later") or [] if i in by_id} | added)
+    gone = [i for i in planned.get("order") or [] if i not in by_id]
+    if gone:
+        s["gone_after_freeze"] = len(gone)
     return {"rows": rows, "summary": s, "prompt": prompt}
 
 
@@ -1486,7 +1523,7 @@ def sheet(results: dict, doc: dict, run_id: str) -> str:
          + "".join(_quote(q, rd) for rd, q in r["v"]["schools_quotes"].items()) + "</div>" for r in sch)
  or '<p class="mute">None.</p>'}
 <h2 id="unread">Not read: {len(unread):,}</h2>
-<p class="mute">No reader answered for these (a batch that failed or came back short, a run that stopped, or a company added after the plan was made). Nothing about them changes; a later run reads them.</p>
+<p class="mute">No reader answered for these (a batch that failed or came back short, a run that stopped, or a company added since the last run). Nothing about them changes until a later --run into the same folder reads them; one added since the plan was frozen is read in a batch of its own, so no finished batch is asked again.</p>
 {f'<details><summary>{len(unread):,} companies</summary><div><ul class="ex">{unread_html}</ul></div></details>' if unread else '<p class="mute">None.</p>'}
 <h2 id="answers">Your answers</h2>
 <p>Press Copy and paste the text into the chat. It lists only what you changed from the ticks above; an empty list means every default stands.</p>
@@ -1547,7 +1584,9 @@ def run_pass(companies: list[dict], scope: dict, doc: dict, *, out=None, pages=N
         planned = None
         if fz:
             ids = {c["id"] for c in companies}
-            planned = {"order": fz["order"], "added": sorted(ids - set(fz["order"]))}
+            later = [i for w in waves_of(fz) for i in w]
+            planned = {"order": fz["order"] + later, "later": later,
+                       "added": sorted(ids - set(fz["order"]) - set(later))}
         results = assemble(cache, companies, doc, planned, st)
         _write(out, results, doc, st.get("failed_batches") or [], st.get("stopped") or "")
         say(f"rebuilt {pathlib.Path(out) / 'review.html'} from {len(cache)} cached batch(es)"
@@ -1555,7 +1594,9 @@ def run_pass(companies: list[dict], scope: dict, doc: dict, *, out=None, pages=N
                f"set aside" if results["summary"].get("set_aside_batches") else ""))
         return 0
     p = plan(companies, scope, doc, pages, budget, fz.get("seed", seed) if fz else seed, limit,
-             batch=fz.get("batch") if fz else None, order=fz.get("order") if fz else None)
+             batch=fz.get("batch") if fz else None, order=fz.get("order") if fz else None,
+             waves=waves_of(fz) if fz else None)
+    later = [i for w in p["waves"] for i in w]
     todo = [b for b in p["batches"] if not done(out, b)]
     c, t = costs(p), costs({**p, "batches": todo})
     over = [b for b in p["batches"] if len(p["system"]) + len(b["user"]) > llm.MAX_INPUT_CHARS]
@@ -1564,7 +1605,10 @@ def run_pass(companies: list[dict], scope: dict, doc: dict, *, out=None, pages=N
                                                   "  (no site pages: --pages DIR adds them)"))
     if fz:
         say(f"  plan        frozen in {pathlib.Path(out) / PLAN_FILE} ({fz.get('made_at')}); "
-            f"{len(p['added']):,} added since (not in it), {len(p['gone']):,} gone since")
+            f"{len(later):,} added since, read after it in batches of their own"
+            + (f" ({len(p['added']):,} new since the last run: {'this run freezes' if mode == 'run' else 'a --run freezes'}"
+               f" them as one more)" if p["added"] else "")
+            + f"; {len(p['gone']):,} gone since (not sent, nothing re-priced)")
     say(f"  calls       {c['calls']:,} ({len(READS)} blind reads, {p['batch']} companies a call); "
         f"{len(todo):,} not cached")
     say(f"  model       {MODEL}, thinking off; {budget:,} characters a company ({budget * SUITE_SCALE:,} a suite)")
@@ -1580,9 +1624,9 @@ def run_pass(companies: list[dict], scope: dict, doc: dict, *, out=None, pages=N
         say(f"  a --run needs --out and --max-usd (at most ${MAX_USD:.0f}, counting every run into "
             f"that --out); nothing was written")
         return 0
-    if not fz:
-        freeze(out, p)                  # the first run fixes who is read with whom, for every later run
-        fz = frozen(out)
+    if not fz or p["added"]:
+        freeze(out, p, fz)              # who is read with whom, for every later run: the first run's order,
+        fz = frozen(out)                # and the companies added since as one more wave
     guard = Guard(max_usd, ledger_total(out))
     if guard.prior:
         say(f"  earlier runs into this --out spent ${guard.prior:.2f}; it counts against --max-usd")
@@ -1605,7 +1649,7 @@ def run_pass(companies: list[dict], scope: dict, doc: dict, *, out=None, pages=N
                           "why": f"the answer left out {len(miss)} of {len(b['ids'])} companies, twice"})
     status = {"at": _now(), "failed_batches": fails, "stopped": guard.stopped}
     (pathlib.Path(out) / STATUS_FILE).write_text(json.dumps(status, indent=1))
-    results = assemble(load_cache(out), companies, doc, {"order": p["order"], "added": p["added"]}, status)
+    results = assemble(load_cache(out), companies, doc, {"order": p["order"] + later, "later": later}, status)
     _write(out, results, doc, fails, guard.stopped)
     this_run = guard.spent() - guard.prior
     say(f"  asked       {made:,} batch(es), ${this_run:.2f} this run, ${guard.spent():.2f} into this --out"

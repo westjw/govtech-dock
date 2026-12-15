@@ -16236,16 +16236,44 @@ def check_group_placer_spends_only_what_it_may() -> int:
             pg.BATCH = 2
             run(out5, mode="run", max_usd=5)
             n0 = len(calls)
-            later = [dict(c, buyer=c["buyer"] + ", and more since") for c in w.cos] + \
-                [dict(w.cos[3], id="fx-new", name="Newcomer")]
+            # A COMPANY ADDED AFTER THE FREEZE IS READ, IN BATCHES OF ITS OWN after the
+            # frozen order (review 2026-12-15): under the same ledger and --max-usd, its
+            # read B among the companies added with it; a later addition is one more
+            # wave, so no finished batch - the first wave's included - is asked again.
+            # (Named as fx-plain, the fake model answers for them as for it.)
+            new = [dict(w.cos[3], id=f"fx-new{i}", name=w.cos[3]["name"], website=f"https://fx-new{i}.example.org/")
+                   for i in (1, 2, 3)]
+            later = [dict(c, buyer=c["buyer"] + ", and more since") for c in w.cos] + new[:2]
             pg.BATCH = 3
+            said = []
+            rc = pg.run_pass(later, scope, w.doc, out=out5, mode="run", say=said.append,
+                             max_usd=pg.ledger_total(out5) + 1e-6)
+            if n0 != 6 or len(calls) != n0 or rc == 0 or "STOPPED" not in "\n".join(said):
+                errors += fail(f"the companies added after the freeze were not read under the --out's own "
+                               f"ledger and --max-usd ({n0} then {len(calls)} calls, rc {rc})")
             said = []
             rc = pg.run_pass(later, scope, w.doc, out=out5, mode="run", max_usd=5, say=said.append)
             res = json.loads((out5 / "results.json").read_text())
-            new = next((r for r in res["companies"] if r["id"] == "fx-new"), {})
-            if n0 != 6 or len(calls) != n0 or rc != 0 or "added" not in str(new.get("unread")):
-                errors += fail(f"a company added or edited after the plan was frozen re-priced finished "
-                               f"batches ({n0} then {len(calls)} calls) or was not shown as not in the plan: {new}")
+            asked = [sorted(re.findall(r'"website":"https://([\w-]+)\.example\.org/"', c["user"])) for c in calls[n0:]]
+            if rc != 0 or len(calls) != n0 + 2 or res["summary"].get("not_read", 0) \
+                    or asked != [["fx-new1", "fx-new2"]] * 2 or res["summary"].get("added_after_freeze") != 2:
+                errors += fail(f"a company added after the plan was frozen was not read in a batch of its own "
+                               f"({n0} then {len(calls)} calls, rc {rc}, {res['summary']})")
+            pg.run_pass(later + new[2:], scope, w.doc, out=out5, mode="sheet", say=lambda s_: None)
+            res = json.loads((out5 / "results.json").read_text())
+            third = next((r for r in res["companies"] if r["id"] == "fx-new3"), {})
+            if "next --run" not in str(third.get("unread")):
+                errors += fail(f"a company added since the last run is not shown as one the next run reads: "
+                               f"{third.get('unread')}")
+            rc = pg.run_pass(later + new[2:], scope, w.doc, out=out5, mode="run", max_usd=5, say=lambda s_: None)
+            rc2 = pg.run_pass(later + new[2:], scope, w.doc, out=out5, mode="run", max_usd=5, say=lambda s_: None)
+            res = json.loads((out5 / "results.json").read_text())
+            waves = json.loads((out5 / pg.PLAN_FILE).read_text()).get("waves")
+            if rc or rc2 or len(calls) != n0 + 4 or res["summary"].get("not_read", 0) \
+                    or [sorted(w_["order"]) for w_ in waves or []] != [["fx-new1", "fx-new2"], ["fx-new3"]]:
+                errors += fail(f"a second addition re-asked the first one's batches or was not read on its own "
+                               f"({len(calls) - n0} calls since the freeze; want 4; waves {waves})")
+            n1 = len(calls)
             doc2 = copy.deepcopy(w.doc)
             sec = next(s for s in doc2["sectors"] if any(g["code"] == w.X for g in s["subgroups"]))
             a_, b_ = sec["subgroups"][0], sec["subgroups"][1]
@@ -16253,10 +16281,29 @@ def check_group_placer_spends_only_what_it_may() -> int:
             said = []
             pg.run_pass(w.cos, scope, doc2, out=out5, mode="sheet", say=said.append)
             res = json.loads((out5 / "results.json").read_text())
-            if res["summary"].get("set_aside_batches") != n0 or res["summary"].get("read", 0) \
+            if res["summary"].get("set_aside_batches") != n1 or res["summary"].get("read", 0) \
                     or "set aside" not in " ".join(said):
                 errors += fail(f"answers given under another version of the groups were re-mapped, not set "
                                f"aside: {res['summary']}")
+            # ...AND A RUN UNDER THE NEW GROUPS ASKS AGAIN, then reads every company: a
+            # cached answer is found by the prompt it was asked under, never by its
+            # companies alone (review 2026-12-15).
+            rc = pg.run_pass(w.cos, scope, doc2, out=out5, mode="run", max_usd=5, say=lambda s_: None)
+            res = json.loads((out5 / "results.json").read_text())
+            if rc != 0 or len(calls) != n1 + 6 or res["summary"].get("read") != len(w.cos) \
+                    or res["summary"].get("not_read", 0):
+                errors += fail(f"a run after the groups changed did not ask again and read every company "
+                               f"({len(calls) - n1} calls; want 6; {res['summary']})")
+            # A COMPANY DELETED AFTER THE FREEZE costs nothing: it keeps its place in its
+            # batch, unsent, so no finished batch is priced again (review 2026-12-15).
+            n2 = len(calls)
+            rc = pg.run_pass([c for c in w.cos if c["id"] != "fx-schools"], scope, doc2, out=out5, mode="run",
+                             max_usd=5, say=lambda s_: None)
+            res = json.loads((out5 / "results.json").read_text())
+            if rc != 0 or len(calls) != n2 or "fx-schools" in [r["id"] for r in res["companies"]] \
+                    or res["summary"].get("gone_after_freeze") != 4:
+                errors += fail(f"a company deleted after the freeze re-priced its batch ({len(calls) - n2} new "
+                               f"calls; want 0) or is still on the results: {res['summary']}")
     after = {f.name: f.stat().st_mtime_ns for f in DATA.iterdir() if f.is_file()}
     if after != stamp:
         errors += fail("the placement pass wrote into data/: "
