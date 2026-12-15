@@ -1335,6 +1335,10 @@ subscribe", and anyone may sign in, free (email and one-time code).
   (`selftest._harness_with`, `_BOARDS_BOTH_WAYS`; review 2026-12-14: on the
   real files alone the open side went unchecked until launch day, and the
   bot check's harness died on it, asking for the card at the open board).
+  The board's own calls to a door that keeps its sign-in read the gate's
+  403 as a sign-in to ask for, back to the page: Add a company's Submit
+  (`sendAdd`, with `?add=1`) and a conference vote (`paintRating`, "Sign in
+  to rate"; `check_a_signed_out_vote_is_asked_to_sign_in`).
   DEPLOY.md §5 is the owner's order and rollback.
   `csp.py` has a `landing` kind with no script; the landing served at `/` gets
   the holding policy, which allows no script.

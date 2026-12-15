@@ -10280,13 +10280,26 @@ function paintRating(box,d){
       e.stopPropagation();
       const v=+b.dataset.v;      // 1 for yes, 0 for no
       stars.querySelectorAll("button").forEach(x=>x.disabled=true);
+      /* SIGNED OUT IS A DOOR (final review, 2026-12-14). Once the boards are
+         open a signed-out reader sees these buttons, but /api/rate keeps its
+         sign-in: the gate answers 403 not_signed_in (rate.js never answers
+         403 itself), and the row said "That did not save. Try again later.",
+         which no later try mends. Ask for the sign-in, back to this page. */
+      const signInToRate=()=>{
+        const to=safeUrl("/signin?to="+encodeURIComponent(location.pathname+location.search));
+        votes.innerHTML=`<a href="${esc(to)}">Sign in to rate</a>`;
+        votes.className="cfthin";
+        stars.querySelectorAll("button").forEach(x=>x.disabled=false);
+      };
+      let r=null;
       try{
-        const r=await fetch("/api/rate",{method:"POST",
+        r=await fetch("/api/rate",{method:"POST",
           headers:{"content-type":"application/json"},
           body:JSON.stringify({tag:box.dataset.rate,score:v})});
         const j=await r.json();
         if(j&&j.ok){ rememberRating(box.dataset.rate,v); rememberFresh(box.dataset.rate,j);
                      paintRating(box,j); }
+        else if(r.status===403||(j&&j.error==="not_signed_in")) signInToRate();
         else{
           /* Say what went wrong in the row itself. A silent failure here
              reads as "my vote counted" and it did not. */
@@ -10295,6 +10308,8 @@ function paintRating(box,d){
           stars.querySelectorAll("button").forEach(x=>x.disabled=false);
         }
       }catch{
+        // a 403 whose body is not JSON (a sign-in page) is the same door
+        if(r&&r.status===403){ signInToRate(); return; }
         votes.textContent="No connection \u2014 your rating was not saved.";
         votes.className="cfthin";
         stars.querySelectorAll("button").forEach(x=>x.disabled=false);

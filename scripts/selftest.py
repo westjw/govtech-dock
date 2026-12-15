@@ -48387,6 +48387,78 @@ def check_rating_scale() -> int:
     return errors
 
 
+def check_a_signed_out_vote_is_asked_to_sign_in() -> int:
+    """A conference vote from a reader who is not signed in asks for the
+    sign-in, and only that one (final review, 2026-12-14).
+
+    Once the boards are open (BOARDS_OPEN, option C) a signed-out reader sees
+    the Yes / No buttons, but /api/rate keeps its sign-in: the gate answers
+    403 not_signed_in (rate.js never answers 403 itself), and the row said
+    "That did not save. Try again later.", which no later try mends. Run here
+    as written (paintRating, its page stubbed): a 403, with the gate's JSON
+    or a body that is not JSON, reads "Sign in to rate", a link to
+    /signin?to= this page, with the buttons back; any other refusal still
+    says it did not save, and a request that never arrived still says so.
+    """
+    errors = 0
+    if not shutil.which("node"):
+        print("  note: node is not installed; the signed-out vote was not run")
+        return 0
+    site = (ROOT / "index.html").read_text()
+    i = site.find("function paintRating(box,d){")
+    j = site.find("\n}\n", i)
+    if i < 0 or j < 0:
+        return fail("index.html: paintRating is gone, so a vote's answer cannot be run")
+    script = (
+        "const mkEl = () => ({innerHTML: '', textContent: '', className: ''});\n"
+        "const buttons = [{dataset: {v: '1'}, disabled: false}, {dataset: {v: '0'}, disabled: false}];\n"
+        "const els = {'[data-score]': mkEl(), '[data-votes]': mkEl(),\n"
+        "  '[data-stars]': Object.assign(mkEl(), {querySelectorAll: () => buttons})};\n"
+        "const box = {dataset: {rate: 'Acme Expo 2027'}, querySelector: (q) => els[q]};\n"
+        "globalThis.location = {pathname: '/', search: '?tab=conferences'};\n"
+        "const CF_VOTES = [['1', 'Yes'], ['0', 'No']];\n"
+        "const myRatings = () => ({}); const cfStarsHTML = () => '';\n"
+        "const rememberRating = () => {}; const rememberFresh = () => {};\n"
+        "const esc = (s) => String(s == null ? '' : s); const safeUrl = (u) => u;\n"
+        + site[i:j + 2] + "\n"
+        "(async () => { const out = {};\n"
+        "  const answers = {\n"
+        "    signed_out: async () => ({status: 403, json: async () => ({error: 'not_signed_in'})}),\n"
+        "    signed_out_page: async () => ({status: 403, json: async () => { throw new SyntaxError('x'); }}),\n"
+        "    refused: async () => ({status: 400, json: async () => ({error: 'bad_tag'})}),\n"
+        "    offline: async () => { throw new TypeError('network'); },\n"
+        "  };\n"
+        "  for (const [k, answer] of Object.entries(answers)) {\n"
+        "    for (const e of Object.values(els)) { e.innerHTML = ''; e.textContent = ''; }\n"
+        "    for (const b of buttons) { b.disabled = false; b.onclick = null; }\n"
+        "    paintRating(box, null);\n"
+        "    globalThis.fetch = answer;\n"
+        "    await buttons[0].onclick({stopPropagation() {}});\n"
+        "    const v = els['[data-votes]'];\n"
+        "    out[k] = {html: v.innerHTML, text: v.textContent, enabled: buttons.every((b) => !b.disabled)};\n"
+        "  }\n"
+        "  console.log(JSON.stringify(out)); })();")
+    r = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
+    try:
+        said = json.loads(r.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return fail(f"paintRating could not be run on a vote: {r.stderr.strip()[:300]!r}")
+    link = '<a href="/signin?to=%2F%3Ftab%3Dconferences">Sign in to rate</a>'
+    for k in ("signed_out", "signed_out_page"):
+        c = said.get(k) or {}
+        if link not in c.get("html", "") or "Try again" in c.get("html", "") + c.get("text", "") \
+                or not c.get("enabled"):
+            errors += fail(f"a signed-out vote ({k}) is not asked to sign in and come back to this page, "
+                           f"with the buttons back: {c}")
+    c = said.get("refused") or {}
+    if "That did not save. Try again later." not in c.get("text", "") or "Sign in" in c.get("html", ""):
+        errors += fail(f"a vote the endpoint refused no longer says it did not save, or asks for a sign-in: {c}")
+    c = said.get("offline") or {}
+    if "No connection" not in c.get("text", "") or "Sign in" in c.get("html", ""):
+        errors += fail(f"a vote that never arrived no longer says so, or asks for a sign-in: {c}")
+    return errors
+
+
 def check_every_company_says_what_it_sells() -> int:
     """A company on the public map must say what it sells.
 
@@ -98962,6 +99034,7 @@ def main() -> int:
     errors += check_a_refusal_is_not_a_search()
     errors += check_beak_is_never_text()
     errors += check_rating_scale()
+    errors += check_a_signed_out_vote_is_asked_to_sign_in()
     errors += check_every_company_says_what_it_sells()
     errors += check_brand()
     errors += check_admin_game()
