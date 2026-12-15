@@ -47420,16 +47420,35 @@ def check_rename_group_carries_the_tier() -> int:
     files (plan_code writes nothing): a tiered sector and an untiered one
     renamed, two sectors added (one renamed after), and the rewritten TIER
     must hold exactly the new schema's sectors, the renamed at their old
-    values, the added at None, every other as it was."""
-    import ast
+    values, the added at None, every other as it was.
+
+    AND ONCE EVERY SECTOR HAS A TIER - the owner is to rule the four with
+    none - there is no untiered sector to rename: the sample leaves that move
+    out rather than stop the whole selftest on a StopIteration (review,
+    2026-12-15, round 3). Run again on a copy of build_board.py with every
+    None in TIER ruled 2."""
     import build_board as bb
+    errors = _rename_group_tier_case(dict(bb.TIER))
+    every = {s: (2 if v is None else v) for s, v in bb.TIER.items()}
+    try:
+        errors += _rename_group_tier_case(every)
+    except StopIteration:
+        errors += fail("with every sector in build_board.TIER given a tier, the sample regroup "
+                       "stops on a StopIteration: it looks for an untiered sector to rename")
+    return errors
+
+
+def _rename_group_tier_case(tiers: dict) -> int:
+    """check_rename_group_carries_the_tier on a copy of the code files whose
+    build_board.TIER is `tiers`."""
+    import ast
     import rename_group as RG
     errors = 0
     schema = json.loads((DATA / "schema.json").read_text())
-    tiered = next(s for s, v in bb.TIER.items() if v is not None)
-    untiered = next(s for s, v in bb.TIER.items() if v is None)
-    moves = [{"op": "rename", "from": tiered, "to": "Sample Tiered"},
-             {"op": "rename", "from": untiered, "to": "Sample Untiered"},
+    tiered = next((s for s, v in tiers.items() if v is not None), None)
+    untiered = next((s for s, v in tiers.items() if v is None), None)
+    renames = {s: to for s, to in ((tiered, "Sample Tiered"), (untiered, "Sample Untiered")) if s}
+    moves = [{"op": "rename", "from": s, "to": to} for s, to in renames.items()] + [
              {"op": "add", "sector": "Sample Libraries", "categories": ["Sample Systems"],
               "xlsx": {"head": "4B3F72", "band": "E9E4F2"}, "key": "sample-libraries"},
              {"op": "add", "sector": "Sample Roads", "categories": ["Sample Signals"],
@@ -47441,6 +47460,17 @@ def check_rename_group_carries_the_tier() -> int:
         for rel in RG.CODE + (RG.RENAMED_JS,):
             (root / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / rel, root / rel)
+        bbp = root / "scripts" / "build_board.py"
+        text = bbp.read_text()
+        tnode = next((n for n in ast.parse(text).body if isinstance(n, ast.Assign)
+                      and [getattr(x, "id", None) for x in n.targets] == ["TIER"]), None)
+        if tnode is None:
+            return fail("scripts/build_board.py has no TIER = {...}")
+        if ast.literal_eval(tnode.value) != tiers:
+            lines = text.splitlines(keepends=True)
+            lines[tnode.lineno - 1:tnode.end_lineno] = [
+                "TIER = {" + ", ".join(f"{json.dumps(s)}: {v!r}" for s, v in tiers.items()) + "}\n"]
+            bbp.write_text("".join(lines))
         plan = RG.plan_schema(schema, moves, RG._dict_literal(sc, "SECTOR_KEYS"),
                               RG._dict_literal(sc, "CATEGORY_KEYS"))
         code = RG.plan_code(root, plan)
@@ -47454,8 +47484,7 @@ def check_rename_group_carries_the_tier() -> int:
     if node is None:
         return fail("rename_group.py did not rewrite build_board.py's TIER, or left no TIER")
     tier = ast.literal_eval(node.value)
-    want = {{tiered: "Sample Tiered", untiered: "Sample Untiered"}.get(k, k): v
-            for k, v in bb.TIER.items()}
+    want = {renames.get(k, k): v for k, v in tiers.items()}
     want.update({"Sample Libraries": None, "Sample Traffic": None})
     if tier != want:
         errors += fail(f"after the sample regroup build_board.TIER is {tier}; a renamed sector "
