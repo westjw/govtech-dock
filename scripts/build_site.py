@@ -386,7 +386,11 @@ DROP_ORG_DEAD = {
 }
 # waited_since is DROPPED, since 2026-12-08: the night a let-in role first waited,
 # which momentum reads off data/board.json for rule 7; the page never does.
-DROP_POSTING = {"opening_locations", "opening_postings", "captured_from", "waited_since"}
+# buyers_in_ad is DROPPED, since 2026-12-15: the groups a role's ad names the buyer
+# of, which build_board.file_roles has already turned into the role's `also` and a
+# redraw reads off data/board.json; the page never does.
+DROP_POSTING = {"opening_locations", "opening_postings", "captured_from", "waited_since",
+                "buyers_in_ad"}
 
 
 def sanitize(board: dict) -> dict:
@@ -2355,6 +2359,14 @@ def company_page_html(o: dict, mine: list, board: dict, brand: dict,
                        f'{esc(str(a.get("category") or ""))}</span></div>'
                        for a in o["also"] if isinstance(a, dict))
         rail += f"<section><h2>Also filed under</h2>{rows}</section>"
+    # SELLS TO: SCHOOLS (owner, 2026-12-15): a label and never a filing, as on
+    # the app's page - the school groups are kept for school products
+    lab = o.get("schools_label") if isinstance(o.get("schools_label"), dict) else None
+    if lab:
+        said = (f'In their words: &ldquo;{esc(str(lab["quote"]))}&rdquo; '
+                f'({_ext_link(lab.get("url"), "source")}). ' if lab.get("quote") else "")
+        rail += (f'<section><h2>Sells to: schools</h2><p class="note">{said}Not listed '
+                 f'under the school groups, which are kept for school products.</p></section>')
     rail += _co_rivals(o, in_cat, by_id)
     # WHO SAYS SO, on the page a stranger from search actually lands on. A
     # description we wrote from their site and one the company sent are

@@ -9296,49 +9296,56 @@ def check_placement_queues_can_say_both() -> int:
     return errors
 
 
-def check_a_company_sits_on_at_most_two_shelves() -> int:
-    """A company may hold its primary placement and one more, never a third.
+def check_a_company_sits_on_at_most_three_shelves() -> int:
+    """A company may hold its main group and two more, never a fourth - five in
+    all for the suites the owner named, which are data.
 
     `also` exists because a vendor really can sell into several departments -
     Tyler sells court case management, municipal ERP and public-safety
     records - and filing it under one hides it from the others. But a company
-    on four shelves is on none of them: a placement is worth something
-    because somebody browsing that category expected to find them there, and
-    a record that answers every filter says nothing about who it is for.
-    Owner's ruling, 2026-09-03: two, primary included.
+    on every shelf is on none of them: a placement is worth something
+    because somebody browsing that category expected to find them there.
+    Owner's ruling, 2026-12-15 (it was two from 2026-09-03): "Main group plus
+    2, and up to 5 for big multi-line suites you name (Tyler, Esri, Axon,
+    CentralSquare, Conduent, Granicus)". Driven through validate() and the
+    three desk actions that replaced the add/remove toggle, in a sandbox.
     """
     sys.path.insert(0, str(ROOT / "scripts"))
     import admin
+    import journal
     base = {"name": "Acme", "description": "x", "website": "https://acme.example",
             "govtech": True, "vendor_type": "product",
             "ats": {"type": "unknown", "ref": None},
             "hiring": {"status": "Unknown", "roles": [], "checked": None}}
     schema = json.loads((ROOT / "data" / "schema.json").read_text())
     errors = 0
-    if getattr(admin, "MAX_PLACEMENTS", None) != 2:
+    if getattr(admin, "MAX_PLACEMENTS", None) != 3:
         errors += fail(f"MAX_PLACEMENTS is {getattr(admin, 'MAX_PLACEMENTS', None)}, "
-                       f"not the owner's ruling of 2")
-    two = dict(base, id="acme", sector="Public Safety", category="Police",
-               also=[{"sector": "Public Works", "category": "Fleet & Asset Mgmt"}])
-    three = dict(two, also=two["also"] + [{"sector": "Public Safety", "category": "EMS"}])
-    with _sandbox_admin({"companies.json": [two], "schema.json": schema}):
-        if admin.validate([two]) is not None:
-            errors += fail(f"a company on two shelves was refused: {admin.validate([two])}")
-        bad = admin.validate([three])
+                       f"not the owner's ruling of 3 (main group plus 2)")
+    ev = {"quote": "We serve fire departments", "url": "https://acme.example/fire"}
+    three = dict(base, id="acme", sector="Public Safety", category="Police",
+                 also=[{"sector": "Public Works", "category": "Fleet & Asset Mgmt"},
+                       {"sector": "Public Safety", "category": "Fire", **ev}])
+    four = dict(three, also=three["also"] + [{"sector": "Public Safety", "category": "EMS"}])
+    with _sandbox_admin({"companies.json": [three], "schema.json": schema}):
+        if admin.validate([three]) is not None:
+            errors += fail(f"a company on three shelves was refused: {admin.validate([three])}")
+        bad = admin.validate([four])
         if not bad or "shelves" not in bad:
-            errors += fail(f"a company on THREE shelves was not refused: {bad}")
+            errors += fail(f"a company on FOUR shelves was not refused: {bad}")
         if bad and "Public Safety / EMS" not in bad:
             errors += fail(f"the refusal does not name the shelves, so nobody can "
                            f"tell which to drop: {bad}")
         # THE WRITE PATH REFUSES IT, AND SAYS WHAT TO DO. validate()'s message
-        # is "filed on 3 shelves ... drop one before adding another" - true,
+        # is "filed on 4 shelves ... drop one before adding another" - true,
         # unhelpful, and it reads as though the record is already broken
         # rather than the add being refused. The action knows what was tried,
         # so it names the shelves the company holds and how to drop one.
         r = admin.act_also({"id": "acme", "sector": "Public Safety",
-                            "category": "EMS", "by": "owner"})
+                            "category": "EMS", "by": "owner",
+                            "quote": "and EMS agencies", "url": "https://acme.example/ems"})
         if not r.get("error"):
-            errors += fail(f"act_also added a third shelf: {r}")
+            errors += fail(f"act_also added a fourth shelf: {r}")
         else:
             msg = r["error"]
             if "already sits on" not in msg:
@@ -9346,20 +9353,607 @@ def check_a_company_sits_on_at_most_two_shelves() -> int:
             if "Public Safety / Police" not in msg or "Fleet & Asset Mgmt" not in msg:
                 errors += fail(f"the refusal names neither shelf, so nobody can tell "
                                f"which to drop: {msg}")
-            if "click" not in msg.lower():
-                errors += fail(f"the refusal gives no way to drop one - clicking the "
-                               f"shelf is what removes it and nothing else says so: {msg}")
-        # and dropping one still works, or the cap becomes a trap
-        r = admin.act_also({"id": "acme", "sector": "Public Works",
-                            "category": "Fleet & Asset Mgmt", "by": "owner"})
+            if "Remove" not in msg or "3" not in msg:
+                errors += fail(f"the refusal gives no way to drop one, or not the cap: {msg}")
+        # NOT A TOGGLE. Adding a shelf it already holds is refused and changes
+        # nothing - it used to REMOVE it, so a double-click on "Also file
+        # here" added and then took away.
+        r = admin.act_also({"id": "acme", "sector": "Public Safety", "category": "Fire",
+                            "by": "owner", **ev})
+        held = admin.read_companies()[0].get("also") or []
+        if not r.get("error") or len(held) != 2:
+            errors += fail(f"adding a shelf the company holds was not refused, or "
+                           f"took it away: {r} {held}")
+        # and removing one is its own action, so the cap is never a trap
+        r = admin.act_also_remove({"id": "acme", "sector": "Public Works",
+                                   "category": "Fleet & Asset Mgmt", "by": "owner"})
         if r.get("error"):
-            errors += fail(f"a placement could not be dropped: {r}")
+            errors += fail(f"a placement could not be removed: {r}")
+        # removing again finds nothing - it never adds
+        r = admin.act_also_remove({"id": "acme", "sector": "Public Works",
+                                   "category": "Fleet & Asset Mgmt", "by": "owner"})
+        if not r.get("error") or any(a.get("sector") == "Public Works"
+                                     for a in admin.read_companies()[0].get("also") or []):
+            errors += fail(f"a second remove did something other than refuse: {r}")
+        if not admin.act_also_remove({"id": "acme", "sector": "Public Safety",
+                                      "category": "Police"}).get("error"):
+            errors += fail("the main group was removed as if it were an extra")
+        # A NEW EXTRA CARRIES ITS EVIDENCE: no quote or no link, no shelf.
+        for body in ({"quote": "", "url": "https://acme.example/w"},
+                     {"quote": "water utilities", "url": ""},
+                     {"quote": "water utilities", "url": "acme.example/w"}):
+            r = admin.act_also({"id": "acme", "sector": "Public Works", "category": "Water",
+                                "by": "owner", **body})
+            if not r.get("error"):
+                errors += fail(f"an extra group landed without its quote and link: {body}")
+            # refused by the action, saying what it needs - not by validate()'s
+            # shape rule on an empty quote, which tells nobody what to bring
+            elif body["url"].startswith("http") and "the words from" not in r["error"] \
+                    or not body["url"].startswith("http") and "link" not in r["error"]:
+                errors += fail(f"a refused add does not say it needs their words and the "
+                               f"link: {r['error']!r}")
+        r = admin.act_also({"id": "acme", "sector": "Public Works", "category": "Water",
+                            "by": "owner", "quote": "water utilities",
+                            "url": "https://acme.example/water"})
+        got = next((a for a in admin.read_companies()[0].get("also") or []
+                    if a.get("category") == "Water"), None)
+        if r.get("error") or not got or got.get("quote") != "water utilities" \
+                or got.get("url") != "https://acme.example/water" or got.get("by") != "owner" \
+                or not got.get("on"):
+            errors += fail(f"an extra group did not keep its quote, link, filer and day: {r} {got}")
+        # MAKE MAIN SWAPS: the extra becomes the main group, the main group an
+        # extra, the same shelves either side, journalled as its own action.
+        r = admin.act_also_promote({"id": "acme", "sector": "Public Works",
+                                    "category": "Water", "by": "owner"})
+        after = admin.read_companies()[0]
+        pairs = {(a["sector"], a["category"]) for a in after.get("also") or []}
+        if r.get("error") or (after["sector"], after["category"]) != ("Public Works", "Water") \
+                or pairs != {("Public Safety", "Police"), ("Public Safety", "Fire")}:
+            errors += fail(f"Make main did not swap the main group with the extra: {r} {after}")
+        if [e.get("action") for e in journal._entries()][-1:] != ["also-promote"]:
+            errors += fail("Make main was not journalled as also-promote")
+        # A MOVE ONTO ONE OF ITS OWN EXTRAS says to promote, not "filed twice"
+        r = admin.act_move({"id": "acme", "sector": "Public Safety", "category": "Fire"})
+        if not r.get("error") or "Make main" not in r["error"]:
+            errors += fail(f"a move onto an extra did not point to Make main: {r}")
+        for a in ("also-remove", "also-promote"):
+            if a not in admin.ACTIONS or admin.JOURNAL_RULINGS.get(a) != "placement":
+                errors += fail(f"{a} is not routed, or not counted as a placement ruling")
+    # THE SUITES MAY HOLD FIVE, read from the data, and no more.
+    five = dict(base, id="bigsuite", sector="General Gov", category="Finance & ERP",
+                also=[{"sector": "Courts & Justice", "category": "Courts & Case Management"},
+                      {"sector": "Public Safety", "category": "Police"},
+                      {"sector": "K-12 Schools", "category": "Transportation"},
+                      {"sector": "Public Works", "category": "Water"}])
+    six = dict(five, also=five["also"] + [{"sector": "Parks & Rec", "category": "Aquatics"}])
+    ruling = {"max": 5, "companies": ["bigsuite"]}
+    with _sandbox_admin({"companies.json": [five], "schema.json": schema,
+                         "placement_suites.json": ruling}):
+        if admin.validate([five]) is not None:
+            errors += fail(f"a named suite on five shelves was refused: {admin.validate([five])}")
+        if not admin.validate([six]):
+            errors += fail("a named suite on SIX shelves was not refused")
+        other = dict(five, id="notasuite")
+        if not admin.validate([other]):
+            errors += fail("a company not named a suite was let onto five shelves")
+    # and a merge never takes a named suite off the file: the ruling would name
+    # a company that is not there
+    small = dict(base, id="smallco", name="Small Co", sector="General Gov",
+                 category="Finance & ERP")
+    with _sandbox_admin({"companies.json": [five, small], "schema.json": schema,
+                         "placement_suites.json": ruling}):
+        r = admin.act_merge({"keep": "smallco", "drop": "bigsuite"})
+        if not r.get("error") or "placement_suites.json" not in r["error"]:
+            errors += fail(f"a merge took a named suite off the file: {r}")
+    # THE WRONG PLACEMENT QUEUE ASKS ABOUT EVERY GROUP IT IS FILED UNDER: a
+    # company already also filed where its description points is not asked
+    # again, and its row carries its extras for the Remove / Make main buttons
+    cop = dict(base, id="copco", name="Copco", sector="General Gov", category="Finance & ERP",
+               description="computer aided dispatch and records for police departments and 911 centers")
+    with _sandbox_admin({"companies.json": [cop], "schema.json": schema}):
+        alone = admin.q_placement([cop], {})
+        filed = dict(cop, also=[{"sector": "Public Safety", "category": "Fire"}])
+        again = admin.q_placement([filed], {})
+    if [r["suggested"]["sector"] for r in alone] != ["Public Safety"] or "also" not in alone[0]:
+        errors += fail(f"the fixture's description no longer points at Public Safety, or the "
+                       f"row lost its extras: {alone}")
+    if again:
+        errors += fail(f"the placement queue asks to move a company already also filed under "
+                       f"the group its description names: {again}")
     # THE LIVE FILE OBEYS IT. A rule the data breaks is a rule that blocks
     # every write until somebody notices, which is exactly what it did.
     live = admin.validate(admin.read_companies())
-    if live and "shelves" in live:
-        errors += fail(f"the live file breaks the placement cap, so every admin "
+    if live:
+        errors += fail(f"the live file breaks the placement rules, so every admin "
                        f"write is refused: {live}")
+    return errors
+
+
+def check_an_extra_group_carries_its_evidence() -> int:
+    """Each `also` entry may carry {quote, url, by, on} (owner, 2026-12-15: an
+    extra group "needs a quote from the company's own site naming that
+    buyer"), and validate() checks their SHAPE where present: the 167 extras
+    filed before the ruling carry none and stay valid. A quote goes with its
+    url, a key outside the six is refused, and the "Sells to: schools" label
+    is checked the same way and never counted as a filing - it never puts the
+    company under K-12 Schools or Higher Education."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import admin
+    import placements
+    base = {"id": "acme", "name": "Acme", "description": "x", "website": "https://acme.example",
+            "govtech": True, "vendor_type": "product", "sector": "Public Safety",
+            "category": "Police", "ats": {"type": "unknown", "ref": None},
+            "hiring": {"status": "Unknown", "roles": [], "checked": None}}
+    schema = json.loads((ROOT / "data" / "schema.json").read_text())
+    errors = 0
+    good = {"sector": "Public Safety", "category": "Fire", "quote": "fire departments",
+            "url": "https://acme.example/fire", "by": "owner", "on": "2026-12-15"}
+    bad_entries = {
+        "an empty quote": dict(good, quote="  "),
+        "a link that is not http(s)": dict(good, url="ftp://acme.example/fire"),
+        "a link with no host": dict(good, url="https:///fire"),
+        "a day that is not a day": dict(good, on="2026-13-40"),
+        "a day written another way": dict(good, on="12/15/2026"),
+        "an empty filer": dict(good, by=""),
+        "a quote with no link": {k: v for k, v in good.items() if k != "url"},
+        "a link with no quote": {k: v for k, v in good.items() if k != "quote"},
+        "a key outside the six": dict(good, qoute="fire departments"),
+    }
+    with _sandbox_admin({"companies.json": [base], "schema.json": schema}):
+        if admin.validate([dict(base, also=[good])]) is not None:
+            errors += fail(f"an extra with its evidence was refused: "
+                           f"{admin.validate([dict(base, also=[good])])}")
+        legacy = {"sector": "Public Safety", "category": "Fire"}
+        if admin.validate([dict(base, also=[legacy])]) is not None:
+            errors += fail("an extra filed before the ruling, with no evidence, was refused")
+        for what, e in bad_entries.items():
+            if admin.validate([dict(base, also=[e])]) is None:
+                errors += fail(f"validate() let an extra with {what} through: {e}")
+        if admin.validate([dict(base, also=["Public Safety / Fire"])]) is None:
+            errors += fail("an extra written as a string was let through")
+        # THE LABEL: evidence required, never a filing, never counted
+        label = {"quote": "used by school districts", "url": "https://acme.example/k12",
+                 "by": "owner", "on": "2026-12-15"}
+        full = dict(base, also=[good, {"sector": "Public Works", "category": "Water"}])
+        if admin.validate([dict(full, schools_label=label)]) is not None:
+            errors += fail(f"a schools label on a company at its cap was refused - it "
+                           f"was counted as a filing: "
+                           f"{admin.validate([dict(full, schools_label=label)])}")
+        for what, lab in (("no link", {"quote": "schools"}),
+                          ("no quote", {"url": "https://acme.example/k12"}),
+                          ("a bad day", dict(label, on="soon")),
+                          ("a key outside its four", dict(label, sector="K-12 Schools")),
+                          ("a bare true", True)):
+            if admin.validate([dict(base, schools_label=lab)]) is None:
+                errors += fail(f"a schools label with {what} was let through")
+    labelled = dict(base, schools_label=label)
+    if any(f["sector"] in placements.SCHOOL_GROUPS for f in placements.filings(labelled)):
+        errors += fail("a schools label filed the company under a school group")
+    if placements.filings(dict(base, also=[good])) != [
+            {"sector": "Public Safety", "category": "Police"},
+            {"sector": "Public Safety", "category": "Fire"}]:
+        errors += fail("filings() is not the main group then each extra as {sector, category}")
+    # NO COMPANY CARRIES THE LABEL YET: the placement pass proposes it, and
+    # nothing lands until the owner OKs the review sheet.
+    held = [c["id"] for c in json.loads((DATA / "companies.json").read_text())
+            if placements.SCHOOLS_LABEL in c]
+    if held:
+        note(f"{len(held)} compan(y/ies) carry a schools label: {held[:5]}")
+    return errors
+
+
+def check_the_suite_ruling_names_companies_on_file() -> int:
+    """data/placement_suites.json is the owner's list of multi-line suites that
+    may hold five filings. An id that is not on file caps nothing and reads as
+    if it did, so every id must be a company in companies.json, and the six he
+    named (2026-12-15) must be the ones listed."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import admin
+    import placements
+    doc = json.loads((DATA / "placement_suites.json").read_text())
+    ids = [c["id"] for c in json.loads((DATA / "companies.json").read_text())]
+    errors = 0
+    bad = placements.suites_problem(doc, ids, admin.MAX_PLACEMENTS)
+    if bad:
+        errors += fail(f"placement_suites.json: {bad}")
+    named = {"tyler-technologies", "esri", "axon", "centralsquare-technologies",
+             "conduent", "granicus"}
+    if set(doc.get("companies") or []) != named or doc.get("max") != 5:
+        errors += fail(f"placement_suites.json is not the owner's ruling (Tyler, Esri, "
+                       f"Axon, CentralSquare, Conduent, Granicus; five in all): {doc}")
+    # and the checker itself refuses what it must
+    for broken in ({"max": 5, "companies": ["no-such-company"]},
+                   {"max": 3, "companies": ["esri"]},
+                   {"max": 5, "companies": "esri"},
+                   {"max": 5, "companies": ["esri", "esri"]}):
+        if not placements.suites_problem(broken, ids, admin.MAX_PLACEMENTS):
+            errors += fail(f"suites_problem passed a broken ruling: {broken}")
+    if placements.cap_for("esri", doc, admin.MAX_PLACEMENTS) != 5 \
+            or placements.cap_for("esri-canada", doc, admin.MAX_PLACEMENTS) != 3:
+        errors += fail("cap_for does not give the suites five and everyone else three")
+    return errors
+
+
+def check_a_role_is_filed_where_its_ad_names_the_buyer() -> int:
+    """THE ROLE RULE (owner, 2026-12-15): "Its main group gets all roles; other
+    groups get a role only when the job ad names that buyer".
+
+    Pinned both ways. The buyer words (schema.json `buyer_words`) read whole
+    words, not the boilerplate traps ("an accredited college or university",
+    "Python libraries", "free parking", "snap decisions"). Then an OFFLINE
+    crawl of one company filed under Public Safety / Police with three extras
+    (Public Safety / Fire, K-12 Schools / Transportation, Higher Education /
+    IT & Administration): a seller whose description names school districts
+    is filed under K-12 and not Higher Education, a seller whose TITLE names
+    higher education the other way round, and an engineer whose ad names
+    neither stays in its main group with the same-group extra only. The
+    redraw keeps every one of those (it no longer has the descriptions: the
+    crawl kept `buyers_in_ad`), the organization's `also` ships without its
+    quotes, totals.sectors counts each group an opening is filed under, and a
+    K-12 subscriber's digest carries the K-12 seller alone.
+    """
+    import build_board as bb
+    import digest as dg
+    import placements
+    import quick_rebuild as qr
+    errors = 0
+    schema = json.loads((DATA / "schema.json").read_text())
+    pats = placements.buyer_patterns(schema)
+    for text, want, not_want in (
+            ("Account Executive, K-12", "K-12 Schools", None),
+            ("We serve school districts across Texas", "K-12 Schools", None),
+            ("Bachelor's degree from an accredited college or university", None,
+             "Higher Education"),
+            ("Sales Director - Higher Education", "Higher Education", None),
+            ("Experience with Python libraries and component libraries", None, "General Gov"),
+            ("Free parking and a gym", None, "Transit & Parking"),
+            ("We make snap decisions", None, "Health & Human Services"),
+            ("Eligibility systems for SNAP and WIC", "Health & Human Services", None),
+            ("Software for Fire \u0026 EMS agencies", "Public Safety", None),
+            ("Data in transit is encrypted", None, "Transit & Parking"),
+            ("Transit agencies run on our scheduling", "Transit & Parking", None),
+            # whole words: a buyer word inside another word names nobody
+            ("SENIOR ENGINEER, PAYMENT SYSTEMS", None, "Public Safety"),
+            ("Jailbreak detection for mobile apps", None, "Public Safety"),
+            ("Partner with airports and airport authorities", "Airports & Aviation", None)):
+        named = placements.buyers_named(text, pats)
+        if want and want not in named:
+            errors += fail(f"{text!r} does not name {want}'s buyer by schema.json's words: {named}")
+        if not_want and not_want in named:
+            errors += fail(f"{text!r} was read as naming {not_want}'s buyer: {named}")
+    real_cos = json.loads((DATA / "companies.json").read_text())
+    tmpl = next(c for c in real_cos if (c.get("ats") or {}).get("type") == "greenhouse")
+    base = {k: tmpl[k] for k in ("govtech", "vendor_type", "source") if k in tmpl}
+    ev = {"quote": "used by school districts", "url": "https://mf.example.invalid/k12",
+          "by": "owner", "on": "2026-12-15"}
+    multi = dict(base, id="selftest-multi", name="Selftest Multi", website="https://mf.example.invalid",
+                 sector="Public Safety", category="Police",
+                 also=[{"sector": "Public Safety", "category": "Fire"},
+                       {"sector": "K-12 Schools", "category": "Transportation", **ev},
+                       {"sector": "Higher Education", "category": "IT & Administration"}],
+                 ats={"type": "greenhouse", "ref": "selftestmulti"},
+                 hiring={"status": "Unknown", "roles": [], "checked": None})
+    single = dict(multi, id="selftest-single", name="Selftest Single", website="https://ms.example.invalid",
+                  also=None, ats={"type": "greenhouse", "ref": "selftestsingle"})
+    single.pop("also")
+    ads = {"selftestmulti": [
+        {"title": "Account Executive", "location": "Austin, TX",
+         "url": "https://boards.example.invalid/selftestmulti/jobs/1",
+         "jd": "Our platform keeps school districts and police departments safe."},
+        {"title": "Account Executive, Higher Education", "location": "Austin, TX",
+         "url": "https://boards.example.invalid/selftestmulti/jobs/2", "jd": ""},
+        {"title": "Software Engineer", "location": "Austin, TX",
+         "url": "https://boards.example.invalid/selftestmulti/jobs/3",
+         "jd": "Build tools for police. A degree from an accredited college or university."}],
+        "selftestsingle": [
+        {"title": "Account Executive, K-12", "location": "Austin, TX",
+         "url": "https://boards.example.invalid/selftestsingle/jobs/1", "jd": "school districts"}]}
+    files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
+    files.update({"companies.json": [multi, single], "board.json": {"organizations": [], "postings": []},
+                  "manual.json": {"postings": [], "checks": {}}, "scope_reviews.json": {},
+                  "scope_decisions.json": {}, "held_roles.json": {"roles": []},
+                  "scope_profiles.json": {"selftest-multi": {"buyers": "government-first"},
+                                          "selftest-single": {"buyers": "government-first"}}})
+
+    def groups(board):
+        return {(p["company_id"], p["title"]): sorted((a["sector"], a["category"])
+                                                      for a in p.get("also") or [])
+                for p in board["postings"]}
+    want = {("selftest-multi", "Account Executive"):
+            [("K-12 Schools", "Transportation"), ("Public Safety", "Fire")],
+            ("selftest-multi", "Account Executive, Higher Education"):
+            [("Higher Education", "IT & Administration"), ("Public Safety", "Fire")],
+            ("selftest-multi", "Software Engineer"): [("Public Safety", "Fire")],
+            ("selftest-single", "Account Executive, K-12"): []}
+    with _board_sandbox(files) as tmp:
+        (tmp / "history").mkdir()
+        out = io.StringIO()
+        with qr.no_network():
+            bb.ats.fetch = lambda a: [dict(j) for j in ads.get(a.get("ref"), [])]
+            sys.argv = ["build_board.py", "--no-render", "--workers", "2"]
+            with _crawl_day("2026-12-15"), contextlib.redirect_stdout(out):
+                bb.main()
+        crawled = json.loads((tmp / "board.json").read_text())
+        rc, text = _redraw_quietly(["--write"])
+        redrawn = json.loads((tmp / "board.json").read_text())
+    if groups(crawled) != want:
+        errors += fail(f"the crawl filed roles {groups(crawled)}; by the owner's rule each "
+                       f"role takes an extra group only where its own ad names that buyer: {want}")
+    if rc != 0 or groups(redrawn) != want:
+        errors += fail(f"the redraw (rc {rc}) filed roles {groups(redrawn)}, not the crawl's "
+                       f"{want}:\n{text[-300:]}")
+    if "re-stamped" in text:
+        errors += fail(f"a redraw of an unchanged board counts rows as re-stamped: the "
+                       f"restamp files a row by the rule before comparing:\n{text[-300:]}")
+    # the public copy carries the rule's result, never its working
+    import build_site as bs
+    public, _ = bs.sanitize(json.loads(json.dumps(crawled)))
+    if any(placements.AD_NAMES in p for p in public["postings"]):
+        errors += fail("the public board carries buyers_in_ad (build_site.DROP_POSTING)")
+    org = next((o for o in crawled["organizations"] if o["id"] == "selftest-multi"), {})
+    if org.get("also") != [{"sector": a["sector"], "category": a["category"]} for a in multi["also"]]:
+        errors += fail(f"the organization's also is not its extras as {{sector, category}}: "
+                       f"{org.get('also')}")
+    if "used by school districts" in json.dumps(crawled):
+        errors += fail("an extra group's quote reached board.json")
+    named_rows = [p for p in crawled["postings"] if placements.AD_NAMES in p]
+    if any(p["company_id"] != "selftest-multi" for p in named_rows):
+        errors += fail("buyers_in_ad was kept on a row of a company with no extra group")
+    secs = crawled.get("totals", {}).get("sectors") or {}
+    if (secs.get("Public Safety"), secs.get("K-12 Schools"), secs.get("Higher Education")) != (4, 1, 1):
+        errors += fail(f"totals.sectors does not count each group an opening is filed under "
+                       f"(Public Safety 4, K-12 1, Higher Education 1): {secs}")
+    k12 = [p["title"] for p in crawled["postings"]
+           if dg.matches(p, {"sector": "K-12 Schools", "worldwide": True})]
+    if sorted(k12) != ["Account Executive"]:
+        errors += fail(f"a K-12 subscriber's digest would carry {k12}; only the multi-filed "
+                       f"seller whose ad names school districts - not the Higher Education "
+                       f"seller, the engineer, or a K-12 title at a company never filed there")
+    if sorted(p["title"] for p in crawled["postings"]
+              if dg.matches(p, {"sector": "Public Safety", "worldwide": True})) != \
+            ["Account Executive", "Account Executive, Higher Education",
+             "Account Executive, K-12", "Software Engineer"]:
+        errors += fail("a main group's digest does not carry every one of its roles")
+    # and file_roles is idempotent, the same either side of a second pass
+    again = json.loads(json.dumps(crawled["postings"]))
+    bb.file_roles(again)
+    if again != crawled["postings"]:
+        errors += fail("file_roles changes a board it already filed")
+    # THE BOARD'S GROUP VIEW reads the same `also`: the jobs filter is
+    # inSector over the posting, which is what the digest matched above
+    html = (ROOT / "index.html").read_text()
+    if "if(s&&!inSector(p,s))return false;" not in html \
+            or "const inSector=(r,s)=>r.sector===s||(r.also||[]).some(a=>a.sector===s);" not in html:
+        errors += fail("the jobs board no longer filters a group by the posting's own also, "
+                       "so a group's view and its digest can disagree")
+    return errors
+
+
+def check_every_group_names_its_buyers() -> int:
+    """Every sector in schema.json carries `buyer_words`, the words by which a
+    job ad names that group's buyer (the role rule). A group with none would
+    take no role through an extra placement at all, silently: the migration
+    that adds Roads & Traffic, Clerk, Records & Elections and Libraries must
+    give each its words. Each word must also find itself, so a word the
+    matcher cannot read is caught here rather than on the board."""
+    import placements
+    schema = json.loads((DATA / "schema.json").read_text())
+    errors = 0
+    pats = placements.buyer_patterns(schema)
+    for s in schema["sectors"]:
+        words = s.get("buyer_words")
+        if not isinstance(words, list) or not words:
+            errors += fail(f"{s['name']} has no buyer_words, so no role can reach it "
+                           f"through an extra placement")
+            continue
+        for w in words:
+            if s["name"] not in placements.buyers_named(f"x {w} x", pats):
+                errors += fail(f"{s['name']}: the buyer word {w!r} does not find itself")
+    return errors
+
+
+def check_the_spreadsheet_says_where_else_a_company_is_filed() -> int:
+    """The workbook puts each company on its main group's tab alone, so its
+    other groups were invisible there. An "Also filed under" column carries
+    them (placements.filings), driven through export_xlsx.main() into a
+    throwaway folder: Tyler's row on the General Gov tab names Courts."""
+    import openpyxl
+    import export_xlsx as xl
+    errors = 0
+    comp = {"name": "Acme", "category": "Police", "sector": "Public Safety",
+            "hiring": {"status": "Unknown"},
+            "also": [{"sector": "Public Safety", "category": "Fire", "quote": "q",
+                      "url": "https://acme.example/f"},
+                     {"sector": "K-12 Schools", "category": "Transportation"}]}
+    row = xl.row_values(comp)
+    if row[-1] != "Public Safety / Fire; K-12 Schools / Transportation":
+        errors += fail(f"row_values does not end in the other groups it is filed under: {row}")
+    if xl.row_values(dict(comp, also=None))[-1] != "":
+        errors += fail("a company with no extra group does not get an empty column")
+    keep = (xl.OUT, xl.ROOT)
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    try:
+        # ROOT only for the summary line's relative path; DATA stays the real one
+        xl.OUT, xl.ROOT = tmp, tmp.parent
+        with contextlib.redirect_stdout(io.StringIO()):
+            xl.main()
+        wb = openpyxl.load_workbook(tmp / "GovTech_Company_Tracker.xlsx", read_only=True)
+        ws = wb["General Gov"]
+        rows = list(ws.iter_rows(values_only=True))
+        if rows[0][6] != "Also filed under":
+            errors += fail(f"the General Gov tab has no 'Also filed under' column: {rows[0]}")
+        tyler = next((r for r in rows if r[0] == "Tyler Technologies"), None)
+        if not tyler or "Courts" not in (tyler[6] or ""):
+            errors += fail(f"Tyler's row does not say it is also filed under Courts: {tyler}")
+        wb.close()
+    finally:
+        xl.OUT, xl.ROOT = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_every_reader_sees_every_group_a_company_is_filed_under() -> int:
+    """A company is filed under its main group and its extras (placements.
+    filings, index.html coFilings), and the readers that knew the main group
+    alone now read them all (regroup, 2026-12-15):
+
+    - companyStory names the other groups ("Also filed under ..."), and the
+      card lists them and says "Sells to: schools" where the label is set,
+      run by node through scripts/filings_harness.mjs;
+    - the static /c/ page says "Sells to: schools" with the quote and link,
+      and lists the extras, and the label is never a filing;
+    - the jobs and companies dropdowns, home's department list, the posting
+      search text and Market intel's by-sector hint read every filing (their
+      lines are pinned: each is a local inside a view that only draws).
+    """
+    import shutil, subprocess
+    import build_site as bs
+    import placements
+    errors = 0
+    html = (ROOT / "index.html").read_text()
+    for line, what in (
+            ("const secs=[...new Set(D.postings.flatMap(p=>coFilings(p).map(f=>f.sector)))].sort();",
+             "the jobs tab's group dropdown"),
+            ("const secs=[...new Set(D.organizations.flatMap(o=>coFilings(o).map(f=>f.sector)))].sort();",
+             "the companies tab's group dropdown"),
+            ("const ALL_SECTORS=[...new Set(D.postings.flatMap(x=>coFilings(x).map(f=>f.sector)).filter(Boolean))];",
+             "home's department list"),
+            ('${coFilings(p).map(f=>f.category).join(" ")}', "a posting's search text"),
+            ("secs.reduce((x,[,n])=>x+n,0)>(t.openings||0)", "Market intel's by-sector hint")):
+        if line not in html:
+            errors += fail(f"{what} no longer reads every group a role or company is filed under")
+    if shutil.which("node"):
+        r = subprocess.run(["node", str(ROOT / "scripts" / "filings_harness.mjs")],
+                           capture_output=True, text=True, timeout=60)
+        try:
+            got = json.loads(r.stdout)
+        except ValueError:
+            return errors + fail(f"filings_harness.mjs printed no JSON: {r.stderr[:300]}")
+        if got["errors"]:
+            errors += fail(f"index.html's script did not load under node: {got['errors'][:2]}")
+        out = got["out"]
+        multi, single = out.get("multi", {}), out.get("single", {})
+        want = ("filed under Finance & ERP. Also filed under Permitting & Licensing and "
+                "Courts & Justice / Courts & Case Management.")
+        if want not in str(multi.get("story")):
+            errors += fail(f"companyStory does not name the other groups: {multi.get('story')!r}")
+        if "Also filed under K-12 Schools / Operations & SIS." not in str(out.get("one_more", {}).get("story")):
+            errors += fail(f"companyStory with one extra reads {out.get('one_more', {}).get('story')!r}")
+        if "Also filed" in str(single.get("story")) or "Also filed" in str(out.get("schools", {}).get("story")):
+            errors += fail("companyStory names an extra group a company does not have (a schools "
+                           "label is not a filing)")
+        if "Courts &amp; Justice / Courts &amp; Case Management" not in str(multi.get("card")):
+            errors += fail(f"the company card does not list its other groups: {str(multi.get('card'))[:300]}")
+        if "Sells to: schools" not in str(out.get("schools", {}).get("card")) \
+                or "Sells to" in str(single.get("card")):
+            errors += fail("the company card does not say 'Sells to: schools' exactly where the label is set")
+        if out.get("schools", {}).get("filings") != ["General Gov / Finance & ERP"]:
+            errors += fail(f"coFilings counts a schools label as a filing: {out.get('schools')}")
+    else:
+        note("node not installed; filings_harness.mjs was not executed this run")
+    brand = json.loads((DATA / "brand.json").read_text())
+    o = {"id": "acme", "name": "Acme Civic", "sector": "General Gov", "category": "Finance & ERP",
+         "open_roles": 0, "news": None, "description": "Finance software",
+         "also": [{"sector": "Courts & Justice", "category": "Courts & Case Management"}],
+         "schools_label": {"quote": "Trusted by 400 school districts <b>",
+                           "url": "https://acme.example/k12"}}
+    page = bs.company_page_html(o, [], {"organizations": [o], "logos": {}, "postings": [],
+                                        "generated": "2026-12-15"}, brand, {"acme": o}, {}, 1)
+    if "<h2>Sells to: schools</h2>" not in page or "Trusted by 400 school districts &lt;b&gt;" not in page \
+            or 'href="https://acme.example/k12"' not in page:
+        errors += fail("the static company page does not say 'Sells to: schools' with its quote "
+                       "(escaped) and link")
+    if "Courts &amp; Justice / Courts &amp; Case Management" not in page:
+        errors += fail("the static company page does not list the other groups it is filed under")
+    bare = dict(o)
+    bare.pop("schools_label")
+    if "Sells to" in bs.company_page_html(bare, [], {"organizations": [bare], "logos": {}, "postings": [],
+                                                      "generated": "2026-12-15"}, brand, {"acme": bare}, {}, 1):
+        errors += fail("the static company page says 'Sells to: schools' without the label")
+    if placements.filing_sectors(o) != ["General Gov", "Courts & Justice"]:
+        errors += fail(f"filing_sectors reads {placements.filing_sectors(o)}; a schools label is "
+                       f"never a filing")
+    return errors
+
+
+def check_the_desk_adds_removes_and_promotes_extra_groups() -> int:
+    """The desk's extra-group actions, run: admin.html's own script under node
+    (scripts/placement_desk_harness.mjs), on the Wrong bucket and Wrong
+    placement rows and the Sort board.
+
+    The Also button was an add/remove TOGGLE (pressed on a group the company
+    held, it took it away; a double-click added then removed). Now, on both
+    queues: each extra shows with its own Remove (/api/also-remove) and Make
+    main (/api/also-promote); the add button only adds, sends nothing without
+    their own words and an http(s) link, sends them trimmed, sends once on a
+    double press, and a refusal (the cap) is toasted with the row kept. The
+    Sort board badges an extra-group card with its main group, does not let it
+    be dragged (a drop moves the main group), and counts a company once. The
+    ask box asks for the words and link on an "also" proposal, and the queue's
+    intro states the cap.
+    """
+    import shutil, subprocess
+    errors = 0
+    html = (ROOT / "admin.html").read_text()
+    if "const ev = r.proposal.action === 'also' ? evidenceFields() : null;" not in html \
+            or "Object.assign({}, r.proposal.body, said)" not in html:
+        errors += fail("the ask box no longer asks for their words and the link on an 'also' "
+                       "proposal, so /api/also refuses every one it sends")
+    if "can sit on its main group and two more" not in html:
+        errors += fail("the Wrong bucket intro does not state the cap (main group and two more)")
+    if not shutil.which("node"):
+        note("node not installed; placement_desk_harness.mjs was not executed this run")
+        return errors
+    r = subprocess.run(["node", str(ROOT / "scripts" / "placement_desk_harness.mjs")],
+                       capture_output=True, text=True, timeout=120)
+    try:
+        got = json.loads(r.stdout)
+    except ValueError:
+        return errors + fail(f"placement_desk_harness.mjs printed no JSON: {r.stderr[:400]}")
+    want_add = {"id": "acme", "sector": "K-12 Schools", "category": "Transportation",
+                "quote": "trusted by 400 school districts", "url": "https://acme.example/k12"}
+    want_x = {"id": "acme", "sector": "Public Safety", "category": "Fire"}
+    for kind in ("miscategorized", "placement"):
+        o = got.get(kind) or {}
+        if o.get("threw"):
+            errors += fail(f"the {kind} row threw under node: {o['threw'][:300]}")
+            continue
+        if o.get("toggle_words") or not o.get("has_add"):
+            errors += fail(f"the {kind} row still offers the add/remove toggle, or no add")
+        if (o.get("remove_buttons"), o.get("main_buttons")) != (1, 1):
+            errors += fail(f"the {kind} row's extra has {o.get('remove_buttons')} Remove and "
+                           f"{o.get('main_buttons')} Make main buttons, not one each")
+        if o.get("bare_add_sent") or "their own words" not in (o.get("bare_add_toast") or ""):
+            errors += fail(f"the {kind} row sends an add without their words and link, or "
+                           f"does not say why it did not")
+        if o.get("bad_url_sent"):
+            errors += fail(f"the {kind} row sends an add whose link is not http(s)")
+        if o.get("adds") != [want_add]:
+            errors += fail(f"the {kind} row's add sent {o.get('adds')}; one request (a double "
+                           f"press is one), the words trimmed: {want_add}")
+        if o.get("removes") != [want_x] or o.get("after_remove_buttons") != 0:
+            errors += fail(f"Remove on the {kind} row sent {o.get('removes')} and left "
+                           f"{o.get('after_remove_buttons')} Remove buttons")
+        if o.get("promotes") != [want_x] or not o.get("row_left"):
+            errors += fail(f"Make main on the {kind} row sent {o.get('promotes')}; the row "
+                           f"leaves the queue after it")
+        if "may hold 3" not in (o.get("refused_toast") or "") or not o.get("row_kept_on_refusal"):
+            errors += fail(f"a refused add on the {kind} row is not said, or the row is lost")
+    so = got.get("sort") or {}
+    if so.get("threw"):
+        errors += fail(f"the Sort board threw under node: {so['threw'][:300]}")
+    else:
+        cards = so.get("cards") or []
+        extra = [c for c in cards if "also filed here" in c["text"]]
+        if so.get("count") != "2 companies":
+            errors += fail(f"the Sort board counts {so.get('count')!r} for two companies, one "
+                           f"of them on two of its boards")
+        if len(extra) != 2 or any(c["draggable"] for c in extra) \
+                or not any("main: General Gov / Finance & ERP" in c["text"] for c in extra):
+            errors += fail(f"the Sort board does not badge an extra-group card with its main "
+                           f"group, undraggable: {cards}")
+        if not any(c["draggable"] and "also filed" not in c["text"] for c in cards):
+            errors += fail("the Sort board stopped letting a main-group card be dragged")
     return errors
 
 
@@ -90093,8 +90687,10 @@ def check_the_company_story_writes_each_role_label_as_labelled() -> int:
                "open_roles": 31, "quota_roles": 1,
                "families": {"ga": 8, "gtm": 8, "cs": 6, "data": 3, "engineering": 2, "ops": 2, "other": 2}}
     orgs.append(fixture)
+    # the story names every group a company is filed under (coFilings, 2026-12-15)
+    cof = re.search(r"const coFilings=.*?;\n", html)
     probe = (fam.group(0) + "\nfunction boardState(){return 'read'}\nfunction coPaySentence(){return ''}\n"
-             "const whereSummary=null;\n" + html[i:j + 2]
+             "const whereSummary=null;\n" + (cof.group(0) if cof else "") + html[i:j + 2]
              + f"\nconst O={json.dumps(orgs)};\n"
              "console.log(JSON.stringify(O.map(o=>companyStory(o,[])[1]||'')));\n")
     # the probe carries every company on the board (~0.8 MB): it goes in on stdin, since
@@ -90204,14 +90800,17 @@ def check_the_jobs_tab_and_the_front_page_open_on_the_same_set() -> int:
                        f"of {tab_openings}")
 
     # the search's words, on what the tab drew
+    import placements
     import roles as _roles
     full = {code: name for name, code in _roles.STATE_NAMES.items()}
     def hay(p):
         # the page's own hay: the codes AND the full names of the states
         o = p.get("office") or {}
         codes = [*(p.get("states") or []), o.get("state")]
+        # and every category the role is filed under (coFilings, 2026-12-15)
+        cats = " ".join(f["category"] or "" for f in placements.filings(p))
         return " ".join(str(x) for x in (p.get("title"), p.get("company"), p.get("location") or "",
-                        p.get("category"), o.get("city") or "", o.get("state") or "",
+                        cats, o.get("city") or "", o.get("state") or "",
                         " ".join(p.get("states") or []), p.get("region") or "",
                         " ".join(full.get(c, "") for c in codes if c))).lower()
     srch = jt.get("search") or {}
@@ -100795,7 +101394,14 @@ def main() -> int:
     errors += check_a_search_for_a_company_we_track_says_so()
     errors += check_a_ruling_says_what_it_opened()
     errors += check_placement_queues_can_say_both()
-    errors += check_a_company_sits_on_at_most_two_shelves()
+    errors += check_a_company_sits_on_at_most_three_shelves()
+    errors += check_an_extra_group_carries_its_evidence()
+    errors += check_the_suite_ruling_names_companies_on_file()
+    errors += check_a_role_is_filed_where_its_ad_names_the_buyer()
+    errors += check_every_group_names_its_buyers()
+    errors += check_the_spreadsheet_says_where_else_a_company_is_filed()
+    errors += check_every_reader_sees_every_group_a_company_is_filed_under()
+    errors += check_the_desk_adds_removes_and_promotes_extra_groups()
     errors += check_jibe_is_read_and_verifiable()
     errors += check_a_board_is_proven_only_by_its_own_stated_name()
     errors += check_a_stated_name_does_not_loosen_the_older_doors()

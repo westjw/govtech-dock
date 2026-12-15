@@ -212,8 +212,10 @@ def propose(intent: dict, company: dict, *, schema: dict,
         s, c = pair
         if kind == "also":
             return {"action": "also", "body": {"id": cid, "sector": s, "category": c},
-                    "says": f"Add {s} / {c} beside their primary shelf. A company may "
-                            f"sit on two.",
+                    "says": f"Add {s} / {c} beside their main group. A company may "
+                            f"sit on its main group and two more, and each extra "
+                            f"needs the words from their own site that name that "
+                            f"buyer, with the link.",
                     "evidence": [f"{s} / {c} is a real shelf on this board"]}
         return {"action": "place", "body": {"id": cid, "sector": s, "category": c},
                 "says": f"Move their primary placement to {s} / {c}.",

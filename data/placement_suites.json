@@ -1,0 +1,17 @@
+{
+ "_comment": "THE OWNER'S NAMED MULTI-LINE SUITES (2026-12-15). Every company may sit on its main group plus 2 more (admin.MAX_PLACEMENTS = 3); the companies listed here may hold `max` filings in all, main home included. A ruling, not a list in code: scripts/placements.py reads it, admin.validate() caps by it, and selftest holds every id to a company on file.",
+ "ruled": {
+  "by": "owner",
+  "on": "2026-12-15",
+  "said": "Main group plus 2, and up to 5 for big multi-line suites you name (Tyler, Esri, Axon, CentralSquare, Conduent, Granicus)"
+ },
+ "max": 5,
+ "companies": [
+  "tyler-technologies",
+  "esri",
+  "axon",
+  "centralsquare-technologies",
+  "conduent",
+  "granicus"
+ ]
+}

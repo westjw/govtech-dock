@@ -17,12 +17,15 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
+import placements
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 OUT = ROOT / "exports"
 
 FONT = "Arial"
-HEADERS = ["Company", "Location", "Year Founded", "Category", "Description", None]  # [5] set at runtime
+HEADERS = ["Company", "Location", "Year Founded", "Category", "Description", None,  # [5] set at runtime
+           "Also filed under"]
 STATUS_COLOR = {"Yes": "1E8449", "Sales (non-AE)": "B9770E",
                 "None found": "7F8C8D", "Unknown": "7F8C8D"}
 THIN = Side(style="thin", color="D9D9D9")
@@ -36,8 +39,13 @@ def row_values(comp: dict) -> list:
     selftest's validate() actually guarantees may be indexed directly."""
     h = comp["hiring"]
     hire_text = h["status"] + (f" - {h['note']}" if h.get("note") else "")
+    # EVERY OTHER GROUP IT IS FILED UNDER (placements.filings): the company
+    # sits on its main group's tab only, so this column is the one place the
+    # workbook says it is on other shelves too
+    also = "; ".join(f"{f['sector']} / {f['category']}"
+                     for f in placements.filings(comp)[1:])
     return [comp["name"], comp.get("location", ""), comp.get("year_founded"),
-            comp["category"], comp.get("description", ""), hire_text]
+            comp["category"], comp.get("description", ""), hire_text, also]
 
 
 def main() -> None:
@@ -46,7 +54,7 @@ def main() -> None:
     meta = json.load(open(DATA / "meta.json"))
     stamp = dt.date.fromisoformat(meta["last_run"]).strftime("%-m/%-d/%y") \
         if meta.get("last_run") else "never"
-    headers = HEADERS[:5] + [f"Hiring AEs? ({stamp})"]
+    headers = HEADERS[:5] + [f"Hiring AEs? ({stamp})"] + HEADERS[6:]
 
     OUT.mkdir(exist_ok=True)
     wb = openpyxl.Workbook()
@@ -87,9 +95,9 @@ def main() -> None:
                     cell.fill = PatternFill("solid", fgColor=band)
             r += 1
 
-        for i, w in enumerate([34, 26, 14, 24, 78, 34], start=1):
+        for i, w in enumerate([34, 26, 14, 24, 78, 34, 40], start=1):
             ws.column_dimensions[get_column_letter(i)].width = w
-        ws.auto_filter.ref = f"A1:F{r - 1}"
+        ws.auto_filter.ref = f"A1:{get_column_letter(len(headers))}{r - 1}"
         ws.freeze_panes = "A2"
 
         dv = DataValidation(type="list",

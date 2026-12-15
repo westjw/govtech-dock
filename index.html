@@ -3776,7 +3776,9 @@ function paySetAsideText(t){
 function jobs(){
   if(ROLE){roleView(ROLE);return}
   const fams=[...new Set(D.postings.map(p=>p.family))].sort((a,b)=>FAM_ORDER(a)-FAM_ORDER(b)||String(a).localeCompare(String(b)));
-  const secs=[...new Set(D.postings.map(p=>p.sector))].sort();
+  // every group a role is filed under, not its main one alone: a group
+  // reached only through an extra filing would have no option to pick
+  const secs=[...new Set(D.postings.flatMap(p=>coFilings(p).map(f=>f.sector)))].sort();
   const states=[...new Set(D.postings.flatMap(p=>p.states||[]))].sort();
   const regions=[...new Set(D.postings.map(p=>p.region).filter(Boolean))].sort();
   const offStates=[...new Set(D.postings.map(p=>p.office&&p.office.state).filter(Boolean))].sort();
@@ -5657,7 +5659,7 @@ function drawJobs(){
     // extracted - as codes AND full names, so "account executive kansas"
     // finds a territory stored as KS.
     const geoCodes=[...(p.states||[]),p.office?p.office.state:null].filter(Boolean);
-    const hay=`${p.title} ${p.company} ${p.location||""} ${p.category} ${
+    const hay=`${p.title} ${p.company} ${p.location||""} ${coFilings(p).map(f=>f.category).join(" ")} ${
       p.office?officeText(p.office).replace(",",""):""} ${
       (p.states||[]).join(" ")} ${p.region||""} ${
       geoCodes.map(c=>STATE_FULL[c]||"").join(" ")}`.toLowerCase();
@@ -6494,7 +6496,7 @@ function drawChips(){
 // ------------------------------------------------------------------- companies
 function companies(){
   const missed=CO_MISSING; CO_MISSING=null;
-  const secs=[...new Set(D.organizations.map(o=>o.sector))].sort();
+  const secs=[...new Set(D.organizations.flatMap(o=>coFilings(o).map(f=>f.sector)))].sort();
   const hiring=D.organizations.filter(o=>o.open_roles>0).length;
   const withQuota=D.organizations.filter(o=>o.quota_roles>0).length;
   const noBoard=D.organizations.filter(o=>o.no_board_on_file).length;
@@ -7272,6 +7274,7 @@ function coCard(o,q,cls,withSector){
         <span class="cocard-m">${withSector?esc(o.sector)+" &middot; ":""}${esc(o.category)}${
           (o.also||[]).filter(x=>!(x.sector===o.sector&&x.category===o.category))
             .map(x=>" &middot; "+(x.sector!==o.sector?esc(x.sector)+" / ":"")+esc(x.category)).join("")}${
+          o.schools_label?" &middot; Sells to: schools":""}${
           o.location?" &middot; "+esc(o.location):""}</span></span>
       <span class="cocard-n" id="cx-${esc(o.id)}">${o.no_board_on_file
         ?`<span class="cocard-st">${o.posts_at
@@ -7359,6 +7362,10 @@ function companyStory(o, mine){
   let a=`${o.name} sells into ${o.sector.toLowerCase()}`;
   if(buyers)a+=` — ${buyers}`;
   a+=`, filed under ${o.category}.`;
+  /* and every other group it is filed under (coFilings), which the story
+     named nowhere: Tyler read as a finance vendor alone */
+  const more=coFilings(o).slice(1).map(f=>f.sector===o.sector?f.category:`${f.sector} / ${f.category}`);
+  if(more.length)a+=` Also filed under ${more.length>1?more.slice(0,-1).join(", ")+" and "+more[more.length-1]:more[0]}.`;
   if(o.description)a+=` ${o.description.replace(/\s*-\s*exhibited at.*$/,"")}.`
     .replace(/\.\.$/,".");
   if(o.location&&o.year_founded)
@@ -8156,6 +8163,14 @@ function co(id,fromUrl){
     ${(o.also&&o.also.length)?`<section><h2>Also filed under</h2>
       ${o.also.map(a=>`<div class="r"><span>${esc(a.sector)} / ${esc(a.category)}</span></div>`).join("")}
     </section>`:""}
+    ${/* SELLS TO: SCHOOLS (owner, 2026-12-15): a label, never a filing - the
+          school groups are kept for school products, so this company is not
+          listed under them. Its own words and where they are, where we hold them. */""}
+    ${o.schools_label?`<section><h2>Sells to: schools</h2>
+      <p class="note">${o.schools_label.quote?`In their words: &ldquo;${esc(o.schools_label.quote)}&rdquo;${
+        safeUrl(o.schools_label.url)?` (<a href="${esc(safeUrl(o.schools_label.url))}" rel="noopener">source</a>)`:""}. `:""}Not
+        listed under the school groups, which are kept for school products.</p>
+    </section>`:""}
     ${coRivals(o,sibs,inCat)}
     ${coClaim(o)}
     <section><p class="coprov">Record last verified${
@@ -8265,6 +8280,11 @@ function intel(){
       <span class="barfill" style="width:${Math.max(6,Math.round(n/maxF*300))}px"></span>
       ${esc(FAM[f]||f)}</div>`).join("")}
     <h2 style="font-size:13px;margin-top:20px">By sector</h2>
+    ${/* an opening filed under two groups counts in each (build_board.
+          board_totals), so the bars can add up to more than the openings */""}
+    ${secs.reduce((x,[,n])=>x+n,0)>(t.openings||0)?`<p class="hint" style="max-width:74ch;margin-top:0">A
+      role filed under more than one group counts in each, so these add up to more
+      than the open roles above.</p>`:""}
     ${secs.map(([s,n])=>`<div class="kv"><span style="display:inline-block;width:34px;text-align:right">${n}</span>
       <span class="barfill" style="width:${Math.max(6,Math.round(n/secs[0][1]*300))}px"></span>
       ${esc(s)}</div>`).join("")}
@@ -8939,7 +8959,7 @@ function home(){
      delivered 119. A promise and a result computed the same way cannot
      drift. */
   // the same list the sector dropdown is built from, in jobs()
-  const ALL_SECTORS=[...new Set(D.postings.map(x=>x.sector).filter(Boolean))];
+  const ALL_SECTORS=[...new Set(D.postings.flatMap(x=>coFilings(x).map(f=>f.sector)).filter(Boolean))];
   const bySec={}, secCo={}, coName={};
   q.forEach(p=>{
     ALL_SECTORS.forEach(name=>{ if(!inSector(p,name))return;
