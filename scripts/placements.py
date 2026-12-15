@@ -56,6 +56,9 @@ SCHOOLS_LABEL = "schools_label"
 LABEL_KEYS = ("quote", "url", "by", "on")
 # The two groups the label must never file a company under.
 SCHOOL_GROUPS = ("K-12 Schools", "Higher Education")
+# Every group's catch-all sub-group. It is never an extra: an extra names the
+# sub-group whose buyer the company's own words name, and a catch-all names none.
+CATCH_ALL = "Suppliers & Services"
 # The owner's named multi-line suites, and how many filings each may hold.
 SUITES_FILE = "placement_suites.json"
 # What a posting carries from its crawl: the groups whose buyer its own text

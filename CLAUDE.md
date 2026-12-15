@@ -2044,6 +2044,10 @@ The owner's answers of 2026-12-15 (regroup, Option A), in `scripts/placements.py
   or no role reaches it through an extra (`check_every_group_names_its_buyers`).
   `check_a_role_is_filed_where_its_ad_names_the_buyer` runs an offline crawl and a
   redraw both ways.
+- **The placement checks file under groups of their own** (`_placement_schema()`
+  in the selftest: Fixture Safety, Fixture Works ...), so renaming or moving a
+  real group never turns them red; the spreadsheet check writes from a fixture
+  data folder, not Tyler's live extra.
 - **Boilerplate names no buyer**: an ad is read clause by clause
   (`placements.clauses`), and a clause about the job itself - the degree it asks
   for, its benefits, the office and what is near it, its terms, its schedule
@@ -2070,7 +2074,10 @@ The owner's answers of 2026-12-15 (regroup, Option A), in `scripts/placements.py
   carries one yet.
 - **The desk's verbs**: `/api/also` only ADDS (it was an add/remove toggle: pressed
   on a group the company held, it took it away), `/api/also-remove` takes one
-  extra off, `/api/also-promote` swaps an extra with the main group. Each is
+  extra off, `/api/also-promote` swaps an extra with the main group. A main group
+  that is the catch-all ("Suppliers & Services", `placements.CATCH_ALL`) is
+  dropped by Make main, never kept as an extra, and the message says so: an extra
+  names a buyer and a catch-all names none. Each is
   journalled ("placement" rulings) and capped; a move onto a group already held
   as an extra points at Make main. Both placement queues show each extra with
   Remove and Make main, and the add asks for their words and the link, as does

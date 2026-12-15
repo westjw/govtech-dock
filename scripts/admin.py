@@ -3640,7 +3640,13 @@ def act_also_promote(body: dict) -> dict:
     an extra, marked who moved it and when; it carries no quote because it was
     never filed on one. The promoted entry's quote and url leave with it - the
     main group carries no evidence keys - and the journal's before-image keeps
-    them."""
+    them.
+
+    A CATCH-ALL MAIN GROUP IS DROPPED, never kept as an extra (review,
+    2026-12-15): Make main on a Wrong bucket row turned "Suppliers & Services"
+    into an extra with no quote, the row left the queue, and the company sat
+    on the catch-all's shelf with nobody shown it. An extra names a sub-group
+    whose buyer the company's own words name; a catch-all names none."""
     got = _extra_target(body)
     if isinstance(got, dict):
         return got
@@ -3654,13 +3660,17 @@ def act_also_promote(body: dict) -> dict:
         return {"error": f"{c['name']} is not also filed under {sector} / {category}: "
                          f"add it as an extra first, or move the main group there"}
     was = f"{c['sector']} / {c['category']}"
-    also[i] = {"sector": c["sector"], "category": c["category"],
-               "by": (body.get("by") or "owner"), "on": dt.date.today().isoformat()}
+    if c["category"] == placements.CATCH_ALL:
+        also.pop(i)
+        kept = f"{was} was a catch-all, so it was dropped, not kept as an extra"
+    else:
+        also[i] = {"sector": c["sector"], "category": c["category"],
+                   "by": (body.get("by") or "owner"), "on": dt.date.today().isoformat()}
+        kept = f"{was} stays as an extra"
     c["sector"], c["category"] = sector, category
     c["also"] = also
     return _save_extra(companies, c, "also-promote", body,
-                       f"{c['name']}: main group is now {sector} / {category}; "
-                       f"{was} stays as an extra")
+                       f"{c['name']}: main group is now {sector} / {category}; {kept}")
 
 
 def act_place(body: dict) -> dict:
