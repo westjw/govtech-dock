@@ -46814,6 +46814,69 @@ def check_the_sector_maps_follow_the_schema() -> int:
     return errors
 
 
+def check_rename_group_carries_the_tier() -> int:
+    """scripts/rename_group.py keeps build_board.TIER whole (review, 2026-12-15).
+
+    A tier is printed on every company page, and each one is the owner's
+    ruling (check_the_sector_maps_follow_the_schema pins them). A renamed
+    sector's key is rewritten with its value, so its tier goes with it; a
+    sector the run adds gets a key with None, no tier printed until he rules
+    one, and the run says so. It got no key before: the page printed no tier
+    for it, as now, but the regroup left TIER short of the schema with
+    nothing in the run's report to say so. Planned on a copy of the code
+    files (plan_code writes nothing): a tiered sector and an untiered one
+    renamed, two sectors added (one renamed after), and the rewritten TIER
+    must hold exactly the new schema's sectors, the renamed at their old
+    values, the added at None, every other as it was."""
+    import ast
+    import build_board as bb
+    import rename_group as RG
+    errors = 0
+    schema = json.loads((DATA / "schema.json").read_text())
+    tiered = next(s for s, v in bb.TIER.items() if v is not None)
+    untiered = next(s for s, v in bb.TIER.items() if v is None)
+    moves = [{"op": "rename", "from": tiered, "to": "Sample Tiered"},
+             {"op": "rename", "from": untiered, "to": "Sample Untiered"},
+             {"op": "add", "sector": "Sample Libraries", "categories": ["Sample Systems"],
+              "xlsx": {"head": "4B3F72", "band": "E9E4F2"}, "key": "sample-libraries"},
+             {"op": "add", "sector": "Sample Roads", "categories": ["Sample Signals"],
+              "xlsx": {"head": "3F724B", "band": "E4F2E9"}, "key": "sample-roads"},
+             {"op": "rename", "from": "Sample Roads", "to": "Sample Traffic"}]
+    sc = (ROOT / "scripts" / "supplier_categories.py").read_text()
+    root = pathlib.Path(tempfile.mkdtemp(prefix="gtd-tier-root-"))
+    try:
+        for rel in RG.CODE + (RG.RENAMED_JS,):
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / rel, root / rel)
+        plan = RG.plan_schema(schema, moves, RG._dict_literal(sc, "SECTOR_KEYS"),
+                              RG._dict_literal(sc, "CATEGORY_KEYS"))
+        code = RG.plan_code(root, plan)
+    except RG.Refused as e:
+        return fail(f"rename_group.py refused the sample regroup: {e}")
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+    text = (code["files"].get("scripts/build_board.py") or (None, None))[1]
+    node = next((n for n in ast.parse(text or "").body if isinstance(n, ast.Assign)
+                 and [getattr(x, "id", None) for x in n.targets] == ["TIER"]), None)
+    if node is None:
+        return fail("rename_group.py did not rewrite build_board.py's TIER, or left no TIER")
+    tier = ast.literal_eval(node.value)
+    want = {{tiered: "Sample Tiered", untiered: "Sample Untiered"}.get(k, k): v
+            for k, v in bb.TIER.items()}
+    want.update({"Sample Libraries": None, "Sample Traffic": None})
+    if tier != want:
+        errors += fail(f"after the sample regroup build_board.TIER is {tier}; a renamed sector "
+                       f"keeps its tier, an added one is None until the owner rules: {want}")
+    names = {s["name"] for s in plan["schema"]["sectors"]}
+    if set(tier) != names:
+        errors += fail(f"after the sample regroup build_board.TIER and the schema differ: "
+                       f"{sorted(set(tier) ^ names)}")
+    if code.get("tier_added") != ["Sample Libraries", "Sample Traffic"]:
+        errors += fail(f"rename_group.py does not say which sectors it gave no tier: "
+                       f"{code.get('tier_added')}")
+    return errors
+
+
 # --- quick_rebuild: a redraw is the crawl without the fetch ----------------
 
 # The inputs a board is drawn from. detail/ is copied separately.
@@ -103341,6 +103404,7 @@ def main() -> int:
     errors += check_manual_merge_never_doubles_a_fetched_row()
     errors += check_every_posting_is_filed_under_a_live_category()
     errors += check_the_sector_maps_follow_the_schema()
+    errors += check_rename_group_carries_the_tier()
     errors += check_a_redraw_is_the_crawl_without_the_fetch()
     errors += check_a_board_taken_over_hands_over_its_waiting_roles()
     errors += check_a_role_shown_after_a_takeover_is_mailed_once()
