@@ -639,6 +639,15 @@ def main() -> int:
                     f"subscriptions from Cloudflare KV ({exc}), so it claimed nothing and sent nothing. "
                     f"If the morning job sent {today}'s digests, nothing is lost; if it did not, that "
                     f"day's roles go out in each subscriber's next digest.")
+        elif send and a.sender == "morning":
+            # THE FALLBACK RUN MAY COME AFTER A MORNING THAT SENT (review, 2026-12-15):
+            # digest.yml's 12:17 UTC schedule runs every weekday after the Worker's
+            # 06:30 run, normally only to find the day claimed, and it reads the
+            # list before it looks at the claim, so "nobody was sent" could be false.
+            what = (f"This morning run could not read the list of alert subscriptions: it could not "
+                    f"be read from Cloudflare KV ({exc}), so it claimed nothing and sent nothing. If an earlier "
+                    f"morning run sent {today}'s digests, nothing is lost; if none did, that day's "
+                    f"roles go out in each subscriber's next digest.")
         elif send:
             what = (f"The list of alert subscriptions could not be read from Cloudflare KV ({exc}): "
                     f"nobody was sent a digest for {today}"

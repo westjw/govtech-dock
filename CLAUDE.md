@@ -4151,8 +4151,11 @@ starts, the 12-10 digest at 22:21 UTC). What holds now:
   day claimed and sent by the morning, so they say the nightly could not
   read the list and that nothing is lost if the morning sent (else that
   day's roles go out in the next digest), never "nobody was sent a digest";
-  a sender on its turn says nobody was sent and the day was not claimed (a
-  person's `--send`, which claims nothing, only the first); a dry run, that
+  the morning on its turn says the same as a stand-in about an earlier
+  morning run (its 12:17 UTC fallback runs after a 06:30 run that usually
+  sent; review 2026-12-15); the nightly on its turn says nobody was sent and
+  the day was not claimed (a person's `--send`, which claims nothing, only
+  the first); a dry run, that
   it cannot say who would be mailed. Who fails is
   `kv_trouble`'s rule: the nightly (sending or standing in) prints a
   `::warning::` and hands its alarm step `digest_trouble` (`keys`,

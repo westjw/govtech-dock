@@ -19430,8 +19430,10 @@ def check_a_kv_blip_never_fails_the_nightly() -> int:
       - the list refused, the words fit who asked: standing in, the morning
         has usually claimed and sent the day before the list was read, so
         they say the nightly could not read it and that nothing is lost if
-        the morning sent, never "nobody was sent a digest"; a sender on its
-        turn says nobody was sent and the day was not claimed (a person's
+        the morning sent, never "nobody was sent a digest"; the morning on
+        its turn says so about an earlier morning run (its 12:17 UTC fallback
+        follows a 06:30 run that usually sent); the nightly on its turn says
+        nobody was sent and the day was not claimed (a person's
         --send, which claims nothing, only that nobody was sent); a dry run
         that it cannot say who would be mailed;
       - a scheduled dry run (the nightly before 09:00 with the morning live,
@@ -19532,7 +19534,10 @@ def check_a_kv_blip_never_fails_the_nightly() -> int:
     for label, sender, switch, hour, send, due, never in (
             ("the nightly standing in", "nightly", "1", 18, True, stood, ("nobody was sent",)),
             ("the nightly on its turn", "nightly", None, 18, True, (plain,), ("standing in", "nothing is lost")),
-            ("the morning on its turn", "morning", "1", 6, True, (plain,), ("standing in", "nothing is lost")),
+            ("the morning on its turn", "morning", "1", 6, True,
+             ("This morning run could not read the list of alert subscriptions",
+              f"If an earlier morning run sent {day}'s digests, nothing is lost"),
+             ("standing in", "nobody was sent a digest")),
             ("a person's --send", None, None, 12, True,
              (f"nobody was sent a digest for {day}, so every subscriber's roles",), ("claimed", "standing in")),
             ("a person's plan", None, None, 12, False, ("this dry run cannot say who would be mailed",),
