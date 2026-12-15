@@ -92,13 +92,15 @@ export const FORM_CSS = `
 
 /* The address box. It posts to THIS host's /signin/email, so it is drawn only
  * on the site's own address (or a local preview), where that is the sign-in
- * a person's cookie will be read on; elsewhere a card links to the site. */
-export function emailForm(to, email = "") {
+ * a person's cookie will be read on; elsewhere a card links to the site.
+ * `check` is the bot check's widget (functions/_turnstile.js widget()),
+ * drawn above the button, or "" while that check is off. */
+export function emailForm(to, email = "", check = "") {
   return `<form method="post" action="/signin/email">
 <label for="em">Email address</label>
 <input id="em" type="email" name="email" value="${esc(email)}" required autocomplete="email" inputmode="email" maxlength="254">
 <input type="hidden" name="to" value="${esc(to)}">
-<button class="btn" type="submit">Email me a sign-in link</button>
+${check}<button class="btn" type="submit">Email me a sign-in link</button>
 </form>`;
 }
 

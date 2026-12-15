@@ -10,6 +10,7 @@
 import { sameSitePath } from "../_to.js";
 import { configured, sessionOf, onSite, unseal, ours, dropCookie, PENDING } from "../_session.js";
 import { signinForm, messagePage, redirect } from "../_signin_page.js";
+import { siteKey } from "../_turnstile.js";
 
 /* What another door sends back here as ?e=, said in our words: nothing the
  * address carries is ever printed. */
@@ -37,8 +38,10 @@ export async function onRequestGet({ request, env }) {
   const again = url.searchParams.get("again") === "1";
   if (!again && await unseal(env, "pending", ours(request, PENDING))) return redirect("/signin/check", [], 302);
   const e = url.searchParams.get("e");
+  // the bot check's widget in the form once both of its values are set
+  // (functions/_turnstile.js); "" until then, and the page is as it was
   return signinForm(to, { message: Object.hasOwn(NOTES, e || "") ? NOTES[e] : "",
-    headers: again ? [["Set-Cookie", dropCookie(PENDING)]] : [] });
+    headers: again ? [["Set-Cookie", dropCookie(PENDING)]] : [], turnstile: siteKey(env) });
 }
 
 /* A HEAD (curl -I, a link checker) gets the GET's answer: with no handler

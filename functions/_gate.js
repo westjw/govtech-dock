@@ -69,6 +69,7 @@ import { verify, tokenOf } from "./_access.js";
 import { SITE, NAME } from "./_brand.js";
 import { sessionOf, ours as ourCookie, onSite, unseal, SESSION, PENDING } from "./_session.js";
 import { CARD_CSS, FORM_CSS, emailForm, themeOf, themeSwitch } from "./_card.js";
+import { siteKey, widget } from "./_turnstile.js";
 
 export const GATED = true;
 
@@ -174,7 +175,7 @@ const esc = (s) =>
 export { CARD_CSS };
 
 export function holdingPage(url, status, line, heading = "Sign in to see this page.", google = GOOGLE,
-                            theme = "dark", pending = false) {
+                            theme = "dark", pending = false, turnstile = "") {
   // Back to the page they asked for once they are signed in. The sign-in
   // only follows a same-site path (_to.js), so this cannot become an open
   // redirect. Our own sign-in since 2026-11-13; /admin/api/login is the
@@ -197,7 +198,9 @@ export function holdingPage(url, status, line, heading = "Sign in to see this pa
     ? `<a class="btn" href="/signin/check">Type the code from your email</a>
 <p class="or">or send a new email</p>
 ` : "";
-  const box = inline ? codeFirst + emailForm(here) : "";
+  // THE BOT CHECK'S WIDGET in the box once both of its values are set
+  // (functions/_turnstile.js: `turnstile` is its site key, "" while it is off)
+  const box = inline ? codeFirst + emailForm(here, "", widget(turnstile, theme)) : "";
   // THE SIGN-IN PAGE IS OPTION 1 of the landing canvas (owner, 2026-10-22: "I do
   // love 1 sign in"). It names nothing about the page asked for - that page is
   // not public - and carries no script, so the holding policy (no script at
@@ -239,7 +242,7 @@ async function refuse(request, env, url, status, error, line, heading) {
   if (page) {
     let pending = false;
     try { pending = !!(await unseal(env, "pending", ourCookie(request, PENDING))); } catch { pending = false; }
-    return holdingPage(url, status, line, heading, GOOGLE, themeOf(request), pending);
+    return holdingPage(url, status, line, heading, GOOGLE, themeOf(request), pending, siteKey(env));
   }
   return new Response(JSON.stringify({ error }), {
     status, headers: { ...HEADERS, "content-type": "application/json" } });

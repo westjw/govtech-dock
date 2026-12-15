@@ -2601,6 +2601,199 @@ console.log(JSON.stringify(out));"""
     return errors
 
 
+def check_the_bot_check_guards_the_sign_in_email_once_both_values_are_set() -> int:
+    """Cloudflare Turnstile on the sign-in email (owner, 2026-12-11: "Upgrade
+    Resend (~$20/month) and add Cloudflare Turnstile (free) to sign-in").
+
+    functions/_turnstile.js, driven through scripts/turnstile_harness.mjs with
+    the real middleware, the real sign-in modules and the policies
+    scripts/csp.py builds, a stub Resend and a stub Siteverify:
+      - OFF while either value is missing (neither, only the site key, only
+        the secret, a blank one): no widget, no script, the same policy and
+        the same same-origin referrer as before, and the email goes with no
+        Siteverify call; the pages are byte-for-byte what they were;
+      - ON (both set): the widget and Cloudflare's script sit inside the
+        email form on /signin, on the gate's card and on every refusal, in
+        the reader's theme; the sign-in and holding policies gain exactly the
+        script origin and frame-src, and every other kind of page keeps its
+        own; the sign-in pages send strict-origin-when-cross-origin, never
+        no-referrer (a POST would carry Origin: null);
+      - FAIL CLOSED: no token, an empty or overlong one, a failed check, an
+        expired one, a pass for another action or host, a success that is
+        not exactly true, Siteverify erroring, down or not JSON - each sends
+        nothing, sets no cookie, and reads and writes no allowance; Cloudflare's
+        or our own fault reads 503, the visitor's 403;
+      - a passed token sends the email; Siteverify is asked by POST with the
+        secret, the token and the caller's address, under a deadline; the
+        day's allowance (SIGNIN_MAILS_PER_DAY) still counts after it;
+      - a bad address and another site's POST are refused before Siteverify
+        is asked at all.
+    """
+    import shutil
+    import subprocess
+    import csp as _csp
+    errors = 0
+    if not shutil.which("node"):
+        print("  note: node is not installed; the sign-in bot check was not driven")
+        return 0
+    kinds = [k for k, _ in _csp.ROUTES] + ["holding"]
+    manifest = {"routes": [[k, rx] for k, rx in _csp.ROUTES],
+                "policies": {k: _csp.policy([], "'self'", _csp.FORMS.get(k, "'none'")) for k in kinds}}
+    with tempfile.TemporaryDirectory() as tmp:
+        mf = pathlib.Path(tmp) / "meta-csp.json"
+        mf.write_text(json.dumps(manifest))
+        r = subprocess.run(["node", str(ROOT / "scripts" / "turnstile_harness.mjs")],
+                           capture_output=True, text=True, timeout=120,
+                           env={**os.environ, "TS_MANIFEST": str(mf)})
+    try:
+        o = json.loads(r.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError) as exc:
+        return fail(f"turnstile_harness.mjs printed no JSON ({exc}): {r.stderr[-400:]}")
+    K = o.get("keys") or {}
+    ORIGIN, SCRIPT = "https://challenges.cloudflare.com", "https://challenges.cloudflare.com/turnstile/v0/api.js"
+    if (K.get("origin"), K.get("script"), K.get("field"), K.get("action")) != (
+            ORIGIN, SCRIPT, "cf-turnstile-response", "signin"):
+        errors += fail(f"the bot check's origin, script, field or action moved: {K}")
+    if K.get("referrer") != "strict-origin-when-cross-origin":
+        errors += fail(f"the sign-in pages' referrer policy under the bot check is {K.get('referrer')!r}")
+
+    def directives(p):
+        d = {}
+        for part in (p or "").split(";"):
+            bits = part.split()
+            if bits:
+                d[bits[0].lower()] = bits[1:]
+        return d
+
+    def nonceless(p):
+        return re.sub(r"'nonce-[^']+'", "'nonce'", p or "")
+
+    # OFF: every way of having less than both values
+    off = o.get("off") or {}
+    if set(off) != {"neither", "site_key_only", "secret_only", "blank"}:
+        errors += fail(f"the harness did not drive every half-set case: {sorted(off)}")
+    for name, c in off.items():
+        pg, card, sent, bad = (c.get(k) or {} for k in ("page", "card", "sent", "bad"))
+        for label, res, want in (("page", pg, 200), ("card", card, 403), ("refusal", bad, 400)):
+            if (res.get("status") != want or res.get("scripts") or res.get("widgets")
+                    or ORIGIN in (res.get("csp") or "")):
+                errors += fail(f"with {name}, the sign-in {label} carries the bot check or its policy: "
+                               f"{res.get('status')} {res.get('scripts')} {res.get('widgets')}")
+        for label, res in (("page", pg), ("refusal", bad)):
+            if res.get("referrer") != "same-origin" or res.get("meta") != "same-origin":
+                errors += fail(f"with {name}, the sign-in {label}'s referrer policy changed: "
+                               f"{res.get('referrer')!r} {res.get('meta')!r}")
+        if sent.get("status") != 303 or sent.get("mailed") != 1 or sent.get("verified"):
+            errors += fail(f"with {name}, a sign-in no longer goes as before, or asked Siteverify: "
+                           f"{sent.get('status')} mailed {sent.get('mailed')} asked {sent.get('verified')}")
+        for k in ("signin_policy", "holding_policy"):
+            if ORIGIN in (c.get(k) or "") or "frame-src" in (c.get(k) or "") or "'nonce-" not in (c.get(k) or ""):
+                errors += fail(f"with {name}, the {k[:-7]} policy is not the manifest's: {c.get(k)}")
+    if o.get("off_same_bytes") is not True:
+        errors += fail("with no site key, the sign-in page or the email form is not byte-for-byte what it was")
+
+    # ON: the widget, inside the form, in the reader's theme
+    on = o.get("on") or {}
+    for k, status, theme in (("page_dark", 200, "dark"), ("page_light", 200, "light"),
+                             ("card_dark", 403, "dark"), ("card_light", 403, "light")):
+        c = on.get(k) or {}
+        w = c.get("widgets") or []
+        if (c.get("status") != status or c.get("scripts") != [f'<script src="{SCRIPT}" async defer>']
+                or len(w) != 1 or not c.get("widget_in_form")
+                or f'data-theme="{theme}"' not in w[0] or 'data-action="signin"' not in w[0]
+                or 'data-sitekey="harness-site-key-not-real"' not in w[0]):
+            errors += fail(f"with the bot check on, the {k.replace('_', ' ')} does not carry the widget "
+                           f"in its email form, in its theme, and Cloudflare's script alone: "
+                           f"{c.get('status')} {c.get('scripts')} {w}")
+        d = directives(c.get("csp"))
+        if ORIGIN not in (d.get("script-src") or []) or d.get("frame-src") != [ORIGIN]:
+            errors += fail(f"with the bot check on, the {k} policy does not allow its script and frame: {c.get('csp')}")
+        if d.get("form-action") != ["'self'"] or (k.startswith("page") and d.get("frame-ancestors") != ["'none'"]):
+            errors += fail(f"with the bot check on, the {k} policy lost form-action 'self' or frame-ancestors")
+        # THE SCRIPT ORIGIN IS THE ONE NEW ENTRY: nothing inline, no eval
+        extra = [x for x in d.get("script-src") or [] if not (x.startswith("'nonce-") or x == ORIGIN
+                                                               or x.endswith("/cdn-cgi/challenge-platform/"))]
+        if extra:
+            errors += fail(f"with the bot check on, the {k} policy allows more script than Cloudflare's: {extra}")
+    for k in ("page_dark", "page_light"):
+        c = on.get(k) or {}
+        if c.get("referrer") != "strict-origin-when-cross-origin" or c.get("meta") != "strict-origin-when-cross-origin":
+            errors += fail(f"with the bot check on, the {k} referrer policy is {c.get('referrer')!r} / {c.get('meta')!r}; "
+                           f"the widget's frame must learn the page's host, and never no-referrer")
+    for k in ("card_www", "landing"):
+        c = on.get(k) or {}
+        if c.get("scripts") or c.get("widgets"):
+            errors += fail(f"with the bot check on, the {k} carries a widget it has no form for")
+    for k in ("signin_policy", "holding_policy"):
+        d = directives(on.get(k))
+        if ORIGIN not in (d.get("script-src") or []) or d.get("frame-src") != [ORIGIN]:
+            errors += fail(f"with the bot check on, the {k[:-7]} policy lacks its two origins: {on.get(k)}")
+    others = on.get("others") or {}
+    if len(others) < 9:
+        errors += fail("the harness compared too few other kinds of page")
+    for p, c in others.items():
+        if not c.get("on") or nonceless(c.get("on")) != nonceless(c.get("off")) or ORIGIN in c.get("on"):
+            errors += fail(f"with the bot check on, {p} is served a policy other than its own: {c.get('on')}")
+
+    # FAIL CLOSED: nothing sent, set, read or spent
+    def held(res):
+        return (res.get("mailed") == 0 and not res.get("pending") and res.get("writes") == 0
+                and res.get("reads") == 0)
+    for k in ("no_token", "empty_token", "long_token"):
+        c = on.get(k) or {}
+        if c.get("status") != 403 or not held(c) or c.get("verified"):
+            errors += fail(f"with the bot check on, {k.replace('_', ' ')} was not refused before anything was "
+                           f"asked, read or sent: {c.get('status')} mailed {c.get('mailed')} asked {c.get('verified')} "
+                           f"reads {c.get('reads')} writes {c.get('writes')}")
+        if "JavaScript" not in (c.get("note") or ""):
+            errors += fail(f"the refusal for {k} does not say the check needs JavaScript: {c.get('note')!r}")
+    for k, status in (("bad_address", 400), ("cross_site", 403)):
+        c = on.get(k) or {}
+        if c.get("status") != status or not held(c) or c.get("verified"):
+            errors += fail(f"with the bot check on, {k} asked Siteverify or spent something: {c.get('status')} "
+                           f"asked {c.get('verified')}")
+    want = {"failed": 403, "expired": 403, "wrong_action": 403, "no_action": 403, "wrong_host": 403,
+            "no_host": 403, "truthy_not_true": 403, "bad_secret": 503, "internal": 503, "status_500": 503,
+            "not_json": 503, "json_null": 503, "unreachable": 503}
+    refused = on.get("refused") or {}
+    if set(refused) != set(want):
+        errors += fail(f"the harness did not drive every Siteverify answer: {sorted(refused)}")
+    for k, status in want.items():
+        c = refused.get(k) or {}
+        if c.get("status") != status or not held(c) or c.get("verified") != 1:
+            errors += fail(f"with the bot check on, a Siteverify answer of {k} was not refused {status} with "
+                           f"nothing sent, set, read or spent: {c.get('status')} mailed {c.get('mailed')} "
+                           f"reads {c.get('reads')} writes {c.get('writes')}")
+        if not c.get("widget_in_form") or not c.get("kept_email") or not c.get("note"):
+            errors += fail(f"the refusal for {k} is not the form again, with the widget, the address and a reason")
+    if "ran out" not in ((refused.get("expired") or {}).get("note") or ""):
+        errors += fail("an expired check does not say it ran out")
+    rp = on.get("refusal_page") or {}
+    if (rp.get("status") != 403 or len(rp.get("widgets") or []) != 1
+            or 'data-theme="light"' not in (rp.get("widgets") or [""])[0]
+            or rp.get("referrer") != "strict-origin-when-cross-origin" or ORIGIN not in (rp.get("csp") or "")):
+        errors += fail(f"a refusal through the middleware is not the form again with the widget in the reader's "
+                       f"theme and its policy: {rp.get('status')} {rp.get('widgets')}")
+
+    # A PASS SENDS, and Siteverify was asked properly
+    ps = on.get("passed") or {}
+    asked = ps.get("asked") or {}
+    form = asked.get("form") or {}
+    if ps.get("status") != 303 or ps.get("location") != "/signin/check" or ps.get("mailed") != 1 or not ps.get("pending"):
+        errors += fail(f"with the bot check on, a passed token did not send the sign-in email: {ps.get('status')}")
+    if (asked.get("method") != "POST" or asked.get("ctype") != "application/x-www-form-urlencoded"
+            or form.get("secret") != "harness-turnstile-secret-not-real"
+            or form.get("response") != "tok-" + "a" * 40 or form.get("remoteip") != "198.51.100.7"
+            or not asked.get("signal")):
+        errors += fail(f"Siteverify was not asked by POST with the secret, the token, the caller's address and "
+                       f"a deadline: {{method: {asked.get('method')}, keys: {sorted(form)}, signal: {asked.get('signal')}}}")
+    if [(c.get("status"), c.get("mailed")) for c in on.get("cap") or []] != [(303, 1), (303, 1), (429, 0)]:
+        errors += fail(f"with the bot check on, SIGNIN_MAILS_PER_DAY no longer caps the day: {on.get('cap')}")
+    if (on.get("local_preview") or {}).get("status") != 303:
+        errors += fail("a local preview's token, made on the host the form posted to, was refused")
+    return errors
+
+
 # --- ES256, checked again in Python, with nothing installed ------------------
 #
 # The board signs Job Hunter's ID tokens and the popout's assertions with
@@ -93712,6 +93905,7 @@ def main() -> int:
     errors += check_the_front_page_tickers_fill_from_the_board()
     errors += check_continue_with_google_waits_for_its_own_door()
     errors += check_our_own_sign_in_proves_the_address_and_opens_only_the_boards()
+    errors += check_the_bot_check_guards_the_sign_in_email_once_both_values_are_set()
     errors += check_job_hunter_signs_in_with_sled_jobs()
     errors += check_the_panel_asks_job_hunter_through_the_board()
     errors += check_the_sign_in_secrets_are_made_and_shown_once()
