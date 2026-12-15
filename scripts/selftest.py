@@ -16445,6 +16445,97 @@ def check_the_digest_switch_has_one_sender() -> int:
     return errors
 
 
+def check_the_day_the_switch_is_turned_on_is_a_notice_not_an_alarm() -> int:
+    """The day MORNING_DIGESTS is turned on after 09:00, the nightly's stand-in says
+    so in a notice, and does not blame the Worker's token in an issue.
+
+    Review, 2026-12-14: that morning's digest.yml runs did dry runs (the switch was
+    off when they ran), the nightly rightly stood in, and refresh.yml's alarm step
+    opened "The alert digests need a look" saying the Worker's GitHub token may have
+    expired: a false alarm on the very day the owner does DEPLOY.md §3g step 4. A
+    digest.yml run today that SUCCEEDED was a dry run (a sending one succeeds only
+    after the day is claimed, and then nobody stands in), so the step asks GitHub
+    (gh run list, which needs `actions: read`) and, when one is listed, leaves a
+    notice and opens no issue. The step's own shell, read out of refresh.yml, runs
+    under bash -eo pipefail with a stand-in `gh`: one or two dry morning runs give
+    the notice and no issue; none, or a GitHub that cannot say, gives the warning
+    and the issue as before; an unsettled claim ("sent anyway", "sent nothing") is
+    unchanged. And §3g step 4 tells the owner the flip day may show the notice."""
+    errors = 0
+    wf = _mini_yaml((ROOT / ".github" / "workflows" / "refresh.yml").read_text())
+    if (wf.get("permissions") or {}).get("actions") != "read":
+        errors += fail(f"refresh.yml's permissions are {wf.get('permissions')}: without actions: read its "
+                       f"token cannot list digest.yml's runs, and the day the switch is turned on opens the "
+                       f"token alarm")
+    steps = [s for job in (wf.get("jobs") or {}).values() for s in (job.get("steps") or [])]
+    alarm = next((s for s in steps if "outputs.stood_in" in str(s.get("if") or "")), None)
+    if not alarm or not shutil.which("bash"):
+        return errors + fail("refresh.yml has no stand-in alarm step (if ...outputs.stood_in), or bash is "
+                             "missing here: the step's shell cannot be tried")
+    try:
+        from zoneinfo import ZoneInfo
+        today = dt.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    except Exception:                                          # noqa: BLE001
+        today = None
+    notice = "the switch was turned on after this morning's run; nothing is wrong"
+    # (label, claim_trouble, what `gh run list ... --jq length` prints (None: gh fails),
+    #  a notice and no issue?, words the run must say)
+    cases = [("the switch turned on after a dry morning run", "", "1", True, notice),
+             ("the switch turned on after the 06:30 run and its fallback, both dry", "", "2", True, notice),
+             ("no morning run succeeded today", "", "0", False, "token may have expired"),
+             ("GitHub could not list the runs", "", None, False, "token may have expired"),
+             ("a claim nobody settled, sent anyway", "sent", "1", False, "sent them anyway"),
+             ("a claim nobody settled while standing in", "held", "1", False, "so it sent nothing")]
+    for label, trouble, runs, quiet, words in cases:
+        with tempfile.TemporaryDirectory(prefix="selftest-digest-alarm-") as t:
+            tmp = pathlib.Path(t)
+            bin_, log, summary = tmp / "bin", tmp / "gh.log", tmp / "summary.md"
+            bin_.mkdir()
+            (tmp / "home").mkdir()
+            gh = bin_ / "gh"
+            gh.write_text('#!/bin/sh\nprintf \'%s\\n\' "$*" >> "$GH_LOG"\n'
+                          'if [ "$1 $2" = "run list" ]; then\n'
+                          '  if [ "$FAKE_RUNS" = "fail" ]; then echo "HTTP 403" >&2; exit 1; fi\n'
+                          '  echo "$FAKE_RUNS"\nfi\nexit 0\n')
+            gh.chmod(0o755)
+            env = {"PATH": f"{bin_}{os.pathsep}{os.environ.get('PATH', '')}", "HOME": str(tmp / "home"),
+                   "TZ": "America/New_York", "GITHUB_STEP_SUMMARY": str(summary), "GH_LOG": str(log),
+                   "GITHUB_REPOSITORY_OWNER": "selftest-owner", "TROUBLE": trouble,
+                   "FAKE_RUNS": "fail" if runs is None else runs, "GH_TOKEN": "selftest-not-a-token"}
+            r = subprocess.run(["bash", "-eo", "pipefail", "-c", str(alarm.get("run") or "")], cwd=t, env=env,
+                               capture_output=True, text=True)
+            asked = log.read_text().splitlines() if log.exists() else []
+            said = summary.read_text() if summary.exists() else ""
+        out = r.stdout
+        listed = [a for a in asked if a.startswith("run list")]
+        issued = [a for a in asked if a.startswith(("issue create", "issue comment"))]
+        what = f"refresh.yml's stand-in alarm, {label}"
+        if r.returncode != 0:
+            errors += fail(f"{what}: exited {r.returncode} ({(r.stdout + r.stderr).strip()[-200:]!r}); it never "
+                           f"fails the nightly")
+        if quiet and ("::notice::" not in out or words not in out or "::warning::" in out or issued
+                      or "token" in out or words not in said):
+            errors += fail(f"{what}: said {out.strip()[-260:]!r} and asked gh {issued}: wanted a notice, "
+                           f"{words!r}, in the run's summary too, and no warning, issue or word of a token")
+        if not quiet and ("::warning::" not in out or words not in out or not issued or "::notice::" in out):
+            errors += fail(f"{what}: said {out.strip()[-260:]!r} and asked gh {issued}: wanted the warning "
+                           f"({words!r}) and the issue, as before")
+        if not trouble and (len(listed) != 1 or "--workflow digest.yml" not in listed[0]
+                            or "--status success" not in listed[0]
+                            or (today and f"--created {today}" not in listed[0])):
+            errors += fail(f"{what}: asked GitHub {listed}: wanted today's ({today}) successful digest.yml runs, "
+                           f"once")
+    # the owner's step tells him the flip day may show this notice
+    deploy = (ROOT / "DEPLOY.md").read_text()
+    m = re.search(r"^## 3g\. Morning digests.*?(?=^## )", deploy, re.S | re.M)
+    steps_ = re.findall(r"^(\d+)\. (.*?)(?=^\d+\. |^\*\*|\Z)", m.group(0), re.S | re.M) if m else []
+    switch = next((" ".join(b.split()) for _n, b in steps_ if "`MORNING_DIGESTS`" in b), "")
+    if notice not in switch or notice not in str(alarm.get("run") or ""):
+        errors += fail(f"DEPLOY.md §3g's switch step does not tell the owner that the day he turns the switch "
+                       f"on may show the notice {notice!r} (or the step no longer says it)")
+    return errors
+
+
 def check_a_digest_day_is_claimed_once() -> int:
     """Two runs that overlap cannot both claim a day's digests.
 
@@ -94568,6 +94659,7 @@ def main() -> int:
     errors += check_federal_is_out_and_a_city_is_not_federal()
     errors += check_one_subscriber_never_silences_the_rest()
     errors += check_the_digest_switch_has_one_sender()
+    errors += check_the_day_the_switch_is_turned_on_is_a_notice_not_an_alarm()
     errors += check_a_digest_day_is_claimed_once()
     errors += check_each_role_is_mailed_once_across_the_morning_move()
     errors += check_the_morning_clock_keeps_eastern_time()

@@ -514,7 +514,10 @@ sends as it always has and the morning job does a dry run.
    nightly, if GitHub reaches its send step before 09:00, does one too:
    nobody is mailed that day. Expect one weekday with no digest for daily
    subscribers: the evening digest carried that night's roles, and the next
-   one is the following morning's.
+   one is the following morning's. Flipped after 09:00 but before that day's
+   nightly sends, the nightly sends that day's digests itself and its run shows
+   a notice, "the switch was turned on after this morning's run; nothing is
+   wrong", and no issue.
 
 **To hand it back to the nightly:** delete the variable, or set it to
 anything but `1`. **If morning-digests goes red:** "sent by the fallback
