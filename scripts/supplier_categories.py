@@ -74,8 +74,112 @@ def slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower().replace("&", "and")).strip("-")
 
 
+# AND SO ARE THE CATEGORY SLUGS (2026-12-15). category_key() derived each one
+# from the category's name, so a category renamed or moved in schema.json
+# would reach SLED HQ as a NEW industry and orphan every supplier filed under
+# the old one. They are frozen here as that derivation gave them. A category
+# renamed or moved keeps its slug by taking over its entry; a new category
+# gets an entry of its own (slug() gives the usual form). selftest fails on a
+# schema category with no entry, an entry for none, two sharing a slug, and a
+# slug the committed export files suppliers under going missing.
+CATEGORY_KEYS = {
+    ("Public Safety", "Fire"): "public-safety/fire",
+    ("Public Safety", "Police"): "public-safety/police",
+    ("Public Safety", "EMS"): "public-safety/ems",
+    ("Public Safety", "Emergency Mgmt"): "public-safety/emergency-mgmt",
+    ("Public Safety", "Corrections"): "public-safety/corrections",
+    ("Public Safety", "Suppliers & Services"): "public-safety/suppliers-and-services",
+    ("Public Works", "Waste & Recycling"): "public-works/waste-and-recycling",
+    ("Public Works", "Streets"): "public-works/streets",
+    ("Public Works", "Water"): "public-works/water",
+    ("Public Works", "Fleet & Asset Mgmt"): "public-works/fleet-and-asset-mgmt",
+    ("Public Works", "Suppliers & Services"): "public-works/suppliers-and-services",
+    ("General Gov", "Citizen Services"): "general-gov/citizen-services",
+    ("General Gov", "Permitting & Licensing"): "general-gov/permitting-and-licensing",
+    ("General Gov", "Finance & ERP"): "general-gov/finance-and-erp",
+    ("General Gov", "Procurement & Payments"): "general-gov/procurement-and-payments",
+    ("General Gov", "HR & Workforce"): "general-gov/hr-and-workforce",
+    ("General Gov", "Cemetery Management"): "general-gov/cemetery-management",
+    ("General Gov", "IT & AI Platforms"): "general-gov/it-and-ai-platforms",
+    ("General Gov", "Strategy & Performance"): "general-gov/strategy-and-performance",
+    ("General Gov", "Elections"): "general-gov/elections",
+    ("General Gov", "Libraries"): "general-gov/libraries",
+    ("General Gov", "Animal Services"): "general-gov/animal-services",
+    ("General Gov", "Suppliers & Services"): "general-gov/suppliers-and-services",
+    ("Parks & Rec", "Recreation Management"): "parks-rec/recreation-management",
+    ("Parks & Rec", "Youth Sports & Leagues"): "parks-rec/youth-sports-and-leagues",
+    ("Parks & Rec", "Camps & Youth Programs"): "parks-rec/camps-and-youth-programs",
+    ("Parks & Rec", "Outdoor Rec & Reservations"): "parks-rec/outdoor-rec-and-reservations",
+    ("Parks & Rec", "Facility Booking & Workforce"): "parks-rec/facility-booking-and-workforce",
+    ("Parks & Rec", "Aquatics"): "parks-rec/aquatics",
+    ("Parks & Rec", "Grounds, Irrigation & Turf"): "parks-rec/grounds-irrigation-and-turf",
+    ("Parks & Rec", "Park Assets, Forestry & Visitor Data"):
+        "parks-rec/park-assets-forestry-and-visitor-data",
+    ("Parks & Rec", "Weather & Outdoor Safety"): "parks-rec/weather-and-outdoor-safety",
+    ("Parks & Rec", "Screening, Safety & Compliance"): "parks-rec/screening-safety-and-compliance",
+    ("Parks & Rec", "Destination Marketing & Tourism"):
+        "parks-rec/destination-marketing-and-tourism",
+    ("Parks & Rec", "Events, Venues & Ticketing"): "parks-rec/events-venues-and-ticketing",
+    ("Parks & Rec", "Volunteer Management"): "parks-rec/volunteer-management",
+    ("Parks & Rec", "Suppliers & Services"): "parks-rec/suppliers-and-services",
+    ("K-12 Schools", "School Safety"): "k12-schools/school-safety",
+    ("K-12 Schools", "Transportation"): "k12-schools/transportation",
+    ("K-12 Schools", "Operations & SIS"): "k12-schools/operations-and-sis",
+    ("K-12 Schools", "Suppliers & Services"): "k12-schools/suppliers-and-services",
+    ("Transit & Parking", "Fare & Payments"): "transit-parking/fare-and-payments",
+    ("Transit & Parking", "Fleet & Operations"): "transit-parking/fleet-and-operations",
+    ("Transit & Parking", "Rider Experience"): "transit-parking/rider-experience",
+    ("Transit & Parking", "Demand-Response & AV"): "transit-parking/demand-response-and-av",
+    ("Transit & Parking", "Parking & Curb"): "transit-parking/parking-and-curb",
+    ("Transit & Parking", "Suppliers & Services"): "transit-parking/suppliers-and-services",
+    ("Utilities & Energy", "Street Lighting & Poles"):
+        "utilities-energy/street-lighting-and-poles",
+    ("Utilities & Energy", "Grid & Energy"): "utilities-energy/grid-and-energy",
+    ("Utilities & Energy", "Suppliers & Services"): "utilities-energy/suppliers-and-services",
+    ("Utilities & Energy", "Billing & Customer Systems"):
+        "utilities-energy/billing-and-customer-systems",
+    ("Utilities & Energy", "Broadband & Connectivity"):
+        "utilities-energy/broadband-and-connectivity",
+    ("Airports & Aviation", "Airfield & Operations"): "airports-aviation/airfield-and-operations",
+    ("Airports & Aviation", "Terminal & Passenger Experience"):
+        "airports-aviation/terminal-and-passenger-experience",
+    ("Airports & Aviation", "Security & Screening"): "airports-aviation/security-and-screening",
+    ("Airports & Aviation", "Parking & Ground Transport"):
+        "airports-aviation/parking-and-ground-transport",
+    ("Airports & Aviation", "Suppliers & Services"): "airports-aviation/suppliers-and-services",
+    ("Courts & Justice", "Courts & Case Management"): "courts-justice/courts-and-case-management",
+    ("Courts & Justice", "Prosecution & Defense"): "courts-justice/prosecution-and-defense",
+    ("Courts & Justice", "Probation & Supervision"): "courts-justice/probation-and-supervision",
+    ("Courts & Justice", "Suppliers & Services"): "courts-justice/suppliers-and-services",
+    ("Health & Human Services", "Public Health"): "health-human-services/public-health",
+    ("Health & Human Services", "Benefits & Medicaid Systems"):
+        "health-human-services/benefits-and-medicaid-systems",
+    ("Health & Human Services", "Child & Family Services"):
+        "health-human-services/child-and-family-services",
+    ("Health & Human Services", "Behavioral Health"): "health-human-services/behavioral-health",
+    ("Health & Human Services", "Case Management & Social Care"):
+        "health-human-services/case-management-and-social-care",
+    ("Health & Human Services", "Aging & Veterans"): "health-human-services/aging-and-veterans",
+    ("Health & Human Services", "Workforce & Labor"): "health-human-services/workforce-and-labor",
+    ("Health & Human Services", "Suppliers & Services"):
+        "health-human-services/suppliers-and-services",
+    ("Higher Education", "IT & Administration"): "higher-education/it-and-administration",
+    ("Higher Education", "Business & Finance"): "higher-education/business-and-finance",
+    ("Higher Education", "Campus Safety"): "higher-education/campus-safety",
+    ("Higher Education", "Suppliers & Services"): "higher-education/suppliers-and-services",
+    ("Housing & Community Dev", "Housing & Assistance"):
+        "housing-community-dev/housing-and-assistance",
+    ("Housing & Community Dev", "Planning & Economic Development"):
+        "housing-community-dev/planning-and-economic-development",
+    ("Housing & Community Dev", "Suppliers & Services"):
+        "housing-community-dev/suppliers-and-services",
+}
+
+
 def category_key(sector: str, category: str) -> str:
-    return f"{SECTOR_KEYS[sector]}/{slug(category)}"
+    # a category with no entry yet takes the derived form, so the export never
+    # stops on it; selftest refuses the tree until it has one
+    return CATEGORY_KEYS.get((sector, category)) or f"{SECTOR_KEYS[sector]}/{slug(category)}"
 
 
 # --- 1. where it sells: conference department -> (sector, category or None)

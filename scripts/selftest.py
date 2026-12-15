@@ -92425,7 +92425,8 @@ def check_suppliers_land_in_the_govtech_categories() -> int:
         a registrar's for-sale page never publishes;
       - junk and duplicates keep their step 1 status, a duplicate of a board
         company names kind "company";
-      - no address in any quote; sector keys are fixed and never removed.
+      - no address in any quote; sector keys are fixed and never removed, and
+        so are the slugs of the industries suppliers are filed under.
     """
     import shutil
     import tempfile
@@ -92708,6 +92709,16 @@ def check_suppliers_land_in_the_govtech_categories() -> int:
                        f"{sorted(set(pairs) ^ set(SC.SECTOR_KEYS))}")
     if len(set(SC.SECTOR_KEYS.values())) != len(SC.SECTOR_KEYS):
         errors += fail("two sectors share a key")
+    # THE CATEGORY SLUGS ARE FIXED TOO (2026-12-15): one entry for every category
+    # schema.json files, none for a category it does not, so a rename must say
+    # which slug the renamed category keeps rather than mint a new industry
+    held = {(n, c) for n, cats in pairs.items() for c in cats}
+    if held != set(SC.CATEGORY_KEYS):
+        errors += fail(f"schema categories and CATEGORY_KEYS differ: no slug for "
+                       f"{sorted(held - set(SC.CATEGORY_KEYS))[:5]}, a slug for no category "
+                       f"{sorted(set(SC.CATEGORY_KEYS) - held)[:5]}")
+    if any(not re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+", v) for v in SC.CATEGORY_KEYS.values()):
+        errors += fail("a CATEGORY_KEYS slug is not 'sector-key/category-slug'")
     slugs = [SC.category_key(n, c) for n, cats in pairs.items() if n in SC.SECTOR_KEYS for c in cats]
     if len(slugs) != len(set(slugs)):
         errors += fail("two categories share an industry slug")
@@ -92718,6 +92729,12 @@ def check_suppliers_land_in_the_govtech_categories() -> int:
         gone = shipped - set(SC.SECTOR_KEYS.values())
         if gone:
             errors += fail(f"sector key(s) SLED HQ joins on were removed: {sorted(gone)}")
+        # an industry HQ files suppliers under keeps its slug; an empty one may go
+        filed = {x.get("industry") for x in doc.get("assignments") or []}
+        lost = filed - set(SC.CATEGORY_KEYS.values())
+        if lost:
+            errors += fail(f"industry slug(s) SLED HQ files suppliers under were removed "
+                           f"or renamed: {sorted(lost)[:5]}")
         known = {x["slug"] for x in doc.get("industries") or []}
         bad = [x for x in doc.get("assignments") or [] if x.get("industry") not in known]
         if bad:
