@@ -9710,6 +9710,130 @@ def check_every_group_names_its_buyers() -> int:
     return errors
 
 
+def check_the_spreadsheet_says_where_else_a_company_is_filed() -> int:
+    """The workbook puts each company on its main group's tab alone, so its
+    other groups were invisible there. An "Also filed under" column carries
+    them (placements.filings), driven through export_xlsx.main() into a
+    throwaway folder: Tyler's row on the General Gov tab names Courts."""
+    import openpyxl
+    import export_xlsx as xl
+    errors = 0
+    comp = {"name": "Acme", "category": "Police", "sector": "Public Safety",
+            "hiring": {"status": "Unknown"},
+            "also": [{"sector": "Public Safety", "category": "Fire", "quote": "q",
+                      "url": "https://acme.example/f"},
+                     {"sector": "K-12 Schools", "category": "Transportation"}]}
+    row = xl.row_values(comp)
+    if row[-1] != "Public Safety / Fire; K-12 Schools / Transportation":
+        errors += fail(f"row_values does not end in the other groups it is filed under: {row}")
+    if xl.row_values(dict(comp, also=None))[-1] != "":
+        errors += fail("a company with no extra group does not get an empty column")
+    keep = (xl.OUT, xl.ROOT)
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    try:
+        # ROOT only for the summary line's relative path; DATA stays the real one
+        xl.OUT, xl.ROOT = tmp, tmp.parent
+        with contextlib.redirect_stdout(io.StringIO()):
+            xl.main()
+        wb = openpyxl.load_workbook(tmp / "GovTech_Company_Tracker.xlsx", read_only=True)
+        ws = wb["General Gov"]
+        rows = list(ws.iter_rows(values_only=True))
+        if rows[0][6] != "Also filed under":
+            errors += fail(f"the General Gov tab has no 'Also filed under' column: {rows[0]}")
+        tyler = next((r for r in rows if r[0] == "Tyler Technologies"), None)
+        if not tyler or "Courts" not in (tyler[6] or ""):
+            errors += fail(f"Tyler's row does not say it is also filed under Courts: {tyler}")
+        wb.close()
+    finally:
+        xl.OUT, xl.ROOT = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_every_reader_sees_every_group_a_company_is_filed_under() -> int:
+    """A company is filed under its main group and its extras (placements.
+    filings, index.html coFilings), and the readers that knew the main group
+    alone now read them all (regroup, 2026-12-15):
+
+    - companyStory names the other groups ("Also filed under ..."), and the
+      card lists them and says "Sells to: schools" where the label is set,
+      run by node through scripts/filings_harness.mjs;
+    - the static /c/ page says "Sells to: schools" with the quote and link,
+      and lists the extras, and the label is never a filing;
+    - the jobs and companies dropdowns, home's department list, the posting
+      search text and Market intel's by-sector hint read every filing (their
+      lines are pinned: each is a local inside a view that only draws).
+    """
+    import shutil, subprocess
+    import build_site as bs
+    import placements
+    errors = 0
+    html = (ROOT / "index.html").read_text()
+    for line, what in (
+            ("const secs=[...new Set(D.postings.flatMap(p=>coFilings(p).map(f=>f.sector)))].sort();",
+             "the jobs tab's group dropdown"),
+            ("const secs=[...new Set(D.organizations.flatMap(o=>coFilings(o).map(f=>f.sector)))].sort();",
+             "the companies tab's group dropdown"),
+            ("const ALL_SECTORS=[...new Set(D.postings.flatMap(x=>coFilings(x).map(f=>f.sector)).filter(Boolean))];",
+             "home's department list"),
+            ('${coFilings(p).map(f=>f.category).join(" ")}', "a posting's search text"),
+            ("secs.reduce((x,[,n])=>x+n,0)>(t.openings||0)", "Market intel's by-sector hint")):
+        if line not in html:
+            errors += fail(f"{what} no longer reads every group a role or company is filed under")
+    if shutil.which("node"):
+        r = subprocess.run(["node", str(ROOT / "scripts" / "filings_harness.mjs")],
+                           capture_output=True, text=True, timeout=60)
+        try:
+            got = json.loads(r.stdout)
+        except ValueError:
+            return errors + fail(f"filings_harness.mjs printed no JSON: {r.stderr[:300]}")
+        if got["errors"]:
+            errors += fail(f"index.html's script did not load under node: {got['errors'][:2]}")
+        out = got["out"]
+        multi, single = out.get("multi", {}), out.get("single", {})
+        want = ("filed under Finance & ERP. Also filed under Permitting & Licensing and "
+                "Courts & Justice / Courts & Case Management.")
+        if want not in str(multi.get("story")):
+            errors += fail(f"companyStory does not name the other groups: {multi.get('story')!r}")
+        if "Also filed under K-12 Schools / Operations & SIS." not in str(out.get("one_more", {}).get("story")):
+            errors += fail(f"companyStory with one extra reads {out.get('one_more', {}).get('story')!r}")
+        if "Also filed" in str(single.get("story")) or "Also filed" in str(out.get("schools", {}).get("story")):
+            errors += fail("companyStory names an extra group a company does not have (a schools "
+                           "label is not a filing)")
+        if "Courts &amp; Justice / Courts &amp; Case Management" not in str(multi.get("card")):
+            errors += fail(f"the company card does not list its other groups: {str(multi.get('card'))[:300]}")
+        if "Sells to: schools" not in str(out.get("schools", {}).get("card")) \
+                or "Sells to" in str(single.get("card")):
+            errors += fail("the company card does not say 'Sells to: schools' exactly where the label is set")
+        if out.get("schools", {}).get("filings") != ["General Gov / Finance & ERP"]:
+            errors += fail(f"coFilings counts a schools label as a filing: {out.get('schools')}")
+    else:
+        note("node not installed; filings_harness.mjs was not executed this run")
+    brand = json.loads((DATA / "brand.json").read_text())
+    o = {"id": "acme", "name": "Acme Civic", "sector": "General Gov", "category": "Finance & ERP",
+         "open_roles": 0, "news": None, "description": "Finance software",
+         "also": [{"sector": "Courts & Justice", "category": "Courts & Case Management"}],
+         "schools_label": {"quote": "Trusted by 400 school districts <b>",
+                           "url": "https://acme.example/k12"}}
+    page = bs.company_page_html(o, [], {"organizations": [o], "logos": {}, "postings": [],
+                                        "generated": "2026-12-15"}, brand, {"acme": o}, {}, 1)
+    if "<h2>Sells to: schools</h2>" not in page or "Trusted by 400 school districts &lt;b&gt;" not in page \
+            or 'href="https://acme.example/k12"' not in page:
+        errors += fail("the static company page does not say 'Sells to: schools' with its quote "
+                       "(escaped) and link")
+    if "Courts &amp; Justice / Courts &amp; Case Management" not in page:
+        errors += fail("the static company page does not list the other groups it is filed under")
+    bare = dict(o)
+    bare.pop("schools_label")
+    if "Sells to" in bs.company_page_html(bare, [], {"organizations": [bare], "logos": {}, "postings": [],
+                                                      "generated": "2026-12-15"}, brand, {"acme": bare}, {}, 1):
+        errors += fail("the static company page says 'Sells to: schools' without the label")
+    if placements.filing_sectors(o) != ["General Gov", "Courts & Justice"]:
+        errors += fail(f"filing_sectors reads {placements.filing_sectors(o)}; a schools label is "
+                       f"never a filing")
+    return errors
+
+
 def check_a_workable_job_in_two_countries_is_two_postings() -> int:
     """Workable lists a job once per country, with one address and often no
     city: read as "" twice, two postings shared one posting_id and the
@@ -89793,8 +89917,10 @@ def check_the_company_story_writes_each_role_label_as_labelled() -> int:
                "open_roles": 31, "quota_roles": 1,
                "families": {"ga": 8, "gtm": 8, "cs": 6, "data": 3, "engineering": 2, "ops": 2, "other": 2}}
     orgs.append(fixture)
+    # the story names every group a company is filed under (coFilings, 2026-12-15)
+    cof = re.search(r"const coFilings=.*?;\n", html)
     probe = (fam.group(0) + "\nfunction boardState(){return 'read'}\nfunction coPaySentence(){return ''}\n"
-             "const whereSummary=null;\n" + html[i:j + 2]
+             "const whereSummary=null;\n" + (cof.group(0) if cof else "") + html[i:j + 2]
              + f"\nconst O={json.dumps(orgs)};\n"
              "console.log(JSON.stringify(O.map(o=>companyStory(o,[])[1]||'')));\n")
     # the probe carries every company on the board (~0.8 MB): it goes in on stdin, since
@@ -89904,14 +90030,17 @@ def check_the_jobs_tab_and_the_front_page_open_on_the_same_set() -> int:
                        f"of {tab_openings}")
 
     # the search's words, on what the tab drew
+    import placements
     import roles as _roles
     full = {code: name for name, code in _roles.STATE_NAMES.items()}
     def hay(p):
         # the page's own hay: the codes AND the full names of the states
         o = p.get("office") or {}
         codes = [*(p.get("states") or []), o.get("state")]
+        # and every category the role is filed under (coFilings, 2026-12-15)
+        cats = " ".join(f["category"] or "" for f in placements.filings(p))
         return " ".join(str(x) for x in (p.get("title"), p.get("company"), p.get("location") or "",
-                        p.get("category"), o.get("city") or "", o.get("state") or "",
+                        cats, o.get("city") or "", o.get("state") or "",
                         " ".join(p.get("states") or []), p.get("region") or "",
                         " ".join(full.get(c, "") for c in codes if c))).lower()
     srch = jt.get("search") or {}
@@ -100410,6 +100539,8 @@ def main() -> int:
     errors += check_the_suite_ruling_names_companies_on_file()
     errors += check_a_role_is_filed_where_its_ad_names_the_buyer()
     errors += check_every_group_names_its_buyers()
+    errors += check_the_spreadsheet_says_where_else_a_company_is_filed()
+    errors += check_every_reader_sees_every_group_a_company_is_filed_under()
     errors += check_jibe_is_read_and_verifiable()
     errors += check_a_board_is_proven_only_by_its_own_stated_name()
     errors += check_a_stated_name_does_not_loosen_the_older_doors()
