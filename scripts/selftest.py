@@ -57486,6 +57486,22 @@ def check_old_group_names_open_what_they_became() -> int:
             errors += fail(f"the proposals queue offers a move under an old name: {got.get(k1)}")
         if got.get(k1 + ":2") != (None, None):
             errors += fail("the proposals queue offers a move into a category since split, which validate() refuses")
+        # a placement the person ruled on the web before the rename lands under the new name
+        import apply_web_rulings as awr
+        admin.write_atomic("placement_rulings.json", {co["id"]: {
+            "sector": n["b"], "category": n["moved"], "applied": False, "by": "owner", "on": "2026-12-14"}})
+        keep = (awr.DATA, awr.apply_founded, awr.apply_merges, awr.apply_vendor_scope, awr.apply_users, sys.argv)
+        awr.DATA, sys.argv = tmp, ["apply_web_rulings.py"]
+        awr.apply_founded = awr.apply_merges = awr.apply_vendor_scope = awr.apply_users = lambda _d: 0
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                awr.main()
+        finally:
+            awr.DATA, awr.apply_founded, awr.apply_merges, awr.apply_vendor_scope, awr.apply_users, sys.argv = keep
+        now = json.loads((tmp / "companies.json").read_text())[0]
+        if (now["sector"], now["category"]) != (n["new"], n["moved"]):
+            errors += fail(f"a placement ruled before a rename does not land under the new name: "
+                           f"{now['sector']} / {now['category']}")
         (tmp / "conference_intake" / "placements").mkdir(parents=True)
         (tmp / "conference_intake" / "placements" / "batch-1.json").write_text(json.dumps({"placements": [
             {"id": co["id"], "name": co.get("name"), "proposed_sector": n["b"],
@@ -93187,6 +93203,35 @@ def check_every_category_keeps_its_industry_key() -> int:
             keys.pop(probe, None)
         else:
             keys[probe] = was
+    # a supplier placed under an old name (a ruling, a crosswalk row written
+    # before a rename) is filed under its group's name now, not dropped
+    sample, n = _alias_sample(schema)
+    tmpd = pathlib.Path(tempfile.mkdtemp(prefix="gtd-keys-"))
+    keep = (SC.DATA, SC.place, SC.conference_index, dict(SC.SECTOR_KEYS), dict(keys))
+    try:
+        (tmpd / "schema.json").write_text(json.dumps(sample))
+        SC.DATA = tmpd
+        SC.conference_index = lambda: ({}, {})
+        SC.SECTOR_KEYS[n["new"]] = SC.SECTOR_KEYS.pop(n["old"])
+        for (s, c) in list(keys):
+            if s == n["old"] or (s, c) == (n["b"], n["moved"]):
+                keys[(n["new"], c)] = keys.pop((s, c))
+        SC.place = lambda s, *a, **k: {"supplier_id": s["id"], "name": s["name"], "status": "publish",
+                                       "website": "https://probe.example.com/", "assignments": [
+            {"sector": n["b"], "category": n["moved"], "basis": "own_site",
+             "source": {"url": "https://probe.example.com/", "quote": "probe"}}]}
+        with contextlib.redirect_stderr(io.StringIO()):
+            doc = SC.build([{"id": "probe", "name": "Probe"}], {})
+        if [a["industry"] for a in doc["assignments"]] != [keys[(n["new"], n["moved"])]]:
+            errors += fail(f"a supplier placed under an old group name is dropped from the SLED HQ export "
+                           f"instead of filed under its name now: {doc['assignments']}")
+    finally:
+        SC.DATA, SC.place, SC.conference_index = keep[0], keep[1], keep[2]
+        SC.SECTOR_KEYS.clear()
+        SC.SECTOR_KEYS.update(keep[3])
+        keys.clear()
+        keys.update(keep[4])
+        shutil.rmtree(tmpd, ignore_errors=True)
     out = DATA / "supplier_categories.json"
     if out.exists():
         doc = json.loads(out.read_text())
