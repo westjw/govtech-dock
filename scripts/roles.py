@@ -303,12 +303,25 @@ HOLD_BUYERS = ("mixed", "business-first")
 #     private_markers (profile_marker_pattern), when it waits like the rest;
 #   - waits everywhere else: mixed, business-first and unknown profiles, the giants,
 #     and every company with NO profile (nobody has understood it yet; the nightly
-#     review writes profiles as it goes).
+#     review writes profiles as it goes). At a mixed company the nightly review reads
+#     it since 2026-12-11 (STAFF_READ_BUYERS below).
 # Sellers wait at a held company (held_companies), and at a government-first one only
 # when the title carries one of those markers (review of 2026-12-08). The one
 # answer per company is hold_for(); build_board.out_of_scope() applies it, for the
 # crawl and the redraw alike.
 STAFF_SHOW_BUYERS = ("government-first",)
+# THE NIGHTLY READ REACHES THEM AT A MIXED COMPANY (owner, 2026-12-11). Asked whether the
+# roles that are not sellers' at a company that sells to government AND to businesses
+# should be read ("Motorola shows 18 of 213 US roles, Verkada 22 of 229, Flock 0"), he
+# answered "Read each one and show the SLED ones (~$0.35 a night)". So at a company whose
+# profile says `mixed` (and that is not a listed giant, which keeps sellers only) a waiting
+# role that is not a seller's, not placed outside the US, is read by the nightly review
+# (review_roles.staff_phase) and shows once a reader ties THAT JOB to state or local
+# government or education with its own words (build_board.read_in_ids), as a seller there
+# does. A business-first company's other roles are NOT read: its own profile says its
+# buyers are overwhelmingly private, and a public-sector seat there carries a title that
+# places it (build_board.placed_in_sled), which shows without a read.
+STAFF_READ_BUYERS = ("mixed",)
 # THE BOARD'S SCOPE, BY NAME (2026-12-08). The crawl writes it into every data/history
 # snapshot and --rescope into data/gate_rebaseline.json, so the site's gate can tell a
 # night drawn under this rule from one drawn by older code (build_site._gate_week).

@@ -1872,14 +1872,17 @@ def no_read_why(note: dict, profiles, home: set) -> "str | None":
     """Why NO NIGHTLY READ reaches the role behind a waiting note, or None where one does
     (review finding #17, 2026-12-08), so the site promises a read only where one comes
     (build_site.scope_note). The daily review reads SELLERS not placed outside the US
-    (scope_review.review_set), and works out who buys from a company only where nobody
-    has yet and one of its waiting roles is not placed outside the US
+    (scope_review.review_set), the roles that are not sellers' at a MIXED company, not
+    placed outside the US (scope_review.staff_set, since 2026-12-11: the owner's "read
+    each one and show the SLED ones"), and works out who buys from a company only where
+    nobody has yet and one of its waiting roles is not placed outside the US
     (review_roles.staff_queue). So:
-      "abroad"   a seller placed outside the US; or any role at a company nobody has
+      "abroad"   a seller placed outside the US; a role that is not a seller's, placed
+                 outside the US, at a mixed company; or any role at a company nobody has
                  worked out whose every waiting role is placed outside the US (`home`:
                  the companies with a waiting role that is not)
-      "b2b"      not a seller's, at a company that also sells to businesses
-                 (roles.HOLD_BUYERS)
+      "b2b"      not a seller's, at a company profiled business-first (roles.HOLD_BUYERS
+                 that are not roles.STAFF_READ_BUYERS)
       "marker"   not a seller's, at a government-first company: such a role waits only
                  where its title carries one of the profile's own markers of work
                  outside state and local government (roles.hold_for)
@@ -1897,6 +1900,9 @@ def no_read_why(note: dict, profiles, home: set) -> "str | None":
     if not isinstance(prof, dict):
         return None if cid in home else "abroad"
     buyers = prof.get("buyers")
+    if buyers in roles.STAFF_READ_BUYERS:
+        # MIXED (2026-12-11): the nightly review reads it, unless it is placed outside the US
+        return "abroad" if note.get("is_us") is False else None
     if buyers in roles.HOLD_BUYERS:
         return "b2b"
     if buyers in roles.STAFF_SHOW_BUYERS:

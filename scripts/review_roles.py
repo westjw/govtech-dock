@@ -64,6 +64,40 @@ THE SAME METHOD, STEP FOR STEP (the local task's STEP 2-4):
     over a person's, a B2B with no quote, and the rest. Nothing here writes a
     decision file.
 
+THE ROLES THAT ARE NOT SELLERS' (owner, 2026-12-11). Asked about the non-sales roles at
+companies that sell to government and businesses ("Motorola shows 18 of 213 US roles,
+Verkada 22 of 229, Flock 0"), he answered "Read each one and show the SLED ones (~$0.35
+a night)". So AFTER the sellers (staff_phase), the review reads the waiting roles that
+are not sellers', not placed outside the US, at a company profiled `mixed` and not a
+listed giant (scope_review.staff_set, roles.STAFF_READ_BUYERS), with the same reader, the
+same skeptic, the same grounding and the same doors, under rules of their own
+(scope_review.STAFF_RULES: whom THIS JOB'S WORK serves, never the company as a whole):
+  - ITS OWN SHARE, AFTER THE SELLERS: at most STAFF_USD (--staff-usd,
+    ROLE_REVIEW_STAFF_USD; $0.35) of what the sellers left of the run's cap, checked
+    before every call like every cap here, so it never takes a dollar the sellers'
+    read of the same run could use and never lifts the run past its cap. On a
+    refresh's run the share is a day's too: what it spent today comes off it;
+  - the role that has WAITED LONGEST first (staff_order: never-read roles before second
+    looks; the company whose role waited longest, then the one with most waiting);
+  - AN AD ALREADY READ IS NEVER READ AGAIN UNLESS IT CHANGED: each read keeps the
+    digest of the ad it was read with (`ad_sha` in scope_reviews.json, ad_digest), and a
+    second look (scope_review.second_look) reaches the model only when its feed now
+    gives an ad whose digest differs (a missing ad is no new words; a Workday role,
+    which CI never reads, is never bought twice);
+  - ONE MORE CODE CHECK (boilerplate): a quote that most of the company's OTHER ads read
+    tonight carry word for word is the company describing itself (its "About us"
+    paragraph), not this job, and grounds nothing unless the role's own title carries it;
+  - a SLED or MIXED read with a grounded quote is a read-in (build_board.read_in_ids):
+    the redraw moves the role's note to `let_in` and the next crawl shows it. A B2B or
+    FEDERAL read with one is NOT a ruling, as it is for a seller (the owner's 2026-10-27
+    ruling out is about sales roles; review, 2026-12-14): it is kept in scope_reviews.json
+    with its quote and ad digest, the role keeps waiting, and it is read again only for a
+    changed ad (scope_review.staff_second_look). Everything else waits.
+  A business-first company's other roles are NOT read (its own profile says its buyers
+  are overwhelmingly private; a public-sector seat there has a title that places it,
+  which shows unread); a government-first company's show already (roles.hold_for); a
+  listed giant keeps its sellers only.
+
 IT CANNOT SPEND THE MONTH. Calls, dollars and minutes per run (flags, then the
 environment, then the defaults), checked BEFORE every call against an estimate of
 that call's worst case, so a run stops under its cap, not one call past it, and
@@ -105,7 +139,6 @@ import pathlib
 import re
 import sys
 import time
-import urllib.parse
 
 HERE = pathlib.Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
@@ -120,6 +153,8 @@ MODEL = llm.DEFAULT_MODEL
 KIND_READ = "role-review"
 KIND_SKEPTIC = "role-review-skeptic"
 KIND_PROFILE = "role-profile"
+KIND_STAFF = "role-review-staff"                  # a role that is not a seller's (2026-12-11)
+KIND_STAFF_SKEPTIC = "role-review-staff-skeptic"
 
 MAX_USD = 2.00                 # dollars a run, unless a flag or ROLE_REVIEW_MAX_USD says otherwise
 MAX_CALLS = 250                # calls a run (ROLE_REVIEW_MAX_CALLS): a loop guard; the dollars bind first
@@ -131,7 +166,16 @@ MAX_PROFILES = 10              # companies profiled a run (ROLE_REVIEW_MAX_PROFI
 MAX_MINUTES = 60               # minutes a run asks for (ROLE_REVIEW_MAX_MINUTES): it stops asking then and
                                # lands what it read, well inside the step's timeout (a run the runner
                                # kills lands nothing it paid for)
-REVIEW_KINDS = (KIND_READ, KIND_SKEPTIC, KIND_PROFILE)
+REVIEW_KINDS = (KIND_READ, KIND_SKEPTIC, KIND_PROFILE, KIND_STAFF, KIND_STAFF_SKEPTIC)
+STAFF_KINDS = (KIND_STAFF, KIND_STAFF_SKEPTIC)
+# THE NON-SELLERS' SHARE (owner, 2026-12-11: "Read each one and show the SLED ones (~$0.35 a
+# night)"): dollars a run (and on a refresh's run, a day) the roles that are not sellers'
+# may take, out of what the sellers left of the run's cap (ROLE_REVIEW_STAFF_USD,
+# --staff-usd). A ceiling checked against each call's worst case, like every cap here, so
+# a night spends somewhat under it.
+STAFF_USD = 0.35
+STAFF_SHARE_NAME = "the non-sellers' share"
+BOILER_MIN = 2                 # other ads, at least, that carry a quote before it is the company's own words
 # A DRY RUN'S CALLS ARE LOGGED UNDER KINDS OF THEIR OWN ("role-review-dry-run", ...), which
 # spent_today() does not count: a dry run lands nothing, so its spend taking a day's cap
 # would leave that night's review nothing to read with (pre-push review, 2026-12-08: a
@@ -305,6 +349,40 @@ words. Your quote follows the same rule as the reader's.
 {sr.RULES}
 
 {ANSWER}"""
+
+STAFF_ANSWER = ANSWER.replace("that says who the role sells to", "that says whom THIS job's work serves")
+
+STAFF_READER_SYSTEM = f"""You are a reader for SLED JOBS, judging job openings that are NOT sales roles, one
+company at a time.
+
+{UNTRUSTED}
+
+{sr.STAFF_RULES}
+
+{STAFF_ANSWER}"""
+
+STAFF_SKEPTIC_SYSTEM = f"""You are the SKEPTIC for SLED JOBS: a second reader. A first reader judged the
+openings below, roles that are NOT sales roles at a company that sells to government AND
+to businesses; its calls are listed with them. Try to REFUTE each call from the role's
+own words:
+- a SLED or MIXED call: is its quote the ROLE'S own words (its title, team, product,
+  territory or duties), or the company describing itself (an "About us" paragraph, a
+  mission statement, a list of the company's customers, words its other ads carry too)?
+  The company's public-sector business alone is never enough. Look for private buyers
+  behind the job (a commercial or enterprise line, retail, fleets, hospitals, banks);
+- a B2B or FEDERAL call: look for public buyers behind it (cities, counties, states,
+  K-12, public universities, police, fire, EMS and 911, utilities, transit, courts),
+  and check that its quote names private (or federal) buyers FOR THIS JOB, not for the
+  company in general. A corporate role whose words name no buyer is UNCLEAR, never B2B.
+Then give your FINAL verdict for every call listed: the first reader's when it
+stands, yours when it does not, UNCLEAR when neither can be shown from the role's own
+words. Your quote follows the same rule as the reader's.
+
+{UNTRUSTED}
+
+{sr.STAFF_RULES}
+
+{STAFF_ANSWER}"""
 
 PROFILE_SYSTEM = f"""You profile ONE company for SLED JOBS, a job board for sales roles that sell to US
 state and local government and education (SLED), from the company's OWN web pages in
@@ -526,12 +604,56 @@ def merge(reader: list, skeptic: list, asked) -> list:
     return out
 
 
-def ground(rows: list, sent: dict, held: bool, places: dict | None = None) -> tuple[list, collections.Counter]:
+def ad_digest(ad) -> str:
+    """The digest of an ad as it was sent (normalised, so a change of spacing or case is no
+    change), or "" for no ad: kept with a read of a role that is not a seller's (`ad_sha`)
+    so the same ad is never paid for twice (2026-12-11)."""
+    import hashlib
+    t = norm(str(ad or ""))
+    return hashlib.sha256(t.encode("utf-8")).hexdigest()[:16] if t else ""
+
+
+def ad_changed(earlier: dict | None, ad) -> bool:
+    """Has a role read before been given NEW ad text since? Only an ad its feed gives now
+    counts: an ad the feed did not give tonight is no new words, so a flaky feed never
+    buys a read. A read with no digest on file (made before 2026-12-11, or by hand) is read
+    once more when an ad is there, and keeps one from then on."""
+    if not ad:
+        return False
+    was = (earlier or {}).get("ad_sha")
+    return not isinstance(was, str) or ad_digest(ad) != was
+
+
+def boilerplate(ads: dict, titles: dict | None = None):
+    """A check for ground(): is a quote the COMPANY'S OWN WORDS rather than the role's?
+
+    `ads` is {opening_id: the ad sent} for the company's openings read tonight. A quote
+    that at least BOILER_MIN of the OTHER ads carry, and at least half of them, is the
+    company describing itself (an "About us" paragraph: "we serve cities, counties
+    and enterprises alike") and says nothing about what THIS job works on, unless the
+    role's own title carries it (`titles`). Too strict errs toward UNCLEAR, which at a
+    company held until read waits: the owner's "hide until read"."""
+    others = {k: v for k, v in (ads or {}).items() if v}
+    titles = titles or {}
+
+    def check(k: str, quote: str) -> bool:
+        if found(quote, titles.get(k) or ""):
+            return False
+        rest = [v for o, v in others.items() if o != k]
+        hits = sum(1 for v in rest if found(quote, v))
+        return hits >= BOILER_MIN and 2 * hits >= len(rest)
+    return check
+
+
+def ground(rows: list, sent: dict, held: bool, places: dict | None = None,
+           boiler=None) -> tuple[list, collections.Counter]:
     """CODE GROUNDING: the rows that may be applied, and what was changed or dropped.
 
     `sent` is {opening_id: the text sent for that opening}, `places` {opening_id: its
     places}. A quote counts only when found, as whole words, in THAT opening's text and
-    when, its places set aside, it names the buyers its verdict is about (names_buyers)."""
+    when, its places set aside, it names the buyers its verdict is about (names_buyers).
+    `boiler` (boilerplate(), for the roles that are not sellers': 2026-12-11) sets aside
+    a quote that is the company's own words, carried by most of its other ads."""
     places = places or {}
     out, seen, n = [], set(), collections.Counter()
     for r in rows or []:
@@ -553,6 +675,9 @@ def ground(rows: list, sent: dict, held: bool, places: dict | None = None) -> tu
             continue
         seen.add(k)
         good = bool(quote) and found(quote, sent[k]) and names_buyers(verdict, quote, places.get(k) or ())
+        if good and boiler is not None and boiler(k, quote):
+            n[f"{verdict} quote set aside: the company's own words, carried by most of its other ads"] += 1
+            good = False
         if verdict in OFF and not good:
             n[f"{verdict} made UNCLEAR: no quote of the role's own naming those buyers"] += 1
             why = f"{verdict} not shown by the role's own words, so unclear: {why}"
@@ -612,10 +737,12 @@ class Budget:
 
     def __init__(self, max_calls: int = MAX_CALLS, max_usd: float = MAX_USD,
                  max_pages: int = MAX_PAGES, max_profiles: int = MAX_PROFILES,
-                 max_minutes: float = MAX_MINUTES):
+                 max_minutes: float = MAX_MINUTES, staff_usd: float = STAFF_USD):
         self.max_calls, self.max_usd = int(max_calls), float(max_usd)
         self.max_pages, self.max_profiles = int(max_pages), int(max_profiles)
         self.max_minutes, self.started = float(max_minutes), time.monotonic()
+        self.staff_usd = float(staff_usd)   # the non-sellers' share, out of what the sellers leave
+        self.cap_name = "this run's cap"    # what max_usd is, as a stop says it
         self.calls, self.usd, self.pages, self.profiles = 0, 0.0, 0, 0
         self.stopped = ""          # why the run stopped asking, once it has
         self.failed = ""           # a request that came back with nothing
@@ -634,8 +761,8 @@ class Budget:
         if self.calls + calls > self.max_calls:
             return f"{self.calls} call(s) made; {calls} more would pass this run's cap of {self.max_calls}"
         if self.usd + est_usd > self.max_usd:
-            return (f"${self.usd:.2f} spent; the next step could cost up to ${est_usd:.2f}, past this "
-                    f"run's cap of ${self.max_usd:.2f}")
+            return (f"${self.usd:.2f} spent; the next step could cost up to ${est_usd:.2f}, past "
+                    f"{self.cap_name} of ${self.max_usd:.2f}")
         return ""
 
 
@@ -644,14 +771,14 @@ def estimate(system: str, user: str, max_tokens: int) -> float:
     return llm.price(MODEL, int((len(system) + len(user)) / CHARS_PER_TOKEN) + 1, max_tokens)
 
 
-def spent_today(today: dt.date | None = None) -> float:
-    """Dollars the role review (its three kinds in llm_log.jsonl) spent today, on this
-    machine's clock (the workflow's TZ is the owner's). Never a dry run's (DRY_RUN_KIND):
-    it lands nothing, so it buys none of the day's reading."""
+def spent_today(today: dt.date | None = None, kinds=REVIEW_KINDS) -> float:
+    """Dollars the role review (its kinds in llm_log.jsonl, or just `kinds`) spent today, on
+    this machine's clock (the workflow's TZ is the owner's). Never a dry run's
+    (DRY_RUN_KIND): it lands nothing, so it buys none of the day's reading."""
     today = today or dt.date.today()
     total = 0.0
     for r in llm.read_log():
-        if r.get("kind") not in REVIEW_KINDS:
+        if r.get("kind") not in kinds:
             continue
         try:
             day = dt.datetime.fromisoformat(str(r.get("at"))).astimezone().date()
@@ -663,7 +790,8 @@ def spent_today(today: dt.date | None = None) -> float:
     return total
 
 
-def caps_from(usd=None, calls=None, pages=None, profiles=None, minutes=None, per_day=None) -> Budget:
+def caps_from(usd=None, calls=None, pages=None, profiles=None, minutes=None, per_day=None,
+              staff_usd=None) -> Budget:
     """Flags first, then the environment, then the defaults. A cap that is not a real
     number is the default (page_reader.caps_from: "nan" compares false against
     everything and would switch the cap off), none is below zero, and the dollar cap
@@ -672,7 +800,9 @@ def caps_from(usd=None, calls=None, pages=None, profiles=None, minutes=None, per
     PER DAY (ROLE_REVIEW_PER_DAY, which the workflow sets on the runs a refresh starts):
     the dollar cap is a day's, and what the review already spent today (llm_log.jsonl)
     comes off it, so a second refresh on one day, or a re-run, cannot buy a second
-    day's reading. A run started by hand is not cut: its dollar box is the owner's."""
+    day's reading. A run started by hand is not cut: its dollar box is the owner's. The
+    non-sellers' share (STAFF_USD, ROLE_REVIEW_STAFF_USD) is a day's on the same runs:
+    what their reads spent today comes off it too."""
     def pick(flag, env, default, cast):
         raw = flag if flag is not None else os.environ.get(env, "").strip()
         try:
@@ -686,7 +816,8 @@ def caps_from(usd=None, calls=None, pages=None, profiles=None, minutes=None, per
                min(pick(usd, "ROLE_REVIEW_MAX_USD", MAX_USD, float), llm.MAX_SPEND),
                pick(pages, "ROLE_REVIEW_MAX_PAGES", MAX_PAGES, int),
                pick(profiles, "ROLE_REVIEW_MAX_PROFILES", MAX_PROFILES, int),
-               pick(minutes, "ROLE_REVIEW_MAX_MINUTES", MAX_MINUTES, float))
+               pick(minutes, "ROLE_REVIEW_MAX_MINUTES", MAX_MINUTES, float),
+               pick(staff_usd, "ROLE_REVIEW_STAFF_USD", STAFF_USD, float))
     if per_day is None:
         per_day = os.environ.get("ROLE_REVIEW_PER_DAY", "").strip().lower() in ("true", "1", "yes")
     if per_day:
@@ -696,6 +827,9 @@ def caps_from(usd=None, calls=None, pages=None, profiles=None, minutes=None, per
                           f"this run may spend the rest")
             b.day_spent, b.day_cap = before, b.max_usd
             b.max_usd = max(0.0, b.max_usd - before)
+        staff_before = spent_today(kinds=STAFF_KINDS)
+        if staff_before > 0:
+            b.staff_usd = max(0.0, b.staff_usd - staff_before)
     return b
 
 
@@ -747,16 +881,12 @@ def call(budget: Budget, system: str, user: str, kind: str, max_tokens: int):
 
 def _workday(url: str) -> bool:
     """Workday is read on the owner's Mac only (ats.WORKDAY_SNAPSHOT; owner, 2026-11-17)."""
-    try:
-        host = (urllib.parse.urlsplit(url or "").hostname or "").lower()
-    except ValueError:
-        return True
-    return "workday" in host
+    return sr.workday_url(url)
 
 
 def _on_workday(co, item: dict) -> bool:
     """Is this opening on a Workday board (its company's feed, or its own link)?"""
-    return ((co or {}).get("ats") or {}).get("type") == "workday" or _workday(item.get("url") or "")
+    return sr.on_workday(co, item.get("url") or "")
 
 
 def fetch_ads(want: dict, cos: dict) -> dict:
@@ -965,16 +1095,17 @@ def profile_phase(queue: list, cos: dict, profiles: dict, budget: Budget, report
     return landed
 
 
-def _pair_cost(co: dict, profile, held: bool, chunk: list, extra_chars: int = 0) -> float:
+def _pair_cost(co: dict, profile, held: bool, chunk: list, extra_chars: int = 0, staff: bool = False) -> float:
     """The most a reader call and its skeptic can cost for this chunk, `extra_chars` of
     text not read yet counted in. BOTH MUST FIT before the first is made: a reader's
     B2B, FEDERAL, SLED or MIXED call is applied only on the skeptic's verdict (merge),
     so a reader call the skeptic cannot follow is money for nothing."""
+    reader, skeptic = (STAFF_READER_SYSTEM, STAFF_SKEPTIC_SYSTEM) if staff else (READER_SYSTEM, SKEPTIC_SYSTEM)
     user = reader_message(co, profile, held, chunk) + " " * extra_chars
     room = answer_room(len(chunk))
-    return (estimate(READER_SYSTEM, user, room)
+    return (estimate(reader, user, room)
             # the skeptic's prompt adds each reader call: a why, a quote and JSON around them
-            + estimate(SKEPTIC_SYSTEM, user + " " * (len(chunk) * (WHY_CAP + QUOTE_CAP + 200)), room))
+            + estimate(skeptic, user + " " * (len(chunk) * (WHY_CAP + QUOTE_CAP + 200)), room))
 
 
 def answer_room(n: int) -> int:
@@ -983,10 +1114,31 @@ def answer_room(n: int) -> int:
 
 
 def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: Budget,
-                 board_ops: dict, cos: dict, report: dict, listing=frozenset()) -> list:
+                 board_ops: dict, cos: dict, report: dict, listing=frozenset(), staff: bool = False) -> list:
     """Read one company's openings in chunks: the reader, the skeptic, the grounding.
-    The rows to apply; what could not be read is left for the next run."""
-    why = budget.room(_pair_cost(co, profile, held, items[:CHUNK]), calls=2)
+    The rows to apply; what could not be read is left for the next run.
+
+    `staff` (2026-12-11): the roles are not sellers': their own rules and kinds, a second
+    look only for a changed ad (ad_changed), the company's own words set aside
+    (boilerplate), and each row keeps the digest of the ad it was read with (`ad_sha`).
+    An opening whose read was PAID FOR but gave no usable verdict (an unusable answer, no
+    row, a skeptic silent on it) is not dropped: it is an UNCLEAR row carrying that digest
+    and `tries` (unread), so the same ad is read once more and then only when it changes
+    (scope_review.STAFF_TRIES; review, 2026-12-14)."""
+    reader_sys, skeptic_sys = (STAFF_READER_SYSTEM, STAFF_SKEPTIC_SYSTEM) if staff else (READER_SYSTEM,
+                                                                                         SKEPTIC_SYSTEM)
+    kind_read, kind_skeptic = (KIND_STAFF, KIND_STAFF_SKEPTIC) if staff else (KIND_READ, KIND_SKEPTIC)
+    # A SECOND LOOK IS BOUGHT ONLY FOR NEW WORDS, and which words are new only tonight's ads
+    # can say (asking a feed costs no model call). So a company whose roles that are not
+    # sellers' include second looks has its feed asked FIRST, and the cap is asked about
+    # what would be sent: a capped night then knows a second look it could have bought (its
+    # ad CHANGED: `changed`, which nothing_read counts as a night lost) from one with
+    # nothing new (nothing lost, no warning), and a company of unchanged ads never stops
+    # the share for a chunk it would not send (review, 2026-12-14)
+    look_first = staff and any(it.get("earlier_read") and not sr.retry_due(it["earlier_read"])
+                               for it in items)
+    why = budget.room(0.0, calls=0) if look_first else \
+        budget.room(_pair_cost(co, profile, held, items[:CHUNK], staff=staff), calls=2)
     if why:                              # not even the first chunk, with no ad: fetch nothing
         budget.stopped = why
         return []
@@ -996,12 +1148,58 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
         ads = fetch_ads(want, cos)
     except Exception:                                        # noqa: BLE001 - an unread feed is no ad
         ads = {}
+    boiler = None
+    if staff:
+        sent_ads = {k: (v or "")[:AD_CAP] for k, v in ads.items()}
+        # A SECOND LOOK IS BOUGHT ONLY FOR NEW WORDS: an ad already read is never read again
+        # unless it changed (the owner's ~$0.35 a night is for roles nobody has read)
+        fresh = [it for it in items if not it.get("earlier_read")
+                 or ad_changed(it["earlier_read"], sent_ads.get(it["opening_id"]))
+                 or sr.retry_due(it["earlier_read"])]
+        # A FEED THAT GAVE NO AD TONIGHT CHECKED NOTHING (review, 2026-12-14): with no ad,
+        # ad_changed can buy nothing, so such a second look is said under `never` (`no_ad`:
+        # no ad to check), never as checked tonight and unchanged, nor as one of the reads
+        # offered again. It stays offered (scope_review.staff_pending), and the night its
+        # feed gives an ad that differs from the one it was read with, that ad is read
+        bought = {it["opening_id"] for it in fresh}
+        stale = [it for it in items if it["opening_id"] not in bought]
+        no_ad = sum(1 for it in stale if not sent_ads.get(it["opening_id"]))
+        report["unchanged"] += len(stale) - no_ad
+        if no_ad:
+            report["no_ad"] = report.get("no_ad", 0) + no_ad
+            report["never"] = report.get("never", 0) + no_ad
+            report["again"] = max(0, report.get("again", 0) - no_ad)
+        # the second looks tonight's ads made buyable (not a one more try: that is `pending`)
+        report["changed"] = report.get("changed", 0) + sum(
+            1 for it in fresh if it.get("earlier_read") and not sr.retry_due(it["earlier_read"]))
+        items = fresh
+        boiler = boilerplate(sent_ads, {it["opening_id"]: it.get("title") or "" for it in items})
+    # (the cap is asked about each chunk below, its ads counted, before any call is made)
+
+    def unread(chunk_: list, why_: str) -> list:
+        """(staff only) UNCLEAR rows for the openings of a chunk whose read was PAID FOR and
+        gave no usable verdict, each with the digest of the ad it was sent with and `tries`,
+        that ad's paid reads with nothing to show (one more than before when the ad is the
+        same): so the same ad is never bought night after night (review, 2026-12-14)."""
+        if not staff:
+            return []
+        rows_ = []
+        for it in chunk_:
+            sha = ad_digest(it.get("ad"))
+            er = it.get("earlier_read") or {}
+            before = er.get("tries") if isinstance(er.get("tries"), int) and er.get("ad_sha") == sha else 0
+            rows_.append({"opening_id": it["opening_id"], "verdict": "UNCLEAR", "quote": "",
+                          "why": f"paid for, no usable verdict ({why_}): read again only "
+                                 f"{'once more' if before + 1 < sr.STAFF_TRIES else 'for a changed ad'}",
+                          "ad_sha": sha, "tries": before + 1})
+        report["no_verdict"] = report.get("no_verdict", 0) + len(rows_)
+        return rows_
     out = []
     for i in range(0, len(items), CHUNK):
         if budget.stopped:
             break
         chunk = [dict(it, ad=(ads.get(it["opening_id"]) or "")[:AD_CAP] or None) for it in items[i:i + CHUNK]]
-        why = budget.room(_pair_cost(co, profile, held, chunk), calls=2)
+        why = budget.room(_pair_cost(co, profile, held, chunk, staff=staff), calls=2)
         if why:
             budget.stopped = why
             break
@@ -1016,19 +1214,20 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
                 elif budget.pages < budget.max_pages:
                     budget.pages += 1
                     it["page"] = posting_text(it["url"]) or None
-        why = budget.room(_pair_cost(co, profile, held, chunk), calls=2)
+        why = budget.room(_pair_cost(co, profile, held, chunk, staff=staff), calls=2)
         if why:
             budget.stopped = why
             break
         sent = {it["opening_id"]: opening_text(it) for it in chunk}
         user = reader_message(co, profile, held, chunk)
-        ans, status = call(budget, READER_SYSTEM, user, KIND_READ, answer_room(len(chunk)))
+        ans, status = call(budget, reader_sys, user, kind_read, answer_room(len(chunk)))
         rows = _rows(ans) if status == "ok" else None
         if rows is None:
             if status in ("ok", "unusable"):
                 report["unanswered"] += len(chunk)
                 _say(report, f"  {co.get('name') or cid}: the reader's answer was not usable; "
                              f"{len(chunk)} opening(s) left for the next run")
+                out += unread(chunk, "the reader's answer was not usable")
             if budget.stopped:
                 break
             continue
@@ -1043,8 +1242,8 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
         asked = {it["opening_id"] for it in refute}
         skeptic = []
         if refute:
-            ans2, status2 = call(budget, SKEPTIC_SYSTEM, skeptic_message(co, profile, held, refute, calls),
-                                 KIND_SKEPTIC, answer_room(len(refute)))
+            ans2, status2 = call(budget, skeptic_sys, skeptic_message(co, profile, held, refute, calls),
+                                 kind_skeptic, answer_room(len(refute)))
             skeptic = _rows(ans2) if status2 == "ok" else None
             if skeptic is None:
                 report["unanswered"] += len(chunk)
@@ -1052,6 +1251,7 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
                         else "the skeptic's answer was not usable")
                 _say(report, f"  {co.get('name') or cid}: {said}; "
                              f"{len(chunk)} opening(s) left for the next run")
+                out += unread(chunk, said)
                 if budget.stopped:
                     break
                 continue
@@ -1062,17 +1262,136 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
                 report["unanswered"] += len(chunk)
                 _say(report, f"  {co.get('name') or cid}: the skeptic answered none of the {len(refute)} "
                              f"call(s) it was handed; {len(chunk)} opening(s) left for the next run")
+                out += unread(chunk, "the skeptic answered none of its calls")
                 continue
         final = merge(rows, skeptic, asked)
         report["skeptic_changed"] += sum(
             1 for r in final if r.get("opening_id") in calls
             and str(r.get("verdict") or "").upper() != str(calls[r["opening_id"]].get("verdict") or "").strip().upper())
-        kept, counts = ground(final, sent, held, {it["opening_id"]: it.get("places") or [] for it in chunk})
+        kept, counts = ground(final, sent, held, {it["opening_id"]: it.get("places") or [] for it in chunk},
+                              boiler=boiler)
+        if staff:
+            ad_of = {it["opening_id"]: it.get("ad") for it in chunk}
+            kept = [dict(r, ad_sha=ad_digest(ad_of.get(r["opening_id"]))) for r in kept]
         report["grounding"].update(counts)
         report["skipped"] += len(chunk) - len(kept)
         out += kept
+        got = {r["opening_id"] for r in kept}
+        out += unread([it for it in chunk if it["opening_id"] not in got],
+                      "no row, or no usable verdict, from the reader or the skeptic")
         _say(report, f"  {co.get('name') or cid}: {len(kept)} of {len(chunk)} read "
                      f"({', '.join(f'{n} {v}' for v, n in sorted(collections.Counter(r['verdict'] for r in kept).items()))})")
+    return out
+
+
+def staff_order(items: list) -> list:
+    """[(company_id, [items])] for the roles that are not sellers': THE ROLE THAT HAS WAITED
+    LONGEST FIRST. Roles nobody has read come before second looks; then the company whose
+    role has waited longest, ties to the company with the most waiting, then by id; within
+    a company its oldest roles first. A capped night walks the backlog from its oldest end
+    (on 2026-12-11 that is Verkada's 207, waiting since 2026-08-18)."""
+    def age(it):
+        return (str(it.get("first_seen") or "9999-99-99"), it["opening_id"])
+    out = []
+    for group in ([it for it in items if not it.get("earlier_read")],
+                  [it for it in items if it.get("earlier_read")]):
+        by: dict = collections.defaultdict(list)
+        for it in group:
+            by[it["company_id"]].append(it)
+        part = [(cid, sorted(its, key=age)) for cid, its in by.items()]
+        part.sort(key=lambda kv: (age(kv[1][0])[0], -len(kv[1]), kv[0]))
+        out += part
+    return out
+
+
+def _staff_report(log: list) -> dict:
+    """What the read of the roles that are not sellers' did. THE COUNTS NAME WHAT HAPPENS
+    (review, 2026-12-14): `pending` is the roles waiting to be READ (never read, or due their
+    one more try, scope_review.retry_due); `again` the roles read before and still waiting,
+    offered again only for a changed ad, and `unchanged` those of them whose ad was checked
+    tonight and had not changed; `never` the roles read before that this job can never buy
+    again (scope_review.no_new_words: a Workday board, a page-read role's second look),
+    which are no second look at all, and with them `no_ad`, the second looks whose feed gave
+    no ad tonight (read_company: nothing to check, so neither unchanged nor offered again
+    tonight; read the night their feed gives a changed ad); `changed` the second looks whose
+    ad had changed tonight, so buyable (nothing_read counts them); `no_verdict` the paid
+    reads that gave no verdict."""
+    return {"log": log, "grounding": collections.Counter(), "with_ad": 0, "with_page": 0, "unanswered": 0,
+            "skipped": 0, "skeptic_changed": 0, "listing_skipped": 0, "unchanged": 0, "pending": 0,
+            "again": 0, "never": 0, "no_ad": 0, "changed": 0, "ids": set(), "usd": 0.0, "share": 0.0,
+            "stopped": "", "no_verdict": 0}
+
+
+def no_answer(r: dict) -> bool:
+    """Is a row a read PAID FOR THAT GAVE NO VERDICT (read_company's unread: UNCLEAR with
+    `tries`)? It is kept so the same ad is not bought again, and it is counted as "paid, no
+    answer", never as a read (review, 2026-12-14). A verdict replaces the record with none."""
+    t = (r or {}).get("tries")
+    return isinstance(t, int) and not isinstance(t, bool)
+
+
+def staff_phase(items: list, cos: dict, profiles: dict, held: set, budget: Budget, report: dict,
+                board_ops: dict, never: int = 0) -> list:
+    """THE ROLES THAT ARE NOT SELLERS' at a company profiled mixed (owner, 2026-12-11: "Read
+    each one and show the SLED ones (~$0.35 a night)"), read AFTER the sellers, out of what
+    they left: a budget of its own (STAFF_SHARE_NAME, budget.staff_usd, never past what is
+    left of the run's cap) on the run's clock, calls and posting pages, whose spend is the
+    run's. A stop at the share is the share's alone (the run itself is not stopped); a
+    stop at the run's own caps, or a request that failed, is the run's. The rows to apply;
+    what is not read waits for the next night. report["staff"] says what happened.
+
+    `never`: the roles run() left out because this job can never buy them again
+    (scope_review.staff_never_again), counted with any such role still handed here."""
+    st = report["staff"] = _staff_report(report["log"])
+    # WHAT THIS JOB CAN NEVER BUY AGAIN IS NO SECOND LOOK (scope_review.no_new_words): a role
+    # on a Workday board read before (this job never reads Workday, so no ad can have reached
+    # it since, as for a seller's second look), or a page-read role's second look (no feed
+    # gives it an ad to change). run() leaves them out (staff_pending given the companies);
+    # one still handed here is set aside the same way, and neither is counted as waiting
+    gone = [it for it in items if it.get("earlier_read")
+            and sr.no_new_words(it["earlier_read"], [it], cos.get(it["company_id"]))]
+    if gone:
+        skip = {it["opening_id"] for it in gone}
+        items = [it for it in items if it["opening_id"] not in skip]
+    st["never"] = never + len(gone)
+    st["pending"] = sum(1 for it in items if not it.get("earlier_read") or sr.retry_due(it["earlier_read"]))
+    st["again"] = len(items) - st["pending"]
+    if not items:
+        return []
+    if budget.stopped:
+        st["stopped"] = f"the run stopped before them ({budget.stopped})"
+        return []
+    left = max(0.0, budget.max_usd - budget.usd)
+    share = max(0.0, budget.staff_usd)
+    sub = Budget(max_calls=max(0, budget.max_calls - budget.calls), max_usd=min(share, left),
+                 max_pages=max(0, budget.max_pages - budget.pages), max_profiles=0,
+                 max_minutes=budget.max_minutes, staff_usd=0.0)
+    sub.started, sub.dry_run = budget.started, budget.dry_run
+    if share <= left:
+        sub.cap_name = STAFF_SHARE_NAME
+    st["share"] = sub.max_usd
+    listing = listings(board_ops, [cos[c] for c in {it["company_id"] for it in items} if c in cos])
+    out = []
+    try:
+        for cid, its in staff_order(items):
+            if sub.stopped:
+                break
+            out += read_company(cid, its, cos.get(cid) or {"id": cid, "name": cid}, profiles.get(cid),
+                                cid in held, sub, board_ops, cos, st, listing, staff=True)
+    finally:
+        budget.calls += sub.calls
+        budget.usd += sub.usd
+        budget.pages += sub.pages
+        st["usd"], st["stopped"] = sub.usd, sub.stopped
+        st["ids"] = {r["opening_id"] for r in out}
+        if sub.failed:
+            budget.failed = budget.failed or sub.failed
+            budget.stopped = budget.stopped or sub.failed
+        elif sub.stopped and STAFF_SHARE_NAME not in sub.stopped:
+            # the run's own caps (its dollars, calls or minutes) stopped it, not the share
+            budget.stopped = budget.stopped or sub.stopped
+    if sub.stopped:
+        _say(report, f"  not sellers': stopped: {sub.stopped}. The rest are read on the next run.")
     return out
 
 
@@ -1125,7 +1444,15 @@ def run(*, budget: Budget, dry_run: bool, by: str, require_key: bool = False) ->
     # (--max-profiles, PROFILE_SHARE of the run's dollars): no dollar more is spent.
     staff = staff_queue(notes, cos, profiles, {it["company_id"] for it in first})
     report["staff_waiting"] = sum(len(v) for _, v in staff)
-    if not first and not staff:
+    # THE ROLES THAT ARE NOT SELLERS' at a company profiled mixed (2026-12-11): read after the
+    # sellers, out of their own share (staff_phase)
+    # (what this job can never buy again is left out, and counted apart: review, 2026-12-14)
+    non_sellers = sr.staff_pending(board, scope, reviews, profiles, waiting, cos=cos)
+    report["staff"] = _staff_report(report["log"])
+    report["staff"]["pending"] = sum(1 for k in non_sellers if k not in reviews or sr.retry_due(reviews[k]))
+    report["staff"]["again"] = len(non_sellers) - report["staff"]["pending"]
+    report["staff"]["never"] = len(sr.staff_never_again(board, scope, reviews, profiles, waiting, cos))
+    if not first and not staff and not non_sellers:
         return _finish(report, [], dry_run, by)
     if staff:
         _say(report, f"{report['staff_waiting']} other opening(s) wait at {len(staff)} unprofiled "
@@ -1169,6 +1496,20 @@ def run(*, budget: Budget, dry_run: bool, by: str, require_key: bool = False) ->
             break
         verdicts += read_company(cid, its, cos.get(cid) or {"id": cid, "name": cid}, profiles.get(cid),
                                  cid in held, budget, ops, cos, report, listing)
+
+    # 3. THE ROLES THAT ARE NOT SELLERS', after the sellers and out of what they left. Chosen
+    # by the profiles ON FILE (the ones landed above are, unless this is a dry run, whose
+    # landing writes nothing and whose look would refuse a verdict at such a company)
+    on_file = sr.read_json(sr.PROFILES, {})
+    staff_ops = sr.staff_set(board, on_file)
+    staff_items = sr.brief(board, companies, scope, reviews, fetch=False, profiles=profiles, waiting=waiting,
+                           held=held, want=sr.staff_pending(board, scope, reviews, on_file, waiting,
+                                                            cos=cos))["openings"]
+    never = len(sr.staff_never_again(board, scope, reviews, on_file, waiting, cos))
+    if staff_items:
+        _say(report, f"{len(staff_items)} waiting role(s) that are not sellers', at compan(y/ies) that sell to "
+                     f"government and to businesses: read after the sellers, longest waiting first")
+    verdicts += staff_phase(staff_items, cos, profiles, held, budget, report, staff_ops, never=never)
     if budget.stopped:
         _say(report, f"stopped: {budget.stopped}. The rest are read on the next run.")
     if nothing_read(report, budget):
@@ -1184,7 +1525,8 @@ def _finish(report: dict, verdicts: list, dry_run: bool, by: str) -> dict:
         notes = sr.held_notes()
         board = sr.with_held(sr.read_json("board.json", {}), notes)
         ok, bad = sr.plan(verdicts, board, sr.read_json("scope_decisions.json", {}),
-                          sr.read_json(sr.REVIEWS, {}), bb.held_ids())
+                          sr.read_json(sr.REVIEWS, {}), bb.held_ids(),
+                          staff=sr.staff_set(board, sr.read_json(sr.PROFILES, {})))
         report["accepted"], report["refused"] = ok, bad
         # the door's look, then its write: the same two steps a person runs, and the
         # log shows the one that counted (the write's, or on a dry run the look's)
@@ -1216,14 +1558,23 @@ def nothing_read(report: dict, budget: Budget) -> str:
     call lands nothing and exits 0, and in a summary that reads like any quiet night a
     day's reading is lost with nobody told. A request that failed made its call (the
     alarm says that), and a night with nothing to read loses nothing."""
-    if not report.get("pending") or budget.calls or not budget.stopped:
+    # the roles that are not sellers' count too (2026-12-11): a run its cap stopped before
+    # their first call, with no seller to read, lost them a night as well. So do their
+    # second looks whose ad CHANGED tonight (read_company's `changed`): those were buyable,
+    # and a night lost; one whose ad had not changed, or whose feed gave none, lost
+    # nothing and needs no warning (review, 2026-12-14)
+    st = report.get("staff") or {}
+    changed = st.get("changed") or 0
+    waiting = (report.get("pending") or 0) + (st.get("pending") or 0) + changed
+    if not waiting or budget.calls or not budget.stopped:
         return ""
+    also = f" ({changed} of them read before, their ad changed since)" if changed else ""
     if budget.day_note:
         return (f"NOTHING WAS READ: ${budget.day_spent:.2f} of today's ${budget.day_cap:.2f} cap was spent by "
                 f"an earlier run today, and the ${budget.max_usd:.2f} left could not pay for this run's first "
-                f"call. The {report['pending']} opening(s) waiting are read on the next run")
+                f"call. The {waiting} opening(s) waiting{also} are read on the next run")
     return (f"NOTHING WAS READ: this run's ${budget.max_usd:.2f} cap could not pay for its first call. The "
-            f"{report['pending']} opening(s) waiting are read on the next run")
+            f"{waiting} opening(s) waiting{also} are read on the next run")
 
 
 def summary(report: dict, budget: Budget, today: str) -> str:
@@ -1234,7 +1585,12 @@ def summary(report: dict, budget: Budget, today: str) -> str:
         return head + f"\n\nNOT RUN: {report['refused_to_start']}. Nothing asked, nothing fetched, nothing changed.\n"
     if report["no_key"]:
         return head + "\n\nNo ANTHROPIC_API_KEY: nothing asked, nothing fetched, nothing changed.\n"
-    ok = report["accepted"]
+    st = report.get("staff") or _staff_report([])
+    # A READ PAID FOR THAT GAVE NO VERDICT is "paid, no answer", never a read (no_answer)
+    staff_none = [r for r in report["accepted"] if r["opening_id"] in st["ids"] and no_answer(r)]
+    staff_ok = [r for r in report["accepted"] if r["opening_id"] in st["ids"] and not no_answer(r)]
+    ok = [r for r in report["accepted"] if r["opening_id"] not in st["ids"] and not no_answer(r)]
+    every = [r for r in report["accepted"] if not no_answer(r)]
     counts = collections.Counter(r["verdict"] for r in ok)
     loud = nothing_read(report, budget)
     lines = [head, ""] + ([f"**{loud}.**", ""] if loud else []) + [
@@ -1244,7 +1600,33 @@ def summary(report: dict, budget: Budget, today: str) -> str:
                                           if ok else "") + f"; {report['with_ad']} with their ad, "
              f"{report['with_page']} from their posting page.",
              f"- Spend: ${budget.usd:.2f} of a ${budget.max_usd:.2f} cap, {budget.calls} call(s) to {MODEL}"
-             + (f"; ${budget.usd / len(ok):.4f} an opening read." if ok else ".")]
+             + (f"; ${budget.usd / len(every):.4f} an opening read." if every else ".")]
+    if st["pending"] or st["again"] or st.get("never") or staff_ok or staff_none:
+        sc = collections.Counter(r["verdict"] for r in staff_ok)
+        no_ad = st.get("no_ad") or 0
+        cant = max(0, (st.get("never") or 0) - no_ad)
+        # THE COUNTS NAME WHAT HAPPENS (review, 2026-12-14): waiting to be read is what a read
+        # comes for; a role read before is offered again only for a changed ad, and one this
+        # job can never buy again is said apart, never counted as waiting or unchanged
+        lines.append(f"- Not sellers' (at companies that sell to government and to businesses, 2026-12-11): "
+                     f"{st['pending']} waiting to be read; read today {len(staff_ok)}"
+                     + (" (" + ", ".join(f"{n} {v}" for v, n in sorted(sc.items())) + ")" if staff_ok else "")
+                     + (f"; {len(staff_none)} paid, no answer (kept UNCLEAR with their ad's digest: read once "
+                        f"more, then only for a changed ad)" if staff_none else "")
+                     + f"; ${st['usd']:.2f} of their ${st['share']:.2f} share"
+                     + (f"; {st['again']} read before and still waiting, offered again only for a changed ad"
+                        + (f" ({st['unchanged']} of them checked tonight, unchanged, not read again)"
+                           if st["unchanged"] else "") if st["again"] else "")
+                     + (f"; {cant} read before on a Workday board or off a careers page, not read "
+                        f"again: no new words can reach them here" if cant else "")
+                     # under `never` too, but not for good: its feed may give an ad another night
+                     + (f"; {no_ad} read before whose feed gave no ad tonight, so nothing was checked "
+                        f"(read again when it gives a changed one)" if no_ad else "")
+                     + ".")
+        if st["stopped"]:
+            lines.append(f"- Not sellers' stopped: {st['stopped']}. The rest are read on the next run.")
+        for why, n in sorted(st["grounding"].items()):
+            lines.append(f"- Code grounding, not sellers': {n} {why}.")
     if budget.day_note:
         lines.append(f"- Per day: {budget.day_note}.")
     if budget.stopped:
@@ -1267,6 +1649,14 @@ def summary(report: dict, budget: Budget, today: str) -> str:
     off = [r for r in ok if r["verdict"] in OFF]
     lines += ["", f"### Taken off the board ({len(off)})"]
     lines += [f"- {r['company']}: {r['title']} - {r['verdict']}: {clean(r['why'], 140)}" for r in off] or ["- none"]
+    if staff_ok:
+        let = [r for r in staff_ok if r["verdict"] in KEEP and r.get("quote")]
+        lines += ["", f"### Not sellers' read in: shown from the next crawl ({len(let)})"]
+        lines += [f"- {r['company']}: {r['title']} - {r['verdict']}" for r in let] or ["- none"]
+        staff_off = [r for r in staff_ok if r["verdict"] in OFF]
+        lines += ["", f"### Not sellers' read B2B or federal: kept waiting, no ruling ({len(staff_off)})"]
+        lines += [f"- {r['company']}: {r['title']} - {r['verdict']}: {clean(r['why'], 140)}"
+                  for r in staff_off] or ["- none"]
     unclear = [r for r in ok if r["verdict"] == "UNCLEAR"]
     board_ops = {}
     if unclear:
@@ -1303,6 +1693,8 @@ def limits(budget: Budget, dry_run: bool) -> int:
         print(f"per day           : {budget.day_note}")
     print(f"company profiles  : {budget.max_profiles}, at most {PROFILE_SHARE:.0%} of the dollars "
           f"(--max-profiles / ROLE_REVIEW_MAX_PROFILES)")
+    print(f"not sellers' share: ${budget.staff_usd:.2f} of what the sellers leave of the run's dollars, for the "
+          f"roles that are not sellers' at companies profiled mixed (--staff-usd / ROLE_REVIEW_STAFF_USD)")
     print(f"per call          : {CHUNK} openings, ads cut at {AD_CAP} characters, pages at {PAGE_CAP}")
     print(f"dry run           : {'yes: reads and judges, writes nothing but the spend log' if dry_run else 'no'}")
     print("the key           : handed to the review step only, so llm.py --check in a step "
@@ -1320,6 +1712,9 @@ def main(argv: list | None = None) -> int:
     ap.add_argument("--max-pages", dest="max_pages", help=f"posting pages this run (default {MAX_PAGES})")
     ap.add_argument("--max-profiles", dest="max_profiles", help=f"profiles this run (default {MAX_PROFILES})")
     ap.add_argument("--max-minutes", dest="max_minutes", help=f"minutes this run asks for (default {MAX_MINUTES})")
+    ap.add_argument("--staff-usd", dest="staff_usd",
+                    help=f"dollars the roles that are not sellers' may take, of what the sellers leave "
+                         f"(default {STAFF_USD:.2f})")
     ap.add_argument("--per-day", dest="per_day", action="store_true",
                     help="the dollar cap is today's: what the review spent today comes off it "
                          "(env ROLE_REVIEW_PER_DAY=true)")
@@ -1333,7 +1728,7 @@ def main(argv: list | None = None) -> int:
     a = ap.parse_args(argv)
     dry = a.dry_run or os.environ.get("ROLE_REVIEW_DRY_RUN", "").strip().lower() in ("true", "1", "yes")
     budget = caps_from(a.max_usd, a.max_calls, a.max_pages, a.max_profiles, a.max_minutes,
-                       per_day=True if a.per_day else None)
+                       per_day=True if a.per_day else None, staff_usd=a.staff_usd)
     if a.limits:
         return limits(budget, dry)
     today = dt.date.today().isoformat()
@@ -1344,12 +1739,22 @@ def main(argv: list | None = None) -> int:
         with open(a.summary, "a") as fh:
             fh.write(text)
     if a.commit_message:
-        ok = report["accepted"]
-        off = sum(1 for r in ok if r["verdict"] in OFF)
+        # a read paid for that gave no verdict is "paid, no answer", never one of the "N read"
+        # (no_answer; review, 2026-12-14)
+        none_ = [r for r in report["accepted"] if no_answer(r)]
+        ok = [r for r in report["accepted"] if not no_answer(r)]
+        staff_ids = (report.get("staff") or {}).get("ids") or set()
+        # off the board: a seller's B2B or federal, a ruling; a role that is not a seller's
+        # read so is kept waiting with no ruling (review, 2026-12-14)
+        off = sum(1 for r in ok if r["verdict"] in OFF and r["opening_id"] not in staff_ids)
+        staff_ok = [r for r in ok if r["opening_id"] in staff_ids]
+        let = sum(1 for r in staff_ok if r["verdict"] in KEEP and r.get("quote"))
         pathlib.Path(a.commit_message).write_text(
             (f"Role review {today} (dry run): the spend log only, ${budget.usd:.2f}\n" if dry else
              f"Role review {today}: {len(ok)} read, {off} off (B2B/federal), "
-             f"{len(report['profiles'])} profile(s), ${budget.usd:.2f}\n"))
+             f"{len(report['profiles'])} profile(s), ${budget.usd:.2f}"
+             + (f"; {len(staff_ok)} of them not sellers', {let} let in" if staff_ok else "")
+             + (f"; {len(none_)} paid, no answer" if none_ else "") + "\n"))
     if a.alarm and budget.failed:
         pathlib.Path(a.alarm).write_text(f"role review: {budget.failed}\n")
     if a.github_output:

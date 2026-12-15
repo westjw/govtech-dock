@@ -2369,10 +2369,12 @@ rulings on those counts:
   the redraw from the notes they write), for the site to say "N roles wait to be read". There
   is no desk queue yet where a person can rule a waiting role in. Since 2026-12-08 the site
   promises a read only where one comes: `unlisted` ({why: n}, `build_board.no_read_why`)
-  counts the waiting roles no nightly read reaches (a non-seller at a mixed, business-first,
-  government-first-by-marker or "unknown" company; a seller placed outside the US; any role
-  at an unprofiled company whose every waiting role is), and those are "not listed", with
-  why (scope_note, scopeNote, waitingWhy, the card's "N not listed").
+  counts the waiting roles no nightly read reaches (a non-seller at a business-first,
+  government-first-by-marker or "unknown" company, or at a mixed one when it is placed
+  outside the US; a seller placed outside the US; any role at an unprofiled company whose
+  every waiting role is), and those are "not listed", with why (scope_note, scopeNote,
+  waitingWhy, the card's "N not listed"). A non-seller at a MIXED company in the US or
+  unplaced waits to be read since 2026-12-11 (the next note but one).
   `check_a_waiting_role_is_promised_only_the_read_it_gets`.
   On the 2026-11-30 board the hold took 70 roles off the
   671 on the default (67 unclear and 3 mixed reads with no words behind them, at the 25
@@ -2428,11 +2430,11 @@ rulings on those counts:
      Development, USSOCOM"). The other combatant commands (CENTCOM, EUCOM...) are not listed:
      his call.
   5. Every waiting role is noted (`held_note` carries its own `quota_carrying`, `family` and
-     `seniority`), but THE DAILY REVIEW STILL READS SELLERS ONLY: `scope_review.review_set`
-     (the old `board_default`, kept as an alias: it is no longer the board's default) is
-     quota-carrying and not placed outside the US, so a non-seller's note never reaches
-     `pending`, `brief`, `plan`, `unclear` or a second look. Its $2 a night and its prompts
-     are built for a seller's ad; reading every family is a separate spend decision, his.
+     `seniority`). `scope_review.review_set` (the old `board_default`, kept as an alias: it
+     is no longer the board's default) is still SELLERS ONLY, quota-carrying and not placed
+     outside the US, so a non-seller's note never reaches its `pending`, `brief`, `unclear`
+     or a second look. Since 2026-12-11 the nightly review reads the non-sellers at MIXED
+     companies apart, out of a share of their own (the next note).
   6. FIRST SEEN (reversed 2026-12-08, review findings 3 and 7). A posting on the board is
      dated the night it first shows there, by the last board and the snapshots only
      (`carry_first_seen`, crawl and redraw alike), so a role let in from waiting reaches the
@@ -2597,6 +2599,95 @@ rulings on those counts:
   - The share cards' words are recorded in `assets/og/rendered.json` and held to
     `make_og_cards.CARDS` and the middleware's Jobs title, `check_share_cards`.
   `check_the_jobs_tab_and_the_front_page_open_on_the_same_set` draws both in the harness.
+- **Non-sellers at mixed companies are read too (owner, 2026-12-11).** Asked about the
+  non-sales roles at companies that sell to government and businesses ("Motorola shows 18
+  of 213 US roles, Verkada 22 of 229, Flock 0"), he answered "Read each one and show the
+  SLED ones (~$0.35 a night)". On the notes when it was built that is 3,535 US or unplaced openings
+  at 258 companies (Verkada 207, Motorola Solutions 184, Xylem 129, Samsara 124...), 804 of
+  them on Workday boards. `review_roles.staff_phase` reads them AFTER the sellers:
+  - WHICH: `scope_review.staff_set` / `staff_pending` - quota_carrying false (a row that
+    does not say is in neither set), not placed outside the US, waiting, at a company whose
+    profile says `mixed` (`roles.STAFF_READ_BUYERS`) and that is not a listed giant (a
+    giant keeps sellers only). NOT business-first (its own profile says its buyers are
+    overwhelmingly private; a public-sector seat there has a title that places it, which
+    shows unread) and not government-first (its staff show already, `roles.hold_for`; a
+    marker title there still waits, promised no read). His word named companies that sell
+    to both; widening it is his call.
+  - WHAT LETS ONE IN: `scope_review.STAFF_RULES`, the seller's verdicts asked of THE JOB'S
+    OWN WORK (whom it builds for, supports, implements, serves), never the company's: SLED
+    when the role's own words tie it to state or local government or education buyers or
+    users, or to the company's public-sector line named as such; MIXED when they name public
+    and private ones; B2B or FEDERAL when they name only those; UNCLEAR for a corporate role
+    naming no buyer. The same reader-and-skeptic pair (`STAFF_READER_SYSTEM`,
+    `STAFF_SKEPTIC_SYSTEM`, kinds `role-review-staff` and `role-review-staff-skeptic`), the
+    same `ground` allow-lists and the same doors: a mixed company is held, so SLED or MIXED
+    needs a quote naming a public buyer and lands as a read-in (`read_in_ids`; the redraw
+    moves the note to `let_in` and the next crawl shows the role). B2B or FEDERAL with one
+    is NOT a ruling (review, 2026-12-14: the owner's 2026-10-27 ruling out is a seller's):
+    `scope_review.apply` keeps it in `scope_reviews.json` with its quote and `ad_sha`, writes
+    nothing to `scope_decisions.json`, and the role keeps waiting; `staff_second_look` offers
+    it again as an UNCLEAR read is (a fortnight on), bought only for a changed ad. Everything
+    else waits. ONE MORE CODE CHECK (`review_roles.boilerplate`): a
+    quote that at least two, and at least half, of the company's OTHER ads read that night
+    carry word for word is the company describing itself (its "About us" paragraph) and
+    grounds nothing unless the role's own title carries it. Sellers do not get it (yet).
+  - SPEND: `STAFF_USD` $0.35 (`--staff-usd`, `ROLE_REVIEW_STAFF_USD`), out of what the
+    sellers LEFT of the run's cap, on a sub-budget with the run's clock, calls and pages:
+    it never takes a dollar the same run's sellers could use and never lifts a run past its
+    dollar box. On a refresh's run it is a day's: what those kinds spent today comes off it,
+    and they count toward the day's cap (`REVIEW_KINDS`), so on a day with two refreshes a
+    second run's sellers may have up to $0.35 less. A ceiling against each call's worst
+    case, so a night spends under it; at the 12-08 rate (about $0.007 an opening, reader
+    and skeptic) that is some 40 to 50 openings a night, so the backlog alone is months.
+  - ORDER: `staff_order`, roles never read first, then second looks; the company whose role
+    has waited longest first (Verkada's, since 2026-08-18), ties to the most waiting; within
+    a company the oldest first.
+  - READ ONCE: every read keeps `ad_sha` (`review_roles.ad_digest`, of the ad as sent,
+    normalised) in `scope_reviews.json`; a second look (`second_look`: UNCLEAR a fortnight
+    old) reaches the model only when the feed now gives an ad whose digest differs
+    (`ad_changed`): never the same ad, never one the feed did not give that night, never a
+    Workday role (CI reads no Workday ad); a read with no digest on file is read once more.
+    Which ads changed only tonight's feed can say, so a company whose waiting roles include
+    second looks has its feed asked BEFORE the cap (free; not once the run may not ask, e.g.
+    past its minutes), and a company whose second looks have nothing new never stops the
+    share. A second look whose ad CHANGED is buyable (`changed`): a run its cap stops before
+    its first call counts it in NOTHING WAS READ; one with the same ad, or none, lost
+    nothing and is not counted (review, 2026-12-14).
+    A READ PAID FOR WITH NO VERDICT IS KEPT TOO (review, 2026-12-14): an opening sent to the
+    model whose answer gave it no usable verdict (left out, an answer that is no list, a
+    skeptic silent on it) is written UNCLEAR with its ad's `ad_sha` and `tries`
+    (`review_roles.read_company`'s `unread`); `scope_review.retry_due` reads it once more
+    the next night, and after `STAFF_TRIES` (2) paid reads of that ad only for a changed ad.
+    WHAT CI CAN NEVER BUY AGAIN WAITS FOR NOTHING (review, 2026-12-14): a role read before on
+    a Workday board (a one more try too: `staff_phase` never reads Workday again) and a
+    page-read role's second look (no feed gives it an ad to change) are
+    `scope_review.no_new_words`; `staff_pending`, given the companies, leaves them out and
+    `staff_never_again` counts them (`never`), so they are not "due" for ever.
+  - THE SITE: `build_board.no_read_why` gives such a role None (it waits to be read) and
+    "abroad" when it is placed outside the US; business-first stays "b2b". The board's
+    `unlisted` changes on the next crawl or redraw.
+  - The summary has its own lines and lists those read in and those read B2B or federal
+    (kept waiting, no ruling), never the unclear (most corporate roles); the commit
+    message's "N off (B2B/federal)" counts sellers only and adds "; N of them not sellers',
+    K let in". THE COUNTS NAME WHAT HAPPENS (review, 2026-12-14): "waiting to be read" is
+    the roles never read or due their one more try; "read before and still waiting, offered
+    again only for a changed ad" the second looks, with how many were checked that night
+    and unchanged; the roles CI can never buy again are said apart; and a read paid for that
+    gave no verdict is "paid, no answer" (`review_roles.no_answer`), never one of the "N
+    read" (summary, commit message, `scope_review.apply`'s line and journal reason). A
+    second look whose FEED GAVE NO AD that night had nothing checked (`ad_changed` buys
+    nothing without an ad): `read_company` counts it under `never` (`no_ad`, "whose feed
+    gave no ad tonight, so nothing was checked"), never as checked and unchanged nor as
+    offered again; it stays offered and is read the night its feed gives a changed ad
+    (review, 2026-12-14).
+  `check_the_ci_role_review_reads_a_mixed_companys_other_roles_and_lets_the_sled_ones_in`,
+  `check_the_ci_role_review_reads_other_roles_out_of_their_own_share_after_the_sellers`,
+  `check_the_ci_role_review_reads_an_other_roles_ad_once_unless_it_changes`,
+  `check_a_paid_read_of_an_other_role_with_no_verdict_is_not_bought_again_for_the_same_ad`,
+  `check_the_staff_read_counts_only_what_it_can_buy_and_a_paid_read_with_no_answer_apart`,
+  `check_a_government_first_companys_other_roles_are_untouched_by_the_staff_read`, and the
+  third round of `check_a_waiting_role_is_promised_only_the_read_it_gets` (24 of 24
+  mutations caught).
 - **A capture answers to the scope rulings too.** `merge_manual()` never
   asked `out_of_scope()`, so two hand-captured B2B roles (SAP Concur, Nearmap)
   stayed listed after their ruling. Both builds pass `scope` now;
