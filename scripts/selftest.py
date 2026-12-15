@@ -99180,9 +99180,13 @@ def check_every_category_keeps_its_industry_key() -> int:
     renamed or moved category keeps its key under its new names, a new one is
     given one. This fails while a schema category has no key, a key names a
     category the schema lacks, two share one, category_key() does not read
-    the table, or a key shipped to HQ is gone for any reason but its category
-    being split, removed or merged (schema.json `renamed` sends its old name
-    to its sector, or to a category HQ already joins on).
+    the table, or a key shipped to HQ is gone for any reason but a regroup
+    dropping it with its category, split, removed or merged: schema.json
+    `renamed` sends its old name to its sector, or to a category HQ already
+    joins on, or - a key HQ joins no supplier on - to any live category, and
+    supplier_categories.DROPPED_KEYS (rename_group writes every key it drops)
+    names it. A rename keeps its key whatever HQ joins on it: a category
+    renamed and given a new key loses the old one, empty or not.
 
     A KEY HQ JOINS SUPPLIERS ON, MERGED AWAY, IS A NOTE, NOT A FAIL (review,
     2026-12-15, round 3): a category merged into one that keeps its own key
@@ -99205,8 +99209,17 @@ def check_every_category_keeps_its_industry_key() -> int:
     category it went to carries a key HQ has never seen, and this read it as
     a rename that lost its key: the nightly went red until the owner
     re-exported. An industry HQ joins no supplier on, which `renamed` sends
-    to a live category, is not reported lost
-    (_empty_remove_into_an_add_loses_nothing runs that regroup).
+    to a live category, is not reported lost where
+    supplier_categories.DROPPED_KEYS names its key.
+
+    AN EMPTY CATEGORY RENAMED AND GIVEN A NEW KEY IS (review, 2026-12-15,
+    round 6). Until the export is rebuilt it reads exactly as that remove -
+    `renamed` sends one old name to a category with a key HQ never had - and
+    round 5 let it through. rename_group tells the two apart by the move (a
+    rename moves its key, a remove drops it) and writes each key it drops to
+    DROPPED_KEYS; a key not written there is a rename that lost its key,
+    however few suppliers HQ joins on it (_empty_remove_into_an_add_loses_nothing
+    runs both regroups).
     """
     import group_names as G
     import supplier_categories as SC
@@ -99222,6 +99235,15 @@ def check_every_category_keeps_its_industry_key() -> int:
         errors += fail("check_every_category_keeps_its_industry_key's docstring says a category the run "
                        "added that carries the lighter key FAILS here; that carry is refused by "
                        "rename_group._carry_unheld, and a key `renamed` never sent there is the FAIL")
+    # ...and that an empty industry's key is held where a rename lost it
+    # (review, 2026-12-15, round 6): the first paragraph said a key gone
+    # through a remove or merge is never lost, and round 5 had stopped
+    # holding an empty one at all
+    if "supplier_categories.DROPPED_KEYS" not in said or "A rename keeps its key whatever HQ joins on it" \
+            not in said or "AN EMPTY CATEGORY RENAMED AND GIVEN A NEW KEY IS" not in said:
+        errors += fail("check_every_category_keeps_its_industry_key's docstring does not say a rename keeps "
+                       "its key however few suppliers HQ joins on it, and only a key "
+                       "supplier_categories.DROPPED_KEYS names was dropped")
     schema = json.loads((ROOT / "data" / "schema.json").read_text())
     pairs = {(x["name"], c) for x in schema["sectors"] for c in x["categories"]}
     keys = SC.CATEGORY_KEYS
@@ -99276,10 +99298,7 @@ def check_every_category_keeps_its_industry_key() -> int:
         keys.clear()
         keys.update(keep[4])
         shutil.rmtree(tmpd, ignore_errors=True)
-    out = DATA / "supplier_categories.json"
-    if out.exists():
-        errors += _say_industries_hq_loses(json.loads(out.read_text()), keys, SC.SECTOR_KEYS,
-                                           G.renamed_of(schema))
+    errors += _say_live_industries_hq_loses(DATA, schema, SC)
     # a removed or merged category whose old name goes to a category HQ
     # already joins on is not a key lost (Elections & Voting into Elections);
     # one HQ joins suppliers on whose old name goes to a category with a key
@@ -99291,15 +99310,26 @@ def check_every_category_keeps_its_industry_key() -> int:
                             {"slug": "probe/gone", "name": "Gone", "sector": "probe"}]}
     pk = {("Probe", "Kept"): "probe/kept", ("Probe", "Fresh"): "probe/fresh"}
     filed = {**probe, "assignments": [{"supplier_id": "s1", "industry": "probe/gone"}]}
-    for m, doc, want in (({"Probe / Gone": "Probe / Kept"}, filed, 0), ({"Probe / Gone": "Probe"}, filed, 0),
-                         ({"Probe / Gone": "Probe / Fresh"}, filed, 1), ({}, filed, 1),
-                         ({"Probe / Gone": "Probe / Kept"}, probe, 0), ({"Probe / Gone": "Probe"}, probe, 0),
-                         ({"Probe / Gone": "Probe / Fresh"}, probe, 0), ({}, probe, 1),
-                         ({"Probe / Gone": "Probe / Nowhere"}, probe, 1)):
-        if len(_industries_hq_loses(doc, pk, {"Probe": "probe"}, m)) != want:
+    # AN EMPTY ONE RENAMED AND GIVEN A NEW KEY IS LOST (review, 2026-12-15,
+    # round 6): sent to Probe / Fresh, a key HQ never had, with its key not in
+    # DROPPED_KEYS, it is a rename that lost its key - the same shape as a
+    # remove into a category the run adds, which DROPPED_KEYS names
+    gone = {"probe/gone": "2026-12-15"}
+    for m, doc, dropped, want in (
+            ({"Probe / Gone": "Probe / Kept"}, filed, {}, 0), ({"Probe / Gone": "Probe"}, filed, {}, 0),
+            ({"Probe / Gone": "Probe / Fresh"}, filed, {}, 1), ({"Probe / Gone": "Probe / Fresh"}, filed, gone, 1),
+            ({}, filed, {}, 1),
+            ({"Probe / Gone": "Probe / Kept"}, probe, {}, 0), ({"Probe / Gone": "Probe"}, probe, {}, 0),
+            ({"Probe / Gone": "Probe / Fresh"}, probe, gone, 0), ({"Probe / Gone": "Probe / Fresh"}, probe, {}, 1),
+            ({}, probe, {}, 1), ({}, probe, gone, 1),
+            ({"Probe / Gone": "Probe / Nowhere"}, probe, {}, 1), ({"Probe / Gone": "Probe / Nowhere"}, probe, gone, 1)):
+        if len(_industries_hq_loses(doc, pk, {"Probe": "probe"}, m, None, dropped)) != want:
             errors += fail(f"an industry SLED HQ joins {'a supplier' if doc is filed else 'no supplier'} on, its "
-                           f"category gone and its old name sent to {m.get('Probe / Gone', 'nowhere')}, is "
-                           f"{'not ' if want else ''}reported lost")
+                           f"category gone, its old name sent to {m.get('Probe / Gone', 'nowhere')} and its key "
+                           f"{'in' if dropped else 'not in'} DROPPED_KEYS, is {'not ' if want else ''}reported lost")
+    # ...and the nightly reads the table: an export, a schema and a keys
+    # module as the committed ones are, through the call the check makes
+    errors += _live_reads_dropped_keys(probe, pk)
     # ...and the regroup itself, run through rename_group.plan_schema on a
     # copy of the schema: a category the run adds, an empty one removed into
     # it (General Gov / Elections & Voting into an added Voting Systems)
@@ -99395,15 +99425,27 @@ def _empty_remove_into_an_add_loses_nothing(schema: dict, keys: dict, sector_key
     removing the empty Elections & Voting into it turned the check red until
     the export was rebuilt. On a copy of the schema with sample categories,
     whatever the live names are, run through rename_group.plan_schema and
-    read against an export of the keys before the run:
+    read against an export of the keys before the run, with the keys each
+    run dropped (its `keys_dropped`, which plan_code writes to
+    supplier_categories.DROPPED_KEYS):
       - an empty category removed into a category the run adds: its key is
         dropped (a remove carries only a key HQ joins suppliers on) and the
         added one gets a fresh key - nothing is lost;
       - that, and one HQ joins 3 suppliers on removed in after: the added
         one carries its key - nothing is lost;
+      - an empty category removed into a category an earlier run added,
+        not yet exported: nothing is lost;
       - one HQ joins 3 suppliers on removed into it, the added one given a
-        fresh key by hand: that key is lost."""
+        fresh key by hand: that key is lost;
+      - THE EMPTY ONE RENAMED (review, 2026-12-15, round 6): the rename
+        keeps its key and drops none; given a new key by hand after, as
+        General Gov / Elections & Voting renamed Voting Records with
+        general-gov/voting-records, its key is lost, though HQ joins no
+        supplier on it - round 5 let that through, as the remove's shape;
+      - plan_code writes the key a remove dropped to DROPPED_KEYS, and none
+        for a rename."""
     import copy
+    import group_names as G
     import rename_group as RG
     errors = 0
     sch = copy.deepcopy(schema)
@@ -99417,40 +99459,112 @@ def _empty_remove_into_an_add_loses_nothing(schema: dict, keys: dict, sector_key
     add = {"op": "add", "sector": s, "categories": [made[1]]}
     voting = {"op": "remove", "from": f"{s} / Sample Voting", "to": to}
     ballots = {"op": "remove", "from": f"{s} / Sample Ballots", "to": to}
+    records = (s, "Sample Records")
+    plain = {"op": "rename", "from": f"{s} / Sample Voting", "to": G.join(*records)}
     weight = {"sample-probe/ballots": 3}
     export = {"industries": [{"slug": k, "name": c, "sector": sector_keys[n]} for (n, c), k in ck.items()],
               "assignments": [{"supplier_id": f"s{i}", "industry": "sample-probe/ballots"} for i in range(3)]}
-    for label, moves, by_hand, want in (
-            ("an empty category removed into a category the run adds", [add, voting], False, []),
-            ("that, and one HQ joins 3 suppliers on removed into it after", [add, voting, ballots], False, []),
+    shipped = {x["slug"] for x in export["industries"]}
+    for label, runs, hand, want in (
+            ("an empty category removed into a category the run adds", [[add, voting]], None, []),
+            ("that, and one HQ joins 3 suppliers on removed into it after", [[add, voting, ballots]], None, []),
+            ("an empty category removed into a category an earlier run added", [[add], [voting]], None, []),
             ("one HQ joins 3 suppliers on removed into a category the run adds, given a fresh key by hand",
-             [add, ballots], True, ["sample-probe/ballots"])):
+             [[add, ballots]], made, ["sample-probe/ballots"]),
+            ("an empty category renamed, given a new key by hand", [[plain]], records, ["sample-probe/voting"])):
+        sch_now, sk_now, ck_now, dropped = sch, dict(sector_keys), dict(ck), set()
         try:
-            plan = RG.plan_schema(sch, moves, dict(sector_keys), dict(ck), weight)
+            for moves in runs:
+                plan = RG.plan_schema(sch_now, moves, sk_now, ck_now, weight)
+                sch_now, sk_now, ck_now = plan["schema"], plan["sector_keys"], plan["category_keys"]
+                dropped |= set(plan["keys_dropped"])
         except RG.Refused as e:
             errors += fail(f"rename_group.py refused {label}: {e}")
             continue
-        ks = dict(plan["category_keys"])
-        if by_hand:
-            ks[made] = "sample-probe/fresh-by-hand"
-        elif not moves[2:] and ks.get(made) in {x["slug"] for x in export["industries"]}:
+        ks = dict(ck_now)
+        if hand == records and (ks.get(records), dropped) != ("sample-probe/voting", set()):
+            errors += fail(f"{label}: rename_group.py gave the renamed category {ks.get(records)!r} and "
+                           f"dropped {sorted(dropped)}; a rename keeps its key and drops none")
+        if voting in sum(runs, []) and "sample-probe/voting" not in dropped:
+            errors += fail(f"{label}: rename_group.plan_schema does not say it dropped sample-probe/voting "
+                           f"(keys_dropped {sorted(dropped)})")
+        if hand:
+            ks[hand] = "sample-probe/new-by-hand"
+        elif ballots not in sum(runs, []) and ks.get(made) in shipped:
             errors += fail(f"{label}: {to} carries {ks.get(made)!r}, a key HQ was shipped, so this does not "
                            f"probe a key HQ never had")
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
-            n = _say_industries_hq_loses(export, ks, plan["sector_keys"], plan["renamed"])
+            n = _say_industries_hq_loses(export, ks, plan["sector_keys"], plan["renamed"], dropped)
         got = [k for k in sample.values() if f"industry {k!r}" in buf.getvalue()]
         if (n, got) != (len(want), want):
             errors += fail(f"{label}: reported lost {got} ({n} FAIL(s)), not {want}: {buf.getvalue()!r}")
+    # ...and plan_code writes what plan_schema dropped to DROPPED_KEYS, where
+    # the committed check reads it: the remove's key, and none for a rename
+    root = pathlib.Path(tempfile.mkdtemp(prefix="gtd-dropped-keys-"))
+    try:
+        (root / "scripts").mkdir()
+        shutil.copy(ROOT / "scripts" / "supplier_categories.py", root / "scripts" / "supplier_categories.py")
+        before = (root / "scripts" / "supplier_categories.py").read_text()
+        for label, moves, want in (("an empty category removed into a category the run adds", [add, voting],
+                                    {"sample-probe/voting"}),
+                                   ("an empty category renamed", [plain], set())):
+            plan = RG.plan_schema(sch, moves, dict(sector_keys), dict(ck), weight)
+            after = (RG.plan_code(root, plan)["files"].get("scripts/supplier_categories.py") or (None, before))[1]
+            got = set(RG._dict_literal(after, "DROPPED_KEYS")) - set(RG._dict_literal(before, "DROPPED_KEYS"))
+            if got != want:
+                errors += fail(f"{label}: rename_group.py writes {sorted(got)} to supplier_categories."
+                               f"DROPPED_KEYS, not {sorted(want)}")
+    except RG.Refused as e:
+        errors += fail(f"rename_group.py refused to write the keys a regroup dropped: {e}")
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
     return errors
 
 
-def _say_industries_hq_loses(doc: dict, keys: dict, sector_keys: dict, renamed: dict) -> int:
+def _say_live_industries_hq_loses(data: pathlib.Path, schema: dict, sc) -> int:
+    """_say_industries_hq_loses on the committed state: the export in `data`,
+    schema.json `renamed`, and supplier_categories' key tables `sc` - the
+    keys a regroup dropped (DROPPED_KEYS) among them."""
+    import group_names as G
+    out = data / "supplier_categories.json"
+    if not out.exists():
+        return 0
+    return _say_industries_hq_loses(json.loads(out.read_text()), sc.CATEGORY_KEYS, sc.SECTOR_KEYS,
+                                    G.renamed_of(schema), sc.DROPPED_KEYS)
+
+
+def _live_reads_dropped_keys(export: dict, keys: dict) -> int:
+    """The committed state is read with supplier_categories.DROPPED_KEYS
+    (review, 2026-12-15, round 6): an industry HQ joins no supplier on, sent
+    by `renamed` to a category with a key HQ never had, is not lost where the
+    table names its key, and is where it does not."""
+    errors = 0
+    tmpd = pathlib.Path(tempfile.mkdtemp(prefix="gtd-dropped-live-"))
+    try:
+        (tmpd / "supplier_categories.json").write_text(json.dumps(export))
+        schema = {"sectors": [], "renamed": {"Probe / Gone": "Probe / Fresh"}}
+        for dropped, want in (({"probe/gone": "2026-12-15"}, 0), ({}, 1)):
+            sc = types.SimpleNamespace(CATEGORY_KEYS=dict(keys), SECTOR_KEYS={"Probe": "probe"},
+                                       DROPPED_KEYS=dropped)
+            with contextlib.redirect_stdout(io.StringIO()):
+                n = _say_live_industries_hq_loses(tmpd, schema, sc)
+            if n != want:
+                errors += fail(f"the committed export, an empty industry sent to a category with a key HQ never "
+                               f"had and its key {'in' if dropped else 'not in'} supplier_categories.DROPPED_KEYS, "
+                               f"is read as {n} key(s) lost, not {want}")
+    finally:
+        shutil.rmtree(tmpd, ignore_errors=True)
+    return errors
+
+
+def _say_industries_hq_loses(doc: dict, keys: dict, sector_keys: dict, renamed: dict,
+                             dropped=()) -> int:
     """_industries_hq_loses, said: each key lost a FAIL (counted), each
     industry whose suppliers need re-filing a note."""
     refile: list = []
     errors = 0
-    for line in _industries_hq_loses(doc, keys, sector_keys, renamed, refile):
+    for line in _industries_hq_loses(doc, keys, sector_keys, renamed, refile, dropped):
         errors += fail(line)
     for line in refile:
         note(line)
@@ -99504,18 +99618,23 @@ def _hq_filed_keys_lost(doc: dict, keys: dict, sector_keys: dict, renamed: dict,
 
 
 def _industries_hq_loses(doc: dict, keys: dict, sector_keys: dict, renamed: dict,
-                         refile: list | None = None) -> list[str]:
+                         refile: list | None = None, dropped=()) -> list[str]:
     """The industries in a SLED HQ export that no category carries any more
     for a reason other than its category being split, removed or merged:
     a split or removed one's old name opens its sector, and a removed or
     merged one's may open a category HQ already joins on. One HQ joins
     suppliers on, sent to a category with a key HQ has never seen, is a
     rename that lost its key. One HQ joins NO supplier on, sent to a live
-    category, is not (review, 2026-12-15, round 5): a remove carries only a
-    key HQ joins suppliers on (rename_group's carry rule), so an empty
-    category removed into one the run adds leaves that one a fresh key, and
-    the nightly went red until the export was rebuilt. Its old name is read
-    under any name its sector has had (_hq_now).
+    category, is not where a regroup DROPPED its key - in `dropped`,
+    supplier_categories.DROPPED_KEYS (review, 2026-12-15, round 5): a remove
+    carries only a key HQ joins suppliers on (rename_group's carry rule), so
+    an empty category removed into one the run adds leaves that one a fresh
+    key, and the nightly went red until the export was rebuilt. ITS KEY NOT
+    DROPPED, IT IS LOST, empty or not (round 6): an empty category renamed by
+    hand and given a new key reads exactly as that remove - `renamed` sends
+    one old name to a category with a key HQ never had - and a rename keeps
+    its key (rename_group's rule); round 5 let it through. Its old name is
+    read under any name its sector has had (_hq_now).
 
     AND ONE HQ JOINS SUPPLIERS ON (the export's `assignments`), sent to a
     category carrying another key, takes them to another industry (review,
@@ -99553,11 +99672,13 @@ def _industries_hq_loses(doc: dict, keys: dict, sector_keys: dict, renamed: dict
         to = G.split(now) if now is not None else None
         lost = f"SLED HQ joins on industry {slug!r} ({ind.get('name')}), and no category carries that key now"
         # sent to a live category carrying a key HQ never had: lost where HQ
-        # joins suppliers on it, not where it joins none (round 5: an empty
-        # category removed into one the run adds, its key dropped by the carry
-        # rule). Sent to no live category, it is lost either way.
+        # joins suppliers on it, not where it joins none and a regroup dropped
+        # its key (round 5: an empty category removed into one the run adds,
+        # its key dropped by the carry rule). Not dropped, its category was
+        # renamed and the rename lost its key (round 6). Sent to no live
+        # category, it is lost either way.
         if now is None or to[1] is not None and keys.get(to) not in shipped \
-                and (weight[slug] or to not in keys):
+                and (weight[slug] or to not in keys or slug not in dropped):
             out.append(lost)
             continue
         if to[1] is None or not weight[slug]:
