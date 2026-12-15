@@ -16404,6 +16404,26 @@ def check_a_digest_day_is_claimed_once() -> int:
             if sorted(map(str, res.values())) != ["False", "False", "False", "True"]:
                 errors += fail(f"four runs racing for one day were answered {res}: exactly one "
                                f"True and three False, never a second True and never unsure")
+            # THE RACE, MADE CERTAIN: a run whose look found no tag, and another
+            # run's tag landed before its push. Only the push can refuse it now
+            # (a --force push would take the day from the run that has it).
+            real_remote_tag, looks = sd.remote_tag, []
+
+            def stale_first_look(*a, **k):
+                looks.append(1)
+                return (True, "") if len(looks) == 1 else real_remote_tag(*a, **k)
+            sd.remote_tag = stale_first_look
+            try:
+                got = claim("c", "2026-12-15")
+            finally:
+                sd.remote_tag = real_remote_tag
+            kept = git("--git-dir", str(t / "origin.git"), "cat-file", "-p",
+                       "refs/tags/digests/2026-12-15")
+            if got[0] is not False or "morning run a" not in kept:
+                errors += fail(f"a run that looked before another's tag landed was answered "
+                               f"{got[0]}, and the day's tag on the remote "
+                               f"{'is still' if 'morning run a' in kept else 'is no longer'} "
+                               f"run a's: the push must refuse a tag that exists, never replace it")
             # a tag made by hand (lightweight) holds the day too
             git("push", "-q", "origin", "HEAD:refs/tags/digests/2026-12-18", cwd=run["a"])
             got = claim("b", "2026-12-18")
