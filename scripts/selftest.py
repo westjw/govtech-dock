@@ -15174,7 +15174,9 @@ def check_the_private_backup_keeps_n_nights() -> int:
     else that sits there. A run that could not read Cloudflare - a 403, a
     database that answers 500 every time - writes no night and prunes nothing,
     so a week of failures still leaves the last good copies. A second run on
-    the same day replaces that night whole.
+    the same day replaces that night whole, unless it lacks that copy's
+    records by the fall rule (D, _backup_a_rerun_keeps_the_fuller_copy): then
+    the earlier copy stays, nothing is written and it exits 4.
 
     A READ THAT WORKS CAN STILL FIND AN EMPTIED NAMESPACE (review, 2026-12-14:
     pruning was unconditional, so fourteen empty nights pushed out every good
@@ -15270,7 +15272,8 @@ def check_the_private_backup_keeps_n_nights() -> int:
                            f"success (exit {rc}): {out.strip()[-200:]!r}")
     finally:
         w.close()
-    return errors + _backup_survives_a_wipe() + _backup_judges_a_fall_by_key()
+    return errors + _backup_survives_a_wipe() + _backup_judges_a_fall_by_key() \
+        + _backup_a_rerun_keeps_the_fuller_copy()
 
 
 def _backup_survives_a_wipe() -> int:
@@ -15338,6 +15341,69 @@ def _backup_survives_a_wipe() -> int:
         rc, out = w.run(today=day)
         if rc != 0 or "WARNING" in out:
             errors += fail(f"the night after an accepted fall still fell (exit {rc}): "
+                           f"{out.strip()[-200:]!r}")
+    finally:
+        w.close()
+    return errors
+
+
+def _backup_a_rerun_keeps_the_fuller_copy() -> int:
+    """(D) A second run on the same day is held to the fall rule against the
+    copy it would replace (second review, 2026-12-14: an emptied re-run after
+    a wipe replaced it without a look, and it was the only night that held
+    the records). It keeps that copy whole, writes and prunes nothing, exits 4
+    and says so each time; the next night is a fall against it as usual. The
+    owner's --accept-fall replaces it."""
+    errors = 0
+    w = _backup_world()
+    bp = w.bp
+    try:
+        w.kv.update({f"sub:RERUN{i:02d}": (b'{"confirmed": true}', None, None) for i in range(12)})
+        first = {k for k in w.kv if k.startswith("sub:")}
+        day = dt.date(2026, 12, 1)
+        tonight = w.dest / day.isoformat()
+        rc, out = w.run(today=day)
+        held = {f: (tonight / f).read_text() for f in (bp.KV_FILE, bp.D1_FILE, bp.SUMMARY_FILE)}
+        for k in first:
+            del w.kv[k]
+        for attempt in (1, 2):
+            rc, out = w.run(today=day)
+            left = sorted(p.name for p in w.dest.iterdir())
+            same = {f: (tonight / f).read_text() for f in held} == held
+            if rc != 4 or "WARNING" not in out or "NOT replaced" not in out \
+                    or "KV sub 0 of its 14" not in out or not same:
+                errors += fail(f"(D) an emptied re-run on the same day (try {attempt}) replaced "
+                               f"the only night that held 14 subscriptions, or passed (exit {rc}, "
+                               f"copy unchanged: {same}): {out.strip()[-240:]!r}")
+            if left != sorted([bp.MARKER, day.isoformat()]):
+                errors += fail(f"(D) a re-run that wrote nothing left {left} behind")
+            if any(m in out for m in w.marks):
+                errors += fail("(D) the re-run's warning printed a record")
+        rc, out = w.run(today=day + dt.timedelta(days=1))
+        s = bp.summary_of(w.dest / "2026-12-02") or {}
+        if rc != 4 or s.get("pinned") != "2026-12-01" or _backup_subs(tonight) != first:
+            errors += fail(f"(D) the night after a refused re-run is not a fall against the copy "
+                           f"it kept (exit {rc}, pinned {s.get('pinned')}): {out.strip()[-200:]!r}")
+    finally:
+        w.close()
+    # the owner says the fall is real: the re-run replaces the copy, and is the measure
+    w = _backup_world()
+    bp = w.bp
+    try:
+        w.kv.update({f"sub:RERUN{i:02d}": (b'{"confirmed": true}', None, None) for i in range(12)})
+        day = dt.date(2026, 12, 1)
+        rc, out = w.run(today=day)
+        for k in [k for k in w.kv if k.startswith("sub:")]:
+            del w.kv[k]
+        rc, out = w.run("--accept-fall", today=day)
+        s = bp.summary_of(w.dest / day.isoformat()) or {}
+        if rc != 0 or "accepted" not in out or not s.get("accepted_fall") \
+                or _backup_subs(w.dest / day.isoformat()):
+            errors += fail(f"(D) --accept-fall did not replace tonight's earlier copy (exit {rc}): "
+                           f"{out.strip()[-200:]!r}")
+        rc, out = w.run(today=day + dt.timedelta(days=1))
+        if rc != 0 or "WARNING" in out:
+            errors += fail(f"(D) the night after an accepted re-run still fell (exit {rc}): "
                            f"{out.strip()[-200:]!r}")
     finally:
         w.close()

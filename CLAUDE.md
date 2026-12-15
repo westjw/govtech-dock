@@ -7955,6 +7955,13 @@ DEPLOY.md §3h.
   release tombstones expire by design and are not watched. A loss spread
   over many nights, each below the thresholds, is the accepted residual
   (DEPLOY.md §3h says so).
+- **A second run on the same day is measured against the copy it would
+  replace** (second review, 2026-12-14: an emptied re-run after a wipe
+  replaced tonight's folder unseen, and it could be the only night that held
+  the records). By the same rule; if it is a fall, that copy stays whole,
+  nothing is written or pruned, and it exits 4 with a WARNING each time;
+  the next night is then a fall against it as usual. `--accept-fall`
+  replaces it and marks it accepted.
 - **Counts only in the log.** It never prints a key (a `sub:` key IS the
   subscriber's credential), a value, a row, an exception's text (requests
   puts the URL in it, and a value's URL holds the key), or Cloudflare's own

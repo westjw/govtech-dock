@@ -289,7 +289,11 @@ sign-ups, say), say so once, by hand:
 python3 ~/govtech-dock-backup/scripts/backup_private.py --accept-fall
 ```
 That run's night becomes the one the next are measured against, and the
-night it was keeping is pruned like any other. What this does not catch: a
+night it was keeping is pruned like any other. A second run on the same day
+(by hand after the nightly one, say) is checked the same way against the copy
+it would replace: if it is missing that copy's records, the copy stays whole,
+nothing is written or pruned, and it exits 4 with a WARNING; `--accept-fall`
+replaces it. What this does not catch: a
 loss spread over many nights, each one below those thresholds, so after a few
 weeks of that no night in the 14 may hold the records, and only Time
 Machine, if it is on, reaches further back.

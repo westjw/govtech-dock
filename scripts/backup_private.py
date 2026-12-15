@@ -58,7 +58,9 @@ WHAT IT NEVER DOES.
     and a wipe in two steps pins the night before the first. When the fall
     is real (a purge, say), one run with --accept-fall makes that night the
     one the next are measured against. A slow loss, each night below the
-    thresholds, is not caught (DEPLOY.md §3h).
+    thresholds, is not caught (DEPLOY.md §3h). A second run on the same day
+    is held to the same rule against the copy it would replace: if it lacks
+    that copy's records, that copy stays and the run writes nothing.
   - Hold a token that can write. It reads ~/.config/sledjobs/cf_backup_token,
     an API token with Workers KV Storage: Read and D1: Read on this account
     only; the ids it needs are in ~/.config/sledjobs/cf_backup.json, which
@@ -66,7 +68,8 @@ WHAT IT NEVER DOES.
 
 Exit codes: 0 done; 1 refused (setup, token, destination); 2 could not read
 from Cloudflare; 3 could not write the copy; 4 written, but it lacks records an
-earlier night held (that night is kept).
+earlier night held (that night is kept), or not written, because an earlier run
+tonight holds records this one lacks (that copy is kept whole).
 """
 from __future__ import annotations
 
@@ -729,16 +732,44 @@ def backup(cfg: dict, token: str, root: pathlib.Path, keep: int, today: dt.date,
     # night that held the records out of the window, a night at a time, until
     # none is left. Judged by WHICH keys are gone, so new ones never hide a loss.
     now = watched_keys(records, tables)
+
+    def counts():
+        print(f"  KV: {len(records)} records ({counted(kept)})"
+              + (f"; {gone} deleted while it read" if gone else ""))
+        print(f"  KV left out (counters and caps, or a prefix this does not know): "
+              f"{counted(left)}")
+        print("  D1: " + ", ".join(f"{t} {'not made yet' if r is None else f'{len(r)} rows'}"
+                                   for t, r in tables.items()))
+
+    # A SECOND RUN TONIGHT REPLACES THE FIRST ONE'S FOLDER, so it is measured
+    # against that folder before anything else (review, 2026-12-14: an emptied
+    # re-run after a wipe overwrote it, and it may be the only night that held
+    # the records). If it would be a fall, the earlier copy stays whole and
+    # this run writes and prunes nothing; tomorrow's night is judged as usual.
+    again = (root / night).is_dir()
+    earlier = night_keys(root / night)
+    same_day = fallen(now, earlier) if earlier is not None else []
+    if same_day and not accept_fall:
+        print(f"{stamp} backup_private: {night} was written by an earlier run tonight and is "
+              f"NOT replaced")
+        counts()
+        print(f"  WARNING: this run lacks records that the earlier copy of {night} holds: "
+              f"{short_of(now, earlier, [k for k, _, _ in same_day])}.")
+        print(f"  That copy is kept and this run's is not written; nothing was pruned. If "
+              f"something was lost, restore from {night} (DEPLOY.md §3h). If the fall is real, "
+              f"run again with --accept-fall.")
+        return 4
     ref = reference(root, night)
     fall = fallen(now, ref[1]) if ref else []
     was_pinned = bool(ref and ref[2])
     released = was_pinned and not fall and held_again(now, ref[1])
     pinned = None if accept_fall or not ref or not (fall or (was_pinned and not released)) \
         else ref[0].name
+    accepted = accept_fall and bool(fall or was_pinned or same_day)
     summary["measured_against"] = ref[0].name if ref else None
     summary["fell"] = [] if accept_fall else [k for k, _, _ in fall]
     summary["pinned"] = pinned
-    if accept_fall and (fall or was_pinned):
+    if accepted:
         summary["accepted_fall"] = True
     try:
         where = write_night(root, night, {
@@ -751,18 +782,15 @@ def backup(cfg: dict, token: str, root: pathlib.Path, keep: int, today: dt.date,
               f"{e.strerror or type(e).__name__}. Nothing was pruned.", file=sys.stderr)
         return 3
     removed = prune(root, keep, night, pinned)
-    print(f"{stamp} backup_private: {night} written to {where}")
-    print(f"  KV: {len(records)} records ({counted(kept)})"
-          + (f"; {gone} deleted while it read" if gone else ""))
-    print(f"  KV left out (counters and caps, or a prefix this does not know): {counted(left)}")
-    print("  D1: " + ", ".join(f"{t} {'not made yet' if r is None else f'{len(r)} rows'}"
-                               for t, r in tables.items()))
+    print(f"{stamp} backup_private: {night} written to {where}"
+          + (" (it replaced an earlier copy of tonight)" if again else ""))
+    counts()
     print(f"  nights on this Mac: {len(nights(root))} (keeping {keep}"
           + (f", and {pinned}, the last night that held the records" if pinned else "") + ")"
           + (f"; removed {', '.join(sorted(removed))}" if removed else ""))
-    if accept_fall and (fall or was_pinned):
-        print(f"  the fall was accepted (--accept-fall): tonight is the night the next are "
-              f"measured against, and {ref[0].name} is kept no longer than --keep says.")
+    if accepted:
+        print("  the fall was accepted (--accept-fall): tonight is the night the next are "
+              "measured against, and no night is kept past --keep for it.")
     elif released:
         print(f"  tonight holds the records of {ref[0].name} again; it is kept no longer "
               f"than --keep says.")
