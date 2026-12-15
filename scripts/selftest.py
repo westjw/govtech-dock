@@ -33690,6 +33690,39 @@ def check_the_buyer_reads_fetch_nothing_with_no_share_and_always_say_it() -> int
     return errors
 
 
+def check_the_buyer_read_trial_refuses_an_ads_file_inside_the_repository() -> int:
+    """THE TRIAL'S ADS STAY OUT OF THE PUBLIC REPOSITORY (blind review, 2026-12-15): it said
+    to keep the ads file outside the repository and did not hold to it. A path inside it
+    (or a link into it) is refused, exit 2, saying why, before anything is read."""
+    import buyer_read_trial as trial
+    errors = 0
+    inside = ROOT / "data" / "selftest-trial-ads.json"
+    buf = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buf):
+            rc = trial.main([str(inside)])
+    except Exception as exc:                             # noqa: BLE001 - it read the file it should refuse
+        rc = f"{type(exc).__name__}"
+    said = buf.getvalue()
+    if rc != 2 or "inside the repository" not in said or inside.exists():
+        errors += fail(f"the trial exited {rc} on an ads file inside the repository and said {said!r}: refused, "
+                       f"exit 2, saying why")
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    try:
+        link = tmp / "ads.json"
+        try:
+            link.symlink_to(ROOT / "data" / "schema.json")
+        except OSError:
+            link = None
+        if link is not None and not trial.in_repo(link):
+            errors += fail("a link from outside into the repository is not refused by the trial")
+        if trial.in_repo(tmp / "elsewhere.json"):
+            errors += fail("the trial refuses an ads file outside the repository")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
 def check_the_role_review_workflow_follows_the_refresh_and_holds_the_key() -> int:
     """role-review.yml, read as the structure it is (_mini_yaml).
 
@@ -111594,6 +111627,7 @@ def main() -> int:
     errors += check_a_detail_only_ad_is_read_again_when_it_changes()
     errors += check_a_buyer_answer_cut_off_is_asked_again_in_halves_without_a_try()
     errors += check_the_buyer_reads_fetch_nothing_with_no_share_and_always_say_it()
+    errors += check_the_buyer_read_trial_refuses_an_ads_file_inside_the_repository()
     errors += check_the_sourced_web_shortlist_wins_over_the_roster_one()
     errors += check_a_competitor_source_quote_is_read_off_the_page_not_its_source()
     errors += check_a_web_shortlist_keeps_its_edges_at_intake()

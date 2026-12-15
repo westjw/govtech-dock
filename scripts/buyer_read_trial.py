@@ -14,15 +14,18 @@ disagree is what a person reads before trusting either.
 
 ADS.json is a JSON list, or JSON lines, of rows {opening_id, company, title, ad}, with an
 optional "extras": [groups] (the company's extras in another group; the disagreement is
-then judged on those alone, as the board files them). KEEP THAT FILE OUTSIDE THE
-REPOSITORY: this script never writes an ad anywhere, and the repository is public.
+then judged on those alone, as the board files them). THAT FILE MUST BE OUTSIDE THE
+REPOSITORY: the repository is public, so a path inside it is refused (exit 2) before it
+is read, and this script never writes an ad anywhere.
 
 THE SAME READ AS THE NIGHTLY PHASE: review_roles.buyer_system (the owner's rule word for
 word, every group in data/schema.json), buyer_message (each ad cut at BUYER_AD_CAP and
-fenced as untrusted), CHUNK openings a call per company, and ground_buyers (a quote of at
-least three words or fifteen characters, found as whole words in THAT opening's title and
-ad, holding that group's buyer words). The matcher is placements.buyers_named on the
-title and the ad, as the crawl reads them (buyers_in_ad).
+fenced as untrusted), and review_roles.ask_buyers (BUYER_CHUNK openings a call per
+company, an answer cut off at max_tokens asked again in halves, and ground_buyers: a
+quote of at least three words or fifteen characters, found as whole words in THAT
+opening's title and ad, holding that group's buyer words in the ad's own spelling). The
+matcher is placements.buyers_named on the title and the ad, as the crawl reads them
+(buyers_in_ad).
 
 SPEND: only through scripts/llm.py with the API key (the house rule: API credits only),
 logged as kind role-review-buyer-trial (so the nightly's day cap never counts it), each
@@ -39,6 +42,7 @@ import pathlib
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import llm                                      # noqa: E402
@@ -47,6 +51,12 @@ import review_roles as rr                       # noqa: E402
 
 KIND_TRIAL = "role-review-buyer-trial"
 MAX_USD = 1.00
+
+
+def in_repo(path) -> bool:
+    """Is `path`, every link followed, the repository or inside it?"""
+    p, root = pathlib.Path(path).resolve(), ROOT.resolve()
+    return p == root or root in p.parents
 
 
 def load_rows(path: pathlib.Path) -> list[dict]:
@@ -122,6 +132,10 @@ def main(argv: list | None = None) -> int:
     ap.add_argument("--max-calls", dest="max_calls", type=int, default=100, help="calls the trial may make")
     ap.add_argument("--dry", action="store_true", help="say what would be asked and its worst case; ask nothing")
     a = ap.parse_args(argv)
+    if in_repo(a.file):
+        print(f"refused: {a.file} is inside the repository, which is public; keep the ads file outside it "
+              f"(nothing was read)")
+        return 2
     rows = load_rows(pathlib.Path(a.file))
     if not rows:
         print("no rows to read")
