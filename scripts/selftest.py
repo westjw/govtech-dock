@@ -60494,7 +60494,11 @@ def check_rename_group_sends_old_names_where_members_went() -> int:
       - a split, removed or merged category's SLED HQ key is dropped, or
         carried to the category this run made for it;
       - write() stopped part way - a data file or a code file - puts back
-        every file already replaced and says so;
+        every file already replaced AND the journal and its archive as they
+        were (a full journal, so the run's first entry files the oldest one
+        into journal_archive/), says which, and leaves no entry the journal's
+        own rule reads as an unjournalled write (journal.
+        unwritten_owner_fields: check_journal_matches_reality and publish.py);
       - _dump_like keeps a file's own layout when it is one it was not
         taught (indent 4, a tab, compact, no trailing newline).
 
@@ -60512,6 +60516,7 @@ def check_rename_group_sends_old_names_where_members_went() -> int:
     import copy
     import admin
     import group_names as G
+    import journal
     import rename_group as RG
     import semantic
     errors = 0
@@ -60608,10 +60613,17 @@ def check_rename_group_sends_old_names_where_members_went() -> int:
             cs0 = (root / "scripts" / "conference_sectors.py").read_text()
             if lists != page or any([tuple(g) for g in go] not in lists for _w, go in concepts):
                 return errors + fail("the sample's phrase lists did not read back alike from semantic.py and index.html")
-            # the data and the code, but not the journal: a run that stops
-            # part way keeps the entries it made (they say what was taken back)
+            # A JOURNAL AS A REAL ONE STANDS: full, so the run's first entry
+            # files the oldest into journal_archive/, its last entry the
+            # companies as they are
+            now = dt.datetime.now().astimezone().isoformat(timespec="seconds")
+            day = dt.date.today().isoformat()
+            journal.LOG.write_text("".join(json.dumps({
+                "id": f"{day}#{k}", "at": now, "file": "sample.json", "action": "sample", "by": "owner",
+                "why": "a full journal", "n": 0, "changes": {}}) + "\n" for k in range(1, journal.KEEP)))
+            journal.record("companies.json", [], cos, "sample", "owner", "the sample's companies", True)
             disk = lambda: {p.relative_to(tmp).as_posix(): p.read_bytes()  # noqa: E731
-                            for p in tmp.rglob("*") if p.is_file() and "journal" not in p.name}
+                            for p in tmp.rglob("*") if p.is_file()}
             code = lambda: {rel: (root / rel).read_bytes() for rel in RG.CODE + (RG.RENAMED_JS,)}  # noqa: E731
             was, was_code = disk(), code()
             said = []
@@ -60630,7 +60642,8 @@ def check_rename_group_sends_old_names_where_members_went() -> int:
                     ("a \"to\" that is not live", [dict(moves[3], to="Ghost Sector / Nowhere")], "not a live group")):
                 if run(bad, True) == 0 or disk() != was or code() != was_code or not any(why in s for s in said):
                     errors += fail(f"rename_group.py does not refuse {label} for that reason, or writes: {said[-2:]}")
-            # 2. stopped part way, in the data and then in the code: every file put back, and said
+            # 2. stopped part way, in the data and then in the code: every
+            # file put back, the journal too, and said
             n_calls = {"n": 0, "fired": False}
             for label, stop in (("the third data file", lambda p: n_calls["n"] == 3),
                                 ("the first code file", lambda p: root in p.parents)):
@@ -60649,8 +60662,19 @@ def check_rename_group_sends_old_names_where_members_went() -> int:
                     RG._replace = keep_replace
                 if rc == 0 or disk() != was or code() != was_code or not any("Put back" in s for s in said) \
                         or any(p.name.endswith(".rename-tmp") for p in list(tmp.rglob("*")) + list(root.rglob("*"))):
-                    errors += fail(f"rename_group.py stopped at {label} leaves a half-moved tree, or says nothing: "
-                                   f"{said[-1:]}")
+                    errors += fail(f"rename_group.py stopped at {label} leaves a half-moved tree or journal, or "
+                                   f"says nothing: {said[-1:]}")
+                said_all = " ".join(said)
+                if not re.search(rf"put the journal back as it was before this run \({re.escape(journal.LOG.name)} "
+                                 rf"restored; {journal.ARCHIVE_DIR}/\S+ removed, made by this run\): the \d+ "
+                                 rf"entries \(\S+\.\.\S+\) this run made are gone", said_all):
+                    errors += fail(f"rename_group.py stopped at {label} does not say it put the journal and its "
+                                   f"archive back, which files, and the entries it took out: {said[-1:]}")
+                live_cos = {c["id"]: c for c in json.loads((tmp / "companies.json").read_text())}
+                left = journal.unwritten_owner_fields(live_cos, journal._entries())
+                if left:
+                    errors += fail(f"rename_group.py stopped at {label} leaves journal entries for writes it took "
+                                   f"back (check_journal_matches_reality reads them as unjournalled writes): {left[:2]}")
             # 3. the regroup
             if run(moves, True) != 0:
                 return errors + fail(f"rename_group.py refused the sample regroup: {said[-6:]}")

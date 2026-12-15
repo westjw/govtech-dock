@@ -943,12 +943,74 @@ def _replace(p: pathlib.Path, text: str) -> None:
         tmp.unlink(missing_ok=True)
 
 
+def _journal_files() -> list[pathlib.Path]:
+    """Every file the journal is: the live file, its archive folder's files
+    and the old single archive file (or its folding copy), where they are."""
+    d = journal.LOG.parent
+    out = [p for p in (journal.LOG, journal.legacy_archive(d), journal.folding_archive(d))
+           if p.is_file()]
+    a = journal.archive_dir(d)
+    if a.is_dir():
+        out += sorted(p for p in a.rglob("*") if p.is_file())
+    return out
+
+
+def _put_bytes(p: pathlib.Path, data: bytes) -> None:
+    tmp = p.with_name(p.name + ".rename-tmp")
+    try:
+        tmp.write_bytes(data)
+        tmp.replace(p)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def _journal_back(was: dict, had_archive: bool) -> tuple[list[str], list[str], list[str]]:
+    """The journal put back to the bytes it held before the run: (files
+    restored, files this run made and removed, files that could not be put
+    back), each named from the journal's folder."""
+    d = journal.LOG.parent
+
+    def rel(p):
+        return p.relative_to(d).as_posix()
+    restored, removed, stuck = [], [], []
+    for p in _journal_files():
+        if p not in was:
+            try:
+                p.unlink()
+                removed.append(rel(p))
+            except OSError as e:
+                stuck.append(f"{rel(p)} ({e})")
+    for p, b in was.items():
+        try:
+            if not p.is_file() or p.read_bytes() != b:
+                _put_bytes(p, b)
+                restored.append(rel(p))
+        except BaseException as e:      # noqa: BLE001
+            stuck.append(f"{rel(p)} ({e})")
+    a = journal.archive_dir(d)
+    if not had_archive and a.is_dir() and not any(a.iterdir()):
+        a.rmdir()
+    journal._CACHE = None           # a writer outside _write_entries invalidates, as it does
+    return restored, removed, stuck
+
+
 def write(plan: dict, data: dict, code: dict, data_dir: pathlib.Path, root: pathlib.Path,
           by: str, why: str, batch: str) -> list[str]:
     """Journal and write every data file, then the code. All or nothing:
     every step is checked before the first is written, and anything that
-    stops it part way (a refusal, an I/O error, an interrupt) puts back every file already replaced, from the text read before, and
-    says so."""
+    stops it part way (a refusal, an I/O error, an interrupt) puts back
+    every file already replaced, from the text read before, AND the journal
+    as it was before the run, and says which files it put back.
+
+    THE JOURNAL GOES BACK TOO (review, 2026-12-15). A run stopped part way
+    put the files back and kept the entries it had made: the journal then
+    said 485 companies had moved when none had, check_journal_matches_reality
+    and publish.py (journal.unwritten_owner_fields) read every one as a
+    write nobody journalled, and told the operator to recover the
+    after-images - re-applying the half migration. So the journal and its
+    archive are read before the first entry and written back on the way
+    out, under the journal's lock for the whole run, so no other writer's
+    entry lands in between and is lost with them."""
     files = dict(data["files"])
     schema_text = (data_dir / "schema.json").read_text()
     files["schema.json"] = {"before": json.loads(schema_text), "after": plan["schema"],
@@ -962,35 +1024,55 @@ def write(plan: dict, data: dict, code: dict, data_dir: pathlib.Path, root: path
             planned.append((name, before, after, f["text"]))
     ids = []
     extra = {"rename_batch": batch}
-    touched: dict[pathlib.Path, str] = {}       # file -> its text before this run
-    try:
-        for name, before, after, text in planned:
-            eid, refusal = journal.record(name, before, after, G.RENAME_ACTION, by, why, True, extra)
-            if refusal:
-                raise Refused(f"{name}: {refusal}")
-            if eid:
-                ids.append(eid)
-            p = data_dir / name
-            touched.setdefault(p, text)
-            _replace(p, _dump_like(text, after))
-        for rel, (b, a) in code["files"].items():
-            touched.setdefault(root / rel, b)
-            _replace(root / rel, a)
-    except BaseException as e:      # noqa: BLE001 - every way out puts the tree back
-        back, stuck = [], []
-        for p, text in touched.items():
-            try:
-                _replace(p, text)
-                back.append(p.name)
-            except BaseException as e2:     # noqa: BLE001
-                stuck.append(f"{p} ({e2})")
-        raise Refused(
-            f"stopped part way ({type(e).__name__}: {e}). Put back the {len(back)} file(s) "
-            f"already written, as they were before this run"
-            + (f"; COULD NOT put back {', '.join(stuck)} - restore those with git checkout"
-               if stuck else "")
-            + (f". The journal keeps {len(ids)} entr{'y' if len(ids) == 1 else 'ies'} "
-               f"({ids[0]}..{ids[-1]}) for writes taken back" if ids else "")) from e
+    touched: dict[pathlib.Path, tuple[str, str]] = {}   # file -> (its name, its text before this run)
+    with journal.journal_lock():
+        had_archive = journal.archive_dir(journal.LOG.parent).is_dir()
+        jwas = {p: p.read_bytes() for p in _journal_files()}
+        try:
+            for name, before, after, text in planned:
+                eid, refusal = journal.record(name, before, after, G.RENAME_ACTION, by, why, True, extra)
+                if refusal:
+                    raise Refused(f"{name}: {refusal}")
+                if eid:
+                    ids.append(eid)
+                p = data_dir / name
+                touched.setdefault(p, (name, text))
+                _replace(p, _dump_like(text, after))
+            for rel, (b, a) in code["files"].items():
+                touched.setdefault(root / rel, (rel, b))
+                _replace(root / rel, a)
+        except BaseException as e:      # noqa: BLE001 - every way out puts the tree back
+            back, stuck = [], []
+            for p, (name, text) in touched.items():
+                try:
+                    if not p.is_file() or p.read_text() != text:     # the one it stopped at may be as it was
+                        _replace(p, text)
+                        back.append(name)
+                except BaseException as e2:     # noqa: BLE001
+                    stuck.append(f"{name} ({e2})")
+            restored, removed, jstuck = _journal_back(jwas, had_archive)
+            for eid in ids:
+                if eid in journal.WRITTEN:
+                    journal.WRITTEN.remove(eid)
+            jname = journal.LOG.name
+            said = [f"stopped part way ({type(e).__name__}: {e}). Put back the {len(back)} file(s) "
+                    f"it had written, as they were before this run" + (f": {', '.join(back)}" if back else "")]
+            if stuck:
+                said.append(f"COULD NOT put back {', '.join(stuck)} - restore those with git checkout")
+            n = f"{len(ids)} entr{'y' if len(ids) == 1 else 'ies'}" + (f" ({ids[0]}..{ids[-1]})" if ids else "")
+            if jstuck:
+                said.append(f"COULD NOT put back the journal's {', '.join(jstuck)}: the {n} this run "
+                            f"made name writes taken back - restore {jname} and {journal.ARCHIVE_DIR}/ "
+                            f"with git checkout before anything reads them")
+            elif restored or removed:
+                said.append("put the journal back as it was before this run ("
+                            + "; ".join(([f"{', '.join(restored)} restored"] if restored else [])
+                                        + ([f"{', '.join(removed)} removed, made by this run"]
+                                           if removed else []))
+                            + f"): the {n} this run made are gone with the writes they named")
+            else:
+                said.append(f"the journal ({jname}) was not written")
+            raise Refused("; ".join(said)) from e
     return ids
 
 
