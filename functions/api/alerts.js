@@ -40,7 +40,8 @@
  */
 import { signedIn } from "../_identity.js";
 import { fromOurPage } from "../_session.js";
-import { cleanSaved, cleanRemoved } from "../_saved.js";
+import { cleanSaved, cleanRemoved, renameSaved } from "../_saved.js";
+import { renameSector } from "../_renamed.js";
 import { ownerTag } from "./saved.js";
 import { json, mintToken, emailKey, underDailyCap, validEmail, cleanToken, send, button, shell,
          SITE, FROM, NAME } from "../_mail.js";
@@ -138,6 +139,18 @@ const notConfigured = () =>
 
 /* --- small helpers ------------------------------------------------------ */
 
+/* THE SETTINGS AS THEY READ NOW. A subscription stored before a sector was
+ * renamed keeps the old name in KV, which the repo cannot rewrite; handed
+ * back as it is, the settings page found no such option, showed "Any
+ * sector", and saving it widened the alert to every sector. The digest
+ * matches it under the new name (scripts/digest.py) and the page is shown
+ * the same; the stored copy is rewritten the next time it is saved. */
+function prefsNow(prefs) {
+  if (!prefs || typeof prefs.sector !== "string") return prefs;
+  const sector = renameSector(prefs.sector);
+  return sector === prefs.sector ? prefs : { ...prefs, sector };
+}
+
 function cleanPrefs(raw) {
   const p = raw && typeof raw === "object" ? raw : {};
   const states = Array.isArray(p.states)
@@ -161,7 +174,8 @@ function cleanPrefs(raw) {
     quota_only: p.quota_only === true && (family === null || family === "gtm"),
     family,
     seniority: SENIORITY.has(p.seniority) ? p.seniority : null,
-    sector: typeof p.sector === "string" ? p.sector.slice(0, 60) : null,
+    // under the name the sector carries now (functions/_renamed.js)
+    sector: typeof p.sector === "string" ? renameSector(p.sector.slice(0, 60)) : null,
     work_mode: MODES.has(p.work_mode) ? p.work_mode : null,
     states,
     companies,
@@ -268,8 +282,8 @@ export async function onRequestGet({ request, env }) {
     // worse than one that says j****@gmail.com.
     email: sub.email.replace(/^(.)[^@]*/, (_m, a) => a + "****"),
     confirmed: !!sub.confirmed,
-    prefs: sub.prefs,
-    saved: sub.saved || [],
+    prefs: prefsNow(sub.prefs),
+    saved: (sub.saved || []).map((r) => renameSaved(r)),
     removed: sub.removed || {},
     last_sent: sub.last_sent || null,
     // WHOSE LIST THIS IS, as the sign-in's list is tagged (functions/api/
@@ -340,7 +354,7 @@ export async function onRequestPost({ request, env }) {
       if (!holder || holder === token) await env.ALERTS.put(ek, token);
       await env.ALERTS.delete(budgetKey(ek));      // a real reader: budget spent on them
     }
-    return json({ ok: true, confirmed: true, prefs: sub.prefs });
+    return json({ ok: true, confirmed: true, prefs: prefsNow(sub.prefs) });
   }
 
   if (action === "update") {

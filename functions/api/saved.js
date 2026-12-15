@@ -81,7 +81,7 @@
 import { signedIn } from "../_identity.js";
 import { fromOurPage, sha256u } from "../_session.js";
 import { json } from "../_mail.js";
-import { cleanSaved, cleanRemoved, MAX_SAVED, TOMBSTONE_DAYS } from "../_saved.js";
+import { cleanSaved, cleanRemoved, renameSaved, MAX_SAVED, TOMBSTONE_DAYS } from "../_saved.js";
 import { withCors } from "../_cors.js";
 
 export const MAX_BODY = 600_000;
@@ -154,7 +154,8 @@ function stateOf(rows) {
   const saved = [], removed = {};
   for (const r of rows) {
     if (alive(r)) {
-      try { saved.push(JSON.parse(r.item)); } catch { /* a row we cannot read is not a save */ }
+      // a row stored before a group was renamed reads under its name now
+      try { saved.push(renameSaved(JSON.parse(r.item))); } catch { /* a row we cannot read is not a save */ }
     } else if (r.removed_at) {
       removed[r.id] = r.removed_at;
     }
