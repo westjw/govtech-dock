@@ -3887,8 +3887,10 @@ as `ALERTS`; add `RESEND_KEY` to the Pages project; add `CF_ACCOUNT_ID`,
 `CF_KV_NAMESPACE_ID`, `CF_API_TOKEN` and `RESEND_KEY` as repository secrets.
 A fifth repository secret, `ANTHROPIC_API_KEY`, is read by `write-profiles.yml`
 (`workflow_dispatch`; its cron line is a comment until the owner decides the
-nightly spend) and by `add-company.yml`, where it is the switch for the
-Add a company review (see "Add a company", below: off until it is set).
+nightly spend), by the nightly's role review and page reader (2026-12-08), and
+by `add-company.yml`, where the Add a company review runs only while it is set
+(see "Add a company", below; that review alone is switched off with the
+`ADD_COMPANY_REVIEW` repository variable, never by deleting the shared secret).
 It was NOT set on 2026-11-25 (`gh secret list` showed ALERT_TO, CF_ACCOUNT_ID,
 CF_API_TOKEN, CF_KV_NAMESPACE_ID and RESEND_KEY). (The four alerts secrets
 are confirmed present by the 2026-09-17 refresh log.)
@@ -8907,36 +8909,72 @@ key is added).
   on missing evidence. Never print the model's own words: only fixed
   sentences and the checked quote (`sled_review.shown` defuses @mentions
   and backticks).
+- **The gate, before anything can spend (launch, 2026-12-14; the owner's
+  launch answer: "keep what people type private, and review each company by
+  reading its site? -> Yes").** add-company.yml's "Who opened it, and today's
+  count" step decides, and the model key reaches the review step ONLY when it
+  says `run` (`ANTHROPIC_API_KEY: ${{ steps.gate.outputs.review == 'run' &&
+  secrets.ANTHROPIC_API_KEY || '' }}`; no other step names the key). It says
+  `off` when the `ADD_COMPANY_REVIEW` variable is set to anything but `on`
+  (status 6); `stranger` when the issue was not opened by a person's account
+  (`user.type` User) standing as OWNER, MEMBER or COLLABORATOR (status 9:
+  "The automatic review runs only on suggestions sent through the form on
+  the SLED JOBS site, so a person will look at this one."), because the
+  issue template is public and labels itself, so any GitHub account could
+  start a paid review; the site's form opens its issues with the owner's
+  fine-grained token (DEPLOY.md 3b), so they stand as OWNER and the form's
+  own caps (5 a caller, 40 a day) bound them; and `cap` when today's count
+  is over `REVIEWS_PER_DAY` (status 10: "Today's automatic reviews are used
+  up, so a person will look at this suggestion."). The count is GitHub's
+  search of the day's add-company issues, every page, counting only the
+  ones the review may run on (a person's account, OWNER/MEMBER/COLLABORATOR,
+  this issue left out and added as one), so strangers cannot use up the
+  form's day; a count it cannot read, or a day past the 1,000 results
+  search lists, is 9999. `sled_review.review(gate=...)` is the second fence:
+  anything but `run` (an empty or unknown gate too) is held before a page
+  is read. A company already on file is still answered first (3), whoever
+  opened the issue: that reads nothing and asks nothing. If the form's
+  token is ever moved to a GitHub App, its issues are a bot's and every one
+  waits for a person until the gate is taught the app's name.
 - **What it costs.** `sled_review.MODEL` is claude-sonnet-5, the model every
   judging script here asks (llm.DEFAULT_MODEL), at $2 in / $10 out a million
   tokens, thinking off, max_tokens 1000. One call is at most three pages of
   7,000 characters plus the rules: about 7,500 tokens in and 300 out, so
-  about 2 cents a suggestion, and under $1 a day at the form's 40-a-day cap
-  (`MAX_PER_DAY`). The day is counted from GitHub's own list of the day's
-  add-company issues, because an issue opened on GitHub directly skips the
-  form's caps; a count that cannot be read is 9999 and asks nothing. Its
-  spend-log row (`kind: sled-review`) stays on the runner: the pull request
-  commits companies.json only.
+  about 2 cents a suggestion, 2.5 cents at most (an answer that ran to
+  max_tokens), and at most about 25 cents a day at the 10-a-day cap
+  (`sled_review.MAX_PER_DAY`, and the workflow's `REVIEWS_PER_DAY`, held
+  equal by the selftest; it was 40, the form's own day, until 2026-12-14).
+  Its spend-log row (`kind: sled-review`) stays on the runner: the pull
+  request commits companies.json only, so data/llm_log.jsonl does not show
+  these calls; the Anthropic Console does.
 - **The review is OFF until the owner adds the key** (owner, 2026-11-25, on a
   question card: "Hold this step for later but build the infrastructure
-  now"). The ANTHROPIC_API_KEY repository secret was not set that day (`gh
+  now"; at launch, 2026-12-14, he said yes to the review itself). The
+  ANTHROPIC_API_KEY repository secret was not set on 2026-11-25 (`gh
   secret list`: ALERT_TO, CF_ACCOUNT_ID, CF_API_TOKEN, CF_KV_NAMESPACE_ID,
   RESEND_KEY). Without it every suggestion is labelled `needs-a-person` with
   "The automatic review is switched off for now, so a person will look at
   this suggestion." - not an error, and nothing is read or asked. The
-  workflow already hands `secrets.ANTHROPIC_API_KEY` to the review step, so:
+  workflow already hands `secrets.ANTHROPIC_API_KEY` to the review step
+  when the gate says `run`, so:
   - **To turn it on**, add that one secret: `gh secret set ANTHROPIC_API_KEY`
     (paste an Anthropic API key, `sk-ant-api...`, at the prompt), or
     Settings > Secrets and variables > Actions > New repository secret. The
-    next suggestion is reviewed, with no code change. It costs about 2 cents
-    a suggestion, under $1 a day at the form's 40-a-day cap. The same secret
-    is read by write-profiles.yml, which runs only by hand, so adding it
-    starts no other spending.
-  - **To turn it off again**, delete it: `gh secret delete ANTHROPIC_API_KEY`
-    (or Remove on that settings page). Suggestions go back to waiting for a
-    person at once; write-profiles.yml then has no key either.
+    next suggestion from the form is reviewed, with no code change. It costs
+    about 2 cents a suggestion, at most about 25 cents a day at the
+    10-a-day cap. THE SAME SECRET switches on the nightly role review and
+    page reader (2026-12-08), which the owner wants on anyway; adding it
+    for one is adding it for all of them.
+  - **To turn this review alone off**, set the variable:
+    `gh variable set ADD_COMPANY_REVIEW --body off` (or Settings > Secrets
+    and variables > Actions > Variables > New repository variable, name
+    ADD_COMPANY_REVIEW, value off). Suggestions go back to waiting for a
+    person from the next one, and the nightly keeps its key. To turn it on
+    again, `gh variable delete ADD_COMPANY_REVIEW` (or set it to `on`).
+    Never delete the shared secret for this: that stops the nightly too.
 - **Held by** check_the_add_company_review_decides_on_the_sites_own_words
-  (which also runs the workflow's count and extraction steps in bash) and
+  (which also runs the workflow's gate, extraction and report steps in bash,
+  and the gate's search filter through jq where jq is installed) and
   check_what_people_type_stays_out_of_the_public_repo. The dialog's and the
   claim page's sentences are pinned in the second: change the code and the
   words together. Blind review of 2026-11-24 (privacy lens): 10 findings,

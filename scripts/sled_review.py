@@ -15,14 +15,24 @@ proposes anything, and add-company.yml branches on the answer:
              names a public one -> the issue is closed, the quote with it
   unclear    everything else: no quote either way, a site that will not
              read, the day's budget spent, an answer the door refused -> the
-             issue stays open for a person, no pull request. Three of them
+             issue stays open for a person, no pull request. Five of them
              carry `held`, so the issue says which in a plain sentence:
                held "off"      no model key: the review is switched off
                                (owner, 2026-11-25: "Hold this step for later
                                but build the infrastructure now"), nothing is
                                read and nothing is asked. Adding the
                                ANTHROPIC_API_KEY repository secret turns it
-                               on; no code changes (CLAUDE.md says how)
+                               on; no code changes (CLAUDE.md says how). The
+                               ADD_COMPANY_REVIEW repository variable set to
+                               anything but "on" turns it off again
+               held "stranger" the issue was opened by somebody other than
+                               the site's form or a maintainer: the review
+                               runs on what the form sends, which caps
+                               itself, never on what any GitHub account can
+                               open (add-company.yml's gate; launch, owner
+                               2026-12-14: "review each company by reading
+                               its site" - inside his API credit)
+               held "cap"      today's MAX_PER_DAY reviews are used up
                held "federal"  the pages read name no US state or local
                                government or school buyer, and do name a
                                federal one: it reads as federal-only
@@ -77,9 +87,13 @@ words, because a traceback is what a crash would post on the public issue.
 ONE MODEL CALL PER SUBMISSION, no repair call, on the cheapest model this repo
 judges with (MODEL, Sonnet 5 at $2 in / $10 out a million tokens). The prompt
 is at most three pages of agents.PROFILE_PAGE_CHARS plus the rules: about
-7,500 tokens in and 300 out, so about 2 cents a submission at most. MAX_PER_DAY
-caps the calls across every submission, because an issue opened on GitHub
-directly skips the form's own caps (functions/api/submit.js).
+7,500 tokens in and 300 out, so about 2 cents a submission (2.5 cents if the
+answer ran to MAX_OUT). MAX_PER_DAY caps the calls a day, so at most about 25
+cents a day. THE WORKFLOW DECIDES FIRST (add-company.yml, "Who opened it, and
+today's count"): it hands the model key to the review step only when the
+issue came from the site's form or a maintainer and today's count is under
+MAX_PER_DAY, and passes what it decided as `gate`; the checks here are the
+second fence, and they say in words why nothing was asked.
 """
 from __future__ import annotations
 
@@ -106,15 +120,30 @@ import llm                                                      # noqa: E402
 MODEL = "claude-sonnet-5"
 MAX_OUT = 1000           # the buyer answer is ~150-300 tokens; thinking is off
 OWN_PAGES = 2            # besides the home page
-MAX_PER_DAY = 40         # model calls a day, every submission counted
+# MODEL CALLS A DAY. add-company.yml's REVIEWS_PER_DAY is the same number
+# (selftest holds the two equal): it counts the day's add-company issues the
+# review may run on - the form's and the maintainers' - and past it hands no
+# key to the review step. 10, not the form's 40 (launch, 2026-12-14): at
+# about 2.5 cents a review at most that is about 25 cents a day, whoever
+# fills the form, inside the owner's API credit.
+MAX_PER_DAY = 10
 KIND = "sled-review"     # what the spend log calls it
 
 BELONGS, NOT_SLED, UNCLEAR = "belongs", "not_sled", "unclear"
 # an unclear review that says why in a plain sentence of its own (`held`)
 OFF, FEDERAL_ONLY, ABROAD_ONLY = "off", "federal", "abroad"
+STRANGER, CAP = "stranger", "cap"
+# what add-company.yml's gate may pass: "run" lets the review ask, and the
+# other three are held here before anything is read
+GATES = ("run", OFF, STRANGER, CAP)
 SAYS = {
     OFF: "the automatic review is switched off, so nothing was read and no "
          "model was asked",
+    STRANGER: "the automatic review runs only on suggestions sent through the "
+              "form on the SLED JOBS site, so nothing was read and no model "
+              "was asked",
+    CAP: f"today's {MAX_PER_DAY} automatic reviews are used up, so nothing "
+         f"was read and no model was asked",
     FEDERAL_ONLY: "the company's own site reads as federal-only: every US "
                   "government buyer its pages name is federal, and this board "
                   "lists companies that sell to US state and local government "
@@ -633,22 +662,37 @@ def _unclear(why: str, pages=(), missed=()) -> dict:
             "read": [p["url"] for p in pages], "unread": list(missed)}
 
 
-def review(url: str, *, reviews_today: int | None = None) -> dict:
+def review(url: str, *, reviews_today: int | None = None,
+           gate: str | None = None) -> dict:
     """One submission's answer: {verdict, reason, quote, page, read, unread}.
+
+    `gate` is what add-company.yml decided before this step got the model
+    key ("run", "off", "stranger" or "cap"); None is a run by hand.
 
     NEVER A CRASH (blind review, 2026-11-24: one malformed link on a readable
     home page raised out of here, and the workflow posted the traceback on
     the public issue). Anything _review did not foresee is "unclear", in
     fixed words naming only the kind of error."""
     try:
-        return _review(url, reviews_today=reviews_today)
+        return _review(url, reviews_today=reviews_today, gate=gate)
     except Exception as exc:                                    # noqa: BLE001
         return _unclear(f"the review stopped on an error ({type(exc).__name__}), "
                         f"so nothing was decided")
 
 
-def _review(url: str, *, reviews_today: int | None = None) -> dict:
+def _review(url: str, *, reviews_today: int | None = None,
+            gate: str | None = None) -> dict:
     global _asked
+    # THE WORKFLOW'S GATE FIRST (launch, 2026-12-14). add-company.yml hands
+    # this step the model key only when its gate said "run"; whatever else it
+    # said is held here in its own sentence before anything is read, so the
+    # issue says why, and a gate that did not finish (an empty or unknown
+    # value) asks nothing either.
+    if gate is not None and gate != "run":
+        if gate in (OFF, STRANGER, CAP):
+            return dict(_unclear(SAYS[gate]), held=gate)
+        return _unclear("the workflow's check of who opened the issue did not "
+                        "finish, so nothing was read and no model was asked")
     # SWITCHED OFF UNTIL THE KEY IS THERE, AND SAID SO (owner, 2026-11-25:
     # "Hold this step for later but build the infrastructure now"). No key is
     # not an error: nothing is read, nothing is asked, and the issue is
@@ -660,8 +704,7 @@ def _review(url: str, *, reviews_today: int | None = None) -> dict:
     # NOTHING TO ASK WITH, NOTHING READ: somebody else's server is not spent
     # on a review that cannot happen.
     if reviews_today is not None and reviews_today > MAX_PER_DAY:
-        return _unclear(f"today's {MAX_PER_DAY} reviews are used up, so no "
-                        f"model was asked")
+        return dict(_unclear(SAYS[CAP]), held=CAP)
     if _asked:
         return _unclear("this run already asked once")
     pages, missed, why = read_site(url)
@@ -774,6 +817,8 @@ def report(r: dict) -> str:
                 + (f"\n{read}" if read else ""))
     if r.get("held") == OFF:
         return f"REVIEW: off. A person decides: {SAYS[OFF]}."
+    if r.get("held") in (STRANGER, CAP):
+        return f"REVIEW: not run. A person decides: {SAYS[r['held']]}."
     if r.get("held") in (FEDERAL_ONLY, ABROAD_ONLY):
         reason = SAYS[r["held"]]
         return (f"REVIEW: held for a person. {reason[0].upper()}{reason[1:]}."

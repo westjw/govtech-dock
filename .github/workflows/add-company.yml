@@ -7,13 +7,16 @@ name: add-company
 # action. The review (scripts/sled_review.py) has three answers: belongs (the
 # pull request, its quote in the body), not SLED (the issue is closed, the
 # quote in the reason) and unclear (labelled needs-a-person, left open, no
-# pull request). Three unclear answers say why in a sentence of their own:
+# pull request). Five unclear answers say why in a sentence of their own:
 # the review is switched off (6: no ANTHROPIC_API_KEY repository secret, the
-# owner's ruling of 2026-11-25 - CLAUDE.md says how to turn it on and off),
-# and the site reads as federal-only (7) or as selling only outside the US
-# (8), which are held for a person and never closed on that alone. Nothing
-# the visitor typed into the form is here: the issue carries the website only
-# (functions/api/submit.js).
+# owner's ruling of 2026-11-25, or the ADD_COMPANY_REVIEW variable set to
+# anything but "on" - CLAUDE.md says how to turn it on and off), the site
+# reads as federal-only (7) or as selling only outside the US (8), which are
+# held for a person and never closed on that alone, the issue was not opened
+# by the site's form or a maintainer (9) and today's reviews are used up
+# (10). The last two are the gate's, decided BEFORE the model key reaches
+# any step. Nothing the visitor typed into the form is here: the issue
+# carries the website only (functions/api/submit.js).
 on:
   issues:
     # OPENED ONLY. functions/api/submit.js creates the issue with the
@@ -59,41 +62,95 @@ jobs:
           fi
           echo "url=$URL" >> "$GITHUB_OUTPUT"
 
-      - name: Count today's reviews
-        id: budget
+      - name: Who opened it, and today's count
+        id: gate
         env:
           GH_TOKEN: ${{ github.token }}
+          AUTHOR_TYPE: ${{ github.event.issue.user.type }}
+          AUTHOR_ASSOC: ${{ github.event.issue.author_association }}
+          ISSUE: ${{ github.event.issue.number }}
+          SWITCH: ${{ vars.ADD_COMPANY_REVIEW }}
+          # MODEL CALLS A DAY: sled_review.MAX_PER_DAY, the same number
+          # (selftest holds the two equal). About 2 cents a review, 2.5 at
+          # most, so about 25 cents a day at most.
+          REVIEWS_PER_DAY: "10"
         run: |
-          # ONE MODEL CALL A SUBMISSION, AND A CEILING ON THE DAY. The form
-          # caps itself (functions/api/submit.js), but an issue opened on
-          # GitHub directly skips those caps. GitHub's own list of today's
-          # add-company issues is the count, this one included. If it cannot
-          # be read, the count is "too many": no model is asked and the issue
-          # waits for a person (sled_review.MAX_PER_DAY).
-          N=$(gh issue list --repo "$GITHUB_REPOSITORY" --label add-company --state all \
-                --search "created:>=$(date -u +%Y-%m-%d)" --limit 500 \
-                --json number --jq length 2>/dev/null) || N=""
-          case "$N" in ''|*[!0-9]*) N=9999 ;; esac
+          # THE GATE, BEFORE ANY STEP THAT CAN SPEND (launch, 2026-12-14). Its
+          # answer decides whether the next step gets the model key at all:
+          #   run       the review may ask
+          #   off       ADD_COMPANY_REVIEW is set to anything but "on"
+          #   stranger  WHO OPENED IT. The issue template is public and puts
+          #             the add-company label on by itself, so any GitHub
+          #             account could start a paid review, as often as it
+          #             liked. The review runs only on an issue a person with
+          #             a hand on this repository opened: the site's form
+          #             (functions/api/submit.js opens it with the owner's
+          #             token, which caps itself, 5 a caller and 40 a day) or
+          #             a maintainer. A bot account never counts, whatever
+          #             its standing. Everyone else's issue waits for a person.
+          #   cap       TODAY'S COUNT is over REVIEWS_PER_DAY: the day's
+          #             add-company issues the review may run on (the form's
+          #             and the maintainers', this one included), from
+          #             GitHub's own search, every page of it, one count a
+          #             page summed here. A stranger's issue is not counted,
+          #             so a flood of them cannot use up the form's day. This
+          #             issue is counted as one whether or not the search has
+          #             indexed it yet. If the count cannot be read, or the
+          #             day is past the 1,000 results search will list, it is
+          #             9999: no model is asked and the issue waits for a
+          #             person.
+          COUNTS=$(gh api --paginate -X GET search/issues \
+                -f q="repo:$GITHUB_REPOSITORY is:issue label:add-company created:>=$(date -u +%Y-%m-%d)" \
+                -f per_page=100 \
+                --jq "if .total_count > 1000 then 9999 else
+                        [.items[] | select(.number != $ISSUE and .user.type == \"User\"
+                          and (.author_association == \"OWNER\" or .author_association == \"MEMBER\"
+                               or .author_association == \"COLLABORATOR\"))] | length end" \
+                2>/dev/null) || COUNTS=""
+          if [ -n "$COUNTS" ] && ! printf '%s\n' "$COUNTS" | grep -qv '^[0-9][0-9]*$'; then
+            N=$(printf '%s\n' "$COUNTS" | awk '{ n += $1 } END { print n + 1 }')
+          else
+            N=9999
+          fi
+          case "$AUTHOR_ASSOC" in OWNER|MEMBER|COLLABORATOR) TRUSTED=1 ;; *) TRUSTED=0 ;; esac
+          [ "$AUTHOR_TYPE" = "User" ] || TRUSTED=0
+          if [ -n "$SWITCH" ] && [ "$SWITCH" != "on" ]; then
+            REVIEW=off
+          elif [ "$TRUSTED" != 1 ]; then
+            REVIEW=stranger
+          elif [ "$N" -gt "$REVIEWS_PER_DAY" ]; then
+            REVIEW=cap
+          else
+            REVIEW=run
+          fi
           echo "today=$N" >> "$GITHUB_OUTPUT"
+          echo "review=$REVIEW" >> "$GITHUB_OUTPUT"
+          echo "gate: $REVIEW (opened by a $AUTHOR_TYPE, $AUTHOR_ASSOC; $N of $REVIEWS_PER_DAY today)"
 
       - name: Review the company, then propose the entry
         id: propose
         env:
           SUBMITTED_URL: ${{ steps.url.outputs.url }}
-          REVIEWS_TODAY: ${{ steps.budget.outputs.today }}
-          # THE SWITCH. The same repository secret write-profiles.yml reads
-          # (that workflow runs only by hand). Not set, this is empty: the
+          REVIEWS_TODAY: ${{ steps.gate.outputs.today }}
+          GATE: ${{ steps.gate.outputs.review }}
+          # THE KEY REACHES THIS STEP ONLY WHEN THE GATE SAID "run", and no
+          # other step gets it. The same repository secret the nightly role
+          # review and write-profiles.yml read. Not set, this is empty: the
           # review is off, nothing is read or asked, and every suggestion is
           # labelled for a person with a sentence saying so (status 6). Set,
-          # the review runs from the next suggestion on, with no code change.
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # the review runs from the next suggestion on, with no code change;
+          # ADD_COMPANY_REVIEW turns this review alone off.
+          ANTHROPIC_API_KEY: ${{ steps.gate.outputs.review == 'run' && secrets.ANTHROPIC_API_KEY || '' }}
         run: |
           set +e
           # --review first: 4 = its own site names only private buyers,
           # 5 = the review could not tell, 6 = the review is off, 7 = it
-          # reads as federal-only, 8 = as selling only outside the US. Only 0
-          # goes on to a pull request.
-          python scripts/add_company.py "$SUBMITTED_URL" --review \
+          # reads as federal-only, 8 = as selling only outside the US, 9 =
+          # not opened by the form or a maintainer, 10 = today's reviews are
+          # used up. Only 0 goes on to a pull request. A company already on
+          # file (3) is answered first, whoever opened the issue: that reads
+          # no page and asks nothing.
+          python scripts/add_company.py "$SUBMITTED_URL" --review --gate "$GATE" \
             --reviews-today "$REVIEWS_TODAY" > proposal.txt 2>&1
           echo "status=$?" >> "$GITHUB_OUTPUT"
           cat proposal.txt
@@ -101,8 +158,9 @@ jobs:
       - name: Write it in, if nothing is blocking
         id: write
         # ONLY A REVIEW THAT SAID "BELONGS" GETS HERE: status 0. Not SLED (4),
-        # unclear (5), review off (6), federal-only (7) and outside the US
-        # only (8) never write, so they never open a pull request.
+        # unclear (5), review off (6), federal-only (7), outside the US only
+        # (8), not from the form (9) and the day's reviews used up (10)
+        # never write, so they never open a pull request.
         # No --review on this pass: one model call a submission.
         if: steps.propose.outputs.status == '0'
         env:
@@ -171,6 +229,12 @@ jobs:
             PERSON=1
           elif [ "$PROPOSE_STATUS" = "8" ]; then
             MSG="Held for a person: the company's own site reads as selling only to governments outside the US, and this board lists companies that sell to US state and local government or schools. Nothing has been added, and the issue stays open."
+            PERSON=1
+          elif [ "$PROPOSE_STATUS" = "9" ]; then
+            MSG="The automatic review runs only on suggestions sent through the form on the SLED JOBS site, so a person will look at this one. Nothing has been added."
+            PERSON=1
+          elif [ "$PROPOSE_STATUS" = "10" ]; then
+            MSG="Today's automatic reviews are used up, so a person will look at this suggestion. Nothing has been added."
             PERSON=1
           else
             MSG="The bot could not add this automatically. Its findings are below; a person needs to fill the gaps."

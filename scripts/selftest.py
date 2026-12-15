@@ -5214,7 +5214,7 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
 
     asked_urls, calls, hops = [], [], []
 
-    def run(pages, answer, *, key="k", today=None, url=None):
+    def run(pages, answer, *, key="k", today=None, url=None, gate=None):
         url = url or next(iter(pages))
         asked_urls.clear()
         calls.clear()
@@ -5245,7 +5245,7 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
         if key is not None:
             llm.key = lambda: key
         try:
-            return sr.review(url, reviews_today=today)
+            return sr.review(url, reviews_today=today, gate=gate)
         finally:
             fp.grab, llm.ask, llm.key, sr._asked = keep
 
@@ -5356,8 +5356,33 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
         if r["verdict"] != sr.UNCLEAR or calls:
             errors += fail(f"{label}: verdict {r['verdict']}, {len(calls)} model call(s); "
                            f"it must be unclear and ask nothing")
+        if label == "the day's budget spent" and (r.get("held") != sr.CAP or asked_urls):
+            errors += fail(f"a day over budget read {len(asked_urls)} page(s) or did not say "
+                           f"the day's reviews are used up: {r}")
     if run(gov, yes, today=sr.MAX_PER_DAY)["verdict"] != sr.BELONGS:
         errors += fail("the last review of the day's budget was refused")
+
+    # THE WORKFLOW'S GATE, SECOND FENCE (launch, 2026-12-14). add-company.yml
+    # hands the key over only when its gate said "run"; whatever else it said
+    # is held here, in its own sentence, before a page is read - even with a
+    # key in hand - and a gate that did not finish asks nothing either.
+    for gate in ("stranger", "cap", "off"):
+        r = run(gov, yes, gate=gate)
+        said = sr.report(r)
+        if r["verdict"] != sr.UNCLEAR or r.get("held") != gate or asked_urls or calls \
+                or sr.SAYS[gate] not in said:
+            errors += fail(f"the gate said {gate!r} and the review read {len(asked_urls)} "
+                           f"page(s), made {len(calls)} call(s) or did not say why: {said!r}")
+    for gate in ("", "maybe"):
+        r = run(gov, yes, gate=gate)
+        if r["verdict"] != sr.UNCLEAR or r.get("held") or asked_urls or calls:
+            errors += fail(f"a gate that did not finish ({gate!r}) let the review read "
+                           f"{len(asked_urls)} page(s) or ask {len(calls)} time(s): {r}")
+    if run(gov, yes, gate="run")["verdict"] != sr.BELONGS or len(calls) != 1:
+        errors += fail("the gate said 'run' and the review did not ask")
+    if set(sr.GATES) != {"run", sr.OFF, sr.STRANGER, sr.CAP}:
+        errors += fail(f"sled_review.GATES is {sr.GATES}, not the four answers the "
+                       f"workflow's gate gives")
 
     # THE BLIND REVIEW OF 2026-11-24, one case each.
     #
@@ -5566,9 +5591,27 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
     if rc != add_company.ALREADY_TRACKED or calls:
         errors += fail(f"a company already on file returned {rc} or cost a model call "
                        f"({len(calls)})")
+    # ...and the gate's answers, through the whole path: a stranger's issue
+    # and a full day are answered without a page read or a call, a company
+    # already on file is still answered first, whoever opened the issue
+    for argv, want in ((["--gate", "stranger"], add_company.NOT_FROM_THE_FORM),
+                       (["--gate", "cap"], add_company.DAY_IS_FULL),
+                       (["--gate", "off"], add_company.REVIEW_OFF),
+                       (["--gate", "run", "--reviews-today", str(sr.MAX_PER_DAY + 1)],
+                        add_company.DAY_IS_FULL)):
+        rc, said, rows = drive(["https://permitly.test/", "--review", *argv], gov, yes, base)
+        if rc != want or "PROPOSED" in said or len(rows) != 1 or asked_urls or calls:
+            errors += fail(f"add_company {' '.join(argv)} returned {rc}, not {want}, or read "
+                           f"{len(asked_urls)} page(s), asked {len(calls)} time(s) or "
+                           f"proposed: {said[-200:]!r}")
+    rc, said, rows = drive(["https://acme.test/", "--review", "--gate", "stranger"],
+                           gov, yes, base)
+    if rc != add_company.ALREADY_TRACKED:
+        errors += fail(f"a stranger's suggestion of a company already on file returned {rc}, "
+                       f"not ALREADY_TRACKED")
     codes = (0, 1, add_company.ALREADY_TRACKED, add_company.NOT_SLED,
              add_company.NEEDS_PERSON, add_company.REVIEW_OFF, add_company.FEDERAL_ONLY,
-             add_company.ABROAD_ONLY)
+             add_company.ABROAD_ONLY, add_company.NOT_FROM_THE_FORM, add_company.DAY_IS_FULL)
     if len(set(codes)) != len(codes):
         errors += fail(f"add_company's exit codes are not {len(codes)} distinct answers")
 
@@ -5907,17 +5950,24 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
                        f"empty gave {off.get('held') or off['verdict']}, set gave "
                        f"{on['verdict']} with {ran} call(s)")
     # ...and CLAUDE.md says how to turn it on and off, at the cost the code
-    # gives: one call of about 7,500 tokens in and 300 out on sr.MODEL
+    # gives: one call of about 7,500 tokens in and 300 out on sr.MODEL, and
+    # at most MAX_OUT out. Since the nightly role review reads the same
+    # secret (2026-12-08), deleting it is no longer this review's off switch:
+    # the ADD_COMPANY_REVIEW variable is (launch, 2026-12-14).
     cost = 7500 * llm.PRICES[sr.MODEL][0] / 1e6 + 300 * llm.PRICES[sr.MODEL][1] / 1e6
+    worst = 7500 * llm.PRICES[sr.MODEL][0] / 1e6 + sr.MAX_OUT * llm.PRICES[sr.MODEL][1] / 1e6
     doc = " ".join((ROOT / "CLAUDE.md").read_text().split())
     for words, ok in (("gh secret set ANTHROPIC_API_KEY", True),
-                      ("gh secret delete ANTHROPIC_API_KEY", True),
+                      ("gh variable set ADD_COMPANY_REVIEW --body off", True),
+                      ("gh variable delete ADD_COMPANY_REVIEW", True),
                       ("about 2 cents a suggestion", round(cost * 100) == 2),
-                      (f"under $1 a day at the form's {sr.MAX_PER_DAY}-a-day cap",
-                       cost * sr.MAX_PER_DAY < 1)):
+                      (f"{round(worst * 1000) / 10:g} cents at most", True),
+                      (f"at most about {round(worst * sr.MAX_PER_DAY * 100)} cents a day at "
+                       f"the {sr.MAX_PER_DAY}-a-day cap",
+                       worst * sr.MAX_PER_DAY <= 0.25 + 1e-9)):
         if words not in doc or not ok:
             errors += fail(f"CLAUDE.md does not say {words!r}, or the code no longer makes it "
-                           f"true (one review about ${cost:.3f})")
+                           f"true (one review about ${cost:.3f}, ${worst:.3f} at most)")
 
     # THE PAGES COME THROUGH THE REPO'S OWN READER, never a bare request
     src = (ROOT / "scripts" / "sled_review.py").read_text()
@@ -5932,9 +5982,25 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
     for needle, why in (
             ('python scripts/add_company.py "$SUBMITTED_URL" --review',
              "the workflow does not run the review"),
-            ("ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}",
-             "the review step does not get the repository's model key"),
+            ("ANTHROPIC_API_KEY: ${{ steps.gate.outputs.review == 'run' && "
+             "secrets.ANTHROPIC_API_KEY || '' }}",
+             "the review step does not get the repository's model key, or gets it whatever "
+             "the gate said"),
             ('--reviews-today "$REVIEWS_TODAY"', "the workflow does not pass today's count"),
+            ("REVIEWS_TODAY: ${{ steps.gate.outputs.today }}",
+             "the review step does not read the gate's count"),
+            ('--gate "$GATE"', "the workflow does not pass the gate's answer"),
+            ("GATE: ${{ steps.gate.outputs.review }}", "the review step does not read the gate"),
+            ("AUTHOR_TYPE: ${{ github.event.issue.user.type }}",
+             "the gate does not read whether a bot opened the issue"),
+            ("AUTHOR_ASSOC: ${{ github.event.issue.author_association }}",
+             "the gate does not read who opened the issue"),
+            ("ISSUE: ${{ github.event.issue.number }}",
+             "the gate does not know which issue it is counting"),
+            ("SWITCH: ${{ vars.ADD_COMPANY_REVIEW }}",
+             "the gate does not read the ADD_COMPANY_REVIEW switch"),
+            ('PROPOSE_STATUS" = "9"', "the workflow does not say who the review runs for"),
+            ('PROPOSE_STATUS" = "10"', "the workflow does not say the day's reviews are used up"),
             ('PROPOSE_STATUS" = "4"', "the workflow does not answer a company that is not SLED"),
             ('PROPOSE_STATUS" = "5"', "the workflow does not hand an unclear review to a person"),
             ('PROPOSE_STATUS" = "6"', "the workflow does not say the review is switched off"),
@@ -5953,6 +6019,19 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
     write = wf[wf.find("--write"):]
     if "--review" in write.split("\n", 1)[0]:
         errors += fail("the --write pass reviews again: one model call a submission")
+    # THE KEY GOES TO ONE STEP, AFTER THE GATE: no other step can spend, and
+    # the gate runs before the step that can
+    at_gate = wf.find("- name: Who opened it, and today's count")
+    at_review = wf.find("- name: Review the company, then propose the entry")
+    if wf.count("secrets.ANTHROPIC_API_KEY") != 1 or not 0 <= at_gate < at_review \
+            or wf.find("secrets.ANTHROPIC_API_KEY") < at_review:
+        errors += fail("the model key reaches a step other than the review, or the review "
+                       "step comes before the gate that decides whether it may spend")
+    m = re.search(r'REVIEWS_PER_DAY: "(\d+)"', wf)
+    per_day = int(m.group(1)) if m else None
+    if per_day != sr.MAX_PER_DAY:
+        errors += fail(f"add-company.yml's REVIEWS_PER_DAY ({per_day}) is not "
+                       f"sled_review.MAX_PER_DAY ({sr.MAX_PER_DAY})")
 
     # THE WORKFLOW'S OWN SHELL, RUN (blind review, 2026-11-24): a count that
     # cannot be read asks nothing, and the URL passed on to the log, the
@@ -5992,17 +6071,92 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
             return p.returncode, dict(ln.split("=", 1) for ln in out.read_text().splitlines()
                                       if "=" in ln)
 
-    count, extract = step("Count today's reviews"), step("Extract the submitted URL")
+    count, extract = step("Who opened it, and today's count"), step("Extract the submitted URL")
     if not count or not extract:
-        errors += fail("add-company.yml lost its 'Count today's reviews' or 'Extract the "
-                       "submitted URL' step, so neither can be run here")
+        errors += fail("add-company.yml lost its 'Who opened it, and today's count' or "
+                       "'Extract the submitted URL' step, so neither can be run here")
     elif shutil.which("bash"):
-        for gh, want in (("exit 1", None), ("echo 'not a number'", None), ("echo 7", "7")):
-            rc, got = shell(count, {}, gh=gh)
-            n = got.get("today", "")
-            if rc or (n != want if want else not (n.isdigit() and int(n) > sr.MAX_PER_DAY)):
-                errors += fail(f"with `gh` answering {gh!r}, today's count is {n!r} (exit {rc}): "
-                               f"a count that cannot be read must ask nothing")
+        # THE GATE (launch, 2026-12-14), run: a stub `gh` answers the search
+        # with one count a page (gh applies the --jq itself), and the step's
+        # own env is given as GitHub would fill it. Only an issue opened by
+        # the site's form or a maintainer, by a person's account, under the
+        # day's cap and with the switch not turned off, may reach the model.
+        owner = {"AUTHOR_ASSOC": "OWNER", "AUTHOR_TYPE": "User"}
+        for gh, env_extra, today, review in (
+                ("exit 1", owner, None, "cap"),
+                ("echo 'not a number'", owner, None, "cap"),
+                ("true", owner, None, "cap"),
+                ("echo 7", owner, "8", "run"),
+                ("printf '3\\n4\\n'", owner, "8", "run"),
+                (f"echo {sr.MAX_PER_DAY - 1}", owner, str(sr.MAX_PER_DAY), "run"),
+                (f"echo {sr.MAX_PER_DAY}", owner, str(sr.MAX_PER_DAY + 1), "cap"),
+                ("echo 9999", owner, None, "cap"),
+                ("echo 0", {"AUTHOR_ASSOC": "COLLABORATOR", "AUTHOR_TYPE": "User"}, "1", "run"),
+                ("echo 0", {"AUTHOR_ASSOC": "MEMBER", "AUTHOR_TYPE": "User"}, "1", "run"),
+                ("echo 0", {"AUTHOR_ASSOC": "NONE", "AUTHOR_TYPE": "User"}, "1", "stranger"),
+                ("echo 0", {"AUTHOR_ASSOC": "CONTRIBUTOR", "AUTHOR_TYPE": "User"}, "1",
+                 "stranger"),
+                ("echo 0", {"AUTHOR_ASSOC": "FIRST_TIME_CONTRIBUTOR", "AUTHOR_TYPE": "User"},
+                 "1", "stranger"),
+                ("echo 0", {"AUTHOR_ASSOC": "OWNER", "AUTHOR_TYPE": "Bot"}, "1", "stranger"),
+                ("echo 0", {"AUTHOR_ASSOC": "COLLABORATOR", "AUTHOR_TYPE": "Bot"}, "1",
+                 "stranger"),
+                ("echo 0", {"AUTHOR_ASSOC": "", "AUTHOR_TYPE": ""}, "1", "stranger"),
+                ("exit 1", {"AUTHOR_ASSOC": "NONE", "AUTHOR_TYPE": "User"}, None, "stranger"),
+                ("echo 0", dict(owner, SWITCH="off"), "1", "off"),
+                ("echo 0", dict(owner, SWITCH="Off"), "1", "off"),
+                ("echo 0", dict(owner, SWITCH="no"), "1", "off"),
+                ("echo 0", dict(owner, SWITCH="on"), "1", "run"),
+                ("echo 0", dict(owner, SWITCH=""), "1", "run"),
+                ("echo 0", {"AUTHOR_ASSOC": "NONE", "AUTHOR_TYPE": "User", "SWITCH": "off"},
+                 "1", "off")):
+            with tempfile.TemporaryDirectory() as td:
+                args_file = pathlib.Path(td) / "gh.args"
+                rc, got = shell(count, dict({"ISSUE": "42", "SWITCH": "",
+                                             "REVIEWS_PER_DAY": str(per_day or 0),
+                                             "GH_ARGS": str(args_file)}, **env_extra),
+                                gh='printf \'%s\\0\' "$@" > "$GH_ARGS"\n' + gh)
+                sent = args_file.read_bytes().decode().split("\0") if args_file.exists() else []
+            n, said = got.get("today", ""), got.get("review", "")
+            if rc or said != review or (n != today if today else
+                                        not (n.isdigit() and int(n) > sr.MAX_PER_DAY)):
+                errors += fail(f"the gate, with `gh` answering {gh!r} for an issue opened by "
+                               f"{env_extra}, said {said!r} with today's count {n!r} (exit "
+                               f"{rc}); it must say {review!r}"
+                               + (f" with {today}" if today else
+                                  ", and a count that cannot be read must ask nothing"))
+            if gh == "echo 7":
+                q = next((b for b in sent if b.startswith("q=")), "")
+                jq = sent[sent.index("--jq") + 1] if "--jq" in sent else ""
+                if "--paginate" not in sent or "label:add-company" not in q \
+                        or "created:>=" not in q or "is:issue" not in q \
+                        or "select(.number != 42 " not in jq:
+                    errors += fail(f"the gate's search is not every page of today's "
+                                   f"add-company issues, this one left out: {sent!r}")
+                # THE FILTER ITSELF, through a real jq where there is one (gh
+                # runs gojq, the same language for this): two pages, a person
+                # and a bot, every standing, this issue left out, and a day past
+                # what search lists
+                elif shutil.which("jq"):
+                    def one(a, n, t="User"):
+                        return {"number": n, "user": {"type": t}, "author_association": a}
+                    page1 = {"total_count": 9, "items": [
+                        one("OWNER", 42), one("OWNER", 41), one("NONE", 40),
+                        one("COLLABORATOR", 39, "Bot"), one("COLLABORATOR", 38)]}
+                    page2 = {"total_count": 9, "items": [
+                        one("MEMBER", 37), one("CONTRIBUTOR", 36),
+                        one("FIRST_TIME_CONTRIBUTOR", 35), one("OWNER", 34, "Bot")]}
+                    big = {"total_count": 1001, "items": [one("OWNER", 41)]}
+                    outs = []
+                    for page in (page1, page2, big):
+                        r_ = subprocess.run(["jq", jq], input=json.dumps(page),
+                                            capture_output=True, text=True, timeout=30)
+                        outs.append(r_.stdout.strip() if r_.returncode == 0 else r_.stderr[:80])
+                    if outs != ["2", "1", "9999"]:
+                        errors += fail(f"the gate's filter counted {outs} on two pages and a "
+                                       f"day past 1,000 results, not ['2', '1', '9999']: only "
+                                       f"a person's issue opened by the owner, a member or a "
+                                       f"collaborator counts, never this one")
         for body, want in (
                 ("https://acme.example/?utm_source=x&email=visitor%40example.com\n\n---",
                  "https://acme.example/"),
@@ -6019,7 +6173,8 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
     # person passed, because the check only looked for the label's text). A
     # stub `gh` records what the step asks GitHub to do: only 3 and 4 close,
     # and everything that waits for a person - 6, the review switched off,
-    # and 7 and 8, held as federal-only or outside the US only - is labelled
+    # 7 and 8, held as federal-only or outside the US only, and the gate's 9
+    # and 10, not from the form and the day's reviews used up - is labelled
     # for one, left open, and told so in a sentence of its own.
     back = step("Report back on the issue")
     if not back:
@@ -6037,6 +6192,11 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
                                        "federal-only"),
                 ("8", "", False, True, "Held for a person: the company's own site reads as "
                                        "selling only to governments outside the US"),
+                ("9", "", False, True, "The automatic review runs only on suggestions sent "
+                                       "through the form on the SLED JOBS site, so a person "
+                                       "will look at this one."),
+                ("10", "", False, True, "Today's automatic reviews are used up, so a person "
+                                        "will look at this suggestion."),
                 ("1", "", False, True, "a person needs to fill the gaps")):
             with tempfile.TemporaryDirectory() as td:
                 log = pathlib.Path(td) / "gh.log"
