@@ -15178,12 +15178,19 @@ def check_the_private_backup_keeps_n_nights() -> int:
 
     A READ THAT WORKS CAN STILL FIND AN EMPTIED NAMESPACE (review, 2026-12-14:
     pruning was unconditional, so fourteen empty nights pushed out every good
-    copy, with exit 0 and one warning on the first night). A night holding
-    less than half of what the full nights before it held, in all or of one
-    watched prefix or table, is written, exits 4 and says so EVERY night, and
-    the newest full night stays outside the --keep window: KEEP+1 empty nights
-    after good ones still leave a good night whole. A night that holds them
-    again releases it; --accept-fall makes a real fall the new measure.
+    copy, with exit 0 and one warning on the first night). A night that lacks
+    max(3, a quarter) of the keys of one watched prefix or table that the
+    night before held (max(10, half) for saved roles) is written, exits 4 and
+    says so EVERY night, and the night before the fall stays outside the
+    --keep window: KEEP+1 empty nights after good ones still leave a good
+    night whole. A night holding three quarters of ITS keys again releases
+    it; --accept-fall makes a real fall the new measure.
+
+    BY KEY, NEVER BY COUNT (second review, 2026-12-14), in
+    _backup_judges_a_fall_by_key: (A) as many new sign-ups as were wiped do
+    not release the pin; (B) a wipe in two steps keeps the night before the
+    first step, not the half-empty one between; (C) a prefix of fewer than
+    ten records is still watched.
     """
     errors = 0
     w = _backup_world()
@@ -15248,16 +15255,22 @@ def check_the_private_backup_keeps_n_nights() -> int:
         if rc != 1:
             errors += fail(f"--keep 0 was accepted (exit {rc}); it would prune every night")
         # a sharp fall says so, and is not a success
-        n = w.dest / "2026-12-08"
-        bp.make_private_dir(n)
-        bp.write_private(n / bp.SUMMARY_FILE, json.dumps({"kv_records": 400, "d1_rows": 100}))
+        extra = {f"sub:SHARPSUB{i:02d}": (b'{"confirmed": true}', None, None) for i in range(40)}
+        w.kv.update(extra)
+        rc, out = w.run("--keep", "30", today=dt.date(2026, 12, 8))
+        if rc != 0:
+            errors += fail(f"a night with more records than the last fell (exit {rc}): "
+                           f"{out.strip()[-200:]!r}")
+        for k in extra:
+            del w.kv[k]
         rc, out = w.run("--keep", "30", today=dt.date(2026, 12, 9))
-        if rc != 4 or "WARNING" not in out or "500" not in out:
+        if rc != 4 or "WARNING" not in out or "KV sub 3 of its 43" not in out \
+                or "2026-12-08 is kept" not in out:
             errors += fail(f"a night with a fraction of the last night's records passed as a "
                            f"success (exit {rc}): {out.strip()[-200:]!r}")
     finally:
         w.close()
-    return errors + _backup_survives_a_wipe()
+    return errors + _backup_survives_a_wipe() + _backup_judges_a_fall_by_key()
 
 
 def _backup_survives_a_wipe() -> int:
@@ -15312,7 +15325,7 @@ def _backup_survives_a_wipe() -> int:
         for k in [k for k in w.kv if k.startswith("sub:")]:
             del w.kv[k]
         rc, out = w.run(today=day)
-        if rc != 4 or "KV sub 0" not in out or not (w.dest / back).is_dir():
+        if rc != 4 or "KV sub 0 of its 32" not in out or not (w.dest / back).is_dir():
             errors += fail(f"every subscription gone, and the night passed (exit {rc}): "
                            f"{out.strip()[-200:]!r}")
         day += dt.timedelta(days=1)
@@ -15326,6 +15339,166 @@ def _backup_survives_a_wipe() -> int:
         if rc != 0 or "WARNING" in out:
             errors += fail(f"the night after an accepted fall still fell (exit {rc}): "
                            f"{out.strip()[-200:]!r}")
+    finally:
+        w.close()
+    return errors
+
+
+def _backup_subs(night: pathlib.Path) -> set:
+    import backup_private as bp
+    if not (night / bp.KV_FILE).is_file():
+        return set()
+    return {r["key"] for r in json.loads((night / bp.KV_FILE).read_text())
+            if r["key"].startswith("sub:")}
+
+
+def _backup_judges_a_fall_by_key() -> int:
+    """A fall is WHICH records are gone, never how many are left (second
+    review, 2026-12-14, against counts): every run here is --keep 1, so the
+    only thing that can keep the first night is the pin."""
+    errors = 0
+
+    def nights_of(w, days):
+        """(night, exit, log, summary, the subscriptions 12-01 holds then)"""
+        out = []
+        for i, change in enumerate(days):
+            change(w)
+            day = dt.date(2026, 12, 1 + i)
+            rc, out_ = w.run("--keep", "1", today=day)
+            out.append((day.isoformat(), rc, out_, w.bp.summary_of(w.dest / day.isoformat()) or {},
+                        _backup_subs(w.dest / "2026-12-01")))
+        return out
+
+    def subs(n, tag):
+        return {f"sub:{tag}{i:02d}": (b'{"confirmed": true}', None, None) for i in range(n)}
+
+    def drop_subs(w, keep=()):
+        for k in [k for k in w.kv if k.startswith("sub:") and k not in keep]:
+            del w.kv[k]
+
+    # (A) A WIPE OF 42 IS NOT UNDONE BY NEW SIGN-UPS. By counts, 21 of them
+    # made a night "full" again and the last copy of the 42 was pruned with
+    # exit 0; here not even 50 do, and only the 42's own keys let it go.
+    w = _backup_world()
+    try:
+        w.kv.update(subs(40, "WIPED"))
+        first = {k for k in w.kv if k.startswith("sub:")}
+        back = sorted(first)
+        ran = nights_of(w, [
+            lambda w: None,                                          # 12-01: 42
+            lambda w: drop_subs(w),                                  # 12-02: 0
+            lambda w: w.kv.update(subs(21, "NEWA")),                 # 12-03: 21 new
+            lambda w: w.kv.update(subs(29, "NEWB")),                 # 12-04: 50 new
+            lambda w: w.kv.update({k: (b"{}", None, None) for k in back[:30]}),  # 30 of 42
+            lambda w: w.kv.update({k: (b"{}", None, None) for k in back[30:32]}),  # 32 of 42
+        ])
+        for night, rc, out, s, held in ran[1:5]:
+            if rc != 4 or "WARNING" not in out or s.get("pinned") != "2026-12-01" \
+                    or held != first:
+                errors += fail(f"(A) after a wipe of 42 subscriptions, {night} (with "
+                               f"{(s.get('kv_by_prefix') or {}).get('sub', 0)} sign-ups, new "
+                               f"ones included) let the night that held the 42 go (exit {rc}, "
+                               f"pinned {s.get('pinned')}): {out.strip()[-240:]!r}")
+                break
+        if "KV sub 0 of its 42 (and 21 new)" not in ran[2][2]:
+            errors += fail(f"(A) the warning does not count what is missing apart from what is "
+                           f"new: {ran[2][2].strip()[-240:]!r}")
+        night, rc, out, s, held = ran[5]
+        if rc != 0 or "WARNING" in out or s.get("pinned") or held:
+            errors += fail(f"(A) a night holding three quarters of the pinned night's own "
+                           f"records did not let it go (exit {rc}): {out.strip()[-240:]!r}")
+    finally:
+        w.close()
+    # ... and in ONE night: the 42 gone and 42 others signed up between two runs
+    w = _backup_world()
+    try:
+        w.kv.update(subs(40, "WIPED"))
+        ran = nights_of(w, [lambda w: None,
+                            lambda w: (drop_subs(w), w.kv.update(subs(42, "SWAP")))])
+        night, rc, out, s, held = ran[1]
+        if rc != 4 or "KV sub 0 of its 42 (and 42 new)" not in out or len(held) != 42:
+            errors += fail(f"(A) 42 subscriptions swapped for 42 others in one night passed "
+                           f"(exit {rc}): {out.strip()[-240:]!r}")
+    finally:
+        w.close()
+
+    # (B) A WIPE IN TWO STEPS, 32 -> 18 -> 0, keeps the night of 32. By counts
+    # 18 was not "less than half", so the 18-night was the one kept.
+    w = _backup_world()
+    try:
+        w.kv.update(subs(30, "STEP"))
+        first = {k for k in w.kv if k.startswith("sub:")}
+        ran = nights_of(w, [lambda w: None,
+                            lambda w: drop_subs(w, keep=sorted(first)[:18]),
+                            lambda w: drop_subs(w)])
+        got = [(n, rc, s.get("pinned")) for n, rc, _, s, _ in ran]
+        want = [("2026-12-01", 0, None), ("2026-12-02", 4, "2026-12-01"),
+                ("2026-12-03", 4, "2026-12-01")]
+        if got != want or ran[2][4] != first \
+                or (w.dest / "2026-12-02").exists() or "KV sub 0 of its 32" not in ran[2][2]:
+            errors += fail(f"(B) a wipe in two steps (32, 18, 0) did not keep the night of 32: "
+                           f"(night, exit, pinned) {got}, left "
+                           f"{[d.name for d in w.bp.nights(w.dest)]}")
+    finally:
+        w.close()
+
+    # (C) FEWER THAN TEN IS STILL WATCHED (launch: few subscribers). 5 wiped is
+    # a fall; 3 of the 5 back with 4 new is not a fall, and not enough to let
+    # go either; all lost again is measured from the first night, not from the
+    # night in between; 4 of 5 lets go. Three saved_owners rows are a fall.
+    # Saved roles get more room, max(10, half): 9 of 20 gone passes, 10 do not.
+    w = _backup_world()
+    try:
+        w.kv.update(subs(3, "FEW"))
+        first = sorted(k for k in w.kv if k.startswith("sub:"))
+        put = lambda keys: (lambda w: w.kv.update({k: (b"{}", None, None) for k in keys}))
+        ran = nights_of(w, [lambda w: None,                                   # 12-01: 5
+                            lambda w: drop_subs(w),                           # 12-02: 0
+                            lambda w: (put(first[:3])(w), w.kv.update(subs(4, "NEWC"))),
+                            lambda w: drop_subs(w, keep=[k for k in w.kv if "NEWC" in k]),
+                            put(first[:4])])                                  # 12-05: 4 of 5
+        got = [(n, rc, s.get("pinned"), s.get("fell"), len(held)) for n, rc, _, s, held in ran]
+        want = [("2026-12-01", 0, None, [], 5),
+                ("2026-12-02", 4, "2026-12-01", ["KV sub"], 5),
+                ("2026-12-03", 4, "2026-12-01", [], 5),
+                ("2026-12-04", 4, "2026-12-01", ["KV sub"], 5),
+                ("2026-12-05", 0, None, [], 0)]
+        if got != want:
+            errors += fail(f"(C) five subscriptions are not watched as the rule says: "
+                           f"(night, exit, pinned, fell, subscriptions 12-01 holds) {got}, "
+                           f"not {want}")
+        if "KV sub 0 of its 5" not in ran[1][2] or "KV sub 3 of its 5 (and 4 new)" not in ran[2][2]:
+            errors += fail(f"(C) the warning about five subscriptions does not count them: "
+                           f"{ran[1][2].strip()[-200:]!r} / {ran[2][2].strip()[-200:]!r}")
+    finally:
+        w.close()
+    w = _backup_world()
+    try:
+        w.db.executemany("INSERT INTO saved_roles VALUES (?, ?, ?, ?, ?)",
+                         [(f"ROWOWNERMARK{i % 3}", f"more-{i}", "x", "2026-12-01T00:00:00Z", None)
+                          for i in range(12)])
+        roles = w.db.execute("SELECT * FROM saved_roles ORDER BY owner, id").fetchall()
+        owners = w.db.execute("SELECT * FROM saved_owners").fetchall()
+
+        def roles_left(n):
+            def go(w):
+                w.db.execute("DELETE FROM saved_roles")
+                w.db.executemany("INSERT INTO saved_roles VALUES (?, ?, ?, ?, ?)", roles[:n])
+            return go
+        ran = nights_of(w, [lambda w: None,                                   # 20 roles, 3 owners
+                            lambda w: w.db.execute("DELETE FROM saved_owners"),
+                            lambda w: w.db.executemany(
+                                "INSERT INTO saved_owners VALUES (?, ?, ?, ?)", owners),
+                            roles_left(11),                                   # 9 of 20 gone
+                            roles_left(20),
+                            roles_left(10)])                                  # 10 of 20 gone
+        got = [(rc, s.get("fell")) for _, rc, _, s, _ in ran]
+        want = [(0, []), (4, ["D1 saved_owners"]), (0, []), (0, []), (0, []),
+                (4, ["D1 saved_roles"])]
+        if got != want:
+            errors += fail(f"(C) the D1 tables are not judged by their rules (three owners "
+                           f"gone is a fall; saved roles fall at max(10, half)): (exit, fell) "
+                           f"{got}, not {want}")
     finally:
         w.close()
     return errors

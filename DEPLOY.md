@@ -273,18 +273,26 @@ anything when a read fails (it exits non-zero, keeps the last good nights and
 says why), or hold a token that can write.
 
 **If the records fall.** A read that works can still find an emptied
-namespace. When a night holds less than half of what the nights before held
-(in all, or of subscriptions, claims or saved roles), its log says WARNING
-with the counts, the run exits 4, and the newest night that still held them
-is kept past the 14 until a night holds them again. It says so every night,
-not once. If something was lost, restore from the night the warning names
-(RESTORE, below). If the fall is real (you cleared out test sign-ups, say),
-say so once, by hand:
+namespace. Each night is checked against the night before by WHICH records it
+holds, not how many: subscriptions, their address index, claims, the claims
+each company holds, saved roles and the people who saved them, each on its
+own. When tonight is missing at least 3 of one kind, and at least a quarter of
+what the night before held (saved roles: at least 10 and half, since people
+unsave all the time), its log says WARNING with the counts, the run exits 4,
+and the night before the fall is kept past the 14. New sign-ups never make up
+for missing ones, and a further loss on a later night still keeps the night
+before the first. It says so every night until a night holds three quarters
+of that night's own records again, in every kind. If something was lost, restore from the night
+the warning names (RESTORE, below). If the fall is real (you cleared out test
+sign-ups, say), say so once, by hand:
 ```
 python3 ~/govtech-dock-backup/scripts/backup_private.py --accept-fall
 ```
 That run's night becomes the one the next are measured against, and the
-night it was keeping is pruned like any other.
+night it was keeping is pruned like any other. What this does not catch: a
+loss spread over many nights, each one below those thresholds, so after a few
+weeks of that no night in the 14 may hold the records, and only Time
+Machine, if it is on, reaches further back.
 
 **Your steps:**
 1. **Its own copy of the code**, which nothing else edits:

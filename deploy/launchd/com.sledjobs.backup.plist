@@ -8,9 +8,9 @@
   (folders 700, files 600) and keeps the last 14 nights. Not ~/Documents:
   iCloud syncs that folder on this Mac, and the copy must stay here. The log
   says counts only, never a record. A night that cannot be read writes
-  nothing and prunes nothing, and says why in the log. A night holding less
-  than half of what the nights before held is written, exits 4 with a
-  WARNING, and the last full night is kept past the 14.
+  nothing and prunes nothing, and says why in the log. A night missing a
+  share of the very records the night before held is written, exits 4 with
+  a WARNING, and the night before the fall is kept past the 14.
 
   It needs two files first, both in ~/.config/sledjobs: cf_backup_token (a
   READ-ONLY Cloudflare token) and cf_backup.json (three ids, nothing secret).

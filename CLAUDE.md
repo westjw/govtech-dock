@@ -7934,16 +7934,27 @@ DEPLOY.md §3h.
 - **Read everything, then write.** A failed read exits 2 with no night written
   and nothing pruned. Pruning removes only real date-named folders inside a
   folder that carries its marker, never through a symlink.
-- **A fall is not a success, and never prunes the last full night** (review,
-  2026-12-14: pruning was unconditional, so fourteen nights of an emptied
-  namespace pushed out every good copy with exit 0 and one warning). A night
-  holding less than half of what the full nights before it held, of anything
-  there were `FALL_FLOOR` (10) of (the whole, each `FALL_WATCH` prefix, each
-  D1 table), is written, exits 4 and warns EVERY night; `prune` keeps the
-  newest full night outside the window until a night holds them again.
-  `--accept-fall`, by hand and never in the plist, makes a real fall the new
-  measure (`full_nights` stops at it). Claim proposals and release
-  tombstones expire by design, so they count only in the whole.
+- **A fall is not a success, and never prunes the last night that held the
+  records** (review, 2026-12-14: pruning was unconditional, so fourteen
+  nights of an emptied namespace pushed out every good copy with exit 0 and
+  one warning).
+- **A fall is judged by KEY IDENTITY, never by counts** (second review,
+  2026-12-14: by counts, 21 new sign-ups after a wipe of 42 released the pin
+  and pruned the last copy of the 42 with exit 0; a wipe in two steps kept
+  the half-empty night; a prefix under 10 was never checked). Each watched
+  set (`FALL_WATCH` KV prefixes sub, em, claim, claimco; each D1 table by
+  its primary key) is read from the night's own files (`night_keys`).
+  Tonight fell when it lacks at least max(3, a quarter) of the keys the
+  reference night held (`FALL_RULE`; saved_roles max(10, half),
+  `FALL_RULES`). The night before the fall is PINNED (`summary.pinned`, and
+  every later night names it, so `reference()` follows the pin back to
+  where the loss started): kept past `--keep`, exit 4 and a WARNING every
+  night, until a night holds `HOLD_AGAIN` (three quarters) of the pinned
+  night's OWN keys in every set (new keys never count) or the owner runs
+  `--accept-fall`, by hand and never in the plist. Claim proposals and
+  release tombstones expire by design and are not watched. A loss spread
+  over many nights, each below the thresholds, is the accepted residual
+  (DEPLOY.md §3h says so).
 - **Counts only in the log.** It never prints a key (a `sub:` key IS the
   subscriber's credential), a value, a row, an exception's text (requests
   puts the URL in it, and a value's URL holds the key), or Cloudflare's own

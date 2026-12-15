@@ -47,22 +47,26 @@ WHAT IT NEVER DOES.
   - Write anything when a read failed. Everything is read into memory first;
     a failure exits non-zero (2), writes no night and prunes nothing, so a
     week of failures still leaves the last good nights.
-  - Prune away the last good night. A read that WORKS can still find an
-    emptied namespace, and that night is written like any other; but when it
-    holds less than half of what the nights before held (in all, or of one
-    kind it watches), it exits 4, says so every night it stays that way, and
-    the newest night that still held them is kept outside the --keep window.
-    Fourteen empty nights do not push the last full one out. When the fall is
-    real (a purge, say), one run with --accept-fall makes that night the one
-    the next are measured against.
+  - Prune away the last night that held the records. A read that WORKS can
+    still find an emptied namespace, and that night is written like any
+    other; but when it LACKS a share of the very records the night before
+    held (subscriptions, the address index, claims, saved roles, each judged
+    by its own keys, so new sign-ups never stand in for lost ones), it exits
+    4, and the night before the fall is pinned: kept outside the --keep
+    window, named in a WARNING every night, until a night holds three
+    quarters of its records again. Fourteen empty nights do not push it out,
+    and a wipe in two steps pins the night before the first. When the fall
+    is real (a purge, say), one run with --accept-fall makes that night the
+    one the next are measured against. A slow loss, each night below the
+    thresholds, is not caught (DEPLOY.md §3h).
   - Hold a token that can write. It reads ~/.config/sledjobs/cf_backup_token,
     an API token with Workers KV Storage: Read and D1: Read on this account
     only; the ids it needs are in ~/.config/sledjobs/cf_backup.json, which
     holds nothing secret. Restoring is wrangler, signed in as the owner.
 
 Exit codes: 0 done; 1 refused (setup, token, destination); 2 could not read
-from Cloudflare; 3 could not write the copy; 4 written, but it holds far fewer
-records than the nights before (the last full night is kept).
+from Cloudflare; 3 could not write the copy; 4 written, but it lacks records an
+earlier night held (that night is kept).
 """
 from __future__ import annotations
 
@@ -85,14 +89,22 @@ CF = "https://api.cloudflare.com/client/v4"
 AGENT = "govtech-dock/1.0 private-backup (+https://github.com/westjw/govtech-dock)"
 
 KEEP = 14
-# A night "fell" when it holds less than half of the most any full night
-# before it held, of something there were at least FALL_FLOOR of: all its
-# records and rows, each KV prefix in FALL_WATCH, or each D1 table. Claim
-# proposals (90 days) and release tombstones (400 days) expire by design, so
-# they count in the whole and are not watched on their own.
-FALL_FLOOR = 10
+# A FALL IS WHICH RECORDS ARE GONE, NEVER HOW MANY ARE LEFT (review,
+# 2026-12-14: by counts, 21 new sign-ups after a wipe of 42 made a night
+# "full" again and the last copy of the 42 was pruned with exit 0). Each
+# watched set is a KV prefix's record names or a D1 table's primary keys.
+# Tonight fell when it lacks at least max(floor, share) of the keys the
+# reference night held in any one set: (3, a quarter) for most, (10, half) for
+# saved roles, which people unsave all the time and whose tombstones go at 90
+# days. Claim proposals (90 days) and release tombstones (400 days) expire by
+# design, so they are copied and not watched.
 FALL_WATCH = ("sub", "em", "claim", "claimco")
-ALL_PARTS = "records and rows"
+FALL_RULE = (3, 0.25)
+FALL_RULES = {"D1 saved_roles": (10, 0.50)}
+# A fall pins the night before it, and that night is kept past --keep until a
+# later night holds this share of ITS keys again in every set (keys it never
+# held do not count), or the owner runs --accept-fall.
+HOLD_AGAIN = 0.75
 MARKER = ".sledjobs-private-backup"
 # Every file this writes ends .private.json or .private.sql, and .gitignore
 # ignores both anywhere in the tree (check_a_private_backup_cannot_be_committed).
@@ -565,50 +577,90 @@ def summary_of(night: pathlib.Path) -> dict | None:
     return s if isinstance(s, dict) else None
 
 
-def parts_of(s: dict | None) -> dict[str, int] | None:
-    """A night's counts as the fall check compares them: the whole, each
-    watched KV prefix and each D1 table (a table not made yet is 0)."""
-    if not isinstance(s, dict):
+def watched_keys(records, tables) -> dict[str, set] | None:
+    """Each watched set's keys: a KV prefix's record names, a D1 table's
+    primary keys (a table not made yet holds none). None for a copy that does
+    not read as one. They stay in memory; the log only ever counts them."""
+    if not isinstance(records, list) or not isinstance(tables, dict):
+        return None
+    out: dict[str, set] = {f"KV {p}": set() for p in FALL_WATCH}
+    for r in records:
+        if isinstance(r, dict) and isinstance(r.get("key"), str) \
+                and prefix_of(r["key"]) in FALL_WATCH:
+            out[f"KV {prefix_of(r['key'])}"].add(r["key"])
+    for t, keys in D1_KEYS.items():
+        rows = tables.get(t) or []
+        if not isinstance(rows, list):
+            return None
+        out[f"D1 {t}"] = {json.dumps([row.get(k) for k in keys]) for row in rows
+                          if isinstance(row, dict)}
+    return out
+
+
+def night_keys(night: pathlib.Path) -> dict[str, set] | None:
+    """The watched keys a night's own copy holds, read from its files."""
+    if night.is_symlink() or not night.is_dir():
         return None
     try:
-        out = {ALL_PARTS: int(s["kv_records"]) + int(s["d1_rows"])}
-        kv, d1 = s.get("kv_by_prefix"), s.get("d1_by_table")
-        if isinstance(kv, dict):
-            out.update({f"KV {p}": int(kv.get(p) or 0) for p in FALL_WATCH})
-        if isinstance(d1, dict):
-            out.update({f"D1 {t}": int(d1.get(t) or 0) for t in D1_COLUMNS})
-    except (KeyError, TypeError, ValueError):
+        return watched_keys(json.loads((night / KV_FILE).read_text()),
+                            json.loads((night / D1_FILE).read_text()))
+    except (OSError, ValueError):
         return None
-    return out
 
 
-def full_nights(root: pathlib.Path, tonight: str) -> list[tuple[pathlib.Path, dict]]:
-    """The nights a new one is measured against, newest first: every night
-    but tonight whose summary reads and that did not fall, back to the newest
-    one whose fall was accepted (--accept-fall), where the count starts again."""
-    out = []
+def reference(root: pathlib.Path, tonight: str):
+    """(night, its keys, pinned) that tonight is measured against, or None.
+
+    While a fall is pinned it is the night the newest night names as pinned:
+    the night before the FIRST fall, so a wipe in two steps is measured from
+    where it started. Otherwise the newest night before tonight. A night that
+    fell but names no readable pin is passed over; so is tonight's own
+    folder, an earlier run of tonight, except for the pin it names or a fall
+    it accepted (the owner's word stands for the rest of the night)."""
     for d in nights(root):
-        if d.name == tonight:
+        s = summary_of(d) or {}
+        pin = s.get("pinned")
+        if isinstance(pin, str) and NIGHT.fullmatch(pin) and pin < d.name and pin != tonight:
+            keys = night_keys(root / pin)
+            if keys is not None:
+                return root / pin, keys, True
             continue
-        s = summary_of(d)
-        parts = parts_of(s)
-        if parts is None or s.get("fell"):
+        if s.get("fell") or (d.name == tonight and not s.get("accepted_fall")):
             continue
-        out.append((d, parts))
-        if s.get("accepted_fall"):
-            break
-    return out
+        keys = night_keys(d)
+        if keys is not None:
+            return d, keys, False
+    return None
 
 
-def fallen(parts: dict[str, int], full: list[tuple[pathlib.Path, dict]]) -> list[tuple[str, int, int]]:
-    """(what, tonight, the most a full night held) for each count tonight
-    holds less than half of."""
+def fallen(now: dict[str, set], before: dict[str, set]) -> list[tuple[str, int, int]]:
+    """(set, keys `before` held, how many of them `now` lacks) for each set
+    `now` lacks at least max(floor, share) of. New keys never make up for
+    missing ones."""
     out = []
-    for k, n in parts.items():
-        most = max((p[k] for _, p in full if k in p), default=0)
-        if most >= FALL_FLOOR and n * 2 < most:
-            out.append((k, n, most))
+    for name, had in before.items():
+        lacks = len(had - now.get(name, set()))
+        floor, share = FALL_RULES.get(name, FALL_RULE)
+        if lacks and lacks >= floor and lacks >= share * len(had):
+            out.append((name, len(had), lacks))
     return out
+
+
+def held_again(now: dict[str, set], pinned: dict[str, set]) -> bool:
+    """Does `now` hold HOLD_AGAIN of the pinned night's own keys in every set?"""
+    return all(len(had & now.get(name, set())) >= HOLD_AGAIN * len(had)
+               for name, had in pinned.items())
+
+
+def short_of(now: dict[str, set], before: dict[str, set], sets) -> str:
+    """'KV sub 0 of its 42 (and 21 new)' for each set named: counts only."""
+    bits = []
+    for name in sets:
+        had, got = before.get(name, set()), now.get(name, set())
+        new = len(got - had)
+        bits.append(f"{name} {len(had & got)} of its {len(had)}"
+                    + (f" (and {new} new)" if new else ""))
+    return ", ".join(bits)
 
 
 def clear_leftovers(root: pathlib.Path) -> None:
@@ -674,13 +726,20 @@ def backup(cfg: dict, token: str, root: pathlib.Path, keep: int, today: dt.date,
     clear_leftovers(root)
     # A NIGHT THAT READ AN EMPTIED NAMESPACE IS STILL A NIGHT: it is written,
     # since it is what Cloudflare holds. What it may not do is push the last
-    # full night out of the window, a night at a time, until none is left.
-    full = full_nights(root, night)
-    fall = fallen(parts_of(summary), full)
+    # night that held the records out of the window, a night at a time, until
+    # none is left. Judged by WHICH keys are gone, so new ones never hide a loss.
+    now = watched_keys(records, tables)
+    ref = reference(root, night)
+    fall = fallen(now, ref[1]) if ref else []
+    was_pinned = bool(ref and ref[2])
+    released = was_pinned and not fall and held_again(now, ref[1])
+    pinned = None if accept_fall or not ref or not (fall or (was_pinned and not released)) \
+        else ref[0].name
+    summary["measured_against"] = ref[0].name if ref else None
     summary["fell"] = [] if accept_fall else [k for k, _, _ in fall]
-    if fall and accept_fall:
+    summary["pinned"] = pinned
+    if accept_fall and (fall or was_pinned):
         summary["accepted_fall"] = True
-    pinned = full[0][0].name if summary["fell"] else None
     try:
         where = write_night(root, night, {
             KV_FILE: json.dumps(records, ensure_ascii=False, indent=1) + "\n",
@@ -699,16 +758,24 @@ def backup(cfg: dict, token: str, root: pathlib.Path, keep: int, today: dt.date,
     print("  D1: " + ", ".join(f"{t} {'not made yet' if r is None else f'{len(r)} rows'}"
                                for t, r in tables.items()))
     print(f"  nights on this Mac: {len(nights(root))} (keeping {keep}"
-          + (f", and {pinned}, the last full night" if pinned else "") + ")"
+          + (f", and {pinned}, the last night that held the records" if pinned else "") + ")"
           + (f"; removed {', '.join(sorted(removed))}" if removed else ""))
-    if fall:
-        print("  " + ("the fall was accepted (--accept-fall): " if accept_fall else "WARNING: ")
-              + "tonight holds less than half of what the nights before held: "
-              + "; ".join(f"{k} {n} (up to {most} before)" for k, n, most in fall) + ".")
-    if summary["fell"]:
-        print(f"  {pinned} is the newest night that held them. It is kept, whatever --keep "
-              f"says, until a night holds them again. If something was lost, restore from it "
-              f"(DEPLOY.md §3h). If the fall is real, run once with --accept-fall.")
+    if accept_fall and (fall or was_pinned):
+        print(f"  the fall was accepted (--accept-fall): tonight is the night the next are "
+              f"measured against, and {ref[0].name} is kept no longer than --keep says.")
+    elif released:
+        print(f"  tonight holds the records of {ref[0].name} again; it is kept no longer "
+              f"than --keep says.")
+    if pinned:
+        fell = {k for k, _, _ in fall}
+        short = [k for k, had in ref[1].items()
+                 if k in fell or len(had & now.get(k, set())) < HOLD_AGAIN * len(had)]
+        print(f"  WARNING: tonight lacks records that {pinned} held: "
+              f"{short_of(now, ref[1], short)}.")
+        print(f"  {pinned} is kept, whatever --keep says, until a night holds three quarters "
+              f"of its records again in every kind (new ones do not count). If something was "
+              f"lost, restore from it (DEPLOY.md §3h). If the fall is real, run once with "
+              f"--accept-fall.")
         return 4
     return 0
 
@@ -837,8 +904,8 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--prefix", action="append", choices=sorted(KV_PREFIXES),
                     help="with --restore-kit: only these KV prefixes (repeatable)")
     ap.add_argument("--accept-fall", action="store_true",
-                    help="tonight holds far fewer records than the nights before, and that is "
-                         "real: measure the next nights against it, and stop keeping the old one")
+                    help="tonight lacks records an earlier night held, and that is real: "
+                         "measure the next nights against it, and stop keeping the old one")
     return ap
 
 
