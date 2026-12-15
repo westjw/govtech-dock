@@ -9539,6 +9539,21 @@ def check_a_company_sits_on_at_most_three_shelves() -> int:
                 or got.get(("Fixture Parks", "Pools"), {}).get("quote") != "pool districts":
             errors += fail(f"a merge did not carry the drop's main group marked from_main and "
                            f"its quoted extra with the quote: {r} {got}")
+    # ... BUT NOT A CATCH-ALL MAIN GROUP (second review, 2026-12-15), as Make
+    # main drops it: marked from_main it was an unquoted extra for good. The
+    # drop's quoted extra still arrives, and the message says what went
+    parked = dict(twin, sector="Fixture Gov", category=placements.CATCH_ALL)
+    with _sandbox_admin({"companies.json": [small, parked], "schema.json": schema}):
+        r = admin.act_merge({"keep": "smallco", "drop": "twin", "by": "owner"})
+        got = {(a["sector"], a["category"])
+               for a in (admin.read_companies()[0].get("also") or [])}
+        if r.get("error") or ("Fixture Gov", placements.CATCH_ALL) in got \
+                or ("Fixture Parks", "Pools") not in got:
+            errors += fail(f"a merge carried the drop's catch-all main group as an extra, or "
+                           f"lost its quoted extra: {r} {got}")
+        elif "catch-all" not in r.get("message", "") or "dropped" not in r["message"]:
+            errors += fail(f"a merge dropped the catch-all main group without saying so: "
+                           f"{r.get('message')!r}")
     with _sandbox_admin({"companies.json": [small, old], "schema.json": schema,
                          "placement_legacy_also.json": {"also": [["twin", "Fixture Courts",
                                                                   "Dockets"]]}}):
