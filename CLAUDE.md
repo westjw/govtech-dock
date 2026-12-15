@@ -1325,8 +1325,12 @@ subscribe", and anyone may sign in, free (email and one-time code).
   sitemap. Guards: `check_launch_opens_the_boards_and_nothing_else` (the
   gate harness on a switched copy, three positions) and
   `check_the_build_follows_the_launch_switch`; the sign-in harness asks its
-  refusal cases at `/claim` once the switch is on. DEPLOY.md §5 is the
-  owner's order and rollback.
+  refusal cases at `/claim` once the switch is on. The sign-in check, the
+  policy-and-beacon half of the CSP check and `check_admin_has_one_spelling`
+  run their harness on a switched copy too, `BOARDS_OPEN` false and true
+  (`selftest._harness_with`, `_BOARDS_BOTH_WAYS`; review 2026-12-14: on the
+  real files alone the open side went unchecked until launch day).
+  DEPLOY.md §5 is the owner's order and rollback.
   `csp.py` has a `landing` kind with no script; the landing served at `/` gets
   the holding policy, which allows no script.
 - Guards: `check_the_front_page_is_whole_and_public` (shipped, no script, no

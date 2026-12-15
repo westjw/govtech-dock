@@ -31,7 +31,8 @@ const { BOARDS_OPEN } = await M("_gate.js");
 // A DOOR THAT KEEPS ITS SIGN-IN, for every case below that asks whether the
 // gate took something for one: the board itself until launch, and once
 // BOARDS_OPEN lets anyone read the board (option C, 2026-12-11), a door it
-// leaves signed-in. selftest runs this file with the switch each way.
+// leaves signed-in. selftest runs this file on a copy of functions/ with
+// the switch each way (selftest._harness_with) and checks each run.
 const SHUT = BOARDS_OPEN ? "/claim?co=acme" : "/?tab=jobs";
 
 const SITE = "https://sledjobs.com";
@@ -161,7 +162,7 @@ async function useLink(tok, { cookies = {}, origin = "same" } = {}) {
   const pressed = await call(link, "onRequestPost", req("/signin/link", { method: "POST", origin, cookies, form: { t: tok } }));
   return { opened, pressed };
 }
-const out = {};
+const out = { boards_open: BOARDS_OPEN };
 
 /* --- not set up: nothing verifies --------------------------------------- */
 {

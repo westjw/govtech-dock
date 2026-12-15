@@ -2,8 +2,9 @@
  *
  * Imports the real root middleware - the gate has to be proven WIRED, not
  * just written - plus functions/_gate.js for its GATED and BOARDS_OPEN
- * switches. selftest also runs it on a copy of functions/ with BOARDS_OPEN
- * set each way, so both positions are driven whichever one is committed. Generates an
+ * switches. selftest runs it on a copy of functions/ with BOARDS_OPEN set
+ * each way (selftest._harness_with), its CSP half too, so both positions are
+ * driven whichever one is committed. Generates an
  * RSA pair, publishes its public half as the team JWKS through a fake
  * fetch, mints Access-shaped tokens with the private half, and asks. The
  * next() handed to the middleware answers text/plain, so the HTML rewrite
@@ -449,6 +450,9 @@ if (process.env.CSP_MANIFEST) {
     // Job Hunter's sign-in hand-off: a 200 page carrying a one-time code
     oidc: await counted("/oidc/authorize?r=" + "r".repeat(22)), oidc_anon: await counted("/oidc/authorize", { signed: false }),
     card: await counted("/claim?co=acme", { signed: false }), missing: await counted("/nope", { status: 404 }),
+    // a visitor with no sign-in on the boards: the sign-in card (no beacon)
+    // until BOARDS_OPEN, the board itself (counted) once it is true
+    board_anon: await counted("/?tab=jobs", { signed: false }), company_anon: await counted("/c/verkada", { signed: false }),
     head: await counted("/", { method: "HEAD" }),
     unset: await counted("/", { token: "" }), short: await counted("/", { token: TOKEN.slice(1) }),
     quoted: await counted("/", { token: `${TOKEN.slice(2)}'"` }), spaced: await counted("/", { token: ` ${TOKEN} ` }),
