@@ -552,7 +552,9 @@ export function unlisted(res, request) {
  * that page's OWN policy names the beacon's host (scripts/csp.py COUNTED:
  * the board, the company, state and conference pages, the front page and
  * the 404). The alerts, claim, sign-in, admin and beta pages' policies do
- * not, so they never carry it, and the gate's sign-in card is a 403. The
+ * not, nor Job Hunter's sign-in hand-off (/oidc/, its own kind since
+ * 2026-12-14: it carries a one-time code), so they never carry it, and the
+ * gate's sign-in card is a 403. The
  * token is a public site key, not a secret: it is in every counted page.
  *
  * WHY A SNIPPET AND NOT CLOUDFLARE'S AUTOMATIC SETUP: the edge does copy the

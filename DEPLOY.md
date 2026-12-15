@@ -807,7 +807,8 @@ The owner's pick, 2026-12-11: "Cloudflare Web Analytics (free, no
 cookies)". The code is in and OFF: with no token set, no page changes.
 Once set, the beacon goes on the pages a visitor reads (the board, the
 company, state and conference pages, the front page, the 404) and never on
-the alerts, claim, sign-in, admin or beta pages. Each counted page's policy
+the alerts, claim, sign-in, admin or beta pages, or Job Hunter's sign-in
+hand-off (`/oidc/authorize`). Each counted page's policy
 names the beacon's two hosts (`scripts/csp.py` `COUNTED`). Why a snippet
 rather than automatic setup: `counted()` in `functions/_middleware.js`.
 1. dash.cloudflare.com → **Analytics & Logs** → **Web Analytics** →

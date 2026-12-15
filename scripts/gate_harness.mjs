@@ -446,6 +446,8 @@ if (process.env.CSP_MANIFEST) {
     alerts: await counted("/alerts"), alerts_token: await counted("/alerts?t=" + "t".repeat(43), { signed: false }),
     claim: await counted("/claim?co=acme"), signin: await counted("/signin", { signed: false }),
     admin: await counted("/admin/"), beta: await counted("/beta/"),
+    // Job Hunter's sign-in hand-off: a 200 page carrying a one-time code
+    oidc: await counted("/oidc/authorize?r=" + "r".repeat(22)), oidc_anon: await counted("/oidc/authorize", { signed: false }),
     card: await counted("/claim?co=acme", { signed: false }), missing: await counted("/nope", { status: 404 }),
     head: await counted("/", { method: "HEAD" }),
     unset: await counted("/", { token: "" }), short: await counted("/", { token: TOKEN.slice(1) }),

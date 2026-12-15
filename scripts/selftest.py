@@ -16661,6 +16661,13 @@ def check_every_page_carries_a_policy_built_from_itself() -> int:
                 d[bits[0].lower()] = bits[1:]
         return d
     kinds = [k for k, _ in csp.ROUTES] + ["holding"]
+    # JOB HUNTER'S SIGN-IN HAND-OFF IS A KIND OF ITS OWN, never counted: under
+    # the catch-all "none" (the 404's kind, counted) it took the beacon beside
+    # its one-time code once a token was set (review, 2026-12-14)
+    if [kk for kk, rx in csp.ROUTES if re.search(rx, "/oidc/authorize")][:1] != ["oidc"] \
+            or "oidc" in csp.COUNTED:
+        errors += fail("/oidc/authorize is not its own, uncounted kind of page in csp.ROUTES; under "
+                       "'none' it is counted, and the beacon would run beside its one-time code")
     for k in kinds:
         p = pol.get(k)
         if not isinstance(p, str):
@@ -16675,8 +16682,8 @@ def check_every_page_carries_a_policy_built_from_itself() -> int:
         # that takes an address or holds a person's own data
         counts = k in csp.COUNTED
         if counts != (k in ("app", "company", "static", "landing", "none", "holding")):
-            errors += fail(f"{k}: csp.COUNTED moved; the alerts, claim, sign-in, admin and beta pages "
-                           f"are never counted, and every page a visitor reads is")
+            errors += fail(f"{k}: csp.COUNTED moved; the alerts, claim, sign-in, admin, beta and oidc "
+                           f"pages are never counted, and every page a visitor reads is")
         extra = [x for x in ss if not (x == "'nonce-{{NONCE}}'" or x == "{{ORIGIN}}/cdn-cgi/challenge-platform/"
                                        or re.fullmatch(r"'sha256-[A-Za-z0-9+/]{43}='", x)
                                        or (counts and x == "https://static.cloudflareinsights.com"))]
@@ -16858,8 +16865,10 @@ def check_every_page_carries_a_policy_built_from_itself() -> int:
         errors += fail("the holding page for /alerts dropped frame-ancestors")
     # THE BEACON GOES WHERE THE PAGE'S OWN POLICY ALLOWS IT, and only with a
     # token (functions/_middleware.js counted): once, on a 200 read with GET,
-    # never on the alerts, claim, sign-in, admin or beta pages, the gate's
-    # card or a 404, and nowhere while CF_BEACON_TOKEN is unset or malformed
+    # never on the alerts, claim, sign-in, admin or beta pages, Job Hunter's
+    # sign-in hand-off (/oidc/authorize, a one-time code: review 2026-12-14),
+    # the gate's card or a 404, and nowhere while CF_BEACON_TOKEN is unset or
+    # malformed
     cn = C.get("counted") or {}
     if not cn:
         errors += fail("gate_harness asked no beacon case")
@@ -16870,8 +16879,11 @@ def check_every_page_carries_a_policy_built_from_itself() -> int:
     for k in ("board", "company"):
         if not (cn.get(k) or {}).get("at_end"):
             errors += fail(f"the beacon is not the last thing in the body of a page ({k})")
+    for k in ("oidc", "oidc_anon"):
+        if (cn.get(k) or {}).get("status") != 200:
+            errors += fail(f"the beacon case {k} asked no page: {cn.get(k)}")
     for k in ("alerts", "alerts_token", "claim", "signin", "admin", "beta", "card", "missing", "head",
-              "unset", "short", "quoted"):
+              "unset", "short", "quoted", "oidc", "oidc_anon"):
         if (cn.get(k) or {}).get("beacons", 1) != 0:
             errors += fail(f"Cloudflare's beacon was added where it must not be ({k}): {cn.get(k)}")
     mw = (ROOT / "functions" / "_middleware.js").read_text()

@@ -53,6 +53,11 @@ ROUTES = [
     # our own sign-in pages, drawn by functions/signin/: no script, and the
     # one kind whose form may post (to this site only)
     ("signin", r"^/signin(/.*)?$"),
+    # Job Hunter's sign-in hand-off (functions/oidc/, 2026-11-23): a page that
+    # carries a one-time authorization code, drawn by a Function, no script.
+    # Its own kind so it is never counted (COUNTED): under "none" it took the
+    # visitor-count beacon once a token was set (review, 2026-12-14)
+    ("oidc", r"^/oidc(/.*)?$"),
     ("app", r"^/(index\.html)?$"),
     # the public front page, which the gate also serves at / to a visitor
     # with no sign-in (under the holding page's policy, which allows no
@@ -251,7 +256,8 @@ FORMS = {"signin": "'self'", "holding": "'self'"}
 # reports to are allowed on the pages a visitor reads - the board, the
 # company, state and conference pages, the front page (served at / as the
 # gate's "holding" 200) and the 404 - and on no page that takes an address
-# or holds a person's own data (alerts, claim, sign-in, admin, beta), so the
+# or holds a person's own data (alerts, claim, sign-in, admin, beta, and Job
+# Hunter's sign-in hand-off, "oidc", which carries a one-time code), so the
 # alerts page's "no tracking" stays true. functions/_middleware.js counted()
 # adds the beacon to a page only where that page's own policy allows it, and
 # only once the owner sets CF_BEACON_TOKEN; until then nothing is added.
@@ -291,7 +297,7 @@ def expected(root: pathlib.Path, brand: dict, hunter: str, lightmark: str) -> di
         "admin": of(src("admin-web.html")),
         "beta": of(hunter),
         "company": of(lightmark),
-        "static": [], "none": [], "landing": [], "signin": [],
+        "static": [], "none": [], "landing": [], "signin": [], "oidc": [],
     }
 
 

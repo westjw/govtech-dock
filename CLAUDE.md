@@ -8422,8 +8422,10 @@ fires.
   - **Since 2026-12-14 the reading kinds name the beacon** (`csp.COUNTED`:
     app, company, static, landing, none, holding): script-src
     `https://static.cloudflareinsights.com`, connect-src
-    `https://cloudflareinsights.com`. Never alerts, claim, signin, admin or
-    beta, so the alerts page's "no tracking" holds. The beacon itself is
+    `https://cloudflareinsights.com`. Never alerts, claim, signin, admin,
+    beta or oidc (Job Hunter's sign-in hand-off, a kind of its own so the
+    catch-all `none` cannot count the page that carries a one-time code), so
+    the alerts page's "no tracking" holds. The beacon itself is
     added by `counted()` in `functions/_middleware.js`, only with the
     owner's `CF_BEACON_TOKEN` set and only where the page's own policy
     names the host; unset, nothing changes. Automatic setup must be off
