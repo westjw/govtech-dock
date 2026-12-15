@@ -101384,6 +101384,19 @@ def check_every_category_keeps_its_industry_key() -> int:
     DROPPED_KEYS; a key not written there is a rename that lost its key,
     however few suppliers HQ joins on it (_empty_remove_into_an_add_loses_nothing
     runs both regroups).
+
+    NO CATEGORY CARRIES A KEY DROPPED_KEYS NAMES (review, 2026-12-15, round
+    8). A line there stays for good, and rename_group refuses an add whose
+    key it names - but a category added by hand (schema.json edited, as
+    CLAUDE.md says to add one, and the CATEGORY_KEYS line this then asks
+    for) could carry one again, and a later rename that lost it read as
+    dropped, and passed. A key a
+    regroup carries is never one it drops, so a key both named there and
+    carried was given out again: this FAILS each CATEGORY_KEYS value, and
+    each key a schema.json category resolves to through category_key(), that
+    DROPPED_KEYS names, with the category, the key, the day it was dropped
+    and the way out (another key; or, only if the category really is the
+    industry HQ knew by that key, delete its DROPPED_KEYS line).
     """
     import group_names as G
     import supplier_categories as SC
@@ -101420,6 +101433,11 @@ def check_every_category_keeps_its_industry_key() -> int:
     for p, k in keys.items():
         if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*", k):
             errors += fail(f"{p[0]} / {p[1]} has a malformed SLED HQ key {k!r}")
+    # A KEY DROPPED_KEYS NAMES IS NEVER CARRIED AGAIN (review, 2026-12-15,
+    # round 8): rename_group refuses to give one out, and this holds the hand
+    # path (check_a_category_added_by_hand_never_carries_a_dropped_key)
+    for line in _dropped_keys_carried(schema, SC):
+        errors += fail(line)
     # the export reads the table, not the names: a probe key comes back as written
     probe = next(iter(sorted(pairs)))
     was = keys.get(probe)
@@ -101737,6 +101755,136 @@ def _live_reads_dropped_keys(export: dict, keys: dict) -> int:
                                f"is read as {n} key(s) lost, not {want}")
     finally:
         shutil.rmtree(tmpd, ignore_errors=True)
+    return errors
+
+
+def _dropped_keys_carried(schema: dict, sc) -> list[str]:
+    """The categories that carry a key supplier_categories.DROPPED_KEYS
+    names, each as a FAIL line (review, 2026-12-15, round 8): a CATEGORY_KEYS
+    value, or the key a schema.json category resolves to through
+    category_key() - its default from the names where CATEGORY_KEYS has no
+    line for it. `sc` is supplier_categories, its tables as a probe sets
+    them. A key a regroup carries is never one it drops, so a key both named
+    there and carried was given out again - by hand, as rename_group's add
+    refuses it."""
+    dropped = sc.DROPPED_KEYS
+    carried = dict(sc.CATEGORY_KEYS)
+    for x in schema["sectors"]:
+        for c in x["categories"]:
+            if (x["name"], c) not in carried and x["name"] in sc.SECTOR_KEYS:
+                carried[(x["name"], c)] = sc.category_key(x["name"], c)
+    out = []
+    for (s, c), k in sorted(carried.items()):
+        if k not in dropped:
+            continue
+        how = "" if (s, c) in sc.CATEGORY_KEYS else \
+            " (its default from the names: supplier_categories.CATEGORY_KEYS has no line for it)"
+        line = (f"({json.dumps(s, ensure_ascii=False)}, {json.dumps(c, ensure_ascii=False)}): "
+                f"\"{sc.SECTOR_KEYS.get(s, '<sector key>')}/<another slug>\"")
+        out.append(f"{s} / {c} carries the SLED HQ key {k!r}{how}, which supplier_categories.DROPPED_KEYS "
+                   f"says was dropped on {dropped[k]}. A dropped key is never given out again: HQ's last "
+                   f"export may still name it, and a later rename that lost it would read as dropped and "
+                   f"pass. Give {s} / {c} another key in supplier_categories.CATEGORY_KEYS ({line}), or, "
+                   f"only if {s} / {c} really is the industry HQ knew by {k!r}, delete the {k!r} line "
+                   f"from DROPPED_KEYS")
+    return out
+
+
+@contextlib.contextmanager
+def _sc_tables(sc, **tables):
+    """supplier_categories' key tables (CATEGORY_KEYS, SECTOR_KEYS,
+    DROPPED_KEYS) swapped in place for a probe's, and put back after."""
+    keep = {name: dict(getattr(sc, name)) for name in tables}
+    try:
+        for name, value in tables.items():
+            value = dict(value)
+            getattr(sc, name).clear()
+            getattr(sc, name).update(value)
+        yield sc
+    finally:
+        for name, value in keep.items():
+            getattr(sc, name).clear()
+            getattr(sc, name).update(value)
+
+
+def check_a_category_added_by_hand_never_carries_a_dropped_key() -> int:
+    """No category carries a key supplier_categories.DROPPED_KEYS names, one
+    added by hand included (review, 2026-12-15, round 8).
+
+    Round 7 made rename_group's add refuse a key DROPPED_KEYS names, but
+    CLAUDE.md says to add a category by editing schema.json, and nothing
+    failed a category given a dropped key by hand. Run on a copy of the
+    repository: General Gov / Voting Systems added and the empty Elections &
+    Voting removed into it through rename_group.py --write (its key written
+    to DROPPED_KEYS), then Elections and Voting added by hand with
+    general-gov/elections-and-voting - both key checks passed. With the
+    export rebuilt and that category renamed by hand to Voting Records with
+    a new key, the stale line made the lost key read as dropped, and
+    check_every_category_keeps_its_industry_key passed that too. On a copy of
+    the schema with sample categories, whatever the live names are:
+      - that regroup through rename_group.plan_schema, then a category added
+        by hand under a name that slugs alike: FAILS by the key its
+        CATEGORY_KEYS line gives it, and by its default with no line, naming
+        the category, the key, the day it was dropped and the way out;
+      - given another key, or with the DROPPED_KEYS line deleted (the
+        category really is that industry), nothing FAILS;
+      - check_every_category_keeps_its_industry_key itself, run with a live
+        category's key written to DROPPED_KEYS, FAILS it by name.
+    """
+    import copy
+    import group_names as G
+    import rename_group as RG
+    import supplier_categories as SC
+    errors = 0
+    schema = json.loads((ROOT / "data" / "schema.json").read_text())
+    sch = copy.deepcopy(schema)
+    sec = next(x for x in sch["sectors"] if len(x["categories"]) >= 2)
+    s = sec["name"]
+    sk, ck = dict(SC.SECTOR_KEYS), dict(SC.CATEGORY_KEYS)
+    old, made, hand = (s, "Sample & Voting"), (s, "Sample Systems"), (s, "Sample and Voting")
+    old_key = f"{sk[s]}/sample-and-voting"      # its own key, and the hand add's default
+    if old_key in ck.values():
+        return fail(f"the probe key {old_key} is a live key; pick another probe name")
+    sec["categories"].append(old[1])
+    ck[old] = old_key
+    try:
+        plan = RG.plan_schema(sch, [{"op": "add", "sector": s, "categories": [made[1]]},
+                                    {"op": "remove", "from": G.join(*old), "to": G.join(*made)}],
+                              sk, ck, {}, {})
+    except RG.Refused as e:
+        return fail(f"rename_group.py refused an empty category removed into a category the run adds: {e}")
+    if plan["keys_dropped"] != [old_key]:
+        return fail(f"the probe regroup dropped {plan['keys_dropped']}, not [{old_key!r}], so this probes nothing")
+    after = copy.deepcopy(plan["schema"])
+    next(x for x in after["sectors"] if x["name"] == s)["categories"].append(hand[1])
+    dropped = {old_key: "2026-12-15"}
+    for label, key, dk, want in (
+            ("its CATEGORY_KEYS line giving it the dropped key", old_key, dropped, 1),
+            ("no CATEGORY_KEYS line, so its default is the dropped key", None, dropped, 1),
+            ("given another key", f"{sk[s]}/sample-ballots", dropped, 0),
+            ("the DROPPED_KEYS line deleted", old_key, {}, 0)):
+        tables = {**plan["category_keys"], **({hand: key} if key else {})}
+        with _sc_tables(SC, CATEGORY_KEYS=tables, SECTOR_KEYS=plan["sector_keys"], DROPPED_KEYS=dk):
+            got = _dropped_keys_carried(after, SC)
+        need = (f"{G.join(*hand)} carries the SLED HQ key {old_key!r}", "was dropped on 2026-12-15",
+                f"another key in supplier_categories.CATEGORY_KEYS (({json.dumps(s)}, \"Sample and Voting\"): "
+                f"\"{sk[s]}/<another slug>\"", f"really is the industry HQ knew by {old_key!r}, delete the "
+                f"{old_key!r} line from DROPPED_KEYS") + (("its default from the names",) if key is None else ())
+        if len(got) != want or want and not all(x in got[0] for x in need):
+            errors += fail(f"a category added by hand after {old_key} was dropped, {label}: said {got}, not "
+                           f"{want} line(s) naming the category, the key, the day it was dropped and the way out")
+    # ...and the check itself reads the live tables
+    p = min(set(SC.CATEGORY_KEYS) & {(x["name"], c) for x in schema["sectors"] for c in x["categories"]})
+    k = SC.CATEGORY_KEYS[p]
+    out = io.StringIO()
+    with _sc_tables(SC, DROPPED_KEYS={**SC.DROPPED_KEYS, k: "2026-12-01"}):
+        with contextlib.redirect_stdout(out):
+            n = check_every_category_keeps_its_industry_key()
+    if n < 1 or not any(line.startswith(f"FAIL: {G.join(*p)} carries the SLED HQ key {k!r}")
+                        and "was dropped on 2026-12-01" in line for line in out.getvalue().splitlines()):
+        errors += fail(f"check_every_category_keeps_its_industry_key, {k!r} written to "
+                       f"supplier_categories.DROPPED_KEYS, does not FAIL {G.join(*p)}, which carries it: "
+                       f"{n} FAIL(s), said {out.getvalue().strip()[:300]!r}")
     return errors
 
 
@@ -109201,6 +109349,7 @@ def main() -> int:
     errors += check_who_each_supplier_is()
     errors += check_suppliers_land_in_the_govtech_categories()
     errors += check_every_category_keeps_its_industry_key()
+    errors += check_a_category_added_by_hand_never_carries_a_dropped_key()
     errors += check_the_hq_doc_reads_a_slug_as_an_opaque_id()
     errors += check_one_supplier_is_one_record_and_an_agency_is_none()
     errors += check_a_person_can_release_a_held_supplier()
