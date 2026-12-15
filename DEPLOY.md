@@ -276,9 +276,12 @@ says why), or hold a token that can write.
 namespace. Each night is checked against the night before by WHICH records it
 holds, not how many: subscriptions, their address index, claims, the claims
 each company holds, saved roles and the people who saved them, each on its
-own. When tonight is missing at least 3 of one kind, and at least a quarter of
-what the night before held (saved roles: at least 10 and half, since people
-unsave all the time), its log says WARNING with the counts, the run exits 4,
+own. Only lasting records count: an unconfirmed sign-up lapses after a week
+and an unconfirmed claim after 30 days, by design, so neither is ever a loss
+(once confirmed, they count). When tonight is missing at least 3 of one kind,
+and at least a quarter of what the night before held (saved roles: at least
+10 and half, since people unsave all the time), its log says WARNING with the
+counts, the run exits 4,
 and the night before the fall is kept past the 14. New sign-ups never make up
 for missing ones, and a further loss on a later night still keeps the night
 before the first. It says so every night until a night holds three quarters

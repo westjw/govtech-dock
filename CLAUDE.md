@@ -7952,7 +7952,12 @@ DEPLOY.md §3h.
   night, until a night holds `HOLD_AGAIN` (three quarters) of the pinned
   night's OWN keys in every set (new keys never count) or the owner runs
   `--accept-fall`, by hand and never in the plist. Claim proposals and
-  release tombstones expire by design and are not watched. A loss spread
+  release tombstones expire by design and are not watched, and NO RECORD
+  THAT CARRIES AN EXPIRATION is (`lasting`; third review, 2026-12-14): an
+  unconfirmed subscription and its `em:` key lapse after a week, an
+  unconfirmed claim after 30 days, so watching them made every lapse a fall
+  whose pin never let go. Confirming rewrites them with no expiration, and
+  from that night they are watched. A loss spread
   over many nights, each below the thresholds, is the accepted residual
   (DEPLOY.md §3h says so).
 - **A second run on the same day is measured against the copy it would

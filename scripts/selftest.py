@@ -15193,6 +15193,10 @@ def check_the_private_backup_keeps_n_nights() -> int:
     not release the pin; (B) a wipe in two steps keeps the night before the
     first step, not the half-empty one between; (C) a prefix of fewer than
     ten records is still watched.
+
+    NEVER A RECORD THAT EXPIRES (third review, 2026-12-14), in
+    _backup_lets_pending_records_lapse: (E) unconfirmed subscriptions and
+    claims lapse by design, and that is no fall.
     """
     errors = 0
     w = _backup_world()
@@ -15266,14 +15270,14 @@ def check_the_private_backup_keeps_n_nights() -> int:
         for k in extra:
             del w.kv[k]
         rc, out = w.run("--keep", "30", today=dt.date(2026, 12, 9))
-        if rc != 4 or "WARNING" not in out or "KV sub 3 of its 43" not in out \
+        if rc != 4 or "WARNING" not in out or "KV sub 2 of its 42" not in out \
                 or "2026-12-08 is kept" not in out:
             errors += fail(f"a night with a fraction of the last night's records passed as a "
                            f"success (exit {rc}): {out.strip()[-200:]!r}")
     finally:
         w.close()
     return errors + _backup_survives_a_wipe() + _backup_judges_a_fall_by_key() \
-        + _backup_a_rerun_keeps_the_fuller_copy()
+        + _backup_a_rerun_keeps_the_fuller_copy() + _backup_lets_pending_records_lapse()
 
 
 def _backup_survives_a_wipe() -> int:
@@ -15328,7 +15332,7 @@ def _backup_survives_a_wipe() -> int:
         for k in [k for k in w.kv if k.startswith("sub:")]:
             del w.kv[k]
         rc, out = w.run(today=day)
-        if rc != 4 or "KV sub 0 of its 32" not in out or not (w.dest / back).is_dir():
+        if rc != 4 or "KV sub 0 of its 31" not in out or not (w.dest / back).is_dir():
             errors += fail(f"every subscription gone, and the night passed (exit {rc}): "
                            f"{out.strip()[-200:]!r}")
         day += dt.timedelta(days=1)
@@ -15371,9 +15375,9 @@ def _backup_a_rerun_keeps_the_fuller_copy() -> int:
             left = sorted(p.name for p in w.dest.iterdir())
             same = {f: (tonight / f).read_text() for f in held} == held
             if rc != 4 or "WARNING" not in out or "NOT replaced" not in out \
-                    or "KV sub 0 of its 14" not in out or not same:
+                    or "KV sub 0 of its 13" not in out or not same:
                 errors += fail(f"(D) an emptied re-run on the same day (try {attempt}) replaced "
-                               f"the only night that held 14 subscriptions, or passed (exit {rc}, "
+                               f"the only night that held 13 subscriptions, or passed (exit {rc}, "
                                f"copy unchanged: {same}): {out.strip()[-240:]!r}")
             if left != sorted([bp.MARKER, day.isoformat()]):
                 errors += fail(f"(D) a re-run that wrote nothing left {left} behind")
@@ -15405,6 +15409,83 @@ def _backup_a_rerun_keeps_the_fuller_copy() -> int:
         if rc != 0 or "WARNING" in out:
             errors += fail(f"(D) the night after an accepted re-run still fell (exit {rc}): "
                            f"{out.strip()[-200:]!r}")
+    finally:
+        w.close()
+    return errors
+
+
+def _backup_lets_pending_records_lapse() -> int:
+    """(E) A RECORD THAT CARRIES AN EXPIRATION IS NEVER WATCHED (third review,
+    2026-12-14). An unconfirmed subscription and its address key lapse a week
+    after sign-up (alerts.js PENDING_TTL, one absolute time for both keys), an
+    unconfirmed claim 30 days after (claim.js). Watched, the lapse was a fall;
+    a lapsed record never comes back, so the pin was held, with exit 4, every
+    night until --accept-fall, and every real wipe after it read the same.
+
+    A launch-size world: 9 confirmed subscriptions and their address keys, 4
+    pending ones, a confirmed claim and 2 pending ones. The pending
+    subscriptions lapse on day 8 and the claims on day 31: exit 0, no
+    warning, nothing pinned. A sign-up confirmed later is watched from the
+    night it is confirmed, and a wipe of the confirmed ones is still a fall."""
+    errors = 0
+    w = _backup_world()
+    bp = w.bp
+    try:
+        at = lambda day: int(dt.datetime(2026, 12, day, 12, tzinfo=dt.timezone.utc).timestamp())
+        week, month = at(8), at(31)
+        yes, no = b'{"confirmed": true}', b'{"confirmed": false}'
+        for i in range(8):                                   # SUBTOKENMARK1 is the ninth
+            w.kv[f"sub:CONFIRMED{i}"] = (yes, None, None)
+            w.kv[f"em:{i + 1:064x}"] = (f"CONFIRMED{i}".encode(), None, None)
+        for i, t in enumerate(["SUBTOKENMARK2", "PENDING0", "PENDING1", "PENDING2"]):
+            w.kv[f"sub:{t}"] = (no, week, None)              # as alerts.js writes them
+            w.kv[f"em:{i + 100:064x}"] = (t.encode(), week, None)
+        for i in range(2):
+            w.kv[f"claim:PENDINGCLAIM{i}"] = (no, month, None)
+
+        def lapse(when):
+            for k in [k for k, (_, exp, _) in w.kv.items() if exp == when]:
+                del w.kv[k]
+
+        def later(exp):
+            w.kv["sub:LATER"] = (no if exp else yes, exp, None)
+            w.kv["em:" + "c" * 64] = (b"LATER", exp, None)
+
+        steps = [("12-01", None), ("12-07", None),
+                 ("12-08", lambda: lapse(week)),             # the four pending subscriptions
+                 ("12-09", lambda: later(at(16))),           # one more signs up ...
+                 ("12-10", lambda: later(None)),             # ... and confirms
+                 ("12-30", None),
+                 ("12-31", lambda: lapse(month))]            # the two pending claims
+        for label, change in steps:
+            if change:
+                change()
+            day = dt.date(2026, 12, int(label[3:]))
+            rc, out = w.run(today=day)
+            s = bp.summary_of(w.dest / day.isoformat()) or {}
+            if rc != 0 or "WARNING" in out or s.get("pinned") or s.get("fell"):
+                errors += fail(f"(E) on {label}, with unconfirmed records lapsing as they are "
+                               f"written to, the backup saw a fall (exit {rc}, pinned "
+                               f"{s.get('pinned')}, fell {s.get('fell')}): {out.strip()[-240:]!r}")
+                break
+        watched = bp.night_keys(w.dest / "2026-12-30") or {}
+        if len(watched.get("KV sub", ())) != 10 or len(watched.get("KV em", ())) != 10 \
+                or watched.get("KV claim") != {"claim:CLAIMTOKENMARK"}:
+            errors += fail(f"(E) the night before the claims lapsed watches "
+                           f"{ {k: len(v) for k, v in watched.items()} }: the 10 confirmed "
+                           f"subscriptions and address keys and the one confirmed claim, "
+                           f"never an unconfirmed one")
+        # a wipe of the confirmed ones is still a fall, and the one confirmed late counts
+        for k in [k for k in w.kv if k.split(":", 1)[0] in ("sub", "em")]:
+            del w.kv[k]
+        rc, out = w.run(today=dt.date(2027, 1, 1))
+        s = bp.summary_of(w.dest / "2027-01-01") or {}
+        if rc != 4 or "KV sub 0 of its 10" not in out or "KV em 0 of its 10" not in out \
+                or s.get("pinned") != "2026-12-31":
+            errors += fail(f"(E) every confirmed subscription wiped, and it passed (exit {rc}, "
+                           f"pinned {s.get('pinned')}): {out.strip()[-240:]!r}")
+        if any(m in out for m in w.marks):
+            errors += fail("(E) the warning printed a record")
     finally:
         w.close()
     return errors
@@ -15444,7 +15525,8 @@ def _backup_judges_a_fall_by_key() -> int:
 
     # (A) A WIPE OF 42 IS NOT UNDONE BY NEW SIGN-UPS. By counts, 21 of them
     # made a night "full" again and the last copy of the 42 was pruned with
-    # exit 0; here not even 50 do, and only the 42's own keys let it go.
+    # exit 0; here not even 50 do, and only the 42's own keys let it go. (41
+    # of the 42 are watched: the world's pending one carries an expiration, E.)
     w = _backup_world()
     try:
         w.kv.update(subs(40, "WIPED"))
@@ -15466,7 +15548,7 @@ def _backup_judges_a_fall_by_key() -> int:
                                f"ones included) let the night that held the 42 go (exit {rc}, "
                                f"pinned {s.get('pinned')}): {out.strip()[-240:]!r}")
                 break
-        if "KV sub 0 of its 42 (and 21 new)" not in ran[2][2]:
+        if "KV sub 0 of its 41 (and 21 new)" not in ran[2][2]:
             errors += fail(f"(A) the warning does not count what is missing apart from what is "
                            f"new: {ran[2][2].strip()[-240:]!r}")
         night, rc, out, s, held = ran[5]
@@ -15482,7 +15564,7 @@ def _backup_judges_a_fall_by_key() -> int:
         ran = nights_of(w, [lambda w: None,
                             lambda w: (drop_subs(w), w.kv.update(subs(42, "SWAP")))])
         night, rc, out, s, held = ran[1]
-        if rc != 4 or "KV sub 0 of its 42 (and 42 new)" not in out or len(held) != 42:
+        if rc != 4 or "KV sub 0 of its 41 (and 42 new)" not in out or len(held) != 42:
             errors += fail(f"(A) 42 subscriptions swapped for 42 others in one night passed "
                            f"(exit {rc}): {out.strip()[-240:]!r}")
     finally:
@@ -15501,7 +15583,7 @@ def _backup_judges_a_fall_by_key() -> int:
         want = [("2026-12-01", 0, None), ("2026-12-02", 4, "2026-12-01"),
                 ("2026-12-03", 4, "2026-12-01")]
         if got != want or ran[2][4] != first \
-                or (w.dest / "2026-12-02").exists() or "KV sub 0 of its 32" not in ran[2][2]:
+                or (w.dest / "2026-12-02").exists() or "KV sub 0 of its 31" not in ran[2][2]:
             errors += fail(f"(B) a wipe in two steps (32, 18, 0) did not keep the night of 32: "
                            f"(night, exit, pinned) {got}, left "
                            f"{[d.name for d in w.bp.nights(w.dest)]}")
@@ -15513,9 +15595,10 @@ def _backup_judges_a_fall_by_key() -> int:
     # go either; all lost again is measured from the first night, not from the
     # night in between; 4 of 5 lets go. Three saved_owners rows are a fall.
     # Saved roles get more room, max(10, half): 9 of 20 gone passes, 10 do not.
+    # (The five are lasting; the world's sixth subscription is pending, E.)
     w = _backup_world()
     try:
-        w.kv.update(subs(3, "FEW"))
+        w.kv.update(subs(4, "FEW"))
         first = sorted(k for k in w.kv if k.startswith("sub:"))
         put = lambda keys: (lambda w: w.kv.update({k: (b"{}", None, None) for k in keys}))
         ran = nights_of(w, [lambda w: None,                                   # 12-01: 5
@@ -15524,10 +15607,10 @@ def _backup_judges_a_fall_by_key() -> int:
                             lambda w: drop_subs(w, keep=[k for k in w.kv if "NEWC" in k]),
                             put(first[:4])])                                  # 12-05: 4 of 5
         got = [(n, rc, s.get("pinned"), s.get("fell"), len(held)) for n, rc, _, s, held in ran]
-        want = [("2026-12-01", 0, None, [], 5),
-                ("2026-12-02", 4, "2026-12-01", ["KV sub"], 5),
-                ("2026-12-03", 4, "2026-12-01", [], 5),
-                ("2026-12-04", 4, "2026-12-01", ["KV sub"], 5),
+        want = [("2026-12-01", 0, None, [], 6),
+                ("2026-12-02", 4, "2026-12-01", ["KV sub"], 6),
+                ("2026-12-03", 4, "2026-12-01", [], 6),
+                ("2026-12-04", 4, "2026-12-01", ["KV sub"], 6),
                 ("2026-12-05", 0, None, [], 0)]
         if got != want:
             errors += fail(f"(C) five subscriptions are not watched as the rule says: "

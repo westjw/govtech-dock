@@ -51,7 +51,9 @@ WHAT IT NEVER DOES.
     still find an emptied namespace, and that night is written like any
     other; but when it LACKS a share of the very records the night before
     held (subscriptions, the address index, claims, saved roles, each judged
-    by its own keys, so new sign-ups never stand in for lost ones), it exits
+    by its own keys, so new sign-ups never stand in for lost ones; never a
+    record that carries an expiration, as an unconfirmed sign-up or claim
+    does, since lapsing is what it is for), it exits
     4, and the night before the fall is pinned: kept outside the --keep
     window, named in a WARNING every night, until a night holds three
     quarters of its records again. Fourteen empty nights do not push it out,
@@ -101,6 +103,15 @@ KEEP = 14
 # saved roles, which people unsave all the time and whose tombstones go at 90
 # days. Claim proposals (90 days) and release tombstones (400 days) expire by
 # design, so they are copied and not watched.
+# NOR IS ANY RECORD THAT CARRIES AN EXPIRATION, whatever its prefix (third
+# review, 2026-12-14): an unconfirmed subscription and its address key lapse
+# after a week (alerts.js PENDING_TTL, both keys at one absolute time), an
+# unconfirmed claim after 30 days (claim.js), and KV's key listing gives each
+# its `expiration`, which the copy keeps. Watched, every lapse was a fall, and
+# since a lapsed record never comes back the pin was never let go: exit 4
+# every night, and every real wipe after it looked like that false alarm.
+# Confirming rewrites both with no expiration, so from that night they are
+# watched like any other.
 FALL_WATCH = ("sub", "em", "claim", "claimco")
 FALL_RULE = (3, 0.25)
 FALL_RULES = {"D1 saved_roles": (10, 0.50)}
@@ -580,16 +591,24 @@ def summary_of(night: pathlib.Path) -> dict | None:
     return s if isinstance(s, dict) else None
 
 
+def lasting(r: dict) -> bool:
+    """A KV record that stays until something deletes it. One whose listing
+    carried an expiration (export_kv keeps it as `expiration`) lapses by
+    design, and its going is never a loss."""
+    return "expiration" not in r
+
+
 def watched_keys(records, tables) -> dict[str, set] | None:
-    """Each watched set's keys: a KV prefix's record names, a D1 table's
-    primary keys (a table not made yet holds none). None for a copy that does
-    not read as one. They stay in memory; the log only ever counts them."""
+    """Each watched set's keys: a lasting KV record's name under a watched
+    prefix, a D1 table's primary keys (a table not made yet holds none). None
+    for a copy that does not read as one. They stay in memory; the log only
+    ever counts them."""
     if not isinstance(records, list) or not isinstance(tables, dict):
         return None
     out: dict[str, set] = {f"KV {p}": set() for p in FALL_WATCH}
     for r in records:
         if isinstance(r, dict) and isinstance(r.get("key"), str) \
-                and prefix_of(r["key"]) in FALL_WATCH:
+                and prefix_of(r["key"]) in FALL_WATCH and lasting(r):
             out[f"KV {prefix_of(r['key'])}"].add(r["key"])
     for t, keys in D1_KEYS.items():
         rows = tables.get(t) or []
