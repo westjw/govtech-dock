@@ -59005,6 +59005,51 @@ def check_old_group_names_open_what_they_became() -> int:
     return errors
 
 
+def check_an_accepted_bucket_proposal_lands_the_move_the_desk_shows() -> int:
+    """Accepting a bucket proposal lands the move the desk showed, under the name now.
+
+    q_proposals draws a pending bucket proposal under the names its group
+    carries now (admin._now_named, schema.json `renamed`), but
+    proposal_rulings._accept_bucket handed act_place the pair the proposal
+    was stored under, so after a regroup the desk showed one move and the
+    accept attempted another - an old name validate() refuses, after the
+    person had ruled (review of the 2026-12-15 regroup). Proved on the
+    sample regroup: a proposal into a category since moved lands under its
+    new name, the one the desk drew; one into a category since split is
+    refused up front, saying why, with nothing written and the proposal
+    still pending.
+    """
+    import copy
+    import admin
+    import proposal_rulings as PR
+    errors = 0
+    schema = json.loads((ROOT / "data" / "schema.json").read_text())
+    sample, n = _alias_sample(schema)
+    co = copy.deepcopy(next(c for c in admin.read("companies.json", []) if isinstance(c, dict)))
+    co.update(sector=n["b"], category=n["stay"], also=[])
+    moved, split = f"bucket:{co['id']}", f"bucket:{co['id']}:2"
+    props = {k: {"kind": "bucket", "id": co["id"], "status": "pending", "confidence": "high", "why": "t",
+                 "sector": n["b"], "category": cat, "saw": {"filed_now": f"{n['b']} / {n['stay']}"}}
+             for k, cat in ((moved, n["moved"]), (split, n["split"]))}
+    with _alias_sandbox({"schema.json": sample, "companies.json": [co], "agent_proposals.json": props}) as tmp:
+        shown = {r.get("key"): (r.get("proposed_sector"), r.get("proposed_category"))
+                 for r in admin.q_proposals([co], {})}
+        store = admin.read("agent_proposals.json", {})
+        res = PR.rule(store, moved, True, why="as the desk showed it", by="owner")
+        now = json.loads((tmp / "companies.json").read_text())[0]
+        if res.get("error") or (now["sector"], now["category"]) != shown.get(moved) \
+                or shown.get(moved) != (n["new"], n["moved"]):
+            errors += fail(f"accepting a bucket proposal made before a rename does not land the move the desk "
+                           f"showed ({shown.get(moved)}): {res.get('error') or (now['sector'], now['category'])}")
+        before = (tmp / "companies.json").read_bytes()
+        res = PR.rule(store, split, True, why="as the desk showed it", by="owner")
+        if "old name" not in (res.get("error") or "") or (tmp / "companies.json").read_bytes() != before \
+                or json.loads((tmp / "agent_proposals.json").read_text())[split]["status"] != "pending":
+            errors += fail(f"accepting a bucket proposal into a category since split is not refused up front, "
+                           f"saying so, with nothing written: {res}")
+    return errors
+
+
 def _code_map_names(root: pathlib.Path = ROOT) -> list[tuple[str, str, str | None]]:
     """(where, sector, category or None) for every group a code map names.
     None of these maps resolves an old name when it is read: each is a
@@ -101641,6 +101686,7 @@ def main() -> int:
     errors += check_admin_blurbs_have_no_typed_counts()
     errors += check_queues_do_not_propose_deleted_categories()
     errors += check_old_group_names_open_what_they_became()
+    errors += check_an_accepted_bucket_proposal_lands_the_move_the_desk_shows()
     errors += check_code_maps_name_only_live_groups()
     errors += check_rename_group_moves_every_stored_name()
     errors += check_a_count_is_never_a_job_title()

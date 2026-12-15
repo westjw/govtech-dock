@@ -50,6 +50,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import admin                                                    # noqa: E402
 import agents                                                   # noqa: E402
 import employer_log                                             # noqa: E402
+import group_names                                              # noqa: E402
 import roles                                                    # noqa: E402
 
 # Kinds this door cannot land, and WHY each one, because "no applier yet" is
@@ -206,10 +207,23 @@ def _accept_board(p: dict, by: str, why: str, force: bool) -> dict:
 
 def _accept_bucket(p: dict, by: str, why: str, force: bool) -> dict:
     saw = p.get("saw") or {}
-    return admin.act_place({"id": p["id"], "sector": p.get("sector"),
-                            "category": p.get("category"), "why": why,
+    # THE MOVE THE DESK SHOWED. q_proposals draws a bucket proposal under the
+    # names its group carries now (admin._now_named, schema.json `renamed`),
+    # so accepting it lands that, not the stored old name validate() refuses
+    # after the person has ruled. One whose category was split since has no
+    # move to land: refused here, before anything is written.
+    renamed = group_names.renamed_of(admin.read("schema.json", {}))
+    sec, cat = admin._now_named(p.get("sector"), p.get("category"), renamed)
+    if sec is None and p.get("sector") is not None:
+        now = group_names.is_old(p.get("sector"), p.get("category"), renamed)
+        return {"error": f"{p.get('sector')} / {p.get('category')} is an old name - it was "
+                         f"renamed to {now} (schema.json `renamed`), so this proposal has no "
+                         f"category to file it under. File it on the wrong-bucket queue, "
+                         f"choosing one of {now}'s categories. Nothing was written"}
+    return admin.act_place({"id": p["id"], "sector": sec,
+                            "category": cat, "why": why,
                             "was": saw.get("filed_now"),
-                            "proposed": f"{p.get('sector')} / {p.get('category')}",
+                            "proposed": f"{sec} / {cat}",
                             "confidence": p.get("confidence"),
                             "description": saw.get("description"), "by": by})
 
