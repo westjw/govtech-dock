@@ -18917,7 +18917,8 @@ def check_the_ci_role_review_reads_other_roles_out_of_their_own_share_after_the_
     past it;
     a run the sellers stopped at its cap reads none; a run with no seller waiting that its
     cap stops before the first call says NOTHING WAS READ, and with only second looks says
-    it only when one's ad CHANGED (buyable), never for the same ad or a feed that gave none
+    it only when one's ad CHANGED (buyable), never for the same ad or a feed that gave none,
+    and counts a one more try with the same ad once, as waiting, never as changed too
     (review, 2026-12-14); and on a refresh's run the share
     is the day's, less what those reads spent today (and the day's cap counts them)."""
     import copy
@@ -19013,6 +19014,17 @@ def check_the_ci_role_review_reads_other_roles_out_of_their_own_share_after_the_
         errors += fail(f"with a second look whose ad CHANGED and no room for a call the review asked "
                        f"{len(asks)} and led its summary with {head.strip()[-200:]!r}: a buyable read was lost, "
                        f"so it says NOTHING WAS READ (and writes nothing)")
+    # A ONE MORE TRY IS COUNTED ONCE: a read paid for with no verdict, due its one more try
+    # (retry_due) with the same ad, is `pending` already, so it is never `changed` too
+    looks["scope_reviews.json"][_RR_IMPL] = dict(old, on=dt.date.today().isoformat(), tries=1,
+                                                 ad_sha=rr.ad_digest(_RR_STAFF_ADS[_RR_IMPL]))
+    rep, b, asks, reviews, said = run_with(5.0, looks, max_usd=0.0001, ads=no_data)
+    head = said.split("\n- Waiting", 1)[0]
+    if asks or "The 1 opening(s) waiting are read" not in head or rep["staff"].get("pending") != 1 \
+            or rep["staff"].get("changed") or reviews != looks["scope_reviews.json"]:
+        errors += fail(f"with a one more try whose ad had not changed and no room for a call the review "
+                       f"counted {rep['staff'].get('pending')} pending, {rep['staff'].get('changed')} changed, "
+                       f"and led its summary with {head.strip()[-200:]!r}: it waits once, as pending")
     # the feed is asked first only while the run may still ask: past its minutes, nothing is fetched
     with _rr_world(looks, _rr_staff_answer, ads=no_data) as w:
         b = rr.Budget(max_usd=5, max_profiles=0, max_minutes=0)
