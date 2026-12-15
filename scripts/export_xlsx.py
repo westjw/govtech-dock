@@ -111,9 +111,12 @@ def main() -> None:
         ws.auto_filter.ref = f"A1:{get_column_letter(len(headers))}{r - 1}"
         ws.freeze_panes = "A2"
 
+        # WARN, DO NOT REFUSE: openpyxl leaves showErrorMessage off, so Excel
+        # took any typed category without a word; a warning names the list
+        # and still lets a person keep what they typed
         dv = DataValidation(type="list",
                             formula1=f"'{LISTS}'!${col}$2:${col}${len(sec['categories']) + 1}",
-                            allow_blank=True)
+                            allow_blank=True, showErrorMessage=True, errorStyle="warning")
         # one short line: Excel's error message holds 225 characters, and a
         # list of every category ran past it
         dv.error = f"Pick a category from the {sec['name']} list."

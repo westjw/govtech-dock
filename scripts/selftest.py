@@ -45681,7 +45681,9 @@ def check_the_workbook_category_dropdowns_read_a_hidden_list() -> int:
     read back: every tab's one list validation must name a range on the
     hidden LISTS sheet holding exactly its categories in schema order, cover
     the Category column past its last row, and keep each string under
-    Excel's limits (formula 255, error message 225, its title 32)."""
+    Excel's limits (formula 255, error message 225, its title 32). Its error
+    shows, as a warning: openpyxl's default hid it, so a typed category off
+    the list went in without a word."""
     import export_xlsx
     import openpyxl
     from openpyxl.utils.cell import range_boundaries
@@ -45729,6 +45731,14 @@ def check_the_workbook_category_dropdowns_read_a_hidden_list() -> int:
         if not any(a == 4 == c and b <= 2 and d >= ws.max_row for a, b, c, d in cover):
             errors += fail(f"the {sec['name']} tab's dropdown covers {dv.sqref}, short of its "
                            f"Category column's {ws.max_row} rows")
+        # Excel shows the error text only when showErrorMessage is on (openpyxl's
+        # default is off); a warning, so a typed category off the list is
+        # flagged and may still be kept
+        if dv.showErrorMessage is not True or dv.errorStyle != "warning":
+            errors += fail(f"the {sec['name']} tab's dropdown has showErrorMessage "
+                           f"{dv.showErrorMessage!r} and errorStyle {dv.errorStyle!r}; Excel "
+                           f"says nothing of a typed category off the list unless it is True "
+                           f"and 'warning'")
         for what, s, most in (("formula", f, 255), ("error message", dv.error or "", 225),
                               ("error title", dv.errorTitle or "", 32)):
             if len(s) > most:
