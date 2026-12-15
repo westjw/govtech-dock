@@ -60764,6 +60764,95 @@ def check_rename_group_sends_old_names_where_members_went() -> int:
     return errors
 
 
+def check_rename_group_carries_the_key_hq_joins_on() -> int:
+    """A category the regroup adds carries the SLED HQ key HQ joins suppliers
+    on, whatever the order of the moves.
+
+    Review of the 2026-12-15 regroup tooling, round 2: the carry was first
+    come. Adding Clerk, Records & Elections [Elections], removing the empty
+    General Gov / Elections & Voting into it and then merging General Gov /
+    Elections in gave the new category general-gov/elections-and-voting, a
+    key no supplier is under, and dropped general-gov/elections with its 21
+    suppliers - and _industries_hq_loses said nothing, because the key the
+    target carried was one HQ had been shipped. On a copy of the schema with
+    sample categories, so it holds whatever the live names are:
+      - a remove (a category no company is in) never carries a key HQ joins
+        no supplier on, whether it comes before the merge or after;
+      - of two merges into one new category the key with more suppliers is
+        carried, in either order, and the other is dropped;
+      - a merge with no supplier still carries (its category had companies);
+      - run() counts the suppliers in data/supplier_categories.json and says
+        which key it carried, and how many suppliers HQ joins on it.
+    """
+    import copy
+    import group_names as G
+    import rename_group as RG
+    errors = 0
+    schema = copy.deepcopy(json.loads((ROOT / "data" / "schema.json").read_text()))
+    sec = next(x for x in schema["sectors"] if len(x["categories"]) >= 2)
+    s = sec["name"]
+    keys = {"Sample Voting": "sample-probe/voting", "Sample Ballots": "sample-probe/ballots",
+            "Sample Rolls": "sample-probe/rolls"}
+    sec["categories"] += list(keys)
+    sc_text = (ROOT / "scripts" / "supplier_categories.py").read_text()
+    sk, ck = RG._dict_literal(sc_text, "SECTOR_KEYS"), RG._dict_literal(sc_text, "CATEGORY_KEYS")
+    ck.update({(s, c): k for c, k in keys.items()})
+    weight = {"sample-probe/ballots": 21}
+    made = ("Sample Clerk", "Elections")
+    to = G.join(*made)
+    add = {"op": "add", "sector": made[0], "categories": [made[1]],
+           "xlsx": {"head": "5A5A5A", "band": "EEEEEE"}, "key": "sample-clerk"}
+    rm = {"op": "remove", "from": f"{s} / Sample Voting", "to": to}
+    ballots = {"op": "merge", "from": f"{s} / Sample Ballots", "to": to}
+    rolls = {"op": "merge", "from": f"{s} / Sample Rolls", "to": to}
+    for label, moves, carried in (
+            ("the empty category removed into it first, the one HQ joins on merged after", [add, rm, ballots],
+             "Sample Ballots"),
+            ("the one HQ joins on merged first, the empty one removed after", [add, ballots, rm], "Sample Ballots"),
+            ("a merge HQ joins no supplier on first, the one it joins on after", [add, rolls, ballots],
+             "Sample Ballots"),
+            ("the one HQ joins on first, a merge it joins no supplier on after", [add, ballots, rolls],
+             "Sample Ballots"),
+            ("a merge HQ joins no supplier on, alone", [add, rolls], "Sample Rolls"),
+            ("an empty category removed into it, alone", [add, rm], None)):
+        try:
+            plan = RG.plan_schema(schema, moves, sk, ck, weight)
+        except RG.Refused as e:
+            errors += fail(f"rename_group.py refused {label}: {e}")
+            continue
+        want = keys[carried] if carried else "sample-clerk/elections"
+        dropped = {mv["from"] for mv in moves[1:]} - ({f"{s} / {carried}"} if carried else set())
+        if (plan["category_keys"].get(made), plan["ck_add"].get(made)) != (want, want) \
+                or {G.join(*p) for p in plan["ck_drop"]} != dropped \
+                or plan["ck_carry"] != ([((s, carried), made)] if carried else []):
+            errors += fail(f"{label}: {to} gets SLED HQ key {plan['category_keys'].get(made)!r}, not {want!r} "
+                           f"(dropped {sorted(G.join(*p) for p in plan['ck_drop'])}, carried {plan['ck_carry']})")
+    # run() reads the suppliers HQ joins on from the export, and says so
+    files = {"schema.json": schema, "supplier_categories.json": {"assignments": [
+        {"supplier_id": f"s{i}", "industry": "sample-probe/ballots"} for i in range(21)]}}
+    with _alias_sandbox(files) as tmp:
+        root = pathlib.Path(tempfile.mkdtemp(prefix="gtd-rename-keys-"))
+        try:
+            for rel in RG.CODE + (RG.RENAMED_JS,):
+                (root / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(ROOT / rel, root / rel)
+            sc_p = root / "scripts" / "supplier_categories.py"
+            st = sc_p.read_text()
+            for c, k in keys.items():
+                st = RG._insert(st, "CATEGORY_KEYS", f"    ({json.dumps(s)}, {json.dumps(c)}): {json.dumps(k)},\n")
+            sc_p.write_text(st)
+            said = []
+            rc = RG.run([add, rolls, ballots], tmp, root, False, out=said.append)
+            line = f"SLED HQ key of {s} / Sample Ballots (sample-probe/ballots, 21 supplier(s) HQ joins on it) " \
+                   f"carried to {to}"
+            if rc != 0 or not any(line in x for x in said):
+                errors += fail(f"rename_group.py does not carry the key data/supplier_categories.json joins 21 "
+                               f"suppliers on, or does not say so: {[x for x in said if 'SLED HQ' in x]}")
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+    return errors
+
+
 def check_a_count_is_never_a_job_title() -> int:
     """"Engineer jobs 555,845 open jobs" was a posting on the public board.
 
@@ -96050,6 +96139,20 @@ def check_every_category_keeps_its_industry_key() -> int:
         if len(_industries_hq_loses(probe, pk, {"Probe": "probe"}, m)) != want:
             errors += fail(f"an industry SLED HQ joins on, its category gone and its old name sent to "
                            f"{m.get('Probe / Gone', 'nowhere')}, is {'not ' if want else ''}reported lost")
+    # one HQ joins suppliers on, sent to a category that carries another key -
+    # an empty one's, carried there first - is lost; the empty one is not
+    held = {"industries": probe["industries"] + [{"slug": "probe/empty", "name": "Empty", "sector": "probe"}],
+            "assignments": [{"supplier_id": "s1", "industry": "probe/gone"}]}
+    for m, k, want in (({"Probe / Gone": "Probe / Made", "Probe / Empty": "Probe / Made"}, "probe/empty",
+                        ["probe/gone"]),
+                       ({"Probe / Gone": "Probe / Made", "Probe / Empty": "Probe / Made"}, "probe/gone",
+                        []),
+                       ({"Probe / Gone": "Probe", "Probe / Empty": "Probe"}, None, [])):
+        got = [x for x in ("probe/gone", "probe/empty") if any(repr(x) in line for line in _industries_hq_loses(
+            held, {**pk, **({("Probe", "Made"): k} if k else {})}, {"Probe": "probe"}, m))]
+        if got != want:
+            errors += fail(f"an industry HQ joins suppliers on, sent to {m['Probe / Gone']} carrying {k!r}: "
+                           f"reported lost {got}, not {want}")
     return errors
 
 
@@ -96058,16 +96161,26 @@ def _industries_hq_loses(doc: dict, keys: dict, sector_keys: dict, renamed: dict
     for a reason other than its category being split, removed or merged:
     a split or removed one's old name opens its sector, and a removed or
     merged one's may open a category HQ already joins on. One sent to a
-    category with a key HQ has never seen is a rename that lost its key."""
+    category with a key HQ has never seen is a rename that lost its key.
+
+    AND ONE HQ JOINS SUPPLIERS ON (the export's `assignments`), sent to a
+    category carrying another key, takes them to another industry: a key
+    lost, though the key the category carries is one HQ was shipped (review,
+    2026-12-15, round 2: the empty Elections & Voting's key carried into
+    Clerk, Records & Elections / Elections took general-gov/elections' 21
+    suppliers, and this said nothing)."""
     import group_names as G
     by_key = {v: s for s, v in sector_keys.items()}
     shipped = {i.get("slug") for i in doc.get("industries") or []}
+    held = {a.get("industry") for a in doc.get("assignments") or [] if isinstance(a, dict)}
     out = []
     for ind in doc.get("industries") or []:
         if ind.get("slug") in keys.values():
             continue
         now = G.is_old(by_key.get(ind.get("sector"), ""), ind.get("name"), renamed)
-        if now is None or (G.split(now)[1] is not None and keys.get(G.split(now)) not in shipped):
+        to = G.split(now) if now is not None else None
+        if now is None or (to[1] is not None and (keys.get(to) not in shipped
+                                                  or ind.get("slug") in held and keys.get(to) != ind.get("slug"))):
             out.append(f"SLED HQ joins on industry {ind.get('slug')!r} ({ind.get('name')}), and "
                        f"no category carries that key now")
     return out
@@ -103117,6 +103230,7 @@ def main() -> int:
     errors += check_code_maps_name_only_live_groups()
     errors += check_rename_group_moves_every_stored_name()
     errors += check_rename_group_sends_old_names_where_members_went()
+    errors += check_rename_group_carries_the_key_hq_joins_on()
     errors += check_a_count_is_never_a_job_title()
     errors += check_a_card_link_yields_the_title_not_the_whole_card()
     errors += check_refresh_renders_a_shell_before_saying_unknown()

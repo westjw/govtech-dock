@@ -58,7 +58,10 @@ Functions in functions/_renamed.js, written here too.
 SLED HQ KEYS: a renamed or moved category keeps its key. A split, removed or
 merged one's key is dropped - unless its "to" is a category this same run
 added, which then carries the old key instead of a new one (it continues the
-old industry for HQ; one category per target).
+old industry for HQ; one key per target). When several go to one target, it
+carries the key HQ joins the most suppliers on (data/supplier_categories.json
+assignments), whatever the order of the moves; a remove - a category with no
+company in it - carries its key only when HQ joins suppliers on it.
 
 IN CODE, the simple literals are rewritten in a fixed list of files (CODE):
 a renamed sector's "Name" wherever it is a whole string, a renamed or moved
@@ -150,9 +153,12 @@ def _dict_literal(text: str, name: str) -> dict:
 
 # --------------------------------------------------------------- the schema
 
-def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dict) -> dict:
+def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dict,
+                weight: dict | None = None) -> dict:
     """Apply the moves to schema.json's names. Returns the new schema, the
-    steps the data is put through, the aliases, and the key changes."""
+    steps the data is put through, the aliases, and the key changes.
+    `weight`: the suppliers SLED HQ joins on each key (hq_weight()), which
+    decides the key a category this run adds carries."""
     if not isinstance(moves, list) or not moves:
         raise Refused("the moves file must be a JSON list of moves")
     new = copy.deepcopy(schema)
@@ -161,11 +167,13 @@ def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dic
     steps, aliases = [], []
     sk = dict(sector_keys)
     ck = dict(category_keys)
-    ck_drop, ck_carry = [], []
+    ck_drop = []
     # the sectors and categories this run adds, under the names they end up
     # with (a later move may rename one): their keys are the lines to add.
-    # `carried`: a made category that took a dropped one's key instead.
-    made_sec, made, carried = set(), set(), set()
+    # `carried`: a made category that took a dropped one's key instead ->
+    # (rank, the category the key came from).
+    made_sec, made, carried = set(), set(), {}
+    weight = weight or {}
 
     def sector(name):
         return next((x for x in sectors if x["name"] == name), None)
@@ -248,7 +256,7 @@ def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dic
             ck = {((to if a == src else a), b): v for (a, b), v in ck.items()}
             made_sec = {to if x == src else x for x in made_sec}
             made = {((to if a == src else a), b) for a, b in made}
-            carried = {((to if a == src else a), b) for a, b in carried}
+            carried = {((to if a == src else a), b): v for (a, b), v in carried.items()}
             steps.append(("sector", src, to))
             aliases.append((src, to))
             old_names.add(src)
@@ -277,10 +285,11 @@ def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dic
                 cats.remove(c)
                 sector(ts)["categories"].append(tc)
             ck[(ts, tc)] = ck.pop((s, c))
-            for kept in (made, carried):
-                if (s, c) in kept:
-                    kept.discard((s, c))
-                    kept.add((ts, tc))
+            if (s, c) in made:
+                made.discard((s, c))
+                made.add((ts, tc))
+            if (s, c) in carried:
+                carried[(ts, tc)] = carried.pop((s, c))
             steps.append(("pair", (s, c), (ts, tc)))
             aliases.append((G.join(s, c), G.join(ts, tc)))
             old_names.add(G.join(s, c))
@@ -340,13 +349,25 @@ def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dic
                                   f"holding none of them. Say where they go with \"to\": a sector "
                                   f"or \"Sector / Category\" (\"to\": \"{s}\" keeps that default)")
             old_key = ck.pop((s, c), None)
-            for kept in (made, carried):
-                kept.discard((s, c))
-            if old_key and tc is not None and (ts, tc) in made and (ts, tc) not in carried:
-                # a category this run made continues the old one for SLED HQ
+            made.discard((s, c))
+            carried.pop((s, c), None)
+            # A CATEGORY THIS RUN MADE CONTINUES THE OLD ONE FOR SLED HQ - the
+            # one HQ joins the most suppliers on, whatever the order of the
+            # moves. It was first come: removing the empty Elections & Voting
+            # into Clerk, Records & Elections / Elections before merging
+            # General Gov / Elections in gave the target the empty one's key,
+            # and dropped general-gov/elections with its 21 suppliers (review,
+            # 2026-12-15). A remove has no company in it: it carries only a key
+            # HQ joins suppliers on.
+            w = weight.get(old_key, 0) if old_key else 0
+            rank = (w, op != "remove")
+            had = carried.get((ts, tc)) if tc is not None else None
+            if old_key and tc is not None and (ts, tc) in made and (op != "remove" or w > 0) \
+                    and (had is None or rank > had[0]):
+                if had is not None:
+                    ck_drop.append(had[1])          # the key it carried before goes
                 ck[(ts, tc)] = old_key
-                carried.add((ts, tc))
-                ck_carry.append(((s, c), (ts, tc)))
+                carried[(ts, tc)] = (rank, (s, c))
             else:
                 ck_drop.append((s, c))
             if op == "merge":
@@ -355,6 +376,7 @@ def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dic
                 steps.append(("split", (s, c), members, i, (ts, tc), explicit, op))
             aliases.append((G.join(s, c), G.join(ts, tc)))
             old_names.add(G.join(s, c))
+    ck_carry = [(was, now) for now, (_rank, was) in carried.items()]
     renamed = compose(G.renamed_of(schema), aliases)
     new["renamed"] = renamed
     bad = G.problems(new)
@@ -363,6 +385,21 @@ def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dic
     return {"schema": new, "steps": steps, "aliases": aliases, "renamed": renamed,
             "sector_keys": sk, "sk_add": {x: sk[x] for x in made_sec}, "category_keys": ck,
             "ck_add": {p: ck[p] for p in made}, "ck_drop": ck_drop, "ck_carry": ck_carry}
+
+
+def hq_weight(data_dir: pathlib.Path) -> dict:
+    """{SLED HQ key: suppliers HQ joins on it}, from the last export
+    (data/supplier_categories.json `assignments`); {} without one."""
+    p = data_dir / "supplier_categories.json"
+    try:
+        doc = json.loads(p.read_text()) if p.exists() else {}
+    except ValueError:
+        return {}
+    out: dict = {}
+    for a in (doc.get("assignments") if isinstance(doc, dict) else None) or []:
+        if isinstance(a, dict) and isinstance(a.get("industry"), str):
+            out[a["industry"]] = out.get(a["industry"], 0) + 1
+    return out
 
 
 def compose(existing: dict, aliases: list) -> dict:
@@ -1083,8 +1120,9 @@ def run(moves: list, data_dir: pathlib.Path, root: pathlib.Path, do_write: bool,
     schema = json.loads((data_dir / "schema.json").read_text())
     sc_text = (root / "scripts" / "supplier_categories.py").read_text()
     try:
+        weight = hq_weight(data_dir)
         plan = plan_schema(schema, moves, _dict_literal(sc_text, "SECTOR_KEYS"),
-                           _dict_literal(sc_text, "CATEGORY_KEYS"))
+                           _dict_literal(sc_text, "CATEGORY_KEYS"), weight)
         data = plan_data(data_dir, plan)
         data["files"].update(gates(data_dir, plan))
         code = plan_code(root, plan)
@@ -1110,7 +1148,9 @@ def run(moves: list, data_dir: pathlib.Path, root: pathlib.Path, do_write: bool,
         out(f"  SLED HQ keys dropped with their categories: "
             f"{', '.join(G.join(*p) for p in plan['ck_drop'])}")
     for was, now in plan.get("ck_carry") or []:
-        out(f"  SLED HQ key of {G.join(*was)} carried to {G.join(*now)}, a category this run adds")
+        k = plan["category_keys"].get(now)
+        out(f"  SLED HQ key of {G.join(*was)} ({k}, {weight.get(k, 0)} supplier(s) HQ joins on it) "
+            f"carried to {G.join(*now)}, a category this run adds")
     if code["retargeted"] or code["left"]:
         out(f"left for a person ({len(code['retargeted']) + len(code['left'])} line(s)):")
     if code["retargeted"]:
