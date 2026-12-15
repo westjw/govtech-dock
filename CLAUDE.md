@@ -1308,7 +1308,25 @@ subscribe", and anyone may sign in, free (email and one-time code).
   policy (which lists only the owner and his admins again since 2026-11-13).
 - While the boards are signed-in, `sitemap.xml` lists `/` alone and
   `robots.txt` allows `/` and the art (`build_site.boards_signed_in` reads
-  `GATED` off `_gate.js`; `/?utm_` is allowed too, so a shared link unfurls).
+  `GATED` and `BOARDS_OPEN` off `_gate.js`; `/?utm_` is allowed too, so a
+  shared link unfurls).
+- **LAUNCH IS `BOARDS_OPEN = true`, option C** (owner, 2026-12-11: "Open the
+  job and company pages, keep the landing page as the front door"), committed
+  `false`; `GATED` stays `true` (`false` is option B, never picked). The
+  switch opens `_gate.js` `BOARD` (raw path, closed character set, GET/HEAD):
+  the board at any address but bare `/`, `/c/` `/e/` `/s/` pages, the feeds
+  and `.ics`, `board.json`, `detail/`, `company-names.json`, logos and share
+  cards. Bare `/` stays the landing page; `/api/*`, `/claim`, `/alerts`
+  without a token, `/beta`, `/landing`, `/admin`, `meta-*.json` and
+  `logos/review/` keep their sign-in. At build time the same line picks
+  `landing.html`'s `<!--boards-shut-->` / `<!--boards-open-->` copy
+  (`boards_version`), points the tickers at the pages themselves (`_door`),
+  and writes the open `robots.txt` (Disallow `SIGNED_IN_DOORS`) and full
+  sitemap. Guards: `check_launch_opens_the_boards_and_nothing_else` (the
+  gate harness on a switched copy, three positions) and
+  `check_the_build_follows_the_launch_switch`; the sign-in harness asks its
+  refusal cases at `/claim` once the switch is on. DEPLOY.md §5 is the
+  owner's order and rollback.
   `csp.py` has a `landing` kind with no script; the landing served at `/` gets
   the holding policy, which allows no script.
 - Guards: `check_the_front_page_is_whole_and_public` (shipped, no script, no
@@ -1423,8 +1441,9 @@ subscribe", and anyone may sign in, free (email and one-time code).
 data file and endpoint, on every hostname. It checks the same Access sign-in
 as the `/admin` door, and the verifier both doors share lives in
 `functions/_access.js`.
-- Launch is `GATED = false` in `_gate.js`, plus narrowing the Access
-  application back to `/admin` (DEPLOY.md §3).
+- Launch was to be `GATED = false` in `_gate.js`, plus narrowing the Access
+  application back to `/admin`. Since 2026-12-11 it is `BOARDS_OPEN = true`
+  (option C, above), and Access already covers `/admin` only (DEPLOY.md §5).
 - The one thing decided OUTSIDE the gate: the CORS answer for `GET /api/saved`
   (below, "Job Hunter may read the list") is put on whatever the chain answers,
   the gate's own refusal included, by the exported `onRequest` that wraps the
