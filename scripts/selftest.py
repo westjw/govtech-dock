@@ -51562,8 +51562,11 @@ def check_the_sector_maps_follow_the_schema() -> int:
     owner has not ruled on one for any sector that had none, so those four
     and any sector added since are None (no tier printed, as before) and
     the sectors with a tier are exactly the eight that had one before
-    2026-12-15, at their values. A tier for another sector is his ruling:
-    record it here when he makes it."""
+    2026-12-15, at their values, plus those he has ruled on since. A tier for
+    another sector is his ruling: record it here when he makes it. His first
+    (2026-12-15, "set tiers as suggested"): Courts & Justice 2, Housing &
+    Community Dev 1; Libraries, Clerk, Records & Elections and Roads & Traffic
+    1 when the regroup adds them."""
     import build_board as bb
     errors = 0
     schema = json.loads((DATA / "schema.json").read_text())
@@ -51578,7 +51581,9 @@ def check_the_sector_maps_follow_the_schema() -> int:
                        f"or None (no tier printed)")
     ruled = {"General Gov": 1, "Public Works": 1, "Parks & Rec": 1, "Public Safety": 2,
              "Transit & Parking": 2, "K-12 Schools": 2, "Utilities & Energy": 2,
-             "Airports & Aviation": 2}
+             "Airports & Aviation": 2,
+             # the owner's ruling, 2026-12-15 ("set tiers as suggested")
+             "Courts & Justice": 2, "Housing & Community Dev": 1}
     tiered = {k: v for k, v in bb.TIER.items() if v is not None}
     if tiered != ruled:
         errors += fail(f"build_board.TIER prints a tier the owner never ruled on, or changed "

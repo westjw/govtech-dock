@@ -127,15 +127,20 @@ TIER = {"General Gov": 1, "Public Works": 1, "Parks & Rec": 1,
         # Municipal utilities and airports are public-sector buyers with the same
         # procurement motion, one step further from the city-hall relationship.
         "Utilities & Energy": 2, "Airports & Aviation": 2,
-        # NO TIER PRINTED, AS BEFORE (2026-12-15): the owner has not ruled on a
-        # tier for these, and a tier is printed on every company page
-        # (build_site, index.html), so None until he does. A sector schema.json
-        # adds gets a key here too, None until he rules: selftest holds a key
-        # for every sector it names, each 1, 2 or None, and the sectors with a
-        # tier to the eight that had one before 2026-12-15
+        # THE OWNER'S TIER RULING (2026-12-15, "set tiers as suggested"): a group
+        # takes the tier of the group most of its companies came from. Housing &
+        # Community Dev is 1 (it takes Permitting from General Gov); Courts &
+        # Justice is 2 (it becomes Courts, Corrections & Justice and takes the
+        # Corrections companies from Public Safety). Libraries, Clerk, Records &
+        # Elections and Roads & Traffic are 1 when the regroup adds them.
+        "Courts & Justice": 2, "Housing & Community Dev": 1,
+        # NO TIER PRINTED, AS BEFORE: no ruling for these yet, and a tier is
+        # printed on every company page (build_site, index.html), so None until
+        # he rules. A sector schema.json adds gets a key here too, None until he
+        # rules: selftest holds a key for every sector it names, each 1, 2 or
+        # None, and the tiered ones to his rulings
         # (check_the_sector_maps_follow_the_schema).
-        "Courts & Justice": None, "Health & Human Services": None,
-        "Higher Education": None, "Housing & Community Dev": None}
+        "Health & Human Services": None, "Higher Education": None}
 
 # Which applicant-tracking systems actually rank applicants. A resume seeded with
 # exact keywords helps on the first two and does close to nothing on the third.
