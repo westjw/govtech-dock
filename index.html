@@ -4325,6 +4325,26 @@ const URLKEYS={q:"j-q",fam:"j-fam",sec:"j-sec",st:"j-state",off:"j-office",
    link they sit on has to carry them, or the list it opens holds another
    number. */
 const COKEYS={csec:"c-sec",ccat:"c-cat",cph:"c-phase",crd:"c-reads"};
+/* AN OLD GROUP NAME OPENS THE GROUP IT BECAME (2026-12-15, the regroup: "old
+   links redirected"). A link mailed, bookmarked or saved before a sector or
+   sub-sector was renamed still names it; board.json `renamed` (schema.json's
+   map, scripts/group_names.py) says what it is called now. A split or removed
+   sub-sector became its whole sector, so its link opens wider rather than on
+   one child picked for it. One lookup, never a loop: the map has no chains.
+   A sub-sector named without its sector is resolved only when it is no
+   longer live anywhere and every old pair it could be agrees. */
+function oldGroup(sec,cat){
+  const R=(D&&D.renamed)||{}, own=k=>Object.prototype.hasOwnProperty.call(R,k)&&typeof R[k]==="string";
+  const cut=t=>{const i=t.indexOf(" / ");return i<0?[t,""]:[t.slice(0,i),t.slice(i+3)]};
+  sec=sec||""; cat=cat||"";
+  if(sec&&cat&&own(sec+" / "+cat))return cut(R[sec+" / "+cat]);
+  if(sec&&own(sec))return [cut(R[sec])[0],cat];
+  if(!sec&&cat&&!(D&&D.organizations||[]).some(o=>coFilings(o).some(f=>f.category===cat))){
+    const to=[...new Set(Object.keys(R).filter(k=>own(k)&&k.endsWith(" / "+cat)).map(k=>R[k]))];
+    if(to.length===1)return cut(to[0]);
+  }
+  return [sec,cat];
+}
 /* WHICH TAB AN ADDRESS MEANS, and it is not always written down.
 
    writeUrl omits `tab` on the job board, because jobs is the tab a filter
@@ -4488,7 +4508,8 @@ function applyUrl(u){
   PAGE=Math.max(1,parseInt(u.get("p")||"1",10)||1);
   Object.entries(URLKEYS).forEach(([k,id])=>{
     if(!u.has(k))return;
-    const want=u.get(k);
+    // a sector renamed since the link was made opens what it became (oldGroup)
+    const want=k==="sec"?oldGroup(u.get(k),"")[0]:u.get(k);
     const el=$("#"+id);
     /* A control that was never RENDERED is the same failure as a <select>
        with no matching option, and until source became computed it could not
@@ -5382,6 +5403,12 @@ function saveButton(p,label){
   paintSave(b,isSaved(p.id));
   return b;
 }
+/* A saved row keeps its own copy of the group it was filed under, so a row
+   saved before a rename says the name the group carries now (oldGroup). */
+function savedGroup(x){
+  const [s,c]=oldGroup(x.sector,x.category);
+  return esc(s||"")+(c?" / "+esc(c):"");
+}
 function savedView(){
   /* Applied last. Not hidden - a sent application is still the thing you want
      to look up when they call - but the ones still to do belong at the top,
@@ -5516,8 +5543,7 @@ function savedView(){
     row.onclick=()=>co(o.company_id);
     row.innerHTML=`${tileHTML(o.company,o.company_id,"tile")}
       <div class="main"><div class="t">${esc(o.title||o.company||"")}</div>
-        <div class="m">${esc(o.sector||"")}${
-          o.category?" / "+esc(o.category):""}</div></div>
+        <div class="m">${savedGroup(o)}</div></div>
       <div class="when">saved ${esc(o.saved_on||"")}</div>`;
     row.appendChild(saveButton(o));
     cohost.appendChild(row);
@@ -5533,8 +5559,7 @@ function savedView(){
     row.onclick=()=>{live.has(p.id)?openRole(p.id):(surl&&window.open(surl,"_blank","noopener"))};
     row.innerHTML=`${tileHTML(p.company,p.company_id,"tile")}
       <div class="main"><div class="t">${esc(p.title)}</div>
-        <div class="m">${esc(p.company)} &middot; ${esc(p.sector||"")}${
-          p.category?" / "+esc(p.category):""} &middot; ${geoBits(p).map(esc).join(" &middot; ")}${
+        <div class="m">${esc(p.company)} &middot; ${savedGroup(p)} &middot; ${geoBits(p).map(esc).join(" &middot; ")}${
           payHTML(live.get(p.id))}
           ${gone?`<span class="chip warn">no longer on the board — ${esc(goneWhy(p.company_id,true))}</span>`:""}
         </div></div>
@@ -6581,15 +6606,27 @@ function companies(){
 /* An incoming list address, or a link that named a sector or sub-sector.
    Both are fields in the bar now (2026-10-19), so nothing has to open to
    show them. */
+/* The sector and sub-sector a companies link names. One renamed since the
+   link was made opens what it became (oldGroup). One this list cannot offer
+   at all is SAID, as the job board says it (DROPPED_FILTERS): set to a value
+   no option holds, a select falls to "Any" and the link opened every company
+   without a word. */
+function coUrlGroups(u){
+  const sec=$("#c-sec"), cat=$("#c-cat");
+  const [ws,wc]=oldGroup(u.get("csec"),u.get("ccat")), lost=[];
+  if(sec&&ws){ sec.value=ws; if(sec.value!==ws){ sec.value=""; lost.push(ws); } syncCoCats(); }
+  if(cat&&wc){ cat.value=wc; if(cat.value!==wc){ cat.value=""; lost.push(wc); } }
+  if(lost.length)$("#c-secpage")?.insertAdjacentHTML("beforebegin",`<div class="note flag" id="c-lost">This
+    link asked for ${lost.map(x=>`<strong>${esc(x)}</strong>`).join(" and ")}, which this list has
+    nothing filed under right now, so it was left off rather than showing nothing.</div>`);
+}
 function applyCoUrl(u){
   /* the pill companies() just drew is fresh: an automatic release from an
      earlier query (a conference's exhibitors) must not hand it back "on"
      over the call=1 this address asked for */
   CO_AUTO_OFF=false;
   if(!u)return;
-  const sec=$("#c-sec"), cat=$("#c-cat");
-  if(sec&&u.get("csec")){ sec.value=u.get("csec"); syncCoCats(); }
-  if(cat&&u.get("ccat"))cat.value=u.get("ccat");
+  coUrlGroups(u);
   // phase and board, each only to a value its select offers
   [["cph","c-phase"],["crd","c-reads"]].forEach(([k,id])=>{ const el=$("#"+id), v=u.get(k);
     if(el&&v&&[...el.options].some(o=>o.value===v))el.value=v; });

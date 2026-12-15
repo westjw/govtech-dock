@@ -47,6 +47,7 @@ import ats  # noqa: E402
 import add_company    # noqa: E402
 import discover_ats   # noqa: E402
 import find_websites  # noqa: E402
+import group_names    # noqa: E402
 import coverage       # noqa: E402
 import roles          # noqa: E402
 import salary         # noqa: E402
@@ -254,6 +255,14 @@ def validate(companies: list) -> str | None:
     """
     schema = read("schema.json", {"sectors": []})
     cats = {s["name"]: set(s["categories"]) for s in schema["sectors"]}
+    # OLD NAMES ARE ALIASES, NEVER LIVE VALUES (scripts/group_names.py). A
+    # broken `renamed` map - a chain, a cycle, a target that is not in the
+    # schema, an old name still live - refuses every write, as a schema that
+    # cannot be read would: the links and alerts it serves go wrong silently.
+    bad = group_names.problems(schema)
+    if bad:
+        return f"schema.json: {bad[0]}"
+    renamed = group_names.renamed_of(schema)
     seen = set()
     this_year = dt.date.today().year
     for c in companies:
@@ -285,6 +294,12 @@ def validate(companies: list) -> str | None:
         if c["id"] in seen:
             return f"duplicate id {c['id']}"
         seen.add(c["id"])
+        now = group_names.is_old(c["sector"], c["category"], renamed)
+        if now is not None:
+            return (f"{who}: {c['sector']} / {c['category']} is an old name - it was "
+                    f"renamed to {now} (schema.json `renamed`). File it under the "
+                    f"new name" + (", choosing one of its categories" if
+                                   group_names.split(now)[1] is None else ""))
         if c["sector"] not in cats:
             return f"{who}: unknown sector {c['sector']}"
         if c["category"] not in cats[c["sector"]]:
@@ -298,6 +313,10 @@ def validate(companies: list) -> str | None:
         placements = {(c["sector"], c["category"])}
         for extra in c.get("also") or []:
             s2, c2 = extra.get("sector"), extra.get("category")
+            now = group_names.is_old(s2, c2, renamed)
+            if now is not None:
+                return (f"{who}: also names {s2} / {c2}, an old name - it was renamed "
+                        f"to {now} (schema.json `renamed`)")
             if s2 not in cats:
                 return f"{who}: also names unknown sector {s2}"
             if c2 not in cats[s2]:
@@ -3318,6 +3337,17 @@ def coverage_split(companies, board, sector: str = "") -> dict:
     }
 
 
+def _now_named(sector, category, renamed: dict) -> tuple:
+    """A proposed (sector, category) under the names they carry now
+    (schema.json `renamed`). A pair since SPLIT has no category to propose
+    any more: (None, None), so the row says it has no proposal instead of
+    offering a move validate() would refuse after the person has ruled."""
+    s2, c2 = group_names.resolve(sector, category, renamed)
+    if category is not None and c2 is None:
+        return None, None
+    return s2, c2
+
+
 def q_miscategorized(companies, board) -> list:
     """Product companies parked in the Suppliers & Services bucket.
 
@@ -3336,6 +3366,7 @@ def q_miscategorized(companies, board) -> list:
     dismissed = read("admin_dismissed.json", {})
     hiring = {o["id"]: o.get("open_roles", 0)
               for o in board.get("organizations", [])}
+    renamed = group_names.renamed_of(read("schema.json", {}))
     proposals = {}
     pdir = DATA / "conference_intake" / "placements"
     if pdir.exists():
@@ -3361,8 +3392,12 @@ def q_miscategorized(companies, board) -> list:
         # "Endpoint management and security platform" contains none of its
         # vocabulary. Where a proposal exists it wins, and it says so.
         prop = proposals.get(c["id"])
-        if prop and prop.get("proposed_sector"):
-            sec, cat = prop["proposed_sector"], prop["proposed_category"]
+        # A proposal written before a rename is offered under the name its
+        # group carries now; one into a category since SPLIT names no
+        # category any more, and the guesser's placement stands.
+        if prop and prop.get("proposed_sector") and _now_named(
+                prop["proposed_sector"], prop.get("proposed_category"), renamed)[1]:
+            sec, cat = _now_named(prop["proposed_sector"], prop["proposed_category"], renamed)
             conf = prop.get("confidence") or "medium"
             why = [prop.get("why") or "proposed from the description"]
         out.append({
@@ -3899,6 +3934,7 @@ def q_proposals(companies, board) -> list:
     rows = ([dict(v, key=k) for k, v in raw.items() if isinstance(v, dict)]
             if isinstance(raw, dict) else raw)
     by_id = {c["id"]: c for c in companies}
+    renamed = group_names.renamed_of(read("schema.json", {}))
     out = []
     for r in rows:
         if not isinstance(r, dict) or r.get("status") != "pending":
@@ -3962,8 +3998,10 @@ def q_proposals(companies, board) -> list:
             # a co-bidder suggestion: the pair and every solicitation both bid
             # on, each with the government's document to open
             "cobid": r.get("cobid"),
-            "proposed_sector": r.get("sector") if r.get("kind") == "bucket" else None,
-            "proposed_category": r.get("category") if r.get("kind") == "bucket" else None,
+            # under the names the groups carry now (_now_named)
+            **dict(zip(("proposed_sector", "proposed_category"),
+                       _now_named(r.get("sector"), r.get("category"), renamed)
+                       if r.get("kind") == "bucket" else (None, None))),
             "filed_now": (r.get("saw") or {}).get("filed_now"),
         })
     # the ones that found something first: a proposal with postings is a
@@ -6480,6 +6518,9 @@ def act_undo(body: dict) -> dict:
                 return {"error": f"{f or 'its file'} is not on disk; nothing was undone"}
             state[f] = json.loads(p.read_text())
         restored, conflicts = journal.plan_undo(e, state[f])
+        # a move made before a rename comes back under the groups' names now
+        group_names.undo_restores(e, restored, group_names.renamed_of(
+            read("schema.json", {})))
         if conflicts:
             return {"error": f"{len(conflicts)} record(s) in {f} changed after {e['id']} "
                              f"({', '.join(conflicts[:4])}); undoing it would revert newer "

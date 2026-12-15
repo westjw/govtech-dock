@@ -39,6 +39,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
 import brand  # noqa: E402
+import group_names  # noqa: E402
 
 SITE = brand.SITE
 NAME = brand.NAME
@@ -130,7 +131,11 @@ def matches(p: dict, sub: dict) -> bool:
     sen = sub.get("seniority")
     if sen and p.get("seniority") != sen:
         return False
-    sec = sub.get("sector")
+    # THE STORED SECTOR IS FREE TEXT IN KV, written when the subscriber saved,
+    # and the repo cannot rewrite it. A sector renamed since is matched under
+    # the name it carries now (schema.json `renamed`), or every subscriber on
+    # the old name would silently stop getting mail.
+    sec = group_names.resolve_sector(sub.get("sector"))
     if sec and p.get("sector") != sec and not any(
             a.get("sector") == sec for a in (p.get("also") or [])):
         return False
@@ -308,7 +313,8 @@ def board_link(sub: dict, since: str, board: dict) -> str:
     for k, key in (("family", "fam"), ("seniority", "sen"), ("sector", "sec"),
                    ("work_mode", "mode")):
         if sub.get(k):
-            q[key] = sub[k]
+            # a sector under the name it carries now, as matches() reads it
+            q[key] = group_names.resolve_sector(sub[k]) if k == "sector" else sub[k]
     if sub.get("states"):
         q["anyst"] = ",".join(sub["states"])
     if sub.get("worldwide") or (sub.get("worldwide") is None and cos):

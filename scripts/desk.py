@@ -54,6 +54,7 @@ import subprocess
 import time
 
 import admin
+import group_names
 
 # admin.DATA is read at every use, never copied here: the selftest sandbox
 # moves it, and a copy taken at import would read and write the real data/.
@@ -936,6 +937,9 @@ def act_batch_undo(body: dict) -> dict:
             state[name] = admin.read(name, [] if name in ("companies.json", "suppliers.json")
                                      else {})
         restored, conflicts, removed = _field_undo(e, state[name])
+        # a move made before a rename comes back under the groups' names now
+        group_names.undo_restores(e, restored, group_names.renamed_of(
+            admin.read("schema.json", {})))
         if conflicts:
             return {"error": f"{len(conflicts)} change(s) moved on since the batch: "
                              f"{', '.join(conflicts[:6])}. Nothing was undone.",

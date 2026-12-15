@@ -98,6 +98,15 @@ def apply(entry: dict, drop: bool, force: bool) -> int:
         print("Re-run with --force to restore them anyway.")
         return 1
 
+    # A MOVE MADE BEFORE A RENAME comes back under the names its groups carry
+    # now (group_names.undo_restores): its before-image names a group that
+    # validate() refuses once it is an old name.
+    if not drop:
+        import admin
+        import group_names
+        group_names.undo_restores(entry, restored,
+                                  group_names.renamed_of(admin.read("schema.json", {})))
+
     payload = journal.as_payload(current, restored, entry["file"])
 
     # companies.json goes back through the same gate every other write uses.
