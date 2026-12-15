@@ -6307,31 +6307,7 @@ def sort_companies(sector: str) -> dict:
     # same, and the desk and the board cannot disagree.
     pats = None
     reads = read(placements.BUYER_READS_FILE, {})
-    renamed = group_names.renamed_of(schema)
-    filed = collections.Counter()
-    # EACH ROLE AN EXTRA IN ANOTHER GROUP FILES THERE, and why (the model's
-    # read: its quote and the day; else the matcher), for the card to list
-    why_filed: dict = collections.defaultdict(dict)
-    by_id = {c["id"]: c for c in companies}
-    for p in board.get("postings", []):
-        if not any(isinstance(a, dict) and a.get("sector") == sector
-                   for a in p.get("also") or []):
-            continue
-        if pats is None:
-            pats = placements.buyer_patterns(schema)
-        f = placements.ad_filing(p, reads, pats, renamed)
-        for a in placements.role_also(p["also"], p.get("sector"), f["named"]) or []:
-            if a["sector"] == sector:
-                filed[(p["company_id"], a["category"])] += 1
-                if sector != p.get("sector"):
-                    # ONE LINE AN OPENING: the matcher's word where it files any of
-                    # the opening's rows, so a read that covers one location of it
-                    # is never shown as covering them all
-                    seen = why_filed[(p["company_id"], a["category"])]
-                    oid = p.get("opening_id") or p.get("id")
-                    why = _filed_why(p, f, sector, reads, _review_can_read(p, by_id.get(p["company_id"])))
-                    if oid not in seen or (why["by"] == "matcher" and seen[oid]["by"] == "read"):
-                        seen[oid] = why
+    filed, why_filed = _roles_by_extra(companies, board, reads, schema, sector)
 
     def row(c, category, extra):
         return {"id": c["id"], "name": c["name"], "category": category,
@@ -6340,12 +6316,11 @@ def sort_companies(sector: str) -> dict:
                 "year_founded": c.get("year_founded"),
                 "events": _events(c.get("description")),
                 "ats": (c.get("ats") or {}).get("type"),
-                "postings": (filed.get((c["id"], category), 0) if extra
+                "postings": (filed.get((c["id"], sector, category), 0) if extra
                              else posts.get(c["id"], 0)),
                 # the roles the rule files on an extra in another group, each with
                 # its quote and 'read <date>' or the matcher's word (2026-12-15)
-                **({"roles": sorted(why_filed[(c["id"], category)].values(),
-                                    key=lambda r: (r["title"].lower(), r["opening_id"]))}
+                **({"roles": _role_lines(why_filed, c["id"], sector, category)}
                    if extra and c["sector"] != sector else {}),
                 "suggested": flagged.get(c["id"]),
                 # AN EXTRA GROUP IS ON THE BOARD TOO, badged: a company filed
@@ -6371,6 +6346,75 @@ def sort_companies(sector: str) -> dict:
     if _buyer_phase_on() or (isinstance(reads, dict) and reads):
         out["buyer_reads"] = buyer_read_check(companies, board, reads, schema,
                                               pats or placements.buyer_patterns(schema), sector=sector)
+    return out
+
+
+def _roles_by_extra(companies: list, board: dict, reads, schema: dict, sector: str | None = None):
+    """(filed, why) of the board's roles on the groups a company is filed in besides its
+    main one, as build_board.file_roles files them (placements.role_also on
+    placements.ad_filing: the model's buyer read of the role where one applies, else the
+    ad's buyers_in_ad and its title), so the desk and the board cannot disagree: `filed`
+    counts the rows each (company id, group, category) holds, and `why`, for an extra in
+    another group than the role's main one, gives each opening filed there its line
+    (_filed_why: the read's quote and day, or the matcher's word and why) - ONE LINE AN
+    OPENING, the matcher's word where it files any of the opening's rows, so a read that
+    covers one location of it is never shown as covering them all. With `sector`, that
+    group alone (the Sort board's)."""
+    pats = None
+    renamed = group_names.renamed_of(schema)
+    filed: collections.Counter = collections.Counter()
+    why: dict = collections.defaultdict(dict)
+    by_id = {c["id"]: c for c in companies}
+    for p in board.get("postings", []):
+        if not any(isinstance(a, dict) and (sector is None or a.get("sector") == sector)
+                   for a in p.get("also") or []):
+            continue
+        if pats is None:
+            pats = placements.buyer_patterns(schema)
+        f = placements.ad_filing(p, reads, pats, renamed)
+        for a in placements.role_also(p["also"], p.get("sector"), f["named"]) or []:
+            if sector is not None and a["sector"] != sector:
+                continue
+            key = (p["company_id"], a["sector"], a["category"])
+            filed[key] += 1
+            if a["sector"] != p.get("sector"):
+                seen = why[key]
+                oid = p.get("opening_id") or p.get("id")
+                line = _filed_why(p, f, a["sector"], reads, _review_can_read(p, by_id.get(p["company_id"])))
+                if oid not in seen or (line["by"] == "matcher" and seen[oid]["by"] == "read"):
+                    seen[oid] = line
+    return filed, why
+
+
+def _role_lines(why: dict, cid: str, sector: str, category: str) -> list:
+    """The lines of the roles one extra group holds (_roles_by_extra), by title."""
+    return sorted((why.get((cid, sector, category)) or {}).values(),
+                  key=lambda r: (r["title"].lower(), r["opening_id"]))
+
+
+def placement_roles(items: list, companies: list, board: dict) -> list:
+    """THE PLACEMENT QUEUE'S EXTRA GROUPS WITH THEIR ROLES (blind review, 2026-12-15):
+    each extra in another group than the company's main one carries `roles`, the lines
+    the Sort board's card shows (_role_lines: each role the rule files there, with the
+    model's quote and its day, or the matcher's word and why), so a person deciding
+    whether to keep, remove or promote an extra sees what it holds. Only for the items
+    the page is sent (the queue's counts never need it); new dicts, the items untouched."""
+    want = {i["id"] for i in items if i.get("also")}
+    if not want:
+        return items
+    schema = read("schema.json", {"sectors": []})
+    reads = read(placements.BUYER_READS_FILE, {})
+    sub = {"postings": [p for p in board.get("postings", []) if p.get("company_id") in want]}
+    _filed, why = _roles_by_extra([c for c in companies if c["id"] in want], sub, reads, schema)
+    out = []
+    for i in items:
+        if i["id"] not in want:
+            out.append(i)
+            continue
+        main = (i.get("current") or {}).get("sector")
+        also = [dict(a, roles=_role_lines(why, i["id"], a.get("sector"), a.get("category")))
+                if isinstance(a, dict) and a.get("sector") != main else a for a in i["also"]]
+        out.append(dict(i, also=also))
     return out
 
 
@@ -7995,8 +8039,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
             items = QUEUES[name](companies, board)
             items, did_filter = in_sector(name, items, want, companies)
             return self._json({
-                # a claim row's words come from KV, for this response only
+                # a claim row's words come from KV, for this response only; an
+                # extra group's roles on the placement card, for the rows sent
                 "items": (_claim_words(items[:400]) if name == "proposals"
+                          else placement_roles(items[:400], companies, board) if name == "placement"
                           else items[:400]),
                 # WHETHER THE NUMBER ABOVE IS THE FILTERED ONE. A queue that
                 # cannot resolve a company reports the whole thing and says so,

@@ -15673,6 +15673,16 @@ def check_the_desk_adds_removes_and_promotes_extra_groups() -> int:
                            f"leaves the queue after it")
         if "may hold 3" not in (o.get("refused_toast") or "") or not o.get("row_kept_on_refusal"):
             errors += fail(f"a refused add on the {kind} row is not said, or the row is lost")
+    pr = got.get("placement_roles") or {}
+    want_lines = ["Account Executive — “sold to <b>city</b> finance offices” · read 2026-12-16",
+                  "Sales Engineer · matcher (ad changed since its read)",
+                  "no role of theirs is filed here (the board as last drawn)"]
+    if pr.get("threw") or pr.get("lines") != want_lines or pr.get("markup") \
+            or pr.get("removes") != [{"id": "acme", "sector": "General Gov", "category": "Finance & ERP"}] \
+            or pr.get("after_remove") != want_lines[2:]:
+        errors += fail(f"the placement card's extra groups list {pr}: each role the rule files there with its "
+                       f"quote and read day or the matcher's word and why, as text, 'no role' where it holds "
+                       f"none, and Remove takes the extra's lines with it: {want_lines}")
     so = got.get("sort") or {}
     if so.get("threw"):
         errors += fail(f"the Sort board threw under node: {so['threw'][:300]}")
@@ -33215,6 +33225,70 @@ def check_the_board_and_the_desk_file_a_role_by_the_same_buyer_read() -> int:
         errors += fail(f"with the nightly read off and no read on file the Sort board says "
                        f"{off.get('buyer_reads')!r}, switched on {on.get('buyer_reads')!r}: nothing while off "
                        f"and empty, and every opening on the matcher once it is on")
+    return errors
+
+
+def check_the_placement_card_lists_each_extra_groups_roles() -> int:
+    """THE PLACEMENT QUEUE'S EXTRA GROUPS SAY WHAT THEY HOLD (blind review, 2026-12-15).
+
+    The Sort board's card of an extra in another group lists the roles the rule files
+    there and why; the placement queue's card, where a person removes or promotes that
+    same extra, listed none. admin.placement_roles gives each extra in another group
+    than the main one the Sort board card's own lines, and the /api/queue/placement reply
+    carries them (on a loopback server, the queue stubbed to one company); an extra in
+    the main group's own sector gets none, and the queue's items are not changed."""
+    import copy
+    import http.server
+    import threading
+    import urllib.request
+
+    import admin
+    import review_roles as rr
+    errors = 0
+    groups = rr.buyer_groups(_placement_schema())
+    reads = {_BR_AE: {"ad_sha": rr.buyer_ad_sha(_BR_ADS[_BR_AE]), "asked": groups, "on": "2026-12-16",
+                      "model": rr.MODEL,
+                      "named": [{"group": "Fixture Campus", "quote": "serves higher education campuses"}]}}
+    f = _br_files(reads=reads)
+    multi = next(c for c in f["companies.json"] if c["id"] == _BR_MULTI)
+    item = {"id": _BR_MULTI, "name": "Multi", "description": "software",
+            "current": {"sector": multi["sector"], "category": multi["category"]},
+            "suggested": {"sector": "Fixture Works", "category": "Pipes"}, "also": list(multi["also"]), "why": []}
+    before = copy.deepcopy(item)
+    with _sandbox_admin(f):
+        cards = {s: next(r for r in admin.sort_companies(s)["companies"] if r["id"] == _BR_MULTI)
+                 for s in ("Fixture Schools", "Fixture Campus")}
+        got = admin.placement_roles([item], admin.read_companies(), admin.read("board.json", {}))
+        keep = admin.QUEUES["placement"]
+        admin.QUEUES["placement"] = lambda companies, board: [copy.deepcopy(before)]
+
+        class Quiet(admin.Handler):
+            def log_message(self, *a):
+                pass
+        srv = http.server.HTTPServer(("127.0.0.1", 0), Quiet)
+        threading.Thread(target=srv.serve_forever, args=(0.005,), daemon=True).start()
+        try:
+            req = urllib.request.Request(f"http://127.0.0.1:{srv.server_address[1]}/api/queue/placement",
+                                         headers={admin.TOKEN_HEADER: admin.TOKEN})
+            with urllib.request.urlopen(req, timeout=10) as r:
+                served = json.loads(r.read())
+        finally:
+            srv.shutdown()
+            srv.server_close()
+            admin.QUEUES["placement"] = keep
+    want = [dict(multi["also"][0]),
+            dict(multi["also"][1], roles=cards["Fixture Schools"]["roles"]),
+            dict(multi["also"][2], roles=cards["Fixture Campus"]["roles"])]
+    if item != before or [g["also"] for g in got] != [want]:
+        errors += fail(f"the placement card's extras are {[g['also'] for g in got]}: each extra in another group "
+                       f"with the Sort board card's lines, none on the main group's own sector, the item "
+                       f"untouched: {want}")
+    if not cards["Fixture Campus"]["roles"] or cards["Fixture Campus"]["roles"][0].get("quote") \
+            != "serves higher education campuses":
+        errors += fail(f"the fixture's Fixture Campus card lists {cards['Fixture Campus']['roles']}: the check "
+                       f"proves nothing without the read's quote there")
+    if [i.get("also") for i in served.get("items") or []] != [want]:
+        errors += fail(f"/api/queue/placement sent {served.get('items')}: the extras with their roles, {want}")
     return errors
 
 
@@ -111768,6 +111842,7 @@ def main() -> int:
     errors += check_the_board_and_the_desk_file_a_role_by_the_same_buyer_read()
     errors += check_the_crawl_keeps_the_digest_of_the_ad_a_buyer_read_reads()
     errors += check_a_buyer_read_covers_every_location_of_an_opening()
+    errors += check_the_placement_card_lists_each_extra_groups_roles()
     errors += check_with_no_buyer_reads_the_real_board_files_every_role_as_the_matcher_did()
     errors += check_the_buyer_read_trial_asks_the_phases_question_and_prints_the_disagreements()
     errors += check_a_buyer_quote_is_tested_in_the_ads_own_capitals_and_holds_no_phone()
