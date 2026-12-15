@@ -544,7 +544,8 @@ a:focus-visible{outline:3px solid #0B57C4;outline-offset:3px}
 <p class="board-cols" aria-hidden="true"><span>Role and company</span><span>Pay, if posted</span></p>
 <!-- NEW JOBS LANE. The nightly build stamps one item per role between the ticker:jobs
      markers, newest first, one role per company, placed in the US. HREF is the sign-in with
-     to=/?role=<the posting's id>, which opens that role. One item is one line:
+     to=/?role=<the posting's id>, which opens that role; once the boards are open
+     (functions/_gate.js BOARDS_OPEN) it is /?role=<id> itself. One item is one line:
        <li class="job"><a href="HREF"><span class="job-t">TITLE</span><span class="job-c"><span class="sr"> at </span>COMPANY</span><span class="job-p"><span class="sr">, pay </span>PAY</span><svg class="job-go" ...same arrow as below...></svg></a></li>
      When a role has no pay, leave the whole job-p span out (never write a dash or "no salary").
      The block is stamped twice: the second copy sits in the aria-hidden list, and each of its
@@ -561,7 +562,7 @@ a:focus-visible{outline:3px solid #0B57C4;outline-offset:3px}
 </div>
 </div>
 </div>
-<div class="board-foot"><p>The newest roles, one per company</p><p>Each opens after a free sign-in</p></div>
+<div class="board-foot"><p>The newest roles, one per company</p><p><!--boards-shut-->Each opens after a free sign-in<!--/boards-shut--><!--boards-open-->Each opens on the board, no sign-in needed<!--/boards-open--></p></div>
 </section>
 </div><!--/lane:jobs-->
 
@@ -570,7 +571,8 @@ a:focus-visible{outline:3px solid #0B57C4;outline-offset:3px}
 <!--lane:conferences--><div class="wrap hero-foot">
 <!-- CONFERENCES LANE. The label reads "Conferences this week"; on a week with none, the
      build writes "Next conferences" in the label and fills the lane with the next ones.
-     HREF is the sign-in with to=/e/<the conference's page>. One item per conference
+     HREF is the sign-in with to=/e/<the conference's page>, or that page itself once the
+     boards are open. One item per conference
      between the ticker:conferences markers, one line each:
        <li class="conf"><a href="HREF"><span class="conf-n">NAME</span><span class="conf-d"><span class="sr">, </span>DATES</span><span class="conf-c"><span class="sr">, </span>CITY</span></a></li>
      Stamped twice, like the jobs: the second copy in the aria-hidden list, its links tabindex="-1". -->
@@ -635,9 +637,11 @@ a:focus-visible{outline:3px solid #0B57C4;outline-offset:3px}
 <div class="boards-head">
 <div>
 <p class="sign"><span class="sign-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="M6 13l6 6 6-6"></path></svg></span><span class="sign-t">The boards</span></p>
-<h2 id="boards-title" class="h2">Three boards. One free sign-in.</h2>
+<!-- LAUNCH (functions/_gate.js BOARDS_OPEN): each line the switch changes carries both
+     versions, between boards-shut and boards-open markers; build_site.boards_version keeps one. -->
+<h2 id="boards-title" class="h2"><!--boards-shut-->Three boards. One free sign-in.<!--/boards-shut--><!--boards-open-->Three boards. Open to all.<!--/boards-open--></h2>
 </div>
-<p class="boards-head-p"><!--google-off-->Every board opens after a free sign-in: your email and a one-time code, no password.<!--/google-off--><!--google-on-->Every board opens after a free sign-in: Google, or your email and a one-time code. No password.<!--/google-on--></p>
+<p class="boards-head-p"><!--boards-shut--><!--google-off-->Every board opens after a free sign-in: your email and a one-time code, no password.<!--/google-off--><!--google-on-->Every board opens after a free sign-in: Google, or your email and a one-time code. No password.<!--/google-on--><!--/boards-shut--><!--boards-open-->Every board is open, no sign-in needed. A free sign-in adds job alerts, and saved roles that follow you.<!--/boards-open--></p>
 </div>
 <ul class="brds">
 
@@ -654,7 +658,7 @@ a:focus-visible{outline:3px solid #0B57C4;outline-offset:3px}
 <li>Pay shown only when the posting states it.</li>
 <li>Work mode shown only when the posting says it.</li>
 </ul>
-<a class="btn-brd" href="https://sledjobs.com/signin?to=%2F%3Ftab%3Djobs">Sign in to see Jobs<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+<!--boards-shut--><a class="btn-brd" href="https://sledjobs.com/signin?to=%2F%3Ftab%3Djobs">Sign in to see Jobs<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><!--/boards-shut--><!--boards-open--><a class="btn-brd" href="https://sledjobs.com/?tab=jobs">See Jobs<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><!--/boards-open-->
 </div>
 </li>
 
@@ -671,7 +675,7 @@ a:focus-visible{outline:3px solid #0B57C4;outline-offset:3px}
 <li>Competitor lists: who a buyer would shortlist against them.</li>
 <li>Never marked 'no openings' unless its board was actually read.</li>
 </ul>
-<a class="btn-brd" href="https://sledjobs.com/signin?to=%2F%3Ftab%3Dcompanies">Sign in to see Companies<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+<!--boards-shut--><a class="btn-brd" href="https://sledjobs.com/signin?to=%2F%3Ftab%3Dcompanies">Sign in to see Companies<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><!--/boards-shut--><!--boards-open--><a class="btn-brd" href="https://sledjobs.com/?tab=companies">See Companies<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><!--/boards-open-->
 </div>
 </li>
 
@@ -688,7 +692,7 @@ a:focus-visible{outline:3px solid #0B57C4;outline-offset:3px}
 <li>Know who exhibits before you book the trip.</li>
 <li>Company cards say 'on N exhibitor lists', never 'seen at'.</li>
 </ul>
-<a class="btn-brd" href="https://sledjobs.com/signin?to=%2F%3Ftab%3Dconferences">Sign in to see Conferences<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+<!--boards-shut--><a class="btn-brd" href="https://sledjobs.com/signin?to=%2F%3Ftab%3Dconferences">Sign in to see Conferences<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><!--/boards-shut--><!--boards-open--><a class="btn-brd" href="https://sledjobs.com/?tab=conferences">See Conferences<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><!--/boards-open-->
 </div>
 </li>
 
@@ -736,7 +740,7 @@ a:focus-visible{outline:3px solid #0B57C4;outline-offset:3px}
 <div class="join-copy">
 <p class="sign"><span class="sign-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><path d="M10 17l5-5-5-5"></path><path d="M15 12H3"></path></svg></span><span class="sign-t">Sign in</span></p>
 <h2 id="join-title" class="h2 h2-xl">Now <span class="ul-beak">boarding.</span></h2>
-<p class="join-p"><!--google-off-->Signing in is free: your email and a one-time code, no password.<!--/google-off--><!--google-on-->Signing in is free: Google, or your email and a one-time code. No password.<!--/google-on--> All three boards open, and your alerts are one step away.</p>
+<p class="join-p"><!--google-off-->Signing in is free: your email and a one-time code, no password.<!--/google-off--><!--google-on-->Signing in is free: Google, or your email and a one-time code. No password.<!--/google-on--><!--boards-shut--> All three boards open, and your alerts are one step away.<!--/boards-shut--><!--boards-open--> Your alerts, and saved roles that follow you, are one step away.<!--/boards-open--></p>
 <div class="cta-row">
 <!--google-on--><a class="btn-g" href="https://sledjobs.com/signin/google?to=%2F" style="display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:64px;padding:0 30px;border:1px solid #747775;border-radius:999px;background:#FFFFFF;color:#1F1F1F;font-family:'Google Sans',Roboto,Archivo,system-ui,sans-serif;font-size:20px;font-weight:500;text-decoration:none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 48 48" style="flex:none"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg>Continue with Google</a><!--/google-on-->
 <a class="btn btn-blue btn-xl" href="https://sledjobs.com/signin?to=%2F"><!--google-off-->Sign in free<!--/google-off--><!--google-on-->Sign in with email<!--/google-on--><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>

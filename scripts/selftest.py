@@ -1989,8 +1989,12 @@ def check_the_front_page_tickers_fill_from_the_board() -> int:
         errors += fail("the pay a posting states is not on its ticker item")
     if any("job-p" in li for li in first[1:]):
         errors += fail("a role with no stated pay shows a pay tag (leave it out, never a dash)")
-    want = "https://sledjobs.com/signin?to=" + urllib.parse.quote(
-        "/?role=" + urllib.parse.quote("acme::Engineer <b>\"&</b>::2", safe=""), safe="")
+    # through the sign-in while the boards are signed-in; the page itself once
+    # BOARDS_OPEN is on (check_the_build_follows_the_launch_switch drives both)
+    shut = bs.boards_signed_in()
+    role_path = "/?role=" + urllib.parse.quote("acme::Engineer <b>\"&</b>::2", safe="")
+    want = ("https://sledjobs.com/signin?to=" + urllib.parse.quote(role_path, safe="")
+            if shut else "https://sledjobs.com" + role_path)
     if first and f'href="{html.escape(want, quote=True)}"' not in first[0]:
         errors += fail("a ticker role does not link to the sign-in returning to that role (/?role=<id>)")
 
@@ -2000,8 +2004,9 @@ def check_the_front_page_tickers_fill_from_the_board() -> int:
         errors += fail(f"this week's conferences are not the lane, in order and escaped: {names}")
     if 'cons-lab-t">Conferences this week<' not in page:
         errors += fail("the conferences lane is not labelled for this week")
-    if cons and ('href="https://sledjobs.com/signin?to=%2Fe%2Fweek-one-2026"' not in cons[0][0]
-                 or "conf-c" in cons[0][1]):
+    conf_href = ('href="https://sledjobs.com/signin?to=%2Fe%2Fweek-one-2026"' if shut
+                 else 'href="https://sledjobs.com/e/week-one-2026"')
+    if cons and (conf_href not in cons[0][0] or "conf-c" in cons[0][1]):
         errors += fail("a conference item does not link to its page, or shows an empty city")
     if re.search(r"<!--/?(ticker|lane|google)", page):
         errors += fail("a ticker, lane or google marker reached the visitor")
@@ -2147,7 +2152,8 @@ def check_continue_with_google_waits_for_its_own_door() -> int:
         shutil.rmtree(tmp, ignore_errors=True)
     board = json.loads((ROOT / "data" / "board.json").read_text())
     if ("<!--google-" in shipped or "<!--/google-" in shipped
-            or shipped != bs.fill_landing(bs.sign_in_version(page, bs.google_sign_in()), board)):
+            or shipped != bs.fill_landing(bs.boards_version(bs.sign_in_version(page, bs.google_sign_in()),
+                                                            not bs.boards_signed_in()), board)):
         errors += fail("the build ships landing.html with both versions in it: /landing shows "
                        "every changed line twice to a signed-in person")
     # the card on the site's own address carries the address box itself
@@ -4380,6 +4386,136 @@ def check_the_site_is_signed_in_only_until_launch(out: dict | None = None) -> in
             errors += fail(f"with the Access keys unreachable the gate must be 503, "
                            f"got {c.get('status')} reached={c.get('reached')}")
     return errors
+
+def check_the_build_follows_the_launch_switch() -> int:
+    """What build_site ships follows functions/_gate.js BOARDS_OPEN (launch,
+    option C, owner 2026-12-11), so the flip is one line and one deploy.
+
+    Held with the switch each way (build_site.boards_signed_in stubbed, the
+    real files untouched):
+      - shut: robots.txt keeps crawlers to the front page, the sitemap is the
+        front page alone, the front page's items and board buttons go
+        through the sign-in, and its copy says the boards need one;
+      - open: robots.txt allows the board pages and keeps crawlers off the
+        doors that keep a sign-in (each asked through scripts/robots.py, the
+        crawler's own reader), the sitemap lists the board, the ticker items
+        and the three board buttons open the pages themselves, and no line
+        on the front page still says a board needs a sign-in;
+      - both: landing.html's boards-shut / boards-open markers are paired,
+        none reaches a visitor, the two actions (sign in, subscribe) stay,
+        and the shipped file is exactly the version the switch names;
+      - boards_signed_in() reads the switch the gate runs.
+    """
+    import tempfile
+    import build_site as bs
+    import robots as _robots
+    errors = 0
+    brand = json.loads((DATA / "brand.json").read_text())
+    site = brand["site"].rstrip("/")
+    src = (ROOT / "landing.html").read_text()
+    gsrc = (ROOT / "functions" / "_gate.js").read_text()
+    gated = re.search(r"^export const GATED = (true|false);", gsrc, re.M)
+    opened = re.search(r"^export const BOARDS_OPEN = (true|false);", gsrc, re.M)
+    if not gated or not opened:
+        return fail("functions/_gate.js has no GATED or no BOARDS_OPEN switch")
+    if bs.boards_signed_in() != (gated.group(1) == "true" and opened.group(1) == "false"):
+        errors += fail("build_site.boards_signed_in() does not read BOARDS_OPEN the way the gate does")
+    # and in every position, read off a copy of _gate.js (the real one is not edited)
+    root = bs.ROOT
+    with tempfile.TemporaryDirectory(prefix="gtd-switch-") as t:
+        (pathlib.Path(t) / "functions").mkdir()
+        try:
+            bs.ROOT = pathlib.Path(t)
+            for g in (True, False):
+                for o in (True, False):
+                    (pathlib.Path(t) / "functions" / "_gate.js").write_text(
+                        re.sub(r"^export const BOARDS_OPEN = (true|false);", f"export const BOARDS_OPEN = {str(o).lower()};",
+                               re.sub(r"^export const GATED = (true|false);", f"export const GATED = {str(g).lower()};",
+                                      gsrc, flags=re.M), flags=re.M))
+                    if bs.boards_signed_in() != (g and not o):
+                        errors += fail(f"with GATED {g} and BOARDS_OPEN {o} build_site says the boards are "
+                                       f"{'signed-in' if bs.boards_signed_in() else 'public'}")
+        finally:
+            bs.ROOT = root
+    for which in ("shut", "open"):
+        opens = [m.start() for m in re.finditer(f"<!--boards-{which}-->", src)]
+        shuts = [m.start() for m in re.finditer(f"<!--/boards-{which}-->", src)]
+        if not opens or len(opens) != len(shuts) or any(not (o < c) for o, c in zip(opens, shuts)) \
+                or any(c > o2 for c, o2 in zip(shuts, opens[1:])):
+            errors += fail(f"landing.html's boards-{which} markers are missing or not paired")
+    board = json.loads((ROOT / "data" / "board.json").read_text())
+    tabs = ("jobs", "companies", "conferences")
+    signed = bs.boards_signed_in
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-launch-"))
+    try:
+        for public in (False, True):
+            bs.boards_signed_in = (lambda: False) if public else (lambda: True)
+            label = "open" if public else "shut"
+            bs.ship_file("landing.html", tmp, board)
+            page = (tmp / "landing.html").read_text()
+            want = bs.fill_landing(bs.boards_version(bs.sign_in_version(src, bs.google_sign_in()), public), board)
+            if page != want:
+                errors += fail(f"the shipped front page is not the {label} version of landing.html")
+            if re.search(r"<!--/?boards-(open|shut)-->", page):
+                errors += fail(f"a boards marker reached the visitor on the {label} front page")
+            for act in ('href="https://sledjobs.com/signin?to=%2F"', 'href="https://sledjobs.com/signin?to=%2Falerts"'):
+                if act not in page:
+                    errors += fail(f"the {label} front page lost one of its two actions ({act})")
+            # what a visitor gets: the page's own notes (one shows an item's
+            # shape, with HREF in it) are comments, and read by nobody
+            seen = re.sub(r"<!--.*?-->", "", page, flags=re.S)
+            items = re.findall(r'<li class="(?:job|conf)"><a href="([^"]+)"', seen)
+            if not items:
+                errors += fail(f"the {label} front page carries no ticker item; nothing was compared")
+            for t in tabs:
+                door = f'href="{site}/signin?to=%2F%3Ftab%3D{t}"'
+                plain = f'href="{site}/?tab={t}"'
+                if public and (door in page or plain not in page):
+                    errors += fail(f"with the boards open the front page's {t} button still goes through "
+                                   f"the sign-in, or does not open /?tab={t}")
+                if not public and (plain in page or door not in page):
+                    errors += fail(f"with the boards signed-in the front page's {t} button opens the board "
+                                   f"directly, or lost its sign-in")
+            text = re.sub(r"<[^>]+>", " ", seen.split("<body>", 1)[-1])
+            says_shut = ("after a free sign-in" in text or "One free sign-in" in text
+                         or "Sign in to see" in text or "All three boards open" in text)
+            if public:
+                if says_shut:
+                    errors += fail("with the boards open the front page still says a board needs a sign-in")
+                if any(not h.startswith(f"{site}/?role=") and not h.startswith(f"{site}/e/") for h in items):
+                    errors += fail(f"with the boards open a ticker item does not open its page: "
+                                   f"{[h for h in items if '/signin' in h][:2]}")
+            else:
+                if not says_shut or "Open to all" in text or "Every board is open" in text:
+                    errors += fail("with the boards signed-in the front page no longer says they need a sign-in")
+                if any(not h.startswith(f"{site}/signin?to=") for h in items):
+                    errors += fail("with the boards signed-in a ticker item skips the sign-in")
+            # THE CRAWL FILES, read the way a crawler reads them
+            bs.write_crawl_files(tmp, board, brand)
+            rules = _robots.rules_for(_robots.parse((tmp / "robots.txt").read_text()), "*")
+            locs = re.findall(r"<loc>([^<]+)</loc>", (tmp / "sitemap.xml").read_text())
+            pages = [f"{site}/?tab=jobs", f"{site}/?role=x::y::1", f"{site}/c/axon", f"{site}/e/gfoa-2026",
+                     f"{site}/s/tx", f"{site}/data/board.json", f"{site}/assets/logos/axon.png"]
+            doors = [f"{site}/claim?co=axon", f"{site}/alerts?company=axon", f"{site}/api/saved",
+                     f"{site}/admin/", f"{site}/signin?to=%2F", f"{site}/beta/", f"{site}/oidc/authorize"]
+            if public:
+                if any(not _robots.decide(rules, u) for u in pages + locs[:500]):
+                    errors += fail("with the boards open robots.txt keeps a crawler off a board page")
+                if any(_robots.decide(rules, u) for u in doors):
+                    errors += fail(f"with the boards open robots.txt lets a crawler into a door that keeps "
+                                   f"its sign-in: {[u for u in doors if _robots.decide(rules, u)]}")
+                if not any("/c/" in u for u in locs) or not any("?role=" in u for u in locs):
+                    errors += fail("with the boards open the sitemap does not list the board")
+            else:
+                if locs != [f"{site}/"] or any(_robots.decide(rules, u) for u in pages[:5]):
+                    errors += fail("with the boards signed-in the crawl files offer more than the front page")
+                if not _robots.decide(rules, f"{site}/"):
+                    errors += fail("with the boards signed-in robots.txt keeps crawlers off the front page")
+    finally:
+        bs.boards_signed_in = signed
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
 
 def check_launch_opens_the_boards_and_nothing_else() -> int:
     """Launch is option C, one switch, and selftest is green on both sides of it.
@@ -16660,7 +16796,12 @@ def check_every_page_carries_a_policy_built_from_itself() -> int:
     hold = C.get("holding") or {}
     land = C.get("landing") or {}
     if gated:
-        if hold.get("status") != 403 or "'nonce-" not in (hold.get("enforce") or "") \
+        # (with the boards open, launch option C, /?tab=jobs is the board
+        # itself to an unsigned visitor: under its own policy, below)
+        if full.get("boards_open"):
+            if hold.get("status") != 200 or "'nonce-" not in (hold.get(hdr) or ""):
+                errors += fail(f"with the boards open, an unsigned visitor's board page carries no policy: {hold}")
+        elif hold.get("status") != 403 or "'nonce-" not in (hold.get("enforce") or "") \
                 or "sha256" in (hold.get("enforce") or "") or hold.get("report"):
             errors += fail(f"the gate's holding page is not under an ENFORCED policy with no hashes: {hold}")
         # THE PUBLIC FRONT PAGE runs no script either: it is served under the
@@ -21163,7 +21304,9 @@ def check_search_and_previews_see_what_is_there() -> int:
                                "front page and its art, or the 404 page was not written")
         finally:
             bs.boards_signed_in = signed
-        if bs.boards_signed_in() != ("export const GATED = true;" in (ROOT / "functions" / "_gate.js").read_text()):
+        _gsrc = (ROOT / "functions" / "_gate.js").read_text()
+        if bs.boards_signed_in() != ("export const GATED = true;" in _gsrc
+                                     and "export const BOARDS_OPEN = false;" in _gsrc):
             errors += fail("build_site reads the gate's switch differently from the gate")
     bsrc = (ROOT / "scripts" / "build_site.py").read_text()
     if "': who is hiring' if hiring else ''" not in bsrc or '"h": bool(hiring)}' not in bsrc:
@@ -93806,6 +93949,7 @@ def main() -> int:
     errors += check_the_admin_door_is_verified_on_every_hostname()
     errors += check_the_site_is_signed_in_only_until_launch()
     errors += check_launch_opens_the_boards_and_nothing_else()
+    errors += check_the_build_follows_the_launch_switch()
     errors += check_a_phone_ruling_stays_ruled()
     errors += check_a_phone_session_cannot_kill_the_nightly_run()
     errors += check_the_desk_admin_says_what_it_did()
