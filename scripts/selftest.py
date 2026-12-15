@@ -11266,6 +11266,56 @@ def check_the_desk_adds_removes_and_promotes_extra_groups() -> int:
     return errors
 
 
+def check_a_refused_merge_draws_what_to_rule_first() -> int:
+    """A merge refused until some roles are ruled is finished at the desk
+    (review, 2026-12-15, round 4), run as admin.html's own script
+    (scripts/placement_desk_harness.mjs, refusedMerge).
+
+    act_merge's two refusals - the survivor's own titles a twin's opening
+    ruling would decide unread, and the twins' rulings that disagree - said
+    "(the Scope tab)", which lists only postings a filter held, none of
+    these: the merge could be finished only by a hand-made /api/scope call
+    with an id the desk never showed. The refusal's rule_first rows are drawn
+    under the pair on the Duplicates tab; In scope / Not this board posts
+    /api/scope on each id a row names (two for rulings that disagree), the
+    row goes, and Keep this one merges. (check_merge_repoints_hand_captures
+    holds that act_merge names the ids and sends them as rule_first.)"""
+    import shutil
+    errors = 0
+    if "drawRuleFirst(n, r.rule_first)" not in (ROOT / "admin.html").read_text():
+        errors += fail("the Duplicates row no longer draws a refused merge's rule_first rows")
+    if not shutil.which("node"):
+        note("node not installed; the refused merge's rows were not drawn by admin.html's script this run")
+        return errors
+    r = subprocess.run(["node", str(ROOT / "scripts" / "placement_desk_harness.mjs")],
+                       capture_output=True, text=True, timeout=120)
+    try:
+        o = json.loads(r.stdout).get("merge") or {}
+    except ValueError:
+        return errors + fail(f"placement_desk_harness.mjs printed no JSON: {r.stderr[:400]}")
+    if o.get("threw"):
+        return errors + fail(f"the refused merge's row threw under node: {o['threw'][:300]}")
+    if o.get("merges") != [{"keep": "keepco", "drop": "dropco"}] or not o.get("item_kept") \
+            or "keepco::Account Executive" not in (o.get("refused_toast") or ""):
+        errors += fail(f"a refused merge is not said, or its row is lost: {o}")
+    rows = o.get("rows") or []
+    if o.get("before_rows") != 0 or len(rows) != 2 or not rows[0].startswith("Account Executive") \
+            or not rows[1].startswith("Sales Engineer") \
+            or o.get("row_buttons") != [["In scope", "Not this board"]] * 2:
+        errors += fail(f"a refused merge does not draw a row with In scope and Not this board for each "
+                       f"title to rule first: {rows} {o.get('row_buttons')}")
+    want = [{"id": "keepco::Account Executive", "in_scope": True, "title": "Account Executive"},
+            {"id": "dropco::Sales Engineer", "in_scope": False, "title": "Sales Engineer"},
+            {"id": "keepco::Sales Engineer", "in_scope": False, "title": "Sales Engineer"}]
+    if o.get("scopes") != want:
+        errors += fail(f"the rows' buttons posted {o.get('scopes')} to /api/scope, not the opening id "
+                       f"each row names (both ids, alike, for rulings that disagree): {want}")
+    if o.get("rows_left") != 0 or "press Keep this one again" not in (o.get("after") or "") \
+            or o.get("merges_after") != 2 or not o.get("item_left"):
+        errors += fail(f"once every row is ruled the rows do not go, or Keep this one does not merge: {o}")
+    return errors
+
+
 def check_the_sort_board_counts_an_extra_groups_own_roles() -> int:
     """The Sort board's cards, from admin.sort_companies (review, 2026-12-15).
 
@@ -15469,6 +15519,13 @@ def _merge_keeps_a_ruled_out_capture_off(base: dict, schema: dict) -> int:
                 or disk() != was:
             errors += fail(f"a merge whose twins hold scope rulings on one role that disagree was "
                            f"not refused by name with nothing written: {r0}")
+        # ...naming both ids, which the desk's row for it rules alike (round 4)
+        ids = ["clash-twin::Account Executive", "clash::Account Executive"]
+        if [(x.get("title"), x.get("ids")) for x in r0.get("rule_first") or []] != [("Account Executive", ids)] \
+                or not all(i in (r0.get("error") or "") for i in ids) \
+                or "the Scope tab" in (r0.get("error") or ""):
+            errors += fail(f"a merge refused on rulings that disagree does not name both ids and hand "
+                           f"them to the desk as one rule_first row: {r0}")
         r1 = admin.act_merge({"keep": "concur", "drop": "concur-twin", "why": "fixture", "by": "owner"})
         r2 = admin.act_merge({"keep": "nearmap", "drop": "nearmap-twin", "why": "fixture", "by": "owner"})
         if any(r.get("error") or r.get("warning") for r in (r1, r2)):
@@ -15577,11 +15634,22 @@ def _merge_never_decides_the_survivors_own_roles(base: dict, schema: dict) -> in
         r1 = admin.act_merge({"keep": "denver", "drop": "denver-twin", "why": "fixture", "by": "owner"})
         e1 = r1.get("error") or ""
         if not all(repr(t) in e1 for t in (ae, sc)) or any(repr(t) in e1 for t in (se, fe)) \
-                or "rule these under Denver Co first (the Scope tab), then merge" not in e1 \
+                or "rule each title under Denver Co first, by its opening id" not in e1 \
                 or disk() != was:
             errors += fail(f"a merge whose twin's opening ruling or read would decide the survivor's "
                            f"own roles of that title was not refused by those titles alone, with "
                            f"nothing written: {r1}")
+        # THE REFUSAL NAMES WHAT CLEARS IT, AND THE DESK OFFERS IT (review,
+        # 2026-12-15, round 4): it said "(the Scope tab)", which lists none of
+        # these. Each title's opening id is named, and `rule_first` carries
+        # them for the rows the Duplicates tab draws under the pair
+        first = [(x.get("title"), x.get("ids")) for x in r1.get("rule_first") or []]
+        if first != [(t, [f"denver::{t}"]) for t in sorted((ae, sc))] \
+                or not all(f"denver::{t}" in e1 for t in (ae, sc)) or "the Scope tab" in e1 \
+                or "Duplicates tab" not in e1:
+            errors += fail(f"a merge refused until the survivor's own titles are ruled does not name "
+                           f"their opening ids and hand them to the desk as rule_first, or sends the "
+                           f"person to the Scope tab, which lists none of them: {first} {e1!r}")
         if ("denver", ae, "Denver, CO") not in drawn(ldf("manual.json"), ldf("scope_decisions.json")):
             errors += fail("after the refused merge the survivor's own capture is off the board")
         # (b) a held survivor: its own rows wait, the twin ruled one title in
@@ -105353,6 +105421,7 @@ def main() -> int:
     errors += check_the_spreadsheet_says_where_else_a_company_is_filed()
     errors += check_every_reader_sees_every_group_a_company_is_filed_under()
     errors += check_the_desk_adds_removes_and_promotes_extra_groups()
+    errors += check_a_refused_merge_draws_what_to_rule_first()
     errors += check_the_sort_board_counts_an_extra_groups_own_roles()
     errors += check_jibe_is_read_and_verifiable()
     errors += check_a_board_is_proven_only_by_its_own_stated_name()

@@ -4757,21 +4757,37 @@ def act_merge(body: dict) -> dict:
     # THE TWIN'S RULINGS ON ITS ROLES go to the survivor's ids (_twin_rulings),
     # and two that disagree are a person's to settle before anything is written
     carry, clash, unruled = _twin_rulings(drop_id, keep_id)
+    # WHAT TO RULE FIRST COMES WITH THE REFUSAL (review, 2026-12-15, round 4):
+    # both said "(the Scope tab)", which lists only postings a filter held -
+    # none of these - so a refused merge could be finished only by a hand-made
+    # /api/scope call with an id the desk never showed. The ids are named, and
+    # `rule_first` carries them: the Duplicates tab draws a row for each under
+    # the pair, its In scope / Not this board posting /api/scope on each id.
     if clash:
+        ids = [i for rest, _say in clash for i in (f"{drop_id}::{rest}", f"{keep_id}::{rest}")]
         return {"error": f"{drop['name']} and {keep['name']} hold scope rulings on the same "
-                         f"role that disagree: {'; '.join(clash[:4])}"
+                         f"role that disagree: {'; '.join(say for _rest, say in clash[:4])}"
                          + (f" and {len(clash) - 4} more" if len(clash) > 4 else "")
-                         + f". Rule each the same way under both (the Scope tab), then merge. "
-                           f"Nothing was written"}
+                         + f". Rule each the same way under both ids ({_ids_said(ids)}): In scope "
+                           f"or Not this board on its row under this pair in the Duplicates tab "
+                           f"rules both. Then merge. Nothing was written",
+                "rule_first": [{"title": _role_title(rest), "ids": [f"{drop_id}::{rest}", f"{keep_id}::{rest}"],
+                                "says": say} for rest, say in clash]}
     # ...and an opening's ruling or read never decides the survivor's own roles
-    # with that title, which nobody read under it (review, 2026-12-15, round 3)
+    # with that title, which nobody read under it (review, 2026-12-15, round 3):
+    # a person's ruling on the survivor's opening (company::title) settles it
     if unruled:
+        ids = [f"{keep_id}::{t}" for t in unruled]
         return {"error": f"{keep['name']} has roles of its own titled "
                          + ", ".join(repr(t) for t in unruled[:8])
                          + (f" and {len(unruled) - 8} more" if len(unruled) > 8 else "")
                          + f", and {drop['name']}'s scope rulings or role reads on those titles "
-                           f"would decide them unread: rule these under {keep['name']} first "
-                           f"(the Scope tab), then merge. Nothing was written"}
+                           f"would decide them unread: rule each title under {keep['name']} first, "
+                           f"by its opening id ({_ids_said(ids)}) - In scope or Not this board on its "
+                           f"row under this pair in the Duplicates tab - then merge. Nothing was written",
+                "rule_first": [{"title": t, "ids": [f"{keep_id}::{t}"],
+                                "says": f"{keep['name']}'s own roles titled so, which {drop['name']}'s "
+                                        f"ruling or read would decide unread"} for t in unruled]}
     if repointed:
         filled.append(f"repointed {repointed} competitor edge(s)")
     bad = save_companies(remaining, "merge", why=(body.get("why") or ""),
@@ -4821,7 +4837,8 @@ TWIN_RULINGS = (("scope_decisions.json", "scope ruling(s)"),
 
 def _twin_rulings(drop_id: str, keep_id: str) -> tuple[dict, list[str], list[str]]:
     """What a merge copies to the survivor: ({file: {survivor's key: record}},
-    clashes, titles a person rules first). Every record keyed by one of the
+    clashes as (what follows the company id, said), titles a person rules
+    first). Every record keyed by one of the
     drop's posting or opening ids is copied to the same id under the survivor,
     as written plus `merged_from` (the key it was ruled under); the drop's
     stay. One the survivor already holds is never overwritten: a reader's read
@@ -4865,8 +4882,8 @@ def _twin_rulings(drop_id: str, keep_id: str) -> tuple[dict, list[str], list[str
             elif name == "scope_decisions.json" and isinstance(have, dict) \
                     and bool(have.get("in_scope")) != bool(v.get("in_scope")):
                 side = {True: "in scope", False: "out of scope"}
-                clash.append(f"{rest!r} is {side[bool(v.get('in_scope'))]} under {drop_id} "
-                             f"and {side[bool(have.get('in_scope'))]} under {keep_id}")
+                clash.append((rest, f"{rest!r} is {side[bool(v.get('in_scope'))]} under {drop_id} "
+                                    f"and {side[bool(have.get('in_scope'))]} under {keep_id}"))
     return carry, clash, sorted(unruled)
 
 
@@ -4895,6 +4912,18 @@ def _own_titles(company_id: str) -> dict:
             out.setdefault(p["title"], set())
             held.add(p["title"])
     return {t: (set() if t in held else ids) for t, ids in out.items()}
+
+
+def _ids_said(ids: list) -> str:
+    """A refusal's ids, eight at most and how many more."""
+    return ", ".join(ids[:8]) + (f" and {len(ids) - 8} more" if len(ids) > 8 else "")
+
+
+def _role_title(rest: str) -> str:
+    """The title in what follows the company id in an opening id (the title)
+    or a posting id (title::its 8-hex digest, build_board.posting_id)."""
+    t, sep, tail = rest.rpartition("::")
+    return t if sep and re.fullmatch(r"[0-9a-f]{8}", tail) else rest
 
 
 def _carry_twin_rulings(carry: dict, why: str, by: str) -> tuple[dict, str | None]:

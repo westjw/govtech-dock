@@ -9,7 +9,9 @@
  * uses (copied, so neither harness reaches into the other), draws the two
  * placement queues' rows and the Sort board, presses their buttons against a
  * server that answers in order, and prints one JSON object of scenario ->
- * what was sent and what the page showed. selftest.py does the asserting. */
+ * what was sent and what the page showed. selftest.py does the asserting.
+ * It also draws a Duplicates row whose merge is refused until some roles are
+ * ruled, and rules them from the rows it draws (refusedMerge). */
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
@@ -323,8 +325,49 @@ async function sortBoard() {
   };
 }
 
+// A MERGE REFUSED UNTIL SOME ROLES ARE RULED (review, 2026-12-15, round 4):
+// the Duplicates row draws the refusal's rule_first rows under the pair, and
+// In scope / Not this board posts /api/scope on each id a row names - two for
+// rulings that disagree - before Keep this one merges.
+async function refusedMerge() {
+  const refusal = { error: "Keep Co has roles of its own titled 'Account Executive' (keepco::Account Executive)",
+    rule_first: [
+      { title: "Account Executive", ids: ["keepco::Account Executive"], says: "Keep Co's own roles titled so" },
+      { title: "Sales Engineer", ids: ["dropco::Sales Engineer", "keepco::Sales Engineer"],
+        says: "'Sales Engineer' is out of scope under dropco and in scope under keepco" } ] };
+  let merges = 0;
+  const S = load({ ...handlers,
+    "/api/merge": () => [200, ++merges === 1 ? refusal : { ok: true, message: "merged Drop Co into Keep Co" }],
+    "/api/scope": () => [200, { ok: true, message: "kept on the board; takes effect on the next build" }] });
+  const g = { key: "keep co", members: [
+    { id: "keepco", name: "Keep Co", sector: "Public Safety", category: "Police",
+      website: "https://keep.example", ats: "greenhouse", postings: 3 },
+    { id: "dropco", name: "Drop Co", sector: "Public Safety", category: "Police",
+      website: null, ats: "unknown", postings: 0 } ] };
+  const n = S.ctx.__get().RENDER.duplicates(g);
+  S.ctx.document.getElementById("view").appendChild(n);
+  const out = { before_rows: n.querySelectorAll(".rulefirst .row").length };
+  buttons(n, "Keep this one")[0].click(); await S.drain();
+  out.merges = sent(S.log, "/api/merge");
+  out.refused_toast = toasts(S.doc).pop() || "";
+  out.item_kept = !!n.parentNode;
+  const rows = n.querySelectorAll(".rulefirst .row");
+  out.rows = rows.map(r => r.textContent);
+  out.row_buttons = rows.map(r => r.querySelectorAll("button").map(b => b.textContent));
+  buttons(rows[0], "In scope")[0].click(); await S.drain();
+  buttons(rows[1], "Not this board")[0].click(); await S.drain();
+  out.scopes = sent(S.log, "/api/scope");
+  out.rows_left = n.querySelectorAll(".rulefirst .row").length;
+  out.after = (n.querySelector(".rulefirst") || { textContent: "" }).textContent;
+  buttons(n, "Keep this one")[0].click(); await S.drain();
+  out.merges_after = sent(S.log, "/api/merge").length;
+  out.item_left = !n.parentNode;
+  return out;
+}
+
 const out = {};
 try { out.miscategorized = await queueRow("miscategorized"); } catch (e) { out.miscategorized = { threw: String(e && e.stack) }; }
 try { out.placement = await queueRow("placement"); } catch (e) { out.placement = { threw: String(e && e.stack) }; }
 try { out.sort = await sortBoard(); } catch (e) { out.sort = { threw: String(e && e.stack) }; }
+try { out.merge = await refusedMerge(); } catch (e) { out.merge = { threw: String(e && e.stack) }; }
 console.log(JSON.stringify(out));

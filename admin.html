@@ -3735,7 +3735,10 @@ RENDER.duplicates = g => {
       const drops = g.members.filter(x => x.id !== m.id);
       for (const d of drops) {
         const r = await api('/api/merge', {keep: m.id, drop: d.id});
-        if (r.error) return toast(r.error, true);
+        if (r.error) {
+          if (r.rule_first && r.rule_first.length) drawRuleFirst(n, r.rule_first);
+          return toast(r.error, true);
+        }
         toast(r.message);
         sayUnlocked(r, (typeof c !== 'undefined' && c && c.name) || (typeof p !== 'undefined' && p && p.name) || (typeof item !== 'undefined' && item && item.name) || '');
       }
@@ -3749,6 +3752,47 @@ RENDER.duplicates = g => {
   n.appendChild(row);
   return n;
 };
+
+/* A MERGE REFUSED UNTIL SOME ROLES ARE RULED (review, 2026-12-15, round 4).
+   The refusal said "the Scope tab", which lists only postings a filter held,
+   none of these: the merge could be finished only by a hand-made /api/scope
+   call with an id this page never showed. Its rule_first rows are drawn here,
+   under the pair. In scope / Not this board posts /api/scope on each id a row
+   names - two when the twins' rulings disagree, both ruled alike - and then
+   Keep this one merges. */
+function drawRuleFirst(item, rows) {
+  const old = item.querySelector('.rulefirst');
+  if (old) old.remove();
+  const box = el('div', 'rulefirst');
+  box.style.marginTop = '10px';
+  const head = el('div', 'kv', 'Rule these first, then press Keep this one again:');
+  box.appendChild(head);
+  rows.forEach(x => {
+    const r = el('div', 'row');
+    r.appendChild(el('strong', null, x.title));
+    if (x.says) r.appendChild(el('span', 'kv', ' ' + x.says));
+    const rule = (keep, label, cls) => {
+      const b = el('button', 'act ' + cls, label);
+      b.onclick = async () => {
+        r.querySelectorAll('button').forEach(y => { y.disabled = true; });
+        for (const id of x.ids) {
+          const a = await api('/api/scope', {id, in_scope: keep, title: x.title});
+          if (a.error) {
+            r.querySelectorAll('button').forEach(y => { y.disabled = false; });
+            return toast(a.error, true);
+          }
+        }
+        toast(`${x.title}: ${keep ? 'in scope' : 'not this board'}`);
+        r.remove();
+        if (!box.querySelector('button')) head.textContent = 'All ruled: press Keep this one again to merge.';
+      };
+      return b;
+    };
+    r.append(rule(true, 'In scope', 'go'), rule(false, 'Not this board', 'mute'));
+    box.appendChild(r);
+  });
+  item.appendChild(box);
+}
 
 RENDER.websites = c => {
   const n = el('div', 'item');
