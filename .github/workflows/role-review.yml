@@ -15,7 +15,8 @@ name: role-review
 # with nothing stops the run. The key reaches ONE step, the review itself, and a
 # missing key fails the job (--require-key) instead of a green night that read
 # nothing. WHATEVER FAILS AFTER A CALL, the spend lines are kept (the last step);
-# a night that landed nothing and billed nothing commits nothing (the commit step).
+# a night that landed nothing, billed nothing and kept nothing commits nothing (the
+# commit step).
 #
 # THE LOGS AND THE SUMMARY ARE PUBLIC. They carry titles, company names, verdicts,
 # reasons and counts (on the board anyway), never an ad, a page or a key.
@@ -24,10 +25,12 @@ name: role-review
 # share of their own (ROLE_REVIEW_BUYER_USD, default $0.25, a day's on a refresh's
 # run), the model reads each role at a company filed in another group and names the
 # groups whose buyer its ad names; they are kept in data/buyer_reads.json and the
-# redraw files the roles by them. SWITCHED OFF in scripts/review_roles.py
-# (BUYER_PHASE) until the regroup migration turns it on; while it is off the
-# buyer_usd box below changes nothing. Their summary line and the commit message
-# carry counts only ("Buyer reads: N read, K groups named, M fell back").
+# redraw files the roles by them. A night that only stamps the day a detail-only read was
+# checked (the review's `keep` output) commits data/buyer_reads.json with no redraw.
+# SWITCHED OFF in scripts/review_roles.py (BUYER_PHASE) until the regroup migration
+# turns it on; while it is off the buyer_usd box below changes nothing. Their summary
+# line and the commit message carry counts only ("Buyer reads: N read, K groups
+# named, M fell back").
 on:
   workflow_run:
     workflows:
@@ -132,7 +135,9 @@ jobs:
         # ONLY WHEN THE REVIEW LANDED SOMETHING (never on a dry run, which lands
         # nothing): a night that read nothing commits its billed spend lines and
         # nothing else, not a board and a hundred detail files redrawn for no reason.
-        # Buyer reads written count as landed: the redraw is what files roles by them.
+        # Buyer reads written count as landed: the redraw is what files roles by them;
+        # a night that only stamped the day an ad was checked (`keep`) files no role
+        # otherwise and redraws nothing (the commit step keeps that file alone).
         if: ${{ steps.review.outputs.landed == 'true' }}
         run: python scripts/quick_rebuild.py --write
 
@@ -147,6 +152,7 @@ jobs:
         env:
           DRY_RUN: ${{ inputs.dry_run }}
           LANDED: ${{ steps.review.outputs.landed }}
+          KEEP: ${{ steps.review.outputs.keep }}
         run: |
           git config user.name "govtech-dock-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -178,10 +184,23 @@ jobs:
           # Exiting 0 here leaves the alarm step below to fail the run and email the
           # owner, and the keep-bill step skipped. ANY line that bills more than $0
           # (or cannot be read as one, llm.py --billed-since) is still committed.
+          # A NIGHT THAT ONLY CHECKED BUYER READS KEEPS THEM (blind review, 2026-12-15):
+          # the review's `keep` output says the only change it wrote is the day a
+          # detail-only read was checked in data/buyer_reads.json. That file goes in alone,
+          # with no redraw and no second self-test (it files no role otherwise); dropped,
+          # the next quiet night would fetch every one of those ads again.
           if [ "$LANDED" != "true" ] && [ "$(python scripts/llm.py --billed-since HEAD)" = "0" ]; then
-            echo "nothing landed and no new spend line bills more than \$0: nothing committed"
             git reset -q
-            exit 0
+            if [ "$KEEP" = "true" ] && [ "$DRY_RUN" != "true" ]; then
+              git add -- data/buyer_reads.json
+            fi
+            if git diff --cached --quiet; then
+              echo "nothing landed, nothing kept and no new spend line bills more than \$0: nothing committed"
+              exit 0
+            fi
+            # the rest the run left under data/ (a $0 spend line) is not this commit's: put
+            # back, so the rebase below runs on a clean tree
+            git checkout -q -- data
           fi
           git commit -F "$RUNNER_TEMP/commit.txt"
           git pull --rebase origin main \

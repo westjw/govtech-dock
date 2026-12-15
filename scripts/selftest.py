@@ -31453,8 +31453,8 @@ def check_the_ci_role_review_with_no_key_changes_nothing() -> int:
             f.unlink(missing_ok=True)
         after = _rr_bytes(w.tmp)
         asks, fetched = len(w.asks), list(w.fetched)
-    if rc != 1 or "ANTHROPIC_API_KEY" not in rang or landed.strip() != "landed=false" or asks or fetched \
-            or before != after:
+    if rc != 1 or "ANTHROPIC_API_KEY" not in rang or landed.split() != ["landed=false", "keep=false"] or asks \
+            or fetched or before != after:
         errors += fail(f"in CI (--require-key) with no key the review exited {rc}, wrote the alarm "
                        f"{rang.strip()!r} and output {landed.strip()!r}, asked {asks}, fetched {fetched}: a "
                        f"missing secret fails the job loudly and changes nothing")
@@ -32852,7 +32852,7 @@ def check_the_buyer_read_files_a_role_only_on_a_quote_the_code_finds() -> int:
     line = next((ln for ln in said.splitlines() if ln.startswith("- Buyer reads:")), "")
     if not line.startswith("- Buyer reads: 4 read, 2 groups named, 3 fell back") \
             or "Buyer reads: 4 read, 2 groups named, 3 fell back" not in msg_ \
-            or landed.strip() != "landed=true":
+            or landed.split() != ["landed=true", "keep=false"]:
         errors += fail(f"the summary says {line!r}, the commit message {msg_.strip()!r}, the output "
                        f"{landed.strip()!r}: 'Buyer reads: 4 read, 2 groups named, 3 fell back', and the "
                        f"reads landed, so the workflow redraws the board with them")
@@ -33661,8 +33661,8 @@ def check_a_buyer_quote_is_tested_in_the_ads_own_capitals_and_holds_no_phone() -
     a capital only the model wrote names nothing, while the ad's own "SNAP" does whatever
     case the model copied it in. And the reads are kept in a PUBLIC file: clean() takes a
     phone number out however it is written ("(614)555-1234", "6145551234"), and a quote that
-    still holds a phone's run of seven digits or more ("555-1234") is voided, while
-    "1,200,000 residents" is not a phone."""
+    still holds a phone number's shape ("555-1234") is voided, while "1,200,000 residents"
+    is not a phone (check_a_buyer_quote_voids_a_phone_shape_and_never_a_year_or_a_count)."""
     import placements
     import review_roles as rr
     errors = 0
@@ -33721,6 +33721,96 @@ def check_a_buyer_quote_is_tested_in_the_ads_own_capitals_and_holds_no_phone() -
     return errors
 
 
+def check_a_buyer_quote_is_tested_in_the_ads_spelling_soft_hyphen_ligature_and_wide_letters() -> int:
+    """THE AD'S SLICE IS SPELLED AS THE QUOTE WAS FOUND, BUT FOR ITS CASE (blind review,
+    2026-12-15).
+
+    A quote is found in the ad in page_reader's spelling (review_roles.found: NFKC, curly
+    quotes and dashes made plain, the soft hyphen dropped, case folded), and its group's
+    buyer words were then tested on the ad's RAW slice, which keeps what that spelling
+    folds: an ad's "every school dis<U+00AD>trict in Ohio" quoted "every school district
+    in Ohio", "<U+FB01>re department" (a ligature) and a full-width "K-12" or "EMS" were
+    voided, quotes the version before accepted. ad_slices now gives each slice NFKC'd
+    with NORM_TABLE (review_roles._spelled) and NOT case-folded, so all four are kept, an
+    acronym the ad wrote in full-width capitals counts whatever case the model copied it
+    in, and a capital only the model wrote still names nothing ("close deals in a SNAP")."""
+    import placements
+    import review_roles as rr
+    errors = 0
+    schema = _placement_schema()
+    words = {"Fixture Schools": ["school district", "K-12"], "Fixture Safety": ["fire department", "EMS"],
+             "Fixture Parks": ["pool districts", "SNAP"]}
+    for g in schema["sectors"]:
+        g["buyer_words"] = words.get(g["name"], g["buyer_words"])
+    pats = placements.buyer_patterns(schema)
+    ad = ("Account Executive\nWe serve every school dis\u00adtrict in Ohio. We sell to every \ufb01re department "
+          "in Texas. We build software for \uff2b-12 districts and for \uff25\uff2d\uff33 agencies. You will "
+          "close deals in a snap.")
+    for quote, group, slices, want in (
+            ("every school district in Ohio", "Fixture Schools", ["every school district in Ohio"], ""),
+            ("We sell to every fire department", "Fixture Safety", ["We sell to every fire department"], ""),
+            ("software for K-12 districts", "Fixture Schools", ["software for K-12 districts"], ""),
+            ("for EMS agencies", "Fixture Safety", ["for EMS agencies"], ""),
+            ("for ems agencies", "Fixture Safety", ["for EMS agencies"], ""),
+            ("close deals in a SNAP", "Fixture Parks", ["close deals in a snap"],
+             "holds none of that group's buyer words")):
+        got = rr.check_buyer_quote(quote, group, ad, pats)
+        if got != want or rr.ad_slices(quote, ad) != slices:
+            errors += fail(f"check_buyer_quote({quote!r}, {group}) says {got!r} on ad slices "
+                           f"{rr.ad_slices(quote, ad)}: want {want!r} on {slices} - the ad's own words in "
+                           f"page_reader's spelling (soft hyphen dropped, ligature and full-width letters "
+                           f"folded) and its own case, so a capital only the model wrote names nothing")
+    # the slice's spelling IS page_reader's but for case and spaces: one table, theirs
+    import page_reader
+    odd = "\u2018It\u2019s\u201d \u2013 a \u2014 non\u2011stop dis\u00adtrict \ufb01re \uff2b-12\u00a0EMS"
+    if re.sub(r"\s+", " ", rr._spelled(odd)).strip().casefold() != page_reader._norm(odd):
+        errors += fail(f"review_roles._spelled gives {rr._spelled(odd)!r} of {odd!r}: page_reader's spelling "
+                       f"(its _norm) but for case and spaces, NORM_TABLE its table")
+    return errors
+
+
+def check_a_buyer_quote_voids_a_phone_shape_and_never_a_year_or_a_count() -> int:
+    """A KEPT BUYER QUOTE HOLDS NO PHONE, AND A YEAR IS NO PHONE (blind review, 2026-12-15).
+
+    data/buyer_reads.json is public, so a quote that, cleaned, still holds a phone number is
+    voided (review_roles._phone_like). It voided ANY run of seven digits joined by spaces,
+    dashes, slashes or dots: "the 2025-2026 school year", "2025/2026", "since 2019 2024"
+    and "1 200 000 students" were voided as phones. Now only a phone's SHAPE is: _PHONE's
+    ten digits ("(614)555-1234", "6145551234", "614.555.1234", "+1 (614) 555-1234") and the
+    local three and four with a separator ("555-1234"). Through check_buyer_quote too."""
+    import placements
+    import review_roles as rr
+    errors = 0
+    for text, phone in (("call (614)555-1234 today", True), ("call 6145551234 today", True),
+                        ("call 614.555.1234 today", True), ("call +1 (614) 555-1234 today", True),
+                        ("call 614-555-1234 today", True), ("call 555-1234 today", True),
+                        ("call 555 1234 today", True),
+                        # spaced, slashed, dashed and international (the nits round's verifier)
+                        ("Call (614) 555 - 1234 about every school district", True),
+                        ("call 555 - 1234 today", True), ("call 614 - 555 - 1234 today", True),
+                        ("call 614/555/1234 today", True), ("call 555/1234 today", True),
+                        ("call 555\u20131234 today", True), ("call 614\u2013555\u20131234 today", True),
+                        ("call +44 20 7946 0958 today", True),
+                        ("for the 2024 - 2025 school year", False), ("2024\u20132025 school year", False),
+                        ("serving school district in the 2025-2026 school year", False),
+                        ("for the 2025/2026 school year", False), ("since 2019 2024", False),
+                        ("with 1 200 000 students", False), ("1,200,000 residents", False),
+                        ("in 2020-2024", False), ("K-12 and 911 centers", False)):
+        if rr._phone_like(text) is not phone:
+            errors += fail(f"_phone_like({text!r}) is {rr._phone_like(text)}: "
+                           f"{'a phone number, however written' if phone else 'a year, a span or a count, no phone'}")
+    pats = placements.buyer_patterns(_placement_schema())
+    sent = ("Account Executive\nServing every school district in the 2025-2026 school year. Call 555-1234 about "
+            "every school district.")
+    for quote, want in (("Serving every school district in the 2025-2026 school year", ""),
+                        ("Call 555-1234 about every school district", "holds a phone number")):
+        got = rr.check_buyer_quote(quote, "Fixture Schools", sent, pats)
+        if got != want:
+            errors += fail(f"check_buyer_quote({quote!r}) says {got!r}, not {want!r}: a school year is kept, a "
+                           f"phone number voided")
+    return errors
+
+
 def check_a_detail_only_ad_is_read_again_when_it_changes() -> int:
     """A READ OF AN AD THE CRAWL NEVER HAS IS NOT KEPT FOR GOOD (blind review, 2026-12-15).
 
@@ -33732,8 +33822,11 @@ def check_a_detail_only_ad_is_read_again_when_it_changes() -> int:
     tonight's reads already fetched its ad. Through the phase, switched on, in the sandbox:
     a changed ad read 20 days ago is fetched and read again and files by the new read; an
     unchanged one is fetched and costs no model call, stamped `checked` (so the next night
-    fetches nothing, and a `checked` day alone lands nothing); one read 3 days ago is not
-    fetched; and an ad the sellers' reads fetched tonight is read again without a fetch."""
+    fetches nothing, and a `checked` day alone lands nothing and is kept, report["kept"]);
+    one read 3 days ago is not fetched; and an ad the sellers' reads fetched tonight is read
+    again without a fetch. A stale read whose feed gives NO ad is stamped `checked` too, so
+    it waits BUYER_RECHECK_DAYS (blind review, 2026-12-15: it was fetched every night), while
+    a try with tries left, due every night all the same, is stamped nothing."""
     import review_roles as rr
     errors = 0
     today = dt.date.today()
@@ -33785,9 +33878,35 @@ def check_a_detail_only_ad_is_read_again_when_it_changes() -> int:
         rep3 = rr.run(budget=rr.Budget(max_usd=5), dry_run=False, by="agent:role-review-ci-selftest")
         asks3 = [k for k, _ in w.asks]
         got3 = json.loads((w.tmp / "buyer_reads.json").read_text())
-    if asks3 or rep3["landed"] or got3[_BR_AE].get("checked") != today.isoformat():
-        errors += fail(f"two unchanged detail-only ads asked {asks3}, landed {rep3['landed']}: no model call, the "
-                       f"day they were checked written, and no redraw for it")
+    if asks3 or rep3["landed"] or got3[_BR_AE].get("checked") != today.isoformat() or not rep3.get("kept") \
+            or not rep3["buyer"].get("kept"):
+        errors += fail(f"two unchanged detail-only ads asked {asks3}, landed {rep3['landed']}, kept "
+                       f"{rep3.get('kept')}: no model call, the day they were checked written and kept, and no "
+                       f"redraw for it")
+    # A FEED THAT GIVES NO AD on a stale read's recheck: stamped `checked`, so the next night
+    # fetches it no more; a try with tries left (due every night all the same) is not stamped
+    tried = {"ad_sha": rr.buyer_ad_sha(_BR_ADS[_BR_DA]), "asked": groups, "tries": 1, "on": old, "model": rr.MODEL}
+    files5 = _br_files(reads=dict(only, **{_BR_DA: tried}))
+    for p in files5["board.json"]["postings"]:
+        p.pop("ad_sha", None)
+    no_ad = {k: v for k, v in _BR_ADS.items() if k not in (_BR_SE, _BR_DA)}
+    with _buyer_phase_on(), _rr_world(files5, _br_answer(), ads=no_ad) as w:
+        rep5 = rr.run(budget=rr.Budget(max_usd=5), dry_run=False, by="agent:role-review-ci-selftest")
+        fetched5 = sorted(k for x in w.fetched if x[0] == "ads" for k in x[1])
+        got5 = json.loads((w.tmp / "buyer_reads.json").read_text())
+    if fetched5 != sorted([_BR_AE, _BR_SE, _BR_DA]) or got5[_BR_SE] != dict(only[_BR_SE], checked=today.isoformat()) \
+            or got5[_BR_DA] != tried or rep5["landed"] or not rep5.get("kept") or rep5["buyer"]["no_ad"] != 2:
+        errors += fail(f"a stale detail-only read whose feed gave no ad keeps {got5[_BR_SE]} and a try with tries "
+                       f"left {got5[_BR_DA]} (fetched {fetched5}, landed {rep5['landed']}, kept {rep5.get('kept')}): "
+                       f"the read stamped `checked` and kept, the try untouched")
+    with _buyer_phase_on(), _rr_world(dict(files5, **{"buyer_reads.json": got5}), _br_answer(), ads=no_ad) as w:
+        rr.run(budget=rr.Budget(max_usd=5), dry_run=False, by="agent:role-review-ci-selftest")
+        fetched6 = sorted(k for x in w.fetched if x[0] == "ads" for k in x[1])
+        same = json.loads((w.tmp / "buyer_reads.json").read_text()) == got5
+    if fetched6 != [_BR_DA] or not same:
+        errors += fail(f"the night after, the review fetched {fetched6} (wrote {'nothing' if same else 'a change'}): "
+                       f"the reads checked last night wait {rr.BUYER_RECHECK_DAYS} days, only the try is asked for "
+                       f"again, and nothing is written for it")
     # TONIGHT'S AD: fetched by the sellers' reads, the opening is due whatever its read's age
     if not rr.buyer_due(reads[_BR_CSM], ["Fixture Schools"], set(), {}, night_ad=True, today=today.isoformat()) \
             or rr.buyer_due(reads[_BR_CSM], ["Fixture Schools"], set(), {}, today=today.isoformat()) \
@@ -33826,8 +33945,9 @@ def check_a_buyer_answer_cut_off_is_asked_again_in_halves_without_a_try() -> int
     opening (never past llm.MAX_OUTPUT), quotes asked at 25 words or fewer; and an answer
     cut off at max_tokens (llm.LAST_STOP) is asked again in halves with NO try counted, down
     to one opening, where a cut-off answer is a try like any other (bounded: each re-ask is
-    of fewer openings). With a stubbed model that cuts off any answer about more than two
-    openings, or any that names the Sales Engineer."""
+    of fewer openings), and with no call left for the halves still no try is counted. With a
+    stubbed model that cuts off any answer about more than two openings, or any that names
+    the Sales Engineer."""
     import llm
     import review_roles as rr
     errors = 0
@@ -33872,6 +33992,19 @@ def check_a_buyer_answer_cut_off_is_asked_again_in_halves_without_a_try() -> int
                 or any("named" not in reads[k] for k in (_BR_AE, _BR_CSM, _BR_DA)) or sorted(sizes) != [1, 1, 1, 2, 2, 4]:
             errors += fail(f"an opening whose answer is cut off even alone kept {reads[_BR_SE]} after calls of {sizes}: "
                            f"one try for it (asked alone), the rest read in halves")
+        # NO CALL LEFT FOR THE HALVES (blind review, 2026-12-15): a cut-off answer counts no try
+        # even when the halves are never asked - they stay absent, asked on the next night
+        llm.LAST_STOP = ""
+        with _buyer_phase_on(), _rr_world(_br_files(), cutting(2), ads=_BR_ADS) as w:
+            rep = rr.run(budget=rr.Budget(max_usd=5, max_calls=1), dry_run=False, by="agent:role-review-ci-selftest")
+            sizes = [len(_rr_openings(u)) for k, u in w.asks if k == rr.KIND_BUYER]
+            path = w.tmp / "buyer_reads.json"
+            reads = json.loads(path.read_text()) if path.exists() else {}
+        tried = sorted(k for k in multi if "tries" in (reads.get(k) or {}))
+        if sizes != [4] or tried or rep["buyer"]["cut_off"] != 1 or rep["buyer"]["no_answer"]:
+            errors += fail(f"with one call, an answer about four openings cut off at max_tokens (calls {sizes}, cut "
+                           f"off {rep['buyer']['cut_off']}) kept a try for {tried}: no try counted, the halves left "
+                           f"for the next night")
     finally:
         llm.LAST_STOP = keep
     return errors
@@ -33954,7 +34087,10 @@ def check_the_role_review_workflow_follows_the_refresh_and_holds_the_key() -> in
     DAY'S dollar cap; it self-tests before spending, says what it may spend, and redraws
     and self-tests again before the commit ONLY when the review landed something (the
     review's own output, so neither a dry run nor a night that read nothing redraws),
-    and a failed self-test pushes nothing the review wrote; the review step's timeout
+    and a failed self-test pushes nothing the review wrote; the commit step reads both of
+    the review's outputs, `landed` and `keep` (only the days buyer reads were checked
+    changed: data/buyer_reads.json is committed, with no redraw; blind review,
+    2026-12-15), and no step runs on `keep` alone; the review step's timeout
     sits inside the job's; it stages only what the review writes (its ALLOWED list,
     tried here on paths it must take and paths it must refuse), as the bot, rebasing
     through merge_decisions.py; and WHATEVER FAILED, a last step keeps the run's spend
@@ -34041,6 +34177,16 @@ def check_the_role_review_workflow_follows_the_refresh_and_holds_the_key() -> in
             errors += fail("the redraw and the second self-test run exactly when the review landed something "
                            "(steps.review.outputs.landed == 'true'): never on a dry run, never on a night that "
                            "read nothing")
+    # A CHECKED-ONLY NIGHT (the review's `keep`): the commit step keeps data/buyer_reads.json,
+    # and nothing else runs on it - no redraw, no second self-test (blind review, 2026-12-15)
+    cenv = (steps[commit].get("env") or {}) if commit >= 0 else {}
+    if cenv.get("LANDED") != "${{ steps.review.outputs.landed }}" \
+            or cenv.get("KEEP") != "${{ steps.review.outputs.keep }}" \
+            or "git add -- data/buyer_reads.json" not in (steps[commit].get("run") or "") \
+            or [st.get("name") for st in steps if "outputs.keep" in str(st.get("if") or "")]:
+        errors += fail(f"role-review.yml's commit step maps {cenv}: LANDED and KEEP from the review's two "
+                       f"outputs, and data/buyer_reads.json committed on a night that only checked buyer reads; "
+                       f"no step runs on `keep` (a checked day files no role otherwise: no redraw)")
     body = steps[commit].get("run") if commit >= 0 else ""
     m = re.search(r"ALLOWED='([^']+)'", body or "")
     if not m:
@@ -34191,6 +34337,134 @@ def check_the_role_review_commits_nothing_on_a_night_that_landed_and_billed_noth
         errors += fail(f"the step after role-review.yml's commit ({alarm.get('name')!r}, if {alarm.get('if')!r}) "
                        f"exited {rcs} with and without the review's alarm: it runs after every commit step that "
                        f"succeeded and fails the run when the model stopped answering")
+    return errors
+
+
+def _rr_commit_step_try(step: dict, new: list, outputs: dict, writes: dict, dry: bool = False) -> tuple:
+    """role-review.yml's commit step (`step`, read out of the file) run under bash -eo
+    pipefail in a throwaway clone of a throwaway origin, after a review that appended the
+    lines `new` to data/llm_log.jsonl and wrote `writes` ({path under data/: text}), with
+    the review's `outputs` ({"landed": ..., "keep": ...}) and the dry-run box mapped into the
+    step's env as GitHub maps them. (exit code, files pushed to main, spend lines pushed,
+    what it said)."""
+    import llm
+    paid = {"at": "2026-12-07T09:00:00+00:00", "kind": "role-review", "model": llm.DEFAULT_MODEL, "in": 3000,
+            "out": 300, "usd": 0.0123, "ok": True, "stop": "end_turn"}
+    with tempfile.TemporaryDirectory(prefix="selftest-rr-keep-") as t:
+        tmp = pathlib.Path(t)
+        origin, seed, work, runner, bin_ = (tmp / n for n in ("origin.git", "seed", "work", "runner", "bin"))
+        for d in (seed / "data", seed / "scripts", runner, bin_, tmp / "home"):
+            d.mkdir(parents=True)
+        (bin_ / "python").symlink_to(sys.executable)
+        env = {"PATH": f"{bin_}{os.pathsep}{os.environ.get('PATH', '')}", "HOME": str(tmp / "home"),
+               "GIT_CONFIG_NOSYSTEM": "1", "GIT_TERMINAL_PROMPT": "0", "RUNNER_TEMP": str(runner)}
+
+        def git(*a, cwd=tmp):
+            return subprocess.run(["git", "-c", "user.name=selftest", "-c", "user.email=selftest", *a], cwd=cwd,
+                                  env=env, capture_output=True, text=True)
+        (seed / "data" / "llm_log.jsonl").write_text(json.dumps(paid, sort_keys=True) + "\n")
+        (seed / "data" / "scope_reviews.json").write_text("{}\n")
+        (seed / "data" / "buyer_reads.json").write_text("{}\n")
+        shutil.copy(ROOT / "scripts" / "llm.py", seed / "scripts" / "llm.py")
+        git("init", "-q", "--bare", str(origin))
+        git("init", "-q", str(seed))
+        git("checkout", "-q", "-b", "main", cwd=seed)
+        git("add", "-A", cwd=seed)
+        git("commit", "-q", "-m", "seed", cwd=seed)
+        git("push", "-q", str(origin), "main:main", cwd=seed)
+        git("--git-dir", str(origin), "symbolic-ref", "HEAD", "refs/heads/main")
+        git("clone", "-q", "-b", "main", str(origin), str(work))
+        before = git("rev-parse", "main", cwd=origin).stdout.strip()
+        with (work / "data" / "llm_log.jsonl").open("a") as fh:
+            fh.write("".join(ln + "\n" for ln in new))
+        for name, text in writes.items():
+            (work / "data" / name).write_text(text)
+        (runner / "commit.txt").write_text("Role review 2026-12-15: selftest\n")
+        for k, v in (step.get("env") or {}).items():
+            out = next((o for o in outputs if f"steps.review.outputs.{o}" in v), None)
+            env[k] = outputs[out] if out else ("true" if dry and "inputs.dry_run" in v else "")
+        r = subprocess.run(["bash", "-eo", "pipefail", "-c", step.get("run") or ""], cwd=work, env=env,
+                           capture_output=True, text=True)
+        after = git("rev-parse", "main", cwd=origin).stdout.strip()
+        pushed = sorted(git("diff", "--name-only", before, after, cwd=origin).stdout.split()) if after != before else []
+        spend = [ln for ln in git("diff", "-U0", before, after, "--", "data/llm_log.jsonl", cwd=origin).stdout.splitlines()
+                 if ln.startswith("+") and not ln.startswith("+++")] if pushed else []
+    return r.returncode, pushed, spend, (r.stdout + r.stderr).strip()
+
+
+def check_a_night_that_only_checked_buyer_reads_commits_that_file_alone() -> int:
+    """A NIGHT THAT ONLY CHECKED BUYER READS KEEPS THEM, WITH NO REDRAW (blind review,
+    2026-12-15).
+
+    A detail-only ad is fetched again every BUYER_RECHECK_DAYS and, unchanged (or with no
+    ad that night), its read is stamped `checked` in data/buyer_reads.json: a change that
+    files no role, so it lands nothing and asks for no redraw. On a night that billed $0
+    role-review.yml's commit step dropped it (nothing landed, nothing billed: nothing
+    committed), and the next quiet night fetched every one of those ads again. Now the
+    review writes a second output, keep=true, when only the checked days changed, and the
+    commit step commits data/buyer_reads.json ALONE on such a night (not a $0 spend line,
+    nothing else it finds), with no redraw and no second self-test (both stay on
+    `landed`); a night that landed, billed and kept nothing still commits nothing (the
+    12-08 rule), a dry run keeps nothing more, and a billed night commits as before.
+
+    Through review_roles.main (BUYER_PHASE on, the model stubbed, the sandbox): no call,
+    the stamps written, $GITHUB_OUTPUT "landed=false" and "keep=true". Then the commit
+    step's own shell, out of role-review.yml (_rr_commit_step_try)."""
+    import llm
+    import review_roles as rr
+    errors = 0
+    today = dt.date.today()
+    old = (today - dt.timedelta(days=20)).isoformat()
+    groups = rr.buyer_groups(_placement_schema())
+    reads = {k: {"ad_sha": rr.buyer_ad_sha(_BR_ADS[k]), "asked": groups, "model": rr.MODEL, "named": [],
+                 "on": old if k in (_BR_AE, _BR_SE) else today.isoformat()}
+             for k in (_BR_AE, _BR_SE, _BR_CSM, _BR_DA, _BR_TWO_AE)}
+    files = _br_files(reads=reads)
+    for p in files["board.json"]["postings"]:
+        p.pop("ad_sha", None)                     # a detail-only board: the crawl had no ad
+    with _buyer_phase_on(), _rr_world(files, _br_answer(), ads=_BR_ADS) as w:
+        gh, msgf = w.tmp / "gh.txt", w.tmp / "msg.txt"
+        rc = rr.main(["--max-usd", "5", "--github-output", str(gh), "--commit-message", str(msgf)])
+        said = gh.read_text() if gh.exists() else ""
+        for f in (gh, msgf):
+            f.unlink(missing_ok=True)
+        asks = [k for k, _ in w.asks]
+        got = json.loads((w.tmp / "buyer_reads.json").read_text())
+    stamped = sorted(k for k, r in got.items() if r.get("checked") == today.isoformat())
+    if rc != 0 or asks or stamped != sorted([_BR_AE, _BR_SE]) or said.split() != ["landed=false", "keep=true"]:
+        errors += fail(f"a night that only checked two unchanged detail-only ads exited {rc}, asked {asks}, stamped "
+                       f"{stamped} and told the workflow {said.split()}: no call, both stamped, landed=false and "
+                       f"keep=true")
+    wf = _mini_yaml((ROOT / ".github" / "workflows" / "role-review.yml").read_text())
+    steps = (((wf.get("jobs") or {}).get("review") or {}).get("steps")) or []
+    step = next((st for st in steps if st.get("id") == "commit"), None)
+    if not step or not shutil.which("bash") or not shutil.which("git"):
+        return errors + fail("role-review.yml has no commit step (id commit), or bash or git is missing here: "
+                             "the commit step's shell cannot be tried")
+    free = json.dumps({"at": "2026-12-15T09:00:00+00:00", "kind": "role-review", "model": llm.DEFAULT_MODEL,
+                       "in": 0, "out": 0, "usd": 0.0, "ok": False, "stop": "failed: http 400: usage limit"},
+                      sort_keys=True)
+    paid = json.dumps({"at": "2026-12-15T09:00:00+00:00", "kind": "role-review-buyer", "model": llm.DEFAULT_MODEL,
+                       "in": 3000, "out": 300, "usd": 0.0123, "ok": True, "stop": "end_turn"}, sort_keys=True)
+    checked = {"buyer_reads.json": '{"selftest::AE": {"checked": "2026-12-15"}}\n'}
+    stray = dict(checked, **{"scope_reviews.json": '{"selftest::AE": {"verdict": "SLED"}}\n'})
+    keep, quiet = {"landed": "false", "keep": "true"}, {"landed": "false", "keep": "false"}
+    # (label, lines appended, outputs, files written, dry run, pushed)
+    for label, new, outs, writes, dry, want in (
+            ("a checked-only night that billed nothing", [], keep, checked, False, ["data/buyer_reads.json"]),
+            ("a checked-only night with a $0 spend line", [free], keep, checked, False, ["data/buyer_reads.json"]),
+            ("a checked-only night that left another file changed", [], keep, stray, False,
+             ["data/buyer_reads.json"]),
+            ("a night that landed, billed and kept nothing", [free], quiet, checked, False, []),
+            ("a dry run that says keep", [free], keep, checked, True, []),
+            ("a billed checked-only night", [paid], keep, checked, False,
+             ["data/buyer_reads.json", "data/llm_log.jsonl"])):
+        rc, pushed, spend, out = _rr_commit_step_try(step, new, outs, writes, dry=dry)
+        if rc != 0 or pushed != want or ("data/llm_log.jsonl" in want and len(spend) != len(new)):
+            errors += fail(f"role-review.yml's commit step on {label}: exit {rc}, pushed {pushed}; wanted exit 0 "
+                           f"and {want or 'nothing'}: a night that only checked buyer reads commits "
+                           f"data/buyer_reads.json alone, with no redraw; one that landed, billed and kept nothing "
+                           f"commits nothing. {out[-300:]}")
     return errors
 
 
@@ -111835,6 +112109,7 @@ def main() -> int:
     errors += check_a_ruling_on_one_requisition_covers_the_role()
     errors += check_the_role_review_workflow_follows_the_refresh_and_holds_the_key()
     errors += check_the_role_review_commits_nothing_on_a_night_that_landed_and_billed_nothing()
+    errors += check_a_night_that_only_checked_buyer_reads_commits_that_file_alone()
     errors += check_the_buyer_read_files_a_role_only_on_a_quote_the_code_finds()
     errors += check_the_buyer_reads_ask_an_ad_once_and_again_only_when_it_changes()
     errors += check_the_buyer_reads_keep_their_share_and_spend_nothing_switched_off()
@@ -111846,6 +112121,8 @@ def main() -> int:
     errors += check_with_no_buyer_reads_the_real_board_files_every_role_as_the_matcher_did()
     errors += check_the_buyer_read_trial_asks_the_phases_question_and_prints_the_disagreements()
     errors += check_a_buyer_quote_is_tested_in_the_ads_own_capitals_and_holds_no_phone()
+    errors += check_a_buyer_quote_is_tested_in_the_ads_spelling_soft_hyphen_ligature_and_wide_letters()
+    errors += check_a_buyer_quote_voids_a_phone_shape_and_never_a_year_or_a_count()
     errors += check_a_detail_only_ad_is_read_again_when_it_changes()
     errors += check_a_buyer_answer_cut_off_is_asked_again_in_halves_without_a_try()
     errors += check_the_buyer_reads_fetch_nothing_with_no_share_and_always_say_it()
