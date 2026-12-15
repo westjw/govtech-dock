@@ -33430,6 +33430,77 @@ def check_the_buyer_read_trial_asks_the_phases_question_and_prints_the_disagreem
     return errors
 
 
+def check_a_buyer_quote_is_tested_in_the_ads_own_capitals_and_holds_no_phone() -> int:
+    """THE BUYER WORDS ARE TESTED ON THE AD'S OWN WORDS, AND A KEPT QUOTE HOLDS NO PHONE
+    (blind review, 2026-12-15).
+
+    A quote is found in the ad with case folded (review_roles.found), and an acronym among a
+    group's buyer words (SNAP, EMS, HUD ...) matches capitals only: tested on the model's
+    copy, "close deals in a snap" quoted as "close deals in a SNAP" named the benefits
+    programme's buyer. So the buyer words are tested on the ad's own slice (ad_slices), and
+    a capital only the model wrote names nothing, while the ad's own "SNAP" does whatever
+    case the model copied it in. And the reads are kept in a PUBLIC file: clean() takes a
+    phone number out however it is written ("(614)555-1234", "6145551234"), and a quote that
+    still holds a phone's run of seven digits or more ("555-1234") is voided, while
+    "1,200,000 residents" is not a phone."""
+    import placements
+    import review_roles as rr
+    errors = 0
+    schema = _placement_schema()
+    for g in schema["sectors"]:
+        if g["name"] == "Fixture Parks":
+            g["buyer_words"] = ["pool districts", "SNAP"]
+    pats = placements.buyer_patterns(schema)
+    ad = ("Account Executive\nYou will close deals in a snap with our tools. We help counties run SNAP "
+          "benefits. Our Café team helps pool districts.")
+    for quote, want in (("close deals in a SNAP", "holds none of that group's buyer words"),
+                        ("You will close deals in a snap", "holds none of that group's buyer words"),
+                        ("We help counties run SNAP benefits", ""),
+                        ("we help counties run snap benefits", ""),
+                        ("Our Café team helps pool districts", "")):
+        got = rr.check_buyer_quote(quote, "Fixture Parks", ad, pats)
+        if got != want:
+            errors += fail(f"check_buyer_quote({quote!r}) says {got!r}, not {want!r}: a group's buyer words are "
+                           f"tested on the ad's own spelling, so a capital only the model wrote names nothing")
+    if rr.ad_slices("we help counties run snap benefits", ad) != ["We help counties run SNAP benefits"]:
+        errors += fail(f"ad_slices gives {rr.ad_slices('we help counties run snap benefits', ad)}: the ad's own words")
+    keep = rr._norm_at
+    try:
+        rr._norm_at = lambda text: None           # an ad whose spelling cannot be mapped back
+        unmapped = (rr.check_buyer_quote("We help counties run SNAP benefits", "Fixture Parks", ad, pats),
+                    rr.check_buyer_quote("Our Café team helps pool districts", "Fixture Parks", ad, pats))
+    finally:
+        rr._norm_at = keep
+    if unmapped != ("holds none of that group's buyer words", ""):
+        errors += fail(f"with the ad's spelling unmapped the checks say {unmapped}: the quote is tested case-folded, "
+                       f"so an acronym names nothing and a plain buyer word still does")
+    # PHONES: taken out however written; a quote still holding one is voided
+    for raw, want in (("call (614)555-1234 today", "call [number removed] today"),
+                      ("call 6145551234 today", "call [number removed] today"),
+                      ("call 614-555-1234 today", "call [number removed] today"),
+                      ("call +1 (614) 555 1234 today", "call [number removed] today"),
+                      ("in 2020-2024 and 1,200,000 residents", "in 2020-2024 and 1,200,000 residents")):
+        if rr.clean(raw, 300) != want:
+            errors += fail(f"clean({raw!r}) is {rr.clean(raw, 300)!r}, not {want!r}")
+    sent = ("Title\nFor details call (614)555-1234 about our pool districts work. Or call 555-1234 about pool "
+            "districts. We serve 1,200,000 residents in pool districts.")
+    rows = [{"opening_id": "a", "groups": [{"group": "Fixture Parks", "quote": "call 555-1234 about pool districts"}]},
+            {"opening_id": "b", "groups": [{"group": "Fixture Parks",
+                                            "quote": "call (614)555-1234 about our pool districts"}]},
+            {"opening_id": "c", "groups": [{"group": "Fixture Parks",
+                                            "quote": "We serve 1,200,000 residents in pool districts"}]}]
+    kept, n = rr.ground_buyers(rows, {"a": sent, "b": sent, "c": sent}, rr.buyer_groups(schema),
+                               placements.buyer_patterns(_placement_schema()))
+    if kept != {"a": [], "b": [{"group": "Fixture Parks", "quote": "call [number removed] about our pool districts"}],
+                "c": [{"group": "Fixture Parks", "quote": "We serve 1,200,000 residents in pool districts"}]} \
+            or n.get("voided: holds a phone number") != 1:
+        errors += fail(f"ground_buyers kept {kept} ({dict(n)}): a quote that still holds a phone number is voided, "
+                       f"one whose number clean() took out is kept without it, and a population is no phone")
+    if any(ch.isdigit() for r in (kept.get("b") or []) for ch in r["quote"]):
+        errors += fail("a kept buyer quote holds a phone number's digits: data/buyer_reads.json is public")
+    return errors
+
+
 def check_the_role_review_workflow_follows_the_refresh_and_holds_the_key() -> int:
     """role-review.yml, read as the structure it is (_mini_yaml).
 
@@ -111330,6 +111401,7 @@ def main() -> int:
     errors += check_the_crawl_keeps_the_digest_of_the_ad_a_buyer_read_reads()
     errors += check_with_no_buyer_reads_the_real_board_files_every_role_as_the_matcher_did()
     errors += check_the_buyer_read_trial_asks_the_phases_question_and_prints_the_disagreements()
+    errors += check_a_buyer_quote_is_tested_in_the_ads_own_capitals_and_holds_no_phone()
     errors += check_the_sourced_web_shortlist_wins_over_the_roster_one()
     errors += check_a_competitor_source_quote_is_read_off_the_page_not_its_source()
     errors += check_a_web_shortlist_keeps_its_edges_at_intake()
