@@ -9445,6 +9445,21 @@ def check_a_company_sits_on_at_most_three_shelves() -> int:
         r = admin.act_merge({"keep": "smallco", "drop": "bigsuite"})
         if not r.get("error") or "placement_suites.json" not in r["error"]:
             errors += fail(f"a merge took a named suite off the file: {r}")
+    # THE WRONG PLACEMENT QUEUE ASKS ABOUT EVERY GROUP IT IS FILED UNDER: a
+    # company already also filed where its description points is not asked
+    # again, and its row carries its extras for the Remove / Make main buttons
+    cop = dict(base, id="copco", name="Copco", sector="General Gov", category="Finance & ERP",
+               description="computer aided dispatch and records for police departments and 911 centers")
+    with _sandbox_admin({"companies.json": [cop], "schema.json": schema}):
+        alone = admin.q_placement([cop], {})
+        filed = dict(cop, also=[{"sector": "Public Safety", "category": "Fire"}])
+        again = admin.q_placement([filed], {})
+    if [r["suggested"]["sector"] for r in alone] != ["Public Safety"] or "also" not in alone[0]:
+        errors += fail(f"the fixture's description no longer points at Public Safety, or the "
+                       f"row lost its extras: {alone}")
+    if again:
+        errors += fail(f"the placement queue asks to move a company already also filed under "
+                       f"the group its description names: {again}")
     # THE LIVE FILE OBEYS IT. A rule the data breaks is a rule that blocks
     # every write until somebody notices, which is exactly what it did.
     live = admin.validate(admin.read_companies())
