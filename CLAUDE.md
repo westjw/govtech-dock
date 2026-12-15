@@ -7946,20 +7946,35 @@ DEPLOY.md §3h.
   its primary key) is read from the night's own files (`night_keys`).
   Tonight fell when it lacks at least max(3, a quarter) of the keys the
   reference night held (`FALL_RULE`; saved_roles max(10, half),
-  `FALL_RULES`). The night before the fall is PINNED (`summary.pinned`, and
-  every later night names it, so `reference()` follows the pin back to
-  where the loss started): kept past `--keep`, exit 4 and a WARNING every
-  night, until a night holds `HOLD_AGAIN` (three quarters) of the pinned
-  night's OWN keys in every set (new keys never count) or the owner runs
-  `--accept-fall`, by hand and never in the plist. Claim proposals and
-  release tombstones expire by design and are not watched, and NO RECORD
-  THAT CARRIES AN EXPIRATION is (`lasting`; third review, 2026-12-14): an
-  unconfirmed subscription and its `em:` key lapse after a week, an
-  unconfirmed claim after 30 days, so watching them made every lapse a fall
-  whose pin never let go. Confirming rewrites them with no expiration, and
-  from that night they are watched. A loss spread
-  over many nights, each below the thresholds, is the accepted residual
+  `FALL_RULES`). The night before the fall is PINNED (`summary.pinned`, a
+  list, and every later night names it, so `references()` follows the pin
+  back to where the loss started): kept past `--keep`, exit 4 and a WARNING
+  every night, until a night holds `HOLD_AGAIN` (three quarters) of the
+  pinned night's OWN keys in every set (new keys never count) or the owner
+  runs `--accept-fall`, by hand and never in the plist. A loss spread over
+  many nights, each below the thresholds, is the accepted residual
   (DEPLOY.md §3h says so).
+- **While a night is pinned, the newest night is measured too** (third
+  review, 2026-12-14: against the pin alone, a second wipe of the people
+  who signed up after the first was no fall, and once the owner restored the
+  pinned night the pin let go and their last copy aged out). `references()`
+  gives the pinned nights and the newest night before tonight; `judge()`
+  counts each by its own keys, those no older one of them holds. A fall
+  against the newest night pins it beside the first, and the WARNING names
+  each pinned night and what it holds that tonight lacks. Every night older
+  than the last one still short stays pinned, held again or not, since a
+  later night's own keys are counted apart from its: let the earlier go and
+  the later one's count takes in what tonight holds again (100 kept, 30
+  wiped, 20 new wiped, the 100 restored: the 20-night would hold 70 of 90
+  and go). Restoring from two nights: KV oldest first, D1 newest first
+  (DEPLOY.md §3h, RESTORE).
+- **A record that expires is never watched.** Claim proposals and release
+  tombstones expire by design, and so does any record that carries an
+  expiration (`lasting`; third review, 2026-12-14): an unconfirmed
+  subscription and its `em:` key lapse after a week, an unconfirmed claim
+  after 30 days, so watching them made every lapse a fall whose pin never
+  let go. Confirming rewrites them with no expiration, and from that night
+  they are watched.
 - **A second run on the same day is measured against the copy it would
   replace** (second review, 2026-12-14: an emptied re-run after a wipe
   replaced tonight's folder unseen, and it could be the only night that held

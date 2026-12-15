@@ -273,25 +273,38 @@ anything when a read fails (it exits non-zero, keeps the last good nights and
 says why), or hold a token that can write.
 
 **If the records fall.** A read that works can still find an emptied
-namespace. Each night is checked against the night before by WHICH records it
-holds, not how many: subscriptions, their address index, claims, the claims
-each company holds, saved roles and the people who saved them, each on its
-own. Only lasting records count: an unconfirmed sign-up lapses after a week
-and an unconfirmed claim after 30 days, by design, so neither is ever a loss
-(once confirmed, they count). When tonight is missing at least 3 of one kind,
-and at least a quarter of what the night before held (saved roles: at least
-10 and half, since people unsave all the time), its log says WARNING with the
-counts, the run exits 4,
-and the night before the fall is kept past the 14. New sign-ups never make up
-for missing ones, and a further loss on a later night still keeps the night
-before the first. It says so every night until a night holds three quarters
-of that night's own records again, in every kind. If something was lost, restore from the night
-the warning names (RESTORE, below). If the fall is real (you cleared out test
-sign-ups, say), say so once, by hand:
+namespace. Each night is checked by WHICH records it holds, not how many:
+subscriptions, their address index, claims, the claims each company holds,
+saved roles and the people who saved them, each on its own. Only lasting
+records count: an unconfirmed sign-up lapses after a week and an unconfirmed
+claim after 30 days, by design, so neither is ever a loss (once confirmed,
+they count). Tonight has fallen when it is missing at least 3 of one kind and
+at least a quarter of what the night it is compared with held of that kind
+(saved roles: at least 10 and half, since people unsave all the time). Its
+log then says WARNING with the counts, the run exits 4, and that night is
+kept past the 14. New sign-ups never make up for missing ones.
+
+**What is compared.** With nothing kept, tonight against the newest night
+before it. While a night is kept for a fall, tonight against:
+- **each kept night**: the first one by all of its records, so a further
+  loss on a later night is still measured from the night before the first,
+  and a wipe in two steps keeps the night before the first step; a later one
+  by the records the earlier ones do not hold;
+- **the newest night before tonight**, counting only the records no kept
+  night holds: people who signed up or saved roles after the fall. If
+  tonight is missing those, that night is kept as well, and the WARNING
+  names each kept night and what it holds that tonight lacks.
+
+A kept night is let go when a night holds three quarters of those records
+again, in every kind. An earlier one stays as long as a later one does, since
+the later one is counted against it. Until then the log says so every night.
+If something was lost, restore from each night a WARNING names (RESTORE,
+below). If the fall is real (you cleared out test sign-ups, say), say so
+once, by hand:
 ```
 python3 ~/govtech-dock-backup/scripts/backup_private.py --accept-fall
 ```
-That run's night becomes the one the next are measured against, and the
+That run's night becomes the one the next are measured against, and every
 night it was keeping is pruned like any other. A second run on the same day
 (by hand after the nightly one, say) is checked the same way against the copy
 it would replace: if it is missing that copy's records, the copy stays whole,
@@ -387,6 +400,13 @@ night's records minus any whose expiry has passed (Cloudflare refuses a past
 expiry, and one refusal fails the whole write). `--prefix sub --prefix em`
 puts back subscriptions only. Always restore those two together: `em:` is how
 a sign-up finds its subscription.
+
+**When the WARNING names two nights** (records lost, then the ones that came
+after them lost too: the earlier night holds the first, the later night the
+second), build a kit from each and put both back. The KV files go in oldest
+night first, since a write replaces a record of the same name and the newer
+copy should land last. The D1 files go in newest night first, since they
+never overwrite a row and the newer row should go in first.
 
 **Subscriptions and claims (KV):**
 ```

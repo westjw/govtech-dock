@@ -57,7 +57,11 @@ WHAT IT NEVER DOES.
     4, and the night before the fall is pinned: kept outside the --keep
     window, named in a WARNING every night, until a night holds three
     quarters of its records again. Fourteen empty nights do not push it out,
-    and a wipe in two steps pins the night before the first. When the fall
+    and a wipe in two steps pins the night before the first. While a night
+    is pinned, tonight is ALSO measured against the newest night, by the
+    records it holds that no pinned night does (sign-ups since the fall): if
+    those go too, that night is pinned as well, and each pinned night is let
+    go only when a night holds its records again. When the fall
     is real (a purge, say), one run with --accept-fall makes that night the
     one the next are measured against. A slow loss, each night below the
     thresholds, is not caught (DEPLOY.md §3h). A second run on the same day
@@ -630,29 +634,63 @@ def night_keys(night: pathlib.Path) -> dict[str, set] | None:
         return None
 
 
-def reference(root: pathlib.Path, tonight: str):
-    """(night, its keys, pinned) that tonight is measured against, or None.
+def pins_named(s: dict, night: str, tonight: str) -> list[str]:
+    """The nights a night's summary names as pinned, oldest first: earlier
+    nights than it, never tonight's. A single name (the first version wrote
+    one) reads as a list of one."""
+    got = s.get("pinned")
+    got = [got] if isinstance(got, str) else got
+    if not isinstance(got, list):
+        return []
+    return sorted({p for p in got if isinstance(p, str) and NIGHT.fullmatch(p)
+                   and p < night and p != tonight})
 
-    While a fall is pinned it is the night the newest night names as pinned:
-    the night before the FIRST fall, so a wipe in two steps is measured from
-    where it started. Otherwise the newest night before tonight. A night that
-    fell but names no readable pin is passed over; so is tonight's own
-    folder, an earlier run of tonight, except for the pin it names or a fall
-    it accepted (the owner's word stands for the rest of the night)."""
+
+def references(root: pathlib.Path, tonight: str) -> list[tuple[pathlib.Path, dict, bool]]:
+    """[(night, its keys, pinned)] that tonight is measured against, oldest first.
+
+    THE PINNED NIGHTS while a fall is held: the ones the newest night names,
+    the first of them the night before the FIRST fall, so a wipe in two steps
+    is measured from where it started. With none, the newest night that did
+    not fall. A night that fell but names no readable pin is passed over; so
+    is tonight's own folder, an earlier run of tonight, except for the pins
+    it names or a fall it accepted (the owner's word stands for the rest of
+    the night).
+
+    AND THE NEWEST NIGHT, ALWAYS (third review, 2026-12-14): while a pin was
+    held, tonight was measured against the pinned night alone, so records
+    first copied after it, which no pinned night holds, could all go again
+    unseen; once the owner restored the pinned night the pin let go, and the
+    last copy of the newer records aged out. backup() measures each night
+    here by the records it holds that no older one here holds."""
+    found, latest = None, None
     for d in nights(root):
         s = summary_of(d) or {}
-        pin = s.get("pinned")
-        if isinstance(pin, str) and NIGHT.fullmatch(pin) and pin < d.name and pin != tonight:
-            keys = night_keys(root / pin)
+        mine = d.name == tonight and not s.get("accepted_fall")
+        if latest is None and not mine:
+            keys = night_keys(d)
             if keys is not None:
-                return root / pin, keys, True
+                latest = (d, keys, False)
+        if found is not None:
+            if latest is not None:
+                break
             continue
-        if s.get("fell") or (d.name == tonight and not s.get("accepted_fall")):
+        named = pins_named(s, d.name, tonight)
+        if named:
+            got = [(root / p, night_keys(root / p), True) for p in named]
+            got = [g for g in got if g[1] is not None]
+            if got:
+                found = got
+            continue
+        if s.get("fell") or mine:
             continue
         keys = night_keys(d)
         if keys is not None:
-            return d, keys, False
-    return None
+            found = [(d, keys, False)]
+    out = list(found or [])
+    if latest is not None and latest[0].name not in {d.name for d, _, _ in out}:
+        out.append(latest)
+    return sorted(out, key=lambda r: r[0].name)
 
 
 def fallen(now: dict[str, set], before: dict[str, set]) -> list[tuple[str, int, int]]:
@@ -674,15 +712,41 @@ def held_again(now: dict[str, set], pinned: dict[str, set]) -> bool:
                for name, had in pinned.items())
 
 
-def short_of(now: dict[str, set], before: dict[str, set], sets) -> str:
-    """'KV sub 0 of its 42 (and 21 new)' for each set named: counts only."""
+def short_of(now: dict[str, set], before: dict[str, set], sets, known=None) -> str:
+    """'KV sub 0 of its 42 (and 21 new)' for each set named: counts only. New
+    is what neither `before` nor `known` (older nights) holds."""
     bits = []
     for name in sets:
         had, got = before.get(name, set()), now.get(name, set())
-        new = len(got - had)
+        new = len(got - had - (known or {}).get(name, set()))
         bits.append(f"{name} {len(had & got)} of its {len(had)}"
                     + (f" (and {new} new)" if new else ""))
     return ", ".join(bits)
+
+
+def judge(now: dict[str, set], refs) -> list[dict]:
+    """Each reference night, oldest first, judged by its OWN records: those
+    it holds that no older reference holds (all of them, for the oldest).
+    'short' when tonight is a fall against them, or, for a pinned night,
+    does not yet hold three quarters of them again. A later night's own
+    records are only ever the ones an earlier night did not hold, so it never
+    pins again what an earlier pin keeps (a wipe in two steps), and one wiped
+    again is not let go because tonight holds what the earlier night held."""
+    out, older = [], {}
+    for d, keys, was in refs:
+        own = {k: v - older.get(k, set()) for k, v in keys.items()}
+        fall = fallen(now, own)
+        out.append({"night": d.name, "own": own, "was": was, "fall": fall,
+                    "over": [j["night"] for j in out], "older": dict(older),
+                    "short": bool(fall) or (was and not held_again(now, own))})
+        for k, v in keys.items():
+            older[k] = older.get(k, set()) | v
+    return out
+
+
+def and_list(names) -> str:
+    names = list(names)
+    return names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
 
 
 def clear_leftovers(root: pathlib.Path) -> None:
@@ -714,12 +778,12 @@ def write_night(root: pathlib.Path, night: str, files: dict[str, str]) -> pathli
     return final
 
 
-def prune(root: pathlib.Path, keep: int, tonight: str, pinned: str | None = None) -> list[str]:
-    """The nights past the newest `keep`, but never tonight's and never
-    `pinned`, the last full night while the nights since have fallen."""
+def prune(root: pathlib.Path, keep: int, tonight: str, pinned=()) -> list[str]:
+    """The nights past the newest `keep`, but never tonight's and never one
+    `pinned`: a night holding records the nights since have lost."""
     gone = []
     for d in nights(root)[keep:]:
-        if d.name in (tonight, pinned):
+        if d.name == tonight or d.name in pinned:
             continue
         shutil.rmtree(d)
         gone.append(d.name)
@@ -778,15 +842,23 @@ def backup(cfg: dict, token: str, root: pathlib.Path, keep: int, today: dt.date,
               f"something was lost, restore from {night} (DEPLOY.md §3h). If the fall is real, "
               f"run again with --accept-fall.")
         return 4
-    ref = reference(root, night)
-    fall = fallen(now, ref[1]) if ref else []
-    was_pinned = bool(ref and ref[2])
-    released = was_pinned and not fall and held_again(now, ref[1])
-    pinned = None if accept_fall or not ref or not (fall or (was_pinned and not released)) \
-        else ref[0].name
-    accepted = accept_fall and bool(fall or was_pinned or same_day)
-    summary["measured_against"] = ref[0].name if ref else None
-    summary["fell"] = [] if accept_fall else [k for k, _, _ in fall]
+    # MEASURED AGAINST EVERY PINNED NIGHT AND THE NEWEST ONE (references()),
+    # each by the records it holds that no older one of them holds. A night is
+    # kept past --keep while tonight falls short of it, and so is every older
+    # one of them, since a later night's own records are counted apart from
+    # theirs: let an earlier one go, and the later one's count would take in
+    # what tonight holds again and pass with its own records lost.
+    judged = judge(now, references(root, night))
+    last = max((i for i, j in enumerate(judged) if j["short"]), default=-1)
+    pinned = [] if accept_fall else [j["night"] for j in judged[:last + 1]]
+    released = [] if accept_fall else [j["night"] for j in judged
+                                       if j["was"] and j["night"] not in pinned]
+    accepted = accept_fall and bool(last >= 0 or any(j["was"] for j in judged) or same_day)
+    fell = []
+    for j in judged:
+        fell += [k for k, _, _ in j["fall"] if k not in fell]
+    summary["measured_against"] = [j["night"] for j in judged]
+    summary["fell"] = [] if accept_fall else fell
     summary["pinned"] = pinned
     if accepted:
         summary["accepted_fall"] = True
@@ -804,25 +876,41 @@ def backup(cfg: dict, token: str, root: pathlib.Path, keep: int, today: dt.date,
     print(f"{stamp} backup_private: {night} written to {where}"
           + (" (it replaced an earlier copy of tonight)" if again else ""))
     counts()
+    many = len(pinned) > 1
     print(f"  nights on this Mac: {len(nights(root))} (keeping {keep}"
-          + (f", and {pinned}, the last night that held the records" if pinned else "") + ")"
+          + (f", and {and_list(pinned)}, the last night{'s' if many else ''} that held the "
+             f"records" if pinned else "") + ")"
           + (f"; removed {', '.join(sorted(removed))}" if removed else ""))
     if accepted:
         print("  the fall was accepted (--accept-fall): tonight is the night the next are "
               "measured against, and no night is kept past --keep for it.")
-    elif released:
-        print(f"  tonight holds the records of {ref[0].name} again; it is kept no longer "
-              f"than --keep says.")
+    for n in released:
+        print(f"  tonight holds the records of {n} again; it is kept no longer than --keep says.")
     if pinned:
-        fell = {k for k, _, _ in fall}
-        short = [k for k, had in ref[1].items()
-                 if k in fell or len(had & now.get(k, set())) < HOLD_AGAIN * len(had)]
-        print(f"  WARNING: tonight lacks records that {pinned} held: "
-              f"{short_of(now, ref[1], short)}.")
-        print(f"  {pinned} is kept, whatever --keep says, until a night holds three quarters "
-              f"of its records again in every kind (new ones do not count). If something was "
-              f"lost, restore from it (DEPLOY.md §3h). If the fall is real, run once with "
-              f"--accept-fall.")
+        warned = []
+        for j in judged[:last + 1]:
+            if not j["short"]:
+                continue
+            warned.append(j["night"])
+            gone = {k for k, _, _ in j["fall"]}
+            short = [k for k, had in j["own"].items()
+                     if k in gone or len(had & now.get(k, set())) < HOLD_AGAIN * len(had)]
+            over = f" and {and_list(j['over'])} did not" if j["over"] else ""
+            print(f"  WARNING: tonight lacks records that {j['night']} held{over}: "
+                  f"{short_of(now, j['own'], short, j['older'])}.")
+        held = [n for n in pinned if n not in warned]
+        each = "each one's" if many else "its"
+        print(f"  {and_list(pinned)} {'are' if many else 'is'} kept, whatever --keep says, until "
+              f"a night holds three quarters of {each} records again in every kind (new ones "
+              f"do not count"
+              + (f"; a later night's are those an earlier one did not hold, so "
+                 f"{and_list(held)} {'stay' if len(held) > 1 else 'stays'} kept while a later "
+                 f"one is, though tonight is not short of {'them' if len(held) > 1 else 'it'}"
+                 if held else "")
+              + "). If something was lost, restore from "
+              + ("it" if not many else warned[0] if len(warned) == 1 else
+                 f"{and_list(warned)}, oldest first for KV and newest first for D1")
+              + " (DEPLOY.md §3h). If the fall is real, run once with --accept-fall.")
         return 4
     return 0
 

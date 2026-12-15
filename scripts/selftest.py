@@ -15197,6 +15197,11 @@ def check_the_private_backup_keeps_n_nights() -> int:
     NEVER A RECORD THAT EXPIRES (third review, 2026-12-14), in
     _backup_lets_pending_records_lapse: (E) unconfirmed subscriptions and
     claims lapse by design, and that is no fall.
+
+    AND THE NEWEST NIGHT TOO, while a night is pinned (third review), in
+    _backup_keeps_what_came_after_the_pin: (F) a second wipe of the people
+    who signed up after the first pins the night that held them as well, and
+    restoring the first night does not let it go.
     """
     errors = 0
     w = _backup_world()
@@ -15277,7 +15282,8 @@ def check_the_private_backup_keeps_n_nights() -> int:
     finally:
         w.close()
     return errors + _backup_survives_a_wipe() + _backup_judges_a_fall_by_key() \
-        + _backup_a_rerun_keeps_the_fuller_copy() + _backup_lets_pending_records_lapse()
+        + _backup_a_rerun_keeps_the_fuller_copy() + _backup_lets_pending_records_lapse() \
+        + _backup_keeps_what_came_after_the_pin()
 
 
 def _backup_survives_a_wipe() -> int:
@@ -15385,7 +15391,7 @@ def _backup_a_rerun_keeps_the_fuller_copy() -> int:
                 errors += fail("(D) the re-run's warning printed a record")
         rc, out = w.run(today=day + dt.timedelta(days=1))
         s = bp.summary_of(w.dest / "2026-12-02") or {}
-        if rc != 4 or s.get("pinned") != "2026-12-01" or _backup_subs(tonight) != first:
+        if rc != 4 or s.get("pinned") != ["2026-12-01"] or _backup_subs(tonight) != first:
             errors += fail(f"(D) the night after a refused re-run is not a fall against the copy "
                            f"it kept (exit {rc}, pinned {s.get('pinned')}): {out.strip()[-200:]!r}")
     finally:
@@ -15481,13 +15487,150 @@ def _backup_lets_pending_records_lapse() -> int:
         rc, out = w.run(today=dt.date(2027, 1, 1))
         s = bp.summary_of(w.dest / "2027-01-01") or {}
         if rc != 4 or "KV sub 0 of its 10" not in out or "KV em 0 of its 10" not in out \
-                or s.get("pinned") != "2026-12-31":
+                or s.get("pinned") != ["2026-12-31"]:
             errors += fail(f"(E) every confirmed subscription wiped, and it passed (exit {rc}, "
                            f"pinned {s.get('pinned')}): {out.strip()[-240:]!r}")
         if any(m in out for m in w.marks):
             errors += fail("(E) the warning printed a record")
     finally:
         w.close()
+    return errors
+
+
+def _backup_keeps_what_came_after_the_pin() -> int:
+    """(F) WHILE A NIGHT IS PINNED, THE NEWEST NIGHT IS MEASURED TOO (third
+    review, 2026-12-14). Tonight was measured against the pinned night alone,
+    so people who signed up after the fall were on no pinned night: a second
+    wipe took them with no new fall, the WARNING did not name them, and once
+    the owner restored the pinned night the pin let go and the last copy of
+    them aged out.
+
+    --keep 1 throughout, so only a pin keeps a night. 42 subscriptions are
+    wiped, 50 people sign up, all 50 are wiped: the night holding the 50 is
+    pinned beside the first, and the WARNING names each and what it holds
+    that tonight lacks. The owner restores the 42: the first night is held
+    again, and the WARNING names the second alone, which is still kept. The
+    owner restores the 50: both are let go.
+
+    And a later night's own records are those the earlier one did not hold,
+    so the earlier one stays while the later does: 100 subscriptions, 30
+    wiped, 20 sign up, the 20 wiped, the 100 restored. Let the first night go
+    then, and the second, counted whole, holds 70 of its 90 (over three
+    quarters) and is let go too, with the 20 on no night."""
+    errors = 0
+    yes = b'{"confirmed": true}'
+
+    def subs(tag, n):
+        return {f"sub:{tag}{i:02d}": (yes, None, None) for i in range(n)}
+
+    def run_nights(w, steps):
+        out = []
+        for i, change in enumerate(steps):
+            if change:
+                change()
+            day = dt.date(2026, 12, 1 + i)
+            rc, log = w.run("--keep", "1", today=day)
+            out.append((day.isoformat(), rc, log,
+                        (w.bp.summary_of(w.dest / day.isoformat()) or {}).get("pinned")))
+            if any(m in log for m in w.marks):
+                errors_.append(f"(F) {day} printed a record")
+        return out
+
+    def drop(w, tag=""):
+        return lambda: [w.kv.pop(k) for k in [k for k in w.kv if k.startswith("sub:" + tag)]]
+
+    def restore(w, night):
+        # what the restore kit puts back, the subscriptions alone
+        def go():
+            f = w.dest / night / w.bp.KV_FILE
+            if not f.is_file():                  # pruned: nothing left to put back
+                return
+            for r in json.loads(f.read_text()):
+                if r["key"].startswith("sub:"):
+                    w.kv[r["key"]] = (r["value"].encode(), r.get("expiration"), r.get("metadata"))
+        return go
+
+    errors_: list = []
+    w = _backup_world()
+    try:
+        w.kv.update(subs("WIPED", 41))                       # and SUBTOKENMARK1: 42
+        ran = run_nights(w, [None,                                       # 12-01: 42
+                             drop(w),                                    # 12-02: 0
+                             lambda: w.kv.update(subs("LATER", 50)),     # 12-03: 50 new
+                             drop(w),                                    # 12-04: 0 again
+                             restore(w, "2026-12-01"),                   # 12-05: the 42 back
+                             restore(w, "2026-12-03")])                  # 12-06: the 50 back
+        got = [(n, rc, pin) for n, rc, _, pin in ran]
+        want = [("2026-12-01", 0, []), ("2026-12-02", 4, ["2026-12-01"]),
+                ("2026-12-03", 4, ["2026-12-01"]), ("2026-12-04", 4, ["2026-12-01", "2026-12-03"]),
+                ("2026-12-05", 4, ["2026-12-01", "2026-12-03"]), ("2026-12-06", 0, [])]
+        if got != want:
+            errors += fail(f"(F) a second wipe of the 50 who signed up after the first did not "
+                           f"keep the night that held them: (night, exit, pinned) {got}, not "
+                           f"{want}")
+        second, restored, back = ran[3][2], ran[4][2], ran[5][2]
+        if "tonight lacks records that 2026-12-01 held: KV sub 0 of its 42" not in second \
+                or "records that 2026-12-03 held and 2026-12-01 did not: KV sub 0 of its 50" \
+                not in second or "2026-12-01 and 2026-12-03 are kept" not in second:
+            errors += fail(f"(F) the second wipe's WARNING does not name each kept night and "
+                           f"what it holds that tonight lacks: {second.strip()[-500:]!r}")
+        if "records that 2026-12-01 held:" in restored \
+                or "records that 2026-12-03 held and 2026-12-01 did not: KV sub 0 of its 50." \
+                not in restored or "restore from 2026-12-03 " not in restored:
+            errors += fail(f"(F) after the 42 were restored, the WARNING does not name the night "
+                           f"of the 50, alone: {restored.strip()[-500:]!r}")
+        if "the records of 2026-12-01 again" not in back \
+                or "the records of 2026-12-03 again" not in back \
+                or [d.name for d in w.bp.nights(w.dest)] != ["2026-12-06"]:
+            errors += fail(f"(F) with the 50 restored too, the kept nights were not let go: "
+                           f"{back.strip()[-300:]!r}")
+    finally:
+        w.close()
+
+    # the owner's --accept-fall lets every kept night go at once
+    w = _backup_world()
+    try:
+        w.kv.update(subs("WIPED", 41))
+        ran = run_nights(w, [None, drop(w), lambda: w.kv.update(subs("LATER", 50)), drop(w)])
+        rc, log = w.run("--keep", "1", "--accept-fall", today=dt.date(2026, 12, 5))
+        s = w.bp.summary_of(w.dest / "2026-12-05") or {}
+        rc2, log2 = w.run("--keep", "1", today=dt.date(2026, 12, 6))
+        if ran[3][3] != ["2026-12-01", "2026-12-03"] or rc != 0 or "accepted" not in log \
+                or s.get("pinned") or not s.get("accepted_fall") or rc2 != 0 or "WARNING" in log2 \
+                or [d.name for d in w.bp.nights(w.dest)] != ["2026-12-06"]:
+            errors += fail(f"(F) --accept-fall with two nights kept did not let both go (exit "
+                           f"{rc}, then {rc2}, left {[d.name for d in w.bp.nights(w.dest)]}): "
+                           f"{log.strip()[-240:]!r}")
+    finally:
+        w.close()
+
+    w = _backup_world()
+    try:
+        w.kv.update(subs("OLD", 99))                         # and SUBTOKENMARK1: 100
+        ran = run_nights(w, [None,
+                             lambda: [w.kv.pop(f"sub:OLD{i:02d}") for i in range(30)],
+                             lambda: w.kv.update(subs("NEW", 20)),
+                             drop(w, "NEW"),
+                             restore(w, "2026-12-01"),
+                             None,                           # counted whole, 12-03 would pass here
+                             restore(w, "2026-12-03")])
+        got = [(n, rc, pin) for n, rc, _, pin in ran]
+        both = ["2026-12-01", "2026-12-03"]
+        want = [("2026-12-01", 0, []), ("2026-12-02", 4, ["2026-12-01"]),
+                ("2026-12-03", 4, ["2026-12-01"]), ("2026-12-04", 4, both),
+                ("2026-12-05", 4, both), ("2026-12-06", 4, both), ("2026-12-07", 0, [])]
+        if got != want:
+            errors += fail(f"(F) the night of 20 sign-ups wiped after a partial wipe was let go "
+                           f"once the earlier night was restored: (night, exit, pinned) {got}, "
+                           f"not {want}")
+        if "so 2026-12-01 stays kept while a later one is, though tonight is not short of it" \
+                not in ran[5][2]:
+            errors += fail(f"(F) the log does not say why a night held again is still kept: "
+                           f"{ran[5][2].strip()[-400:]!r}")
+    finally:
+        w.close()
+    for e in errors_:
+        errors += fail(e)
     return errors
 
 
@@ -15541,7 +15684,7 @@ def _backup_judges_a_fall_by_key() -> int:
             lambda w: w.kv.update({k: (b"{}", None, None) for k in back[30:32]}),  # 32 of 42
         ])
         for night, rc, out, s, held in ran[1:5]:
-            if rc != 4 or "WARNING" not in out or s.get("pinned") != "2026-12-01" \
+            if rc != 4 or "WARNING" not in out or s.get("pinned") != ["2026-12-01"] \
                     or held != first:
                 errors += fail(f"(A) after a wipe of 42 subscriptions, {night} (with "
                                f"{(s.get('kv_by_prefix') or {}).get('sub', 0)} sign-ups, new "
@@ -15580,8 +15723,8 @@ def _backup_judges_a_fall_by_key() -> int:
                             lambda w: drop_subs(w, keep=sorted(first)[:18]),
                             lambda w: drop_subs(w)])
         got = [(n, rc, s.get("pinned")) for n, rc, _, s, _ in ran]
-        want = [("2026-12-01", 0, None), ("2026-12-02", 4, "2026-12-01"),
-                ("2026-12-03", 4, "2026-12-01")]
+        want = [("2026-12-01", 0, []), ("2026-12-02", 4, ["2026-12-01"]),
+                ("2026-12-03", 4, ["2026-12-01"])]
         if got != want or ran[2][4] != first \
                 or (w.dest / "2026-12-02").exists() or "KV sub 0 of its 31" not in ran[2][2]:
             errors += fail(f"(B) a wipe in two steps (32, 18, 0) did not keep the night of 32: "
@@ -15607,11 +15750,11 @@ def _backup_judges_a_fall_by_key() -> int:
                             lambda w: drop_subs(w, keep=[k for k in w.kv if "NEWC" in k]),
                             put(first[:4])])                                  # 12-05: 4 of 5
         got = [(n, rc, s.get("pinned"), s.get("fell"), len(held)) for n, rc, _, s, held in ran]
-        want = [("2026-12-01", 0, None, [], 6),
-                ("2026-12-02", 4, "2026-12-01", ["KV sub"], 6),
-                ("2026-12-03", 4, "2026-12-01", [], 6),
-                ("2026-12-04", 4, "2026-12-01", ["KV sub"], 6),
-                ("2026-12-05", 0, None, [], 0)]
+        want = [("2026-12-01", 0, [], [], 6),
+                ("2026-12-02", 4, ["2026-12-01"], ["KV sub"], 6),
+                ("2026-12-03", 4, ["2026-12-01"], [], 6),
+                ("2026-12-04", 4, ["2026-12-01"], ["KV sub"], 6),
+                ("2026-12-05", 0, [], [], 0)]
         if got != want:
             errors += fail(f"(C) five subscriptions are not watched as the rule says: "
                            f"(night, exit, pinned, fell, subscriptions 12-01 holds) {got}, "
