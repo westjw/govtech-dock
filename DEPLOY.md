@@ -262,15 +262,22 @@ keeps `/admin` for you and the admins you list: a handful of seats.
      and ratings together, so 500 would empty them on a busy day. Until
      then leave it unset (60).
 
-**Check it afterwards** (Claude can run the curls):
+**Check it afterwards** (Claude can run the curls). The two `403`s are
+true until §5 (launch); after the flip both are `200`, and a door that
+keeps its sign-in, such as `"https://sledjobs.com/claim?co=axon"`, answers
+`403` with the sign-in card instead:
 - `curl -sI https://sledjobs.com/` → `200`, no `location:` to cloudflareaccess.com
 - `curl -sI "https://sledjobs.com/?tab=jobs"` → `403` (the sign-in card)
-- `curl -sI https://sledjobs.com/data/board.json` → `403`
+  until §5 (launch); `200` after
+- `curl -sI https://sledjobs.com/data/board.json` → `403` until §5
+  (launch); `200` after
 - `curl -s -o /dev/null -w '%{http_code}\n' https://sledjobs.com/signin` →
   `200` (`503` means `SESSION_SECRET` is not seen yet: step 2 or 4)
 - **You, in a private window:** open `https://sledjobs.com/?tab=jobs`, sign
-  in by email, and the jobs board must load. Then the same with Google once
-  step 3 is done, after which `GOOGLE` in `functions/_gate.js` goes to true.
+  in by email, and the jobs board must load (after §5 the board loads
+  signed out: start at `https://sledjobs.com/signin` instead). Then the
+  same with Google once step 3 is done, after which `GOOGLE` in
+  `functions/_gate.js` goes to true.
 - `https://sledjobs.com/admin/` from that private window → Access's own
   sign-in, never the queues.
 
@@ -1101,20 +1108,28 @@ front page and crawl files each way, so the flip needs no test edit.
    error page until midnight UTC. dash.cloudflare.com →
    **Workers & Pages** → **Plans** → **Workers Paid**. Leave **Settings →
    Runtime → Fail closed** as it is.
-3. **Delete the stale deployments**, if they are still listed: Pages →
+3. **More sign-in emails, now that Workers Paid is on: §3a step 8** (Resend
+   Pro, then `SIGNIN_MAILS_PER_DAY` = `500` and a new deployment). Opening
+   the boards brings the strangers who sign in; at the free 60 a day the
+   email sign-in runs out first. Not before step 2: each sign-in email
+   spends three KV writes, and only Workers Paid lifts the free 1,000 a day.
+4. **The bot check, if it is not on yet: §3a step 7** (Turnstile, free),
+   with its private-window sign-in. More emails a day is more for a script
+   to spend; the check keeps them for people.
+5. **Delete the stale deployments**, if they are still listed: Pages →
    `solesource` → **Deployments** → remove `eaffc723` and `5394c974`. They
    were built by a workaround that published the whole repo rather than the
    allowlisted `public/`, and each deployment keeps its own permanent hash URL.
-4. ~~Make the repo public~~: done. The repo is public; nothing to do here.
+6. ~~Make the repo public~~: done. The repo is public; nothing to do here.
    (That is also what switched on public submissions: the `add-company`
    issue template and its workflow need a repo the visitor can see.)
-5. **selftest green on main**: the latest `selftest.yml` run on GitHub →
+7. **selftest green on main**: the latest `selftest.yml` run on GitHub →
    Actions passed, or `python3 scripts/selftest.py` prints "all checks
    passed" (Pages deploys a push without running it).
-6. **Flip the line**: in `functions/_gate.js` set
+8. **Flip the line**: in `functions/_gate.js` set
    `export const BOARDS_OPEN = true;`, commit, push to main, and wait for
    the Pages deploy (a minute or two).
-7. **Verify, from any machine, signed out:**
+9. **Verify, from any machine, signed out:**
    ```
    curl -s -o /dev/null -w "%{http_code}\n" "https://sledjobs.com/?tab=jobs"     # 200 (403 before)
    curl -s -o /dev/null -w "%{http_code}\n" https://sledjobs.com/c/axon           # 200
@@ -1125,6 +1140,12 @@ front page and crawl files each way, so the flip needs no test edit.
    curl -s -o /dev/null -w "%{http_code}\n" https://sledjobs.com/admin/           # 302 to Access
    curl -s https://sledjobs.com/robots.txt | grep -c "^Disallow"                 # 7
    ```
+
+**Any time, before or after the flip** (neither waits on the other):
+- **§5b, visitor counts** (Cloudflare Web Analytics, about 5 minutes).
+- **§2b, the old name's mail lock** (`solesourcejobs.com`'s SPF and DMARC
+  records, and the optional "no mail here" MX). Its pages already go to
+  sledjobs.com in code; the mail records are yours.
 
 **Rollback (about two minutes):** set `BOARDS_OPEN = false`, commit, push.
 One deploy later the boards, the company pages and their data ask for a

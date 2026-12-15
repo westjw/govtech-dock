@@ -19,6 +19,15 @@ const page = await M("signin/index.js");
 const email = await M("signin/email.js");
 const csp = await M("_csp.js");
 const T = await M("_turnstile.js");
+const { BOARDS_OPEN } = await M("_gate.js");
+// THE GATE'S CARD IS ASKED FOR AT A DOOR THAT KEEPS ITS SIGN-IN: the board
+// itself until launch, and once BOARDS_OPEN lets anyone read the board
+// (option C, 2026-12-11) a door it leaves signed-in, as signin_harness does.
+// Asked at the board with the switch on, the gate let it through to the
+// page rewrite, which needs the edge's HTMLRewriter, and the harness died
+// (final review, 2026-12-14). selftest runs this on a copy of functions/
+// with the switch each way (selftest._harness_with) and checks each run.
+const SHUT = BOARDS_OPEN ? "/claim?co=acme" : "/?tab=jobs";
 
 const MANIFEST = readFileSync(process.env.TS_MANIFEST, "utf8");
 const SECRET = "x".repeat(40) + "-harness-secret";
@@ -105,7 +114,8 @@ async function ask(env, form, opts = {}) {
            asked: verifies.length > v0 ? verifies[verifies.length - 1] : null };
 }
 const good = { email: "jane@example.org", to: "/?tab=jobs", [T.FIELD]: "tok-" + "a".repeat(40) };
-const out = { keys: { field: T.FIELD, action: T.ACTION, origin: T.ORIGIN, script: T.SCRIPT, referrer: T.REFERRER } };
+const out = { boards_open: BOARDS_OPEN, door: SHUT,
+              keys: { field: T.FIELD, action: T.ACTION, origin: T.ORIGIN, script: T.SCRIPT, referrer: T.REFERRER } };
 
 /* --- OFF: neither value, or only one of them: exactly as before ---------- */
 out.off = {};
@@ -114,12 +124,12 @@ for (const [name, extra] of [["neither", {}], ["site_key_only", { TURNSTILE_SITE
   const env = envOf(extra);
   answer = { status: 200, body: { success: false, "error-codes": ["invalid-input-response"] } };
   const pg = await viaMw("/signin?to=%2F%3Ftab%3Djobs", env, { handler: page.onRequestGet });
-  const card = await viaMw("/?tab=jobs", env);
+  const card = await viaMw(SHUT, env);
   const sent = await ask(env, { email: "jane@example.org", to: "/?tab=jobs" });
   const bad = await viaMw("/signin/email", env, { method: "POST", form: { email: "nope", to: "/" }, handler: email.onRequestPost });
   out.off[name] = { page: pg, card, sent, bad,
     signin_policy: await csp.policyFor(req("/signin", { origin: null }), env),
-    holding_policy: await csp.policyFor(req("/?tab=jobs", { origin: null }), env, { holding: true }) };
+    holding_policy: await csp.policyFor(req(SHUT, { origin: null }), env, { holding: true }) };
 }
 /* the same page drawn by the builder with no key and with an empty one: the
  * bytes before this change (emailForm with no third argument) */
@@ -137,11 +147,11 @@ for (const [name, extra] of [["neither", {}], ["site_key_only", { TURNSTILE_SITE
   out.on = {
     page_dark: await viaMw("/signin?to=%2F%3Ftab%3Djobs", env, { handler: page.onRequestGet }),
     page_light: await viaMw("/signin?to=%2F%3Ftab%3Djobs", env, { cookies: { "sled-theme": "light" }, handler: page.onRequestGet }),
-    card_dark: await viaMw("/?tab=jobs", env),
-    card_light: await viaMw("/?tab=jobs", env, { cookies: { "sled-theme": "light" } }),
+    card_dark: await viaMw(SHUT, env),
+    card_light: await viaMw(SHUT, env, { cookies: { "sled-theme": "light" } }),
     landing: await viaMw("/", env),
     signin_policy: await csp.policyFor(req("/signin", { origin: null }), env),
-    holding_policy: await csp.policyFor(req("/?tab=jobs", { origin: null }), env, { holding: true }),
+    holding_policy: await csp.policyFor(req(SHUT, { origin: null }), env, { holding: true }),
     others: {},
   };
   // every other kind of page keeps the manifest's policy, the check on or not
@@ -151,7 +161,7 @@ for (const [name, extra] of [["neither", {}], ["site_key_only", { TURNSTILE_SITE
   }
   // the card off the site's own address links to the site: no form, no widget
   {
-    const r = req("/?tab=jobs", { origin: null, host: "www.sledjobs.com" });
+    const r = req(SHUT, { origin: null, host: "www.sledjobs.com" });
     const res = await onRequest({ request: r, env, data: {}, next: async () => new Response("board") });
     out.on.card_www = await see(res);
   }

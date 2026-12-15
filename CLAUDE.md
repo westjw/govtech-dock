@@ -1327,13 +1327,21 @@ subscribe", and anyone may sign in, free (email and one-time code).
   and writes the open `robots.txt` (Disallow `SIGNED_IN_DOORS`) and full
   sitemap. Guards: `check_launch_opens_the_boards_and_nothing_else` (the
   gate harness on a switched copy, three positions) and
-  `check_the_build_follows_the_launch_switch`; the sign-in harness asks its
-  refusal cases at `/claim` once the switch is on. The sign-in check, the
-  policy-and-beacon half of the CSP check and `check_admin_has_one_spelling`
-  run their harness on a switched copy too, `BOARDS_OPEN` false and true
+  `check_the_build_follows_the_launch_switch`; the sign-in and bot-check
+  harnesses ask their refusal cases and the gate's card at `/claim` once the
+  switch is on. The sign-in check, the bot check, the policy-and-beacon half
+  of the CSP check and `check_admin_has_one_spelling` run their harness on a
+  switched copy too, `BOARDS_OPEN` false and true
   (`selftest._harness_with`, `_BOARDS_BOTH_WAYS`; review 2026-12-14: on the
-  real files alone the open side went unchecked until launch day).
-  DEPLOY.md §5 is the owner's order and rollback.
+  real files alone the open side went unchecked until launch day, and the
+  bot check's harness died on it, asking for the card at the open board).
+  The board's own calls to a door that keeps its sign-in read the gate's
+  403 as a sign-in to ask for, back to the page: Add a company's Submit
+  (`sendAdd`, with `?add=1`) and a conference vote (`paintRating`, "Sign in
+  to rate"; `check_a_signed_out_vote_is_asked_to_sign_in`).
+  DEPLOY.md §5 is the owner's order and rollback; it carries §3a steps 8
+  (after Workers Paid) and 7 before the flip, and §5b and §2b as any-time
+  items (`check_the_launch_order_carries_the_sign_in_steps`).
   `csp.py` has a `landing` kind with no script; the landing served at `/` gets
   the holding policy, which allows no script.
 - Guards: `check_the_front_page_is_whole_and_public` (shipped, no script, no
@@ -9223,6 +9231,15 @@ key is added).
   "There, everything you type is public, and a person looks at it." before
   they type anything there; the issue form says the same at its top, and
   that the check never runs on an issue a stranger opens there.
+- **A signed-out Submit is asked to sign in, never sent to GitHub** (final
+  review, 2026-12-14). With the boards open anyone can open the form, but
+  `/api/submit` keeps its sign-in, so the gate answers a bare 403
+  `not_signed_in` (the endpoint never answers 403 itself). `sendAdd` reads
+  any 403, or that word, as "Sign in (free) to send this privately", a link
+  to `/signin?to=` this page with `?add=1`, which opens the form again; the
+  GitHub route stays for not configured, the day full and the request lost.
+  Held in `check_what_people_type_stays_out_of_the_public_repo` (sendAdd
+  run).
 - **Everything a claimant types stays in KV until a person accepts it**
   (owner, 2026-11-25, on a question card: "Private until reviewed"; it had
   crossed at the next nightly refresh, reviewed or not, and claim.html said

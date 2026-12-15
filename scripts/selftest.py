@@ -2629,7 +2629,7 @@ console.log(JSON.stringify(out));"""
     return errors
 
 
-def check_the_bot_check_guards_the_sign_in_email_once_both_values_are_set() -> int:
+def check_the_bot_check_guards_the_sign_in_email_once_both_values_are_set(o: dict | None = None) -> int:
     """Cloudflare Turnstile on the sign-in email (owner, 2026-12-11: "Upgrade
     Resend (~$20/month) and add Cloudflare Turnstile (free) to sign-in").
 
@@ -2656,27 +2656,41 @@ def check_the_bot_check_guards_the_sign_in_email_once_both_values_are_set() -> i
         day's allowance (SIGNIN_MAILS_PER_DAY) still counts after it;
       - a bad address and another site's POST are refused before Siteverify
         is asked at all.
+
+    Driven with BOARDS_OPEN each way, on a copy of functions/ (final review,
+    2026-12-14): the gate's card is asked for at a door that keeps its
+    sign-in in that position (the board until launch, /claim once the boards
+    are open). Asked at the board with the switch on, the gate let the
+    request through to the page rewrite and the harness died, so flipping the
+    launch switch would have turned this check, and the nightly's Self-test
+    step, red.
     """
     import shutil
-    import subprocess
     import csp as _csp
     errors = 0
-    if not shutil.which("node"):
-        print("  note: node is not installed; the sign-in bot check was not driven")
-        return 0
-    kinds = [k for k, _ in _csp.ROUTES] + ["holding"]
-    manifest = {"routes": [[k, rx] for k, rx in _csp.ROUTES],
-                "policies": {k: _csp.policy([], "'self'", _csp.FORMS.get(k, "'none'")) for k in kinds}}
-    with tempfile.TemporaryDirectory() as tmp:
-        mf = pathlib.Path(tmp) / "meta-csp.json"
-        mf.write_text(json.dumps(manifest))
-        r = subprocess.run(["node", str(ROOT / "scripts" / "turnstile_harness.mjs")],
-                           capture_output=True, text=True, timeout=120,
-                           env={**os.environ, "TS_MANIFEST": str(mf)})
-    try:
-        o = json.loads(r.stdout.strip().splitlines()[-1])
-    except (ValueError, IndexError) as exc:
-        return fail(f"turnstile_harness.mjs printed no JSON ({exc}): {r.stderr[-400:]}")
+    if o is None:
+        if not shutil.which("node"):
+            print("  note: node is not installed; the sign-in bot check was not driven")
+            return 0
+        kinds = [k for k, _ in _csp.ROUTES] + ["holding"]
+        manifest = {"routes": [[k, rx] for k, rx in _csp.ROUTES],
+                    "policies": {k: _csp.policy([], "'self'", _csp.FORMS.get(k, "'none'")) for k in kinds}}
+        with tempfile.TemporaryDirectory() as tmp:
+            mf = pathlib.Path(tmp) / "meta-csp.json"
+            mf.write_text(json.dumps(manifest))
+            for open_ in _BOARDS_BOTH_WAYS:
+                label = f"BOARDS_OPEN {str(open_).lower()}"
+                got = _harness_with("turnstile_harness.mjs", {"TS_MANIFEST": str(mf)}, BOARDS_OPEN=open_)
+                if isinstance(got, str):
+                    errors += fail(f"with {label}: {got}")
+                    continue
+                if got.get("boards_open") is not open_:
+                    errors += fail(f"turnstile_harness ran with {label} but read boards_open="
+                                   f"{got.get('boards_open')}; the copy was not switched")
+                    continue
+                print(f"  driving the sign-in bot check with {label} (the card at {got.get('door')})")
+                errors += check_the_bot_check_guards_the_sign_in_email_once_both_values_are_set(got)
+        return errors
     K = o.get("keys") or {}
     ORIGIN, SCRIPT = "https://challenges.cloudflare.com", "https://challenges.cloudflare.com/turnstile/v0/api.js"
     if (K.get("origin"), K.get("script"), K.get("field"), K.get("action")) != (
@@ -4768,6 +4782,59 @@ def check_the_build_follows_the_launch_switch() -> int:
     finally:
         bs.boards_signed_in = signed
         shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_the_launch_order_carries_the_sign_in_steps() -> int:
+    """DEPLOY.md §5, the owner's launch order, carries the sign-in steps he
+    approved, each where it can be done (final review, 2026-12-14).
+
+    §5 listed Workers Paid and the flip but not what Workers Paid unlocks:
+    §3a step 8 (Resend Pro, SIGNIN_MAILS_PER_DAY 500), which must come after
+    it (three KV writes an email), and §3a step 7 (the bot check), both owner
+    picks of 2026-12-11 and both before the flip, which is what brings the
+    strangers who sign in. §5b (visitor counts) and §2b (the old name's mail
+    lock) wait on nothing and are said to. And §3a's own afterwards check
+    expected 403 at the board and board.json with no word that the flip
+    makes both 200, so a run of it after launch read as a fault.
+    """
+    errors = 0
+    doc = (ROOT / "DEPLOY.md").read_text()
+    sec = re.search(r"(?ms)^## 5\. Going public.*?(?=^## )", doc)
+    if not sec:
+        return fail("DEPLOY.md has no '## 5. Going public' section")
+    five = sec.group(0)
+    order = five[five.find("**In this order:**"):]
+    steps = {int(n): " ".join(t.split()) for n, t in
+             re.findall(r"(?ms)^(\d+)\. (.*?)(?=^\d+\. |^\*\*|^```|\Z)", order)}
+
+    def at(what):
+        return next((n for n, t in sorted(steps.items()) if what in t), None)
+    paid, mails, bot, flip = (at("Workers Paid"), at("§3a step 8"), at("§3a step 7"),
+                              at("**Flip the line**"))
+    if None in (paid, mails, bot, flip):
+        errors += fail(f"DEPLOY.md §5's order lacks Workers Paid, §3a step 8, §3a step 7 or the flip: "
+                       f"{paid}, {mails}, {bot}, {flip}")
+    elif not (paid < mails < flip and bot < flip):
+        errors += fail(f"DEPLOY.md §5 puts §3a step 8 (step {mails}) before Workers Paid (step {paid}) "
+                       f"or after the flip (step {flip}), or the bot check (step {bot}) after the flip")
+    if mails and ("Resend" not in steps.get(mails, "") or "500" not in steps.get(mails, "")):
+        errors += fail("DEPLOY.md §5's §3a step 8 does not say Resend Pro and 500 a day")
+    if sorted(steps) != list(range(1, len(steps) + 1)):
+        errors += fail(f"DEPLOY.md §5's steps are not numbered 1 to {len(steps)}: {sorted(steps)}")
+    anytime = re.search(r"(?ms)^\*\*Any time, before or after the flip\*\*.*?(?=^\*\*Rollback)", five)
+    if not anytime or "§5b" not in anytime.group(0) or "§2b" not in anytime.group(0):
+        errors += fail("DEPLOY.md §5 no longer lists §5b (visitor counts) and §2b (the old name's mail "
+                       "lock) as things to do any time")
+    a3 = re.search(r"(?ms)^## 3a\..*?(?=^## )", doc)
+    after = a3.group(0)[a3.group(0).find("**Check it afterwards**"):] if a3 else ""
+    flat = " ".join(after.split())
+    for curl in ('`curl -sI "https://sledjobs.com/?tab=jobs"` → `403` (the sign-in card) until §5 (launch); '
+                 '`200` after',
+                 "`curl -sI https://sledjobs.com/data/board.json` → `403` until §5 (launch); `200` after"):
+        if curl not in flat:
+            errors += fail(f"DEPLOY.md §3a's afterwards check no longer says a 403 there holds only until "
+                           f"launch: {curl[:60]!r}")
     return errors
 
 
@@ -7219,6 +7286,7 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
             " setAttribute(k, v) { this.attrs[k] = String(v); },"
             " removeAttribute(k) { delete this.attrs[k]; }});\n"
             "const document = {getElementById: mk};\n"
+            "globalThis.location = {href: 'https://board.example/?tab=companies&co=acme'};\n"
             "const esc = (s) => String(s == null ? '' : s); const safeUrl = (u) => u;\n"
             + site[i:j + 2] + "\n"
             "(async () => { const out = {};\n"
@@ -7232,7 +7300,10 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
             " ['full', async () => ({json: async () => ({error: 'too_many', message:"
             " 'The form has taken all the submissions it can today.',"
             " fallback: 'https://github.test/new'})})],"
-            " ['offline', async () => { throw new Error('offline'); }]]) {\n"
+            " ['offline', async () => { throw new Error('offline'); }],"
+            " ['signed_out', async () => ({status: 403, json: async () => ({error: 'not_signed_in'})})],"
+            " ['signed_out_page', async () => ({status: 403, json: async () => {"
+            " throw new SyntaxError('not JSON'); }})]]) {\n"
             "    for (const e of Object.keys(els)) delete els[e];\n"
             "    globalThis.fetch = answer; await sendAdd(); out[k] = els['add-msg'].innerHTML; }\n"
             "  console.log(JSON.stringify(out)); })();")
@@ -7253,6 +7324,22 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
             if public not in said.get(k, "") or "Submit it on GitHub instead" not in said.get(k, ""):
                 errors += fail(f"the form sends a visitor to GitHub ({k}) without saying "
                                f"everything typed there is public: {said.get(k, '')[:200]!r}")
+        # ...but a visitor who is not signed in is asked to sign in, never sent
+        # to the public issue (final review, 2026-12-14): with the boards open
+        # anyone can open the form, and the gate answers /api/submit with a
+        # bare 403 not_signed_in, which the dialog printed as the word and
+        # followed with the GitHub route, where the private note is public.
+        # The way back is this page with ?add=1, which opens the form again.
+        back = 'href="/signin?to=%2F%3Ftab%3Dcompanies%26co%3Dacme%26add%3D1"'
+        for k in ("signed_out", "signed_out_page"):
+            v = said.get(k, "")
+            if ("Sign in (free) to send this privately" not in v or back not in v
+                    or "github" in v.lower() or "not_signed_in" in v):
+                errors += fail(f"a signed-out Submit ({k}) is not asked to sign in and come back to the "
+                               f"form, or is offered the public GitHub issue: {v[:300]!r}")
+        if 'PENDING_URL.get("add")==="1"' not in site or "openAdd({preventDefault(){}})" not in site:
+            errors += fail("index.html no longer opens the add-a-company form on ?add=1, so the "
+                           "sign-in a signed-out Submit asks for does not come back to it")
 
     # 7. THE CLAIM PAGE SAYS WHAT GOES PUBLIC BEFORE IT IS SENT (privacy 7;
     # owner, 2026-11-25): what is written for the page stays private until it
@@ -48350,6 +48437,78 @@ def check_rating_scale() -> int:
                        f"anonymous rating publishes as an average - a badge, "
                        f"not a measurement, and the shape astroturf takes "
                        f"first.")
+    return errors
+
+
+def check_a_signed_out_vote_is_asked_to_sign_in() -> int:
+    """A conference vote from a reader who is not signed in asks for the
+    sign-in, and only that one (final review, 2026-12-14).
+
+    Once the boards are open (BOARDS_OPEN, option C) a signed-out reader sees
+    the Yes / No buttons, but /api/rate keeps its sign-in: the gate answers
+    403 not_signed_in (rate.js never answers 403 itself), and the row said
+    "That did not save. Try again later.", which no later try mends. Run here
+    as written (paintRating, its page stubbed): a 403, with the gate's JSON
+    or a body that is not JSON, reads "Sign in to rate", a link to
+    /signin?to= this page, with the buttons back; any other refusal still
+    says it did not save, and a request that never arrived still says so.
+    """
+    errors = 0
+    if not shutil.which("node"):
+        print("  note: node is not installed; the signed-out vote was not run")
+        return 0
+    site = (ROOT / "index.html").read_text()
+    i = site.find("function paintRating(box,d){")
+    j = site.find("\n}\n", i)
+    if i < 0 or j < 0:
+        return fail("index.html: paintRating is gone, so a vote's answer cannot be run")
+    script = (
+        "const mkEl = () => ({innerHTML: '', textContent: '', className: ''});\n"
+        "const buttons = [{dataset: {v: '1'}, disabled: false}, {dataset: {v: '0'}, disabled: false}];\n"
+        "const els = {'[data-score]': mkEl(), '[data-votes]': mkEl(),\n"
+        "  '[data-stars]': Object.assign(mkEl(), {querySelectorAll: () => buttons})};\n"
+        "const box = {dataset: {rate: 'Acme Expo 2027'}, querySelector: (q) => els[q]};\n"
+        "globalThis.location = {pathname: '/', search: '?tab=conferences'};\n"
+        "const CF_VOTES = [['1', 'Yes'], ['0', 'No']];\n"
+        "const myRatings = () => ({}); const cfStarsHTML = () => '';\n"
+        "const rememberRating = () => {}; const rememberFresh = () => {};\n"
+        "const esc = (s) => String(s == null ? '' : s); const safeUrl = (u) => u;\n"
+        + site[i:j + 2] + "\n"
+        "(async () => { const out = {};\n"
+        "  const answers = {\n"
+        "    signed_out: async () => ({status: 403, json: async () => ({error: 'not_signed_in'})}),\n"
+        "    signed_out_page: async () => ({status: 403, json: async () => { throw new SyntaxError('x'); }}),\n"
+        "    refused: async () => ({status: 400, json: async () => ({error: 'bad_tag'})}),\n"
+        "    offline: async () => { throw new TypeError('network'); },\n"
+        "  };\n"
+        "  for (const [k, answer] of Object.entries(answers)) {\n"
+        "    for (const e of Object.values(els)) { e.innerHTML = ''; e.textContent = ''; }\n"
+        "    for (const b of buttons) { b.disabled = false; b.onclick = null; }\n"
+        "    paintRating(box, null);\n"
+        "    globalThis.fetch = answer;\n"
+        "    await buttons[0].onclick({stopPropagation() {}});\n"
+        "    const v = els['[data-votes]'];\n"
+        "    out[k] = {html: v.innerHTML, text: v.textContent, enabled: buttons.every((b) => !b.disabled)};\n"
+        "  }\n"
+        "  console.log(JSON.stringify(out)); })();")
+    r = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
+    try:
+        said = json.loads(r.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return fail(f"paintRating could not be run on a vote: {r.stderr.strip()[:300]!r}")
+    link = '<a href="/signin?to=%2F%3Ftab%3Dconferences">Sign in to rate</a>'
+    for k in ("signed_out", "signed_out_page"):
+        c = said.get(k) or {}
+        if link not in c.get("html", "") or "Try again" in c.get("html", "") + c.get("text", "") \
+                or not c.get("enabled"):
+            errors += fail(f"a signed-out vote ({k}) is not asked to sign in and come back to this page, "
+                           f"with the buttons back: {c}")
+    c = said.get("refused") or {}
+    if "That did not save. Try again later." not in c.get("text", "") or "Sign in" in c.get("html", ""):
+        errors += fail(f"a vote the endpoint refused no longer says it did not save, or asks for a sign-in: {c}")
+    c = said.get("offline") or {}
+    if "No connection" not in c.get("text", "") or "Sign in" in c.get("html", ""):
+        errors += fail(f"a vote that never arrived no longer says so, or asks for a sign-in: {c}")
     return errors
 
 
@@ -98928,6 +99087,7 @@ def main() -> int:
     errors += check_a_refusal_is_not_a_search()
     errors += check_beak_is_never_text()
     errors += check_rating_scale()
+    errors += check_a_signed_out_vote_is_asked_to_sign_in()
     errors += check_every_company_says_what_it_sells()
     errors += check_brand()
     errors += check_admin_game()
@@ -99113,6 +99273,7 @@ def main() -> int:
     errors += check_the_site_is_signed_in_only_until_launch()
     errors += check_launch_opens_the_boards_and_nothing_else()
     errors += check_the_build_follows_the_launch_switch()
+    errors += check_the_launch_order_carries_the_sign_in_steps()
     errors += check_a_phone_ruling_stays_ruled()
     errors += check_a_phone_session_cannot_kill_the_nightly_run()
     errors += check_the_desk_admin_says_what_it_did()
