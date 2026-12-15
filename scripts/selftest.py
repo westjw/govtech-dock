@@ -65021,7 +65021,9 @@ def check_rename_group_never_gives_out_a_dropped_key() -> int:
                 if rc != want or want and not any("refused:" in x and repr(old_key) in x
                                                   and "dropped on 2026-12-15" in x for x in said):
                     errors += fail(f"rename_group.run, {old_key} in the checkout's DROPPED_KEYS {label}, returns "
-                                   f"{rc}, not {want}: {[x for x in said if 'refused' in x] or said[:2]}")
+                                   f"{rc}, not {want}" + (", or its refusal does not name the key and the day it "
+                                                          "was dropped" if want else "")
+                                   + f": {[x for x in said if 'refused' in x] or said[:2]}")
         finally:
             shutil.rmtree(root, ignore_errors=True)
     return errors
