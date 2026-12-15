@@ -33169,9 +33169,9 @@ def check_the_board_and_the_desk_file_a_role_by_the_same_buyer_read() -> int:
                        f"applies: {want_campus}, {want_schools}")
     br = sorts["Fixture Schools"].get("buyer_reads") or {}
     want_dis = [{"company": "Multi", "title": "Sales Engineer", "opening_id": _BR_SE, "on": "2026-12-16",
-                 "model": [], "matcher": ["Fixture Schools"], "quotes": {}},
+                 "model": [], "matcher": ["Fixture Schools"], "quotes": {}, "postings": 1},
                 {"company": "Two", "title": "Account Executive", "opening_id": _BR_TWO_AE, "on": "2026-12-16",
-                 "model": [], "matcher": ["Fixture Works"], "quotes": {}}]
+                 "model": [], "matcher": ["Fixture Works"], "quotes": {}, "postings": 1}]
     if (br.get("read"), br.get("fallback")) != (3, 4) or br.get("disagree") != want_dis:
         errors += fail(f"the desk's buyer reads say {br}: 3 openings a read files, 4 on the matcher (a read of an "
                        f"older ad, a try, a hand capture, a Workday role), and the two whose read files them "
@@ -33293,6 +33293,113 @@ def check_the_crawl_keeps_the_digest_of_the_ad_a_buyer_read_reads() -> int:
         errors += fail("the public board carries ad_sha (build_site.DROP_POSTING)")
     if not any(placements.AD_SHA in p for p in redrawn["postings"]):
         errors += fail("the redraw dropped the crawl's ad_sha from data/board.json")
+    return errors
+
+
+def check_a_buyer_read_covers_every_location_of_an_opening() -> int:
+    """ONE READ COVERS AN OPENING ADVERTISED IN SEVERAL PLACES (blind review, 2026-12-15).
+
+    The role review's buyer read gets one ad an opening (scope_review.ads_for: the first
+    feed row with that title and an ad), but the crawl digested each row's own ad, so a
+    read applied to one row of a multi-location opening and the rest stayed on the
+    matcher, never queued again (26 such openings, 85 rows, on the board that day). Now,
+    on an OFFLINE crawl: an Account Executive advertised in Austin and in Denver, whose
+    Denver ad names a school buyer the read does not, carries the digest of the Austin ad
+    (the one fetch_ads gives) on BOTH rows, and a Sales Engineer whose first row has no ad
+    carries its Denver ad's on both; a read of that ad files both rows on the redraw; and
+    the desk's buyer_read_check judges every row of an opening, so a board drawn before
+    (Austin's digest on one row, Denver's own on the other) counts the opening as on the
+    matcher, not read."""
+    import admin
+    import build_board as bb
+    import placements
+    import quick_rebuild as qr
+    import review_roles as rr
+    errors = 0
+    schema = _placement_schema()
+    real_cos = json.loads((DATA / "companies.json").read_text())
+    tmpl = next(c for c in real_cos if (c.get("ats") or {}).get("type") == "greenhouse")
+    base = {k: tmpl[k] for k in ("govtech", "vendor_type", "source") if k in tmpl}
+    co = dict(base, id="selftest-shaloc", name="Selftest Sha Loc", website="https://sl.example.invalid",
+              sector="Fixture Safety", category="Patrol", also=[{"sector": "Fixture Schools", "category": "Buses"}],
+              ats={"type": "greenhouse", "ref": "selftestshaloc"}, hiring={"status": "Unknown", "roles": [], "checked": None})
+    austin = "Our platform serves patrol agencies across Texas."
+    denver = "Our reports are used by patrol agencies and every school district in Colorado."
+    se_denver = "You will demo our tools to patrol agencies in Colorado."
+    feed = [{"title": "Account Executive", "location": "Austin, TX", "url": "https://boards.example.invalid/sl/1",
+             "jd": austin},
+            {"title": "Account Executive", "location": "Denver, CO", "url": "https://boards.example.invalid/sl/2",
+             "jd": denver},
+            {"title": "Sales Engineer", "location": "Austin, TX", "url": "https://boards.example.invalid/sl/3", "jd": ""},
+            {"title": "Sales Engineer", "location": "Denver, CO", "url": "https://boards.example.invalid/sl/4",
+             "jd": se_denver}]
+    files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
+    files.update({"companies.json": [co], "board.json": {"organizations": [], "postings": []},
+                  "manual.json": {"postings": [], "checks": {}}, "scope_reviews.json": {},
+                  "schema.json": schema, "scope_decisions.json": {}, "held_roles.json": {"roles": []},
+                  "scope_profiles.json": {"selftest-shaloc": {"buyers": "government-first"}}})
+    ae, se = "selftest-shaloc::Account Executive", "selftest-shaloc::Sales Engineer"
+    with _board_sandbox(files) as tmp:
+        (tmp / "history").mkdir()
+        out = io.StringIO()
+        with qr.no_network():
+            bb.ats.fetch = lambda a: [dict(j) for j in feed] if a.get("ref") == "selftestshaloc" else []
+            sys.argv = ["build_board.py", "--no-render", "--workers", "2"]
+            with _crawl_day("2026-12-15"), contextlib.redirect_stdout(out):
+                bb.main()
+            crawled = json.loads((tmp / "board.json").read_text())
+            rows = [p for p in crawled["postings"] if p["company_id"] == "selftest-shaloc"]
+            got = rr.fetch_ads({ae: [r for r in rows if r["opening_id"] == ae],
+                                se: [r for r in rows if r["opening_id"] == se]}, {co["id"]: co})
+        shas = sorted((p["opening_id"], p["location"], p.get(placements.AD_SHA)) for p in rows)
+        want = sorted([(ae, "Austin, TX", rr.buyer_ad_sha(austin)), (ae, "Denver, CO", rr.buyer_ad_sha(austin)),
+                       (se, "Austin, TX", rr.buyer_ad_sha(se_denver)), (se, "Denver, CO", rr.buyer_ad_sha(se_denver))])
+        if shas != want or {k: rr.buyer_ad_sha(v) for k, v in got.items()} != {ae: rr.buyer_ad_sha(austin),
+                                                                                se: rr.buyer_ad_sha(se_denver)}:
+            errors += fail(f"the crawl kept {shas} and the buyer read would read "
+                           f"{ {k: rr.buyer_ad_sha(v) for k, v in got.items()} }: every row of an opening carries "
+                           f"the digest of the one ad its read is made from (the first feed row with an ad): {want}")
+        denver_row = next((p for p in rows if p["opening_id"] == ae and p["location"] == "Denver, CO"), {})
+        if "Fixture Schools" not in (denver_row.get(placements.AD_NAMES) or []):
+            errors += fail(f"the fixture's Denver ad is not read by the matcher as naming a school buyer "
+                           f"({denver_row.get(placements.AD_NAMES)}): the check proves nothing")
+        groups = rr.buyer_groups(schema)
+        (tmp / "buyer_reads.json").write_text(json.dumps({
+            ae: {"ad_sha": rr.buyer_ad_sha(austin), "asked": groups, "named": [], "on": "2026-12-16",
+                 "model": rr.MODEL}}))
+        rc, text = _redraw_quietly(["--write"])
+        redrawn = [p for p in json.loads((tmp / "board.json").read_text())["postings"] if p["opening_id"] == ae]
+        filed = sorted((p["location"], sorted(a["sector"] for a in p.get("also") or [])) for p in redrawn)
+    if rc != 0 or filed != [("Austin, TX", []), ("Denver, CO", [])]:
+        errors += fail(f"with a read of the opening's ad the redraw (rc {rc}) files its rows {filed}: the read covers "
+                       f"Austin AND Denver, so neither is filed under Fixture Schools\n{text[-300:]}")
+    # THE DESK JUDGES EVERY ROW: a board drawn before, each row with its own ad's digest
+    before = [dict(p) for p in rows if p["opening_id"] == ae]
+    for p in before:
+        p[placements.AD_SHA] = rr.buyer_ad_sha(austin if p["location"] == "Austin, TX" else denver)
+    reads = {ae: {"ad_sha": rr.buyer_ad_sha(austin), "asked": groups, "named": [], "on": "2026-12-16",
+                  "model": rr.MODEL}}
+    check = admin.buyer_read_check([co], {"postings": before}, reads, schema, placements.buyer_patterns(schema))
+    if (check["read"], check["fallback"]) != (0, 1):
+        errors += fail(f"the desk's buyer reads count {check}: a read that applies to one row of an opening and not "
+                       f"another leaves the opening on the matcher (0 read, 1 fallback)")
+    same = [dict(p, **{placements.AD_SHA: rr.buyer_ad_sha(austin)}) for p in before]
+    check = admin.buyer_read_check([co], {"postings": same}, reads, schema, placements.buyer_patterns(schema))
+    if (check["read"], check["fallback"]) != (1, 0) or [d["opening_id"] for d in check["disagree"]] != [ae] \
+            or check["disagree"][0]["matcher"] != ["Fixture Schools"] or check["disagree"][0]["postings"] != 2:
+        errors += fail(f"the desk's buyer reads say {check}: one opening read on both rows, and listed as a "
+                       f"disagreement, for the matcher files its Denver row under Fixture Schools")
+    # ... and the extra group's card shows the matcher's word where it files any row: a read
+    # (here naming the school buyer) covering Austin alone is not shown as covering Denver
+    named = {ae: dict(reads[ae], named=[{"group": "Fixture Schools", "quote": "patrol agencies across Texas"}])}
+    filed_both = [dict(p, also=[dict(a) for a in co["also"]]) for p in before]   # as a redraw files them
+    for rows_in in (filed_both, filed_both[::-1]):   # whichever row the board holds first
+        with _sandbox_admin({"companies.json": [co], "board.json": {"postings": rows_in}, "schema.json": schema,
+                             "buyer_reads.json": named}):
+            card = next((r for r in admin.sort_companies("Fixture Schools")["companies"] if r["id"] == co["id"]), {})
+        if [(x["opening_id"], x["by"]) for x in card.get("roles") or []] != [(ae, "matcher")]:
+            errors += fail(f"the Fixture Schools card lists {card.get('roles')} (rows {[p['location'] for p in rows_in]}): "
+                           f"one line for the opening, the matcher's word, for the matcher files its Denver row there")
     return errors
 
 
@@ -111621,6 +111728,7 @@ def main() -> int:
     errors += check_the_buyer_reads_with_no_key_change_nothing_and_the_matcher_files_as_today()
     errors += check_the_board_and_the_desk_file_a_role_by_the_same_buyer_read()
     errors += check_the_crawl_keeps_the_digest_of_the_ad_a_buyer_read_reads()
+    errors += check_a_buyer_read_covers_every_location_of_an_opening()
     errors += check_with_no_buyer_reads_the_real_board_files_every_role_as_the_matcher_did()
     errors += check_the_buyer_read_trial_asks_the_phases_question_and_prints_the_disagreements()
     errors += check_a_buyer_quote_is_tested_in_the_ads_own_capitals_and_holds_no_phone()

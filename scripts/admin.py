@@ -6323,8 +6323,14 @@ def sort_companies(sector: str) -> dict:
             if a["sector"] == sector:
                 filed[(p["company_id"], a["category"])] += 1
                 if sector != p.get("sector"):
-                    why_filed[(p["company_id"], a["category"])].setdefault(
-                        p.get("opening_id") or p.get("id"), _filed_why(p, f, sector))
+                    # ONE LINE AN OPENING: the matcher's word where it files any of
+                    # the opening's rows, so a read that covers one location of it
+                    # is never shown as covering them all
+                    seen = why_filed[(p["company_id"], a["category"])]
+                    oid = p.get("opening_id") or p.get("id")
+                    why = _filed_why(p, f, sector)
+                    if oid not in seen or (why["by"] == "matcher" and seen[oid]["by"] == "read"):
+                        seen[oid] = why
 
     def row(c, category, extra):
         return {"id": c["id"], "name": c["name"], "category": category,
@@ -6380,37 +6386,40 @@ def buyer_read_check(companies: list, board: dict, reads: dict, schema: dict, pa
     """THE MODEL AGAINST THE MATCHER, for a person to spot-check (owner, 2026-12-15:
     the desk "lists every role where the model and the matcher disagree"). Over every
     opening on the board at a company with an extra in another group
-    (placements.cross_groups, from companies.json): `read` openings a buyer read applies
-    to, `fallback` openings the matcher files (no read yet, an ad changed since, a
-    Workday role, a hand capture, a group the read was not asked about), and
-    `disagree`, each opening with a read whose extras the model files differently from
-    the matcher: {company, title, opening_id, on, model: [groups], matcher: [groups],
-    quotes: {group: quote}}. The matcher is computed anyway, so this is a free,
-    ongoing measure of both."""
+    (placements.cross_groups, from companies.json), EVERY ROW OF IT (an opening advertised
+    in several places is one role; blind review, 2026-12-15): `read` openings a buyer
+    read applies to on every row, `fallback` openings the matcher files on one row at
+    least (no read yet, an ad changed since, a Workday role, a hand capture, a group the
+    read was not asked about), and `disagree`, each opening with a read whose extras the
+    model files differently from the matcher on any of its rows: {company, title,
+    opening_id, on, model: [groups], matcher: [groups the matcher files on any row],
+    quotes: {group: quote}, postings: rows}. The matcher is computed anyway, so this is
+    a free, ongoing measure of both."""
     renamed = group_names.renamed_of(schema)
     cos = {c["id"]: c for c in companies if placements.cross_groups(c)}
-    seen: set = set()
+    by: dict = collections.defaultdict(list)
+    for p in board.get("postings", []):
+        if p.get("company_id") in cos:
+            by[p.get("opening_id") or p.get("id")].append(p)
     n_read = n_fall = 0
     disagree = []
-    for p in board.get("postings", []):
-        c = cos.get(p.get("company_id"))
-        oid = p.get("opening_id") or p.get("id")
-        if not c or oid in seen:
-            continue
-        seen.add(oid)
+    for oid, rows in by.items():
+        c = cos[rows[0]["company_id"]]
         extras = set(placements.cross_groups(c))
-        f = placements.ad_filing(p, reads, pats, renamed)
-        r = f["read"]
-        if not r or not extras <= r["asked"]:
+        fs = [placements.ad_filing(p, reads, pats, renamed) for p in rows]
+        if any(not f["read"] or not extras <= f["read"]["asked"] for f in fs):
             n_fall += 1
             continue
         n_read += 1
-        model = sorted(extras & f["named"])
-        matcher = sorted(extras & (f["title"] | f["matcher"]))
-        if model != matcher:
-            disagree.append({"company": c.get("name") or c["id"], "title": p.get("title") or "",
-                             "opening_id": oid, "on": r["on"], "model": model, "matcher": matcher,
-                             "quotes": {g: q for g, q in sorted(r["named"].items()) if g in extras}})
+        r = fs[0]["read"]
+        model = sorted(extras & fs[0]["named"])
+        matchers = [extras & (f["title"] | f["matcher"]) for f in fs]
+        if any(sorted(m) != model for m in matchers):
+            disagree.append({"company": c.get("name") or c["id"], "title": rows[0].get("title") or "",
+                             "opening_id": oid, "on": r["on"], "model": model,
+                             "matcher": sorted(set().union(*matchers)),
+                             "quotes": {g: q for g, q in sorted(r["named"].items()) if g in extras},
+                             "postings": len(rows)})
     disagree.sort(key=lambda d: (d["company"].lower(), d["title"].lower(), d["opening_id"]))
     return {"read": n_read, "fallback": n_fall, "disagree": disagree}
 
