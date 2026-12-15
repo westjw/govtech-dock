@@ -33501,6 +33501,195 @@ def check_a_buyer_quote_is_tested_in_the_ads_own_capitals_and_holds_no_phone() -
     return errors
 
 
+def check_a_detail_only_ad_is_read_again_when_it_changes() -> int:
+    """A READ OF AN AD THE CRAWL NEVER HAS IS NOT KEPT FOR GOOD (blind review, 2026-12-15).
+
+    A detail-only board (icims, bamboohr, rippling, jazzhr, smartrecruiters ...) gives the
+    nightly crawl a title and no ad, so its rows carry no ad_sha and nothing says when the
+    ad changed: buyer_due decided before any fetch, and an opening read once was never due
+    again, its old read filing it after its ad stopped naming that buyer. Now such an
+    opening is due when its record was last read or checked BUYER_RECHECK_DAYS ago, and when
+    tonight's reads already fetched its ad. Through the phase, switched on, in the sandbox:
+    a changed ad read 20 days ago is fetched and read again and files by the new read; an
+    unchanged one is fetched and costs no model call, stamped `checked` (so the next night
+    fetches nothing, and a `checked` day alone lands nothing); one read 3 days ago is not
+    fetched; and an ad the sellers' reads fetched tonight is read again without a fetch."""
+    import review_roles as rr
+    errors = 0
+    today = dt.date.today()
+    old, recent = (today - dt.timedelta(days=20)).isoformat(), (today - dt.timedelta(days=3)).isoformat()
+    groups = rr.buyer_groups(_placement_schema())
+    was_ae = "Our platform serves higher education campuses and patrol agencies across Texas, and more."
+    new_ae = _BR_ADS[_BR_AE]
+
+    def rec(ad, on, named=()):
+        return {"ad_sha": rr.buyer_ad_sha(ad), "asked": groups, "on": on, "model": rr.MODEL,
+                "named": [{"group": g, "quote": q} for g, q in named]}
+    reads = {_BR_AE: rec(was_ae, old, [("Fixture Schools", "serves higher education campuses")]),
+             _BR_SE: rec(_BR_ADS[_BR_SE], old),
+             _BR_CSM: rec("an older ad of the CSM", recent, [("Fixture Schools", "an older ad")]),
+             _BR_DA: rec(_BR_ADS[_BR_DA], recent),
+             _BR_TWO_AE: rec(_BR_ADS[_BR_TWO_AE], recent)}
+    files = _br_files(reads=reads)
+    for p in files["board.json"]["postings"]:
+        p.pop("ad_sha", None)                     # a detail-only board: the crawl had no ad
+    with _buyer_phase_on(), _rr_world(files, _br_answer(extra={_BR_AE: []}), ads=_BR_ADS) as w:
+        rep = rr.run(budget=rr.Budget(max_usd=5), dry_run=False, by="agent:role-review-ci-selftest")
+        asked = [k for kind, user in w.asks if kind == rr.KIND_BUYER for k in _rr_openings(user)]
+        fetched = sorted(k for x in w.fetched if x[0] == "ads" for k in x[1])
+        got = json.loads((w.tmp / "buyer_reads.json").read_text())
+        filed = _br_filed(w.tmp)
+    if asked != [_BR_AE] or fetched != sorted([_BR_AE, _BR_SE]) or not rep["landed"]:
+        errors += fail(f"with no crawl digest the review fetched {fetched} and asked about {asked}: the two read "
+                       f"{rr.BUYER_RECHECK_DAYS}+ days ago are fetched, and only the one whose ad changed is read")
+    if got[_BR_AE].get("ad_sha") != rr.buyer_ad_sha(new_ae) or got[_BR_AE].get("on") != today.isoformat() \
+            or filed.get(_BR_AE) != ["Fixture Safety"]:
+        errors += fail(f"the changed detail-only ad's read is {got[_BR_AE]} and it is filed {filed.get(_BR_AE)}: "
+                       f"read again, and filed by its new read (no longer Fixture Schools)")
+    if got[_BR_SE] != dict(reads[_BR_SE], checked=today.isoformat()) or got[_BR_CSM] != reads[_BR_CSM]:
+        errors += fail(f"an unchanged detail-only ad keeps {got[_BR_SE]}, a fresh read {got[_BR_CSM]}: its read with "
+                       f"the day it was checked; a read of {rr.BUYER_RECHECK_DAYS - 11} days is not fetched")
+    files2 = dict(files, **{"buyer_reads.json": got})
+    with _buyer_phase_on(), _rr_world(files2, _br_answer(), ads=_BR_ADS) as w:
+        rr.run(budget=rr.Budget(max_usd=5), dry_run=False, by="agent:role-review-ci-selftest")
+        again = [x for x in w.fetched if x[0] == "ads"] + [k for k, _ in w.asks]
+    if again:
+        errors += fail(f"the next night fetched or asked {again}: an ad checked today is due again in "
+                       f"{rr.BUYER_RECHECK_DAYS} days")
+    # A `checked` day alone is written and lands nothing (it files no role otherwise)
+    only = dict(reads, **{_BR_AE: rec(new_ae, old)})
+    files3 = _br_files(reads=only)
+    for p in files3["board.json"]["postings"]:
+        p.pop("ad_sha", None)
+    with _buyer_phase_on(), _rr_world(files3, _br_answer(), ads=_BR_ADS) as w:
+        rep3 = rr.run(budget=rr.Budget(max_usd=5), dry_run=False, by="agent:role-review-ci-selftest")
+        asks3 = [k for k, _ in w.asks]
+        got3 = json.loads((w.tmp / "buyer_reads.json").read_text())
+    if asks3 or rep3["landed"] or got3[_BR_AE].get("checked") != today.isoformat():
+        errors += fail(f"two unchanged detail-only ads asked {asks3}, landed {rep3['landed']}: no model call, the "
+                       f"day they were checked written, and no redraw for it")
+    # TONIGHT'S AD: fetched by the sellers' reads, the opening is due whatever its read's age
+    if not rr.buyer_due(reads[_BR_CSM], ["Fixture Schools"], set(), {}, night_ad=True, today=today.isoformat()) \
+            or rr.buyer_due(reads[_BR_CSM], ["Fixture Schools"], set(), {}, today=today.isoformat()) \
+            or rr.buyer_due(reads[_BR_CSM], ["Fixture Schools"], {reads[_BR_CSM]["ad_sha"]}, {}, night_ad=True,
+                            today=today.isoformat()):
+        errors += fail("buyer_due: an opening with no crawl digest is due when tonight's reads fetched its ad, "
+                       "not otherwise within its days; one the crawl digests goes by the digest alone")
+    with _buyer_phase_on(), _rr_world(files, _br_answer(extra={_BR_CSM: []}), ads=_BR_ADS) as w:
+        cos = {c["id"]: c for c in files["companies.json"]}
+        rr.NIGHT_ADS.clear()
+        rr.NIGHT_FETCHED.clear()
+        rr.NIGHT_ADS[_BR_CSM] = _BR_ADS[_BR_CSM]
+        rr.NIGHT_FETCHED.add(_BR_CSM)
+        report = {"log": [], "landed": False}
+        try:
+            rr.buyer_phase(cos, rr.Budget(max_usd=5), report, False)
+        finally:
+            rr.NIGHT_ADS.clear()
+            rr.NIGHT_FETCHED.clear()
+        asked4 = [k for kind, user in w.asks if kind == rr.KIND_BUYER for k in _rr_openings(user)]
+        fetched4 = sorted(k for x in w.fetched if x[0] == "ads" for k in x[1])
+        csm = json.loads((w.tmp / "buyer_reads.json").read_text())[_BR_CSM]
+    if _BR_CSM not in asked4 or _BR_CSM in fetched4 or csm.get("ad_sha") != rr.buyer_ad_sha(_BR_ADS[_BR_CSM]):
+        errors += fail(f"an ad the sellers' reads fetched tonight was asked {asked4} (fetched again {fetched4}): read "
+                       f"again from tonight's ad, with no second fetch")
+    return errors
+
+
+def check_a_buyer_answer_cut_off_is_asked_again_in_halves_without_a_try() -> int:
+    """ROOM FOR THE ANSWER, AND A CUT-OFF ONE ASKED AGAIN (blind review, 2026-12-15).
+
+    A buyer read names every group whose buyer an ad names, a quote each: at 200 tokens an
+    opening and twelve a call, Tyler's, OpenGov's and Granicus's answers overflowed
+    max_tokens, and read_buyers kept a try for the whole chunk, so they ended on the
+    matcher after paying twice. Now: BUYER_CHUNK (6) openings a call, 300 + 450 tokens an
+    opening (never past llm.MAX_OUTPUT), quotes asked at 25 words or fewer; and an answer
+    cut off at max_tokens (llm.LAST_STOP) is asked again in halves with NO try counted, down
+    to one opening, where a cut-off answer is a try like any other (bounded: each re-ask is
+    of fewer openings). With a stubbed model that cuts off any answer about more than two
+    openings, or any that names the Sales Engineer."""
+    import llm
+    import review_roles as rr
+    errors = 0
+    if (rr.BUYER_CHUNK, rr.buyer_room(1), rr.buyer_room(rr.BUYER_CHUNK), rr.buyer_room(100)) \
+            != (6, 750, 3000, llm.MAX_OUTPUT) or "at most 25" not in rr.buyer_system(_placement_schema()):
+        errors += fail(f"a buyer read asks {rr.BUYER_CHUNK} openings a call with room {rr.buyer_room(1)} for one and "
+                       f"{rr.buyer_room(rr.BUYER_CHUNK)} for a chunk: 6 a call, 300 + 450 tokens an opening, never "
+                       f"past llm.MAX_OUTPUT, quotes of 25 words at most")
+
+    def cutting(limit, poison=None):
+        inner = _br_answer()
+
+        def answer(system, user, kind):
+            ids = _rr_openings(user)
+            if kind == rr.KIND_BUYER and (len(ids) > limit or (poison and poison in ids)):
+                llm.LAST_STOP = "max_tokens"
+                return None                       # billed, cut off: no JSON came back
+            llm.LAST_STOP = "end_turn"
+            return inner(system, user, kind)
+        return answer
+    keep = llm.LAST_STOP
+    try:
+        with _buyer_phase_on(), _rr_world(_br_files(), cutting(2), ads=_BR_ADS) as w:
+            b = rr.Budget(max_usd=5)
+            rep = rr.run(budget=b, dry_run=False, by="agent:role-review-ci-selftest")
+            sizes = [len(_rr_openings(u)) for k, u in w.asks if k == rr.KIND_BUYER]
+            reads = json.loads((w.tmp / "buyer_reads.json").read_text())
+            said = rr.summary(rep, b, "2026-12-15")
+        multi = [_BR_AE, _BR_SE, _BR_CSM, _BR_DA]
+        if sorted(sizes) != [1, 2, 2, 4] or any("tries" in reads[k] or "named" not in reads[k] for k in multi) \
+                or rep["buyer"]["cut_off"] != 1 or "1 answer(s) cut off at max_tokens, asked again in halves" not in said:
+            errors += fail(f"an answer about four openings cut off at max_tokens was followed by calls of {sizes}, kept "
+                           f"{ {k: reads.get(k) for k in multi} }: asked again in halves (2 + 2), no try counted, and "
+                           f"the summary counts it")
+        # cut off even alone: a try, and the others read; the calls are bounded
+        llm.LAST_STOP = ""
+        with _buyer_phase_on(), _rr_world(_br_files(), cutting(6, poison=_BR_SE), ads=_BR_ADS) as w:
+            rr.run(budget=rr.Budget(max_usd=5), dry_run=False, by="agent:role-review-ci-selftest")
+            sizes = [len(_rr_openings(u)) for k, u in w.asks if k == rr.KIND_BUYER]
+            reads = json.loads((w.tmp / "buyer_reads.json").read_text())
+        if reads[_BR_SE].get("tries") != 1 or "named" in reads[_BR_SE] \
+                or any("named" not in reads[k] for k in (_BR_AE, _BR_CSM, _BR_DA)) or sorted(sizes) != [1, 1, 1, 2, 2, 4]:
+            errors += fail(f"an opening whose answer is cut off even alone kept {reads[_BR_SE]} after calls of {sizes}: "
+                           f"one try for it (asked alone), the rest read in halves")
+    finally:
+        llm.LAST_STOP = keep
+    return errors
+
+
+def check_the_buyer_reads_fetch_nothing_with_no_share_and_always_say_it() -> int:
+    """A $0 SHARE FETCHES NOTHING, AND THE SUMMARY SAYS THE SHARE ON A QUIET NIGHT (blind
+    review, 2026-12-15).
+
+    With nothing left of the buyer reads' share (a day's second refresh, or the run's cap
+    used up) the phase still fetched one company's feed before it found no call fit: now no
+    feed is fetched unless the company's smallest read fits what is left. And on a night
+    with nothing due the public summary said "$0.00 of their $0.00 share": it says the share."""
+    import review_roles as rr
+    errors = 0
+    for share in (0.0, 0.0001):
+        with _buyer_phase_on(), _rr_world(_br_files(), _br_answer(), ads=_BR_ADS) as w:
+            b = rr.Budget(max_usd=5, buyer_usd=share)
+            rep = rr.run(budget=b, dry_run=False, by="agent:role-review-ci-selftest")
+            fetched = [x for x in w.fetched if x[0] == "ads"]
+            asks = [k for k, _ in w.asks]
+        if fetched or asks or rr.BUYER_SHARE_NAME not in rep["buyer"]["stopped"] or b.stopped:
+            errors += fail(f"a buyer share of ${share} fetched {fetched} and asked {asks} (stopped "
+                           f"{rep['buyer']['stopped']!r}, the run {b.stopped!r}): nothing, the share named, the run "
+                           f"not stopped")
+    groups = rr.buyer_groups(_placement_schema())
+    done = {k: {"ad_sha": rr.buyer_ad_sha(_BR_ADS[k]), "asked": groups, "on": "2026-12-14", "model": rr.MODEL,
+                "named": []} for k in (_BR_AE, _BR_SE, _BR_CSM, _BR_DA, _BR_TWO_AE)}
+    with _buyer_phase_on(), _rr_world(_br_files(reads=done), _br_answer(), ads=_BR_ADS) as w:
+        b = rr.Budget(max_usd=5)
+        rep = rr.run(budget=b, dry_run=False, by="agent:role-review-ci-selftest")
+        said = rr.summary(rep, b, "2026-12-15")
+    line = next((ln for ln in said.splitlines() if ln.startswith("- Buyer reads:")), "")
+    if rep["buyer"]["wanted"] or "$0.00 of their $0.25 share." not in line:
+        errors += fail(f"a night with nothing due says {line!r}: '$0.00 of their $0.25 share'")
+    return errors
+
+
 def check_the_role_review_workflow_follows_the_refresh_and_holds_the_key() -> int:
     """role-review.yml, read as the structure it is (_mini_yaml).
 
@@ -111402,6 +111591,9 @@ def main() -> int:
     errors += check_with_no_buyer_reads_the_real_board_files_every_role_as_the_matcher_did()
     errors += check_the_buyer_read_trial_asks_the_phases_question_and_prints_the_disagreements()
     errors += check_a_buyer_quote_is_tested_in_the_ads_own_capitals_and_holds_no_phone()
+    errors += check_a_detail_only_ad_is_read_again_when_it_changes()
+    errors += check_a_buyer_answer_cut_off_is_asked_again_in_halves_without_a_try()
+    errors += check_the_buyer_reads_fetch_nothing_with_no_share_and_always_say_it()
     errors += check_the_sourced_web_shortlist_wins_over_the_roster_one()
     errors += check_a_competitor_source_quote_is_read_off_the_page_not_its_source()
     errors += check_a_web_shortlist_keeps_its_edges_at_intake()

@@ -108,8 +108,10 @@ quote. THE CODE CHECKS EACH QUOTE before anything is kept (check_buyer_quote): a
 words or fifteen characters, found as whole words in THAT opening's title and ad, holding
 one of that group's buyer words; a failed quote voids that group alone. A read is kept in
 data/buyer_reads.json by opening, with the digest of the ad it read, and is read again only
-when that ad changes or the company gains a group it was not asked about; a paid answer
-that left an opening out is asked once more (BUYER_TRIES); a call that failed keeps
+when that ad changes or the company gains a group it was not asked about (an ad the crawl
+never has, on a detail-only board, is fetched again every BUYER_RECHECK_DAYS to see); a
+paid answer that left an opening out is asked once more (BUYER_TRIES), one cut off at
+max_tokens is asked again in halves with no try counted; a call that failed keeps
 nothing. Its own share (BUYER_USD, --buyer-usd, ROLE_REVIEW_BUYER_USD; $0.25), a day's on a
 refresh's run. build_board.file_roles and the desk file a role by the read where one
 applies, and by the hand-written matcher where none does (placements.ad_names). SWITCHED
@@ -220,7 +222,21 @@ BUYER_TRIES = 2                # paid reads of one ad that gave no usable answer
 BUYER_QUOTE_MIN_WORDS = 3      # a buyer quote needs this many words ...
 BUYER_QUOTE_MIN_CHARS = 15     # ... or this many characters (place_groups' rule: "courts" names nobody)
 BUYER_QUOTE_MAX = 400          # longer than this is not a quote
-BUYER_ROOM_BASE, BUYER_ROOM_EACH = 300, 200   # max_tokens of a buyer answer: 300 + 200 an opening
+BUYER_QUOTE_WORDS = 25         # the most words a quote is asked to be (the answer's room is sized on it)
+# THE ANSWER'S ROOM (blind review, 2026-12-15): a buyer read names EVERY group whose buyer an
+# ad names, each with a quote, so one opening's answer can run to a dozen groups (~55 tokens
+# each); at 200 an opening and twelve a call, Tyler's, OpenGov's and Granicus's answers were
+# cut off at max_tokens and paid for twice. So: six openings a call, 300 + 450 tokens an
+# opening (never past llm.MAX_OUTPUT), and an answer cut off anyway is asked again in halves
+# (read_buyers), no try counted.
+BUYER_CHUNK = 6                # openings in one buyer read
+BUYER_ROOM_BASE, BUYER_ROOM_EACH = 300, 450   # max_tokens of a buyer answer: 300 + 450 an opening
+# AN AD NO CRAWL DIGESTS (blind review, 2026-12-15): a detail-only board (icims, bamboohr,
+# rippling, jazzhr, smartrecruiters ...) gives the nightly crawl a title and no ad, so its rows
+# carry no ad_sha and nothing says when the ad changed. Its feed is asked again, and the ad
+# compared with the one read (buyer_buy pays only for a changed ad), when tonight's reads
+# already fetched it, or when it was last read or checked this many days ago (buyer_due).
+BUYER_RECHECK_DAYS = 14
 BUYER_READS = placements.BUYER_READS_FILE
 # THE OWNER'S RULE, WORD FOR WORD (his launch-plan answer), quoted to the model as it is
 BUYER_RULE = "Its main group gets all roles; other groups get a role only when the job ad names that buyer"
@@ -515,7 +531,7 @@ ANSWER WITH ONE JSON OBJECT AND NOTHING ELSE:
   the ad names no group's buyer: that is a full answer;
 - "group": a group's name copied exactly from the list above, each at most once an opening;
 - "quote": words copied EXACTLY, character for character, from THAT opening's own TITLE or
-  AD: one continuous run of at least {min_words} words and at most 40, no ellipsis, no paraphrase,
+  AD: one continuous run of at least {min_words} words and at most {max_words}, no ellipsis, no paraphrase,
   holding one of that group's buyer words as the list gives them. Code checks every quote
   against that opening's own title and ad and that group's words, and throws away a group
   whose quote it cannot find there;
@@ -1556,7 +1572,7 @@ def buyer_groups(schema: dict) -> list[str]:
 
 def buyer_system(schema: dict) -> str:
     return BUYER_SYSTEM.format(rule=BUYER_RULE, groups="\n".join(group_lines(schema)), untrusted=UNTRUSTED,
-                               min_words=BUYER_QUOTE_MIN_WORDS)
+                               min_words=BUYER_QUOTE_MIN_WORDS, max_words=BUYER_QUOTE_WORDS)
 
 
 def buyer_message(company: dict, items: list) -> str:
@@ -1581,8 +1597,9 @@ def buyer_text(item: dict) -> str:
 
 
 def buyer_room(n: int) -> int:
-    """max_tokens for a buyer answer about n openings."""
-    return min(READ_TOKENS, BUYER_ROOM_BASE + BUYER_ROOM_EACH * max(1, n))
+    """max_tokens for a buyer answer about n openings: BUYER_ROOM_BASE + BUYER_ROOM_EACH an
+    opening, never past llm.MAX_OUTPUT (sized to the question: every group, a quote each)."""
+    return min(llm.MAX_OUTPUT, BUYER_ROOM_BASE + BUYER_ROOM_EACH * max(1, n))
 
 
 def _buyer_rows(answer) -> list | None:
@@ -1725,15 +1742,40 @@ def _unasked(rec, extras, renamed) -> set:
     return set(extras or ()) - asked
 
 
-def buyer_due(rec, extras, row_shas, renamed) -> bool:
+def _days_since(day, today: str) -> int | None:
+    try:
+        return (dt.date.fromisoformat(today) - dt.date.fromisoformat(str(day))).days
+    except (TypeError, ValueError):
+        return None
+
+
+def _stale(rec: dict, today: str) -> bool:
+    """Was this record last read (`on`) or checked unchanged (`checked`) BUYER_RECHECK_DAYS
+    or more days ago, or on no day it says?"""
+    ages = [d for d in (_days_since(rec.get("on"), today), _days_since(rec.get("checked"), today))
+            if d is not None]
+    return not ages or min(ages) >= BUYER_RECHECK_DAYS
+
+
+def buyer_due(rec, extras, row_shas, renamed, *, night_ad: bool = False, today: str | None = None) -> bool:
     """Is an opening's feed worth asking tonight, BEFORE its ad is in hand? Yes when it
     has no record; when a row the crawl read carries an ad digest and none of them is
     the one on file (its ad may have changed); and when its record is no read (a paid try
     that gave no answer) or was not asked about one of the company's extras, while the
-    tries of that ad last. Otherwise its read stands and nothing is fetched."""
+    tries of that ad last. Otherwise its read stands and nothing is fetched.
+
+    AN AD NO CRAWL DIGESTS (no row carries an ad_sha: a detail-only board, whose ad the
+    nightly crawl never has) has nothing to say it changed, so it is due as well when
+    tonight's reads already fetched it (`night_ad`), and when its record was last read or
+    checked BUYER_RECHECK_DAYS or more days ago (_stale) - else a read of an old ad would
+    file it for good (blind review, 2026-12-15). buyer_buy pays only for a changed ad: an
+    unchanged one costs a feed fetch and is stamped `checked`, never a model call."""
     if not isinstance(rec, dict):
         return True
-    if row_shas and rec.get(placements.AD_SHA) not in row_shas:
+    if row_shas:
+        if rec.get(placements.AD_SHA) not in row_shas:
+            return True
+    elif night_ad or _stale(rec, today or dt.date.today().isoformat()):
         return True
     if not placements.is_read(rec) or _unasked(rec, extras, renamed):
         return _tries(rec) < BUYER_TRIES
@@ -1788,11 +1830,12 @@ def _readable(p: dict, co) -> bool:
             and not sr.on_workday(co, p.get("url") or ""))
 
 
-def buyer_queue(board: dict, cos: dict, reads: dict, renamed) -> tuple[list, int]:
+def buyer_queue(board: dict, cos: dict, reads: dict, renamed, today: str | None = None) -> tuple[list, int]:
     """([items], openings no feed can give an ad for) the buyer reads may fetch tonight:
-    every opening at a company with an extra in another group that buyer_due says is due,
-    each {opening_id, company_id, title, first_seen, rows, extras}. The rest stand (a read
-    on file) or wait on the matcher (no ad this job can read)."""
+    every opening at a company with an extra in another group that buyer_due says is due
+    (tonight's ads, NIGHT_ADS, as fetched already), each {opening_id, company_id, title,
+    first_seen, rows, extras, shas}. The rest stand (a read on file) or wait on the
+    matcher (no ad this job can read)."""
     items, unreadable = [], 0
     for oid, rows in sorted(buyer_openings(board, cos).items()):
         co = cos[rows[0]["company_id"]]
@@ -1802,11 +1845,11 @@ def buyer_queue(board: dict, cos: dict, reads: dict, renamed) -> tuple[list, int
             continue
         extras = placements.cross_groups(co)
         shas = {p.get(placements.AD_SHA) for p in rows if p.get(placements.AD_SHA)}
-        if not buyer_due(reads.get(oid), extras, shas, renamed):
+        if not buyer_due(reads.get(oid), extras, shas, renamed, night_ad=oid in NIGHT_ADS, today=today):
             continue
         items.append({"opening_id": oid, "company_id": co["id"], "title": reach[0].get("title") or "",
                       "first_seen": min(str(p.get("first_seen") or "9999-99-99") for p in reach),
-                      "rows": reach, "extras": extras})
+                      "rows": reach, "extras": extras, "shas": sorted(shas)})
     return items, unreadable
 
 
@@ -1847,20 +1890,72 @@ def _buyer_report() -> dict:
     """What the buyer reads did, in counts (the summary and the commit message are public:
     counts only, never an ad or a quote)."""
     return {"off": False, "wanted": 0, "read": 0, "named": 0, "no_answer": 0, "no_ad": 0, "unchanged": 0,
-            "unreadable": 0, "fell_back": 0, "voided": collections.Counter(), "usd": 0.0, "share": 0.0,
-            "stopped": "", "landed": False}
+            "unreadable": 0, "fell_back": 0, "voided": collections.Counter(), "cut_off": 0, "usd": 0.0,
+            "share": 0.0, "stopped": "", "landed": False}
+
+
+def ask_buyers(co: dict, buy: list, system: str, groups, patterns: dict, budget: Budget, kind: str,
+               counts: dict) -> tuple[dict, set]:
+    """THE BUYER READ ITSELF, for the nightly phase and the trial alike: the openings in `buy`
+    ({opening_id, title, ad}) asked in chunks of at most BUYER_CHUNK, each only when its
+    worst case fits (a chunk that does not is asked smaller), each answer checked by code
+    (ground_buyers). Returns ({opening_id: checked groups} of the openings the model read,
+    {the opening_ids a paid answer gave no usable read of}); an opening in neither was not
+    asked (the budget stopped, or a call failed or was not made).
+
+    AN ANSWER CUT OFF AT max_tokens (llm.LAST_STOP; blind review, 2026-12-15) is no answer
+    about the openings it did not finish, and no fault of theirs: they are asked again in
+    two halves, NO TRY COUNTED, down to one opening a call, where a cut-off answer is a try
+    like any other. Every re-ask is of fewer openings than the call it repeats, so it ends,
+    and like every call it is asked of the budget first. counts["voided"] (a Counter) and
+    counts["cut_off"] count what the code voided and the answers cut off."""
+    got: dict = {}
+    tried: set = set()
+    queue = collections.deque(buy[i:i + BUYER_CHUNK] for i in range(0, len(buy), BUYER_CHUNK))
+    while queue and not budget.stopped:
+        chunk = queue.popleft()
+        n = len(chunk)
+        while n > 1 and budget.room(estimate(system, buyer_message(co, chunk[:n]), buyer_room(n))):
+            n -= 1
+        if n < len(chunk):
+            queue.appendleft(chunk[n:])
+            chunk = chunk[:n]
+        llm.LAST_STOP = ""                    # this call's own stop reason, never an earlier one's
+        ans, status = call(budget, system, buyer_message(co, chunk), kind, buyer_room(n))
+        if status in ("failed", "cap"):
+            break                              # nothing paid for this chunk, or nothing to show: absent
+        rows = _buyer_rows(ans) if status == "ok" else None
+        kept, n_ = ground_buyers(rows, {it["opening_id"]: buyer_text(it) for it in chunk}, groups, patterns)
+        counts["voided"].update({k: v for k, v in n_.items() if k.startswith("voided")})
+        got.update(kept)
+        left = [it for it in chunk if it["opening_id"] not in kept]
+        if left and len(chunk) > 1 and llm.LAST_STOP == "max_tokens":
+            counts["cut_off"] = counts.get("cut_off", 0) + 1
+            h = (len(left) + 1) // 2
+            for part in (left[h:], left[:h]):
+                if part:
+                    queue.appendleft(part)
+            continue
+        tried.update(it["opening_id"] for it in left)
+    return got, tried
 
 
 def read_buyers(co: dict, items: list, groups: list, patterns: dict, renamed, reads: dict, budget: Budget,
                 bp: dict, cos: dict, system: str, today: str) -> dict:
-    """One company's buyer reads: its ads (tonight's, else its feed), then chunks of at
-    most CHUNK openings, each asked only when its worst case fits (a chunk that does not
-    is asked smaller), each answer checked by code. {opening_id: record} to keep. A call
-    that failed or was not made keeps nothing (a key or credit failure leaves reads
+    """One company's buyer reads: its ads (tonight's, else its feed), then the reads of the
+    ads that need one (buyer_buy), asked by ask_buyers. {opening_id: record} to keep. A
+    call that failed or was not made keeps nothing (a key or credit failure leaves reads
     ABSENT, never stored empty); a paid answer that read an opening keeps its read; a
-    paid answer that left it out keeps a try (_tried)."""
-    why = budget.room(0.0, calls=0)
-    if why:                                   # past the run's minutes: fetch nothing
+    paid answer that left it out keeps a try (_tried). An ad no crawl digests, fetched and
+    found unchanged, keeps its read with `checked` set to today (buyer_due).
+
+    THE FETCH IS INSIDE THE SHARE AND THE CLOCK: when not even this company's smallest read
+    (its first opening, with no ad) fits what is left (a $0 share on a day's second
+    refresh, the run's cap used up, its minutes up), nothing is fetched and the phase stops."""
+    least = estimate(system, buyer_message(co, [{"opening_id": items[0]["opening_id"], "title": "", "ad": ""}]),
+                     buyer_room(1)) if items else 0.0
+    why = budget.room(least)
+    if why:
         budget.stopped = why
         return {}
     want = {it["opening_id"]: it["rows"] for it in items if it["opening_id"] not in NIGHT_FETCHED}
@@ -1870,6 +1965,7 @@ def read_buyers(co: dict, items: list, groups: list, patterns: dict, renamed, re
         except Exception:                                    # noqa: BLE001 - an unread feed is no ad
             got = {}
         _fetched(want, got)
+    out: dict = {}
     buy = []
     for it in items:
         ad = buyer_ad(NIGHT_ADS.get(it["opening_id"]) or "")
@@ -1877,36 +1973,30 @@ def read_buyers(co: dict, items: list, groups: list, patterns: dict, renamed, re
             bp["no_ad"] += 1                  # waits on the matcher; read the night its feed gives an ad
             continue
         sha = ad_digest(ad)
-        if not buyer_buy(reads.get(it["opening_id"]), it["extras"], sha, renamed):
+        rec = reads.get(it["opening_id"])
+        if not buyer_buy(rec, it["extras"], sha, renamed):
             bp["unchanged"] += 1              # the same ad, read already: never bought twice
+            if not it.get("shas") and isinstance(rec, dict) and rec.get("checked") != today:
+                out[it["opening_id"]] = dict(rec, checked=today)   # due again in BUYER_RECHECK_DAYS
             continue
         buy.append(dict(it, ad=ad, ad_sha=sha))
-    out: dict = {}
-    i = 0
-    while i < len(buy) and not budget.stopped:
-        n = min(CHUNK, len(buy) - i)
-        while n > 1 and budget.room(estimate(system, buyer_message(co, buy[i:i + n]), buyer_room(n))):
-            n -= 1
-        chunk = buy[i:i + n]
-        user = buyer_message(co, chunk)
-        ans, status = call(budget, system, user, KIND_BUYER, buyer_room(n))
-        if status in ("failed", "cap"):
-            break                              # nothing paid for this chunk, or nothing to show: absent
-        i += n
-        rows = _buyer_rows(ans) if status == "ok" else None
-        kept, counts = ground_buyers(rows, {it["opening_id"]: buyer_text(it) for it in chunk}, groups, patterns)
-        bp["voided"].update({k: v for k, v in counts.items() if k.startswith("voided")})
-        for it in chunk:
-            k = it["opening_id"]
-            if k in kept:
-                out[k] = {placements.AD_SHA: it["ad_sha"], "asked": sorted(groups), "named": kept[k],
-                          "on": today, "model": MODEL}
-                bp["read"] += 1
-                bp["named"] += len(kept[k])
-            else:
-                out[k] = _tried(reads.get(k), it["ad_sha"], groups, today)
-                bp["no_answer"] += 1
+    got, tried = ask_buyers(co, buy, system, groups, patterns, budget, KIND_BUYER, bp)
+    for it in buy:
+        k = it["opening_id"]
+        if k in got:
+            out[k] = {placements.AD_SHA: it["ad_sha"], "asked": sorted(groups), "named": got[k],
+                      "on": today, "model": MODEL}
+            bp["read"] += 1
+            bp["named"] += len(got[k])
+        elif k in tried:
+            out[k] = _tried(reads.get(k), it["ad_sha"], groups, today)
+            bp["no_answer"] += 1
     return out
+
+
+def _filing_part(rec):
+    """A record as it files a role: all of it but the day it was last checked unchanged."""
+    return {k: v for k, v in rec.items() if k != "checked"} if isinstance(rec, dict) else rec
 
 
 def buyer_phase(cos: dict, budget: Budget, report: dict, dry_run: bool) -> None:
@@ -1942,22 +2032,24 @@ def buyer_phase(cos: dict, budget: Budget, report: dict, dry_run: bool) -> None:
     board = sr.read_json("board.json", {})
     path = sr.DATA / BUYER_READS
     reads = read_reads(path)
-    items, bp["unreadable"] = buyer_queue(board, cos, reads, renamed)
+    today = dt.date.today().isoformat()
+    items, bp["unreadable"] = buyer_queue(board, cos, reads, renamed, today=today)
     bp["wanted"] = len(items)
+    # THE SHARE, said whether or not anything is due tonight: what is left of the run's cap,
+    # at most the buyer reads' own (a night with nothing due said "$0.00 of their $0.00")
+    left = max(0.0, budget.max_usd - budget.usd)
+    share = max(0.0, budget.buyer_usd)
+    bp["share"] = min(share, left)
     fresh: dict = {}
     if items and budget.stopped:
         bp["stopped"] = f"the run stopped before them ({budget.stopped})"
     elif items and groups:
-        left = max(0.0, budget.max_usd - budget.usd)
-        share = max(0.0, budget.buyer_usd)
-        sub = Budget(max_calls=max(0, budget.max_calls - budget.calls), max_usd=min(share, left),
+        sub = Budget(max_calls=max(0, budget.max_calls - budget.calls), max_usd=bp["share"],
                      max_pages=0, max_profiles=0, max_minutes=budget.max_minutes, staff_usd=0.0, buyer_usd=0.0)
         sub.started, sub.dry_run = budget.started, budget.dry_run
         if share <= left:
             sub.cap_name = BUYER_SHARE_NAME
-        bp["share"] = sub.max_usd
         system = buyer_system(schema)
-        today = dt.date.today().isoformat()
         _say(report, f"{len(items)} role(s) at companies filed in another group besides their main one may want "
                      f"a buyer read: read last, out of {BUYER_SHARE_NAME} (${sub.max_usd:.2f}), oldest first")
         try:
@@ -1979,8 +2071,11 @@ def buyer_phase(cos: dict, budget: Budget, report: dict, dry_run: bool) -> None:
         merged = {**reads, **fresh}
         if merged != reads:
             store_reads(path, merged)
-            bp["landed"] = True
-            report["landed"] = True
+            # A READ WRITTEN LANDS: the workflow redraws the board by it. A `checked` day
+            # alone files no role otherwise, so it asks for no redraw
+            if any(_filing_part(merged.get(k)) != _filing_part(reads.get(k)) for k in fresh):
+                bp["landed"] = True
+                report["landed"] = True
         reads = merged
     bp["fell_back"] = fell_back(board, cos, reads, renamed)
     _say(report, f"buyer reads: {bp['read']} read, {bp['named']} group(s) named, {bp['fell_back']} fell back"
@@ -2195,6 +2290,8 @@ def buyer_lines(bp) -> list:
            + (f"; {bp['no_answer']} paid, no answer (asked once more, then only for a changed ad)"
               if bp["no_answer"] else "")
            + (f"; {bp['unchanged']} read before, their ad unchanged, not read again" if bp["unchanged"] else "")
+           + (f"; {bp['cut_off']} answer(s) cut off at max_tokens, asked again in halves"
+              if bp.get("cut_off") else "")
            + (f"; {bp['no_ad']} whose feed gave no ad tonight" if bp["no_ad"] else "")
            + (f"; {bp['unreadable']} no feed here can give the ad of (Workday, hand captures, page-read and "
               f"HQ roles)" if bp["unreadable"] else "")
@@ -2329,8 +2426,8 @@ def limits(budget: Budget, dry_run: bool) -> int:
           f"of each role at a company filed in another group (--buyer-usd / ROLE_REVIEW_BUYER_USD); "
           + ("ON" if BUYER_PHASE else "SWITCHED OFF until the regroup migration turns it on "
              "(review_roles.BUYER_PHASE): nothing is asked, whatever the share"))
-    print(f"per call          : {CHUNK} openings, ads cut at {AD_CAP} characters ({BUYER_AD_CAP} for a buyer "
-          f"read), pages at {PAGE_CAP}")
+    print(f"per call          : {CHUNK} openings, ads cut at {AD_CAP} characters (a buyer read: {BUYER_CHUNK} "
+          f"openings, {BUYER_AD_CAP} characters), pages at {PAGE_CAP}")
     print(f"dry run           : {'yes: reads and judges, writes nothing but the spend log' if dry_run else 'no'}")
     print("the key           : handed to the review step only, so llm.py --check in a step "
           "without it says 'nowhere'")

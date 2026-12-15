@@ -80,8 +80,8 @@ AD_NAMES = "buyers_in_ad"
 # public copy (build_site.DROP_POSTING), like buyers_in_ad.
 AD_SHA = "ad_sha"
 # The model's buyer reads (review_roles.buyer_phase): {opening_id: {ad_sha, asked,
-# named: [{group, quote}], on, model[, tries]}}. Absent or empty, every role is filed
-# exactly as the matcher files it.
+# named: [{group, quote}], on, model[, tries][, checked]}}. Absent or empty, every role
+# is filed exactly as the matcher files it.
 BUYER_READS_FILE = "buyer_reads.json"
 
 

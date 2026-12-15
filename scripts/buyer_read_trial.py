@@ -90,25 +90,20 @@ def trial(rows: list[dict], schema: dict, budget: rr.Budget) -> dict:
     for r in rows:
         by[str(r.get("company") or r["opening_id"].split("::")[0])].append(r)
     out: dict = {}
-    voided = collections.Counter()
+    counts = {"voided": collections.Counter(), "cut_off": 0}
     for company, its in sorted(by.items()):
+        if budget.stopped:
+            break
         items = [{"opening_id": r["opening_id"], "title": r["title"], "ad": rr.buyer_ad(r["ad"])} for r in its]
-        co = {"id": company, "name": company}
-        for i in range(0, len(items), rr.CHUNK):
-            if budget.stopped:
-                break
-            chunk = items[i:i + rr.CHUNK]
-            ans, status = rr.call(budget, system, rr.buyer_message(co, chunk), KIND_TRIAL, rr.buyer_room(len(chunk)))
-            if status in ("failed", "cap"):
-                break
-            kept, counts = rr.ground_buyers(rr._buyer_rows(ans) if status == "ok" else None,
-                                            {it["opening_id"]: rr.buyer_text(it) for it in chunk}, groups, patterns)
-            voided.update(counts)
-            for it in chunk:
-                named = kept.get(it["opening_id"])
-                out[it["opening_id"]] = {"read": named is not None,
-                                         "model": sorted({n["group"] for n in named or []}),
-                                         "quotes": {n["group"]: n["quote"] for n in named or []}}
+        got, tried = rr.ask_buyers({"id": company, "name": company}, items, system, groups, patterns, budget,
+                                   KIND_TRIAL, counts)
+        for it in items:
+            if it["opening_id"] not in got and it["opening_id"] not in tried:
+                continue                     # not asked: the trial stopped first
+            named = got.get(it["opening_id"])
+            out[it["opening_id"]] = {"read": named is not None,
+                                     "model": sorted({n["group"] for n in named or []}),
+                                     "quotes": {n["group"]: n["quote"] for n in named or []}}
     for r in rows:
         got = out.setdefault(r["opening_id"], {"read": False, "model": [], "quotes": {}, "unasked": True})
         got["matcher"] = sorted(placements.buyers_named(f"{r['title']}\n{r['ad']}", patterns))
@@ -116,7 +111,7 @@ def trial(rows: list[dict], schema: dict, budget: rr.Budget) -> dict:
         scope = set(extras) if extras else set(groups)
         got["agree"] = (set(got["model"]) & scope) == (set(got["matcher"]) & scope)
         got["title"], got["company"] = r["title"], r.get("company") or ""
-    return {"rows": out, "voided": voided}
+    return {"rows": out, "voided": counts["voided"], "cut_off": counts["cut_off"]}
 
 
 def main(argv: list | None = None) -> int:
@@ -161,6 +156,8 @@ def main(argv: list | None = None) -> int:
           + (f": {', '.join(dis)}" if dis else ""))
     for why, n in sorted(got["voided"].items()):
         print(f"code check: {n} {why}")
+    if got["cut_off"]:
+        print(f"{got['cut_off']} answer(s) cut off at max_tokens, asked again in halves")
     print(f"spent ${budget.usd:.4f} of ${budget.max_usd:.2f} in {budget.calls} call(s) to {rr.MODEL}"
           + (f"; stopped: {budget.stopped}" if budget.stopped else ""))
     return 1 if budget.failed else 0
