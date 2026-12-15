@@ -801,16 +801,26 @@ the switch is off, so on a rare day a second digest can go out. **If
 morning-digests goes red:** "sent by the fallback schedule" means the mail
 went out late and the Worker did not ask GitHub that morning (its token
 expires: README step 1 again); "COULD NOT CLAIM" means nothing was sent, and
-those roles go out in the next digest. **The
-nightly never goes red over the digests' claim** (the role review runs only
-after a nightly that succeeded): it says so in a warning and in one issue
-assigned to you, "The alert digests need a look". "The nightly did" there
-means the morning sent nothing that day and the nightly sent last night's
-roles instead (the Worker again); "sent them anyway" means the day could
-not be claimed before the morning was live (a tag ruleset: step 0); "sent
-nothing" means it could not tell whether a morning run had. Close the issue
-when you have looked. Never re-run refresh.yml to send a digest: it re-runs
-the whole night.
+those roles go out in the next digest; "could not be read" or "could not be
+recorded" is Cloudflare KV, read below. **The
+nightly never goes red over the digests' claim, or over Cloudflare KV** (the
+role review runs only after a nightly that succeeded): it says so in a
+warning and in one issue assigned to you, "The alert digests need a look".
+"The nightly did" there means the morning sent nothing that day and the
+nightly sent last night's roles instead (the Worker again); "sent them
+anyway" means the day could not be claimed before the morning was live (a
+tag ruleset: step 0); "sent nothing" means it could not tell whether a
+morning run had. **Cloudflare KV, in either job:** "subscription(s) could
+not be read" means those people (or, when it is "the list of alert
+subscriptions", everybody) got no digest that day and get their roles in
+their next one: nothing to do unless it happens again, and then check the
+`CF_API_TOKEN` secret or Cloudflare's status. "WERE SENT MAIL that could not
+be recorded" means those people have the digest but its `last_sent` was not
+written, so their next digest may repeat it: re-running does NOT fix it (it
+would send again); advance `last_sent` in KV by hand (the issue names each
+by the first characters of its KV key), or accept the repeat. Close the
+issue when you have looked. Never re-run refresh.yml to send a digest: it
+re-runs the whole night.
 
 ## 3. Signed-in only until launch (decided 2026-10-05)
 **Read §3a first. Since 2026-11-13 Access covers `/admin` ONLY, for good.**
