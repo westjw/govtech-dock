@@ -403,10 +403,11 @@ BOILERPLATE = (
      r"|\b(?:prior |previous |past )?(?:work )?experience as an?\b" + _NPS),
     ("its benefits",
      r"\bpre-?tax\b(?:" + _NP + r")?"
-     r"|\b(?:(?:public )?(?:transit|transportation|commute|parking|travel|mileage)|commut(?:er|ing))"
-     r" (?:benefits?|pass(?:es)?|programs?|checks?|subsid\w*|costs?|allowance|reimburse\w*"
-     r"|stipend)\b(?: for (?:public |your |daily )?(?:transit|transportation|commut\w*|parking"
-     r"|travel|the bus|buses|rail|trains?)\b(?:" + _NP + r")?)?"
+     r"|\b(?:commut(?:er|ing) (?:benefits?|pass(?:es)?|programs?|checks?|subsid\w*|costs?"
+     r"|allowance|reimburse\w*|stipend)|(?:public )?(?:transit|transportation|commute|parking"
+     r"|travel|mileage) (?:benefits?|subsid\w*|allowance|reimburse\w*|stipend))\b"
+     r"(?: for (?:public |your |daily )?(?:transit|transportation|commut\w*|parking|travel"
+     r"|the bus|buses|rail|trains?)\b(?:" + _NP + r")?)?"
      r"|\b(?:gym|fitness|wellness|phone|internet|home office) (?:reimburse\w*|subsid\w*|allowance"
      r"|stipend|benefits?)\b(?: for\b" + _NP + r")?"
      r"|(?<![\w-])(?:subsidi[sz]ed|free|discounted|reduced|monthly|annual|reimbursed"
@@ -419,7 +420,8 @@ BOILERPLATE = (
      r"|\b(?:dental|vision) (?:insurance|coverage|plans?|benefits)\b"
      r"|\b(?:health|life|disability|medical) insurance\b|\b(?:medical|health) (?:coverage|benefits)\b"
      r"|\bbehavioral health (?:coverage|benefits|plans?)\b|\btuition (?:reimbursement|assistance)\b"
-     r"(?:(?: for (?:courses|classes|degrees|coursework|study|studies|programs?))? (?:at|from)\b" + _NPS + r")?"
+     r"(?:(?: for (?:courses|classes|degrees|coursework|study|studies|programs?))?"
+     r" (?:at|from)\b" + _NPS + r")?"
      r"|\bemployee assistance(?: programs?)?\b|\bperks?\b|\bbenefits? (?:package|include|includes"
      r"|including)\b|\bcompetitive (?:salary|pay|compensation|benefits)\b"
      r"|\b(?:employee|personal) (?:development|growth)\b|\b(?:professional|career) growth\b"
@@ -507,7 +509,8 @@ BOILERPLATE = (
      r"employees'? |employee )?(?:charitable )?(?:donations?|gifts?|contributions?))\b"
      r"(?: (?:to|for)\b" + _NPS + r")?"
      r"|\b(?:proud )?(?:sponsors?|supporters?) of\b" + _NP +
-     r"|\b(?:coach|coaches|coaching|sponsor|sponsors|sponsoring) (?:local |our |my |their |kids'? )?(?:youth|little league"
+     r"|\b(?:coach|coaches|coaching|sponsor|sponsors|sponsoring)"
+     r" (?:local |our |my |their |kids'? )?(?:youth|little league"
      r"|kids|high school|club)\b(?:" + _NP + r")?"),
 )
 # Frames that are about hiring from the first word of their clause to the
@@ -519,7 +522,8 @@ BOILERPLATE_CLAUSES = (
      r"|\be-verify\b|\bfair chance (?:ordinance|act|hiring|employer|initiative|law)s?\b"
      r"|\bgenetic information\b|\bsexual orientation\b|\bgender identity\b|\bnational origin\b"
      r"|\bpay transparency\b|\barrest (?:and|or) conviction\b"
-     r"|\bqualified (?:applicants|candidates) (?:with|will|are|regardless)\b"
+     r"|\bqualified (?:applicants|candidates) (?:will )?(?:receive|be considered|are considered"
+     r"|regardless)\b|\bqualified (?:applicants|candidates) with (?:arrest|criminal|conviction)"
      r"|\b(?:does|do|will) not discriminate\b"),
     ("an invitation to apply",
      r"\b(?:encouraged|invited|welcome|welcomed) to apply\b|\bwelcome\W*$"),
