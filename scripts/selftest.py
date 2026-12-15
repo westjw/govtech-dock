@@ -46458,11 +46458,13 @@ def check_every_posting_is_filed_under_a_live_category() -> int:
 
     1. THE RESTAMP: a capture stamped with a dead category and a company name
        since changed takes its organization's name, sector and category, and
-       NO extra group, though its title names an extra's buyer: the owner's
-       role rule gives a role another group only when its job ad names that
-       buyer, and a capture keeps no ad text. file_roles agrees (a capture
-       handed to it with an `also` leaves with None; a crawled row with the
-       same title keeps the extra its title names). A capture whose title is
+       its extras BY THE ROLE RULE, as a crawled row whose description the
+       board does not hold (review, 2026-12-15): a second sub-group of its
+       main group always, another group only where its own title names that
+       buyer (a capture keeps no ad text). file_roles agrees: a capture and a
+       crawled row with one title are filed alike, a title naming K-12 under
+       the K-12 extra and one naming nobody under the main group's own. A
+       capture whose title is
        the company's name TONIGHT is no listing (roles.not_a_listing asked
        with the organization's name, not only the one stamped that day). A
        capture whose company has no organization is left off, and said.
@@ -46470,21 +46472,28 @@ def check_every_posting_is_filed_under_a_live_category() -> int:
        committed data/ in a sandbox (the crawl's own merge, filters and
        stamping, without the fetch), and every posting's pair and every
        `also` pair must be in schema.json; every capture must name a company
-       on file and on the board, carry its name and filing, and no `also`.
+       on file and on the board, carry its name and filing, and the extras
+       the role rule gives a row with its title at that company.
        Never asserted against the committed board.json:
        the nightly runs this suite BEFORE the crawl that redraws it, so a
        category renamed at the desk today would stop the very build that
        carries the rename onto the board (see the golden's docstring).
     """
     import build_board as bb
+    import placements
     import quick_rebuild as qr
     errors = 0
-    also = [{"sector": "K-12 Schools", "category": "Operations & SIS"}]
+    k12 = {"sector": "K-12 Schools", "category": "Operations & SIS"}
+    own = {"sector": "Parks & Rec", "category": "Aquatics"}
+    # the evidence an extra carries never rides on a row
+    also = [dict(k12, quote="used by school districts", url="https://acme.test/k12"), own]
     org = {"id": "acme", "name": "Acme Now", "ats": "html", "enumerable": False,
            "sector": "Parks & Rec", "category": "Recreation Management", "also": also}
     stamped = {"company": "Acme Then", "title": "Account Executive, K-12", "location": "Austin, TX",
                "sector": "Parks & Rec", "category": "Park Ops & Safety Tech"}
     man = {"postings": [dict(stamped, company_id="acme", url="https://acme.test/j/1"),
+                        dict(stamped, company_id="acme", title="Sales Engineer",
+                             url="https://acme.test/j/2"),
                         dict(stamped, company_id="acme", title="Acme Now",
                              url="https://acme.test/careers"),
                         dict(stamped, company_id="gone-co", url="https://gone.test/j/1")]}
@@ -46496,10 +46505,13 @@ def check_every_posting_is_filed_under_a_live_category() -> int:
                                            r.get("also"))
            for r in rows}
     if got.get(("acme", "Account Executive, K-12")) != \
-            ("Acme Now", "Parks & Rec", "Recreation Management", None):
-        errors += fail(f"a capture published as {got.get(('acme', 'Account Executive, K-12'))}; it "
-                       f"takes its company's name and filing as they stand tonight, and no extra "
-                       f"group: a capture keeps no ad text to name that buyer "
+            ("Acme Now", "Parks & Rec", "Recreation Management", [k12, own]) \
+            or got.get(("acme", "Sales Engineer")) != \
+            ("Acme Now", "Parks & Rec", "Recreation Management", [own]):
+        errors += fail(f"captures published as {got.get(('acme', 'Account Executive, K-12'))} and "
+                       f"{got.get(('acme', 'Sales Engineer'))}; each takes its company's name and "
+                       f"filing as they stand tonight, its main group's second sub-group, and the "
+                       f"K-12 extra only where its title names that buyer, as a crawled row would "
                        f"(build_board.merge_manual)")
     if ("acme", "Acme Now") in got:
         errors += fail("a capture titled with its company's name tonight was published; "
@@ -46511,12 +46523,15 @@ def check_every_posting_is_filed_under_a_live_category() -> int:
                        f"{got.get(('gone-co', 'Account Executive, K-12'))}, or left off unsaid; it "
                        f"is left off as a ruled-out company's are, and counted")
     twin = {"title": "Account Executive, K-12", "sector": "Parks & Rec", "also": also}
-    filed = [dict(twin, source="manual"), dict(twin, source="ats")]
+    filed = [dict(twin, source="manual"), dict(twin, source="ats"),
+             dict(twin, source="manual", title="Sales Engineer"),
+             dict(twin, source="ats", title="Sales Engineer")]
     bb.file_roles(filed)
-    if [r.get("also") for r in filed] != [None, also]:
-        errors += fail(f"file_roles filed a capture and a crawled row with one title as "
-                       f"{[r.get('also') for r in filed]}; the crawled row keeps the extra its "
-                       f"title names, the capture takes none (it keeps no ad text)")
+    if [r.get("also") for r in filed] != [[k12, own], [k12, own], [own], [own]]:
+        errors += fail(f"file_roles filed a capture and a crawled row titled 'Account Executive, "
+                       f"K-12', then two titled 'Sales Engineer', as {[r.get('also') for r in filed]}; "
+                       f"a capture is filed as a crawled row with its title: the K-12 extra where "
+                       f"the title names that buyer, the main group's own sub-group always")
 
     schema = json.loads((DATA / "schema.json").read_text())
     pairs = {(s["name"], c) for s in schema["sectors"] for c in s["categories"]}
@@ -46549,7 +46564,10 @@ def check_every_posting_is_filed_under_a_live_category() -> int:
         if rec is None or p.get("company_id") not in drawn:
             unfiled[p.get("company_id")] += 1
         elif (p.get("company"), p.get("sector"), p.get("category"), p.get("also")) != \
-                (rec["name"], rec["sector"], rec["category"], None):
+                (rec["name"], rec["sector"], rec["category"],
+                 placements.role_also(rec.get("also"), rec["sector"],
+                                      placements.buyers_named(p.get("title") or "",
+                                                              bb.buyer_patterns()))):
             stale[p.get("company_id")] += 1
     if dead:
         errors += fail(f"{sum(dead.values())} posting(s) the next build draws are filed under a "
@@ -46557,7 +46575,8 @@ def check_every_posting_is_filed_under_a_live_category() -> int:
                        f"them: {dict(dead.most_common(5))}")
     if stale:
         errors += fail(f"capture(s) the next build draws do not carry their company's name and "
-                       f"filing now, or carry an extra group: {dict(stale.most_common(5))}")
+                       f"filing now, or the extras the role rule gives a row with their title "
+                       f"there: {dict(stale.most_common(5))}")
     if unfiled:
         errors += fail(f"capture(s) the next build draws name a company not on file or not on "
                        f"the board: {dict(unfiled.most_common(5))}")
