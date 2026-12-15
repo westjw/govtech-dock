@@ -98338,14 +98338,28 @@ def check_every_category_keeps_its_industry_key() -> int:
     carries until data/supplier_categories.json is rebuilt, which needs the
     supplier page caches CI does not have - a FAIL there kept the nightly red
     (refresh.yml runs selftest before the crawl) until the owner's machine
-    re-exported. It is said, with the step that clears it. It FAILS where a
-    category the run added carries a key HQ joins fewer suppliers on than
-    one sent to it: the carry took the wrong key (rename_group.py carries the
-    one with the most).
+    re-exported. It is said, with the step that clears it. A key schema.json
+    `renamed` never sent to the category carrying it, where HQ joins fewer
+    suppliers on it than on one sent there, FAILS. A category the run added
+    that carries the lighter of the keys merged into it cannot be told here
+    from a category renamed that keeps its own (`renamed` sends both old
+    names to it alike): that carry is refused by rename_group._carry_unheld
+    before anything is written.
     """
     import group_names as G
     import supplier_categories as SC
     errors = 0
+    # WHAT THIS SAYS IT HOLDS IS WHAT IT HOLDS (review, 2026-12-15, round 5):
+    # the docstring still said an added category carrying the lighter key
+    # FAILS here, where _industries_hq_loses reads it as the category's own
+    # (the probe "the larger of two merged into Probe / Made" below) and
+    # rename_group._carry_unheld refuses that carry before anything is written
+    said = " ".join((check_every_category_keeps_its_industry_key.__doc__ or "").split())
+    if "the carry took the wrong key" in said or "refused by rename_group._carry_unheld" not in said \
+            or "`renamed` never sent to the category carrying it" not in said:
+        errors += fail("check_every_category_keeps_its_industry_key's docstring says a category the run "
+                       "added that carries the lighter key FAILS here; that carry is refused by "
+                       "rename_group._carry_unheld, and a key `renamed` never sent there is the FAIL")
     schema = json.loads((ROOT / "data" / "schema.json").read_text())
     pairs = {(x["name"], c) for x in schema["sectors"] for c in x["categories"]}
     keys = SC.CATEGORY_KEYS
