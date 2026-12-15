@@ -57836,7 +57836,11 @@ def check_rename_group_moves_every_stored_name() -> int:
         (tmp / "proposals_in" / "profile-batch-00.json").write_text(json.dumps(
             [{"id": "alpha", "company": {"sector": n["old"], "category": n["a_cat"]}}]))
         (tmp / "companies.json").write_text(json.dumps(cos, indent=2) + "\n")
-        (tmp / "schema.json").write_text(json.dumps(schema, indent=1) + "\n")
+        # old names from an earlier regroup, whatever the live map holds: this
+        # run's moves must fold into them with no chain
+        earlier = {"Sample Earlier Sector": n["old"], "Sample Older B": n["b"],
+                   f"{tail['name']} / Sample Earlier Cat": f"{tail['name']} / {gone}"}
+        (tmp / "schema.json").write_text(json.dumps(dict(schema, renamed=earlier), indent=1) + "\n")
         root = pathlib.Path(tempfile.mkdtemp(prefix="gtd-rename-root-"))
         try:
             for rel in RG.CODE + (RG.RENAMED_JS,):
@@ -57887,7 +57891,12 @@ def check_rename_group_moves_every_stored_name() -> int:
                 errors += fail(f"the schema rename_group.py wrote is refused: {G.problems(new)[0]}")
             want = {n["old"]: n["new"], f"{n['b']} / {n['moved']}": f"{n['new']} / {n['moved']}",
                     f"{n['b']} / {n['split']}": n["b"], f"{tail['name']} / {gone}": tail["name"],
-                    f"{n['b']} / {n['stay']}": f"{n['b']} / Sample Stay"}
+                    f"{n['b']} / {n['stay']}": f"{n['b']} / Sample Stay",
+                    "Sample Earlier Sector": n["new"], "Sample Older B": n["b"],
+                    f"{tail['name']} / Sample Earlier Cat": tail["name"],
+                    f"Sample Older B / {n['moved']}": f"{n['new']} / {n['moved']}",
+                    f"Sample Older B / {n['split']}": n["b"],
+                    f"Sample Older B / {n['stay']}": f"{n['b']} / Sample Stay"}
             if new.get("renamed") != want:
                 errors += fail(f"schema.json `renamed` is not the old names of the regroup: {new.get('renamed')}")
             got = {c["id"]: c for c in json.loads((tmp / "companies.json").read_text())}
