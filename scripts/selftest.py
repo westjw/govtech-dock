@@ -10011,8 +10011,10 @@ def check_every_group_names_its_buyers() -> int:
     job ad names that group's buyer (the role rule). A group with none would
     take no role through an extra placement at all, silently: the migration
     that adds Roads & Traffic, Clerk, Records & Elections and Libraries must
-    give each its words. Each word must also find itself, so a word the
-    matcher cannot read is caught here rather than on the board."""
+    give each its words. Each word must also find itself in a buyer's frame
+    ("We sell to <word>."), so a word the matcher cannot read is caught here
+    rather than on the board (third review, 2026-12-15: a bare word names
+    nobody)."""
     import placements
     schema = json.loads((DATA / "schema.json").read_text())
     errors = 0
@@ -10024,7 +10026,7 @@ def check_every_group_names_its_buyers() -> int:
                            f"through an extra placement")
             continue
         for w in words:
-            if s["name"] not in placements.buyers_named(f"x {w} x", pats):
+            if s["name"] not in placements.buyers_named(f"We sell to {w}.", pats):
                 errors += fail(f"{s['name']}: the buyer word {w!r} does not find itself")
     return errors
 

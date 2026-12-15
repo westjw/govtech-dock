@@ -318,35 +318,72 @@ def buyer_patterns(schema: dict) -> dict[str, list[re.Pattern]]:
     return out
 
 
-# A JOB AD'S BOILERPLATE NAMES NO BUYER (review, 2026-12-15). The buyer words
-# name a group's buyer where the ad says who the company sells to; the same
-# words turn up in the parts of an ad that are about the job itself - the
-# degree it asks for ("an accredited institution of higher education"), the
-# benefits ("pre-tax public transportation passes"), the office ("close to
-# the airport", "access to tennis courts"), its terms ("a 90-day probation
-# period"), its schedule ("time permitting"), the EEO statement, a health
-# policy, a volunteering programme, an invitation ("former teachers
-# welcome"). The owner's rule files a role under another group "only when the
-# job ad names that buyer", so those words name nobody.
+# A BUYER WORD NAMES A BUYER ONLY IN A BUYER'S FRAME (third review,
+# 2026-12-15). The owner: "other groups get a role only when the job ad names
+# that buyer". The buyer words name a group's buyer where the ad presents
+# that buyer as the company's customer, its user or its market; the same
+# words turn up, as often as not, in the parts of an ad about the job itself
+# - the degree it asks for ("an accredited institution of higher
+# education"), the benefits ("a public transit pass"), the office ("near
+# city hall"), a background check ("conducted by the state police"), the EEO
+# statement, a hobby ("a thriving music scene and outdoor recreation").
+# Two designs failed on fresh sentences both ways: reading every word read
+# the boilerplate, and cutting each job term's span (below) cut too little
+# of the boilerplate and too much of the buyer sentences.
 #
-# WHAT IS CUT IS THE BOILERPLATE, NOT THE SENTENCE (second review, same day).
-# Cutting every clause that held a cue word lost real buyer sentences:
-# "Located in Austin, we build software used by 300 transit agencies", "drug
-# testing for treatment courts and probation", "digital transit passes for
-# 200 transit agencies". So each pattern in BOILERPLATE matches the SPAN it is
-# about - its cue and the words the cue governs ("located in" and the place,
-# up to a comma or the word that starts the next thought; "Bachelor's degree"
-# and the field or school after "in" or "from") - and only that span is cut;
-# the rest of the clause is still read. Each cue is held to its job-terms
-# frame: "of accredited" only after a degree, "top universities" only where
-# the company recruits, "guidance" only a health authority's, "drug testing"
-# only what an applicant must pass, "free parking" not "checkout-free
-# parking". Two frames are about hiring from end to end and cut their whole
-# clause (BOILERPLATE_CLAUSES): the EEO statement, whose lists run over
-# commas ("without regard to race, color, ... or Medicaid"), and an
-# invitation to apply. Precision over reach still: a role no clause files is
-# filed under its company's main group. selftest's
-# check_a_job_ads_boilerplate_names_no_buyer holds both lists.
+# So a buyer word counts only inside a FRAME that presents it as a buyer:
+#   - a customer cue before it, in its clause (_CUES): "software for" (but
+#     not "a stipend for", _PERK), serve, help, power, support, "used by /
+#     at / on", "trusted by", "built for", sell to, "partner with", "work
+#     with", "customers include", "markets:", targets, "aimed at", "provides
+#     ... with", "implementations at", across, "on behalf of" - but none
+#     before the company's own people ("we support employees who coach",
+#     _OWN_PEOPLE), and "can be used on" is a perk's use; "experience in"
+#     and its kin for a market only (_MARKET_CUE, never an occupation);
+#   - the subject of its clause, before "rely on us", "use our", "run their
+#     billing on Acme", "trust our", "manage ... with us", "struggle", "are
+#     among our customers", "make up our largest market" (_SUBJECT);
+#   - a market word after it (_AFTER): "<buyer> sales", "market",
+#     "customers", "accounts", "account executive", "software",
+#     "<buyer> experience" for a market (K-12, higher education, public
+#     safety) and never an occupation (police, teaching, 911 dispatch,
+#     _OCCUPATION), and organisations in the plural ("police departments",
+#     "youth sports orgs");
+#   - a count of them ("300 transit agencies", "hundreds of colleges",
+#     _COUNT) or their reach ("school districts nationwide", "in 40
+#     states", _REACH);
+#   - organisations named after "at" ("pricing at airport parking
+#     facilities", _AT), a role's title ("Account Executive, K-12", _TITLE)
+#     or the product as its clause's subject ("Our platform keeps school
+#     districts safe", _PRODUCT);
+#   - a product line for government buyers ("Medicaid claims and pharmacy
+#     for states", _FOR_GOV), or a market named first ("In higher
+#     education, it supports ...", _IN).
+# A job term frames a buyer as none of these: "pre-tax transit passes",
+# "near the airport", "a background check by the state police", "community
+# college coursework", "two years of police experience" name nobody.
+#
+# THE BOILERPLATE IS STILL CUT FIRST, so a frame word inside a job term
+# reads nothing - "commuter benefits for public transit", "paid volunteer
+# days to serve in public schools", "proud supporters of local youth
+# sports". Each pattern in BOILERPLATE matches the SPAN it is about - its cue
+# and the words the cue governs ("located in" and the place; "Bachelor's
+# degree" and the field or school after "in" or "from") - and only that span
+# is cut; the rest of the clause is still read. Each cue is held to its
+# job-terms frame: "of accredited" only after a degree, a degree only as a
+# requirement ("a degree", "degree in"; not "we verify degrees"), "top
+# universities" only where the company recruits, an office only the
+# company's own ("our office in Denver"; not "district attorney offices in
+# Texas"), "guidance" only a health authority's, "drug testing" only what an
+# applicant must pass, "free parking" not "checkout-free parking", a sponsor
+# only of the local team. Two frames are about hiring from end to end and
+# cut their whole clause (BOILERPLATE_CLAUSES): the EEO statement, whose
+# lists run over commas ("without regard to race, color, ... or Medicaid"),
+# and an invitation to apply. Precision over reach still: a role no frame
+# files is filed under its company's main group. selftest's
+# check_a_job_ads_boilerplate_names_no_buyer holds both lists: every
+# review's sentences, and a held-out set written before the frames were
+# tuned on it. buyer_frames says which frame read each word.
 #
 # The words a cue governs (_NP): a determiner or two, then up to eight words,
 # never across a comma, a bar or a clause end, and never past a word that
@@ -370,19 +407,33 @@ _NPS = _NP + r"(?:\s*,(?:\s+(?:and|or)\b)?" + _NP + r")*"
 # "or" and running to the next mark - so "Located in Austin, police
 # departments use it" and "near Chicago, and police departments in 40 states
 # use it" stop at the comma
-_NPL = (_NP + r"(?:\s*,(?=(?:\s+(?!(?:" + _NEXT + r")\b)[\w'/.&-]+){0,7}?\s+(?:and|or)\s)"
+_NPL = (_NP + r"(?:\s*,(?=(?:\s+(?!(?:" + _NEXT + r")\b)[\w'/.&-]+){0,7}?,?\s+(?:and|or)\s)"
         + _NP + r"(?=\s*(?:[,;:.!?)]|$)))*")
 # what follows "close to" / "near" when it is a place: a determiner, a
 # transit word or a proper name - not "close to 500 transit agencies", not
-# "near real-time"
+# "near real-time", and not the organisations a company serves ("we stay
+# close to the transit agencies that rely on us")
 _PLACE = (r"(?=\s+(?:(?:the|our|a|an|major|downtown|public|several|two|three|light rail"
-          r"|transit|metro|commuter)\b|(?-i:[A-Z])))")
+          r"|transit|metro|commuter)\b|(?-i:[A-Z])))"
+          r"(?!(?:\s+[\w'.-]+){1,4}?\s+(?:agencies|departments|districts|authorities|customers"
+          r"|clients|users|partners|operators|providers|organi[sz]ations)\b)")
+# a commute's object, not the transit agencies a company sells commuter
+# programs to
+_COMMUTE = (r"(?: for (?:public |your |daily )?(?:transit|transportation|commut\w*|parking|travel"
+            r"|the bus|buses|rail|trains?)\b(?!\s+(?:agenc|authorit|operator|district|provider|system"
+            r"|rider|user|customer|employer)\w*)(?:" + _NP + r")?)?")
 # the people a job ad invites ("former teachers", "retired police officers
 # and firefighters")
 _FORMER = (r"(?:(?:k-12|school|public school|law enforcement|police|fire) )?(?:teachers?"
            r"|educators?|principals?|officers?|firefighters?|librarians?|case ?workers?"
            r"|dispatchers?|nurses?|social workers?|administrators?|superintendents?|judges?"
            r"|prosecutors?|police|cops?)")
+# who conducts or grants it ("a background check conducted by the state
+# police"), and what a check is for ("a TSA background check for airport
+# access")
+_BY = (r"(?:\s+(?:conducted|administered|performed|completed|run|processed|done|issued))?"
+       r"(?:\s+(?:by|through|with|from|via)\b" + _NPS + r")?")
+_CHECK_BY = _BY.replace("by|through", "by|for|through")
 BOILERPLATE = (
     ("the degree it asks for",
      r"(?:\b(?:bachelor|master|associate|doctoral|doctorate|graduate|undergraduate|college"
@@ -391,30 +442,29 @@ BOILERPLATE = (
      r"|\b(?:master|bachelor|associate|doctor)s? of\b" + _NP +
      r"|(?-i:\b(?:BA|BS|BSc|MA|MS|MSc|MBA|MPA|MPH|MSW|JD|PhD|B\.A\.|B\.S\.|M\.A\.|M\.S\.)"
      r"(?:\s*/\s*(?:BA|BS|BSc|MA|MS|MSc|MBA|MPA|MPH|MSW))*(?![\w.]))"
-     r"|\bdegrees?\b|\bcoursework\b|\bhigh school diploma\b|\bdiploma (?:or (?:a )?(?:ged|equivalent)"
+     r"|\b(?:an?|your|the)\s+degree\b|\bdegrees?(?=\s+(?:in|from)\b)|\bdegrees? (?:is |are )?"
+     r"(?:required|preferred)\b"
+     r"|(?:\b(?:some|college|university|graduate|undergraduate|community college|related|relevant"
+     r"|prior|technical)\s+)*\bcoursework\b|\bhigh school diploma\b|\bdiploma (?:or (?:a )?(?:ged|equivalent)"
      r"|required|preferred)\b|\bged\b|\bph\.? ?d\b)"
      r"(?:\s+(?:in|from|of|at)\b" + _NPS + r")*"
      r"|\bgraduat(?:e|es|ed|ing|ion) (?:of|from)\b" + _NPS +
      r"|\b(?:enrolled|studying|studies) (?:in|at) (?:an? )?accredited\b" + _NP +
      r"|\bequivalent combination of\b"),
-    ("the experience it asks for",
-     r"\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\+?(?: or more)? years?(?: of)?"
-     r"(?: [\w-]+){0,2} experience\b"
-     r"|\b(?:prior |previous |past )?(?:work )?experience as an?\b" + _NPS),
     ("its benefits",
      r"\bpre-?tax\b(?:" + _NP + r")?"
      r"|\b(?:commut(?:er|ing) (?:benefits?|pass(?:es)?|programs?|checks?|subsid\w*|costs?"
      r"|allowance|reimburse\w*|stipend)|(?:public )?(?:transit|transportation|commute|parking"
-     r"|travel|mileage) (?:benefits?|subsid\w*|allowance|reimburse\w*|stipend))\b"
-     r"(?: for (?:public |your |daily )?(?:transit|transportation|commut\w*|parking|travel"
-     r"|the bus|buses|rail|trains?)\b(?:" + _NP + r")?)?"
+     r"|travel|mileage) (?:benefits?|subsid\w*|allowance|reimburse\w*|stipend))\b" + _COMMUTE +
      r"|\b(?:gym|fitness|wellness|phone|internet|home office) (?:reimburse\w*|subsid\w*|allowance"
-     r"|stipend|benefits?)\b(?: for\b" + _NP + r")?"
+     r"|stipend|benefits?)\b(?: for\b(?!(?:\s+[\w'-]+){0,4}?\s+(?:employees|staff|agencies"
+     r"|departments|districts|members|workers|personnel|teams)\b)" + _NP + r")?"
      r"|(?<![\w-])(?:subsidi[sz]ed|free|discounted|reduced|monthly|annual|reimbursed"
      r"|company-paid|employer-paid) (?:public )?(?:transit|transportation|bus|rail|metro"
-     r"|commuter|parking|train)(?: and (?:parking|transit))? (?:pass(?:es)?|cards?)\b"
+     r"|commuter|parking|train)(?: and (?:parking|transit))? (?:pass(?:es)?|cards?)\b" + _COMMUTE +
      r"|\b(?:reimburse\w*|subsidi[sz]ed|allowance|stipend) for (?:public |your )?"
-     r"(?:transportation|transit|parking|commut\w*)"
+     r"(?:transportation|transit|parking|commut\w*)\b(?!\s+(?:agenc|authorit|operator|district"
+     r"|provider|system|rider|user|customer|employer)\w*)"
      r"|\b40[13] ?\(?[kb]\)?|\bpaid (?:time off|leave|holidays|parental|sick)\b|\bpto\b"
      r"|\bparental leave\b|\b(?:medical|health),? (?:and )?dental\b|\bdental,? (?:and )?vision\b"
      r"|\b(?:dental|vision) (?:insurance|coverage|plans?|benefits)\b"
@@ -429,7 +479,8 @@ BOILERPLATE = (
      r"|\binvest(?:s|ing|ment)? in (?:your |our |the )?(?:people|team|employees?|staff|workforce"
      r"|careers?|professional|personal|growth|development|learning|training)\b(?:" + _NP + r")?"
      r"|\bfor (?:every|each|all|our) (?:employees?|team members?|staff(?: members?)?)\b"
-     r"|\b(?:employee |exclusive )?discounts? (?:at|on)\b" + _NP),
+     r"|\b(?:(?:employee|exclusive|member|staff|corporate) discounts?|discounts?(?= (?:at|on)"
+     r" (?:local|nearby|area|partner|select|participating|popular)\b)) (?:at|on)\b" + _NP),
     ("the office and what is near it",
      r"\b(?:close|next|adjacent) to\b" + _PLACE + _NPL +
      r"|\bnear(?:by)?\b" + _PLACE + _NPL +
@@ -439,15 +490,17 @@ BOILERPLATE = (
      r"|\bwalking distance(?: (?:of|to|from)\b(?:" + _NPL + r")?)?"
      r"|\b(?:short|quick|easy) (?:walk|drive|ride|commute) (?:from|to)\b" + _NPL +
      r"|\bsteps (?:from|away from|to)\b" + _NPL +
-     r"|\baccessible (?:by|via|from)\b" + _NPL +
+     r"|\baccessible (?:by|via|from)\b" + _PLACE + _NPL +
      r"|\beasy access to(?=\s+(?:public transit|public transportation|light rail|highways?"
      r"|freeways?|interstates?|downtown|restaurants|transit|metro|the (?:airport|highway"
      r"|freeway|interstate))\b)" + _NPL +
-     r"|\blocated (?:in|at|near|on|off|across|next to|downtown|just|within|close to)\b(?:" + _NPL + r")?"
+     r"|\blocated (?:in|at|near|on|off|across|next to|downtown|just|within|close to)\b(?:"
+     + _PLACE + _NPL + r")?"
      r"|\bacross (?:the street )?from\b" + _NPL +
      r"|\bconvenient(?:ly)? (?:located|to)\b(?:" + _NPL + r")?"
-     r"|\b(?:office|offices|headquarters|hq|campus)(?: (?:is|are|sits|sit))?(?: located)?"
-     r" (?:in|near|close to|next to|by|at|on)\b" + _NPL +
+     r"|\b(?:our|the|an?|its|their|company|corporate|main|regional)\s+(?:(?-i:[A-Z])[\w-]*\s+)?"
+     r"(?:office|offices|headquarters|hq|campus)(?: (?:is|are|sits|sit))?(?: located)?"
+     r" (?:in|near|close to|next to|by|at|on)\b" + _PLACE + _NPL +
      r"|\baccess to (?:an? |the |our )?(?:on-?site |free |nearby )?(?:gym|fitness|tennis|pool"
      r"|aquatics|recreation|community|basketball|pickleball|amenit\w*|wellness|parks?|trails?)\b"
      r"(?:" + _NPL + r")?"
@@ -459,7 +512,8 @@ BOILERPLATE = (
      r"|recreation|hiking|skiing|beaches)\b"
      r"|\benjoy (?:the |our |easy )?(?:[\w-]+ ){0,2}(?:outdoor recreation|outdoors?|mountains"
      r"|beaches|lifestyle|sunshine)\b"
-     r"|\b(?:recruit\w*|hir(?:e|es|ed|ing)) (?:from|at|on)\b" + _NPS + r"|\bcampus recruit\w*"
+     r"|\brecruit\w* (?:from|at|on)\b(?=(?:\s+[\w'-]+){0,3}?\s+(?:universities|colleges|campus"
+     r"|campuses|schools|programs|bootcamps|academies|hbcus)\b)" + _NPS + r"|\bcampus recruit\w*"
      r"|\b(?:alumni|alums|grads) (?:of|from)\b" + _NPS +
      r"|(?<![\w-])free (?:on-street |on-site |covered |garage |street |employee )?(?:parking"
      r"|lunch(?:es)?|snacks|meals)\b"
@@ -472,10 +526,13 @@ BOILERPLATE = (
      r"|\b(?:\d+|one|two|three|four|six|nine|twelve)[- ](?:day|week|month|year) probation\b"
      r"|\bat-will\b"
      r"|\b(?:pass|passing|undergo|complete|satisfactory|successful(?:ly)?)\b(?: (?:an?|the)\b)?"
-     r"(?: [\w-]+){0,2} background (?:checks?|screening|investigation)\b"
-     r"|\bbackground (?:checks?|screening|investigation) (?:is |are |will be )?required\b"
+     r"(?: [\w-]+){0,2} background (?:checks?|screening|investigation)\b" + _CHECK_BY +
+     r"|\bbackground (?:checks?|screening|investigation) (?:is |are |will be )?(?:required\b"
+     r"|(?:conducted|administered|performed|completed|run|processed|done)\b" + _CHECK_BY + r")"
+     r"|\b(?:security |cjis |tsa |police )?clearances? (?:from|by|through|with|for|to (?:work|access"
+     r"|enter)(?: in| at| on)?)\b" + _NPS +
      r"|\bsubject to\b" + _NP +
-     r"|\bmust (?:pass|undergo|complete|obtain|maintain|hold|possess)\b" + _NP +
+     r"|\bmust (?:pass|undergo|complete|obtain|hold|possess)\b" + _NP + _BY +
      r"|\bpolice (?:checks?|clearance|record)\b|\bcriminal (?:records?|history|background)"
      r" (?:checks?|screening)\b"
      r"|\b(?:pre-employment|random|post-accident|reasonable suspicion) (?:drug|alcohol)\b"
@@ -498,33 +555,43 @@ BOILERPLATE = (
      r"|mandates?|protocols)\b"
      r"|\b(?:cdc|osha) (?:guidance|guidelines)\b"),
     ("an invitation to apply",
-     r"\b(?:former|retired|ex-)\s*" + _FORMER + r"(?:(?:,| and| or|, and|, or) " + _FORMER + r")*\b"),
+     r"\b(?:former|retired|ex-)\s*(?:[\w-]+\s+){0,3}?(?:" + _FORMER + r"|employees?|staff|personnel"
+     r"|professionals?|workers?|leaders?|officials?|executives?|directors?|chiefs?|managers?)"
+     r"(?:(?:,| and| or|, and|, or) " + _FORMER + r")*\b"),
     ("a volunteering programme",
      r"\b(?:paid )?volunteer(?:ing)? (?:time(?: off)?|days?|hours|opportunit\w*|events?|leave)\b"
      r"(?: to (?:serve|volunteer|help|support|give back|work)(?: (?:in|at|with|for)\b)?" + _NPS + r")?"
-     r"|\bvolunteer(?:s|ing|ed)? (?:at|with|in)\b" + _NP +
+     r"|(?<!\bhelp )(?<!\bhelps )(?<!helping )(?<!\bfor )(?<!manage )(?<!manages )"
+     r"\bvolunteer(?:s|ing|ed)? (?:at|with|in)\b" + _NP +
      r"|\bvto\b|\bgiv(?:e|es|ing) back\b(?: to\b" + _NP + r")?"
      r"|\bcommunity service\b|\bdonation matching\b|\bmatching gifts?\b"
      r"|\b(?:charitable (?:giving|donations?|contributions?|match\w*)|match(?:es|ing)? (?:your |our |"
      r"employees'? |employee )?(?:charitable )?(?:donations?|gifts?|contributions?))\b"
      r"(?: (?:to|for)\b" + _NPS + r")?"
-     r"|\b(?:proud )?(?:sponsors?|supporters?) of\b" + _NP +
+     r"|\b(?:proud )?(?:sponsors?|supporters?) of(?=\s+(?:our |the |a )?(?:local|community|area"
+     r"|neighborhood|kids|hometown)\b)" + _NP +
      r"|\b(?:coach|coaches|coaching|sponsor|sponsors|sponsoring)"
      r" (?:local |our |my |their |kids'? )?(?:youth|little league"
      r"|kids|high school|club)\b(?:" + _NP + r")?"),
 )
 # Frames that are about hiring from the first word of their clause to the
-# last: the clause is cut whole.
+# last: the clause is cut whole. An EEO term followed by what a company makes
+# of it is a product line, not the statement ("E-Verify compliance software
+# for school districts", "affirmative action plan software", "reasonable
+# accommodation case management").
+_AS_PRODUCT = (r"(?![\s),(/-]+(?:[\w-]+[\s),(/-]+){0,3}?(?:software|tools?|platforms?|solutions?"
+               r"|compliance|case management|management|data|plans?|reporting|tracking|analytics"
+               r"|training|services|modules?|workflows?)\b)")
 BOILERPLATE_CLAUSES = (
     ("its EEO statement",
-     r"\bequal (?:employment )?opportunity\b|\beeo\b|\baffirmative action\b|\bwithout regard to\b"
+     r"(?:\bequal (?:employment )?opportunity\b|\beeo\b|\baffirmative action\b|\bwithout regard to\b"
      r"|\bprotected (?:veteran|class|characteristic|status)|\breasonable accommodations?\b"
      r"|\be-verify\b|\bfair chance (?:ordinance|act|hiring|employer|initiative|law)s?\b"
      r"|\bgenetic information\b|\bsexual orientation\b|\bgender identity\b|\bnational origin\b"
      r"|\bpay transparency\b|\barrest (?:and|or) conviction\b"
      r"|\bqualified (?:applicants|candidates) (?:will )?(?:receive|be considered|are considered"
      r"|regardless)\b|\bqualified (?:applicants|candidates) with (?:arrest|criminal|conviction)"
-     r"|\b(?:does|do|will) not discriminate\b"),
+     r"|\b(?:does|do|will) not discriminate\b)" + _AS_PRODUCT),
     ("an invitation to apply",
      r"\b(?:encouraged|invited|welcome|welcomed) to apply\b|\bwelcome\W*$"),
 )
@@ -583,14 +650,287 @@ def buyer_text(clause: str) -> str:
     return "".join(out)
 
 
+# ------------------------------------------------- the frames that name a buyer
+
+# The occupations a market frame ("<buyer> experience", "experience in
+# <buyer>") never reads as a buyer: "two years of police experience" is a job
+# history; "5 years of K-12 experience" is a market.
+_OCCUPATION = re.compile(
+    r"police|law enforcement|sheriff|first responder|firefight|fire (?:department|service|rescue)"
+    r"|fire and EMS|(?-i:EMS)|emergency medical|911|9-1-1|dispatch|emergency communications"
+    r"|correction|jail|detention|teacher|case ?worker|librarian|probation|parole|judge|prosecut"
+    r"|public defender|legal aid|engineer|planner|clerk|manager|administrator|superintendent"
+    r"|criminal justice|child welfare|foster care|social services|human services", re.I)
+# A customer cue, governing the rest of its clause.
+_CUES = (
+    # what the company does for them
+    r"\bserv(?:e|es|ed|ing)\b(?!\s+(?:as|on|in)\b)",
+    r"\bhelp(?:s|ed|ing)?\b",
+    r"(?<!public )\bpower(?:s|ed|ing)?\b",
+    r"\bsupport(?:s|ed|ing|ers? of)?\b(?!\s+(?:our |the )?local\s+(?!(?:governments?|agencies"
+    r"|jurisdictions|municipalities|law enforcement|public sector)\b))",
+    r"\b(?:equip|enabl|empower|connect|protect|moderniz|digitiz|streamlin|automat|simplif)\w*",
+    # who uses it
+    r"(?<!can be )(?<!may be )(?<!could be )"
+    r"\b(?:used|deployed|installed|adopted|chosen|selected|relied on|licensed|implemented|operated"
+    r"|live|trusted|loved|preferred|contracted|offered|sold|marketed|delivered)\s+(?:\w+\s+){0,2}?"
+    r"(?:by|in|at|on|across|throughout|with|to)\b",
+    r"\b(?:built|designed|made|purpose-built|tailored|created|developed|engineered|optimi[sz]ed)"
+    r"\s+(?:\w+\s+){0,2}?for\b",
+    # selling to them, working with them
+    r"\bsell(?:s|ing)?\b|\bsold\b|\bsales (?:to|into)\b",
+    r"\b(?:provid|deliver|bring|market|pitch|present|demo)\w*\s+(?:[\w'/.&-]+\s+){0,6}?(?:to|into)\b",
+    r"\bappl(?:ies|ied|ying)\s+(?:[\w'/.&-]+\s+){1,6}?to\b",
+    r"\b(?:provid|offer|giv|equip|furnish)\w*\b(?=(?:\s+[\w'/.&-]+){1,8}?\s+with\b)",
+    r"\btarget(?:s|ed|ing)?\b|\baim(?:s|ed|ing)?\s+(?:\w+\s+)?at\b|\bcater(?:s|ed|ing)?\s+to\b"
+    r"|\b(?:geared|oriented)\s+(?:to|toward|towards|for)\b|\baddress(?:es|ed|ing)\b"
+    r"|\bpitch(?:es|ed|ing)\b|\b(?:lists|names)\b(?!\s+of\b)",
+    r"\b(?:implementations?|deployments?|installations?|rollouts?|pilots?)\s+(?:\w+\s+){0,2}?"
+    r"(?:at|with|in|across|for)\b",
+    r"\bpartner(?:s|ed|ing|ships?)?\s+(?:\w+\s+)?(?:with|of|to|for)\b",
+    r"\b(?:work|works|working|worked)\s+(?:\w+\s+){0,3}?(?:with|alongside)\b",
+    r"\b(?:relationships?|engage\w*|collaborat\w*|footprint)\s+(?:\w+\s+)?(?:with|among)\b",
+    r"\b(?:advisor|adviser|partner|provider|vendor|supplier)\s+(?:to|of|for)\b",
+    r"\b(?:customers?|clients?|buyers?|audiences?|markets?|sectors?|segments?|verticals?|industries"
+    r"|settings|spaces|site types|uses|use cases|sector headings|customer base|client base|user base"
+    r"|users|kinds of (?:clients|customers|buyers))"
+    r"\s+(?:\w+\s+){0,6}?(?:include|includes|included|including|such as|like|are|range|ranging|span"
+    r"|spanning|across|in|from|cover|covers|counts?|as)\b",
+    r"\b(?:customers?|clients?|buyers?|markets?|sectors?|segments?|verticals?|industries|audiences?)"
+    r"\s*:",
+    r"\b(?:case stud(?:y|ies)|customer stor(?:y|ies)|testimonials?)\b",
+    r"\bon behalf of\b",
+    r"\b(?:expand|grow)\w*\s+(?:\w+\s+){0,2}?(?:into|in|across|within)\b",
+    r"\b(?:focus(?:ed|es|ing)?|speciali[sz]\w+|dedicated|exclusively)\s+(?:on|in|to)\b",
+    r"\b(?:territory|territories|book of business|accounts?|portfolio)\s+(?:of|across|in|covering"
+    r"|with|at|including)\b",
+    r"\bacross\b(?!\s+(?:the street\s+)?from\b)",
+    r"\bthroughout\b",
+)
+_CUE = re.compile("|".join(_CUES), re.I)
+# ... and none of them frames the company's own people ("we support
+# employees who coach youth sports", "a program for employees of public
+# universities"): a cue followed by them names no customer.
+_OWN_PEOPLE = re.compile(r"\s+(?:(?:our|all|every|each|eligible|new|full-time|its|your)\s+)?"
+                         r"(?:employees?|staff|team ?members?|team|people|you|yourself|everyone"
+                         r"|families|dependents)\b", re.I)
+# "for" presents its object as the customer ("software for transit
+# agencies"), unless what comes before it is a perk or a sum ("a stipend
+# for", "commuter benefits for", "time off for", "$100 a month for").
+_FOR = re.compile(r"\bfor\b", re.I)
+_PERK = re.compile(
+    r"(?:\b(?:stipends?|reimburse\w*|allowances?|subsid\w*|budgets?|credits?|discounts?|pass(?:es)?"
+    r"|cards?|benefits?|insurance|coverage|leave|off|pto|days?|hours?|weeks?|months?|years?"
+    r"|available|eligible|covered|paid|memberships?|match(?:es|ing)?|perks?|funds?|dollars|money"
+    r"|time)|\$[\d,.]+k?|\b\d[\d,.]*k?)\s+(?:(?:is|are|be|also)\s+)*$", re.I)
+# A market cue: a market, never an occupation ("experience in K-12", not
+# "experience in law enforcement").
+_MARKET_CUE = re.compile(
+    r"\b(?:experience|expertise|background|knowledge|familiarity|understanding|track record)"
+    r"\s+(?:\w+\s+){0,2}?(?:in|with|within|across|of|serving|supporting)\b", re.I)
+# A role's title: the role, then a separator, then the market it serves
+# ("Account Executive, K-12", "Sales Director - Higher Education",
+# "Implementation Consultant-Enterprise Courts and Justice").
+_ROLE = (r"account (?:executive|manager|director|lead)|sales(?:\s+[\w-]+){0,2}?"
+         r"|business development(?:\s+[\w-]+)?|(?:customer|client) (?:success|experience|services?)"
+         r"(?:\s+[\w-]+)?|implementation(?:\s+[\w-]+)?|solutions? (?:engineer|consultant|architect"
+         r"|specialist|executive)|consultant|specialist|strategist|executive|representative|director"
+         r"|manager|engineer|lead|analyst|architect|vp|vice president|head|trainer|advisor")
+_TITLE = re.compile(r"\b(?:" + _ROLE + r")\s*(?:[,:(/]|\s-\s|-(?=(?-i:[A-Z]))|\s-(?=\s))", re.I)
+# The product as its clause's subject ("Our platform keeps school districts
+# safe", "Grants management that keeps housing authorities in line").
+_PRODUCTS = (r"platforms?|software|solutions?|products?|apps?|applications?|systems?|tools?"
+             r"|technolog(?:y|ies)|services|sensors?|cameras?|assistants?|marketplace|portal|network"
+             r"|registr(?:y|ies)|management|suite|(?-i:AI|EHR|CAD|RMS|ERP|CRM|SaaS)")
+_PRODUCT = re.compile(r"\b(?:our|the|its|this|their)\s+(?:[\w'-]+\s+){0,3}?(?:" + _PRODUCTS + r")\b"
+                      r"|\b(?:" + _PRODUCTS + r")\s+(?:that|which)\b", re.I)
+_GOVERNING = (_CUE, _TITLE, _PRODUCT)
+# The subject of its clause: what comes before these, back to the last cut.
+_SUBJECT = re.compile(
+    r"\b(?:rel(?:y|ies|ied)|depend(?:s|ed)?|count(?:s|ed)?)\s+on\b"
+    r"|\b(?:runs?|ran)\s+(?:[\w'-]+\s+){0,3}?on\s+(?:us|our|it|(?-i:[A-Z])[\w-]+)\b"
+    r"|\b(?:use|uses|used|using|choose|chooses|chose|trust|trusts|trusted|license|licenses|licensed|buy"
+    r"|buys|bought|purchase|purchases|purchased|adopt|adopts|adopted|deploy|deploys|deployed|turn"
+    r"|turns|turned|love|loves|partner|partners|partnered|work|works|worked)\s+(?:to\s+|with\s+)?"
+    r"(?:us|our|it|its|this|these|the\s+(?:\w+\s+)?(?:platform|product|software|app|system"
+    r"|solution|tool|technolog(?:y|ie)|data|service|network|database)s?"
+    r"|(?:the\s+)?(?-i:[A-Z])[\w-]+)\b"
+    r"|\b(?:manage|manages|managed|log|logs|logged|sign|signs|signed)\s+(?:\w+\s+){0,2}?"
+    r"(?:with|through|via|on|in|into)\s+(?:us|our)\b"
+    r"|\b(?:struggle|struggles|struggled|struggling|need|needs|face|faces|spend|spends|lack|lacks"
+    r"|deserve|deserves|waste|wastes|get|gets|gain|gains)\b"
+    # "Fire departments are among the buyers", "Colleges form another named
+    # group", "transit operators are listed"
+    r"|\b(?:is|are|was|were|form|forms|remain|remains|become|becomes|make up|makes up|made up)"
+    r"\s+(?:\w+\s+){0,4}?"
+    r"(?:buyers?|customers?|clients?|users|markets?|audiences?|verticals?|segments?|groups?"
+    r"|partners)\b"
+    r"|\bamong\s+(?:\w+\s+){0,3}?(?:clients|customers|buyers|users|markets|sectors|settings"
+    r"|deployments|industries|segments|verticals|audiences)\b"
+    r"|\b(?:named|listed|cited|featured)\s+(?:on|in|as|among)\b"
+    r"|\b(?:is|are)\s+(?:also\s+)?(?:listed|named|cited|featured|served|supported|targeted"
+    r"|represented)\b|\b(?:appears?|appeared)\s+(?:\w+\s+)?(?:on|in|among)\b"
+    r"|\b(?:is|are|was|were)\s+(?:also\s+|now\s+|already\s+)?using\b", re.I)
+# A market word after it: what the buyer is to the company, or what the
+# company makes for it. Organisations in the plural only ("police
+# departments"): a single one ("the local police department") is a place.
+_MARKETS = (r"sales|selling|markets?|marketplace|customers?|clients?|accounts?|verticals?|sector"
+            r"|space|segments?|industry|buyers?|prospects?|territor(?:y|ies)|deals?|contracts?"
+            r"|procurement|rfps?|partners|practice|business|community|communities|members"
+            r"|beneficiaries|recipients|enrollees|participants|populations?|staff|employees"
+            r"|personnel|workforce|leaders|administrators|professionals|teams|users"
+            r"|departments|agencies|districts|authorities|offices|organi[sz]ations|orgs"
+            r"|institutions|operators|providers|leagues|clubs|associations|boards|bureaus"
+            r"|governments|entities|software|platforms?|solutions?|technolog(?:y|ies)|tech|tools"
+            r"|apps?|applications|products|case management|management|modernization|scheduling"
+            r"|routing|ticketing|payments?|billing|registration|analytics|compliance|reporting"
+            r"|workflows?|operations|(?-i:SaaS|CAD|RMS|ERP|CRM|EHR)|systems|suites?|network"
+            r"|communications|notifications?|data|courseware|curriculum|content|equipment|devices"
+            r"|hardware|vehicles|cameras|radios|drones|signage|displays|kiosks|sensors|assessments"
+            r"|reports|report writing|call handling|enrollment|eligibility|records management"
+            r"|broadband|modules|programs"
+            r"|account (?:executives?|managers?|directors?)|business development|(?-i:BDRs?|SDRs?)"
+            r"|customer success|client success|solutions? (?:engineers?|consultants?|architects?)"
+            r"|implementations?|consultants?|specialists?|strategists?|(experience)")
+_GAP = (r"(?:'s|s')?(?:,?\s+(?!(?:for|to|at|in|with|by|from|near|of|on|is|are|was|were|be|has|have"
+        r"|that|which|who|we|our|you|the|a|an|its|their)\b)[\w'/-]+){0,4}?")
+_AFTER = re.compile(_GAP + r"\s+(?:" + _MARKETS + r")\b", re.I)
+# How many of them ("300 transit agencies", "hundreds of colleges"), not a
+# span of time or distance ("5 years of", "50 miles of").
+_COUNT = re.compile(
+    r"(?:(?<![\w$.,/-])\d{1,3}(?:,\d{3})+|(?<![\w$.,/-])\d+|\bhundreds|\bthousands|\bdozens"
+    r"|\bmillions|\bhalf|\bmajority|\bevery|\beach)\+?%?(?:\s+of)?"
+    r"(?:\s+(?!(?:years?|yrs|months?|weeks?|days?|hours?|hrs|minutes?|mins|miles?|km|seconds?"
+    r"|percent|people|employees|staff|members|times|per|a|an|x|dollars|million|billion|am|pm"
+    r"|the|with|for|to|at|in|on|by|from|near|into|our|your|their)\b)"
+    r"[\w.'&-]+){0,3}?\s+$", re.I)
+# How far they reach ("school districts nationwide", "in 40 states").
+_REACH = re.compile(
+    r"(?:'s|s')?(?:\s+[\w'-]+){0,2}?,?\s+(?:nationwide|worldwide|statewide|countrywide|globally"
+    r"|around the (?:world|country|globe)|across (?:the )?(?:country|nation|u\.?s\.?a?\.?"
+    r"|united states|north america|america|globe|world|continent|state|region|(?-i:[A-Z])[\w.-]+)"
+    r"|(?:in|across) (?:over |more than |nearly |all |every )?(?:\d+|fifty|all 50) (?:states|countries"
+    r"|provinces|counties|cities)|in (?:the )?(?:u\.?s\.?a?\.?|united states|north america|nation"
+    r"|country)(?![\w])|of (?:all|every) (?:sizes?|types?|kinds?|shapes))", re.I)
+# A product line for government buyers ("Medicaid enterprise systems for
+# states", "School bus cameras for districts", "Code enforcement software for
+# small and mid-size agencies"): every buyer word before it in the line names
+# the market the product is made for.
+_FOR_GOV = re.compile(
+    r"\bfor\s+(?:(?:small|mid-?si[sz]ed?|large|larger|local|state|county|city|public|municipal"
+    r"|government|federal|regional|rural|urban|tribal|and|or|&|,|-)\s*)*(?:states|districts|agencies"
+    r"|cities|counties|municipalities|governments|govs?|councils|jurisdictions|judiciaries|campuses"
+    r"|institutions|utilities|co-ops|cooperatives|authorities|operators|public sector|government)\b",
+    re.I)
+# A market named first, at the head of its clause ("In higher education,
+# it supports ..."), never after a cut (what a cut leaves may be its tail).
+_IN = re.compile(r"\s*in\s+(?:the\s+)?", re.I)
+# Organisations named after "at" ("pricing at airport parking facilities").
+_AT = re.compile(r"\bat\s+(?:[\w'&-]+\s+){0,5}?(?:departments|agencies|districts|authorities"
+                 r"|facilities|offices|organi[sz]ations|orgs|institutions|operators|providers"
+                 r"|governments)\b", re.I)
+
+
+def _frames(t: str) -> dict:
+    """Where the frames sit in t, a text of clauses joined by _CLAUSE (each
+    clause's boilerplate already cut to a bar): the ends of the governing
+    cues, the starts of the subject predicates, and the spans after "at"."""
+    gov, market = [], []
+    for pat in _GOVERNING:
+        gov += [m.end() for m in pat.finditer(t)]
+    gov += [m.end() for m in _FOR.finditer(t) if not _PERK.search(t, max(0, m.start() - 40), m.start())]
+    gov = [e for e in gov if not _OWN_PEOPLE.match(t, e)]
+    market += [m.end() for m in _MARKET_CUE.finditer(t)]
+    return {"gov": sorted(gov), "market": sorted(market),
+            "subject": sorted(m.start() for m in _SUBJECT.finditer(t)),
+            "for_gov": sorted(m.start() for m in _FOR_GOV.finditer(t)),
+            "at": [m.span() for m in _AT.finditer(t)]}
+
+
+def _framed(t: str, m: re.Match, f: dict) -> str | None:
+    """Which frame presents the buyer word m of t as a buyer, or None."""
+    a, b = m.span()
+    start = t.rfind(_CLAUSE, 0, a) + 1
+    end = t.find(_CLAUSE, b)
+    end = len(t) if end < 0 else end
+    job = bool(_OCCUPATION.search(m.group(0)))
+    if any(start <= e <= a for e in f["gov"]):
+        return "cue"
+    if not job and any(start <= e <= a for e in f["market"]):
+        return "market cue"
+    cut = max(t.rfind("|", 0, a), start)
+    if any(b <= s < end and "|" not in t[b:s] for s in f["subject"]):
+        return "subject"
+    after = _AFTER.match(t, b, end)
+    if after and (not after.group(1) or not job):
+        return "after"
+    if _COUNT.search(t, max(cut, a - 80), a):
+        return "count"
+    if _REACH.match(t, b, end):
+        return "reach"
+    if any(x <= a and b <= y for x, y in f["at"]):
+        return "at"
+    if any(b <= x < end and "|" not in t[b:x] for x in f["for_gov"]):
+        return "product line"
+    if _IN.fullmatch(t, start, a):
+        return "market first"
+    return None
+
+
+# Clauses are joined by this mark, which no buyer word, cue or frame reads
+# across (a cut inside a clause is a bar, which frames do read across).
+_CLAUSE = "¦"
+
+
+_FIRST_WORD: dict[str, str] = {}
+
+
+def _first_word(p: re.Pattern) -> str:
+    """The first word of a buyer word's pattern (_word_pattern), lower case:
+    a text without it cannot hold the word, and a substring test is much
+    cheaper than the pattern's scan. "" (always there) for any other shape."""
+    w = _FIRST_WORD.get(p.pattern)
+    if w is None:
+        head = r"(?<![A-Za-z0-9])"
+        body = p.pattern[len(head):] if p.pattern.startswith(head) else ""
+        body = body.split(r"\s+")[0].split("(?:s|S)?")[0]
+        w = _FIRST_WORD[p.pattern] = re.sub(r"\\(.)", r"\1", body).lower()
+    return w
+
+
 def buyers_named(text: str, patterns: dict[str, list[re.Pattern]]) -> list[str]:
     """The sectors whose buyer this text names, in schema order: read clause
-    by clause, with each clause's boilerplate cut out (buyer_text). The
-    clauses are joined by a bar, which no buyer word can match across."""
-    t = " | ".join(x for x in (buyer_text(c) for c in clauses(text)) if x.strip(" |"))
+    by clause, each clause's boilerplate cut out (buyer_text), and a buyer
+    word counted only in a frame that presents it as a buyer (_framed)."""
+    t = f" {_CLAUSE} ".join(x for x in (buyer_text(c) for c in clauses(text)) if x.strip(" |"))
     if not t:
         return []
-    return [s for s, ps in patterns.items() if any(p.search(t) for p in ps)]
+    f = None
+    named = []
+    low = t.lower()
+    for s, ps in patterns.items():
+        for p in ps:
+            if _first_word(p) not in low:
+                continue
+            for m in p.finditer(t):
+                if f is None:
+                    f = _frames(t)
+                if _framed(t, m, f):
+                    break
+            else:
+                continue
+            named.append(s)
+            break
+    return named
+
+
+def buyer_frames(text: str, patterns: dict[str, list[re.Pattern]]) -> list[tuple]:
+    """Every buyer word in the text as (sector, the words, its frame or None):
+    what buyers_named read and why, for a check's message or a person."""
+    t = f" {_CLAUSE} ".join(x for x in (buyer_text(c) for c in clauses(text)) if x.strip(" |"))
+    f = _frames(t)
+    return [(s, m.group(0), _framed(t, m, f)) for s, ps in patterns.items() for p in ps
+            for m in p.finditer(t)]
 
 
 def role_also(also, primary: str | None, named) -> list[dict] | None:
