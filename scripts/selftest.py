@@ -20324,7 +20324,7 @@ def check_each_role_is_mailed_once_across_the_morning_move() -> int:
     no_morning = dt.date(2026, 12, 11)                 # a Friday: trigger and fallback both missed
     manual_day = dt.date(2026, 12, 22)                 # a Tuesday, the switch on the morning
     nights = [dt.date(2026, 12, 5) + dt.timedelta(days=i) for i in range(21)]   # to 12-25
-    postings: list = []
+    postings = []
     errors_box: list = []
     with _digest_world(subs, {"generated": "2026-12-04", "postings": []}) as w:
         def run(sender, d, hour):
