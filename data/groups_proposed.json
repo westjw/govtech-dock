@@ -1,0 +1,1071 @@
+{
+ "about": "The proposed groups (sectors) and sub-groups (categories) shown to the owner on 2026-12-15, cleaned for the placement pass (scripts/place_groups.py) and its review sheet. NOTHING READS THIS FILE BUT THAT PASS: data/schema.json stays the live scheme until the owner OKs the review sheet and the migration writes the new names. Each sub-group carries a short code the model answers with, one neutral sentence saying what belongs there, and `from`: the old 'Sector / Category' pairs whose companies it draws from, for the migration's renamed map. `retired` lists the old catch-alls that end with no single home. Sub-groups whose action was 'remove' (the catch-alls, Corrections, Streets, Elections, Libraries, Permitting & Licensing) and the old categories that only split or merge away are not destinations and are left out.",
+ "decided_on": "2026-12-15",
+ "cap": {
+  "rule": "Main group plus 2, and up to 5 for big multi-line suites you name (Tyler, Esri, Axon, CentralSquare, Conduent, Granicus)",
+  "extras": 2,
+  "suite_extras": 4,
+  "suites": [
+   "tyler-technologies",
+   "esri",
+   "axon",
+   "centralsquare-technologies",
+   "conduent",
+   "granicus"
+  ]
+ },
+ "sectors": [
+  {
+   "name": "Public Safety",
+   "action": "split",
+   "subgroups": [
+    {
+     "code": "PS1",
+     "name": "911, Dispatch & Radio",
+     "action": "new",
+     "says": "Computer-aided dispatch, NG911 call handling, PSAP tools, logging recorders, radio consoles and station alerting bought by 911 and emergency communications centers.",
+     "from": [
+      "Public Safety / EMS",
+      "Public Safety / Police",
+      "Public Safety / Emergency Mgmt",
+      "Public Safety / Fire"
+     ]
+    },
+    {
+     "code": "PS2",
+     "name": "Investigations & Digital Evidence",
+     "action": "new",
+     "says": "Forensics, evidence management, open-source intelligence, crime analysis, biometrics and redaction tools bought by investigators and crime labs.",
+     "from": [
+      "Public Safety / Police"
+     ]
+    },
+    {
+     "code": "PS3",
+     "name": "Police & Sheriffs",
+     "action": "split",
+     "says": "Body and in-car cameras, AI report writing, less-lethal tools, and patrol and community apps bought by police departments and sheriffs' offices.",
+     "from": [
+      "Public Safety / Police"
+     ]
+    },
+    {
+     "code": "PS4",
+     "name": "Training, Staffing & Wellness",
+     "action": "new",
+     "says": "Public safety training and simulators, policy, scheduling and off-duty details, hiring tests, and wellness or early-intervention tools.",
+     "from": [
+      "Public Safety / Police",
+      "Public Safety / Fire",
+      "General Gov / HR & Workforce"
+     ]
+    },
+    {
+     "code": "PS5",
+     "name": "Fire & Wildfire",
+     "action": "rename",
+     "says": "Fire department records and operations software and wildfire detection, risk and suppression products bought by fire agencies.",
+     "from": [
+      "Public Safety / Fire"
+     ]
+    },
+    {
+     "code": "PS6",
+     "name": "Emergency Management & Alerting",
+     "action": "rename",
+     "says": "Emergency management, mass notification, public alerting and disaster response tools bought by emergency management offices.",
+     "from": [
+      "Public Safety / Emergency Mgmt"
+     ]
+    },
+    {
+     "code": "PS7",
+     "name": "Real-Time Crime, Cameras & Drones",
+     "action": "new",
+     "says": "License plate readers, gunshot detection, real-time crime centers, drones as first responders and counter-drone systems.",
+     "from": [
+      "Public Safety / Police",
+      "Public Safety / Fire"
+     ]
+    },
+    {
+     "code": "PS8",
+     "name": "EMS",
+     "action": "keep",
+     "says": "Electronic patient care reports, ambulance billing and operations, and clinical handoff tools bought by EMS agencies.",
+     "from": [
+      "Public Safety / EMS"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Courts, Corrections & Justice",
+   "action": "merge",
+   "renamed_from": "Courts & Justice",
+   "subgroups": [
+    {
+     "code": "CJ1",
+     "name": "Jails & Prisons",
+     "action": "new",
+     "says": "Jail and offender management, detention security, body scanners, cell checks and correctional health records bought by jails and prisons.",
+     "from": [
+      "Public Safety / Corrections"
+     ]
+    },
+    {
+     "code": "CJ2",
+     "name": "Probation, Pretrial & Monitoring",
+     "action": "rename",
+     "says": "Probation and parole case management, pretrial services, electronic monitoring and reentry tools.",
+     "from": [
+      "Courts & Justice / Probation & Supervision",
+      "Public Safety / Corrections"
+     ]
+    },
+    {
+     "code": "CJ3",
+     "name": "Courts & Case Management",
+     "action": "keep",
+     "says": "Court case management, e-filing, court recording and audio-visual systems, and remote hearing tools bought by courts.",
+     "from": [
+      "Courts & Justice / Courts & Case Management",
+      "Public Safety / Corrections"
+     ]
+    },
+    {
+     "code": "CJ4",
+     "name": "Inmate Communications & Services",
+     "action": "new",
+     "says": "Phones, video visitation, tablets, commissary, and education or reentry content for incarcerated people.",
+     "from": [
+      "Public Safety / Corrections"
+     ]
+    },
+    {
+     "code": "CJ5",
+     "name": "Prosecutors, Defenders & Legal",
+     "action": "rename",
+     "says": "Case and legal operations software for prosecutors, public defenders and city or county attorneys.",
+     "from": [
+      "Courts & Justice / Prosecution & Defense"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Roads & Traffic",
+   "action": "new",
+   "subgroups": [
+    {
+     "code": "RT1",
+     "name": "Traffic Signals & ITS",
+     "action": "split",
+     "says": "Traffic signal controllers, signal timing and intelligent transportation systems bought by traffic engineering departments.",
+     "from": [
+      "Public Works / Streets"
+     ]
+    },
+    {
+     "code": "RT2",
+     "name": "Pavement, Sidewalk & Road Assets",
+     "action": "split",
+     "says": "Pavement and sidewalk condition assessment, road asset management and winter road operations.",
+     "from": [
+      "Public Works / Streets"
+     ]
+    },
+    {
+     "code": "RT3",
+     "name": "Traffic Safety Cameras & Enforcement",
+     "action": "new",
+     "says": "Speed, red-light, school-zone, bus-lane and stop-arm enforcement cameras and the programs that run them.",
+     "from": [
+      "Public Works / Streets",
+      "Transit & Parking / Rider Experience",
+      "Public Safety / Police"
+     ]
+    },
+    {
+     "code": "RT4",
+     "name": "Traffic & Mobility Data",
+     "action": "new",
+     "says": "Traffic counts, travel and mobility data and analytics bought by transportation departments and planning agencies.",
+     "from": [
+      "Public Works / Streets"
+     ]
+    },
+    {
+     "code": "RT5",
+     "name": "Tolling & Freight",
+     "action": "new",
+     "says": "Toll collection systems, freight and commercial vehicle operations, and weigh stations.",
+     "from": [
+      "Public Works / Streets",
+      "Airports & Aviation / Parking & Ground Transport",
+      "Transit & Parking / Fare & Payments"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Public Works",
+   "action": "split",
+   "subgroups": [
+    {
+     "code": "PW1",
+     "name": "Water, Wastewater & Stormwater",
+     "action": "rename",
+     "says": "Products and services bought by water, wastewater and stormwater utilities.",
+     "from": [
+      "Public Works / Water"
+     ]
+    },
+    {
+     "code": "PW2",
+     "name": "Waste & Recycling",
+     "action": "keep",
+     "says": "Solid waste collection, recycling and landfill operations tools.",
+     "from": [
+      "Public Works / Waste & Recycling"
+     ]
+    },
+    {
+     "code": "PW3",
+     "name": "Asset, Work Order & Facilities",
+     "action": "split",
+     "says": "Maintenance and enterprise asset management, work orders, 811 locate ticketing and facilities management.",
+     "from": [
+      "Public Works / Fleet & Asset Mgmt"
+     ]
+    },
+    {
+     "code": "PW4",
+     "name": "Fleet & Telematics",
+     "action": "split",
+     "says": "Fleet management, vehicle telematics and fuel tools for government fleets.",
+     "from": [
+      "Public Works / Fleet & Asset Mgmt",
+      "Transit & Parking / Fleet & Operations"
+     ]
+    },
+    {
+     "code": "PW5",
+     "name": "Capital Projects & Construction",
+     "action": "new",
+     "says": "Capital program and construction project management and cost estimating tools for public owners.",
+     "from": [
+      "Public Works / Fleet & Asset Mgmt",
+      "Public Works / Streets"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Transit & Parking",
+   "action": "split",
+   "subgroups": [
+    {
+     "code": "TP1",
+     "name": "Demand-Response & AV",
+     "action": "keep",
+     "says": "On-demand and paratransit service software, microtransit and autonomous shuttles.",
+     "from": [
+      "Transit & Parking / Demand-Response & AV"
+     ]
+    },
+    {
+     "code": "TP2",
+     "name": "Parking & Curb",
+     "action": "keep",
+     "says": "Parking enforcement, permits, payment, access and revenue control, and curb management for cities and campuses.",
+     "from": [
+      "Transit & Parking / Parking & Curb",
+      "Transit & Parking / Fleet & Operations",
+      "Airports & Aviation / Parking & Ground Transport"
+     ]
+    },
+    {
+     "code": "TP3",
+     "name": "Scheduling, CAD/AVL & Operations",
+     "action": "rename",
+     "says": "Transit scheduling, computer-aided dispatch and vehicle location, and operations software for transit agencies.",
+     "from": [
+      "Transit & Parking / Fleet & Operations"
+     ]
+    },
+    {
+     "code": "TP4",
+     "name": "Fare & Payments",
+     "action": "keep",
+     "says": "Fare collection, ticketing and payment systems for transit agencies.",
+     "from": [
+      "Transit & Parking / Fare & Payments"
+     ]
+    },
+    {
+     "code": "TP5",
+     "name": "Rider Experience",
+     "action": "keep",
+     "says": "Passenger information, trip planning, real-time arrival displays and rider communication.",
+     "from": [
+      "Transit & Parking / Rider Experience"
+     ]
+    },
+    {
+     "code": "TP6",
+     "name": "Rail Systems & Safety",
+     "action": "new",
+     "says": "Rail operations, rail operational-technology security and track-worker safety systems.",
+     "from": [
+      "Transit & Parking / Fleet & Operations"
+     ]
+    },
+    {
+     "code": "TP7",
+     "name": "Onboard Video, Safety & Passenger Counting",
+     "action": "new",
+     "says": "Onboard cameras and video, vehicle safety systems and automatic passenger counting for buses and trains.",
+     "from": [
+      "Transit & Parking / Fleet & Operations"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Airports & Aviation",
+   "action": "keep",
+   "subgroups": [
+    {
+     "code": "AV1",
+     "name": "Airfield & Operations",
+     "action": "keep",
+     "says": "Airfield and airport operations software, airport management systems, and runway and wildlife safety.",
+     "from": [
+      "Airports & Aviation / Airfield & Operations"
+     ]
+    },
+    {
+     "code": "AV2",
+     "name": "Terminal & Passenger Experience",
+     "action": "keep",
+     "says": "Terminal systems, passenger processing, wayfinding, concessions and passenger experience tools for airports.",
+     "from": [
+      "Airports & Aviation / Terminal & Passenger Experience"
+     ]
+    },
+    {
+     "code": "AV3",
+     "name": "Security & Screening",
+     "action": "keep",
+     "says": "Airport security, access control, and passenger and baggage screening.",
+     "from": [
+      "Airports & Aviation / Security & Screening"
+     ]
+    },
+    {
+     "code": "AV4",
+     "name": "Parking & Ground Transport",
+     "action": "keep",
+     "says": "Airport parking, ground transportation management and curbside operations.",
+     "from": [
+      "Airports & Aviation / Parking & Ground Transport"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Utilities & Energy",
+   "action": "split",
+   "subgroups": [
+    {
+     "code": "UE1",
+     "name": "Grid Operations & DER",
+     "action": "split",
+     "says": "SCADA, ADMS and DERMS, grid sensors, and vegetation and wildfire risk tools for electric utilities.",
+     "from": [
+      "Utilities & Energy / Grid & Energy"
+     ]
+    },
+    {
+     "code": "UE2",
+     "name": "Street Lighting & Poles",
+     "action": "keep",
+     "says": "Street lighting, luminaires, poles and smart lighting controls.",
+     "from": [
+      "Utilities & Energy / Street Lighting & Poles"
+     ]
+    },
+    {
+     "code": "UE3",
+     "name": "Broadband & Connectivity",
+     "action": "keep",
+     "says": "Broadband deployment, networks and connectivity for public and municipal utilities.",
+     "from": [
+      "Utilities & Energy / Broadband & Connectivity"
+     ]
+    },
+    {
+     "code": "UE4",
+     "name": "Billing & Customer Systems",
+     "action": "keep",
+     "says": "Utility billing, customer information systems and customer service tools.",
+     "from": [
+      "Utilities & Energy / Billing & Customer Systems",
+      "Utilities & Energy / Grid & Energy"
+     ]
+    },
+    {
+     "code": "UE5",
+     "name": "Metering & AMI",
+     "action": "new",
+     "says": "Meters, advanced metering infrastructure and meter data management.",
+     "from": [
+      "Utilities & Energy / Grid & Energy"
+     ]
+    },
+    {
+     "code": "UE6",
+     "name": "Energy Management & EV Charging",
+     "action": "new",
+     "says": "Building energy management, sustainability tracking and electric vehicle charging for public facilities and fleets.",
+     "from": [
+      "Utilities & Energy / Grid & Energy"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "General Gov",
+   "action": "split",
+   "subgroups": [
+    {
+     "code": "GG1",
+     "name": "Procurement & Contracting",
+     "action": "split",
+     "says": "Purchasing, bid and solicitation management, cooperative contracts and contract management for public agencies.",
+     "from": [
+      "General Gov / Procurement & Payments"
+     ]
+    },
+    {
+     "code": "GG2",
+     "name": "Cybersecurity",
+     "action": "new",
+     "says": "Security software and services protecting government networks, endpoints, identities and data.",
+     "from": [
+      "General Gov / IT & AI Platforms"
+     ]
+    },
+    {
+     "code": "GG3",
+     "name": "HR, Payroll & Benefits",
+     "action": "rename",
+     "says": "Human resources, recruiting, payroll, benefits and pension administration for public employers.",
+     "from": [
+      "General Gov / HR & Workforce"
+     ]
+    },
+    {
+     "code": "GG4",
+     "name": "Resident Services, 311 & Websites",
+     "action": "split",
+     "says": "311 and resident request systems, resident-facing AI assistants and municipal websites.",
+     "from": [
+      "General Gov / Citizen Services"
+     ]
+    },
+    {
+     "code": "GG5",
+     "name": "Finance, Budget & ERP",
+     "action": "merge",
+     "says": "Government ERP and accounting, budgeting, treasury and debt management.",
+     "from": [
+      "General Gov / Finance & ERP",
+      "General Gov / Strategy & Performance",
+      "General Gov / Procurement & Payments"
+     ]
+    },
+    {
+     "code": "GG6",
+     "name": "Cloud & IT Operations",
+     "action": "split",
+     "says": "Cloud, infrastructure, IT service management and productivity tools bought by government IT departments.",
+     "from": [
+      "General Gov / IT & AI Platforms"
+     ]
+    },
+    {
+     "code": "GG7",
+     "name": "Payments & Billing",
+     "action": "split",
+     "says": "Payment processing, online payments and billing for government fees, fines and taxes.",
+     "from": [
+      "General Gov / Procurement & Payments"
+     ]
+    },
+    {
+     "code": "GG8",
+     "name": "Community Engagement & Communications",
+     "action": "split",
+     "says": "Resident surveys, public engagement, social media, communications, and translation or language access.",
+     "from": [
+      "General Gov / Citizen Services"
+     ]
+    },
+    {
+     "code": "GG9",
+     "name": "Cemetery Management",
+     "action": "keep",
+     "says": "Cemetery records, mapping and management software.",
+     "from": [
+      "General Gov / Cemetery Management"
+     ]
+    },
+    {
+     "code": "GG10",
+     "name": "Tax, Revenue & Assessment",
+     "action": "new",
+     "says": "Property assessment and appraisal, tax billing and collection, and revenue recovery for assessors and treasurers.",
+     "from": [
+      "General Gov / Finance & ERP"
+     ]
+    },
+    {
+     "code": "GG11",
+     "name": "Strategy & Performance",
+     "action": "keep",
+     "says": "Strategic planning, performance management and benchmarking tools for government leaders.",
+     "from": [
+      "General Gov / Strategy & Performance"
+     ]
+    },
+    {
+     "code": "GG12",
+     "name": "Data, Analytics & AI",
+     "action": "new",
+     "says": "Data platforms, analytics, open data and AI tools bought by government agencies.",
+     "from": [
+      "General Gov / IT & AI Platforms"
+     ]
+    },
+    {
+     "code": "GG13",
+     "name": "GIS, Imagery & Location Data",
+     "action": "new",
+     "says": "GIS software, aerial and satellite imagery, and parcel and address data for government GIS offices.",
+     "from": [
+      "General Gov / Strategy & Performance",
+      "Public Works / Fleet & Asset Mgmt",
+      "General Gov / IT & AI Platforms"
+     ]
+    },
+    {
+     "code": "GG14",
+     "name": "Grants Management",
+     "action": "new",
+     "says": "Grant seeking, application and grant management software for agencies that give or receive grants.",
+     "from": [
+      "General Gov / Procurement & Payments"
+     ]
+    },
+    {
+     "code": "GG15",
+     "name": "Animal Services",
+     "action": "keep",
+     "says": "Animal shelter management, animal control and pet licensing.",
+     "from": [
+      "General Gov / Animal Services",
+      "General Gov / Citizen Services"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Clerk, Records & Elections",
+   "action": "new",
+   "subgroups": [
+    {
+     "code": "CR1",
+     "name": "Elections",
+     "action": "keep",
+     "says": "Voting equipment, voter registration, poll books, ballots and election administration tools bought by election offices.",
+     "from": [
+      "General Gov / Elections",
+      "General Gov / Elections & Voting"
+     ]
+    },
+    {
+     "code": "CR2",
+     "name": "Agendas, Meetings & Legislation",
+     "action": "new",
+     "says": "Agenda and meeting management, board portals, codification and legislative drafting tools for clerks and legislatures.",
+     "from": [
+      "General Gov / Citizen Services",
+      "General Gov / Strategy & Performance"
+     ]
+    },
+    {
+     "code": "CR3",
+     "name": "Public Records & FOIA",
+     "action": "new",
+     "says": "Public records requests, records and document management, and land and vital records systems.",
+     "from": [
+      "General Gov / Citizen Services",
+      "General Gov / IT & AI Platforms",
+      "General Gov / Finance & ERP"
+     ]
+    },
+    {
+     "code": "CR4",
+     "name": "Licensing & Registration",
+     "action": "new",
+     "says": "State licensing boards, business and professional licensing, and cannabis regulation systems.",
+     "from": [
+      "General Gov / Permitting & Licensing"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Libraries",
+   "action": "new",
+   "subgroups": [
+    {
+     "code": "LB1",
+     "name": "Library Systems & Operations",
+     "action": "new",
+     "says": "Integrated library systems and catalogs, self-check and RFID, PC and room booking, and library events.",
+     "from": [
+      "General Gov / Libraries"
+     ]
+    },
+    {
+     "code": "LB2",
+     "name": "Digital Content & Research Databases",
+     "action": "new",
+     "says": "E-books, streaming media, research databases and other digital content licensed to libraries.",
+     "from": [
+      "General Gov / Libraries"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "K-12 Schools",
+   "action": "split",
+   "subgroups": [
+    {
+     "code": "K1",
+     "name": "Curriculum, Instruction & Assessment",
+     "action": "new",
+     "says": "Curriculum, instructional content, assessment, and college and career readiness products for school districts.",
+     "from": [
+      "K-12 Schools / Operations & SIS"
+     ]
+    },
+    {
+     "code": "K2",
+     "name": "School Safety",
+     "action": "keep",
+     "says": "Physical school safety and emergency response, visitor management and panic alerts for schools.",
+     "from": [
+      "K-12 Schools / School Safety",
+      "K-12 Schools / Operations & SIS"
+     ]
+    },
+    {
+     "code": "K3",
+     "name": "Transportation",
+     "action": "keep",
+     "says": "School bus routing, tracking, student ridership and school transportation services.",
+     "from": [
+      "K-12 Schools / Transportation",
+      "K-12 Schools / Operations & SIS"
+     ]
+    },
+    {
+     "code": "K4",
+     "name": "Business Office, HR & Facilities",
+     "action": "new",
+     "says": "School district finance, HR, purchasing and facilities products.",
+     "from": [
+      "K-12 Schools / Operations & SIS"
+     ]
+    },
+    {
+     "code": "K5",
+     "name": "Special Education & Student Support",
+     "action": "new",
+     "says": "IEP and special education management, MTSS and student mental health screening.",
+     "from": [
+      "K-12 Schools / Operations & SIS"
+     ]
+    },
+    {
+     "code": "K6",
+     "name": "Student Information & Data",
+     "action": "rename",
+     "says": "Student information systems and district data and reporting.",
+     "from": [
+      "K-12 Schools / Operations & SIS"
+     ]
+    },
+    {
+     "code": "K7",
+     "name": "School IT & Devices",
+     "action": "new",
+     "says": "Device management, rostering and single sign-on, help desk and E-Rate services for district technology departments.",
+     "from": [
+      "K-12 Schools / Operations & SIS"
+     ]
+    },
+    {
+     "code": "K8",
+     "name": "Student Online Safety & Filtering",
+     "action": "new",
+     "says": "Web filtering, student online safety monitoring and classroom device controls bought by district technology directors.",
+     "from": [
+      "K-12 Schools / School Safety"
+     ]
+    },
+    {
+     "code": "K9",
+     "name": "School Nutrition",
+     "action": "new",
+     "says": "Cafeteria point of sale, menu planning, and free and reduced meal applications.",
+     "from": [
+      "K-12 Schools / Operations & SIS"
+     ]
+    },
+    {
+     "code": "K10",
+     "name": "Family Communication & Websites",
+     "action": "new",
+     "says": "District and school websites, apps and family communication tools.",
+     "from": [
+      "K-12 Schools / Operations & SIS"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Higher Education",
+   "action": "split",
+   "subgroups": [
+    {
+     "code": "HE1",
+     "name": "Teaching, Learning & Courseware",
+     "action": "new",
+     "says": "Learning management, courseware, teaching tools and academic content for colleges and universities.",
+     "from": [
+      "Higher Education / IT & Administration"
+     ]
+    },
+    {
+     "code": "HE2",
+     "name": "Enrollment, Student Success & Advancement",
+     "action": "new",
+     "says": "Admissions CRM, retention and student success, and alumni and fundraising tools for colleges.",
+     "from": [
+      "Higher Education / IT & Administration",
+      "Higher Education / Business & Finance"
+     ]
+    },
+    {
+     "code": "HE3",
+     "name": "Campus IT & Security",
+     "action": "new",
+     "says": "Campus networks, IT and cybersecurity products made for colleges and universities.",
+     "from": [
+      "Higher Education / IT & Administration"
+     ]
+    },
+    {
+     "code": "HE4",
+     "name": "Student Systems, ERP & Finance",
+     "action": "merge",
+     "says": "Student information systems, ERP, and business and finance systems for colleges.",
+     "from": [
+      "Higher Education / Business & Finance",
+      "Higher Education / IT & Administration"
+     ]
+    },
+    {
+     "code": "HE5",
+     "name": "Campus Operations & Student Life",
+     "action": "new",
+     "says": "Class scheduling, catalog, space, housing, campus apps and dining for colleges.",
+     "from": [
+      "Higher Education / IT & Administration"
+     ]
+    },
+    {
+     "code": "HE6",
+     "name": "Campus Safety",
+     "action": "keep",
+     "says": "Campus police, security, emergency notification and safety products bought by colleges and universities.",
+     "from": [
+      "Higher Education / Campus Safety"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Health & Human Services",
+   "action": "keep",
+   "subgroups": [
+    {
+     "code": "HH1",
+     "name": "Behavioral Health",
+     "action": "keep",
+     "says": "Behavioral health, mental health and substance use treatment software and services for public agencies.",
+     "from": [
+      "Health & Human Services / Behavioral Health"
+     ]
+    },
+    {
+     "code": "HH2",
+     "name": "Benefits & Medicaid Systems",
+     "action": "keep",
+     "says": "Eligibility and enrollment, Medicaid, SNAP and other public benefits systems.",
+     "from": [
+      "Health & Human Services / Benefits & Medicaid Systems"
+     ]
+    },
+    {
+     "code": "HH3",
+     "name": "Public Health",
+     "action": "keep",
+     "says": "Disease surveillance, immunization registries, public health clinics and inspections.",
+     "from": [
+      "Health & Human Services / Public Health"
+     ]
+    },
+    {
+     "code": "HH4",
+     "name": "Workforce & Labor",
+     "action": "keep",
+     "says": "Unemployment insurance, workforce development and labor department systems.",
+     "from": [
+      "Health & Human Services / Workforce & Labor",
+      "General Gov / HR & Workforce"
+     ]
+    },
+    {
+     "code": "HH5",
+     "name": "Case Management & Social Care",
+     "action": "keep",
+     "says": "Social services case management and care coordination tools for human services agencies.",
+     "from": [
+      "Health & Human Services / Case Management & Social Care"
+     ]
+    },
+    {
+     "code": "HH6",
+     "name": "Child & Family Services",
+     "action": "keep",
+     "says": "Child welfare, foster care, child support and child care systems.",
+     "from": [
+      "Health & Human Services / Child & Family Services"
+     ]
+    },
+    {
+     "code": "HH7",
+     "name": "Aging & Veterans",
+     "action": "keep",
+     "says": "Services and software for aging, disability and veterans' agencies.",
+     "from": [
+      "Health & Human Services / Aging & Veterans"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Housing & Community Dev",
+   "action": "merge",
+   "subgroups": [
+    {
+     "code": "HC1",
+     "name": "Permitting, Inspections & Code Enforcement",
+     "action": "new",
+     "says": "Building permits, plan review, inspections and code enforcement for local government.",
+     "from": [
+      "General Gov / Permitting & Licensing"
+     ]
+    },
+    {
+     "code": "HC2",
+     "name": "Housing & Assistance",
+     "action": "keep",
+     "says": "Public housing, rental assistance and homelessness management information systems.",
+     "from": [
+      "Housing & Community Dev / Housing & Assistance"
+     ]
+    },
+    {
+     "code": "HC3",
+     "name": "Planning & Economic Development",
+     "action": "keep",
+     "says": "Land use planning, zoning and economic development tools.",
+     "from": [
+      "Housing & Community Dev / Planning & Economic Development"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Parks & Rec",
+   "action": "merge",
+   "subgroups": [
+    {
+     "code": "PR1",
+     "name": "Recreation Management",
+     "action": "merge",
+     "says": "Recreation registration, program and membership management, including camps and youth programs.",
+     "from": [
+      "Parks & Rec / Recreation Management",
+      "Parks & Rec / Camps & Youth Programs"
+     ]
+    },
+    {
+     "code": "PR2",
+     "name": "Youth Sports & Leagues",
+     "action": "keep",
+     "says": "Youth sports league, team and tournament management.",
+     "from": [
+      "Parks & Rec / Youth Sports & Leagues"
+     ]
+    },
+    {
+     "code": "PR3",
+     "name": "Park Operations, Grounds & Forestry",
+     "action": "merge",
+     "says": "Park asset, grounds, irrigation, turf and urban forestry management, and park visitor data.",
+     "from": [
+      "Parks & Rec / Grounds, Irrigation & Turf",
+      "Parks & Rec / Park Assets, Forestry & Visitor Data"
+     ]
+    },
+    {
+     "code": "PR4",
+     "name": "Destination Marketing & Tourism",
+     "action": "keep",
+     "says": "Destination marketing and tourism tools for visitor bureaus.",
+     "from": [
+      "Parks & Rec / Destination Marketing & Tourism"
+     ]
+    },
+    {
+     "code": "PR5",
+     "name": "Volunteers & Background Screening",
+     "action": "merge",
+     "says": "Volunteer management and background screening for parks and recreation programs.",
+     "from": [
+      "Parks & Rec / Volunteer Management",
+      "Parks & Rec / Screening, Safety & Compliance"
+     ]
+    },
+    {
+     "code": "PR6",
+     "name": "Aquatics & Outdoor Safety",
+     "action": "merge",
+     "says": "Aquatics management, and weather and lightning safety for outdoor facilities.",
+     "from": [
+      "Parks & Rec / Aquatics",
+      "Parks & Rec / Weather & Outdoor Safety"
+     ]
+    },
+    {
+     "code": "PR7",
+     "name": "Facility & Field Booking",
+     "action": "rename",
+     "says": "Facility, field and venue rental and booking.",
+     "from": [
+      "Parks & Rec / Facility Booking & Workforce"
+     ]
+    },
+    {
+     "code": "PR8",
+     "name": "Events, Venues & Ticketing",
+     "action": "keep",
+     "says": "Event management, public venues and ticketing.",
+     "from": [
+      "Parks & Rec / Events, Venues & Ticketing"
+     ]
+    },
+    {
+     "code": "PR9",
+     "name": "Outdoor Rec & Reservations",
+     "action": "keep",
+     "says": "State park reservations, campgrounds, and hunting and fishing licences.",
+     "from": [
+      "Parks & Rec / Outdoor Rec & Reservations"
+     ]
+    }
+   ]
+  }
+ ],
+ "retired": [
+  {
+   "old": "Public Safety / Suppliers & Services",
+   "into": "Public Safety",
+   "why": "a catch-all: each company is re-homed by its own text"
+  },
+  {
+   "old": "Courts & Justice / Suppliers & Services",
+   "into": "Courts, Corrections & Justice",
+   "why": "a catch-all: each company is re-homed by its own text"
+  },
+  {
+   "old": "Public Works / Suppliers & Services",
+   "into": "Public Works",
+   "why": "a catch-all: each company is re-homed by its own text"
+  },
+  {
+   "old": "Transit & Parking / Suppliers & Services",
+   "into": "Transit & Parking",
+   "why": "a catch-all: each company is re-homed by its own text"
+  },
+  {
+   "old": "Airports & Aviation / Suppliers & Services",
+   "into": "Airports & Aviation",
+   "why": "a catch-all: each company is re-homed by its own text"
+  },
+  {
+   "old": "Utilities & Energy / Suppliers & Services",
+   "into": "Utilities & Energy",
+   "why": "a catch-all: each company is re-homed by its own text"
+  },
+  {
+   "old": "General Gov / Suppliers & Services",
+   "into": "General Gov",
+   "why": "a catch-all: each company is re-homed by its own text"
+  },
+  {
+   "old": "K-12 Schools / Suppliers & Services",
+   "into": "K-12 Schools",
+   "why": "a catch-all: each company is re-homed by its own text"
+  },
+  {
+   "old": "Higher Education / Suppliers & Services",
+   "into": "Higher Education",
+   "why": "a catch-all: each company is re-homed by its own text"
+  },
+  {
+   "old": "Health & Human Services / Suppliers & Services",
+   "into": "Health & Human Services",
+   "why": "a catch-all: each company is re-homed by its own text"
+  },
+  {
+   "old": "Housing & Community Dev / Suppliers & Services",
+   "into": "Housing & Community Dev",
+   "why": "a catch-all: each company is re-homed by its own text"
+  },
+  {
+   "old": "Parks & Rec / Suppliers & Services",
+   "into": "Parks & Rec",
+   "why": "a catch-all: each company is re-homed by its own text"
+  }
+ ]
+}
