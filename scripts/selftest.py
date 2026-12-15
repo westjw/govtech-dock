@@ -15695,21 +15695,26 @@ def check_the_desk_adds_removes_and_promotes_extra_groups() -> int:
         why = next((c.get("why") for c in cards if "Tyler" in c["text"] and c.get("why")), None) or []
         want_why = ["Account Executive — “serving fire departments <b>across</b> Texas” · read 2026-12-16",
                     "Fire Records Specialist — its title names the buyer · read 2026-12-16",
-                    "Sales Engineer · matcher (no read yet)"]
+                    "Sales Engineer · matcher (ad changed since its read)",
+                    "Fire Analyst · matcher (no read yet)"]
         if why != want_why or any(c.get("markup") for c in cards):
             errors += fail(f"an extra group's card on the Sort board lists its roles as {why} (markup "
                            f"{[c.get('markup') for c in cards]}): each with its quote and 'read <date>', or "
-                           f"'matcher (no read yet)', as text: {want_why}")
+                           f"the matcher's word and why no read applies, as text: {want_why}")
         reads = so.get("reads") or ""
-        if not reads.startswith("Buyer reads: 7 read · 3 matcher (no read yet) · 1 where the model and the "
-                                "matcher disagree") or so.get("reads_markup") \
-                or so.get("reads_lines") != ["Tyler: Account Executive — model: Public Safety; matcher: none · "
-                                             "Public Safety: “serving fire departments <b>across</b> Texas” · "
-                                             "read 2026-12-16"]:
+        if not reads.startswith("Buyer reads: 7 read · 3 on the matcher (1 ad changed since its read, 2 no read "
+                                "yet) · 1 where the model and the matcher disagree") or so.get("reads_markup") \
+                or so.get("reads_lines") != ["Tyler: Account Executive (2 postings) — model: Public Safety; "
+                                             "matcher: none · Public Safety: “serving fire departments "
+                                             "<b>across</b> Texas” · read 2026-12-16"]:
             errors += fail(f"the Sort board's buyer reads line is {reads!r}, its disagreements "
                            f"{so.get('reads_lines')}: it counts the reads, the roles still on the matcher "
-                           f"and the disagreements, and lists each disagreement with both sides and the "
-                           f"quote, as text")
+                           f"and why, and the disagreements, and lists each disagreement with both sides "
+                           f"and the quote, as text")
+        off = got.get("sort_off") or {}
+        if off.get("threw") or off.get("reads") is not None or off.get("count") != "1 companies":
+            errors += fail(f"with no buyer_reads sent (the nightly read off, no read on file) the Sort board "
+                           f"drew {off}: no buyer reads line at all")
     return errors
 
 
@@ -33160,22 +33165,56 @@ def check_the_board_and_the_desk_file_a_role_by_the_same_buyer_read() -> int:
     multi_campus = next((r for r in sorts["Fixture Campus"]["companies"] if r["id"] == _BR_MULTI), {})
     multi_schools = next((r for r in sorts["Fixture Schools"]["companies"] if r["id"] == _BR_MULTI), {})
     want_campus = [{"title": "Account Executive", "opening_id": _BR_AE, "by": "read", "on": "2026-12-16",
-                    "quote": "serves higher education campuses", "title_names": False}]
+                    "quote": "serves higher education campuses", "title_names": False, "why": None}]
     want_schools = [{"title": "Data Analyst", "opening_id": _BR_DA, "by": "matcher", "on": None, "quote": None,
-                     "title_names": False}]
+                     "title_names": False, "why": "no read yet"}]
     if multi_campus.get("roles") != want_campus or multi_schools.get("roles") != want_schools:
         errors += fail(f"the extra groups' cards list {multi_campus.get('roles')} and {multi_schools.get('roles')}: "
                        f"each role with the model's quote and its day, or the matcher's word where no read "
                        f"applies: {want_campus}, {want_schools}")
-    br = sorts["Fixture Schools"].get("buyer_reads") or {}
-    want_dis = [{"company": "Multi", "title": "Sales Engineer", "opening_id": _BR_SE, "on": "2026-12-16",
-                 "model": [], "matcher": ["Fixture Schools"], "quotes": {}, "postings": 1},
-                {"company": "Two", "title": "Account Executive", "opening_id": _BR_TWO_AE, "on": "2026-12-16",
-                 "model": [], "matcher": ["Fixture Works"], "quotes": {}, "postings": 1}]
-    if (br.get("read"), br.get("fallback")) != (3, 4) or br.get("disagree") != want_dis:
-        errors += fail(f"the desk's buyer reads say {br}: 3 openings a read files, 4 on the matcher (a read of an "
-                       f"older ad, a try, a hand capture, a Workday role), and the two whose read files them "
-                       f"otherwise than the matcher: {want_dis}")
+    # THE BUYER READS LINE IS THE BOARD'S OWN (blind review, 2026-12-15): of the companies
+    # with that group as an extra in another group, each fallback with why, and only the
+    # disagreements about that group
+    se = {"company": "Multi", "title": "Sales Engineer", "opening_id": _BR_SE, "on": "2026-12-16",
+          "model": [], "matcher": ["Fixture Schools"], "quotes": {}, "postings": 1}
+    two = {"company": "Two", "title": "Account Executive", "opening_id": _BR_TWO_AE, "on": "2026-12-16",
+           "model": [], "matcher": ["Fixture Works"], "quotes": {}, "postings": 1}
+    want = {"Fixture Schools": {"read": 2, "fallback": 4, "disagree": [se],
+                                "why": {"ad changed since its read": 1, "no ad the review can read": 2,
+                                        "no read yet": 1}},
+            "Fixture Campus": {"read": 2, "fallback": 3, "disagree": [],
+                               "why": {"ad changed since its read": 1, "no ad the review can read": 1,
+                                       "no read yet": 1}},
+            "Fixture Works": {"read": 1, "fallback": 0, "disagree": [two], "why": {}}}
+    got = {s: sorts[s].get("buyer_reads") for s in want}
+    if got != want:
+        errors += fail(f"the desk's buyer reads say {got}: on each group's board, the openings a read files and "
+                       f"those on the matcher, by why (a read of an older ad, a try, a hand capture, a Workday "
+                       f"role), and the disagreements about that group alone: {want}")
+    # a read of the ad that was not asked about the group (filed there since): on the matcher, saying so
+    later = dict(reads, **{_BR_TWO_AE: dict(reads[_BR_TWO_AE], asked=[g for g in groups if g != "Fixture Works"])})
+    with _sandbox_admin(_br_files(reads=later)):
+        works = admin.sort_companies("Fixture Works")
+    card = next((r for r in works["companies"] if r["id"] == _BR_TWO), {})
+    if works.get("buyer_reads") != {"read": 0, "fallback": 1, "why": {"group added since its read": 1},
+                                    "disagree": []} \
+            or [(x["by"], x["why"]) for x in card.get("roles") or []] != [("matcher", "group added since its read")]:
+        errors += fail(f"a read not asked about Fixture Works leaves Two's role on the matcher there, saying so; "
+                       f"the board says {works.get('buyer_reads')} and the card {card.get('roles')}")
+    # SWITCHED OFF WITH NO READ ON FILE, no line at all; switched on, the line even with none
+    f0 = _br_files(reads=None)
+    with _sandbox_admin(f0):
+        off = admin.sort_companies("Fixture Schools")
+        keep = rr.BUYER_PHASE
+        try:
+            rr.BUYER_PHASE = True
+            on = admin.sort_companies("Fixture Schools")
+        finally:
+            rr.BUYER_PHASE = keep
+    if "buyer_reads" in off or (on.get("buyer_reads") or {}).get("fallback") != 6:
+        errors += fail(f"with the nightly read off and no read on file the Sort board says "
+                       f"{off.get('buyer_reads')!r}, switched on {on.get('buyer_reads')!r}: nothing while off "
+                       f"and empty, and every opening on the matcher once it is on")
     return errors
 
 

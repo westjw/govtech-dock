@@ -6438,10 +6438,13 @@ function fill(col, key, items, make) {
   }
 }
 
-/* Why the role rule files one role on an extra group (admin.py _filed_why). */
+/* Why the role rule files one role on an extra group (admin.py _filed_why): the
+   model's quote and the day of its read, or the matcher's word and why no read
+   applies (no read yet, ad changed since its read, group added since its read, no
+   ad the review can read). */
 const roleWhy = r => r.title
   + (r.quote ? ` — “${r.quote}”` : r.title_names ? ' — its title names the buyer' : '')
-  + (r.by === 'read' ? ` · read ${r.on || ''}` : ' · matcher (no read yet)');
+  + (r.by === 'read' ? ` · read ${r.on || ''}` : ` · matcher (${r.why || 'no read yet'})`);
 
 async function drawCompanies(host, bar) {
   const d = await api('/api/sort/companies'
@@ -6455,15 +6458,18 @@ async function drawCompanies(host, bar) {
   // a company on two boards of this sector (its main group and an extra) is
   // one company: counted by id, not by card
   bar.appendChild(el('span', 'count', `${new Set(d.companies.map(c => c.id)).size} companies`));
-  /* THE MODEL'S BUYER READS AGAINST THE MATCHER (owner, 2026-12-15): of the roles at
-     companies filed in another group, how many a read files, how many the matcher
-     still files, and every role the two would file differently, for a spot check.
-     Everything here is the desk's: nothing of it reaches the public page */
+  /* THE MODEL'S BUYER READS AGAINST THE MATCHER (owner, 2026-12-15): of this board's
+     roles at companies filed here besides their main group, how many a read files, how
+     many the matcher still files and why, and every role the two would file here
+     differently, for a spot check. Sent only once the nightly read is on or reads
+     exist. Everything here is the desk's: nothing of it reaches the public page */
   if (d.buyer_reads) {
     const b = d.buyer_reads, dis = b.disagree || [];
-    const box = el('div', 'buyerreads', `Buyer reads: ${b.read} read · ${b.fallback} matcher (no read yet) · `
-      + `${dis.length} where the model and the matcher disagree`);
-    dis.forEach(x => box.appendChild(el('div', 'dis', `${x.company}: ${x.title} — model: `
+    const why = Object.entries(b.why || {}).map(([k, n]) => `${n} ${k}`).join(', ');
+    const box = el('div', 'buyerreads', `Buyer reads: ${b.read} read · ${b.fallback} on the matcher`
+      + (why ? ` (${why})` : '') + ` · ${dis.length} where the model and the matcher disagree`);
+    dis.forEach(x => box.appendChild(el('div', 'dis', `${x.company}: ${x.title}`
+      + (x.postings > 1 ? ` (${x.postings} postings)` : '') + ' — model: '
       + `${(x.model || []).join(', ') || 'none'}; matcher: ${(x.matcher || []).join(', ') || 'none'}`
       + Object.entries(x.quotes || {}).map(([g, q]) => ` · ${g}: “${q}”`).join('')
       + (x.on ? ` · read ${x.on}` : ''))));

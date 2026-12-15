@@ -305,8 +305,11 @@ async function queueRow(kind) {
   return out;
 }
 
-async function sortBoard() {
-  const S = load({ ...handlers, "/api/sort/companies": () => [200, {
+async function sortBoard(off = false) {
+  const S = load({ ...handlers, "/api/sort/companies": () => [200, off ? {
+    // the nightly read switched off and no read on file: the server sends no buyer_reads
+    sector: "Public Safety", sectors: ["Public Safety", "General Gov"], categories: ["Police", "Fire"],
+    companies: [{ id: "acme", name: "Acme", category: "Police", postings: 2, ats: "greenhouse" }] } : {
     sector: "Public Safety", sectors: ["Public Safety", "General Gov"], categories: ["Police", "Fire"],
     companies: [
       { id: "acme", name: "Acme", category: "Police", postings: 2, ats: "greenhouse" },
@@ -321,10 +324,13 @@ async function sortBoard() {
           { title: "Fire Records Specialist", opening_id: "tyler::Fire Records Specialist", by: "read",
             on: "2026-12-16", quote: null, title_names: true },
           { title: "Sales Engineer", opening_id: "tyler::Sales Engineer", by: "matcher", on: null,
-            quote: null, title_names: false } ] } ],
-    buyer_reads: { read: 7, fallback: 3, disagree: [
+            quote: null, title_names: false, why: "ad changed since its read" },
+          { title: "Fire Analyst", opening_id: "tyler::Fire Analyst", by: "matcher", on: null,
+            quote: null, title_names: false, why: "no read yet" } ] } ],
+    buyer_reads: { read: 7, fallback: 3, why: { "ad changed since its read": 1, "no read yet": 2 }, disagree: [
       { company: "Tyler", title: "Account Executive", opening_id: "tyler::Account Executive", on: "2026-12-16",
-        model: ["Public Safety"], matcher: [], quotes: { "Public Safety": "serving fire departments <b>across</b> Texas" } } ] } }] });
+        model: ["Public Safety"], matcher: [], quotes: { "Public Safety": "serving fire departments <b>across</b> Texas" },
+        postings: 2 } ] } }] });
   const host = S.ctx.document.createElement("div"), bar = S.ctx.document.createElement("div");
   let threw = null;
   const p = S.ctx.drawCompanies(host, bar).catch(e => { threw = String(e && e.stack); });
@@ -428,6 +434,7 @@ const out = {};
 try { out.miscategorized = await queueRow("miscategorized"); } catch (e) { out.miscategorized = { threw: String(e && e.stack) }; }
 try { out.placement = await queueRow("placement"); } catch (e) { out.placement = { threw: String(e && e.stack) }; }
 try { out.sort = await sortBoard(); } catch (e) { out.sort = { threw: String(e && e.stack) }; }
+try { out.sort_off = await sortBoard(true); } catch (e) { out.sort_off = { threw: String(e && e.stack) }; }
 try { out.merge = await refusedMerge(); } catch (e) { out.merge = { threw: String(e && e.stack) }; }
 try { out.merge3 = await threeMerge(); } catch (e) { out.merge3 = { threw: String(e && e.stack) }; }
 console.log(JSON.stringify(out));
