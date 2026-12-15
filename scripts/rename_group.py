@@ -550,8 +550,35 @@ def plan_data(data_dir: pathlib.Path, plan: dict) -> dict:
             if missing:
                 problems.append(f"move {n}: {len(missing)} member(s) listed are not filed under "
                                 f"{G.join(*st[1])}: {', '.join(missing[:8])}")
+    # THE EXTRAS FILED BEFORE THE RULING MOVE WITH THEIR COMPANIES
+    # (placements.LEGACY_ALSO_FILE): validate() takes an extra with no quote
+    # only when that list holds it, and a members or split move re-files an
+    # extra by company id, which no `renamed` alias can say. Each entry is
+    # moved as its company's extra is; one a split leaves keeps its old name,
+    # as the extra does.
+    lp = data_dir / admin.placements.LEGACY_ALSO_FILE
+    if lp.exists():
+        text = lp.read_text()
+        before = json.loads(text)
+        after = copy.deepcopy(before)
+        counts = {"moved": 0, "left": 0, "merged": 0}
+        rows = after.get("also") if isinstance(after, dict) else None
+        for i, row in enumerate(rows if isinstance(rows, list) else []):
+            if isinstance(row, list) and len(row) == 3 and all(isinstance(x, str) for x in row):
+                s2, c2, widened = translate(steps, row[1], row[2], row[0], {})
+                if not widened and c2 is not None and (s2, c2) != (row[1], row[2]):
+                    rows[i] = [row[0], s2, c2]
+                    counts["moved"] += 1
+        if after != before:
+            out[lp.name] = {"before": before, "after": after, "text": text, "counts": counts}
     if "companies.json" in out and not problems:
-        err = _validate(out["companies.json"]["after"], plan["schema"])
+        rulings = {}
+        for name in (admin.placements.SUITES_FILE, admin.placements.LEGACY_ALSO_FILE):
+            if name in out:
+                rulings[name] = out[name]["after"]
+            elif (data_dir / name).exists():
+                rulings[name] = json.loads((data_dir / name).read_text())
+        err = _validate(out["companies.json"]["after"], plan["schema"], rulings)
         if err:
             problems.append(f"companies.json after the moves: {err}")
     return {"files": {k: v for k, v in out.items() if v["after"] != v["before"]},
@@ -559,14 +586,19 @@ def plan_data(data_dir: pathlib.Path, plan: dict) -> dict:
             "problems": problems}
 
 
-def _validate(companies: list, schema: dict) -> str | None:
+def _validate(companies: list, schema: dict, rulings: dict | None = None) -> str | None:
     """admin.validate() against the schema these moves make: it reads
-    schema.json from admin.DATA, so it is pointed at a copy of the new one."""
+    schema.json from admin.DATA, so it is pointed at a copy of the new one.
+    The placement rulings it also reads (the suites' cap, the extras filed
+    before the ruling) go with it: without them a suite on four groups, or an
+    extra from before 2026-12-15, read as a company breaking the rules."""
     import shutil
     import tempfile
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="rename-group-"))
     keep = admin.DATA
     try:
+        for name, doc in (rulings or {}).items():
+            (tmp / name).write_text(json.dumps(doc))
         (tmp / "schema.json").write_text(json.dumps(schema))
         admin.DATA = tmp
         return admin.validate(companies)
