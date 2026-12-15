@@ -13,12 +13,19 @@ on:
     # digest between about 05:30 and 10:30 ET. 05:23 UTC is after midnight ET
     # in both summer and winter, so even an on-time start never stamps
     # yesterday's date onto today's snapshot.
+    # The delays did not stay that short (12-05 to 12-10: 14:32 to 21:03 UTC),
+    # so the digests now have a morning job of their own, digest.yml, which
+    # takes over from the send step below on the MORNING_DIGESTS switch.
     - cron: "23 5 * * *"
   workflow_dispatch: {}
 
 permissions:
   contents: write
   issues: write
+  # to ask whether this morning's digest.yml runs were dry runs (the digests'
+  # send step, send_digests.morning_ran_dry: the day the switch is turned on
+  # is not a broken trigger)
+  actions: read
 
 concurrency:
   # ONE GROUP ACROSS EVERY JOB THAT COMMITS INTO data/. Neither workflow
@@ -386,17 +393,102 @@ jobs:
       # prints that alerts are not configured and exits 0: a job board whose
       # daily refresh fails because nobody set up email would be a worse
       # trade than one that quietly sends no email.
+      #
+      # THE MORNING TAKES THIS OVER ON ONE SWITCH (owner, 2026-12-11: "Send
+      # them in the morning"). digest.yml sends at 06:30 Eastern from the
+      # board this run commits. Until the repository variable MORNING_DIGESTS
+      # is "1" this step sends, as it always has, and the morning job does a
+      # dry run; once it is "1", this step does the dry run and the morning
+      # sends. send_digests.py decides from that one value for both, so no
+      # value can make both send or neither, and each claims the day with the
+      # tag digests/<Eastern date> before the first mail, so a switch flipped
+      # between this evening and tomorrow morning cannot send twice in a day.
+      # And once the morning sends, this step from 09:00 New York time on (the
+      # morning window has passed) STANDS IN for a weekday no morning run
+      # claimed, sending only what that morning would have (the roles through
+      # last night), so a switch flipped after a dry morning or a morning that
+      # never ran costs nobody their digest. Standing in, it asks GitHub whether
+      # this morning's digest.yml runs were dry runs (gh run list, so GH_TOKEN):
+      # the day the switch is turned on, which is a notice and not a warning.
       - name: Send alert digests
+        id: digests
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_KV_NAMESPACE_ID: ${{ secrets.CF_KV_NAMESPACE_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           RESEND_KEY: ${{ secrets.RESEND_KEY }}
+          MORNING_DIGESTS: ${{ vars.MORNING_DIGESTS }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          git config user.name "govtech-dock-bot"
+          git config user.email "actions@users.noreply.github.com"
           if [ -n "$CF_API_TOKEN" ] && [ -n "$RESEND_KEY" ]; then
-            python scripts/send_digests.py --send
+            python scripts/send_digests.py --send --sender nightly
           else
-            python scripts/send_digests.py
+            python scripts/send_digests.py --sender nightly
+          fi
+
+      - name: Say if the nightly stood in for the morning or could not claim the day
+        # SAID, NEVER FAILED (review, 2026-12-14). This step ended in exit 1,
+        # and role-review.yml runs only after a daily-refresh that SUCCEEDED,
+        # so every night the nightly stood in also skipped the role review and
+        # its quick rebuild. What the owner needs is to hear it: a warning on
+        # the run, a line in its summary, and ONE open issue, assigned (GitHub
+        # mails the owner about an issue only when assigned), with a comment
+        # for each later night until it is closed. Nothing here can fail.
+        #   stood_in=1          MORNING_DIGESTS is "1", no morning run had
+        #                       claimed today by the send step, so the nightly
+        #                       sent them (the Worker's token, or GitHub
+        #                       dropping the fallback schedule)
+        #   claim_trouble=sent  the morning is not live and the day could not
+        #                       be claimed after three tries, so the nightly
+        #                       sent anyway, as before the claim existed (a tag
+        #                       ruleset: DEPLOY.md §3g, step 0)
+        #   claim_trouble=held  standing in, the day could not be claimed, so
+        #                       nothing was sent: a morning run may have
+        # THE DAY THE SWITCH IS TURNED ON IS NO ALARM (review, 2026-12-14). Flipped
+        # after 09:00, that morning's digest.yml runs did dry runs (the switch was
+        # off when they ran), and the nightly rightly stands in; blaming the
+        # Worker's token was a false alarm. A run of digest.yml today that
+        # SUCCEEDED was such a dry run: a sending one succeeds only after claiming
+        # the day or finding it claimed, and then the nightly could not have stood
+        # in (a claim nobody could settle fails the morning's run; with no secrets
+        # set neither job sends, so none stands in). The send step asks GitHub
+        # ONCE (send_digests.morning_ran_dry) and, when it lists one, leaves the
+        # run's notice and tells this step (morning_dry=1), which puts the same
+        # line in the summary and opens no issue; when it lists none, or cannot
+        # say, both steps warn and the issue stands. One answer, so the send
+        # step's words and this step's never disagree.
+        if: ${{ always() && (steps.digests.outputs.stood_in == '1' || steps.digests.outputs.claim_trouble != '') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TROUBLE: ${{ steps.digests.outputs.claim_trouble }}
+          MORNING_DRY: ${{ steps.digests.outputs.morning_dry }}
+        run: |
+          DAY=$(date +%F)
+          if [ "$TROUBLE" = "sent" ]; then
+            SAID="$DAY: the nightly could not claim the day's alert digests (the tag digests/$DAY) after three tries, and sent them anyway, as before the morning job existed. If a repository ruleset covers tags, let GitHub Actions create digests/* (DEPLOY.md §3g, step 0); if not, GitHub did not answer and nothing is needed."
+          elif [ "$TROUBLE" = "held" ]; then
+            SAID="$DAY: no morning run had claimed the day's alert digests by the nightly's send step, and the nightly could not claim the day either (three tries), so it sent nothing: a morning run may have. If none did, those roles go out in the next digest. Check digest.yml's runs and the Worker sledjobs-digest-clock (deploy/digest-cron/README.md)."
+          else
+            if [ "$MORNING_DRY" = "1" ]; then
+              # the send step left the run's notice; this is its line in the summary
+              SAID="$DAY: this morning's alert digest run (digest.yml) was a dry run, because MORNING_DIGESTS was not yet 1 when it ran, so the nightly sent the day's digests (the roles through last night): the switch was turned on after this morning's run; nothing is wrong."
+              echo "$SAID"
+              echo "$SAID" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            SAID="$DAY: no morning run sent the day's alert digests, so the nightly did (the roles through last night). Check digest.yml's runs and the Worker sledjobs-digest-clock (deploy/digest-cron/README.md): its GitHub token may have expired."
+          fi
+          echo "::warning::$SAID"
+          echo "$SAID" >> "$GITHUB_STEP_SUMMARY"
+          TITLE="The alert digests need a look"
+          N=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ -n "$N" ]; then
+            gh issue comment "$N" --body "$SAID" || echo "Could not comment on issue #$N; the warning above stands."
+          else
+            gh issue create --title "$TITLE" --body "$SAID" --assignee "$GITHUB_REPOSITORY_OWNER" \
+              || echo "Could not open an issue; the warning above stands."
           fi
 
       # ---------------------------------------- the board this run built

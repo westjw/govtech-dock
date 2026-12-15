@@ -76,6 +76,32 @@ def lookback_start(cadence: str, today: dt.date, last_sent: str | None) -> dt.da
                                 .get(cadence, 7))
 
 
+def board_through(board: dict) -> "dt.date | None":
+    """The night this board was crawled (its `generated`), as a date: the last
+    first_seen a digest built from it may carry, and what `last_sent` records.
+
+    A DIGEST'S WINDOW IS NIGHTS, NOT CALENDAR DAYS (owner, 2026-12-11: "Send
+    them in the morning"). The nightly sent its own board the evening it built
+    it, so the day it sent and the night it read were the same date and
+    last_sent could be either. The morning sends LAST night's board: sent
+    Tuesday morning, it holds Monday night's roles, and recording Tuesday
+    would skip every role Tuesday night stamps. So the window runs from the
+    night after the last one sent to this board's night, both ends included,
+    and the next digest starts where this one stopped.
+
+    The upper end matters too. A role a person captures between crawls is
+    redrawn onto the board with first_seen the day they found it, which can
+    be after the board's night (build_board.date_captures); it waits for the
+    next night's board instead of riding in two windows.
+
+    None for a board that does not say (an old file): no upper end, and
+    last_sent is the day it was sent, as it always was."""
+    try:
+        return dt.date.fromisoformat(str(board.get("generated") or "")[:10])
+    except ValueError:
+        return None
+
+
 def quota_applies(sub: dict) -> bool:
     """Whether a subscription's "only roles that carry a number" is in force.
 
@@ -138,8 +164,10 @@ def matches(p: dict, sub: dict) -> bool:
     return True
 
 
-def build(board: dict, sub: dict, today: dt.date | None = None) -> dict:
-    """What this subscription would receive today."""
+def build(board: dict, sub: dict, today: dt.date | None = None,
+          through: "dt.date | None" = None) -> dict:
+    """What this subscription would receive today. `through` is the last
+    first_seen it may carry (board_through); None leaves the window open."""
     today = today or dt.date.today()
     cadence = sub.get("cadence", "weekly")
     if not cadence_runs_today(cadence, today):
@@ -147,7 +175,8 @@ def build(board: dict, sub: dict, today: dt.date | None = None) -> dict:
                                       f"{today.strftime('%A').lower()}"}
     start = lookback_start(cadence, today, sub.get("last_sent"))
     fresh = [p for p in board.get("postings", [])
-             if p.get("first_seen") and dt.date.fromisoformat(p["first_seen"]) >= start]
+             if p.get("first_seen") and dt.date.fromisoformat(p["first_seen"]) >= start
+             and (through is None or dt.date.fromisoformat(p["first_seen"]) <= through)]
     hits = openings(p for p in fresh if matches(p, sub))
     floor = int(sub.get("min_count") or 1)
     if len(hits) < floor:
@@ -515,7 +544,7 @@ def main() -> int:
            "work_mode": a.work_mode, "min_count": a.min_count,
            "last_sent": a.since, "token": "PREVIEW"}
     today = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
-    d = build(board, sub, today)
+    d = build(board, sub, today, through=board_through(board))
     if not d["send"]:
         print(f"nothing would be sent: {d['why']}")
         return 0

@@ -3977,6 +3977,105 @@ for a week after one did.) And that same run **failed on exit 1** because the di
 write-back to KV did not — `advance last_sent in KV by hand, or accept the
 repeat`, because re-running sends again.
 
+**Digests go out in the morning (owner, 2026-12-11: "Send them in the
+morning").** The promise is "every weekday morning"; refresh.yml sent them at
+the end of a run GitHub starts hours late (12-05 to 12-10: 14:32 to 21:03 UTC
+starts, the 12-10 digest at 22:21 UTC). What holds now:
+- **Two senders, one switch.** `send_digests.py --send --sender nightly`
+  (refresh.yml's send step) and `--sender morning` (`digest.yml`). The
+  repository variable `MORNING_DIGESTS` ("1": the morning; anything else or
+  unset: the nightly) is read by one function, `whose_turn`, for both, so no
+  value makes both send or neither. The one whose turn it is not does a dry
+  run. A person's `--send` without `--sender` behaves as it always did.
+- **One digest a day: the claim tag.** A scheduled sender creates the
+  annotated tag `digests/<New York date>` on origin before its first mail
+  (`claim_day`); git will not create a tag that exists, so of two overlapping
+  runs one sends and the other sends nothing. Not KV (no compare-and-set,
+  eventually consistent) and not a file on main (it would have to join
+  `govtech-dock-data`, where a pending digest is cancelled by the next data
+  job, and it would build Pages every weekday). Every look at origin and the
+  tag's push are tried three times (`CLAIM_TRIES`, `CLAIM_WAITS`); one dropped
+  answer made the day unclaimable until review 2026-12-14. A claim still
+  unsettled (origin unreachable, a tag ruleset): the morning sends nothing
+  and fails its own run; a nightly standing in sends nothing; the nightly on
+  its own turn (the morning not live) SENDS ANYWAY with a warning, as it did
+  before the claim existed (owner's rule for the move: the lock only has to
+  hold once the morning job is live). The claim comes
+  first, so a run that dies half-way leaves its unreached subscribers'
+  roles to the next digest; never two is the side it fails on. No claim at
+  a weekend (no cadence runs).
+- **Not zero either: the stand-in.** With the morning live, the nightly's
+  send step from 09:00 New York time (`STAND_IN_FROM_HOUR`, once the morning
+  window has passed) claims a weekday no morning run claimed (the Worker's
+  token expired and GitHub dropped the fallback; the switch flipped after a
+  dry morning) and sends what that morning would have, the roles through
+  LAST night (`role_of`); its next step says so and NEVER FAILS THE RUN: a
+  `::warning::`, the run's summary, and one assigned issue ("The alert
+  digests need a look", a comment for each later night while it is open),
+  the same for a claim the nightly could not settle. It ended in `exit 1`
+  until review 2026-12-14, and role-review.yml runs only after a
+  daily-refresh that SUCCEEDED, so every stand-in night skipped the role
+  review. Without it a Wednesday flip cost a weekly
+  subscriber a week. It began at noon until review 2026-12-14: a nightly
+  reaching its send step at 10 or 11 on the day the switch moved after a dry
+  morning did a dry run too, and nobody was sent that weekday. A switch
+  flipped between 06:30 and 09:00 on a weekday can still cost that day when
+  GitHub reaches the nightly's send step before 09:00, so DEPLOY.md §3g says
+  not to flip it then. **The day the switch is turned on after that
+  morning's dry runs is no alarm** (review 2026-12-14, twice): standing in,
+  the send step asks GitHub once (`morning_ran_dry`: `gh run list` of the
+  day's digest.yml runs that SUCCEEDED, which were dry runs; GH_TOKEN and
+  `actions: read`) and, when one is listed, prints a `::notice::` ("the switch
+  was turned on after this morning's run; nothing is wrong") and hands the
+  alarm step `morning_dry=1`, which writes the line to the summary and opens
+  no issue. None listed, or GitHub cannot say: the warning and the issue, as
+  before. The alarm step asked GitHub itself for a day, and the send step
+  still warned.
+- **A window is nights, not days.** `last_sent` is the night of the board
+  that was sent (`digest.board_through` = board.json `generated`), and a
+  digest carries first_seen from the night after `last_sent` through that
+  night, both ends included. The nightly sent its own board the evening it
+  built it, so the two dates were equal there; the morning sends last night's
+  board, and recording the send day would have skipped every role the next
+  night stamped. A role redrawn onto the board with first_seen after
+  `generated` (a capture, `build_board.date_captures`) waits for the next
+  board instead of riding two windows.
+- **The clock is a Cloudflare Worker** (`deploy/digest-cron/`, its README has
+  the deploy steps): Cron Triggers at 10:30 and 11:30 UTC on weekdays, and it
+  keeps the one that is 06:30 in New York by the US daylight-time rule it
+  computes itself, then POSTs workflow_dispatch for `digest.yml` with a
+  fine-grained token (`GITHUB_DISPATCH_TOKEN`, Actions read/write on this
+  repository only). No token: it logs that it is off. `digest.yml` also has a
+  fallback schedule (12:17 UTC weekdays); when the fallback is the run that
+  sends, its last step fails the run. It checks out `main` as it is at the
+  start, runs the sanity gate (`build_site.py --check-only`) before anything
+  is claimed, and has its own concurrency group, `alert-digests`.
+- **`digest.yml` may be run by hand** (Actions → morning-digests → Run): the
+  claim makes a second run that day a no-op. **refresh.yml still may not**:
+  it re-runs the whole night.
+- Checks: `check_the_digest_switch_has_one_sender` (the rule over typed
+  values, main() in both positions and in a day's order, a switch flipped at
+  09:00 with the nightly sending at 10 or 11, an unsettled claim in each
+  sender's position, the wiring of both workflows and that refresh.yml's
+  alarm never fails the run, and DEPLOY.md §3g: the tag-ruleset step before
+  the merge, the 06:30-09:00 window named, one section numbered 3g, and every
+  §3g a file names in a paragraph about the digests, since two launch
+  branches each added a "## 3g." and the backup's became §3h),
+  `check_the_day_the_switch_is_turned_on_is_a_notice_not_an_alarm`
+  (`morning_ran_dry` over a stand-in gh, main() standing in after dry
+  mornings and after none, the alarm step's own shell, §3g step 4's words),
+  `check_a_digest_day_is_claimed_once` (real git
+  on a bare repo in a temp folder: same commit, four runs racing, a
+  hand-made tag, a look and a push that fail once, a push refused every
+  time, an unreachable origin), `check_each_role_is_mailed_once_across_the_morning_move`
+  (three weeks of December through main(): every role once to a daily, a
+  twice and a weekly subscriber, never two digests a day, no cadence day
+  lost but the daily's two days of the move itself),
+  `check_the_morning_clock_keeps_eastern_time` (`digest_clock_harness.mjs`:
+  every half hour of 2026-2032 against Python's America/New_York, both
+  triggers every weekday, and what GitHub is asked). DEPLOY.md §3g is the
+  owner's half.
+
 **The hour this cost, so nobody spends it twice.** The secret was first saved
 as `Resend_Key`, and the name was then corrected to `RESEND_KEY` by editing
 the field in place. The row rendered perfectly afterwards — right name, "Value

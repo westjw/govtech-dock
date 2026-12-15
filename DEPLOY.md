@@ -527,6 +527,83 @@ Switching the panel off for everybody is deleting the `board popout` service
 token (Zero Trust → Service Tokens): the panel then says Job Hunter did not
 answer, and nothing else changes.
 
+## 3g. Morning digests (2026-12-14, ~15 minutes, in this order)
+
+The alerts promise "every weekday morning"; they arrived in the afternoon or
+evening because GitHub starts the nightly hours late (your answer, 12-11:
+"Send them in the morning"). `.github/workflows/digest.yml` sends them from
+the board last night committed, woken at 06:30 New York time by a Cloudflare
+Worker (`deploy/digest-cron/`). Until step 4, nothing changes: the nightly
+sends as it always has and the morning job does a dry run.
+
+**Your steps:**
+0. **Before this goes on main: tag rulesets.** From its first night on main
+   the nightly creates a tag, `digests/<date>`, before each weekday's
+   digests. GitHub → the repository → Settings → Rules → Rulesets: if a
+   ruleset there covers tags, let GitHub Actions create tags matching
+   `digests/*` (or take `digests/*` out of what it covers). With no tag
+   ruleset there is nothing to do. Skipped, nobody loses a digest before
+   step 4 (the nightly sends anyway and opens an issue, "The alert digests
+   need a look", every weekday until it is fixed); after step 4 no digest
+   goes out at all, because nobody can claim the day.
+1. Once this is on main, nothing changes for subscribers: the nightly sends
+   as it always has. What is new is the tag: each weekday the nightly first
+   creates `digests/<date>` (GitHub → Code → Tags lists them), which is how a
+   day's digests are sent once and only once. Leave them; they commit nothing
+   and build nothing.
+2. Make the GitHub token and deploy the Worker: `deploy/digest-cron/README.md`,
+   steps 1 and 2.
+3. On the next weekday, check GitHub → Actions → **morning-digests**: a run
+   at about 06:31 New York time, started by workflow_dispatch, listing who
+   would be mailed (a dry run). If none came, the Worker's Logs say why.
+4. **Hand sending to the morning.** GitHub → the repository → Settings →
+   Secrets and variables → Actions → **Variables** tab → New repository
+   variable: name `MORNING_DIGESTS`, value `1`. **Any time except 06:30 to
+   09:00 New York time on a weekday** (an evening is simplest). Whichever job
+   sends on a day claims it first (the tag `digests/<date>`), so nobody is
+   mailed twice, and from 09:00, once the morning window has passed, the
+   nightly stands in for a weekday the morning has not sent. Flipped between
+   06:30 and 09:00, the morning may already have done its dry runs and the
+   nightly, if GitHub reaches its send step before 09:00, does one too:
+   nobody is mailed that day. Expect one weekday with no digest for daily
+   subscribers: the evening digest carried that night's roles, and the next
+   one is the following morning's. Flipped after 09:00 but before that day's
+   nightly sends, the nightly sends that day's digests itself (the roles
+   through the night before), and its run (Actions → **daily-refresh**) says
+   so in one notice, on its "Send alert digests" step, with the same line in
+   the run's summary: this morning's digest.yml run was a dry run because
+   `MORNING_DIGESTS` was not yet 1 when it ran, and "the switch was turned on
+   after this morning's run; nothing is wrong". No warning, and no issue. If
+   the run shows two warnings instead, one on "Send alert digests" ("No
+   morning run claimed ...") and one on the step after it ("no morning run
+   sent the day's alert digests, so the nightly did ..."), and opens the
+   issue "The alert digests need a look", open that morning's run under
+   Actions → **morning-digests**. If it failed or never ran, the issue is
+   real: from tomorrow that job sends, so find out why (its log, or the
+   Worker: `deploy/digest-cron/README.md`). If it succeeded, GitHub
+   could not list it to the nightly (the first warning then ends "GitHub
+   could not say whether this morning's runs were dry runs"); that day it
+   means nothing, so close the issue.
+
+**To hand it back to the nightly:** delete the variable, or set it to
+anything but `1`. Do it in the evening, after that day's nightly has run, or
+at the weekend: on a weekday the morning has already sent, a nightly that
+cannot settle the day's claim with GitHub after three tries sends anyway once
+the switch is off, so on a rare day a second digest can go out. **If
+morning-digests goes red:** "sent by the fallback schedule" means the mail
+went out late and the Worker did not ask GitHub that morning (its token
+expires: README step 1 again); "COULD NOT CLAIM" means nothing was sent, and
+those roles go out in the next digest. **The
+nightly never goes red over the digests' claim** (the role review runs only
+after a nightly that succeeded): it says so in a warning and in one issue
+assigned to you, "The alert digests need a look". "The nightly did" there
+means the morning sent nothing that day and the nightly sent last night's
+roles instead (the Worker again); "sent them anyway" means the day could
+not be claimed before the morning was live (a tag ruleset: step 0); "sent
+nothing" means it could not tell whether a morning run had. Close the issue
+when you have looked. Never re-run refresh.yml to send a digest: it re-runs
+the whole night.
+
 ## 3. Signed-in only until launch (decided 2026-10-05)
 **Read §3a first. Since 2026-11-13 Access covers `/admin` ONLY, for good.**
 Steps 3 to 5 and the Verify below are the 2026-10-05 history, when Access

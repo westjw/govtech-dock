@@ -1,0 +1,21 @@
+# The morning alert digests' alarm clock (README.md beside this file).
+# Deployed on its own with `npx wrangler deploy` from this folder; it is not
+# part of the Pages project and nothing in the site's build reads it.
+name = "sledjobs-digest-clock"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+# No address: it answers no request, it only keeps time.
+workers_dev = false
+
+[triggers]
+# 06:30 in New York on weekdays. Cron Triggers run in UTC and know nothing of
+# daylight time, so both offsets are here and the Worker keeps the one that is
+# the 6 o'clock hour in New York (clock.js isSendTime): 10:30 UTC is 06:30 EDT
+# (summer), 11:30 UTC is 06:30 EST (winter). The other one logs and returns.
+# Days by name, so nobody has to know which number Cloudflare gives Sunday;
+# the Worker checks New York's weekday itself as well.
+crons = ["30 10 * * mon-fri", "30 11 * * mon-fri"]
+
+[observability]
+enabled = true

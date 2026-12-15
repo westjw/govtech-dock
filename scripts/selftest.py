@@ -18039,7 +18039,7 @@ def check_one_subscriber_never_silences_the_rest() -> int:
             get=fake.get, put=fake.put, post=fake.post,
             HTTPError=Fake.HTTPError, RequestException=Fake.RequestException)
         sd.time = types.SimpleNamespace(sleep=lambda *_: None)   # no real backoff
-        dg.build = lambda board, s, today: {"send": True, "why": "", "rows": []}
+        dg.build = lambda board, s, today, through=None: {"send": True, "why": "", "rows": []}
         dg.render = lambda d, s, board: ("subject", "text", "<p>html</p>")
         for k in ("CF_ACCOUNT_ID", "CF_KV_NAMESPACE_ID", "CF_API_TOKEN", "RESEND_KEY"):
             os.environ[k] = "test"
@@ -18129,6 +18129,1230 @@ def check_one_subscriber_never_silences_the_rest() -> int:
                 os.environ.pop(k, None)
             else:
                 os.environ[k] = v
+    return errors
+
+
+class _DigestWorld:
+    """Cloudflare KV, Resend and the day's claim tag, in memory, for driving
+    send_digests.main() with no network: the morning-digest checks below.
+
+    `subs` is {KV key: subscription}; mail sent is kept with the day it was
+    sent and the sender that sent it. The claim is the tag's rule: the first
+    run to ask for a day has it, every later one is told it is taken. GitHub's
+    list of a day's digest.yml runs that succeeded (morning_ran_dry) is the
+    morning runs this world saw exit 0 that day, unless it is told GitHub
+    cannot say."""
+    TOKENS = ("dddd" + "Q7xP2mK9vB3nR8tL5wH1jD6fG4sZ0cY2eU9iO3aT7",
+              "tttt" + "m3Kd8Lq2Zx7Vn4Rt9Wp1Hs6Gf5Jc0Yb3Eu8Io2Ay",
+              "wwww" + "T5nB2kR9xQ4mW7vL1pZ8hS3fG6jD0cY2eU9iO4aU")
+
+    class Resp:
+        def __init__(self, code=200, body=None):
+            self.status_code, self._b, self.ok = code, body, code < 400
+
+        def json(self):
+            return self._b
+
+        def raise_for_status(self):
+            if not self.ok:
+                raise RuntimeError(f"HTTP {self.status_code}")
+
+    def __init__(self, subs: dict, board: dict, root: pathlib.Path):
+        self.store = json.loads(json.dumps(subs))
+        self.root = root
+        (root / "data").mkdir(parents=True, exist_ok=True)
+        self.set_board(board)
+        self.mailed, self.puts, self.events = [], [], []
+        self.claims, self.claim_answer = {}, None
+        self.day, self.sender, self.when = None, None, None
+        self.morning_ok, self.asked_github, self.github_cannot_say = [], [], False
+
+    def set_board(self, board: dict) -> None:
+        (self.root / "data" / "board.json").write_text(json.dumps(board))
+
+    def get(self, url, **kw):
+        if url.endswith("/keys"):
+            return self.Resp(200, {"result": [{"name": k} for k in sorted(self.store)],
+                                   "result_info": {}})
+        key = url.rsplit("/values/", 1)[1]
+        return self.Resp(200, self.store[key]) if key in self.store else self.Resp(404)
+
+    def put(self, url, **kw):
+        key = url.rsplit("/values/", 1)[1]
+        self.store[key] = json.loads(kw["files"]["value"][1])
+        self.puts.append((self.day, self.sender, key))
+        return self.Resp(200)
+
+    def post(self, url, **kw):
+        body = kw.get("json") or {}
+        ids = [up.unquote(m) for m in re.findall(r"/\?role=(\S+)", body.get("text", ""))]
+        self.mailed.append({"day": self.day, "sender": self.sender, "when": self.when,
+                            "to": body["to"][0], "roles": ids})
+        self.events.append(("mail", body["to"][0]))
+        return self.Resp(200, {"id": "m"})
+
+    def claim(self, day, note, cwd=None, remote=None):
+        self.events.append(("claim", day))
+        if self.claim_answer is not None:
+            return self.claim_answer
+        if day in self.claims:
+            return False, f"taken by {self.claims[day]}"
+        self.claims[day] = note
+        return True, "claimed (stub)"
+
+    def morning_dry(self, day, cwd=None):
+        """send_digests.morning_ran_dry: whether GitHub lists a digest.yml run
+        on `day` that succeeded, which here is a morning run that exited 0."""
+        self.asked_github.append(day)
+        return None if self.github_cannot_say else day in self.morning_ok
+
+    def run(self, sender, day, switch, hour=None, send=True, output=None):
+        """send_digests.main() as `sender` ("nightly", "morning" or None for a
+        person's run) at `hour`:30 New York time on `day` (06:30 for the
+        morning, 18:30 for the nightly unless told), with MORNING_DIGESTS =
+        `switch` (None: unset). The hour is kept on the mail it sends."""
+        import send_digests as sd
+        hour = hour if hour is not None else {"morning": 6, "nightly": 18}.get(sender, 12)
+        self.day, self.sender, self.when = day, sender, hour
+        sd.eastern_now = lambda: dt.datetime.combine(dt.date.fromisoformat(day),
+                                                     dt.time(hour, 30))
+        sys.argv = (["send_digests.py"] + (["--send"] if send else [])
+                    + (["--sender", sender] if sender else []) + ["--today", day])
+        if switch is None:
+            os.environ.pop("MORNING_DIGESTS", None)
+        else:
+            os.environ["MORNING_DIGESTS"] = switch
+        if output:
+            os.environ["GITHUB_OUTPUT"] = str(output)
+        else:
+            os.environ.pop("GITHUB_OUTPUT", None)
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = sd.main()
+        if sender == "morning" and rc == 0:
+            self.morning_ok.append(day)          # a digest.yml run that succeeded
+        return rc, out.getvalue(), err.getvalue()
+
+
+@contextlib.contextmanager
+def _digest_world(subs: dict, board: dict):
+    """A _DigestWorld wired into send_digests for the length of a with-block,
+    and everything it touched put back after: the transport, the claim,
+    GitHub's list of the morning's runs, the clock, ROOT, argv and the
+    environment."""
+    import send_digests as sd
+    names = ("CF_ACCOUNT_ID", "CF_KV_NAMESPACE_ID", "CF_API_TOKEN", "RESEND_KEY",
+             "MORNING_DIGESTS", "GITHUB_OUTPUT", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT")
+    keep = (sd.requests, sd.time, sd.claim_day, sd.ROOT, list(sys.argv),
+            {k: os.environ.get(k) for k in names}, sd.eastern_now, sd.morning_ran_dry)
+    with tempfile.TemporaryDirectory() as tmp:
+        world = _DigestWorld(subs, board, pathlib.Path(tmp))
+        try:
+            sd.requests = types.SimpleNamespace(
+                get=world.get, put=world.put, post=world.post,
+                HTTPError=RuntimeError, RequestException=OSError)
+            sd.time = types.SimpleNamespace(sleep=lambda *_: None)
+            sd.claim_day = world.claim
+            sd.morning_ran_dry = world.morning_dry      # never gh: GitHub is not asked here
+            sd.ROOT = world.root
+            for k in ("CF_ACCOUNT_ID", "CF_KV_NAMESPACE_ID", "CF_API_TOKEN", "RESEND_KEY"):
+                os.environ[k] = "selftest-not-a-secret"
+            for k in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"):
+                os.environ.pop(k, None)
+            yield world
+        finally:
+            sd.requests, sd.time, sd.claim_day, sd.ROOT = keep[0], keep[1], keep[2], keep[3]
+            sd.eastern_now, sd.morning_ran_dry = keep[6], keep[7]
+            sys.argv = keep[4]
+            for k, v in keep[5].items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+
+
+def _digest_posting(pid: str, night: str) -> dict:
+    return {"id": pid, "opening_id": pid, "company_id": "acme-gov", "company": "Acme Gov",
+            "title": f"Account Executive {pid}", "sector": "General Gov",
+            "first_seen": night, "is_us": True, "family": "gtm", "work_mode": "remote"}
+
+
+def check_the_digest_switch_has_one_sender() -> int:
+    """MORNING_DIGESTS moves sending from the nightly to the morning, and no
+    value of it sends twice or not at all (owner, 2026-12-11: "Send them in
+    the morning").
+
+    The nightly (refresh.yml) sent the digests at the end of a run GitHub
+    started hours late; digest.yml sends at 06:30 Eastern. Both stay wired,
+    and the repository variable decides which sends: "1" the morning, any
+    other value or none the nightly. A switch read two ways (`== '1'` in one
+    workflow, `!= ''` in the other) is two digests for "true" and none for
+    "0", so both read it through send_digests.whose_turn, and this holds
+    that function, main() in both positions, and both workflows' wiring.
+    """
+    import send_digests as sd
+    errors = 0
+    # ---- the rule, over what a person might type into the variable ----------
+    for v in (None, "", "0", "1", " 1", "1 ", "1\n", "true", "True", "yes", "on",
+              "01", "1.0", "2", "11", "morning", "nightly"):
+        if sd.whose_turn("nightly", v) == sd.whose_turn("morning", v):
+            errors += fail(f"MORNING_DIGESTS={v!r}: the nightly and the morning "
+                           f"{'both send' if sd.whose_turn('nightly', v) else 'neither sends'}")
+    if not (sd.whose_turn("morning", "1") and sd.whose_turn("nightly", None)
+            and sd.whose_turn("nightly", "") and sd.whose_turn("nightly", "true")):
+        errors += fail("MORNING_DIGESTS='1' must hand sending to the morning, and unset, "
+                       "empty or anything else must leave it with the nightly")
+    try:
+        sd.whose_turn("evening", "1")
+        errors += fail("whose_turn answered for a sender that is neither job")
+    except ValueError:
+        pass
+
+    # ---- the stand-in: the nightly, from 09:00 (the morning window has passed),
+    # when the morning has the turn. Not from noon: a nightly sending at 10 or 11
+    # on the day the switch moved after a dry morning sent nothing (review, 12-14)
+    for v in (None, "", "1", "true"):
+        for hour in (0, 3, 6, 8, 9, 10, 11, 12, 18, 23):
+            m, n = sd.role_of("morning", v, hour), sd.role_of("nightly", v, hour)
+            want_m = "send" if sd.morning_is_live(v) else "dry"
+            want_n = ("dry" if hour < 9 else "stand-in") if sd.morning_is_live(v) else "send"
+            if (m, n) != (want_m, want_n):
+                errors += fail(f"MORNING_DIGESTS={v!r} at {hour}:00: the morning would {m} and the "
+                               f"nightly {n}; {want_m} and {want_n} are due")
+
+    # ---- main(), in the order a day runs them: one subscriber, one mail -------
+    tok = _DigestWorld.TOKENS[0]
+    subs = {"sub:" + tok: {"email": "daily@example.org", "confirmed": True,
+                           "last_sent": "2026-12-13", "prefs": {"cadence": "daily"}}}
+    # Tuesday 2026-12-15: last night's role r1, tonight's r2
+    board = {"generated": "2026-12-15",
+             "postings": [_digest_posting("r1", "2026-12-14"), _digest_posting("r2", "2026-12-15")]}
+    OFF, ON = (None, "", "0", "true"), ("1", " 1 ")
+    days = [
+        # (switch values, the runs that day as (sender, hour), who mails, what)
+        (OFF, [("morning", 6), ("morning", 8), ("nightly", 18)], "nightly", ["r1", "r2"]),
+        (OFF, [("nightly", 3), ("morning", 6)], "nightly", ["r1", "r2"]),
+        (ON, [("morning", 6), ("morning", 8), ("nightly", 18)], "morning", ["r1", "r2"]),
+        (ON, [("nightly", 3), ("morning", 6), ("nightly", 18)], "morning", ["r1", "r2"]),
+        # no morning run at all: the nightly stands in with last night's roles only
+        (ON, [("nightly", 18)], "nightly", ["r1"]),
+        (ON, [("nightly", 11), ("nightly", 12)], "nightly", ["r1"]),
+    ]
+    for values, runs, due, roles in days:
+        for switch in values:
+            with _digest_world(subs, board) as w:
+                outfile = w.root / "out.txt"
+                outfile.write_text("")
+                said = [(sender, hour) + w.run(sender, "2026-12-15", switch, hour=hour,
+                                               output=outfile) for sender, hour in runs]
+                what = f"MORNING_DIGESTS={switch!r}, runs {runs}"
+                if [m["sender"] for m in w.mailed] != [due]:
+                    errors += fail(f"{what}: mail sent by {[m['sender'] for m in w.mailed] or 'nobody'}, "
+                                   f"where exactly one digest from the {due} was due")
+                elif sorted(w.mailed[0]["roles"]) != roles:
+                    errors += fail(f"{what}: the {due} mailed {w.mailed[0]['roles']}, not {roles}"
+                                   + (" - standing in, it sends what the morning would have, the "
+                                      "roles through last night" if roles == ["r1"] else ""))
+                if len(w.claims) != 1 or due not in next(iter(w.claims.values()), ""):
+                    errors += fail(f"{what}: the day was claimed by {list(w.claims.values())}")
+                if {s_ for _, s_, _ in w.puts} - {due}:
+                    errors += fail(f"{what}: a run that sent nothing wrote to KV")
+                for sender, hour, rc, out, err in said:
+                    if rc != 0:
+                        errors += fail(f"{what}: the {sender} at {hour}:30 exited {rc}: {err[-120:]!r}")
+                    if sd.role_of(sender, switch, hour) == "dry" and "not this job's turn" not in out:
+                        errors += fail(f"{what}: the {sender} at {hour}:30 sent nothing and did "
+                                       f"not say why")
+                lines = outfile.read_text().split()
+                stood = due == "nightly" and sd.morning_is_live(switch)
+                if lines != (["claimed=1", "stood_in=1"] if stood else ["claimed=1"]):
+                    errors += fail(f"{what}: the sending run told its workflow {lines}")
+                if stood and not any("::warning::" in out for *_, out, _ in said):
+                    errors += fail(f"{what}: the nightly stood in for the morning without a "
+                                   f"warning on the run")
+                if not w.events or w.events[0][0] != "claim" or \
+                        w.events.index(("claim", "2026-12-15")) > min(
+                            (i for i, e in enumerate(w.events) if e[0] == "mail"), default=99):
+                    errors += fail(f"{what}: the day was not claimed before the first mail: {w.events}")
+    # ---- the switch flipped at 09:00, after a dry morning and its dry fallback:
+    # the nightly reaching its send step at 10 or 11 stands in (it did a dry run
+    # of its own when the stand-in began at noon, and nobody sent that weekday)
+    for hour in (10, 11):
+        with _digest_world(subs, board) as w:
+            outfile = w.root / "out.txt"
+            outfile.write_text("")
+            said = [w.run("morning", "2026-12-15", None, hour=6),      # the Worker's run, dry
+                    w.run("morning", "2026-12-15", None, hour=8),      # the fallback, dry
+                    w.run("nightly", "2026-12-15", "1", hour=hour, output=outfile)]
+            what = f"the switch flipped at 09:00 and the nightly sending at {hour}:30"
+            if [m["sender"] for m in w.mailed] != ["nightly"] or \
+                    sorted(w.mailed[0]["roles"]) != ["r1"]:
+                errors += fail(f"{what}: mailed {[(m['sender'], m['roles']) for m in w.mailed]}; "
+                               f"one digest from the nightly standing in, last night's r1, is due "
+                               f"- or nobody is sent that weekday")
+            # the mornings were dry runs, so the stand-in is the notice, not the alarm
+            # (check_the_day_the_switch_is_turned_on_is_a_notice_not_an_alarm)
+            if any(rc for rc, _, _ in said) or \
+                    outfile.read_text().split() != ["claimed=1", "morning_dry=1", "stood_in=1"]:
+                errors += fail(f"{what}: exits {[rc for rc, _, _ in said]}, told its workflow "
+                               f"{outfile.read_text().split()}")
+    # ---- a weekend: nothing can go out, so nothing is claimed -----------------
+    with _digest_world(subs, board) as w:
+        for sender, hour in (("morning", 6), ("nightly", 18)):
+            for switch in (None, "1"):
+                w.run(sender, "2026-12-19", switch, hour=hour)
+        if w.claims or w.mailed:
+            errors += fail(f"a Saturday was claimed ({list(w.claims)}) or mailed: no cadence "
+                           f"runs at a weekend, so a scheduled run claims nothing")
+
+    # ---- the claim decides: taken sends nothing, unknown sends nothing loudly --
+    for answer, rc_due, why in (((False, "taken by run 1"), 0, "another run holds the day"),
+                                ((None, "could not ask origin"), 1, "nobody could say")):
+        with _digest_world(subs, board) as w:
+            w.claim_answer = answer
+            rc, out, err = w.run("morning", "2026-12-14", "1")
+            if w.mailed or w.puts:
+                errors += fail(f"the morning sent {len(w.mailed)} mail(s) and wrote KV "
+                               f"{len(w.puts)} time(s) when {why}")
+            if rc != rc_due:
+                errors += fail(f"the morning exited {rc} when {why}; {rc_due} is due")
+            if answer[0] is None and "COULD NOT CLAIM" not in err:
+                errors += fail(f"a claim nobody could settle was not reported: {err[-160:]!r}")
+    # ---- the nightly never fails daily-refresh on a claim nobody could settle --
+    # (review, 2026-12-14: it exited 1, and role-review.yml runs only after a
+    # refresh that succeeded). Before the morning is live it sends anyway, as
+    # it did before the claim existed; standing in it holds the lock and sends
+    # nothing. Either way a warning, the workflow told, and exit 0.
+    for switch, hour, answer, mails, said in (
+            (None, 18, (None, "could not ask origin"), 1, "claim_trouble=sent"),
+            ("0", 3, (None, "the tag did not reach origin"), 1, "claim_trouble=sent"),
+            ("1", 18, (None, "could not ask origin"), 0, "claim_trouble=held"),
+            ("1", 10, (None, "the tag did not reach origin"), 0, "claim_trouble=held"),
+            (None, 18, (False, "taken by run 1"), 0, ""),
+            ("1", 18, (False, "taken by the morning"), 0, "")):
+        with _digest_world(subs, board) as w:
+            w.claim_answer = answer
+            outfile = w.root / "out.txt"
+            outfile.write_text("")
+            rc, out, err = w.run("nightly", "2026-12-15", switch, hour=hour, output=outfile)
+            what = f"the nightly at {hour}:30 with MORNING_DIGESTS={switch!r} and the claim {answer[0]}"
+            lines = outfile.read_text().split()
+            if rc != 0:
+                errors += fail(f"{what} exited {rc}: daily-refresh fails and the night's role "
+                               f"review is skipped ({err[-120:]!r})")
+            if len(w.mailed) != mails:
+                errors += fail(f"{what} sent {len(w.mailed)} mail(s); {mails} due"
+                               + (" - before the morning is live the nightly sends as it always "
+                                  "did" if mails else " - standing in, the lock holds"))
+            if lines != ([said] if said else []):
+                errors += fail(f"{what} told its workflow {lines}, not {[said] if said else []}")
+            if said and "::warning::" not in out:
+                errors += fail(f"{what} gave no warning on the run")
+    # ---- and a person's run (no --sender) claims nothing, as before -----------
+    with _digest_world(subs, board) as w:
+        w.run(None, "2026-12-14", None)
+        if w.claims or ("claim", "2026-12-14") in w.events or len(w.mailed) != 1:
+            errors += fail("a person's --send with no --sender claimed a day or did not send")
+
+    # ---- the wiring: who runs --send, and with what ------------------------------
+    wf_dir = ROOT / ".github" / "workflows"
+    sending = {}
+    for f in sorted(wf_dir.glob("*.yml")):
+        text = re.sub(r"\\\n\s*", " ", f.read_text())
+        for line in text.splitlines():
+            if line.lstrip().startswith("#") or "send_digests.py" not in line:
+                continue
+            m = re.search(r"send_digests\.py([^\n|&;]*)", line)
+            args = (m.group(1) if m else "").split()
+            if "--send" in args:
+                sending.setdefault(f.name, []).append(args)
+            if "--sender" in args and f.name not in ("refresh.yml", "digest.yml"):
+                errors += fail(f"{f.name} runs send_digests.py as a scheduled sender")
+    if set(sending) != {"refresh.yml", "digest.yml"}:
+        errors += fail(f"send_digests.py --send is run by {sorted(sending)}; the nightly "
+                       f"(refresh.yml) and the morning (digest.yml) and nothing else")
+    for name, who in (("refresh.yml", "nightly"), ("digest.yml", "morning")):
+        wf = _mini_yaml((wf_dir / name).read_text()) if (wf_dir / name).exists() else {}
+        steps = [s for job in (wf.get("jobs") or {}).values() for s in (job.get("steps") or [])]
+        step = [s for s in steps if "send_digests.py" in str(s.get("run") or "")]
+        if len(step) != 1:
+            errors += fail(f"{name}: {len(step)} steps run send_digests.py; one is expected")
+            continue
+        run = re.sub(r"\\\n\s*", " ", str(step[0].get("run")))
+        calls = re.findall(r"send_digests\.py([^\n|&;]*)", run)
+
+        def sender_of(call):
+            a = call.split()
+            return a[a.index("--sender") + 1] if "--sender" in a[:-1] else None
+        if not calls or any(sender_of(c) != who for c in calls):
+            errors += fail(f"{name}: every send_digests.py call must name --sender {who} "
+                           f"(the dry run too, so it says whose turn it is): {calls}")
+        env = step[0].get("env") or {}
+        if str(env.get("MORNING_DIGESTS", "")).replace(" ", "") != "${{vars.MORNING_DIGESTS}}":
+            errors += fail(f"{name}'s send step does not hand it MORNING_DIGESTS from the "
+                           f"repository variable: {env.get('MORNING_DIGESTS')!r}")
+        if "git config user.email" not in run:
+            errors += fail(f"{name}'s send step sets no git identity, and the day's claim "
+                           f"is an annotated tag, which needs one")
+        if name == "refresh.yml":
+            # SAID, NEVER FAILED (review, 2026-12-14): role-review.yml runs only
+            # after a daily-refresh that succeeded, so an alarm that exits 1
+            # skipped the night's role review on every stand-in night
+            sid = step[0].get("id")
+            later = steps[steps.index(step[0]) + 1:]
+            alarm = [s_ for s_ in later if f"steps.{sid}.outputs.stood_in" in str(s_.get("if") or "")]
+            cond, body = (str(alarm[0].get("if")), str(alarm[0].get("run"))) if alarm else ("", "")
+            if not sid or not alarm or "always()" not in cond or \
+                    f"steps.{sid}.outputs.claim_trouble" not in cond or "::warning::" not in body \
+                    or "gh issue create" not in body or "gh issue comment" not in body:
+                errors += fail("refresh.yml does not say, on the run and in one assigned issue, "
+                               "that the nightly stood in for the morning or could not claim the "
+                               "day: a weekday the morning job never ran would pass unnoticed")
+            if re.search(r"\bexit\s+[1-9]|::error::", body):
+                errors += fail("refresh.yml's stand-in alarm fails the run: daily-refresh then "
+                               "concludes as a failure and role-review.yml, which runs only after "
+                               "one that succeeded, skips the night")
+    # ---- the owner's steps, DEPLOY.md §3g, in the order the code needs them -------
+    # The nightly creates digests/<date> from its first night on main, so a tag
+    # ruleset is checked BEFORE the merge, not after the switch (review,
+    # 2026-12-14: step 5 came after it, and after the switch a ruleset stops
+    # every weekday's digests). And the switch has one window that costs a day.
+    deploy = (ROOT / "DEPLOY.md").read_text()
+    m = re.search(r"^## 3g\. Morning digests.*?(?=^## )", deploy, re.S | re.M)
+    if not m:
+        errors += fail("DEPLOY.md has no '## 3g. Morning digests': the owner's half of the move")
+    else:
+        steps_ = {int(n): " ".join(body.split()) for n, body in
+                  re.findall(r"^(\d+)\. (.*?)(?=^\d+\. |^\*\*|\Z)", m.group(0), re.S | re.M)}
+        ruleset = min((n for n, s_ in steps_.items() if "Rulesets" in s_), default=None)
+        on_main = min((n for n, s_ in steps_.items() if "Once this is on main" in s_), default=None)
+        switch_ = min((n for n, s_ in steps_.items() if "`MORNING_DIGESTS`" in s_), default=None)
+        if ruleset is None or on_main is None or ruleset >= on_main:
+            errors += fail(f"DEPLOY.md §3g checks tag rulesets in step {ruleset}, after the step "
+                           f"that puts this on main ({on_main}): the nightly claims digests/<date> "
+                           f"from its first night there")
+        if on_main is not None and "digests/<date>" not in steps_[on_main]:
+            errors += fail("DEPLOY.md §3g's on-main step does not say the nightly now creates "
+                           "the tag digests/<date>")
+        if switch_ is None or "Any day, any time" in steps_.get(switch_, "") or \
+                "06:30 to 09:00" not in steps_.get(switch_, ""):
+            errors += fail("DEPLOY.md §3g's switch step does not name the window that costs a "
+                           "day (a weekday between 06:30 and 09:00 New York time)")
+        # AND THE WAY BACK HAS ONE TOO (review, 2026-12-14): switched off on a weekday the
+        # morning has sent, a nightly whose claim GitHub leaves unsettled sends anyway
+        back = " ".join(m.group(0).split()).partition("**To hand it back to the nightly:**")[2][:600]
+        if not back or "evening" not in back or "weekend" not in back or "second digest" not in back:
+            errors += fail("DEPLOY.md §3g's way back to the nightly does not say to switch back in the "
+                           "evening or at the weekend: on a weekday the morning has sent, a nightly that "
+                           "cannot settle the day's claim sends a second digest")
+    # ONE §3g, AND IT IS THIS (review, 2026-12-14: two launch branches each added a
+    # "## 3g.", so a backup error pointing at §3g could send the owner to the
+    # morning digests). Sections are numbered once; §3g is "Morning digests"; and
+    # every §3g a file names sits in a paragraph about the digests.
+    heads = re.findall(r"^## (\w+)\. (.*)$", deploy, re.M)
+    nums = [n for n, _ in heads]
+    dup = sorted({n for n in nums if nums.count(n) > 1})
+    if dup:
+        errors += fail(f"DEPLOY.md numbers more than one section {dup}: a reference to "
+                       f"§{dup[0]} sends the owner to whichever comes first")
+    if not any(n == "3g" and h.startswith("Morning digests") for n, h in heads):
+        errors += fail("DEPLOY.md's §3g is not 'Morning digests', which every §3g reference "
+                       "about the digests points at")
+    readme = (ROOT / "deploy" / "digest-cron" / "README.md")
+    if readme.exists() and "DEPLOY.md §3g" not in " ".join(readme.read_text().split()):
+        errors += fail("deploy/digest-cron/README.md points at DEPLOY.md without its section, "
+                       "§3g")
+    named = [ROOT / "CLAUDE.md", ROOT / "DEPLOY.md", *sorted(wf_dir.glob("*.yml")),
+             *sorted((ROOT / "scripts").glob("*.py")), *sorted((ROOT / "scripts").glob("*.mjs")),
+             *sorted(f for f in (ROOT / "deploy").rglob("*") if f.is_file())]
+    for f in named:
+        if f.name == "selftest.py":
+            continue
+        try:
+            text_ = f.read_text()
+        except (OSError, UnicodeDecodeError):
+            continue
+        for para in re.split(r"\n\s*\n", text_):
+            if "§3g" in para and "digest" not in para.lower():
+                errors += fail(f"{f.relative_to(ROOT)} names §3g away from the digests: "
+                               f"{' '.join(para.split())[:140]!r} (§3g is the morning digests)")
+    # ---- digest.yml, read as the structure it is ----------------------------------
+    path = wf_dir / "digest.yml"
+    if not path.exists():
+        return errors + fail("digest.yml, the morning digest workflow, is missing")
+    wf = _mini_yaml(path.read_text())
+    on = wf.get("on") or {}
+    if not isinstance(on, dict) or "workflow_dispatch" not in on or "schedule" not in on:
+        errors += fail("digest.yml must run on workflow_dispatch (the Worker's 06:30 call) "
+                       "and on a schedule (the fallback)")
+    else:
+        crons = [c.get("cron") for c in (on.get("schedule") or []) if isinstance(c, dict)]
+        if len(crons) != 1 or not re.fullmatch(r"\d+ (1[2-5]) \* \* 1-5", crons[0] or ""):
+            errors += fail(f"digest.yml's fallback schedule is {crons}: one weekday line, "
+                           f"after the 06:30 trigger in both seasons (12:00-15:59 UTC)")
+    if (wf.get("permissions") or {}) != {"contents": "write"}:
+        errors += fail(f"digest.yml asks for {wf.get('permissions')}: contents: write (the "
+                       f"claim tag) and nothing more")
+    conc = wf.get("concurrency") or {}
+    if not conc.get("group") or conc.get("group") == "govtech-dock-data" or \
+            str(conc.get("cancel-in-progress")).lower() != "false":
+        errors += fail(f"digest.yml's concurrency is {conc}: a group of its own (in "
+                       f"govtech-dock-data a pending digest is cancelled by the next data "
+                       f"job), never cancelling a run in progress")
+    job = next(iter((wf.get("jobs") or {}).values()), {}) or {}
+    steps = job.get("steps") or []
+    names = [str(s.get("run") or s.get("uses") or "") for s in steps]
+    co = [s for s in steps if str(s.get("uses", "")).startswith("actions/checkout")]
+    if not co or (co[0].get("with") or {}).get("ref") != "main":
+        errors += fail("digest.yml must check out main as it is when the job starts "
+                       "(ref: main), so a run that waited sends the newest board")
+    gate = [i for i, n in enumerate(names) if "build_site.py --check-only" in n]
+    send = [i for i, s in enumerate(steps) if "send_digests.py" in str(s.get("run") or "")]
+    if not gate or not send or gate[0] > send[0]:
+        errors += fail("digest.yml must run the sanity gate (build_site.py --check-only) "
+                       "before it sends: the site keeps the old board when the gate refuses")
+    if send and steps[send[0]].get("id") != "send":
+        errors += fail("digest.yml's send step has no id 'send', so nothing can read "
+                       "whether it claimed the day")
+    alarm = [s for s in steps[(send[0] + 1 if send else 0):]
+             if "steps.send.outputs.claimed" in str(s.get("if") or "")]
+    if not alarm or "github.event_name == 'schedule'" not in str(alarm[0].get("if")) or \
+            "always()" not in str(alarm[0].get("if")) or "exit 1" not in str(alarm[0].get("run")):
+        errors += fail("digest.yml does not fail the run when its fallback schedule was the "
+                       "one that sent: a broken 06:30 trigger would go unnoticed while the "
+                       "mail drifted back to the afternoon")
+    return errors
+
+
+def check_the_day_the_switch_is_turned_on_is_a_notice_not_an_alarm() -> int:
+    """The day MORNING_DIGESTS is turned on after 09:00, the nightly's stand-in says
+    so in one notice, on its send step and in the run's summary, and blames the
+    Worker's token in no warning and no issue.
+
+    Review, 2026-12-14: that morning's digest.yml runs did dry runs (the switch was
+    off when they ran), the nightly rightly stood in, and refresh.yml's alarm step
+    opened "The alert digests need a look" saying the Worker's GitHub token may have
+    expired: a false alarm on the very day the owner does DEPLOY.md §3g step 4. The
+    alarm step then learned to ask GitHub, and the send step itself still printed
+    "::warning::No morning run claimed ... Check digest.yml's runs and the Worker"
+    (review, 2026-12-14, again). Now the send step asks ONCE
+    (send_digests.morning_ran_dry: gh run list of the day's digest.yml runs that
+    SUCCEEDED, which were dry runs, since a sending one succeeds only after the day
+    is claimed, and then nobody stands in) and the alarm step reads its answer
+    (the output morning_dry), so the two never disagree. Held here:
+      - the question, over a stand-in `gh`: one or two runs listed, none, a gh that
+        fails, prints nothing it can read, is missing or hangs; today's successful
+        digest.yml runs are asked for once, by the New York day with its offset (EST
+        and EDT), and a run created at 23:30 New York time the day before, or one
+        that failed, is not this morning's dry run; it never raises;
+      - main() as the nightly standing in: after one or two dry mornings, the
+        notice, morning_dry=1 and no warning; with no morning run, a morning that
+        should have sent and failed, or GitHub unable to say, the warning as
+        before; a nightly not standing in asks GitHub nothing;
+      - the alarm step's own shell, under bash -eo pipefail with a stand-in `gh`:
+        morning_dry=1 puts the line in the summary and opens no issue, warns of
+        nothing and asks GitHub nothing; without it the warning and the issue
+        stand; an unsettled claim ("sent anyway", "sent nothing") is unchanged;
+      - the wiring (actions: read, GH_TOKEN on the send step, morning_dry handed
+        to the alarm step), and DEPLOY.md §3g step 4 saying what the run shows, and
+        when it still warns (GitHub unable to say, or that morning's run failed or
+        never ran, which is real), never "only if ... means nothing"."""
+    import send_digests as sd
+    errors = 0
+    notice = "the switch was turned on after this morning's run; nothing is wrong"
+    day = "2026-12-15"                                         # a Tuesday
+    gh_script = ('#!/bin/sh\nprintf \'%s\\n\' "$*" >> "$GH_LOG"\n'
+                 'if [ "$1 $2" = "run list" ]; then\n'
+                 '  if [ "$FAKE_RUNS" = "fail" ]; then echo "HTTP 403" >&2; exit 1; fi\n'
+                 '  echo "$FAKE_RUNS"\nfi\nexit 0\n')
+
+    # THE NEW YORK DAY, NOT GITHUB'S (review, 2026-12-14): a bare `--created <date>`
+    # is a UTC day to GitHub, so a run that succeeded at 23:30 New York time the
+    # evening before passed for this morning's dry run. The query names the day with
+    # its offsets (EST in December, EDT in July), and this gh lists every run it is
+    # handed whatever the range, so each run must be held to the day again.
+    spans = {day: "2026-12-15T00:00:00-05:00..2026-12-15T23:59:59-05:00",
+             "2026-07-14": "2026-07-14T00:00:00-04:00..2026-07-14T23:59:59-04:00"}
+
+    def ran(*created: str, conclusion: str = "success") -> str:
+        return json.dumps([{"createdAt": c, "conclusion": conclusion} for c in created])
+
+    def asks_for_the_day(a: str, on: str) -> bool:
+        return (a.startswith("run list") and "--workflow digest.yml" in a
+                and f"--created {spans[on]}" in a and "--status success" in a)
+
+    # ---- the question, asked of a stand-in gh -----------------------------------
+    with tempfile.TemporaryDirectory(prefix="selftest-digest-gh-") as t:
+        tmp = pathlib.Path(t)
+        bin_, empty, log = tmp / "bin", tmp / "empty", tmp / "gh.log"
+        bin_.mkdir()
+        empty.mkdir()
+        (bin_ / "gh").write_text(gh_script)
+        (bin_ / "gh").chmod(0o755)
+        keep = {n: os.environ.get(n) for n in ("PATH", "GH_LOG", "FAKE_RUNS")}
+        try:
+            os.environ["GH_LOG"] = str(log)
+            for label, on, runs, where, due in (
+                    ("one successful run listed, at 06:31", day, ran("2026-12-15T11:31:02Z"), bin_, True),
+                    ("two listed, the 06:30 run and its fallback", day,
+                     ran("2026-12-15T11:31:02Z", "2026-12-15T12:17:40Z"), bin_, True),
+                    ("none listed", day, "[]", bin_, False),
+                    ("only a run created at 23:30 New York time the day before (04:30 UTC "
+                     "today), which is NOT this morning's run", day, ran("2026-12-15T04:30:00Z"), bin_, False),
+                    ("in July (EDT), only a run at 23:30 the evening before", "2026-07-14",
+                     ran("2026-07-14T03:30:00Z"), bin_, False),
+                    ("in July (EDT), the 06:31 run", "2026-07-14", ran("2026-07-14T10:31:00Z"), bin_, True),
+                    ("a run that day that failed, which was no dry run", day,
+                     ran("2026-12-15T11:31:02Z", conclusion="failure"), bin_, False),
+                    ("gh refused (no token, HTTP 403)", day, "fail", bin_, None),
+                    ("gh said nothing it can read", day, "not json", bin_, None),
+                    ("no gh at all", day, ran("2026-12-15T11:31:02Z"), empty, None)):
+                os.environ["PATH"], os.environ["FAKE_RUNS"] = str(where), runs
+                log.write_text("")
+                try:
+                    got = sd.morning_ran_dry(on, cwd=t)
+                except Exception as exc:                        # noqa: BLE001
+                    errors += fail(f"send_digests.morning_ran_dry raised {type(exc).__name__} when "
+                                   f"{label}: the nightly's send step must never fail over it")
+                    continue
+                asked = log.read_text().splitlines()
+                if got is not due:
+                    errors += fail(f"send_digests.morning_ran_dry answered {got!r} when {label}; "
+                                   f"{due!r} is due ({'a dry morning' if due else 'the warning'})")
+                if where == bin_ and (len(asked) != 1 or not asks_for_the_day(asked[0], on)):
+                    errors += fail(f"send_digests.morning_ran_dry asked gh {asked} when {label}: "
+                                   f"the successful digest.yml runs of {on} in New York "
+                                   f"(--created {spans[on]}), once")
+        finally:
+            for n, v in keep.items():
+                if v is None:
+                    os.environ.pop(n, None)
+                else:
+                    os.environ[n] = v
+    # a gh that hangs is cut off, and still answers "cannot say"
+    timeouts, real = [], sd.subprocess
+
+    def hangs(cmd, **kw):
+        timeouts.append(kw.get("timeout"))
+        raise subprocess.TimeoutExpired(cmd, kw.get("timeout") or 0)
+    try:
+        sd.subprocess = types.SimpleNamespace(run=hangs, SubprocessError=subprocess.SubprocessError)
+        got = sd.morning_ran_dry(day)
+    except Exception as exc:                                    # noqa: BLE001
+        got = f"raised {type(exc).__name__}"
+    finally:
+        sd.subprocess = real
+    if got is not None or not timeouts or not isinstance(timeouts[0], (int, float)):
+        errors += fail(f"send_digests.morning_ran_dry with a gh that hangs answered {got!r} with "
+                       f"timeout {timeouts}: a timeout, then None (the warning)")
+
+    # ---- main(), the nightly standing in: the notice, or the warning --------------
+    tok = _DigestWorld.TOKENS[0]
+    subs = {"sub:" + tok: {"email": "daily@example.org", "confirmed": True,
+                           "last_sent": "2026-12-13", "prefs": {"cadence": "daily"}}}
+    board = {"generated": day,
+             "postings": [_digest_posting("r1", "2026-12-14"), _digest_posting("r2", day)]}
+    unsettled = (None, "could not ask origin")
+    # (label, the morning runs as (hour, MORNING_DIGESTS, the claim's answer),
+    #  GitHub cannot say?, the notice?)
+    for label, mornings, cannot, quiet in (
+            ("the switch turned on after the 06:30 run and its fallback, both dry",
+             [(6, None, None), (8, None, None)], False, True),
+            ("the switch turned on after the 06:30 run, the fallback dropped",
+             [(6, None, None)], False, True),
+            ("no morning run at all (the Worker's token, the fallback dropped)", [], False, False),
+            ("a morning run that should have sent and failed", [(6, "1", unsettled)], False, False),
+            ("dry mornings, and GitHub could not say", [(6, None, None), (8, None, None)], True, False)):
+        with _digest_world(subs, board) as w:
+            outfile = w.root / "out.txt"
+            outfile.write_text("")
+            for hour, switch, answer in mornings:
+                w.claim_answer = answer
+                w.run("morning", day, switch, hour=hour)
+            w.claim_answer, w.github_cannot_say = None, cannot
+            rc, out, err = w.run("nightly", day, "1", hour=18, output=outfile)
+            lines = outfile.read_text().split()
+            sent = [(m["sender"], sorted(m["roles"])) for m in w.mailed]
+            asked = list(w.asked_github)
+        what = f"the nightly standing in, {label}"
+        if rc != 0 or sent != [("nightly", ["r1"])]:
+            errors += fail(f"{what}: exited {rc} and mailed {sent}; one digest from the nightly, "
+                           f"last night's r1, is due ({err[-120:]!r})")
+        if asked != [day]:
+            errors += fail(f"{what}: asked GitHub about {asked}; once, about {day}")
+        if quiet and ("::notice::" not in out or notice not in out or "::warning::" in out
+                      or "Worker" in out or lines != ["claimed=1", "morning_dry=1", "stood_in=1"]):
+            errors += fail(f"{what}: said {out.strip()[-300:]!r} and told its workflow {lines}: wanted "
+                           f"a notice, {notice!r}, no warning and no word of the Worker, and "
+                           f"morning_dry=1 for the alarm step")
+        if not quiet and ("::warning::No morning run claimed" not in out or "::notice::" in out
+                          or notice in out or lines != ["claimed=1", "stood_in=1"]
+                          or (cannot and "GitHub could not say" not in out)):
+            errors += fail(f"{what}: said {out.strip()[-300:]!r} and told its workflow {lines}: wanted "
+                           f"the warning, as before" + (", saying GitHub could not say" if cannot else ""))
+    # a nightly that is not standing in asks GitHub nothing
+    for label, runs in (("the nightly on its own turn", [("nightly", 18, None)]),
+                        ("the morning sent, then the nightly", [("morning", 6, "1"), ("nightly", 18, "1")]),
+                        ("the nightly before 09:00", [("nightly", 8, "1")])):
+        with _digest_world(subs, board) as w:
+            for sender, hour, switch in runs:
+                w.run(sender, day, switch, hour=hour)
+            if w.asked_github:
+                errors += fail(f"{label}: asked GitHub about the morning's runs ({w.asked_github}); "
+                               f"only a nightly standing in asks")
+
+    # ---- the wiring ---------------------------------------------------------------
+    wf = _mini_yaml((ROOT / ".github" / "workflows" / "refresh.yml").read_text())
+    if (wf.get("permissions") or {}).get("actions") != "read":
+        errors += fail(f"refresh.yml's permissions are {wf.get('permissions')}: without actions: read its "
+                       f"token cannot list digest.yml's runs, and the day the switch is turned on warns")
+    steps = [s for job in (wf.get("jobs") or {}).values() for s in (job.get("steps") or [])]
+    send = next((s for s in steps if "send_digests.py" in str(s.get("run") or "")), None) or {}
+    sid = send.get("id")
+    alarm = next((s for s in steps if "outputs.stood_in" in str(s.get("if") or "")), None)
+    if str((send.get("env") or {}).get("GH_TOKEN", "")).replace(" ", "") != "${{github.token}}":
+        errors += fail("refresh.yml's send step does not hand gh the workflow's token (GH_TOKEN: "
+                       "${{ github.token }}): it cannot ask whether this morning's runs were dry runs, "
+                       "and the day the switch is turned on warns")
+    if not alarm or not shutil.which("bash"):
+        return errors + fail("refresh.yml has no stand-in alarm step (if ...outputs.stood_in), or bash is "
+                             "missing here: the step's shell cannot be tried")
+    if str((alarm.get("env") or {}).get("MORNING_DRY", "")).replace(" ", "") != \
+            f"${{{{steps.{sid}.outputs.morning_dry}}}}":
+        errors += fail(f"refresh.yml's stand-in alarm does not read the send step's answer "
+                       f"(MORNING_DRY: ${{{{ steps.{sid}.outputs.morning_dry }}}}): the two steps would "
+                       f"each ask, and could disagree")
+
+    # ---- the alarm step's own shell ----------------------------------------------
+    # (label, claim_trouble, morning_dry, a summary line and no issue?, words the run must say)
+    for label, trouble, dry, quiet, words in (
+            ("the send step found the morning's runs dry", "", "1", True, notice),
+            ("the send step found no dry morning run", "", "", False, "token may have expired"),
+            ("a claim nobody settled, sent anyway", "sent", "", False, "sent them anyway"),
+            ("a claim nobody settled while standing in", "held", "", False, "so it sent nothing")):
+        with tempfile.TemporaryDirectory(prefix="selftest-digest-alarm-") as t:
+            tmp = pathlib.Path(t)
+            bin_, log, summary = tmp / "bin", tmp / "gh.log", tmp / "summary.md"
+            bin_.mkdir()
+            (tmp / "home").mkdir()
+            (bin_ / "gh").write_text(gh_script)
+            (bin_ / "gh").chmod(0o755)
+            env = {"PATH": f"{bin_}{os.pathsep}{os.environ.get('PATH', '')}", "HOME": str(tmp / "home"),
+                   "TZ": "America/New_York", "GITHUB_STEP_SUMMARY": str(summary), "GH_LOG": str(log),
+                   "GITHUB_REPOSITORY_OWNER": "selftest-owner", "TROUBLE": trouble, "MORNING_DRY": dry,
+                   "FAKE_RUNS": "1", "GH_TOKEN": "selftest-not-a-token"}
+            r = subprocess.run(["bash", "-eo", "pipefail", "-c", str(alarm.get("run") or "")], cwd=t, env=env,
+                               capture_output=True, text=True)
+            asked = log.read_text().splitlines() if log.exists() else []
+            said = summary.read_text() if summary.exists() else ""
+        out = r.stdout
+        listed = [a for a in asked if a.startswith("run list")]
+        issued = [a for a in asked if a.startswith(("issue create", "issue comment"))]
+        what = f"refresh.yml's stand-in alarm, {label}"
+        if r.returncode != 0:
+            errors += fail(f"{what}: exited {r.returncode} ({(r.stdout + r.stderr).strip()[-200:]!r}); it never "
+                           f"fails the nightly")
+        if listed:
+            errors += fail(f"{what}: asked GitHub {listed} itself; the send step asks once and hands it "
+                           f"the answer (morning_dry)")
+        if quiet and (words not in said or "::warning::" in out or "::notice::" in out or issued
+                      or "token" in out):
+            errors += fail(f"{what}: said {out.strip()[-260:]!r}, summary {said.strip()[-200:]!r}, asked gh "
+                           f"{issued}: wanted {words!r} in the run's summary, and no warning, issue, word "
+                           f"of a token, or second notice (the send step's is the run's one)")
+        if not quiet and ("::warning::" not in out or words not in out or not issued or "::notice::" in out):
+            errors += fail(f"{what}: said {out.strip()[-260:]!r} and asked gh {issued}: wanted the warning "
+                           f"({words!r}) and the issue, as before")
+
+    # ---- the owner's step says what the run shows that day -----------------------
+    deploy = (ROOT / "DEPLOY.md").read_text()
+    m = re.search(r"^## 3g\. Morning digests.*?(?=^## )", deploy, re.S | re.M)
+    steps_ = re.findall(r"^(\d+)\. (.*?)(?=^\d+\. |^\*\*|\Z)", m.group(0), re.S | re.M) if m else []
+    switch_ = next((" ".join(b.split()) for _n, b in steps_ if "`MORNING_DIGESTS`" in b), "")
+    flip = switch_.partition("Flipped after 09:00")[2]
+    if notice not in flip or not all(w_ in flip for w_ in ("one notice", "Send alert digests", "summary",
+                                                           "No warning", "no issue")):
+        errors += fail(f"DEPLOY.md §3g's switch step does not say what the run shows the day the switch is "
+                       f"turned on after 09:00: one notice on the Send alert digests step, the same line "
+                       f"in the summary ({notice!r}), no warning and no issue ({flip[:200]!r})")
+    # AND WHEN IT WARNS THAT DAY (review, 2026-12-14). It said the warnings came "only
+    # if" GitHub could not list the morning's runs and "means nothing, so close it";
+    # they come too when that morning's digest.yml run failed or never ran, and then
+    # the issue is real. Both warnings named, in the words their steps print.
+    warned = ("No morning run claimed", "no morning run sent the day's alert digests")
+    if warned[1] not in str(alarm.get("run") or ""):
+        errors += fail(f"refresh.yml's stand-in alarm no longer says {warned[1]!r}, which DEPLOY.md §3g "
+                       f"step 4 quotes as its warning")
+    if re.search(r"\bonly if\b.*\bmeans nothing\b", flip, re.I) or \
+            not all(w_ in flip for w_ in (*warned, "failed or never ran", "real", "GitHub could not say")):
+        errors += fail(f"DEPLOY.md §3g's switch step does not say when the day the switch is turned on "
+                       f"still warns: both warnings ({warned}), GitHub unable to say (nothing; close the "
+                       f"issue) and that morning's run failed or never ran (the issue is real), and never "
+                       f"'only if ... means nothing' ({flip[-500:]!r})")
+    return errors
+
+
+def check_a_digest_day_is_claimed_once() -> int:
+    """Two runs that overlap cannot both claim a day's digests.
+
+    send_digests.claim_day creates the tag digests/<day> on the remote before
+    the first mail; git will not create a tag that exists, and only the run
+    whose own tag object the remote holds has the day. Driven here with real
+    git against a bare repository in a temporary folder (never this
+    repository's origin): a second run at the same commit, the same run asking
+    again, four runs racing, a tag somebody made by hand, a look and a push
+    that each fail once and are tried again, a push refused every time (a tag
+    ruleset), and a remote that cannot be reached.
+    """
+    import send_digests as sd
+    if not shutil.which("git"):
+        return fail("git is not installed here, so the day's claim was NOT PROVEN")
+    errors = 0
+    names = ("HOME", "GIT_CONFIG_GLOBAL", "GIT_CONFIG_NOSYSTEM", "GIT_TERMINAL_PROMPT",
+             "GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL")
+    keep = {k: os.environ.get(k) for k in names}
+    keep_waits, keep_git, keep_look = sd.CLAIM_WAITS, sd._git, sd.remote_tag
+    with tempfile.TemporaryDirectory() as tmp:
+        t = pathlib.Path(tmp)
+        try:
+            sd.CLAIM_WAITS = (0, 0)             # the tries, without their pauses
+            # no person's git settings (signing, hooks, a credential helper) reach this
+            os.environ.update(HOME=str(t), GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
+                              GIT_TERMINAL_PROMPT="0", GIT_AUTHOR_NAME="selftest",
+                              GIT_AUTHOR_EMAIL="selftest@example.org",
+                              GIT_COMMITTER_NAME="selftest",
+                              GIT_COMMITTER_EMAIL="selftest@example.org")
+
+            def git(*a, cwd=t):
+                r = subprocess.run(["git", *a], cwd=str(cwd), capture_output=True, text=True,
+                                   timeout=60)
+                if r.returncode:
+                    raise RuntimeError(f"git {' '.join(a)}: {r.stderr.strip()[-200:]}")
+                return r.stdout
+
+            git("init", "-q", "--bare", "origin.git")
+            git("init", "-q", "seed")
+            (t / "seed" / "board.json").write_text("{}")
+            git("add", "board.json", cwd=t / "seed")
+            git("commit", "-q", "-m", "a board", cwd=t / "seed")
+            git("push", "-q", str(t / "origin.git"), "HEAD:refs/heads/main", cwd=t / "seed")
+            git("--git-dir", str(t / "origin.git"), "symbolic-ref", "HEAD", "refs/heads/main")
+            for c in "abcdefg":
+                git("clone", "-q", str(t / "origin.git"), f"run_{c}")
+            run = {c: t / f"run_{c}" for c in "abcdefg"}
+
+            def claim(c, day):
+                return sd.claim_day(day, f"morning run {c}", cwd=run[c])
+
+            got = claim("a", "2026-12-15")
+            if got[0] is not True:
+                errors += fail(f"the first run could not claim an unclaimed day: {got}")
+            got = claim("b", "2026-12-15")
+            if got[0] is not False:
+                errors += fail(f"a second run at the same commit claimed a day already "
+                               f"claimed ({got}): two digests that day")
+            got = claim("a", "2026-12-15")
+            if got[0] is not False:
+                errors += fail(f"the same run asking again was given the day twice: {got}")
+            got = claim("b", "2026-12-16")
+            if got[0] is not True:
+                errors += fail(f"a claim on one day kept the next day from being claimed: {got}")
+            # four runs at once: exactly one has the day, and every other KNOWS it has not
+            barrier, res = threading.Barrier(4), {}
+
+            def race(c):
+                barrier.wait(timeout=30)
+                res[c] = claim(c, "2026-12-17")[0]
+            threads = [threading.Thread(target=race, args=(c,)) for c in "cdef"]
+            for th in threads:
+                th.start()
+            for th in threads:
+                th.join(timeout=120)
+            if sorted(map(str, res.values())) != ["False", "False", "False", "True"]:
+                errors += fail(f"four runs racing for one day were answered {res}: exactly one "
+                               f"True and three False, never a second True and never unsure")
+            # THE RACE, MADE CERTAIN: a run whose look found no tag, and another
+            # run's tag landed before its push. Only the push can refuse it now
+            # (a --force push would take the day from the run that has it).
+            real_remote_tag, looks = sd.remote_tag, []
+
+            def stale_first_look(*a, **k):
+                looks.append(1)
+                return (True, "") if len(looks) == 1 else real_remote_tag(*a, **k)
+            sd.remote_tag = stale_first_look
+            try:
+                got = claim("c", "2026-12-15")
+            finally:
+                sd.remote_tag = real_remote_tag
+            kept = git("--git-dir", str(t / "origin.git"), "cat-file", "-p",
+                       "refs/tags/digests/2026-12-15")
+            if got[0] is not False or "morning run a" not in kept:
+                errors += fail(f"a run that looked before another's tag landed was answered "
+                               f"{got[0]}, and the day's tag on the remote "
+                               f"{'is still' if 'morning run a' in kept else 'is no longer'} "
+                               f"run a's: the push must refuse a tag that exists, never replace it")
+            # ONE DROPPED ANSWER IS NOT AN UNCLAIMABLE DAY (review, 2026-12-14): a
+            # transient ls-remote or push failure made the claim None, so the
+            # morning sent nothing and the nightly failed daily-refresh. A look
+            # that fails once and a push that fails once are tried again.
+            real_git, real_look, flaky, pushes = sd._git, sd.remote_tag, [1], []
+
+            def look_fails_once(*a, **k):
+                if flaky:
+                    flaky.pop()
+                    return False, ""
+                return real_look(*a, **k)
+
+            def push_fails(times):
+                def g(args, cwd, timeout=60):
+                    if args[:1] == ["push"]:
+                        pushes.append(1)
+                        if len(pushes) <= times:
+                            return subprocess.CompletedProcess(
+                                ["git", *args], 128, "", "fatal: unable to access 'https://"
+                                "x-access-token:not-a-real-token@githost/o/r/': The requested "
+                                "URL returned error: 500")
+                    return real_git(args, cwd, timeout)
+                return g
+            sd.remote_tag = look_fails_once
+            try:
+                got = claim("d", "2026-12-20")
+            finally:
+                sd.remote_tag = real_look
+            if got[0] is not True or flaky:
+                errors += fail(f"a look at the remote that failed once was not tried again: "
+                               f"{got}, so one dropped answer cost the day")
+            sd._git = push_fails(1)
+            try:
+                got = claim("e", "2026-12-21")
+            finally:
+                sd._git = real_git
+            if got[0] is not True or len(pushes) != 2:
+                errors += fail(f"a push that failed once was not tried again ({len(pushes)} "
+                               f"push(es)): {got}")
+            # refused every time (a tag ruleset): unknown after CLAIM_TRIES pushes,
+            # nothing on the remote, and no credentials in what it says
+            pushes.clear()
+            sd._git = push_fails(99)
+            try:
+                got = claim("f", "2026-12-22")
+            finally:
+                sd._git = real_git
+            if got[0] is not None or len(pushes) != sd.CLAIM_TRIES:
+                errors += fail(f"a push refused every time answered {got[0]} after "
+                               f"{len(pushes)} push(es): None after {sd.CLAIM_TRIES}")
+            if "not-a-real-token" in got[1]:
+                errors += fail(f"the claim's reason carries the credentials in git's address: "
+                               f"{got[1]!r} (the Actions log is public)")
+            if git("--git-dir", str(t / "origin.git"), "tag", "--list", "digests/2026-12-22").strip():
+                errors += fail("a push the remote refused left a claim on it")
+            # a tag made by hand (lightweight) holds the day too
+            git("push", "-q", "origin", "HEAD:refs/tags/digests/2026-12-18", cwd=run["a"])
+            got = claim("b", "2026-12-18")
+            if got[0] is not False:
+                errors += fail(f"a tag already on the remote did not hold the day: {got}")
+            # a remote nobody can reach: no claim, and no mail on its say
+            git("remote", "set-url", "origin", str(t / "nowhere.git"), cwd=run["g"])
+            got = claim("g", "2026-12-19")
+            if got[0] is not None:
+                errors += fail(f"a claim against a remote that cannot be reached answered "
+                               f"{got[0]}: it must be None, so the run sends nothing and fails")
+            # what the remote keeps: an annotated tag naming the run, and no address
+            body = git("--git-dir", str(t / "origin.git"), "cat-file", "-p",
+                       "refs/tags/digests/2026-12-15")
+            if not body.startswith("object ") or "morning run a" not in body or \
+                    "nonce " not in body:
+                errors += fail(f"the claim on the remote is not an annotated tag naming its "
+                               f"run and a nonce: {body[:200]!r}")
+            if re.search(r"Alert digests for 2026-12-15.*@", body, re.S):
+                errors += fail("the claim tag's message carries an address")
+            tags = git("--git-dir", str(t / "origin.git"), "tag", "--list").split()
+            if any(not re.fullmatch(r"digests/2026-12-\d\d", x) for x in tags):
+                errors += fail(f"claim_day pushed something other than a digests/<day> tag: {tags}")
+            heads = git("--git-dir", str(t / "origin.git"), "for-each-ref", "--format=%(refname)",
+                        "refs/heads").split()
+            if heads != ["refs/heads/main"] or git("--git-dir", str(t / "origin.git"), "rev-list",
+                                                   "--count", "main").strip() != "1":
+                errors += fail("claim_day changed a branch: it may only create a tag")
+        except (RuntimeError, subprocess.SubprocessError, OSError) as exc:
+            errors += fail(f"the claim could not be driven, so it was NOT PROVEN: {exc}")
+        finally:
+            sd.CLAIM_WAITS, sd._git, sd.remote_tag = keep_waits, keep_git, keep_look
+            for k, v in keep.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+    return errors
+
+
+def check_each_role_is_mailed_once_across_the_morning_move() -> int:
+    """Every role reaches each subscriber in exactly one digest, before, during
+    and after the move to the morning; never two digests in one day; and no
+    subscriber loses a digest day to the move.
+
+    Three weeks of December 2026 played through send_digests.main() for a
+    daily, a Tuesday-and-Thursday and a Wednesday subscriber. Each night the
+    crawl builds a board (generated = that night) with two new roles and the
+    nightly's send step runs at 18:30; on weekdays the morning runs at 06:30
+    from the board last night built and its fallback schedule at 08:30, and
+    once a person runs it by hand at noon. The switch goes to the morning on a
+    Wednesday at noon (after a dry morning, before the evening), back to the
+    nightly the next Monday at noon (after the morning sent), and to the
+    morning again the Wednesday after, once that evening's send is done; one
+    Friday no morning run happens at all. And a role a person captured and
+    redrew onto the board before a morning's send, with first_seen after the
+    board's night, waits for the next night's board.
+
+    The two weekdays a daily subscriber gets nothing are the move itself:
+    the evening digest carried that night's board, and the next one is the
+    following morning's, with the next night's.
+    """
+    import digest as dg
+    errors = 0
+    tok = _DigestWorld.TOKENS
+    cad = {tok[0]: "daily", tok[1]: "twice", tok[2]: "weekly"}
+    subs = {"sub:" + t: {"email": f"{c}@example.org", "confirmed": True,
+                         "last_sent": "2026-12-04", "prefs": {"cadence": c}}
+            for t, c in cad.items()}
+    # the switch flips at these moments, (day, hour)
+    flips = [((dt.date(2026, 12, 9), 12), "1"),       # Wednesday noon
+             ((dt.date(2026, 12, 14), 12), None),     # Monday noon, the morning sent
+             ((dt.date(2026, 12, 16), 20), "1")]      # Wednesday, after the 18:30 send
+
+    def switch(d, hour):
+        v = None
+        for at, to in flips:
+            if (d, hour) >= at:
+                v = to
+        return v
+    no_morning = dt.date(2026, 12, 11)                 # a Friday: trigger and fallback both missed
+    manual_day = dt.date(2026, 12, 22)                 # a Tuesday, the switch on the morning
+    nights = [dt.date(2026, 12, 5) + dt.timedelta(days=i) for i in range(21)]   # to 12-25
+    postings: list = []
+    errors_box: list = []
+    with _digest_world(subs, {"generated": "2026-12-04", "postings": []}) as w:
+        def run(sender, d, hour):
+            rc, out, err = w.run(sender, d.isoformat(), switch(d, hour), hour=hour)
+            if rc:
+                errors_box.append(f"{d} {sender} at {hour}:30 exited {rc}: {err[-160:]!r}")
+        for d in nights:
+            if d == manual_day:
+                # before 06:30 a person captures a role; the redraw keeps last
+                # night's `generated` and stamps the day it was found
+                postings.append(_digest_posting(f"manual-{d}", d.isoformat()))
+                w.set_board({"generated": (d - dt.timedelta(days=1)).isoformat(),
+                             "postings": list(postings)})
+            if d.weekday() < 5 and d != no_morning:
+                run("morning", d, 6)                   # the Worker's 06:30 run
+                run("morning", d, 8)                   # the fallback schedule, same board
+            if d == dt.date(2026, 12, 10):
+                run("morning", d, 12)                  # a person, by hand
+            postings += [_digest_posting(f"r-{d}-{n}", d.isoformat()) for n in "ab"]
+            w.set_board({"generated": d.isoformat(), "postings": list(postings)})
+            run("nightly", d, 18)
+        # no more nights: the last boards' roles go out on their next mornings
+        for d in (dt.date(2026, 12, 28), dt.date(2026, 12, 29), dt.date(2026, 12, 30)):
+            run("morning", d, 6)
+    for e in errors_box:
+        errors += fail(e)
+    first_seen = {p["id"]: p["first_seen"] for p in postings}
+    by = {c: [m for m in w.mailed if m["to"] == f"{c}@example.org"] for c in cad.values()}
+    for c, got in by.items():
+        twice = sorted(x for x, n in collections.Counter(m["day"] for m in got).items() if n > 1)
+        if twice:
+            errors += fail(f"{c}: two digests on {twice}")
+        roles = collections.Counter(r for m in got for r in m["roles"])
+        dup = sorted(r for r, n in roles.items() if n > 1)
+        if dup:
+            errors += fail(f"{c}: mailed twice: {dup[:6]}")
+        missing = sorted(set(first_seen) - set(roles))
+        if missing:
+            errors += fail(f"{c}: never mailed: {missing[:6]}")
+        off = [m["day"] for m in got if not dg.cadence_runs_today(c, dt.date.fromisoformat(m["day"]))]
+        if off:
+            errors += fail(f"{c}: mailed on {off}, which are not its days")
+        early = [(m["day"], r) for m in got for r in m["roles"] if first_seen[r] > m["day"]]
+        if early:
+            errors += fail(f"{c}: a digest carried a role first seen after it was sent: {early[:3]}")
+        # NOT ZERO: every one of its days in the three weeks had its digest,
+        # but the daily subscriber's two days of the move itself
+        mailed = {m["day"] for m in got}
+        due = [d.isoformat() for d in nights if dg.cadence_runs_today(c, d) and d.day >= 7]
+        lost = sorted(set(due) - mailed - ({"2026-12-09", "2026-12-17"} if c == "daily" else set()))
+        if lost:
+            errors += fail(f"{c}: no digest on {lost}, its days, with roles waiting")
+    # who sent when: the morning only on its turn; the nightly on its turn, or
+    # standing in from noon on a weekday no morning run claimed
+    stood = []
+    for m in w.mailed:
+        d = dt.date.fromisoformat(m["day"])
+        live = switch(d, m["when"]) == "1"
+        if m["sender"] == "morning" and not live:
+            errors += fail(f"{m['day']}: the morning sent while the switch was off")
+        if m["sender"] == "nightly" and live:
+            stood.append(m["day"])
+            if any(first_seen[r] >= m["day"] for r in m["roles"]):
+                errors += fail(f"{m['day']}: standing in, the nightly sent tonight's roles, which "
+                               f"are the next morning's")
+    if sorted(set(stood)) != ["2026-12-09", "2026-12-11"]:
+        errors += fail(f"the nightly stood in for the morning on {sorted(set(stood))}; due on the "
+                       f"Wednesday the switch moved at noon and the Friday no morning ran")
+    if not any(m["day"] == "2026-12-09" for m in by["weekly"]):
+        errors += fail("the weekly subscriber lost the Wednesday the switch moved at noon: "
+                       "a week without a digest")
+    if any(m["when"] == 12 and m["sender"] == "morning" for m in w.mailed):
+        errors += fail("a run by hand later the same morning sent a second digest")
+    mornings = [m["day"] for m in by["daily"] if m["sender"] == "morning"]
+    if "2026-12-10" not in mornings:
+        errors += fail(f"the daily subscriber had no morning digest the day after the switch "
+                       f"(mornings: {mornings})")
+    manual = [m["day"] for m in by["daily"] if f"manual-{manual_day}" in m["roles"]]
+    if manual != ["2026-12-23"]:
+        errors += fail(f"a role redrawn onto last night's board with a later first_seen went out "
+                       f"on {manual}; it waits for the next night's board (2026-12-23's morning)")
+    last = w.store["sub:" + tok[0]].get("last_sent")
+    if last != "2026-12-25":
+        errors += fail(f"the daily subscriber's last_sent is {last!r}: it records the night of "
+                       f"the board sent (2026-12-25), not the day it was sent")
+    if not any(m["sender"] == "nightly" and switch(dt.date.fromisoformat(m["day"]), 18) != "1"
+               for m in by["daily"]):
+        errors += fail("the nightly never sent on its own turn: the run is not measuring the move")
+    return errors
+
+
+def check_the_morning_clock_keeps_eastern_time() -> int:
+    """The Worker that wakes the morning digests asks GitHub at 06:30 New York
+    time on weekdays, winter and summer, and at no other time.
+
+    deploy/digest-cron runs two UTC Cron Triggers (10:30 and 11:30) and keeps
+    the one that is the 6 o'clock hour in New York, by the US daylight-time
+    rule it computes itself (clock.js). scripts/digest_clock_harness.mjs runs
+    the real modules; this compares the clock with Python's America/New_York
+    for every half hour of 2026-2032 (every daylight-time change in seven
+    years, both directions), holds the two cron lines to exactly one 06:30
+    a weekday and none at a weekend, and judges what GitHub is asked: nothing
+    without the token, one POST to digest.yml's dispatch on main, a retry on
+    5xx, 429 or no answer, none on a refusal, and never the token in a log.
+    """
+    errors = 0
+    try:
+        from zoneinfo import ZoneInfo
+        ny = ZoneInfo("America/New_York")
+    except Exception as exc:                                   # noqa: BLE001
+        return fail(f"Python has no America/New_York here ({exc}), so the morning clock "
+                    f"was NOT PROVEN")
+    folder = ROOT / "deploy" / "digest-cron"
+    toml = (folder / "wrangler.toml").read_text() if (folder / "wrangler.toml").exists() else ""
+    m = re.search(r"^crons\s*=\s*\[([^\]]*)\]", toml, re.M)
+    crons = re.findall(r'"([^"]+)"', m.group(1)) if m else []
+    if crons != ["30 10 * * mon-fri", "30 11 * * mon-fri"]:
+        errors += fail(f"deploy/digest-cron/wrangler.toml's crons are {crons}: 10:30 and 11:30 "
+                       f"UTC on weekdays, 06:30 EDT and 06:30 EST")
+    if not re.search(r'^main\s*=\s*"worker\.js"', toml, re.M) or \
+            not re.search(r"^workers_dev\s*=\s*false", toml, re.M):
+        errors += fail("wrangler.toml must run worker.js and give the Worker no address "
+                       "(workers_dev = false): it answers no request")
+    if not shutil.which("node"):
+        return errors + fail("node is not installed here, so the morning clock was NOT PROVEN: "
+                             "this check runs scripts/digest_clock_harness.mjs")
+    try:
+        r = subprocess.run(["node", str(ROOT / "scripts" / "digest_clock_harness.mjs")],
+                           capture_output=True, text=True, timeout=120, cwd=str(ROOT))
+        got = json.loads(r.stdout.strip().splitlines()[-1])
+    except (subprocess.SubprocessError, ValueError, IndexError) as exc:
+        return errors + fail(f"digest_clock_harness.mjs did not finish ({exc}), so the morning "
+                             f"clock was NOT PROVEN")
+    # ---- New York's clock, every half hour ---------------------------------------
+    js_et, fires = got["eastern"].split(";"), got["fires"]
+    start = dt.datetime.fromtimestamp(got["start"] / 1000, dt.timezone.utc)
+    step = dt.timedelta(milliseconds=got["step"])
+    if len(js_et) != len(fires) or len(js_et) < 7 * 365 * 48:
+        errors += fail(f"the harness read {len(js_et)} instants, not seven years of half hours")
+    wrong, fired_wrong, per_day = [], [], collections.Counter()
+    for i, (have, bit) in enumerate(zip(js_et, fires)):
+        at = start + i * step
+        local = at.astimezone(ny)
+        want = local.strftime("%Y%m%d%H%M") + str((local.weekday() + 1) % 7)
+        if have != want and len(wrong) < 5:
+            wrong.append(f"{at:%Y-%m-%d %H:%M}Z: clock.js {have}, tz {want}")
+        due = local.hour == 6 and local.weekday() < 5
+        if (bit == "1") != due and len(fired_wrong) < 5:
+            fired_wrong.append(f"{at:%Y-%m-%d %H:%M}Z")
+        if bit == "1" and at.minute == 30:
+            per_day[local.date()] += 1
+    if wrong:
+        errors += fail(f"clock.js disagrees with America/New_York: {wrong}")
+    if fired_wrong:
+        errors += fail(f"isSendTime is wrong at {fired_wrong}: the 6 o'clock hour in New York, "
+                       f"Monday to Friday, and no other")
+    # the two cron lines, as Cloudflare will fire them, every day of the seven years
+    d0 = start.date()
+    for n in range(7 * 365):
+        day = d0 + dt.timedelta(days=n)
+        slots = [dt.datetime(day.year, day.month, day.day, h, 30, tzinfo=dt.timezone.utc)
+                 for h in (10, 11)]
+        if day.weekday() >= 5:
+            continue                         # the cron lines say mon-fri
+        hits = [s for s in slots if s.astimezone(ny).hour == 6]
+        if len(hits) != 1 or hits[0].astimezone(ny).strftime("%H:%M") != "06:30":
+            errors += fail(f"{day}: the 10:30 and 11:30 UTC triggers give {len(hits)} sends "
+                           f"at 06:xx New York time, where exactly one at 06:30 is due")
+            break
+        miss = slots[1] if hits[0] == slots[0] else slots[0]
+        if fires[int((hits[0] - start) / step)] != "1":
+            errors += fail(f"{day}: isSendTime refuses the trigger that is 06:30 in New York")
+            break
+        if fires[int((miss - start) / step)] == "1":
+            errors += fail(f"{day}: both UTC triggers would ask GitHub, two runs a morning")
+            break
+    # ---- what GitHub is asked ------------------------------------------------------
+    want_url = (f"https://api.github.com/repos/{got.get('repo')}/actions/workflows/"
+                f"{got.get('workflow')}/dispatches")
+    submit = (ROOT / "functions" / "api" / "submit.js").read_text()
+    m = re.search(r'const REPO = "([^"]+)"', submit)
+    if not m or got.get("repo") != m.group(1):
+        errors += fail(f"the Worker asks repository {got.get('repo')!r}, not this one "
+                       f"({m.group(1) if m else '?'}, functions/api/submit.js)")
+    if got.get("workflow") != "digest.yml" or not (ROOT / ".github" / "workflows" / "digest.yml").exists():
+        errors += fail(f"the Worker runs workflow {got.get('workflow')!r}; digest.yml is the "
+                       f"morning digests")
+    for name in ("no_token", "empty_token"):
+        if got[name]["calls"] or (got[name]["result"] or {}).get("sent") is not False or got[name]["threw"]:
+            errors += fail(f"with {name.replace('_', ' ')} the Worker asked GitHub "
+                           f"{len(got[name]['calls'])} time(s): it is off until the owner sets it")
+    ok = got["ok"]
+    if len(ok["calls"]) != 1 or ok["threw"]:
+        errors += fail(f"one dispatch was {len(ok['calls'])} request(s): {ok['threw']}")
+    else:
+        c = ok["calls"][0]
+        h = c["headers"]
+        if c["url"] != want_url or c["method"] != "POST" or json.loads(c["body"] or "{}") != {"ref": "main"}:
+            errors += fail(f"the Worker asks {c['method']} {c['url']} with {c['body']}: a POST "
+                           f"to {want_url} with {{\"ref\": \"main\"}} and nothing else")
+        if h.get("authorization") != "Bearer selftest-not-a-token" or not h.get("user-agent") \
+                or h.get("accept") != "application/vnd.github+json":
+            errors += fail(f"the dispatch's headers are wrong (GitHub refuses a request with "
+                           f"no User-Agent): {sorted(h)}")
+    for name, calls, sent in (("busy_then_ok", 3, True), ("rate_then_ok", 2, True),
+                              ("refused", 1, False), ("not_found", 1, False),
+                              ("down", 3, False), ("no_answer", 3, False)):
+        g = got[name]
+        if len(g["calls"]) != calls or bool((g["result"] or {}).get("sent")) != sent or \
+                (not sent and not g["threw"]):
+            errors += fail(f"{name.replace('_', ' ')}: {len(g['calls'])} request(s), "
+                           f"result {g['result']}, threw {g['threw']!r}; {calls} and "
+                           f"{'sent' if sent else 'a failure the Cron event shows'} are due")
+    sch = got["scheduled"]
+    due = {"winter_monday_1130": 1, "summer_monday_1030": 1}
+    for name, v in sch.items():
+        want = due.get(name, 0)
+        if v["calls"] != want or v["threw"]:
+            errors += fail(f"the Worker's scheduled run at {name.replace('_', ' ')} asked GitHub "
+                           f"{v['calls']} time(s) (threw {v['threw']!r}); {want} is due")
+    if any("selftest-not-a-token" in line for line in got["logged"]) or \
+            any("selftest-not-a-token" in str(got[n]["threw"]) for n in ("refused", "down")):
+        errors += fail("the GitHub token reached the Worker's log")
     return errors
 
 
@@ -95962,6 +97186,11 @@ def main() -> int:
     errors += check_a_proposal_is_about_the_company_it_was_asked_about()
     errors += check_federal_is_out_and_a_city_is_not_federal()
     errors += check_one_subscriber_never_silences_the_rest()
+    errors += check_the_digest_switch_has_one_sender()
+    errors += check_the_day_the_switch_is_turned_on_is_a_notice_not_an_alarm()
+    errors += check_a_digest_day_is_claimed_once()
+    errors += check_each_role_is_mailed_once_across_the_morning_move()
+    errors += check_the_morning_clock_keeps_eastern_time()
     errors += check_an_alert_signup_keeps_its_promises()
     errors += check_saved_roles_follow_the_sign_in()
     errors += check_saved_roles_reach_only_the_hunter_origin()
