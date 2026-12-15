@@ -9834,6 +9834,87 @@ def check_every_reader_sees_every_group_a_company_is_filed_under() -> int:
     return errors
 
 
+def check_the_desk_adds_removes_and_promotes_extra_groups() -> int:
+    """The desk's extra-group actions, run: admin.html's own script under node
+    (scripts/placement_desk_harness.mjs), on the Wrong bucket and Wrong
+    placement rows and the Sort board.
+
+    The Also button was an add/remove TOGGLE (pressed on a group the company
+    held, it took it away; a double-click added then removed). Now, on both
+    queues: each extra shows with its own Remove (/api/also-remove) and Make
+    main (/api/also-promote); the add button only adds, sends nothing without
+    their own words and an http(s) link, sends them trimmed, sends once on a
+    double press, and a refusal (the cap) is toasted with the row kept. The
+    Sort board badges an extra-group card with its main group, does not let it
+    be dragged (a drop moves the main group), and counts a company once. The
+    ask box asks for the words and link on an "also" proposal, and the queue's
+    intro states the cap.
+    """
+    import shutil, subprocess
+    errors = 0
+    html = (ROOT / "admin.html").read_text()
+    if "const ev = r.proposal.action === 'also' ? evidenceFields() : null;" not in html \
+            or "Object.assign({}, r.proposal.body, said)" not in html:
+        errors += fail("the ask box no longer asks for their words and the link on an 'also' "
+                       "proposal, so /api/also refuses every one it sends")
+    if "can sit on its main group and two more" not in html:
+        errors += fail("the Wrong bucket intro does not state the cap (main group and two more)")
+    if not shutil.which("node"):
+        note("node not installed; placement_desk_harness.mjs was not executed this run")
+        return errors
+    r = subprocess.run(["node", str(ROOT / "scripts" / "placement_desk_harness.mjs")],
+                       capture_output=True, text=True, timeout=120)
+    try:
+        got = json.loads(r.stdout)
+    except ValueError:
+        return errors + fail(f"placement_desk_harness.mjs printed no JSON: {r.stderr[:400]}")
+    want_add = {"id": "acme", "sector": "K-12 Schools", "category": "Transportation",
+                "quote": "trusted by 400 school districts", "url": "https://acme.example/k12"}
+    want_x = {"id": "acme", "sector": "Public Safety", "category": "Fire"}
+    for kind in ("miscategorized", "placement"):
+        o = got.get(kind) or {}
+        if o.get("threw"):
+            errors += fail(f"the {kind} row threw under node: {o['threw'][:300]}")
+            continue
+        if o.get("toggle_words") or not o.get("has_add"):
+            errors += fail(f"the {kind} row still offers the add/remove toggle, or no add")
+        if (o.get("remove_buttons"), o.get("main_buttons")) != (1, 1):
+            errors += fail(f"the {kind} row's extra has {o.get('remove_buttons')} Remove and "
+                           f"{o.get('main_buttons')} Make main buttons, not one each")
+        if o.get("bare_add_sent") or "their own words" not in (o.get("bare_add_toast") or ""):
+            errors += fail(f"the {kind} row sends an add without their words and link, or "
+                           f"does not say why it did not")
+        if o.get("bad_url_sent"):
+            errors += fail(f"the {kind} row sends an add whose link is not http(s)")
+        if o.get("adds") != [want_add]:
+            errors += fail(f"the {kind} row's add sent {o.get('adds')}; one request (a double "
+                           f"press is one), the words trimmed: {want_add}")
+        if o.get("removes") != [want_x] or o.get("after_remove_buttons") != 0:
+            errors += fail(f"Remove on the {kind} row sent {o.get('removes')} and left "
+                           f"{o.get('after_remove_buttons')} Remove buttons")
+        if o.get("promotes") != [want_x] or not o.get("row_left"):
+            errors += fail(f"Make main on the {kind} row sent {o.get('promotes')}; the row "
+                           f"leaves the queue after it")
+        if "may hold 3" not in (o.get("refused_toast") or "") or not o.get("row_kept_on_refusal"):
+            errors += fail(f"a refused add on the {kind} row is not said, or the row is lost")
+    so = got.get("sort") or {}
+    if so.get("threw"):
+        errors += fail(f"the Sort board threw under node: {so['threw'][:300]}")
+    else:
+        cards = so.get("cards") or []
+        extra = [c for c in cards if "also filed here" in c["text"]]
+        if so.get("count") != "2 companies":
+            errors += fail(f"the Sort board counts {so.get('count')!r} for two companies, one "
+                           f"of them on two of its boards")
+        if len(extra) != 2 or any(c["draggable"] for c in extra) \
+                or not any("main: General Gov / Finance & ERP" in c["text"] for c in extra):
+            errors += fail(f"the Sort board does not badge an extra-group card with its main "
+                           f"group, undraggable: {cards}")
+        if not any(c["draggable"] and "also filed" not in c["text"] for c in cards):
+            errors += fail("the Sort board stopped letting a main-group card be dragged")
+    return errors
+
+
 def check_a_workable_job_in_two_countries_is_two_postings() -> int:
     """Workable lists a job once per country, with one address and often no
     city: read as "" twice, two postings shared one posting_id and the
@@ -100541,6 +100622,7 @@ def main() -> int:
     errors += check_every_group_names_its_buyers()
     errors += check_the_spreadsheet_says_where_else_a_company_is_filed()
     errors += check_every_reader_sees_every_group_a_company_is_filed_under()
+    errors += check_the_desk_adds_removes_and_promotes_extra_groups()
     errors += check_jibe_is_read_and_verifiable()
     errors += check_a_board_is_proven_only_by_its_own_stated_name()
     errors += check_a_stated_name_does_not_loosen_the_older_doors()

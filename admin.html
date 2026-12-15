@@ -815,7 +815,7 @@ const INTRO = {
     + 'which is why Workday sat in Transit & Parking. These sort by open roles because the '
     + 'ones hiring hardest are the top rows on the public Companies tab. Each carries a '
     + 'proposed placement and the words it was inferred from; where the guesser has nothing '
-    + 'to go on it says so instead of guessing. A vendor that genuinely sells into several departments can take more than one: File it here replaces the primary, Also file here keeps it and adds another.',
+    + 'to go on it says so instead of guessing. A vendor that genuinely sells into several departments can sit on its main group and two more (the big suites named in data/placement_suites.json, up to five): File it here replaces the main group; Also file here keeps it and adds another, with their own words that name that buyer and the link. Each extra can be removed, or made the main group.',
   vendors: 'Real product companies that took a booth on a government floor but sell '
     + 'to every industry: general data platforms, general CRM, general security. Alteryx '
     + 'is the shape of it. They are not consultancies and they are not govtech the way '
@@ -2114,12 +2114,18 @@ function attachSuggest(key, item, row) {
       const yes = el('button', 'btn primary',
         r.proposal.action === 'suggest' ? 'Record it' : 'Do it');
       const msg = el('div', 'kv'); msg.style.cssText = 'flex-basis:100%;margin-top:4px';
+      /* AN EXTRA GROUP NEEDS THEIR OWN WORDS AND THE LINK (2026-12-15), which
+         the reader cannot invent: a person pastes them here, and /api/also
+         refuses an add without them */
+      const ev = r.proposal.action === 'also' ? evidenceFields() : null;
       yes.onclick = async () => {
+        const said = ev ? ev.read() : {};
+        if (!said) return;
         yes.disabled = true;
         /* THE ORDINARY ACTION, not a new door. Everything the proposal can
            name already validates, verifies and journals for itself; this
            only fills the form in. */
-        const body = Object.assign({}, r.proposal.body);
+        const body = Object.assign({}, r.proposal.body, said);
         if (r.proposal.action === 'suggest') {
           body.queue = key;
           body.saw = (row.innerText || '').replace(/\s+/g, ' ').slice(0, 600);
@@ -2135,6 +2141,7 @@ function attachSuggest(key, item, row) {
         a.textContent = 'done ✓';
         a.onclick = e2 => e2.preventDefault();
       };
+      if (ev) out.appendChild(ev.wrap);
       act.append(yes, msg);
       out.appendChild(act);
     };
@@ -5289,6 +5296,74 @@ function boardUrlFor(f, c){
            jobvite:'https://jobs.jobvite.com/'+encodeURIComponent(r)+'/jobs'})[f.type] || '#';
 }
 
+/* EXTRA GROUPS: ADD, REMOVE, MAKE MAIN (owner, 2026-12-15). A company sits on
+   its main group and up to two more (four more for the suites named in
+   data/placement_suites.json). The Also button was an add/remove TOGGLE, so
+   pressing it on a group the company already held took that group away. Now
+   each is its own action, journalled and capped by admin.py: Also file here
+   ADDS only and needs their own words naming that buyer, with the link
+   (/api/also); Remove takes one extra off (/api/also-remove); Make main swaps
+   an extra with the main group (/api/also-promote). */
+function evidenceFields() {
+  const wrap = el('div', 'row');
+  const quote = el('input');
+  quote.placeholder = 'their words that name this buyer (needed to add)';
+  quote.style.flex = '2';
+  const url = el('input');
+  url.placeholder = 'https:// link to those words';
+  url.style.flex = '1';
+  wrap.append(quote, url);
+  // what /api/also is sent, or null with the reason toasted: the server
+  // refuses the same, this only saves the round trip
+  const read = () => {
+    const q = quote.value.trim(), u = url.value.trim();
+    if (!q || !u) { toast('To add a group, paste their own words that name that buyer, and the link', true); return null; }
+    if (!/^https?:\/\/[^\s\/]+\.[^\s]+/.test(u)) { toast('The link must start with http:// or https://', true); return null; }
+    return {quote: q, url: u};
+  };
+  return {wrap, read};
+}
+
+function extrasPanel(c, main, done) {
+  const box = el('div', 'kv extras');
+  const extra = (c.also || []);
+  if (!extra.length) return box;
+  box.appendChild(el('b', null, 'Also filed under:'));
+  extra.forEach(a => {
+    const r = el('div', 'row');
+    r.appendChild(el('span', 'chip', `${a.sector} / ${a.category}`));
+    if (a.quote) r.appendChild(el('span', 'dim', `\u201c${a.quote}\u201d`));
+    const rm = el('button', 'act', 'Remove');
+    rm.title = 'take this extra group off; the main group stays';
+    rm.onclick = async () => {
+      if (rm.disabled) return;
+      rm.disabled = true;
+      const res = await api('/api/also-remove', {id: c.id, sector: a.sector, category: a.category});
+      rm.disabled = false;
+      if (res.error) return toast(res.error, true);
+      toast(res.message);
+      c.also = (c.also || []).filter(x => x !== a);
+      r.remove();
+      if (!c.also.length) box.remove();
+      refreshCounts();
+    };
+    const mk = el('button', 'act', 'Make main');
+    mk.title = `make ${a.sector} / ${a.category} the main group; ${main.sector} / ${main.category} becomes an extra`;
+    mk.onclick = async () => {
+      if (mk.disabled) return;
+      mk.disabled = true;
+      const res = await api('/api/also-promote', {id: c.id, sector: a.sector, category: a.category});
+      mk.disabled = false;
+      if (res.error) return toast(res.error, true);
+      toast(res.message);
+      if (done) done(res);
+    };
+    r.append(rm, mk);
+    box.appendChild(r);
+  });
+  return box;
+}
+
 RENDER.placement = c => {
   const n = el('div', 'item');
   n.appendChild(withLogo(el('h3', null, c.name), c));
@@ -5336,17 +5411,25 @@ RENDER.placement = c => {
      the shelf a reader was browsing, or marks it "filed correctly" and the
      second shelf never happens. `also` has existed the whole time; the queue
      that most needs it was the one queue not offering it. */
+  const ev = evidenceFields();
   const both = el('button', 'act', 'Also file it there');
-  both.title = 'keep the current shelf and add this one beside it';
+  both.title = 'keep the current shelf and add this one beside it: needs their own words naming that buyer, and the link';
   both.onclick = async () => {
+    if (both.disabled) return;
+    const said = ev.read();
+    if (!said) return;
+    both.disabled = true;
     const r = await api('/api/also', {id: c.id,
-      sector: secSel.value, category: catSel.value});
+      sector: secSel.value, category: catSel.value, ...said});
+    both.disabled = false;
     if (r.error) return toast(r.error, true);
     toast(r.message); n.remove(); refreshCounts();
   };
+  n.appendChild(extrasPanel(c, c.current || {}, () => { n.remove(); refreshCounts(); }));
   row.append(secSel, catSel, save, both,
              dismissBtn('placement', c.id, 'Filed correctly'));
   n.appendChild(row);
+  n.appendChild(ev.wrap);
   return n;
 };
 
@@ -5709,34 +5792,23 @@ RENDER.miscategorized = c => {
   n.appendChild(why);
 
   const row = el('div', 'row');
-  /* WHERE IT IS ALREADY FILED, and what that does to this button. act_also
-     is an add/remove TOGGLE, so pressing it on a department the company is
-     already in REMOVES that department. The row never carried `also`, so
-     neither the reader nor the button could tell. */
-  const extra = (c.also || []);
-  if (extra.length) {
-    const e = el('div', 'kv');
-    e.textContent = 'Already also filed under: ' +
-      extra.map(a => a.sector + ' / ' + a.category).join(' · ');
-    n.appendChild(e);
-  }
-  const dupe = extra.some(a => a.sector === c.proposed_sector &&
-                               a.category === c.proposed_category);
-  const also = el('button', 'act',
-                  dupe ? 'Remove that extra filing' : 'Also file here');
-  also.title = dupe
-    ? 'it is ALREADY filed there; this button would take it away'
-    : 'keep its current home and add this one too';
+  /* WHERE IT IS ALREADY FILED, each extra with its own Remove and Make main
+     (extrasPanel). Also file here only ADDS now: the add/remove toggle took
+     a group away when pressed on one the company already held, and a
+     double-click added then removed. A repeat add is refused by name. */
+  n.appendChild(extrasPanel(c, {sector: c.sector, category: c.category},
+                            () => { n.remove(); refreshCounts(); }));
+  const ev = evidenceFields();
+  const also = el('button', 'act', 'Also file here');
+  also.title = 'keep its current home and add this one too: needs their own words naming that buyer, and the link';
   also.onclick = async () => {
-    /* Disabled while in flight. act_also is an add/remove TOGGLE, so a
-       double-click was two sequential requests: the first added the
-       placement, the second found it present and removed it - the user
-       clicked an add button twice and ended with nothing, and the row looks
-       the same either way so nothing showed it. */
+    // disabled while in flight, so a double-click is one request
     if (also.disabled) return;
+    const said = ev.read();
+    if (!said) return;
     also.disabled = true;
     const r = await api('/api/also',
-      {id: c.id, sector: secSel.value, category: catSel.value});
+      {id: c.id, sector: secSel.value, category: catSel.value, ...said});
     also.disabled = false;
     if (r.error) return toast(r.error, true);
     // the primary is still the supplier bucket, so the row still needs its
@@ -5771,6 +5843,7 @@ RENDER.miscategorized = c => {
   };
   row.append(move, also, keep);
   n.appendChild(row);
+  n.appendChild(ev.wrap);
   return n;
 };
 
@@ -6314,7 +6387,9 @@ async function drawCompanies(host, bar) {
   sel.value = d.sector;
   sel.onchange = () => { SORT_SECTOR = sel.value; showSort(); };
   bar.appendChild(sel);
-  bar.appendChild(el('span', 'count', `${d.companies.length} companies`));
+  // a company on two boards of this sector (its main group and an extra) is
+  // one company: counted by id, not by card
+  bar.appendChild(el('span', 'count', `${new Set(d.companies.map(c => c.id)).size} companies`));
 
   const byCat = {};
   d.categories.forEach(c => byCat[c] = []);
@@ -6340,7 +6415,11 @@ async function drawCompanies(host, bar) {
         + (c.ats || 'no board'))];
     if (c.suggested && c.suggested.sector !== d.sector)
       rows.push(el('div', 'sug', 'looks like ' + c.suggested.sector));
+    /* ALSO FILED HERE: an extra group, badged with its main one. Not dragged -
+       a drop moves the MAIN group, which is not what this card is */
+    if (c.also) rows.push(el('div', 'chip', 'also filed here · main: ' + (c.main || '')));
     const cd = card(rows, {id: c.id, name: c.name});
+    if (c.also) { cd.draggable = false; cd.classList.add('alsocard'); }
     /* Click for the blurb: sorting a company you cannot remember is a
        guess, and a guess filed with confidence is worse than a queue.
        Everything shown is on file already - nothing is fetched. */
