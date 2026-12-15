@@ -33785,6 +33785,13 @@ def check_a_buyer_quote_voids_a_phone_shape_and_never_a_year_or_a_count() -> int
                         ("call 614.555.1234 today", True), ("call +1 (614) 555-1234 today", True),
                         ("call 614-555-1234 today", True), ("call 555-1234 today", True),
                         ("call 555 1234 today", True),
+                        # spaced, slashed, dashed and international (the nits round's verifier)
+                        ("Call (614) 555 - 1234 about every school district", True),
+                        ("call 555 - 1234 today", True), ("call 614 - 555 - 1234 today", True),
+                        ("call 614/555/1234 today", True), ("call 555/1234 today", True),
+                        ("call 555\u20131234 today", True), ("call 614\u2013555\u20131234 today", True),
+                        ("call +44 20 7946 0958 today", True),
+                        ("for the 2024 - 2025 school year", False), ("2024\u20132025 school year", False),
                         ("serving school district in the 2025-2026 school year", False),
                         ("for the 2025/2026 school year", False), ("since 2019 2024", False),
                         ("with 1 200 000 students", False), ("1,200,000 residents", False),
