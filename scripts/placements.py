@@ -200,13 +200,14 @@ def cap_for(cid: str, doc: dict, default_cap: int) -> int:
 
 # ------------------------------------------------------- the role rule's words
 
-_DASHES = re.compile(r"[‐-―−]")
+_DASHES = re.compile("[\u2010-\u2015\u2212]")
 
 
 def _plain(text: str) -> str:
-    """Text as the buyer words are matched against it: one kind of dash, '&'
-    read as 'and', whitespace collapsed. Case is kept (see _word_pattern)."""
-    t = _DASHES.sub("-", str(text or "")).replace(" ", " ")
+    """Text as the buyer words are matched against it: one kind of dash, a
+    curly apostrophe as a straight one, '&' read as 'and', whitespace
+    collapsed. Case is kept (see _word_pattern)."""
+    t = _DASHES.sub("-", str(text or "")).replace("\u00a0", " ").replace("\u2019", "'")
     t = re.sub(r"\s*&\s*", " and ", t)
     return re.sub(r"\s+", " ", t).strip()
 
