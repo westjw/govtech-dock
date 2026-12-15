@@ -853,10 +853,12 @@ def confirm_also(c: dict, a: dict | None, b: dict | None, targets: dict) -> list
 
     "confirmed" only when both reads name the SAME sub-group drawing from that old pair
     as a checked extra, and that code is recorded as its new home. Both reads putting
-    the company's MAIN group there is "collapses into the main": kept, it would file
-    the company twice in one place. The reads naming different sub-groups (or one as
-    main, one as extra) is "split". One read placing it there is "one read"; neither,
-    "not confirmed". Only "confirmed" starts ticked (defaults())."""
+    the company's MAIN group there - the same main, so the company's agreed one - is
+    "collapses into the main": kept, it would file the company twice in one place. The
+    reads naming different sub-groups (two different mains there included: no main is
+    agreed to collapse into) or one as main, one as extra, is "split". One read placing
+    it there is "one read"; neither, "not confirmed". Only "confirmed" lands by default,
+    and through its new home's extra box (defaults())."""
     out = []
     for e in c.get("also") or []:
         old = f"{e.get('sector')} / {e.get('category')}"
@@ -871,7 +873,7 @@ def confirm_also(c: dict, a: dict | None, b: dict | None, targets: dict) -> list
         common = [x["g"] for x in ext["A"] if x["g"] in {y["g"] for y in ext["B"]}]
         n = sum(1 for r in ("A", "B") if hits[r])
         status = ("confirmed" if common else
-                  "collapses into the main" if as_main["A"] and as_main["B"] else
+                  "collapses into the main" if as_main["A"] and as_main["B"] and a["main"] == b["main"] else
                   "split" if n == 2 else "one read" if n == 1 else "not confirmed")
         out.append({"old": old, "status": status, "code": common[0] if common else None,
                     "a": hits["A"], "b": hits["B"]})

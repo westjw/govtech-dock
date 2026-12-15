@@ -16000,6 +16000,15 @@ def check_group_placer_agrees_only_where_both_reads_do() -> int:
     two = pg.confirm_also(fx_also, reads[("A", "fx-also")], reads[("B", "fx-also")], t)
     if [(e["status"], e["code"]) for e in two] != [("confirmed", w.T1), ("split", None)]:
         errors += fail(f"an extra on file was confirmed by two different new homes, or without its code: {two}")
+    # "COLLAPSES INTO THE MAIN" ONLY INTO ONE MAIN (review 2026-12-15): two reads whose
+    # different mains both draw from the old pair agree on no main to collapse into.
+    p_two = sorted(t[w.P])[:2]
+    pair = {"also": [{"sector": w.P.split(" / ")[0], "category": w.P.split(" / ")[1]}]}
+    mains = [pg.confirm_also(pair, {"main": ma, "extras": []}, {"main": mb, "extras": []}, t)[0]["status"]
+             for ma, mb in ((p_two[0], p_two[1]), (p_two[0], p_two[0]))]
+    if mains != ["split", "collapses into the main"]:
+        errors += fail(f"an extra on file both reads made two DIFFERENT mains was called {mains[0]!r}, "
+                       f"or one both made the same main {mains[1]!r}")
     # BOTH READS NAME EXTRA Y, ONLY ONE QUOTE IS REAL: Y is one read's, not agreed.
     if v["fx-half"]["extras"] or [(x["g"], x["read"]) for x in v["fx-half"]["one_read"]] != [(w.Y, "A")] \
             or not v["fx-half"]["needs_pick"]:
