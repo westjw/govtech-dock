@@ -50,6 +50,7 @@ import roles          # noqa: E402
 import news           # noqa: E402
 import salary         # noqa: E402
 import tags           # noqa: E402
+import group_names    # noqa: E402
 import hq_employers   # noqa: E402
 from conference_sectors import CROSSWALK as CONF_SECTORS  # noqa: E402
 
@@ -3018,6 +3019,10 @@ def board_payload(generated: str, orgs: list[dict], postings: list[dict],
         # live, or null for this site's own /claim (hq_employers.CLAIMS_ON_HQ).
         "claim_at": hq_employers.claim_at(),
         "hq_post_at": hq_employers.POST_AT,
+        # OLD GROUP NAMES -> NEW (schema.json `renamed`), for the page to read
+        # a link, a saved search or a saved role made before a rename. Only
+        # while there is one: an empty map leaves board.json as it was.
+        **group_names.for_board(),
         "organizations": orgs,
         "postings": postings,
     }

@@ -24,6 +24,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
 import admin  # noqa: E402  (validate + write_atomic live there)
+import group_names  # noqa: E402
 
 
 # A GOOD PHONE SESSION MUST NOT TAKE THE NIGHTLY RUN DOWN. save_companies goes
@@ -305,6 +306,7 @@ def main() -> int:
     # against whatever the last caller happened to load. One read per chunk,
     # so each write diffs against what the previous chunk left.
     moved, failed = [], []
+    renamed = group_names.renamed_of(admin.read("schema.json", {}))
     for chunk in _chunks(list(pending.items())):
         companies = admin.read_companies()
         by_id = {c["id"]: c for c in companies}
@@ -315,14 +317,18 @@ def main() -> int:
                 failed.append((cid, "no such company"))
                 continue
             was = (c["sector"], c["category"])
-            c["sector"], c["category"] = r["sector"], r["category"]
+            # A RULING MADE BEFORE A RENAME lands under the name its group
+            # carries now (schema.json `renamed`). One into a category since
+            # split keeps the old name, and validate() says which it was.
+            to = group_names.resolve(r["sector"], r["category"], renamed)
+            c["sector"], c["category"] = to if to[1] else (r["sector"], r["category"])
             err = admin.validate(companies)
             if err:
                 # revert just this one and keep going; the ruling stays pending
                 c["sector"], c["category"] = was
                 failed.append((cid, err))
                 continue
-            landed.append((cid, was, (r["sector"], r["category"]), r))
+            landed.append((cid, was, (c["sector"], c["category"]), r))
         if a.dry_run or not landed:
             moved.extend(landed)
             continue

@@ -202,5 +202,6 @@
    "federal": "federal agencies. OUT OF SCOPE for this board and unassigned on every record: nothing in this dataset establishes it, and solesourcejobs.com is becoming the federal board.",
    "private": "commercial buyers alongside government. Unassignable today: `names_other_buyers` is null on all 366 answered records, so there is no evidence to read it off."
   }
- }
+ },
+ "renamed": {}
 }
