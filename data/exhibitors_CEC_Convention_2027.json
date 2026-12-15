@@ -3,7 +3,7 @@
  "conference": "CEC Convention",
  "found": true,
  "source_url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
- "source_note": "Read from https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318 by scripts/sweep_exhibitors.py. 109 name(s), 5 with a website the page itself linked. Quality: good (18% carry a corporate marker, 0% name a site section, 6% use the words a site names itself with). Names only - nothing here decides whether a company is govtech, and no website was inferred where the page did not give one. Added 29 name(s) re-swept from https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318 by scripts/sweep_exhibitors.py on 2026-12-03; 25 a reader had dropped stayed dropped.",
+ "source_note": "Read from https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318 by scripts/sweep_exhibitors.py. 109 name(s), 5 with a website the page itself linked. Quality: good (18% carry a corporate marker, 0% name a site section, 6% use the words a site names itself with). Names only - nothing here decides whether a company is govtech, and no website was inferred where the page did not give one. Added 29 name(s) re-swept from https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318 by scripts/sweep_exhibitors.py on 2026-12-03; 25 a reader had dropped stayed dropped. Added 3 name(s) re-swept from https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318 by scripts/sweep_exhibitors.py on 2026-12-15; 26 a reader had dropped stayed dropped.",
  "exhibitors": [
   {
    "name": "A Rifkin Co-Fitness on the job division",
@@ -317,6 +317,18 @@
     "why": "AI tool for differentiated instructional materials, sold to teachers and schools",
     "by": "agent:reader",
     "on": "2026-10-16"
+   }
+  },
+  {
+   "name": "Drexel University",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: university; exhibits at a special-education convention for its programmes, not a tech product vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "university; exhibits at a special-education convention for its programmes, not a tech product vendor",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
    }
   },
   {
@@ -1146,6 +1158,18 @@
    }
   },
   {
+   "name": "TAESE",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Technical Assistance for Excellence in Special Education, a centre at Utah State University (taese.org) giving technical assistance and training to state and local education agencies: a university programme, services",
+   "read": {
+    "verdict": "supplier",
+    "why": "Technical Assistance for Excellence in Special Education, a centre at Utah State University (taese.org) giving technical assistance and training to state and local education agencies: a university programme, services",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
    "name": "Tally100",
    "website": null,
    "read": {
@@ -1189,6 +1213,18 @@
     "why": "sells toys and sensory products for special needs, physical goods",
     "by": "agent:conf-scrub-2026-12-03",
     "on": "2026-12-03"
+   }
+  },
+  {
+   "name": "Time Timer, LLC.",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: maker of physical visual timers sold to schools and homes (timetimer.com: 'Visual Timers For Time Management'), apps beside them; a hardware product, not a government tech vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "maker of physical visual timers sold to schools and homes (timetimer.com: 'Visual Timers For Time Management'), apps beside them; a hardware product, not a government tech vendor",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
    }
   },
   {

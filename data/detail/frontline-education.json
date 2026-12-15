@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-14",
+   "headline": "The Real Cost of Slow IEP Translation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frontlineeducation.com/blog/iep-translation-delays-cost-compliance/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "index-text",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.frontlineeducation.com/blog/flu-season-school-nurse-tips-stay-ahead-2/"
-  },
-  {
-   "date": "2026-10-12",
-   "date_source": "index-text",
-   "first_seen": "2026-10-13",
-   "headline": "Frontline Education to Preview New Vision for K\u201312 District Operations at AASPA 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.frontlineeducation.com/news/frontline-education-to-preview-new-vision-for-k-12-district-operations-at-aaspa-2026/"
   }
  ],
  "profile": {

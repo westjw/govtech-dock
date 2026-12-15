@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Best School Routing Software for Secure Data Sync",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/best-school-routing-software-for-secure-data-sync"
+  },
+  {
+   "date": "2026-12-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Spring Semester Planning Checklist for School Transportation Directors",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/spring-semester-planning-checklist-for-school-transportation-directors"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-12",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/reducing-parent-calls-in-school-transportation"
-  },
-  {
-   "date": "2026-11-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-28",
-   "headline": "Why School Bus Tracking Apps Lose Parent Adoption",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/why-school-bus-tracking-apps-lose-parent-adoption"
-  },
-  {
-   "date": "2026-11-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-27",
-   "headline": "Best School Routing Software for IT-Heavy Districts",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/best-school-routing-software-for-it-heavy-districts"
   }
  ],
  "profile": {

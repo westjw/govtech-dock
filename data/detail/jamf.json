@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "Seeing Is Believing: Tracing Octo2\u2019s Accessibility Abuse Through Forensic Artifacts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jamf.com/blog/octo2-accessibility-abuse-forensic-artifacts/"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "index-text",
    "first_seen": "2026-12-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jamf.com/blog/sms-of-death-android-zero-click-vulnerability/"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "index-text",
-   "first_seen": "2026-11-24",
-   "headline": "In the age of AI, not all identity and access management solutions are the same",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jamf.com/blog/ai-cant-clone-iam-vendor-moat/"
   }
  ],
  "profile": {

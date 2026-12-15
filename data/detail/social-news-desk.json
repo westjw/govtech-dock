@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "How Newsrooms Handle Corrections on Social Media",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.socialnewsdesk.com/blog/how-newsrooms-handle-corrections-on-social-media/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.socialnewsdesk.com/blog/new-look-new-features-snds-mobile-site-gets-an-upgrade/"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "How AI Workflows Help Newsrooms Scale Publishing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.socialnewsdesk.com/blog/how-ai-workflows-help-newsrooms-scale-publishing/"
   }
  ],
  "profile": {

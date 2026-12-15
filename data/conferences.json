@@ -39,7 +39,10 @@
    "dates_source": "https://www.naco.org/page/naco-events",
    "dates_confidence": "high",
    "exhibitor_url_source": "read 2026-10-14, confirmed by a second reader: 67 company names visible",
-   "dates_checked_on": "2026-10-15"
+   "dates_checked_on": "2026-10-15",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "68 name(s) read from the address on file"
   },
   {
    "block": "Executive / administration",
@@ -58,7 +61,7 @@
    "dates_confidence": "high",
    "discovery_notes": "directory read 2026-10-14: not_found - 2026 and 2027 Legislative Conference pages carry schedule and registration only (a Federal Agency Expo, no vendor or sponsor list). naco.org/page/corporate-prog | directory read 2026-10-16: not_found - Read 2026 (Feb 21-24) and 2027 Legislative Conference pages: schedule, housing, FAQ, Federal Agency Expo only; no sponsor or exhibitor section. Only NACo Annual",
    "dates_checked_on": "2026-10-15",
-   "floor_checked_on": "2026-12-03",
+   "floor_checked_on": "2026-12-15",
    "floor_check": "not_found_yet",
    "floor_check_note": "2 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.naco.org/event/2026-naco-annual-conference-exposition graded menu; https://www.naco.org/page/events"
   },
@@ -100,7 +103,7 @@
    "dates_confidence": "high",
    "discovery_notes": "directory read 2026-10-14: not_found - Meetings page lists the 95th Winter Meeting (Jan 20-22, 2027) with no page. Sponsorship page sells 2026 Annual Meeting tiers and names no sponsor; 94th winter a | directory read 2026-10-16: not_found - Meetings page lists 95th Winter (Jan 2027) with no page; 95th-winter-meeting URL 404; 94th Annual and 94th Winter URLs redirect to attending-mayors lists; 90th ",
    "dates_checked_on": "2026-10-15",
-   "floor_checked_on": "2026-12-03",
+   "floor_checked_on": "2026-12-15",
    "floor_check": "not_found_yet",
    "floor_check_note": "1 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.usmayors.org/meetings/sponsorship-opportunities/ reads as the site's own pages"
   },
@@ -116,8 +119,8 @@
    "url": "https://www.natat.org/",
    "dates_source": null,
    "dates_confidence": "unreachable",
-   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - Site now reads fine but names no conference, 2026 or later (news and advocacy only). No dates stated.",
-   "dates_checked_on": "2026-12-03",
+   "dates_note": "read 2026-12-15: no next edition announced on the organisation's site - Home, member-resources and membership pages read fine; news and advocacy only, no conference or meeting dates for any year.",
+   "dates_checked_on": "2026-12-15",
    "discovery_notes": "directory read 2026-10-14: not_found - natat.org has no conference or exhibitor pages: nav is Member Resources, Federal Advocacy, Membership, History, Weekly Updates, Contact. Only event trace is a 2 | directory read 2026-10-16: not_found - natat.org home and Member Resources read: the only event is a Town Hall and Legislative Fly-In (last trace a 2023 schedule PDF, 2022 packet). No conference, exh"
   },
   {
@@ -137,7 +140,7 @@
    "city": "Washington, DC",
    "discovery_notes": "directory read 2026-10-14: a list was seen at https://www.nga.org/about/ngapartners/ but refused - NGA meetings have no exhibitors; the page is the programme-wide partner list | directory read 2026-10-16: not_found - Read NGA meetings page and the 2026 Summer (Oklahoma City) and 2026 Winter meeting pages: press releases and session videos, no exhibitors or event sponsors. Go",
    "dates_checked_on": "2026-10-15",
-   "floor_checked_on": "2026-12-03",
+   "floor_checked_on": "2026-12-15",
    "floor_check": "not_found_yet",
    "floor_check_note": "no link to an exhibitor list on https://www.nga.org/about/meetings/"
   },
@@ -177,8 +180,8 @@
    "next_edition": "2026",
    "dates_source": "https://www.ncsl.org/events/details/2026-nalit-professional-development-seminar",
    "dates_confidence": "high",
-   "dates_note": "read 2026-10-18: no next edition announced on the organisation's site - The 2026 seminar page (Raleigh, Sept 30-Oct 3) has no link to a next edition. The NCSL events listing and its in-person filter run to January 2027 and show no l",
-   "dates_checked_on": "2026-10-18",
+   "dates_note": "read 2026-12-15: no next edition announced on the organisation's site - NCSL events list runs to the ASLCS 2027 Spring Meeting (Apr 30-May 1, 2027); no 2027 NALIT seminar. NALIT page says only that the seminar is held annually in th",
+   "dates_checked_on": "2026-12-15",
    "exhibitor_url_source": "read 2026-10-14, confirmed by a second reader: 15 company names visible",
    "floor_checked_on": "2026-12-03",
    "floor_check": "not_a_floor",
@@ -242,7 +245,10 @@
    "dates_confidence": "high",
    "exhibitor_url_candidate": "https://nagara.org/sponsors",
    "exhibitor_url_candidate_note": "image: custom HTML; 'Thank you to our 2026 Corporate Sponsors' (2026 Annual Conference) in three tiers as logos only; 13 logo links to nagara.org/sponsor/<slug> (read 2026-10-14)",
-   "dates_checked_on": "2026-10-15"
+   "dates_checked_on": "2026-10-15",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "no link to an exhibitor list on https://nagara.org/annualconference"
   },
   {
    "block": "Clerk, records, elections, legal",
@@ -310,7 +316,7 @@
    "exhibitor_url_candidate": "https://www.nass.org/events/nass-2026-summer-conference",
    "exhibitor_url_candidate_note": "image: custom HTML; Summer 2026 'Event Sponsors' block (Gold to Fairburn Agate, In-Kind) is mostly logos: 20 logo links to company domains (bdo, gocivix, micros (read 2026-10-14)",
    "dates_checked_on": "2026-10-15",
-   "floor_checked_on": "2026-12-03",
+   "floor_checked_on": "2026-12-15",
    "floor_check": "not_found_yet",
    "floor_check_note": "no link to an exhibitor list on https://www.nass.org/events"
   },
@@ -331,7 +337,7 @@
    "dates_confidence": "high",
    "discovery_notes": "directory read 2026-10-14: not_found - Conference pages (Feb and Jul 2026) list speakers only. /corporate-affiliates names 31 '2026 NASED Corporate Affiliates' (Gold/Silver/Bronze; tiers include exhi | directory read 2026-10-16: not_found - Conferences page lists 2026 and 2027 dates only; the July 2026 Boston page lists speakers and an agenda PDF (binary, unreadable by the reader). No exhibitor or ",
    "dates_checked_on": "2026-10-15",
-   "floor_checked_on": "2026-12-03",
+   "floor_checked_on": "2026-12-15",
    "floor_check": "not_found_yet",
    "floor_check_note": "no link to an exhibitor list on https://www.nased.org/-conferences"
   },
@@ -375,7 +381,8 @@
    "dates_checked_on": "2026-10-20",
    "floor_checked_on": "2026-12-03",
    "floor_check": "unreadable",
-   "floor_check_note": "could not read the event page https://www.naag.org/events/"
+   "floor_check_note": "could not read the event page https://www.naag.org/events/",
+   "dates_note": "read 2026-12-15: could not read a next-edition date - naag.org/events/, the www home and the bare host all answered HTTP 403 to the crawler; nothing read."
   },
   {
    "block": "Clerk, records, elections, legal",
@@ -546,7 +553,10 @@
    "city": "Chicago, IL",
    "discovery_notes": "directory read 2026-10-14: unreadable - HTTP 403 for pdt.agacgfm.org and for the www.agacgfm.org root; the AGA hosts block the crawler. | directory read 2026-10-16: unreadable - pdt.agacgfm.org home, sitemaps.xml and /exhibitors/ answer HTTP 403, as do www.agacgfm.org and agacgfm.org, although pdt's robots.txt (readable) allows them. No",
    "dates_checked_on": "2026-10-20",
-   "exhibitor_url_source": "read 2026-10-25, confirmed by a second reader: 8 company names visible"
+   "exhibitor_url_source": "read 2026-10-25, confirmed by a second reader: 8 company names visible",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "11 name(s) read from the address on file"
   },
   {
    "block": "Finance, procurement, HR, IT",
@@ -581,9 +591,9 @@
    "url": "https://taxadmin.org/event/fta-annual-meeting/",
    "dates_source": null,
    "dates_confidence": "unannounced",
-   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - Annual Meeting page is the passed 2026 event; calendar shows only a January 2027 Uniformity meeting.",
+   "dates_note": "read 2026-12-15: no next edition announced on the organisation's site - Calendar and Conferences page list only the 2027 January Uniformity meeting; the Annual Meeting page is the passed 2026 event. No 2027 Annual Meeting.",
    "exhibitor_url_source": "read 2026-09-11, confirmed by a second reader: 19 company names visible",
-   "dates_checked_on": "2026-12-03",
+   "dates_checked_on": "2026-12-15",
    "held_dates": "June 7-10, 2026",
    "held_dates_source": "https://taxadmin.org/event/fta-annual-meeting/"
   },
@@ -604,7 +614,10 @@
    "dates_source": "https://www.nigp.org/forum",
    "dates_confidence": "high",
    "exhibitor_url_source": "read 2026-10-14, confirmed by a second reader: 60 company names visible",
-   "dates_checked_on": "2026-10-15"
+   "dates_checked_on": "2026-10-15",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "59 name(s) read from the address on file"
   },
   {
    "block": "Finance, procurement, HR, IT",
@@ -777,7 +790,10 @@
    "next_edition": "2027",
    "dates_source": "https://www.gmis.org/events/EventDetails.aspx?id=1667129",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-10-19"
+   "dates_checked_on": "2026-10-19",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "unreadable",
+   "floor_check_note": "AtsError: HTTP 403 for https://www.gmis.org/page/2026sponsors_exhibitors"
   },
   {
    "block": "Finance, procurement, HR, IT",
@@ -822,7 +838,10 @@
    "next_edition": "2027",
    "dates_source": "https://www.esri.com/en-us/about/events/uc/overview",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-10-15"
+   "dates_checked_on": "2026-10-15",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "no link to an exhibitor list on https://www.esri.com/en-us/about/events/uc/overview"
   },
   {
    "block": "Finance, procurement, HR, IT",
@@ -840,7 +859,7 @@
    "dates_source": "https://thegpn.org",
    "dates_confidence": "high",
    "discovery_notes": "directory read 2026-10-14: unreadable - thegpn.org, www.thegpn.org and www.urisa.org answer HTTP 403 to the identified crawler; www.gis-pro.org's robots.txt failed (SSLError). Nothing read. | directory read 2026-10-16: unreadable - Every door closed: www.gis-pro.org and gis-pro.org robots.txt SSLError; http://www.gis-pro.org redirects to urisa.org/page/GIS-Pro (403); urisa.org, thegpn.org/",
-   "dates_note": "read 2026-12-03: could not read a next-edition date - thegpn.org answered HTTP 403 on both the root and www host; nothing read.",
+   "dates_note": "read 2026-12-15: could not read a next-edition date - thegpn.org and urisa.org answered HTTP 403; gis-pro.org robots.txt SSLError; nothing read. (gispro2026.sched.com has ended, names no 2027.)",
    "dates_checked_on": "2026-10-19",
    "exhibitor_url_source": "read 2026-10-25, confirmed by a second reader: 21 company names visible"
   },
@@ -951,9 +970,9 @@
    ],
    "tag_note": "rolled 2026-10-26 from 'TRB 2026' to 'TRB 2027' (owner's ruling): the organiser publishes only the 2027 edition's list; companies tagged 'TRB 2026' keep it - it stays issued as a prior tag.",
    "exhibitor_url_source": "the TRB 2027 edition's own exhibitor list (owner, 2026-10-26: roll TRB and sweep it)",
-   "floor_checked_on": "2026-12-03",
+   "floor_checked_on": "2026-12-15",
    "floor_check": "floor_read",
-   "floor_check_note": "57 name(s) read from the address on file"
+   "floor_check_note": "59 name(s) read from the address on file"
   },
   {
    "block": "Public works and infrastructure",
@@ -972,7 +991,10 @@
    "dates_confidence": "high",
    "exhibitor_url_candidate": "https://www.ite.org/ITEORG/assets/File/Annual%20Meeting/2026/ITE_2026_OnsiteProgram_FINAL.pdf",
    "exhibitor_url_candidate_note": "pdf: PDF; iteannualmeeting.org/exhibitors (2027 list, Wix) prints no names yet; the 2026 'Exhibitors' recap link is 404; Salesforce floor plan and Who (read 2026-10-14)",
-   "dates_checked_on": "2026-10-15"
+   "dates_checked_on": "2026-10-15",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "3 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.iteannualmeeting.org/copy-of-exhibitors graded doubtful; https://www.iteannualmeeting.org/exhibitor"
   },
   {
    "block": "Public works and infrastructure",
@@ -1443,7 +1465,10 @@
    "dates_confidence": "high",
    "exhibitor_url_candidate": "https://s2.goeshow.com/nsha/annual/2027/exhibit_map.cfm",
    "exhibitor_url_candidate_note": "js-walled: goeshow; nsaconference.org Exhibit page links this goeshow 2027 floor plan; it returned no text. maps.goeshow 2026 exhibitor_list empty, s2 2026 list (read 2026-10-14)",
-   "dates_checked_on": "2026-10-15"
+   "dates_checked_on": "2026-10-15",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "2 exhibitor-looking link(s) on the event page, none a list of companies today: https://nsawinter.org/sponsorship/ reads as the site's own pages; https://www.nsaconference.org/become-a-sponso"
   },
   {
    "block": "Public safety",
@@ -1482,7 +1507,10 @@
    "dates_source": "https://www.nena.org/events/EventDetails.aspx?id=1963341",
    "dates_confidence": "high",
    "discovery_notes": "directory read 2026-10-14: unreadable - UNREAD: HTTP 403 for the EventDetails URL and for the www.nena.org home page; the whole host blocks the crawler. No alternate conference host is discoverable wi | directory read 2026-10-16: unreadable - HTTP 403 for both the EventDetails URL and the bare nena.org home page. The nena2026 and nena2027 MapYourShow hosts don't exist (410 no_showid). No other confer",
-   "dates_checked_on": "2026-10-20"
+   "dates_checked_on": "2026-10-20",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "unreadable",
+   "floor_check_note": "could not read the event page https://www.nena.org/events/EventDetails.aspx?id=1963341"
   },
   {
    "block": "Public safety",
@@ -1710,7 +1738,7 @@
    "dates_source": "https://www.appa-net.org/eweb/",
    "dates_confidence": "high",
    "dates_checked_on": "2026-10-15",
-   "floor_checked_on": "2026-12-03",
+   "floor_checked_on": "2026-12-15",
    "floor_check": "floor_read",
    "floor_check_note": "52 name(s) read from the address on file"
   },
@@ -1731,7 +1759,7 @@
    "dates_confidence": "medium",
    "discovery_notes": "directory read 2026-10-14: not_found - 2026 Annual Conference (May 27-30, DC) and 2026 Youth Justice in Action (Oct 13-15, Pittsburgh) pages carry only 'Become a Sponsor or Exhibitor' forms and one s | directory read 2026-10-16: not_found - Both 2026 pages (Annual Conference May 27-30 DC; Youth Justice in Action Oct 13-15 Pittsburgh) carry only sponsorship text and a Microsoft Forms 'Become a Spons",
    "dates_checked_on": "2026-10-18",
-   "dates_note": "read 2026-10-18: no next edition announced on the organisation's site - Conferences list tops out at 2026 Youth Justice in Action (Pittsburgh, ended Oct 13-15). No 2027 edition listed. Events page and the 2026 conference page name n",
+   "dates_note": "read 2026-12-15: could not read a next-edition date - Held for owner ruling, open problem conf-cjj-sibling-edition: next CJJ event is the 2027 Annual Conference (June 1-4, 2027, DC), not Youth Justice in Action.",
    "floor_checked_on": "2026-12-03",
    "floor_check": "not_found_yet",
    "floor_check_note": "no link to an exhibitor list on https://juvjustice.org/events/conferences/"
@@ -1769,8 +1797,8 @@
    "url": "https://www.astho.org/education/upcoming-events/",
    "dates_source": null,
    "dates_confidence": "unannounced",
-   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - Upcoming-events page lists only webinars; no Annual Meeting or Policy Summit dates for any year.",
-   "dates_checked_on": "2026-12-03",
+   "dates_note": "read 2026-12-15: no next edition announced on the organisation's site - Upcoming-events lists only webinars and opportunities to Jan 2027; no Annual Meeting or Policy Summit dates. Past-events and Education pages name none either.",
+   "dates_checked_on": "2026-12-15",
    "discovery_notes": "directory read 2026-10-14: not_found - No Annual Meeting page on astho.org; upcoming and past event pages list only webinars. Only vendor page is the virtual Performance Management Solutions Showcase | directory read 2026-10-16: not_found - Upcoming events page names an Annual Meeting and Policy Summit but links none; only webinars and the virtual Performance Management Solutions Showcase. Past eve"
   },
   {
@@ -1797,7 +1825,10 @@
    "city": "Pittsburgh, PA",
    "note": "dates supplied by the owner 2026-08-25. The research pass recorded MESC as unannounced because the site had not posted them; the owner had them. PAST as of that date.",
    "dates_checked_on": "2026-12-03",
-   "next_edition": "2027"
+   "next_edition": "2027",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "no link to an exhibitor list on https://mesconference.org/"
   },
   {
    "block": "Health and human services",
@@ -1825,7 +1856,10 @@
    "next_edition": "2027",
    "dates_source": "https://aphsa.org/national-summit/",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-10-20"
+   "dates_checked_on": "2026-10-20",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "unreadable",
+   "floor_check_note": "AtsError: HTTP 403 for https://aphsa.org/national-summit/"
   },
   {
    "block": "Health and human services",
@@ -1875,7 +1909,10 @@
    "dates_note": "2027 dates not yet announced. The 2026 Leadership Symposium ran August 10-13, 2026 at the Galt House Hotel, Louisville, KY and is past. The official symposium page lists editions back to 2016 and the newest entry on it is 2026 - there is no 2027 save-the-date. I also checked ncsea.org/conferences/ and the ncsea.org homepage; neither carries a 2027 symposium date. (ncsea.org/events/ returns HTTP 404 - that path does not exist on this site, it is not an outage.) The site is live; NCSEA has not posted 2027. For reference, the symposium has fallen in the first two weeks of August every year since 2016, and NCSEA's other conference, the Policy Forum, is described on the same site as traditionally late January to mid-February in Washington DC.",
    "dates": "August 16-19, 2027",
    "dates_checked_on": "2026-10-10",
-   "city": "Seattle, WA"
+   "city": "Seattle, WA",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "60 name(s) read from the address on file"
   },
   {
    "block": "Health and human services",
@@ -2240,7 +2277,10 @@
    "dates_source": "https://www.ala.org/conferencesevents/past",
    "dates_confidence": "high",
    "discovery_notes": "directory read 2026-10-14: unreadable - ala.org links the 2026 Chicago and 2027 editions to 2026.alaannual.org, which returns HTTP 403; 2025.alaannual.org and the 2024 eventScribe site also 403; a Map | directory read 2026-10-16: unreadable - ala.org links 2026.alaannual.org and 2027.alaannual.org; both give HTTP 403, and annual2026.eventscribe.net also gives 403. Guessed MapYourShow ids are not show",
-   "dates_checked_on": "2026-10-15"
+   "dates_checked_on": "2026-10-15",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "2 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.ala.org/tools/programming reads as the site's own pages; https://2027.alaannual.org/ did not answer"
   },
   {
    "block": "K-12 education",
@@ -2360,7 +2400,10 @@
    "dates_confidence": "high",
    "exhibitor_url_candidate": "https://conference.iste.org/2026/about/sponsors.php",
    "exhibitor_url_candidate_note": "image: custom HTML; Sponsor tiers (Mission, Gold, Silver, Bronze, partners) are logos only; about 55 logo links to company domains (microsoft.com, edu.google.co (read 2026-10-14)",
-   "dates_checked_on": "2026-10-15"
+   "dates_checked_on": "2026-10-15",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "3 exhibitor-looking link(s) on the event page, none a list of companies today: https://conference.iste.org/2027/exhibitors/floorplan.php graded menu; https://conference.iste.org/2027/registr"
   },
   {
    "block": "K-12 education",
@@ -2378,7 +2421,10 @@
    "dates_source": "https://www.naesp.org/event/2027-national-school-leaders-conference-powered-by-naesp/",
    "dates_confidence": "high",
    "discovery_notes": "directory read 2026-10-14: unreadable - The 2027 conference event page and the naesp.org home page both answered HTTP 403 to the crawler; no page on the site could be read. | directory read 2026-10-16: unreadable - HTTP 403 on the 2027 National School Leaders Conference event page (www and bare naesp.org, which redirects to www) and on www.naesp.org/nslc/. Nothing on naesp",
-   "dates_checked_on": "2026-10-20"
+   "dates_checked_on": "2026-10-20",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "unreadable",
+   "floor_check_note": "could not read the event page https://www.naesp.org/event/2027-national-school-leaders-conference-powered-by-naesp/"
   },
   {
    "block": "K-12 education",
@@ -2439,7 +2485,10 @@
    "city": "Nashville, TN",
    "exhibitor_url_source": "read 2026-09-11, confirmed by a second reader: 8 company names visible",
    "dates": "July 4-9, 2027",
-   "dates_checked_on": "2026-10-20"
+   "dates_checked_on": "2026-10-20",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "unreadable",
+   "floor_check_note": "AtsError: HTTP 404 for https://nasro.org/conference-sponsors/"
   },
   {
    "block": "K-12 education",
@@ -2463,9 +2512,9 @@
    "tag_note": "rolled 2026-10-14 from 'CEC Convention 2026' to 'CEC Convention 2027' (owner's ruling): the organiser's live exhibitor list is the 2027 edition's. Companies already tagged 'CEC Convention 2026' keep it - it stays issued as a prior tag.",
    "dates_checked_on": "2026-10-15",
    "discovery_notes": "directory read 2026-10-16: exhibitor_url https://cecconvention.org/partner -> https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318 (linked as View Floorplan from cecconvention.org/partner; the a2z page names 94 exhibitors (84 read by the crawler); /partner on file was refused)",
-   "floor_checked_on": "2026-12-03",
+   "floor_checked_on": "2026-12-15",
    "floor_check": "floor_read",
-   "floor_check_note": "138 name(s) read from the address on file"
+   "floor_check_note": "141 name(s) read from the address on file"
   },
   {
    "block": "Higher education",
@@ -2514,7 +2563,10 @@
    "next_edition": "2027",
    "dates_source": "https://www.nacubo.org/events/2026/nacubo-2026-annual-meeting",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-10-20"
+   "dates_checked_on": "2026-10-20",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "121 name(s) read from the address on file"
   },
   {
    "block": "Higher education",
@@ -2534,7 +2586,10 @@
    "dates_confidence": "high",
    "exhibitor_url_candidate": "https://www.appa.org/events/appa-2026-annual-conference",
    "exhibitor_url_candidate_note": "image: custom HTML; 2026 page has a Sponsors & Exhibitors section ('See our sponsors') with no names in its text; the prior read found logo images. The 2027 pag (read 2026-10-16)",
-   "dates_checked_on": "2026-10-15"
+   "dates_checked_on": "2026-10-15",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "3 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.appa.org/purchase/sponsorship graded menu; https://www.appa.org/sponsoring-a-webinar-with-appa grad"
   },
   {
    "block": "Higher education",
@@ -2596,7 +2651,10 @@
    "city": "Atlantic City",
    "exhibitor_url_source": "read 2026-09-11, confirmed by a second reader: 99 company names visible",
    "discovery_notes": "directory read 2026-10-16: not_found - The 2026 Cvent site (event 4015ec2d) is archived: 'This page doesn't exist anymore'. The Annual Conference link (cvent.me/vyb9b4) leads to the same archive. No ",
-   "next_edition": "2027"
+   "next_edition": "2027",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_a_floor",
+   "floor_check_note": "only 5 name(s) survived the filter, which is a page about an event rather than a list of who is standing at it"
   },
   {
    "block": "Finance, procurement, HR, IT",
@@ -2748,7 +2806,7 @@
    "dates_source": "https://medicaiddirectors.org/events/",
    "note": "added 2026-08-25 at the owner's request. Run by National Association of Medicaid Directors. Exhibitors on file were mined from the November 19-21, 2025 edition in National Harbor, MD; the dates and city above now describe the NEXT edition, verified 2026-08-25. event_tag still names the mined edition, which is what ties a company to where it was found.",
    "url": "https://medicaiddirectors.org/events/",
-   "dates_note": "read 2026-12-03: could not read a next-edition date - Events page only links a 'Future NAMD Conference Dates' PDF that read_page returns as raw bytes; no text read.",
+   "dates_note": "read 2026-12-15: could not read a next-edition date - Events page only links a 'Future NAMD Conference Dates' PDF that read_page returns as compressed bytes; events host's robots.txt did not answer.",
    "discovery_notes": "directory read 2026-10-14: unreadable - medicaiddirectors.org fall-conference page names no sponsors and points to events.medicaiddirectors.org, whose robots.txt answered HTTP 202, so the crawler keep | directory read 2026-10-16: unreadable - The 2026 Fall Conference page links its public site events.medicaiddirectors.org for details. That host returns HTTP 403 to the crawler at the root, /sponsor-ex",
    "dates_checked_on": "2026-10-15",
    "floor_checked_on": "2026-12-03",
@@ -2794,7 +2852,7 @@
    "dates_source": "https://www.ncsea.org/ncsea-policy-forum/",
    "note": "added 2026-08-25. FOUND BY BEING WRONG ABOUT SOMETHING ELSE: a verifier checking why the NCSEA Leadership Symposium had no 2027 dates discovered NCSEA runs TWO annual conferences, and only the Policy Forum has announced its next edition. The Symposium row was correct to stay blank; this is the other conference, not a fix to it. Read verbatim off ncsea.org/ncsea-policy-forum/, where the 2027 entry sits ABOVE the 'Past Events' heading. Never swept - the exhibitor_url is NCSEA's year-round Corporate Partners roster, the same page the Symposium row uses, so sweeping it would re-import the same 15 partners rather than a Policy Forum floor.",
    "dates_checked_on": "2026-10-15",
-   "floor_checked_on": "2026-12-03",
+   "floor_checked_on": "2026-12-15",
    "floor_check": "floor_read",
    "floor_check_note": "60 name(s) read from the address on file"
   },
@@ -2855,20 +2913,20 @@
    "fetchability": "readable",
    "event_tag": "Maryland Municipal League 2026",
    "url": "http://www.mdmunicipal.org/",
-   "dates": null,
+   "dates": "June 27-30, 2027",
    "city": null,
-   "dates_source": "https://exhibits.mdmunicipal.org/2026/exhibitor_list.cfm",
-   "dates_confidence": "unannounced",
+   "dates_source": "https://exhibits.mdmunicipal.org/2027/",
+   "dates_confidence": "medium",
    "discovery_notes": "State chapter event promoted from data/state_events.json on 2026-09-02. Organisation name confirmed as 'Maryland Municipal League' by https://www.nlc.org/membership/state-municipal-leagues/. Directory: 223 names, good (33% carry a corporate marker, 0% name a site section). Event name not stated on the page; the organisation's name stands in.",
    "state_event": {
     "org_code": "MUNI_MD",
     "geo": "Maryland",
     "parent_national": "NLC"
    },
-   "dates_note": "read 2026-10-16: no next edition announced on the organisation's site - Summer Conference (exhibitor event) 2026 was June 14-17, 2026, Ocean City, now past; no 2027 edition named on summer-conference, year-at-a-glance or exhibits mi",
-   "dates_checked_on": "2026-10-16",
+   "dates_checked_on": "2026-12-15",
    "held_dates": "June 14-17, 2026",
-   "held_dates_source": "https://exhibits.mdmunicipal.org/2026/"
+   "held_dates_source": "https://exhibits.mdmunicipal.org/2026/",
+   "next_edition": "2027"
   },
   {
    "block": "Executive / administration",
@@ -2913,8 +2971,8 @@
     "geo": "Connecticut",
     "parent_national": "NLC"
    },
-   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - 2026 EMS pages name Camp Nett, Niantic, but state no dates (calendar is an iframe); no 2027 edition.",
-   "dates_checked_on": "2026-12-03"
+   "dates_note": "read 2026-12-15: no next edition announced on the organisation's site - Only 2026 EMS pages exist ('each spring', Camp Nett, Niantic); no date stated in text, agenda PDF unreadable, no 2027 edition on home or menu.",
+   "dates_checked_on": "2026-12-15"
   },
   {
    "block": "Executive / administration",
@@ -2966,7 +3024,10 @@
    },
    "dates_checked_on": "2026-09-11",
    "exhibitor_url_candidate": "https://www.pacounties.org/education/annual-conference",
-   "exhibitor_url_candidate_note": "read 2026-09-11: a second reader confirmed 42 company names here. The url on file is http://www.pacounties.org/vendors - rule which."
+   "exhibitor_url_candidate_note": "read 2026-09-11: a second reader confirmed 42 company names here. The url on file is http://www.pacounties.org/vendors - rule which.",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "50 name(s) read from the address on file"
   },
   {
    "block": "Executive / administration",
@@ -3066,8 +3127,8 @@
     "geo": "North Carolina",
     "parent_national": "NSA"
    },
-   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - Home, programs and partners pages read fine; no conference or dates stated.",
-   "dates_checked_on": "2026-12-03"
+   "dates_note": "read 2026-12-15: no next edition announced on the organisation's site - Home, programs and corporate-partner pages name no conference or dates; news lists past 2026 meetings only (releases are PDFs). No 2027 edition.",
+   "dates_checked_on": "2026-12-15"
   },
   {
    "block": "Public safety",
@@ -3444,7 +3505,10 @@
    "exhibitor_url_candidate": "https://www.apavirginia.com/",
    "fetchability_note": "picture: The org_url redirects to virginia.planning.org. The conference has its own site, apavirginia.com, where the 'Generously Sponsored By' section is one image ('2026 Sponsor Thank You Templates (4).png'),",
    "dates_checked_on": "2026-12-03",
-   "next_edition": "2027"
+   "next_edition": "2027",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "no link to an exhibitor list on https://virginia.planning.org/"
   },
   {
    "block": "Community development",
@@ -3599,8 +3663,9 @@
    },
    "exhibitor_url_candidate": "https://apamd2026conference.sched.com/directory/sponsors",
    "fetchability_note": "text: The conference's Sched sponsor directory lists sponsors in text by tier (Silver, Wye Oak, Bronze, Ruby, Redbud, Sapphire); I left out the individual contact names beside them (Mark Lotz, Vanessa Beck,",
-   "dates_checked_on": "2026-10-28",
-   "next_edition": "2026"
+   "dates_checked_on": "2026-12-15",
+   "next_edition": "2026",
+   "dates_note": "read 2026-12-15: no next edition announced on the organisation's site - Chapter home says it holds a biennial conference; only the 2026 APA MD Conference is named (its sched site says it has ended). No next edition."
   },
   {
    "block": "Community development",
@@ -3674,11 +3739,12 @@
     "geo": "Alaska",
     "parent_national": "APA"
    },
-   "dates_checked_on": "2026-10-28",
+   "dates_checked_on": "2026-12-15",
    "next_edition": "2026",
    "floor_checked_on": "2026-12-03",
    "floor_check": "not_found_yet",
-   "floor_check_note": "1 exhibitor-looking link(s) on the event page, none a list of companies today: https://amlannual.org/sponsors/ graded menu"
+   "floor_check_note": "1 exhibitor-looking link(s) on the event page, none a list of companies today: https://amlannual.org/sponsors/ graded menu",
+   "dates_note": "read 2026-12-15: no next edition announced on the organisation's site - Chapter home names only the 2026 conference (presentations posted); amlannual.org/apaak/ is the 2026 Dec 7-8 edition. No 2027 edition."
   },
   {
    "block": "Community development",
@@ -3700,11 +3766,12 @@
     "geo": "Delaware",
     "parent_national": "APA"
    },
-   "dates_checked_on": "2026-10-28",
+   "dates_checked_on": "2026-12-15",
    "next_edition": "2026",
    "floor_checked_on": "2026-12-03",
    "floor_check": "not_found_yet",
-   "floor_check_note": "no link to an exhibitor list on https://delawareapa.org/event/apa-delaware-planning-conference-2026/"
+   "floor_check_note": "no link to an exhibitor list on https://delawareapa.org/event/apa-delaware-planning-conference-2026/",
+   "dates_note": "read 2026-12-15: no next edition announced on the organisation's site - Events page says 'There are no upcoming events.'; latest is the 2026 conference (Dec 9, 2026, Dover). No 2027 edition."
   },
   {
    "block": "Community development",
@@ -4038,7 +4105,7 @@
    },
    "exhibitor_url_candidate": "https://oregon.planning.org/",
    "fetchability_note": "picture: The site was reachable (the earlier note said org_unreachable). Under 'Thank you to our 2026 Sponsors!', the homepage carries one image headed by the '2026 OAPA Conference Seaside' badge, and every na",
-   "dates_note": "read 2026-12-03: could not read a next-edition date - Home says 'Save the Date for 2027 and 2028!' with no dates; its conference pages are refused by robots.txt, so unread."
+   "dates_note": "read 2026-12-15: could not read a next-edition date - Home says 'Save the Date for 2027 and 2028!' with no dates; that link and every /events/conference/ page are refused by robots.txt, so unread."
   },
   {
    "block": "Community development",

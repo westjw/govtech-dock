@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "byline",
+   "first_seen": "2026-12-15",
+   "headline": "Fast Company: The hidden peer knowledge in government",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.civicroundtable.com/blog/fast-company-the-hidden-peer-knowledge-in-government"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "byline",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.civicroundtable.com/blog/vertosoft-and-civic-roundtable-partner-to-expand-access-to-government-operations-technology"
-  },
-  {
-   "date": "2026-09-21",
-   "date_source": "byline",
-   "first_seen": "2026-10-05",
-   "headline": "Technical assistance is the infrastructure behind successful government programs",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.civicroundtable.com/blog/technical-assistance"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "og:published",
+   "first_seen": "2026-12-14",
+   "headline": "AI-powered open shift automation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.infor.com/resources/ai-that-helps-healthcare-teams-keep-every-shift-covered"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "og:published",
    "first_seen": "2026-12-11",
@@ -11,12 +20,21 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "Why technology flexibility is becoming hospitality's competitive advantage",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/blog/technology-flexibility-hospitality-competitive-advantage"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Growing without limits through Internal Mobility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.infor.com/blog/growing-without-limits-through-internal-mobility"
   },
   {
    "date": "2026-12-09",
@@ -37,6 +55,15 @@
    "url": "https://www.infor.com/resources/a-new-era-of-revenue-management-in-the-hospitality-industry"
   },
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Moving healthcare interoperability from connection to action",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.infor.com/blog/moving-healthcare-interoperability-connection-to-action"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "og:published",
    "first_seen": "2026-12-10",
@@ -47,7 +74,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "Your most experienced employees are your AI advantage",
    "kind": "press",
@@ -65,7 +92,7 @@
   },
   {
    "date": "2026-12-06",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-06",
    "headline": "Multi-entity finance: Why your spreadsheet is doing the job your software should be doing",
    "kind": "press",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/resources/infor-portico-hospitality-ai-for-gaming"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "index-text",
-   "first_seen": "2026-12-08",
-   "headline": "Improving workplace efficiency in distribution: From customer questions to confident decisions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.infor.com/blog/improving-workplace-efficiency-in-distribution"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "How global manufacturer Oglaend System is building a standardized, intelligent operation with Infor Velocity Suite",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.infor.com/blog/oglaend-system-intelligent-operations-infor-velocity-suite"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "Infor Named a Gartner\u00ae Magic Quadrant\u2122 Leader for the Sixth Year. Here's Why the Core Matters in the Age of ERX.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.infor.com/blog/infor-gartner-magic-quadrant-leader-erx"
   }
  ],
  "profile": {

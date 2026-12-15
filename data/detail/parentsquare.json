@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "How school districts can keep up with AI-generated public records requests",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.parentsquare.com/blog/ai-generated-public-records-requests/"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.parentsquare.com/blog/parentsquare-tech-learning-awards-of-excellence-back-to-school/"
-  },
-  {
-   "date": "2026-09-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Start Strong on Attendance: How Family Engagement Can Help Students Show Up",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.parentsquare.com/blog/family-engagement-attendance-webinar/"
   }
  ],
  "profile": {

@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "EP 136 \u2014 RAM Aerospace\u2019s Gregg Robison On Starting Small And Proving It In Flight To Earn Trust",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://radicl.com/resources/ram-aerospace-gregg-robison-start-small-prove-it-in-flight-to-earn-trust"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Deepfake Voice Scams: When Familiar Voices Become the Threat",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://radicl.com/resources/deepfake-voice-scams-when-familiar-voices-become-the-threat"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Shadow AI: The Hidden Security Risk in Your Workplace",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://radicl.com/resources/shadow-ai-the-hidden-security-risk-in-your-workplace"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://radicl.com/resources/from-enclave-to-certified-havocs-cmmc-level-2-story"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "EP 130 \u2014 Skylight\u2019s Kyle Bond On Why People Inside Organizations Are The Real Barrier In Defense",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://radicl.com/resources/skylight-kyle-bond-real-barrier-in-defense"
-  },
-  {
-   "date": "2026-11-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-13",
-   "headline": "Signal & Noise: Incident Spotlight and Veterans Day Special Edition",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://radicl.com/resources/signal-noise-volume-19-incident-spotlight-and-veterans-day-special-edition"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "EP 129 \u2014 REGENT's Billy Thalheimer On Building The Boat That Can Fly By Fixing What Held Back Wing-In-Ground Craft",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://radicl.com/resources/regents-billy-thalheimer-on-the-boat-that-can-fly"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Bonds Payable: Understanding the Basics of Accounting for Bonds",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://finquery.com/blog/bonds-payable/"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://finquery.com/blog/frs-102-transition-vat-and-inflation-indices-for-leases-explained/"
-  },
-  {
-   "date": "2026-07-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Accrued Interest on Debt Explained: Summary, Example, Journal Entries, & More",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://finquery.com/blog/accrued-interest/"
   }
  ],
  "profile": {

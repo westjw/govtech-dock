@@ -1606,7 +1606,7 @@
    },
    {
     "kind": "prospectus",
-    "url": "https://www.appa-net.org/institutes/2027-NOLA/files/NOLA_Institute_2027_Exhibitor-Kit.pdf",
+    "url": "https://www.appa-net.org/institutes/2027-NOLA/files/NOLA_Institute_2027_Exhibitor-Kit.pdf?12-14",
     "source": "https://www.appa-net.org/institutes/2027-NOLA/exhibitor.html"
    },
    {
@@ -1622,19 +1622,26 @@
    {
     "kind": "registration",
     "url": "https://www.appa-net.org/eweb/DynamicPage.aspx?webcode=EventInfo&Reg_evt_key=1d633608-582e-45b4-8c76-26710a5c8a9e",
-    "source": "https://www.appa-net.org/institutes/2027-NOLA/"
+    "source": "https://www.appa-net.org/institutes/2027-NOLA/exhibitor.html"
    }
   ],
-  "deadlines": [],
+  "deadlines": [
+   {
+    "what": "Booth cancellation with 50% of the booth fee refunded: on or before this date (already past on 2026-12-15)",
+    "date": "2026-12-01",
+    "quote": "For booth cancellations submitted on or before Decemner 1, 2026 , 50% of the total booth fee may be refunded.",
+    "source": "https://www.appa-net.org/institutes/2027-NOLA/exhibitor.html"
+   }
+  ],
   "audience": {
    "attendance": "more than 1,000 attendees expected",
-   "who": "agency directors, leaders at every level, line and support staff, and key system partners; pretrial, probation, parole, treatment professionals, and more",
+   "who": "agency directors, leaders at every level, line and support staff, and key system partners from across the field",
    "organiser": "American Probation and Parole Association (APPA)",
    "quote": "With more than 1,000 attendees expected, this dynamic event brings together agency directors, leaders at every level, line and support staff, and key system partners from across the field.",
    "source": "https://www.appa-net.org/institutes/2027-NOLA/exhibitor.html"
   },
-  "read_on": "2026-12-03",
-  "by": "agent:conf-scrub-2026-12-03"
+  "read_on": "2026-12-15",
+  "by": "agent:conf-scrub-2026-12-15"
  },
  "CTAA EXPO 2026": {
   "edition": "2027",
@@ -1832,5 +1839,372 @@
   },
   "read_on": "2026-12-03",
   "by": "agent:conf-scrub-2026-12-03"
+ },
+ "ASBO School Business 2026": {
+  "edition": "2027",
+  "costs": [],
+  "links": [],
+  "deadlines": [],
+  "audience": {
+   "who": "school business professionals",
+   "organiser": "ASBO International",
+   "quote": "We're bringing school business professionals together in Phoenix, Arizona, October 20\u201322, 2027 , for ASBO International's 2027 Annual Conference & Expo!",
+   "source": "https://network.asbointl.org/annualconference2026/about"
+  },
+  "read_on": "2026-12-15",
+  "by": "agent:conf-scrub-2026-12-15"
+ },
+ "GFOA 2026": {
+  "edition": "2027",
+  "costs": [
+   {
+    "what": "Exhibit space, per 10' x 10' unit",
+    "amount": "$2,900",
+    "quote": "Exhibit space is available in 10\u2019 x 10\u2019 increments at $2,900 per unit.",
+    "source": "https://www.gfoa.org/exhibit"
+   },
+   {
+    "what": "Preconference Seminar, government member, per session, until January 29, 2027",
+    "amount": "$275",
+    "quote": "Government Members:  $275 per session until January 29, 2027",
+    "source": "https://www.gfoa.org/2027-faqs"
+   },
+   {
+    "what": "Preconference Seminar, private sector member, per session, until January 29, 2027",
+    "amount": "$315",
+    "quote": "Private Sector Members: $315 per session until January 29, 2027",
+    "source": "https://www.gfoa.org/2027-faqs"
+   },
+   {
+    "what": "Preconference Seminar, non-member, per session, until January 29, 2027",
+    "amount": "$340",
+    "quote": "Non-Members:  $340 per session until January 29, 2027",
+    "source": "https://www.gfoa.org/2027-faqs"
+   }
+  ],
+  "links": [
+   {
+    "kind": "prospectus",
+    "url": "https://www.gfoa.org/exhibit",
+    "source": "https://www.gfoa.org/conference"
+   },
+   {
+    "kind": "booth",
+    "url": "https://www.gfoa.org/materials/2027-exhibit-contract",
+    "source": "https://www.gfoa.org/exhibit"
+   },
+   {
+    "kind": "floor_plan",
+    "url": "https://www.gfoa.org/materials/2027-floorplan",
+    "source": "https://www.gfoa.org/exhibit"
+   },
+   {
+    "kind": "registration",
+    "url": "https://members.gfoa.org/Gfoamember/Events/EventConference.aspx?EventKey=CON27&WebsiteKey=6838007f-8557-46fb-83e1-ccc335664f34",
+    "source": "https://www.gfoa.org/conference"
+   }
+  ],
+  "deadlines": [
+   {
+    "what": "Preconference Seminar lowest rate ends",
+    "date": "2027-01-29",
+    "quote": "Government Members:  $275 per session until January 29, 2027",
+    "source": "https://www.gfoa.org/2027-faqs"
+   },
+   {
+    "what": "Exhibit contracts received after this date must include payment in full",
+    "date": "2027-04-01",
+    "quote": "There is no application deadline; however, contracts received after April 1, 2027 must include payment in full .",
+    "source": "https://www.gfoa.org/exhibit"
+   },
+   {
+    "what": "Registration refunds less a $50 processing fee for requests before this date",
+    "date": "2027-04-23",
+    "quote": "Before April 23, 2027 : Refunds are subject to a $50 processing fee per transaction.",
+    "source": "https://www.gfoa.org/2027-faqs"
+   },
+   {
+    "what": "Last day for a 50% registration refund; no refunds after",
+    "date": "2027-05-19",
+    "quote": "April 24 \u2013 May 19, 2027 : Refunds will be issued at 50% of the registration fee.",
+    "source": "https://www.gfoa.org/2027-faqs"
+   }
+  ],
+  "audience": {
+   "attendance": "over 6,000 government finance professionals",
+   "who": "chief financial officers, directors of finance, auditor-controllers, treasurers, budget directors, and accountants",
+   "organiser": "Government Finance Officers Association (GFOA)",
+   "quote": "Connect with over 6,000 government finance professionals at the premier event of the year. ... direct access to key financial decision-makers, including chief financial officers, directors of finance, auditor-controllers, treasurers, budget directors, and accountants.",
+   "source": "https://www.gfoa.org/exhibit"
+  },
+  "read_on": "2026-12-15",
+  "by": "agent:conf-scrub-2026-12-15"
+ },
+ "IAAO 2026": {
+  "edition": "2027",
+  "costs": [],
+  "links": [
+   {
+    "kind": "exhibit_contact",
+    "url": "https://www.iaao.org/corporate-engagement/",
+    "source": "https://www.iaao.org/events/annual-conference/iaao-exhibitors/"
+   }
+  ],
+  "deadlines": [],
+  "audience": {
+   "who": "key decision makers in property tax assessment and administration",
+   "organiser": "International Association of Assessing Officers (IAAO)",
+   "quote": "Increase your visibility, showcase your solutions, and build relationships with key decision makers in property tax assessment and administration by exhibiting at the annual conference.",
+   "source": "https://www.iaao.org/corporate-engagement/"
+  },
+  "read_on": "2026-12-15",
+  "by": "agent:conf-scrub-2026-12-15"
+ },
+ "IACP 2026": {
+  "edition": "2027",
+  "costs": [
+   {
+    "what": "IACP 2027 full conference, IACP member, advance (on or before August 25, 2027)",
+    "amount": "$575",
+    "quote": "IACP Member - Full Conference $575 $700",
+    "source": "https://www.theiacp.org/events/conference/iacp-annual-conference-and-exposition"
+   },
+   {
+    "what": "IACP 2027 full conference, IACP member, on and after August 26, 2027",
+    "amount": "$700",
+    "quote": "IACP Member - Full Conference $575 $700",
+    "source": "https://www.theiacp.org/events/conference/iacp-annual-conference-and-exposition"
+   },
+   {
+    "what": "IACP 2027 full conference, first-time IACP member, advance",
+    "amount": "$520",
+    "quote": "First Time IACP Member - Full Conference $520 $645",
+    "source": "https://www.theiacp.org/events/conference/iacp-annual-conference-and-exposition"
+   },
+   {
+    "what": "IACP 2027 full conference, non-member, advance (on or before August 25, 2027)",
+    "amount": "$900",
+    "quote": "Non-Member - Full Conference $900 $995",
+    "source": "https://www.theiacp.org/events/conference/iacp-annual-conference-and-exposition"
+   },
+   {
+    "what": "IACP 2027 full conference, non-member, on and after August 26, 2027",
+    "amount": "$995",
+    "quote": "Non-Member - Full Conference $900 $995",
+    "source": "https://www.theiacp.org/events/conference/iacp-annual-conference-and-exposition"
+   },
+   {
+    "what": "IACP 2027 one-day pass (on and after August 26, 2027 only)",
+    "amount": "$195",
+    "quote": "One-Day Pass Not Available $195",
+    "source": "https://www.theiacp.org/events/conference/iacp-annual-conference-and-exposition"
+   },
+   {
+    "what": "IACP 2027 two-day pass (on and after August 26, 2027 only)",
+    "amount": "$270",
+    "quote": "Two-Day Pass Not Available $270",
+    "source": "https://www.theiacp.org/events/conference/iacp-annual-conference-and-exposition"
+   },
+   {
+    "what": "Exhibit space, per square foot (10' x 10' minimum, no corner charges)",
+    "amount": "$36.00 per square foot",
+    "quote": "The exhibit space rate for IACP 2027 is $36.00 per square foot, with a 10\u2032 x 10\u2032 minimum space. No corner charges.",
+    "source": "https://www.theiacp.org/iacp-2027-exhibiting-and-sponsorship-opportunities"
+   }
+  ],
+  "links": [
+   {
+    "kind": "registration",
+    "url": "https://registration.experientevent.com/ShowICP271",
+    "source": "https://www.theiacp.org/events/conference/iacp-annual-conference-and-exposition"
+   },
+   {
+    "kind": "exhibit_contact",
+    "url": "https://www.theiacp.org/iacp-2027-exhibiting-and-sponsorship-opportunities",
+    "source": "https://www.theiacp.org/events/conference/iacp-annual-conference-and-exposition"
+   },
+   {
+    "kind": "floor_plan",
+    "url": "https://iacp2027.mapyourshow.com/8_0/exhview/index.cfm",
+    "source": "https://www.theiacp.org/iacp-2027-exhibiting-and-sponsorship-opportunities"
+   },
+   {
+    "kind": "booth",
+    "url": "https://theiacp.jotform.com/262665211230851",
+    "source": "https://www.theiacp.org/iacp-2027-exhibiting-and-sponsorship-opportunities"
+   },
+   {
+    "kind": "prospectus",
+    "url": "https://www.theiacp.org/sites/default/files/2026-11/IACP2027_Sponsorship_Prospectus_10.24.pdf",
+    "source": "https://www.theiacp.org/iacp-2027-exhibiting-and-sponsorship-opportunities"
+   }
+  ],
+  "deadlines": [
+   {
+    "what": "Advance (discounted) registration ends",
+    "date": "2027-08-25",
+    "quote": "To take advantage of discounted registration fees, complete the printable registration form and return to the IACP with payment or register online through August 25, 2027.",
+    "source": "https://www.theiacp.org/events/conference/iacp-annual-conference-and-exposition"
+   },
+   {
+    "what": "Last day to cancel registration with a 25% penalty",
+    "date": "2027-09-15",
+    "quote": "A 25% penalty will be assessed on all cancellations postmarked or fax/e-mail dated on or before September 15, 2027.",
+    "source": "https://www.theiacp.org/events/conference/iacp-annual-conference-and-exposition"
+   },
+   {
+    "what": "No registration refunds on or after this date",
+    "date": "2027-10-03",
+    "quote": "No refunds will be issued on or after October 3, 2027.",
+    "source": "https://www.theiacp.org/events/conference/iacp-annual-conference-and-exposition"
+   }
+  ],
+  "audience": {
+   "attendance": "more than 16,000 public safety professionals",
+   "who": "IACP members, qualified non-members, and exhibitors",
+   "vendors": "open to IACP members, qualified non-members, and exhibitors; not open to the general public",
+   "organiser": "International Association of Chiefs of Police (IACP)",
+   "quote": "more than 16,000 public safety professionals come to learn new techniques ... IACP 2027 is a professional law enforcement event, open to IACP members, qualified non-members, and exhibitors. ... IACP 2027 is not open to the general public.",
+   "source": "https://www.theiacp.org/events/conference/iacp-annual-conference-and-exposition"
+  },
+  "read_on": "2026-12-15",
+  "by": "agent:conf-scrub-2026-12-15"
+ },
+ "IAFC FRI 2026": {
+  "edition": "2027",
+  "costs": [],
+  "links": [
+   {
+    "kind": "booth",
+    "url": "https://community.iafc.org/FRI27/become-an-exhibitor",
+    "source": "https://www.iafc.org/fri/"
+   },
+   {
+    "kind": "floor_plan",
+    "url": "https://community.iafc.org/FRI27/floor-plan",
+    "source": "https://www.iafc.org/fri/"
+   },
+   {
+    "kind": "prospectus",
+    "url": "https://community.iafc.org/FRI27/details-and-costs",
+    "source": "https://www.iafc.org/fri/"
+   },
+   {
+    "kind": "exhibit_contact",
+    "url": "https://www.iafc.org/fri/fri-contact/",
+    "source": "https://www.iafc.org/fri/"
+   }
+  ],
+  "deadlines": [],
+  "audience": {
+   "attendance": "more than 5,000 fire and EMS professionals (FRI 2025)",
+   "who": "fire and EMS professionals from across the globe",
+   "organiser": "International Association of Fire Chiefs (IAFC)",
+   "quote": "FRI 2025 brought the Fire Service Together in Orlando, Florida where more than 5,000 fire and EMS professionals from across the globe gathered in Orlando, Florida, for the 152nd International Association of Fire Chiefs (IAFC) Fire-Rescue International (FRI) conference.",
+   "source": "https://www.iafc.org/fri/"
+  },
+  "read_on": "2026-12-15",
+  "by": "agent:conf-scrub-2026-12-15"
+ },
+ "ICC 2026": {
+  "edition": "2027",
+  "costs": [],
+  "links": [],
+  "deadlines": [],
+  "audience": {
+   "who": "code officials, architects, engineers, contractors, PMG and fire safety professionals",
+   "organiser": "International Code Council (ICC)",
+   "quote": "Whether you are a code official, architect, engineer, contractor, PMG or fire safety professional, your participation is vital in helping to develop model codes and standards used in the design, build and compliance process to construct safe, sustainable, affordable and resilient structures.",
+   "source": "https://www.iccsafe.org/about/news-and-events/annual-conferences-hearings/future-annual-meetings/"
+  },
+  "read_on": "2026-12-15",
+  "by": "agent:conf-scrub-2026-12-15"
+ },
+ "ICMA 2026": {
+  "edition": "2027",
+  "costs": [],
+  "links": [],
+  "deadlines": [],
+  "audience": {
+   "attendance": "5,600+ registrants and 246 exhibiting companies (ICMA 2026, Long Beach)",
+   "organiser": "ICMA",
+   "quote": "5,600+ Registrants NEW RECORD!!! 22 Countries Represented 1,140 Communities 50 States Represented 500+ Speakers 200+ Educational Opportunities 246 Exhibiting Companies",
+   "source": "https://conference.icma.org/"
+  },
+  "read_on": "2026-12-15",
+  "by": "agent:conf-scrub-2026-12-15"
+ },
+ "IEDC 2026": {
+  "edition": "2027",
+  "costs": [],
+  "links": [
+   {
+    "kind": "exhibit_contact",
+    "url": "https://www.iedconline.org/pages/exhibit-at-a-conference/",
+    "source": "https://www.iedconline.org/"
+   }
+  ],
+  "deadlines": [],
+  "audience": {
+   "attendance": "more than 1,500 influential economic development leaders",
+   "who": "economic development leaders, key decision-makers from both the public and private sectors, and esteemed local and federal government officials",
+   "organiser": "International Economic Development Council (IEDC)",
+   "quote": "Exhibiting organizations gain exclusive access to a vast audience of more than 1,500 influential economic development leaders, key decision-makers from both the public and private sectors, and esteemed local and federal government officials.",
+   "source": "https://www.iedconline.org/pages/exhibit-at-a-conference/"
+  },
+  "read_on": "2026-12-15",
+  "by": "agent:conf-scrub-2026-12-15"
+ },
+ "IIMC 2026": {
+  "edition": "2027",
+  "costs": [],
+  "links": [
+   {
+    "kind": "exhibit_contact",
+    "url": "https://www.iimc.com/170/Exhibitors",
+    "source": "https://www.iimc.com/35/Conference"
+   },
+   {
+    "kind": "prospectus",
+    "url": "https://www.iimc.com/DocumentCenter/View/386",
+    "source": "https://www.iimc.com/172/Sponsorship-Opportunities"
+   }
+  ],
+  "deadlines": [],
+  "audience": {
+   "attendance": "approximately 1,500",
+   "who": "local government-elected or appointed city managers, administrators, municipal clerks and treasurers",
+   "quote": "The exhibit program will attract approximately 1,500 local government-elected or appointed city managers, administrators, municipal clerks and treasurers anxious to discover the newest products and services that will enable them to perform their duties more effectively.",
+   "source": "https://www.iimc.com/170/Exhibitors"
+  },
+  "read_on": "2026-12-15",
+  "by": "agent:conf-scrub-2026-12-15"
+ },
+ "IMLA 2026": {
+  "edition": "2027",
+  "costs": [],
+  "links": [
+   {
+    "kind": "registration",
+    "url": "https://members.imla.org/integratedEvents/home/2027-ANNUAL-CONFERENCE",
+    "source": "https://imla.org/annual-conference/"
+   },
+   {
+    "kind": "exhibit_contact",
+    "url": "https://imla.org/become-a-sponsor/",
+    "source": "https://imla.org/annual-conference/"
+   }
+  ],
+  "deadlines": [
+   {
+    "what": "Hotel room block (Hyatt Regency Denver): book by",
+    "date": "2027-09-21",
+    "quote": "Book Your Hotel Room Book by: September 21, 2027",
+    "source": "https://imla.org/annual-conference/"
+   }
+  ],
+  "audience": null,
+  "read_on": "2026-12-15",
+  "by": "agent:conf-scrub-2026-12-15"
  }
 }

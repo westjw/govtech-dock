@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "card-date",
+   "first_seen": "2026-12-14",
+   "headline": "Houston METRO Deploys the Luminator Software Suite Across Up to 1,300 Buses to Centralize Passenger Information",
+   "kind": "contract",
+   "kind_rule": "METRO Deploys",
+   "url": "https://luminator.com/news/houston-metro-deploys-luminator-software-suite"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "card-date",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://luminator.com/news/luminator-marks-milestone-and-more"
-  },
-  {
-   "date": "2026-08-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Luminator Completes Key Phase of its Customer Experience Transformation Unifies All Customer-Facing Operations onto One Platform",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://luminator.com/news/luminator-completes-key-phase-of-its-customer-experience-transformation-unifies-all-customer-facing-operations-onto-one-platform"
   }
  ],
  "profile": {

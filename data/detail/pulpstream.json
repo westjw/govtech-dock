@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Ways a No-Code Development Platform Helps Reduce Enterprise Risk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pulpstream.com/resources/blog/ways-no-code-development-helps-reduce-enterprise-risk"
+  },
+  {
    "date": "2026-10-15",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",

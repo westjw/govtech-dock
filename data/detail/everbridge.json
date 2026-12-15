@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Direct to extension callback and why it\u2019s important",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everbridge.com/blog/direct-to-extension-callback-and-why-its-important/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "From compliance to care: Why 911 is now a workplace safety issue",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everbridge.com/blog/from-compliance-to-care-why-911-is-now-a-workplace-safety-issue/"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.everbridge.com/blog/what-access-schedule-and-role-based-access-control-design-works-for-labs-offices-and-restricted-zones/"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "ASIS asked security leaders: If 82% have an active assailant plan, why do only 39% feel ready?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.everbridge.com/blog/asis-asked-security-leaders-if-82-have-an-active-assailant-plan-why-do-only-39-feel-ready/"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "Everbridge Security Operations team earns a perfect +100 Net Promoter Score",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.everbridge.com/blog/everbridge-security-operations-team-earns-a-perfect-100-net-promoter-score/"
   }
  ],
  "profile": {

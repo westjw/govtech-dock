@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Incode named a Resilient Trust\u2122 Leader in The Prism Project's 2026 Flagship Prism Report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://incode.com/newsroom/incode-named-a-resilient-trust-leader-in-the-prism-projects-2026-flagship-prism-report/"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -8,6 +17,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://incode.com/blog/your-vendors-vpat-is-a-pinky-promise-the-doj-rule-expects-more/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Incode Joins Anti-Scam Alliance Chapters in Mexico and Brazil",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://incode.com/press/biometric-update-incode-gasa-mexico-brazil/"
   },
   {
    "date": "2026-12-09",
@@ -28,6 +46,15 @@
    "url": "https://incode.com/blog/what-to-ask-an-age-assurance-vendor-before-you-sign/"
   },
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Incode and Vyanams Strategies Publish Age Assurance Procurement Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://incode.com/press/incode-and-vyanams-strategies-publish-age-assurance-procurement-guide/"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -38,7 +65,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Incode and Purdue Lab to Build Deepfake Detection Benchmark",
    "kind": "press",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://incode.com/newsroom/incode-g2-winter-2027-badges/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-26",
-   "headline": "5 lessons on agentic fraud from Incode's Jorge Braniff on the Inferencia podcast",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://incode.com/blog/jorge-braniff-inferencia-podcast/"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "How AI agent detection works inside Incode Know Your Agent",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://incode.com/blog/how-ai-agent-detection-works-inside-incode-know-your-agent/"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "Ricardo Amper, Founder & CEO at Incode, named Endeavor Outlier of the Year",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://incode.com/newsroom/ricardo-amper-endeavor-mexico-outlier-of-the-year/"
   }
  ],
  "profile": {

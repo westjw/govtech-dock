@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "card-date",
+   "first_seen": "2026-12-14",
+   "headline": "A Record Year for Crypto Hacks, With Nearly USD 9 Billion Stolen",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trmlabs.com/resources/blog/a-record-year-for-crypto-hacks-with-nearly-usd-9-billion-stolen"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-14",
+   "headline": "TRM Labs Gives Institutions Risk-Based Visibility Into Native USDC on the Canton Network",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trmlabs.com/resources/blog/trm-labs-supports-native-usdc-on-the-canton-network"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-14",
+   "headline": "TRM Labs Introduces Ardence for Cyber Defense",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://www.trmlabs.com/resources/blog/trm-labs-introduces-ardence-for-cyber-defense-to-support-federal-agencies-preparing-for-january-10-national-security-presidential-memorandum-deadline"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "time",
    "first_seen": "2026-12-11",
@@ -80,33 +107,6 @@
    "kind": "leadership",
    "kind_rule": "as Head of",
    "url": "https://www.trmlabs.com/resources/blog/trm-labs-appoints-maria-tsani-former-aws-policy-leader-as-head-of-policy-emea"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "card-date",
-   "first_seen": "2026-11-23",
-   "headline": "OFAC Designates Exchange Houses and Companies in Iran-Linked Rahbar Network",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trmlabs.com/resources/blog/ofac-designates-companies-in-the-iran-linked-rahbar-network"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "time",
-   "first_seen": "2026-11-18",
-   "headline": "TRM Labs Selected to Support New Federal Threat Disruption Center Targeting Scams, Cybercrime, and Sextortion Schemes",
-   "kind": "contract",
-   "kind_rule": "Selected to",
-   "url": "https://www.trmlabs.com/resources/blog/trm-labs-threat-disruption-center"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "time",
-   "first_seen": "2026-10-13",
-   "headline": "Reports and White Papers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trmlabs.com/resources/reports-and-whitepapers"
   }
  ],
  "profile": {

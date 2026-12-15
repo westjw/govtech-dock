@@ -1,15 +1,6 @@
 {
  "news": [
   {
-   "date": "2026-11-29",
-   "date_source": "index-text",
-   "first_seen": "2026-11-29",
-   "headline": "IAFE Annual Convention 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://accesso.com/news/iafe-annual-convention-2026/"
-  },
-  {
    "date": "2026-11-17",
    "date_source": "index-text",
    "first_seen": "2026-11-17",
@@ -17,51 +8,6 @@
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://accesso.com/news/premier-parks-selects-accesso-to-unify-technology-across-its-portfolio/"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "index-text",
-   "first_seen": "2026-10-27",
-   "headline": "Weekly Webinar: accesso Intelligence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://accesso.com/news/weekly-webinar-accesso-intelligence-4/"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "index-text",
-   "first_seen": "2026-10-27",
-   "headline": "Weekly Webinar: accesso Intelligence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://accesso.com/news/weekly-webinar-accesso-intelligence-3/"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "index-text",
-   "first_seen": "2026-10-27",
-   "headline": "Group Management Made Easier: What\u2019s New in 1RISK",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://accesso.com/news/group-management-made-easier-whats-new-in-1risk/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-10-27",
-   "headline": "The Upsell No One Hates: Growing Revenue Across the Guest Journey",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://accesso.com/news/the-upsell-no-one-hates-growing-revenue-across-the-guest-journey/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "index-text",
-   "first_seen": "2026-10-27",
-   "headline": "Weekly Webinar: accesso Intelligence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://accesso.com/news/weekly-webinar-accesso-intelligence-2/"
   },
   {
    "date": "2026-10-27",
@@ -73,6 +19,42 @@
    "url": "https://accesso.com/news/accesso-intelligence-introduces-100-decision-skills-for-visitor-attractions/"
   },
   {
+   "date": "2026-10-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-27",
+   "headline": "Weekly Webinar: accesso Intelligence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://accesso.com/news/weekly-webinar-accesso-intelligence-4/"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-27",
+   "headline": "Weekly Webinar: accesso Intelligence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://accesso.com/news/weekly-webinar-accesso-intelligence-3/"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-27",
+   "headline": "Group Management Made Easier: What\u2019s New in 1RISK",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://accesso.com/news/group-management-made-easier-whats-new-in-1risk/"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-27",
+   "headline": "The Upsell No One Hates: Growing Revenue Across the Guest Journey",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://accesso.com/news/the-upsell-no-one-hates-growing-revenue-across-the-guest-journey/"
+  },
+  {
    "date": "2026-10-22",
    "date_source": "index-text",
    "first_seen": "2026-10-20",
@@ -80,6 +62,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://accesso.com/news/accesso-intelligence-agentic-forecasting/"
+  },
+  {
+   "date": "2026-10-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-27",
+   "headline": "Weekly Webinar: accesso Intelligence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://accesso.com/news/weekly-webinar-accesso-intelligence-2/"
   },
   {
    "date": "2026-10-15",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://accesso.com/news/visitor-attractions-conference-2026/"
+  },
+  {
+   "date": "2026-10-07",
+   "date_source": "index-text",
+   "first_seen": "2026-09-05",
+   "headline": "WWA Annual Symposium 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://accesso.com/news/wwa-annual-symposium-2026/"
   }
  ],
  "profile": {

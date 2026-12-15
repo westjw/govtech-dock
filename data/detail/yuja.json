@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "Grambling State University Selects YuJa Panorama to Uphold LMS Accessibility Standards December 14, 2026 | < 1 min read",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://www.yuja.com/blog/news/grambling-state-university-yuja-panorama/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "og:published",
+   "first_seen": "2026-12-15",
+   "headline": "YuJa Verity v26.9.0 Release \u2013 Build Assessments Faster, Find Any Proctored Session, and More\u2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.yuja.com/blog/yuja-verity-v26-9-0-release-build-assessments-faster-find-any-proctored-session-and-more/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "og:published",
+   "first_seen": "2026-12-15",
+   "headline": "YuJa Panorama v26.9.0 Release \u2013 LaTeX Remediation and Reporting, Google Drive and OneDrive Scanning, and More\u2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.yuja.com/blog/yuja-panorama-v26-9-0-release-latex-remediation-and-reporting-google-drive-and-onedrive-scanning-and-more/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "og:published",
+   "first_seen": "2026-12-15",
+   "headline": "YuJa Structural Remediation v26.9.0 Release \u2013 A new PDF Table Editor, and Heading Tagging in Word and PowerPoint files",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.yuja.com/blog/yuja-structural-remediation-v26-9-0-release-a-new-pdf-table-editor-and-heading-tagging-in-word-and-powerpoint-files/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "og:published",
+   "first_seen": "2026-12-15",
+   "headline": "YuJa Panorama AutoPilot v26.9.0 Release \u2013 Custom Templates, an Image Library, and Expanded Support",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.yuja.com/blog/yuja-panorama-autopilot-v26-9-0-release-custom-templates-an-image-library-and-expanded-support/"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "index-text",
    "first_seen": "2026-12-12",
@@ -62,51 +107,6 @@
    "kind": "contract",
    "kind_rule": "Adopts",
    "url": "https://www.yuja.com/blog/news/university-of-southern-mississippi-yuja-panorama/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "index-text",
-   "first_seen": "2026-11-25",
-   "headline": "Glen Oaks Community College Adopts YuJa Lumina to Support Accessible Video Delivery November 25, 2026 | < 1 min read",
-   "kind": "contract",
-   "kind_rule": "Adopts",
-   "url": "https://www.yuja.com/blog/news/glen-oaks-community-college-yuja-lumina/"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "og:published",
-   "first_seen": "2026-11-24",
-   "headline": "YuJa Lumina v26.8.0 Release \u2013 A New Interactive Live Video Player, Advanced Replay Capabilities, Streamlined Software Capture Setup, and More",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.yuja.com/blog/yuja-lumina-v26-8-0-release-a-new-interactive-live-video-player-advanced-replay-capabilities-streamlined-software-capture-setup-and-more/"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "og:published",
-   "first_seen": "2026-11-24",
-   "headline": "YuJa GenAI Video PowerPack v26.8.0 Release \u2013 Deliver improved, full-coverage chaptering to your audiences",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.yuja.com/blog/yuja-genai-powerpack-v26-8-0-release-deliver-improved-full-coverage-chaptering-to-your-audiences/"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "index-text",
-   "first_seen": "2026-11-23",
-   "headline": "Louisiana State University Adopts YuJa Panorama to Strengthen Digital Accessibility Compliance November 23, 2026 | < 1 min read",
-   "kind": "contract",
-   "kind_rule": "Adopts",
-   "url": "https://www.yuja.com/blog/news/louisiana-state-university-yuja-panorama/"
-  },
-  {
-   "date": "2026-11-20",
-   "date_source": "index-text",
-   "first_seen": "2026-11-21",
-   "headline": "Alamance Community College Adopts YuJa EqualGround to Augment Web Content Accessibility November 20, 2026 | < 1 min read",
-   "kind": "contract",
-   "kind_rule": "Adopts",
-   "url": "https://www.yuja.com/blog/news/alamance-community-college-yuja-equalground/"
   }
  ],
  "profile": {

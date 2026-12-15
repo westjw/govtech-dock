@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Can Your Health System Prove AI ROI in 2027? How to Build It Into the Strategic Plan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.achieveit.com/resources/blog/health-system-ai-roi-strategic-plan/"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.achieveit.com/resources/blog/best-practices-strategic-planning-special-districts/"
-  },
-  {
-   "date": "2026-05-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How Health Departments Track Community Outcomes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.achieveit.com/resources/blog/how-health-departments-track-community-outcomes/"
   }
  ],
  "profile": {

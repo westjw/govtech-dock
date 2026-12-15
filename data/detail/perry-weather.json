@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Did Texas\u2019s New Heat Rules Actually Sideline Practice? Here\u2019s What the Weather Data Shows",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://perryweather.com/resources/2026-uil-heat-mandate-analysis/"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "index-text",
    "first_seen": "2026-09-28",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Tornado Watch vs. Warning, As Explained by a Meteorologist",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "How Long Do Thunderstorms Last? Data from 650,000+ Storm Events",
    "kind": "press",
@@ -29,9 +38,9 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
-   "headline": "Polar Vortex Cold Weather Forecast: What the Record-Early Disruption Means for Winter 2026\u201327",
+   "headline": "Polar Vortex Cold Weather Forecast: What the Record-Early Disruption Means for January 2026\u201327",
    "kind": "press",
    "kind_rule": null,
    "url": "https://perryweather.com/resources/polar-vortex-cold-weather-forecast-2026/"
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Wind Chill Calculator, Chart & Current Forecast",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-13",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "4 Best Automatic Weather Stations, Ranked",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-11-11",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Why Was 2026 a Quiet Hurricane Season?",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://perryweather.com/resources/ymca-of-central-texas/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-11-04",
-   "headline": "Lightning Delay Rules: When to Stop, Reset the Clock, and Resume Activity",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://perryweather.com/resources/lightning-delay-rules/"
   }
  ],
  "profile": {

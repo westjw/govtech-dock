@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T16:25:59-05:00",
+ "generated": "2026-12-15T18:07:49-05:00",
  "verdicts": {
   "theirs": "the website on file names them",
   "unconfirmed": "the website on file answers but does not state their full name - usually an acronym, brand or parent; likely theirs, not confirmed",
@@ -39639,12 +39639,21 @@
    "website_was": "http://ntpcybersecurity.com"
   },
   "csg": {
-   "verdict": "listing_menu",
-   "tried": 0,
-   "why": "off an association's own site and does not read like a company",
-   "listing_host": "csgdelivers.com",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.csgdelivers.com/"
+   "url": "https://www.csgi.com/",
+   "final": "https://www.csgi.com",
+   "says": "CSG | Customer Engagement, Billing & Payment Solutions Connect, bill, and engage customers with CSG's award-winning SaaS",
+   "present": [
+    "csg"
+   ],
+   "missing": [],
+   "verdict": "unconfirmed",
+   "page_names": [
+    "CSG",
+    "2026 FinTech Breakthrough Awards"
+   ],
+   "why": "the page does not state their full name",
+   "checked_on": "2026-12-15",
+   "website_was": "https://www.csgi.com/"
   },
   "human-services-group": {
    "url": "https://www.humanservicesgroup.com/",
@@ -92274,6 +92283,29 @@
    "matched_on": "UNLV",
    "why": "the page names part of their listed name",
    "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "taese": {
+   "verdict": "not_found",
+   "tried": 11,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-15",
+   "website_was": null
+  },
+  "time-timer-llc": {
+   "url": "https://www.timetimer.com",
+   "says": "Time Timer\u00ae | Visual Timers For Time Management | Countdown Timer American Express Apple Pay Enhance productivity with T",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-15",
+   "website_was": null
+  },
+  "drexel-university": {
+   "url": "https://www.online.drexel.edu",
+   "says": "Accredited Online Bachelors Degrees & Graduate Programs Drexel University Online Explore the numerous online degree prog",
+   "tried": 7,
+   "verdict": "found",
+   "checked_on": "2026-12-15",
    "website_was": null
   }
  }

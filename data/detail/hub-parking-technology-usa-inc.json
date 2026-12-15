@@ -1,8 +1,17 @@
 {
  "news": [
   {
-   "date": "2026-12-01",
+   "date": "2026-12-14",
    "date_source": "near-h1",
+   "first_seen": "2026-12-14",
+   "headline": "5 reasons to visit HUB & FAAC Technologies at Intersec Dubai",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hubparking.com/news/5-reasons-to-visit-hub-faac-technologies-at-intersec-dubai/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "index-text",
    "first_seen": "2026-12-11",
    "headline": "25 Bays of Christmas: the HUB Advent Calendar",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hubparking.com/news/hub-parking-broadens-collaboration-with-tps-traffic-and-parking-systems-in-australia/"
-  },
-  {
-   "date": "2026-09-10",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-10",
-   "headline": "\u2190 HUB Parking Techn...",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.hubparking.com/news/hub-parking-technology-expands-customer-reach-in-the-netherlands-with-new-parkrable-partnership/"
   }
  ],
  "profile": {

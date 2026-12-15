@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "When Winter Takes the Wheel: Where the Risk Moves on Snowy Roads",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.netradyne.com/blog/winter-driving-risks"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.netradyne.com/blog/shorter-days-higher-stakes-how-fleets-can-prepare-for-fall-driving-risks"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "The Benefits of AI Dash Cams for Fleet Tracking",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.netradyne.com/blog/the-benefits-of-ai-dash-cams-for-fleet-tracking"
   }
  ],
  "profile": {

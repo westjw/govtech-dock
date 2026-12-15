@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Our 2026 Case Study Roundup: 10 Cities Doing Parking Compliance Right",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.passportinc.com/blog/our-2026-case-study-roundup-10-cities-doing-parking-compliance-right/"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "picks",
    "url": "https://www.passportinc.com/blog/providence-picks-passport-to-replace-its-legacy-enforcement-and-permitting-systems/"
-  },
-  {
-   "date": "2026-07-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Passport Data Shows Cities See Urgent Need to Modernize Both Enforcement and Payments Processing Software at the Curb",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.passportinc.com/blog/passport-data-shows-cities-see-urgent-need-to-modernize-both-enforcement-and-payments-processing-software-at-the-curb/"
   }
  ],
  "profile": {

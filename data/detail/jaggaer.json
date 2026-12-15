@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "2027 Procurement Compliance Calendar: 8 Deadlines EU, UK and US Buyers Need on File",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jaggaer.com/blog/procurement-compliance-calendar"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Germany\u2019s 2027 E-Invoicing Mandate: What Buyers and Suppliers Must Do",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jaggaer.com/blog/germanys-2027-e-invoicing-mandate"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "12 Procurement Trends for 2027, Backed by the Latest CPO Surveys",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jaggaer.com/blog/procurement-trends"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jaggaer.com/blog/supplier-onboarding-before-demand-upswing"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-04",
-   "headline": "Agentic AI in Source to Pay: What Governance Looks Like in Practice",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jaggaer.com/blog/agentic-ai-governance-in-source-to-pay"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-04",
-   "headline": "Source to Pay Procurement Software: What It Covers and How to Evaluate It",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jaggaer.com/blog/source-to-pay-procurement-software"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "Off-Contract Buying in Higher Education: How Guided Buying Helps",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jaggaer.com/blog/off-contract-buying-in-higher-education"
   }
  ],
  "profile": {

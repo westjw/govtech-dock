@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "D2L named a Leader in 40 G2 Winter 2027 Reports",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.d2l.com/newsroom/d2l-named-a-leader-in-40-g2-winter-2027-reports/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Talisis selects D2L Brightspace to transform learning across its higher education institutions",
    "kind": "contract",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "D2L named to 2027 GSV 150 as a Transformational Growth Company in Workforce Learning",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "D2L named one of Canada\u2019s Most Admired Corporate Cultures\u2122 for 2026",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.d2l.com/blog/five-assumptions-worth-challenging-in-higher-education/"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "index-text",
-   "first_seen": "2026-11-23",
-   "headline": "BCNET expands access to AI-powered learning with D2L Brightspace",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.d2l.com/newsroom/bcnet-expands-access-to-ai-powered-learning-with-d2l-brightspace/"
   }
  ],
  "profile": {

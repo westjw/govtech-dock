@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Managed workflows for quantum-classical applications",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ibm.com/quantum/blog/managed-workflows"
+  },
+  {
    "date": "2026-12-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "IBM is supporting research into using quantum computers to predict drug metabolism",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Writing quantum code with generative AI",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Celebrating the future of computing on the Genesis Mission's first anniversary",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ibm.com/quantum/blog/connecting-quantum-processors-with-l-couplers"
-  },
-  {
-   "date": "2026-10-23",
-   "date_source": "index-text",
-   "first_seen": "2026-10-24",
-   "headline": "IBM supports award-winning projects in NEDO Quantum Challenge",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ibm.com/quantum/blog/ibm-nedo-challenge-2026"
   }
  ],
  "profile": {

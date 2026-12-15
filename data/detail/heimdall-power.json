@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "card-date",
+   "first_seen": "2026-12-15",
+   "headline": "Avacon becomes Heimdall Power's 14th customer in Germany",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.heimdallpower.com/news/avacon-becomes-heimdall-powers-14th-customer-in-germany"
+  },
+  {
    "date": "2026-10-22",
    "date_source": "card-date",
    "first_seen": "2026-10-22",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.heimdallpower.com/news/from-static-to-smart-amerens-push-to-unlock-grid-capacity-in-the-midwest"
-  },
-  {
-   "date": "2026-03-27",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "Speed to Power: Watch Entergy and Heimdall Power\u2019s On-Demand Webinar",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.heimdallpower.com/news/speed-to-power-watch-entergy-and-heimdall-powers-on-demand-webinar"
   }
  ],
  "profile": {

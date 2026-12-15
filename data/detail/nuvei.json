@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Why AI Companies Need a Different Approach to Payments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nuvei.com/posts/why-ai-companies-need-a-different-approach-to-payments"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nuvei.com/posts/holiday-travel-payment-preferences"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "The top-up is not a renewal: What AI companies need to get European payments right",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.nuvei.com/posts/the-top-up-is-not-a-renewal-what-ai-companies-need-to-get-european-payments-right"
   }
  ],
  "profile": {

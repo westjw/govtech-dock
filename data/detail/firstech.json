@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2025-07-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Don't Let Disaster Stop Your Cash Flow",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://firstechpayments.com/blog/dont-let-disaster-stop-your-cash-flow"
+  },
+  {
    "date": "2025-03-26",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Fast-Track Innovation: How Reselling AR Solutions Helps Financial Institutions Compete and Win",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2025-03-25",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "How Integrated Receivables Solutions Improve Cash Flow",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2025-03-04",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Revolutionize Your AR: How Integrated Receivables Solutions Help You Scale",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2024-12-18",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Payment Processing Solutions for Utility Providers",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2024-07-17",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "What Is a Virtual Point-of-Sale Terminal (VPOS)?",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2024-05-29",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Text to Pay Mobile Payment Solutions",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2024-05-20",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Understanding Cashless Payment Solutions",
    "kind": "press",
@@ -91,22 +100,13 @@
    "url": "https://firstechpayments.com/blog/understanding-cashless-payment-solutions"
   },
   {
-   "date": "2024-03-04",
+   "date": "2024-04-10",
    "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "Healthcare Payment Solutions Explained",
+   "first_seen": "2026-12-15",
+   "headline": "What Is Remittance Processing?",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://firstechpayments.com/blog/healthcare-payment-solutions-explained"
-  },
-  {
-   "date": "2024-01-25",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "How Merchant Service Providers Serve Your Business",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://firstechpayments.com/blog/how-merchant-service-providers-serve-your-business"
+   "url": "https://firstechpayments.com/blog/what-is-remittance-processing"
   }
  ],
  "profile": {

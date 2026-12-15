@@ -10,6 +10,15 @@
    "url": "https://www.ascendanalytics.com/blog/caiso-6-1-market-outlook-december-10-2026-11am-mt"
   },
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "East Coast States Are Searching For The Way Forward on Offshore Wind",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ascendanalytics.com/blog/east-coast-states-are-searching-for-the-way-forward-on-offshore-wind"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ascendanalytics.com/blog/brent-nelson-discusses-the-forces-reshaping-power-markets"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "ERCOT Load Continues to Reach Record Highs",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ascendanalytics.com/blog/ercot-load-continues-to-reach-record-highs"
   }
  ],
  "profile": {

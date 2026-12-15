@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "How Leidos volunteers gave back in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://leidos.com/insights/how-leidos-volunteers-gave-back-2026"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "wins $672 million contract",
    "url": "https://leidos.com/insights/leidos-wins-672-million-contract-modernize-airport-checkpoint-security"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-07",
-   "headline": "Energy concierge: Trust and savings for utilities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://leidos.com/insights/energy-concierge-trust-and-savings-utilities"
   }
  ]
 }

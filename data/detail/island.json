@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "card-date",
+   "first_seen": "2026-12-15",
+   "headline": "Island Password Manager protects against future quantum threats",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.island.io/blog/island-password-manager-protects-your-vault-today-against-the-quantum-computers-of-tomorrow"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "card-date",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.island.io/blog/typoprompting-from-ai-typos-to-malware"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "card-date",
-   "first_seen": "2026-11-12",
-   "headline": "How Moving to .NET NativeAOT Broke (and Saved) Our Plugin System",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.island.io/blog/how-moving-to-net-nativeaot-broke-and-saved-our-plugin-system"
   }
  ],
  "profile": {

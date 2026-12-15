@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Japan's 2026 APPI Amendment: What the New Transfer and Surcharge Rules Mean for File Access",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myworkdrive.com/blog/japan-appi-cross-border-file-access"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "MyWorkDrive Version 7.4 Released to Preview",
+   "kind": "product",
+   "kind_rule": "Version 7",
+   "url": "https://www.myworkdrive.com/news/myworkdrive-version-7-4-released-to-preview"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myworkdrive.com/blog/netherlands-cyberbeveiligingswet-file-incidents"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-06",
-   "headline": "ONLYOFFICE vs Collabora Online vs Office for the Web",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.myworkdrive.com/blog/onlyoffice-vs-collabora-vs-office-for-the-web"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "ONLYOFFICE Integration for File Servers and Cloud Storage",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.myworkdrive.com/blog/onlyoffice-integration-file-servers-cloud-storage"
   }
  ],
  "profile": {

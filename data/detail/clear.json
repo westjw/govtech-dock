@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "CLEAR and Calm Team Up to Create Your Perfect Travel Day Soundtrack",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/clear-and-calm-team-up-to-create-your-perfect-travel-day-soundtrack"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-12",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/handling-holiday-flight-delays-and-cancellations"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-26",
-   "headline": "Thanksgiving Travel Checklist: Plan From Home to Gate",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/thanksgiving-travel-checklist"
   }
  ],
  "profile": {

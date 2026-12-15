@@ -1,10 +1,19 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-14",
+   "headline": "Demographics The Fastest-Growing Cities in the US: 2025 Census Estimates Celina, Texas, grew 24.6% in a single year, the fastest of any US city of 20,000 or more. The 20 fastest-growing cities, the bi",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.socialexplorer.com/home/post/fastest-growing-cities-in-the-us"
+  },
+  {
    "date": "2026-10-09",
    "date_source": "index-text",
    "first_seen": "2026-10-09",
-   "headline": "Census Navigating ZIP Codes and ZCTAs in Neighborhood Analysis with Social Explorer What\u2019s the difference between ZIP codes and ZIP Code Tabulation Areas (ZCTAs)? Learn how ZCTAs support neighborhood ",
+   "headline": "Census Navigating ZIP Codes and ZCTAs in Neighborhood Analysis with Social Explorer October 9, 2026",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.socialexplorer.com/home/post/navigating-zip-codes-and-zctas-in-neighborhood-analysis-with-social-explorer"
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.socialexplorer.com/home/post/business-formation-figures-show-smaller-than-expected-improvement-since-2020"
-  },
-  {
-   "date": "2026-08-13",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Demographics Analyze Artificial Intelligence Exposure and Employment with Social Explorer August 13, 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.socialexplorer.com/home/post/analyze-artificial-intelligence-exposure-and-employment-with-social-explorer"
   }
  ],
  "profile": {

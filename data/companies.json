@@ -2485,7 +2485,7 @@
     "year_founded": 2017,
     "sector": "Public Safety",
     "category": "Police",
-    "description": "911-response and tactical drones staged on police and fire station rooftops",
+    "description": "911-response and tactical drones staged on police and fire station rooftops - exhibited at FDIC International 2027",
     "ats": {
       "type": "ashby",
       "ref": "brinc"
@@ -2514,7 +2514,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "IACP 2026",
+    "source": "IACP 2026; FDIC International 2027",
     "researched": true,
     "competitors": [
       {
@@ -3565,7 +3565,7 @@
     "year_founded": 2004,
     "sector": "Public Safety",
     "category": "EMS",
-    "description": "ePCR, records, and analytics connecting EMS, fire, and hospitals - exhibited at IAFC FRI 2026, FDIC International 2026",
+    "description": "ePCR, records, and analytics connecting EMS, fire, and hospitals - exhibited at IAFC FRI 2026, FDIC International 2026, FDIC International 2027",
     "ats": {
       "type": "greenhouse",
       "ref": "eso"
@@ -3594,7 +3594,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "direct add; IAFC FRI 2026; FDIC International 2026",
+    "source": "direct add; IAFC FRI 2026; FDIC International 2026; FDIC International 2027",
     "researched": true,
     "buyer": "Fire departments, EMS agencies, hospitals and government agencies \u2014 ESO's homepage breaks its own market into exactly those four.",
     "sells_to_gov": "yes",
@@ -18612,7 +18612,7 @@
     "year_founded": 1977,
     "sector": "K-12 Schools",
     "category": "Transportation",
-    "description": "Longtime standard for school bus routing and planning software",
+    "description": "Longtime standard for school bus routing and planning software - exhibited at NAPT Summit 2026",
     "ats": {
       "type": "rippling",
       "ref": "education-logistics"
@@ -18625,7 +18625,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "direct add",
+    "source": "direct add; NAPT Summit 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -21768,7 +21768,7 @@
     "year_founded": 2019,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "iPhone-lidar sidewalk and curb-ramp inspection for ADA transition plans, ArcGIS-integrated; 120+ munis - exhibited at ITS America 2026",
+    "description": "iPhone-lidar sidewalk and curb-ramp inspection for ADA transition plans, ArcGIS-integrated; 120+ munis - exhibited at ITS America 2026, TRB 2027",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -21781,7 +21781,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "PWX 2026; TechConnect 2026; ITS America 2026",
+    "source": "PWX 2026; TechConnect 2026; ITS America 2026; TRB 2027",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -34024,7 +34024,7 @@
     "year_founded": 2008,
     "sector": "General Gov",
     "category": "Finance & ERP",
-    "description": "Aerial imagery and property data analytics for county assessors, GIS, and insurers - exhibited at IAAO 2026, URISA GIS-Pro 2026, NSGIC 2026, DISTRIBUTECH 2026",
+    "description": "Aerial imagery and property data analytics for county assessors, GIS, and insurers - exhibited at IAAO 2026, URISA GIS-Pro 2026, NSGIC 2026, DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "jibe",
       "ref": "careers.eagleview.com"
@@ -34063,7 +34063,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "direct add; IAAO 2026; URISA GIS-Pro 2026; NSGIC 2026; DISTRIBUTECH 2026",
+    "source": "direct add; IAAO 2026; URISA GIS-Pro 2026; NSGIC 2026; DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "also_known_as": [
       "Eagleview",
@@ -35785,7 +35785,7 @@
     "year_founded": 2021,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Citizen identity and digital service portals (CitizenOne) plus digital trust/signatures (Notarius) - exhibited at NLC City Summit 2026",
+    "description": "Citizen identity and digital service portals (CitizenOne) plus digital trust/signatures (Notarius) - exhibited at NLC City Summit 2026, Smart Cities Connect 2026",
     "ats": {
       "type": "bamboohr",
       "ref": "portagecybertech"
@@ -35798,7 +35798,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "NACo 2026; NLC City Summit 2026",
+    "source": "NACo 2026; NLC City Summit 2026; Smart Cities Connect 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -38749,7 +38749,7 @@
     "year_founded": 2023,
     "sector": "Public Safety",
     "category": "Fire",
-    "description": "Marketplace for used fire trucks and public safety equipment: appraisals, payments, financing ($13.5M raised, YC) - exhibited at FDIC International 2026, FDIC International 2027",
+    "description": "Marketplace for used fire trucks and public safety equipment: appraisals, payments, financing ($13.5M raised, YC) - exhibited at FDIC International 2026, FDIC International 2027, IAFC FRI 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.ycombinator.com/companies/garage/jobs"
@@ -38762,7 +38762,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "NACo 2026; PWX 2026; FDIC International 2026; FDIC International 2027",
+    "source": "NACo 2026; PWX 2026; FDIC International 2026; FDIC International 2027; IAFC FRI 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -43347,7 +43347,7 @@
     "year_founded": 2021,
     "sector": "Public Works",
     "category": "Water",
-    "description": "Underground utility, geotech, and environmental records aggregated into one map for capital projects",
+    "description": "Underground utility, geotech, and environmental records aggregated into one map for capital projects - exhibited at TRB 2027",
     "ats": {
       "type": "ashby",
       "ref": "civilgrid"
@@ -43360,7 +43360,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "PWX 2026",
+    "source": "PWX 2026; TRB 2027",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -73142,7 +73142,7 @@
     "year_founded": 2008,
     "sector": "Transit & Parking",
     "category": "Fleet & Operations",
-    "description": "3D AI people-flow sensors for passenger counting, queue, and dwell in transit hubs and airports",
+    "description": "3D AI people-flow sensors for passenger counting, queue, and dwell in transit hubs and airports - exhibited at APTA 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.xovis.com/careers"
@@ -73155,7 +73155,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "direct add",
+    "source": "direct add; APTA 2026",
     "researched": true,
     "buyer": "primarily airports and transportation (trains/public transit), with retail, smart buildings, museums/libraries and live events also named as buyers on the company page \u2014 own-site language: 'In the airport, retail, transportation and smart building sector Xovis is one of the market leaders'",
     "sells_to_gov": "yes",
@@ -77374,7 +77374,7 @@
     "year_founded": 1947,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Global engineering and program management for public infrastructure (47K staff, $12B rev); owns StreetLight transportation analytics - exhibited at AWWA ACE 2026, WEFTEC 2026, SWANA WASTECON 2025, AAAE 2027, APTA 2026",
+    "description": "Global engineering and program management for public infrastructure (47K staff, $12B rev); owns StreetLight transportation analytics - exhibited at AWWA ACE 2026, WEFTEC 2026, SWANA WASTECON 2025, AAAE 2027, APTA 2026, TRB 2027",
     "ats": {
       "type": "html",
       "ref": "https://careers.jacobs.com"
@@ -77387,7 +77387,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "APTA 2026; AAAE 2026; AWWA ACE 2026; WEFTEC 2026; SWANA WASTECON 2025; AAAE 2027",
+    "source": "APTA 2026; AAAE 2026; AWWA ACE 2026; WEFTEC 2026; SWANA WASTECON 2025; AAAE 2027; TRB 2027",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -79095,7 +79095,7 @@
     "year_founded": 2006,
     "sector": "General Gov",
     "category": "Suppliers & Services",
-    "description": "Cloud computing platform - exhibited at ICMA 2025, NACM 2026, AIRA 2026, EDUCAUSE 2026, NASWA 2025, ITS America 2026, NCSL Legislative Summit 2026, DISTRIBUTECH 2026, DISTRIBUTECH 2027",
+    "description": "Cloud computing platform - exhibited at ICMA 2025, NACM 2026, AIRA 2026, EDUCAUSE 2026, NASWA 2025, ITS America 2026, NCSL Legislative Summit 2026, DISTRIBUTECH 2026, DISTRIBUTECH 2027, Healthcare IT Connect 2026",
     "ats": {
       "type": "amazonjobs",
       "ref": "aws"
@@ -79859,7 +79859,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; NACM 2026; AIRA 2026; EDUCAUSE 2026; NASWA 2025; ITS America 2026; NCSL Legislative Summit 2026; DISTRIBUTECH 2026; DISTRIBUTECH 2027",
+    "source": "ICMA 2025; NACM 2026; AIRA 2026; EDUCAUSE 2026; NASWA 2025; ITS America 2026; NCSL Legislative Summit 2026; DISTRIBUTECH 2026; DISTRIBUTECH 2027; Healthcare IT Connect 2026",
     "researched": false,
     "notes": [
       {
@@ -81784,7 +81784,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Suppliers & Services",
-    "description": "AI permit pre-check and plan review - exhibited at ICMA 2025",
+    "description": "AI permit pre-check and plan review - exhibited at ICMA 2025, ICC 2026, ICMA 2026, APA Texas Chapter 2026",
     "ats": {
       "type": "html",
       "ref": "https://blitzpermits.ai/careers"
@@ -81797,7 +81797,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025",
+    "source": "ICMA 2025; ICC 2026; ICMA 2026; APA Texas Chapter 2026",
     "researched": false,
     "also": [
       {
@@ -122189,7 +122189,7 @@
     "year_founded": 1985,
     "sector": "Utilities & Energy",
     "category": "Street Lighting & Poles",
-    "description": "Mesh networking platform for streetlight control and smart cities - exhibited at DISTRIBUTECH 2026",
+    "description": "Mesh networking platform for streetlight control and smart cities - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "html",
       "ref": "https://trilliant.com/careers/"
@@ -122210,7 +122210,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; DISTRIBUTECH 2026",
+    "source": "competitor sweep; DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "competitors": [
       {
         "id": "landis-gyr",
@@ -126265,7 +126265,7 @@
     "year_founded": 1972,
     "sector": "General Gov",
     "category": "HR & Workforce",
-    "description": "457/401(a) retirement plan administration for public sector employers - exhibited at Maryland Municipal League 2026",
+    "description": "457/401(a) retirement plan administration for public sector employers - exhibited at Maryland Municipal League 2026, GFOA 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.missionsq.org/careers"
@@ -126279,7 +126279,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; Maryland Municipal League 2026",
+    "source": "competitor sweep; Maryland Municipal League 2026; GFOA 2026",
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
     "competitors_none_found": true,
@@ -126366,7 +126366,7 @@
     "year_founded": 1960,
     "sector": "General Gov",
     "category": "HR & Workforce",
-    "description": "Employee benefits, enrollment and HR services for public sector employers - exhibited at ASBO School Business 2026",
+    "description": "Employee benefits, enrollment and HR services for public sector employers - exhibited at ASBO School Business 2026, NSBA 2026, Maryland Municipal League 2026",
     "ats": {
       "type": "workday",
       "ref": [
@@ -126545,7 +126545,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; ASBO School Business 2026",
+    "source": "competitor sweep; ASBO School Business 2026; NSBA 2026; Maryland Municipal League 2026",
     "competitors": [
       {
         "id": "bentek",
@@ -134732,7 +134732,7 @@
     "year_founded": 2018,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "Connected-vehicle road safety and network analytics for road authorities - exhibited at ITS America 2026",
+    "description": "Connected-vehicle road safety and network analytics for road authorities - exhibited at ITS America 2026, TRB 2027",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -134746,7 +134746,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; ITS America 2026",
+    "source": "competitor sweep; ITS America 2026; TRB 2027",
     "profile": {
       "paragraphs": [
         "Compass IoT sells connected vehicle data for road networks, taken from the cars themselves rather than roadside equipment or phones. The company says more than 3,000 users globally use its connected vehicle data to understand traffic across their road networks. Its Road Intelligence platform presents that network-wide vehicle data in a browser.",
@@ -146588,7 +146588,7 @@
     "year_founded": 1984,
     "sector": "Public Safety",
     "category": "EMS",
-    "description": "Ambulance revenue cycle software and billing for EMS agencies - exhibited at IAFC FRI 2026, FDIC International 2026",
+    "description": "Ambulance revenue cycle software and billing for EMS agencies - exhibited at IAFC FRI 2026, FDIC International 2026, FDIC International 2027",
     "ats": {
       "type": "html",
       "ref": "https://digitechcomputer.com/who-we-are/careers/"
@@ -146602,7 +146602,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; IAFC FRI 2026; FDIC International 2026",
+    "source": "competitor sweep; IAFC FRI 2026; FDIC International 2026; FDIC International 2027",
     "competitors": [
       {
         "id": "zoll-medical",
@@ -146960,7 +146960,7 @@
     "year_founded": 1974,
     "sector": "Public Safety",
     "category": "EMS",
-    "description": "Fire/EMS station alerting and dispatch integration for municipalities - exhibited at IAFC FRI 2026, APCO 2026, FDIC International 2026",
+    "description": "Fire/EMS station alerting and dispatch integration for municipalities - exhibited at IAFC FRI 2026, APCO 2026, FDIC International 2026, FDIC International 2027",
     "ats": {
       "type": "lever",
       "ref": "purvis"
@@ -146974,7 +146974,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; IAFC FRI 2026; APCO 2026; FDIC International 2026",
+    "source": "competitor sweep; IAFC FRI 2026; APCO 2026; FDIC International 2026; FDIC International 2027",
     "buyer": "City and county fire, EMS and 911 dispatch agencies (FDNY, Boston Fire, Washington DC, Jacksonville, Naperville IL, Charleston County SC, Williamson County TX) alongside a long-running federal defense business with the U.S. Navy, NIH and Fort Detrick \u2014 and, on the defense side, private prime contractors and small businesses.",
     "sells_to_gov": "yes",
     "buyer_source": "https://www.purvis.com/clients/",
@@ -149940,7 +149940,7 @@
     "year_founded": 2020,
     "sector": "Health & Human Services",
     "category": "Benefits & Medicaid Systems",
-    "description": "Medicaid MMIS, pharmacy and program integrity systems for states - exhibited at AIRA 2026, Healthcare IT Connect 2026",
+    "description": "Medicaid MMIS, pharmacy and program integrity systems for states - exhibited at AIRA 2026, Healthcare IT Connect 2026, NHCAA 2025, NAMPI 2026",
     "ats": {
       "type": "successfactors",
       "ref": "https://jobs.gainwelltechnologies.com"
@@ -149954,7 +149954,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; AIRA 2026; Healthcare IT Connect 2026",
+    "source": "competitor sweep; AIRA 2026; Healthcare IT Connect 2026; NHCAA 2025; NAMPI 2026",
     "profile": {
       "paragraphs": [
         "Gainwell sells the systems that run state Medicaid programs, tying together claims and encounter management, provider contracts, capitation and member benefits. Pharmacy is a separate line aimed at medication management and the total cost of care. Another line helps payers avoid and recover improper payments while detecting fraud.",
@@ -155433,7 +155433,7 @@
     "year_founded": 2010,
     "sector": "General Gov",
     "category": "Procurement & Payments",
-    "description": "Grantmaking and grants management platform for public funders",
+    "description": "Grantmaking and grants management platform for public funders - exhibited at GFOA 2026",
     "ats": {
       "type": "greenhouse",
       "ref": "fluxx"
@@ -155447,7 +155447,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep",
+    "source": "competitor sweep; GFOA 2026",
     "profile": {
       "paragraphs": [
         "Fluxx sells grants management software for both sides of a grant, the funders who give money and the organizations that receive it. The grantmaking product is described as a cloud-based platform used by foundations and government agencies to manage the full grant lifecycle. The companion product is aimed at teams managing growing portfolios of active grants.",
@@ -168387,7 +168387,7 @@
     "year_founded": 1898,
     "sector": "Public Safety",
     "category": "Fire",
-    "description": "Fire helmets and thermal imaging cameras for fire departments - exhibited at FDIC International 2026, FDIC International 2027",
+    "description": "Fire helmets and thermal imaging cameras for fire departments - exhibited at FDIC International 2026, FDIC International 2027, IAFC FRI 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.bullard.com/careers/"
@@ -168401,7 +168401,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; FDIC International 2026; FDIC International 2027",
+    "source": "competitor sweep; FDIC International 2026; FDIC International 2027; IAFC FRI 2026",
     "profile": {
       "paragraphs": [
         "Bullard makes protective equipment worn on the job: hard hats, face shields, respirators, fire helmets and thermal imaging cameras. Fire departments are among the buyers, taking helmets for protection and thermal imagers as a second set of eyes in smoke.",
@@ -171104,7 +171104,7 @@
     "year_founded": 1991,
     "sector": "K-12 Schools",
     "category": "Transportation",
-    "description": "Contracted school bus transportation services for K-12 districts - exhibited at NAPT Summit 2026, CEC Convention 2027",
+    "description": "Contracted school bus transportation services for K-12 districts - exhibited at NAPT Summit 2026, CEC Convention 2027, NSBA 2026",
     "ats": {
       "type": "html",
       "ref": "https://firststudentinc.com/careers"
@@ -171118,7 +171118,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; NAPT Summit 2026; CEC Convention 2027",
+    "source": "competitor sweep; NAPT Summit 2026; CEC Convention 2027; NSBA 2026",
     "profile": {
       "paragraphs": [
         "First Student moves students to and from school, with a stated mission of the safest, most reliable and most efficient ride. School districts are its partners, in communities big and small.",
@@ -251875,7 +251875,7 @@
     "year_founded": null,
     "sector": "Health & Human Services",
     "category": "Benefits & Medicaid Systems",
-    "description": "AI-driven fraud, waste and abuse detection and payment integrity (Alivia 360) for state Medicaid agencies and commercial health plans - exhibited at MESC 2026, NHCAA 2025",
+    "description": "AI-driven fraud, waste and abuse detection and payment integrity (Alivia 360) for state Medicaid agencies and commercial health plans - exhibited at MESC 2026, NHCAA 2025, NAMPI 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.aliviaanalytics.com/about/culture-careers/"
@@ -251888,7 +251888,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "research pass: HHS conference exhibitor research 2026-08-25; MESC 2026; NHCAA 2025",
+    "source": "research pass: HHS conference exhibitor research 2026-08-25; MESC 2026; NHCAA 2025; NAMPI 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -256150,7 +256150,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Libraries",
-    "description": "Data Axle's Reference Solutions is a business and consumer reference database sold to public and academic libraries for patron research, job search and staff training - exhibited at PLA 2026, IEDC 2026",
+    "description": "Data Axle's Reference Solutions is a business and consumer reference database sold to public and academic libraries for patron research, job search and staff training - exhibited at PLA 2026, IEDC 2026, NSGIC 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -256163,7 +256163,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: PLA 2026; IEDC 2026",
+    "source": "conference sweep: PLA 2026; IEDC 2026; NSGIC 2026",
     "researched": true,
     "competitors": [
       {
@@ -259061,7 +259061,7 @@
     "year_founded": null,
     "sector": "Health & Human Services",
     "category": "Benefits & Medicaid Systems",
-    "description": "Equifax sells employment and income verification data through The Work Number to government agencies that decide eligibility for SNAP, Medicaid, TANF and public housing - exhibited at Healthcare IT Connect 2026, MESC 2026, APHSA 2026, Michigan Sheriffs Association 2026",
+    "description": "Equifax sells employment and income verification data through The Work Number to government agencies that decide eligibility for SNAP, Medicaid, TANF and public housing - exhibited at Healthcare IT Connect 2026, MESC 2026, APHSA 2026, Michigan Sheriffs Association 2026, North Carolina Sheriffs' Association 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -259074,7 +259074,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: Healthcare IT Connect 2026; MESC 2026; APHSA 2026; Michigan Sheriffs Association 2026",
+    "source": "conference sweep: Healthcare IT Connect 2026; MESC 2026; APHSA 2026; Michigan Sheriffs Association 2026; North Carolina Sheriffs' Association 2026",
     "researched": true,
     "also_known_as": [
       "Equifax/Carahsoft",
@@ -261403,7 +261403,7 @@
     "year_founded": null,
     "sector": "Health & Human Services",
     "category": "Public Health",
-    "description": "Innovaccer sells a healthcare data and AI platform to health systems and payers, and to state agencies for Medicaid, public health and health information exchange - exhibited at Healthcare IT Connect 2026",
+    "description": "Innovaccer sells a healthcare data and AI platform to health systems and payers, and to state agencies for Medicaid, public health and health information exchange - exhibited at Healthcare IT Connect 2026, MESC 2026",
     "ats": {
       "type": "workable",
       "ref": "innovaccer-analytics"
@@ -261422,7 +261422,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: Healthcare IT Connect 2026",
+    "source": "conference sweep: Healthcare IT Connect 2026; MESC 2026",
     "researched": true,
     "competitors": [
       {
@@ -263367,7 +263367,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Finance & ERP",
-    "description": "Financial planning, budgeting, forecasting and reporting software for state and local government finance departments - exhibited at GFOA 2026",
+    "description": "Financial planning, budgeting, forecasting and reporting software for state and local government finance departments - exhibited at GFOA 2026, NACUBO 2026",
     "ats": {
       "type": "greenhouse",
       "ref": "onestream"
@@ -263431,7 +263431,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: GFOA 2026",
+    "source": "conference sweep: GFOA 2026; NACUBO 2026",
     "researched": true,
     "competitors": [
       {
@@ -273305,7 +273305,7 @@
     "year_founded": null,
     "sector": "Public Safety",
     "category": "Fire",
-    "description": "Prism-IPX Systems makes paging, encrypted messaging, siren control and fire station alerting systems for public safety agencies, utilities and hospitals - exhibited at IAFC FRI 2026, APCO 2026, FDIC International 2026",
+    "description": "Prism-IPX Systems makes paging, encrypted messaging, siren control and fire station alerting systems for public safety agencies, utilities and hospitals - exhibited at IAFC FRI 2026, APCO 2026, FDIC International 2026, FDIC International 2027",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -273318,7 +273318,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: IAFC FRI 2026; APCO 2026; FDIC International 2026",
+    "source": "conference sweep: IAFC FRI 2026; APCO 2026; FDIC International 2026; FDIC International 2027",
     "researched": true,
     "also_known_as": [
       "Prism-IPX"
@@ -275891,7 +275891,7 @@
     "year_founded": null,
     "sector": "Public Safety",
     "category": "Fire",
-    "description": "Sells a mutual aid resource management platform for coordinating fire, EMS and dispatch resources across jurisdictions to fire departments and 911 dispatch agencies - exhibited at Illinois Chapter of APCO 2026",
+    "description": "Sells a mutual aid resource management platform for coordinating fire, EMS and dispatch resources across jurisdictions to fire departments and 911 dispatch agencies - exhibited at Illinois Chapter of APCO 2026, FDIC International 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -275904,7 +275904,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: Illinois Chapter of APCO 2026",
+    "source": "conference sweep: Illinois Chapter of APCO 2026; FDIC International 2026",
     "researched": true,
     "competitors": [
       {
@@ -286045,7 +286045,7 @@
     "year_founded": null,
     "sector": "Utilities & Energy",
     "category": "Grid & Energy",
-    "description": "Crew callout, scheduling, storm restoration and field work software for electric and gas utilities, including municipal utilities - exhibited at DISTRIBUTECH 2026",
+    "description": "Crew callout, scheduling, storm restoration and field work software for electric and gas utilities, including municipal utilities - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "workable",
       "ref": "arcos"
@@ -286058,7 +286058,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -286436,7 +286436,7 @@
     "year_founded": null,
     "sector": "Utilities & Energy",
     "category": "Grid & Energy",
-    "description": "zenon SCADA and automation software for substations, energy systems, water utilities and municipalities - exhibited at DISTRIBUTECH 2026",
+    "description": "zenon SCADA and automation software for substations, energy systems, water utilities and municipalities - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "html",
       "ref": "https://www.copadata.com/en/career/"
@@ -286449,7 +286449,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "competitors": [
       {
@@ -286564,7 +286564,7 @@
     "year_founded": null,
     "sector": "Utilities & Energy",
     "category": "Grid & Energy",
-    "description": "OT cybersecurity platform, threat intelligence and response for electric, water and gas utilities, co-ops and public agencies - exhibited at DISTRIBUTECH 2026",
+    "description": "OT cybersecurity platform, threat intelligence and response for electric, water and gas utilities, co-ops and public agencies - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "greenhouse",
       "ref": "dragos"
@@ -286618,7 +286618,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "competitors": [
       {
@@ -287006,7 +287006,7 @@
     "year_founded": null,
     "sector": "Utilities & Energy",
     "category": "Grid & Energy",
-    "description": "Grid Vision AI software for virtual inspection and asset intelligence on power lines, sold to municipal and other electric utilities - exhibited at DISTRIBUTECH 2026",
+    "description": "Grid Vision AI software for virtual inspection and asset intelligence on power lines, sold to municipal and other electric utilities - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "html",
       "ref": "https://www.esmartsystems.com/about/careers/"
@@ -287019,7 +287019,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "competitors": [
       {
@@ -287220,7 +287220,7 @@
     "year_founded": null,
     "sector": "Utilities & Energy",
     "category": "Grid & Energy",
-    "description": "Cloud geospatial software for wildfire risk and mitigation planning at electric utilities, including rural electric cooperatives - exhibited at DISTRIBUTECH 2026",
+    "description": "Cloud geospatial software for wildfire risk and mitigation planning at electric utilities, including rural electric cooperatives - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "html",
       "ref": "https://www.firescape.ai/careers"
@@ -287240,7 +287240,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "competitors": [
       {
@@ -287330,7 +287330,7 @@
     "year_founded": null,
     "sector": "Utilities & Energy",
     "category": "Grid & Energy",
-    "description": "Interconnection screening, hosting capacity and DER forecasting software for utilities, developers and city and state energy planners - exhibited at DISTRIBUTECH 2026",
+    "description": "Interconnection screening, hosting capacity and DER forecasting software for utilities, developers and city and state energy planners - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "html",
       "ref": "https://home.gridtwin.com/careers"
@@ -287343,7 +287343,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -287407,7 +287407,7 @@
     "year_founded": null,
     "sector": "Public Safety",
     "category": "Emergency Mgmt",
-    "description": "Video encoders, mobile video transmitters and command-center video wall software for public safety agencies, utilities, defense and broadcasters - exhibited at DISTRIBUTECH 2026",
+    "description": "Video encoders, mobile video transmitters and command-center video wall software for public safety agencies, utilities, defense and broadcasters - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "html",
       "ref": "https://www.haivision.com/about/careers/"
@@ -287427,7 +287427,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -287844,7 +287844,7 @@
     "year_founded": null,
     "sector": "Utilities & Energy",
     "category": "Grid & Energy",
-    "description": "Grid analytics platform for DER adoption, load forecasting and distribution planning, used by utilities, state regulators and developers - exhibited at DISTRIBUTECH 2026",
+    "description": "Grid analytics platform for DER adoption, load forecasting and distribution planning, used by utilities, state regulators and developers - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -287857,7 +287857,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -287936,7 +287936,7 @@
     "year_founded": null,
     "sector": "Utilities & Energy",
     "category": "Grid & Energy",
-    "description": "DERMS and asset health software for power utilities, and the mCity monitoring platform for municipalities; also builds defense C4I systems - exhibited at DISTRIBUTECH 2026",
+    "description": "DERMS and asset health software for power utilities, and the mCity monitoring platform for municipalities; also builds defense C4I systems - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "html",
       "ref": "https://mprest.com/mprest_careers/"
@@ -287949,7 +287949,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -288017,7 +288017,7 @@
     "year_founded": null,
     "sector": "Utilities & Energy",
     "category": "Street Lighting & Poles",
-    "description": "Fleet-mounted AI cameras and software that inventory and inspect distribution poles, streetlights and vegetation for electric utilities - exhibited at DISTRIBUTECH 2026",
+    "description": "Fleet-mounted AI cameras and software that inventory and inspect distribution poles, streetlights and vegetation for electric utilities - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "rippling",
       "ref": "noteworthy-ai-inc"
@@ -288030,7 +288030,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "competitors": [
       {
@@ -288247,7 +288247,7 @@
     "year_founded": null,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Cloud 3D data and digital twin platform for transport authorities, utilities, surveyors and engineering firms - exhibited at DISTRIBUTECH 2026",
+    "description": "Cloud 3D data and digital twin platform for transport authorities, utilities, surveyors and engineering firms - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "html",
       "ref": "https://www.pointerra.com/careers/"
@@ -288260,7 +288260,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -288334,7 +288334,7 @@
     "year_founded": null,
     "sector": "Utilities & Energy",
     "category": "Grid & Energy",
-    "description": "Control room visualization and video wall software for electric utilities, electric co-ops and pipeline operators - exhibited at DISTRIBUTECH 2026",
+    "description": "Control room visualization and video wall software for electric utilities, electric co-ops and pipeline operators - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -288347,7 +288347,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -288703,7 +288703,7 @@
     "year_founded": null,
     "sector": "Public Safety",
     "category": "Fire",
-    "description": "FirePrograms fire RMS with NERIS reporting, inspections, staffing, training, hydrant and equipment records for career and volunteer fire departments - exhibited at FDIC International 2026",
+    "description": "FirePrograms fire RMS with NERIS reporting, inspections, staffing, training, hydrant and equipment records for career and volunteer fire departments - exhibited at FDIC International 2026, FDIC International 2027",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -288716,7 +288716,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: FDIC International 2026",
+    "source": "conference sweep: FDIC International 2026; FDIC International 2027",
     "researched": true,
     "competitors": [
       {
@@ -289124,7 +289124,7 @@
     "year_founded": null,
     "sector": "Public Safety",
     "category": "Fire",
-    "description": "Push-to-talk, CAD alert and fire tone platform linking phones and two-way radios for public safety agencies and school districts - exhibited at FDIC International 2026",
+    "description": "Push-to-talk, CAD alert and fire tone platform linking phones and two-way radios for public safety agencies and school districts - exhibited at FDIC International 2026, FDIC International 2027",
     "ats": {
       "type": "html",
       "ref": "https://tangotango.net/careers"
@@ -289144,7 +289144,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: FDIC International 2026",
+    "source": "conference sweep: FDIC International 2026; FDIC International 2027",
     "researched": true,
     "competitors": [
       {
@@ -289684,7 +289684,7 @@
     "year_founded": null,
     "sector": "Utilities & Energy",
     "category": "Billing & Customer Systems",
-    "description": "Meter data management, AMI analytics and settlement software for small and mid-sized electric utilities and municipalities - exhibited at DISTRIBUTECH 2026",
+    "description": "Meter data management, AMI analytics and settlement software for small and mid-sized electric utilities and municipalities - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "html",
       "ref": "https://www.utilismartcorp.com/careers/"
@@ -289697,7 +289697,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -289894,7 +289894,7 @@
     "year_founded": null,
     "sector": "Utilities & Energy",
     "category": "Grid & Energy",
-    "description": "PowerAI visual inspection software that analyzes drone imagery of transmission, distribution, substation and solar assets for utilities - exhibited at DISTRIBUTECH 2026",
+    "description": "PowerAI visual inspection software that analyzes drone imagery of transmission, distribution, substation and solar assets for utilities - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "greenhouse",
       "ref": "buzzsolutions"
@@ -289913,7 +289913,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -289983,7 +289983,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Finance & ERP",
-    "description": "IT services firm selling CGI Advantage ERP to state and local governments and OpenGrid360 software to utilities - exhibited at DISTRIBUTECH 2026, NAHRO 2026",
+    "description": "IT services firm selling CGI Advantage ERP to state and local governments and OpenGrid360 software to utilities - exhibited at DISTRIBUTECH 2026, NAHRO 2026, DISTRIBUTECH 2027, GFOA 2026, NCSEA 2026, NCSEA Policy Forum 2027",
     "ats": {
       "type": "html",
       "ref": "https://www.cgi.com/us/en-us/careers"
@@ -289996,7 +289996,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026; NAHRO 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; NAHRO 2026; DISTRIBUTECH 2027; GFOA 2026; NCSEA 2026; NCSEA Policy Forum 2027",
     "researched": true,
     "also_known_as": [
       "CGI Technologies and Solutions Inc.",
@@ -290105,7 +290105,7 @@
     "year_founded": null,
     "sector": "Utilities & Energy",
     "category": "Grid & Energy",
-    "description": "PowerClerk interconnection and program software, WattPlan and SolarAnywhere data for electric utilities and energy agencies - exhibited at DISTRIBUTECH 2026",
+    "description": "PowerClerk interconnection and program software, WattPlan and SolarAnywhere data for electric utilities and energy agencies - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "html",
       "ref": "https://www.cleanpower.com/about/careers/"
@@ -290118,7 +290118,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -290193,7 +290193,7 @@
     "year_founded": null,
     "sector": "Utilities & Energy",
     "category": "Grid & Energy",
-    "description": "Powerline sensors and Meta-Alert analytics for fault location, power quality and line rating at cooperative, municipal and investor-owned utilities - exhibited at DISTRIBUTECH 2026",
+    "description": "Powerline sensors and Meta-Alert analytics for fault location, power quality and line rating at cooperative, municipal and investor-owned utilities - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "html",
       "ref": "https://egm.net/careers/"
@@ -290213,7 +290213,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "competitors": [
       {
@@ -290303,7 +290303,7 @@
     "year_founded": null,
     "sector": "Utilities & Energy",
     "category": "Grid & Energy",
-    "description": "Field service management software for utilities, utility contractors and municipalities: work orders, scheduling, dispatch and inventory - exhibited at DISTRIBUTECH 2026",
+    "description": "Field service management software for utilities, utility contractors and municipalities: work orders, scheduling, dispatch and inventory - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -290316,7 +290316,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -290577,7 +290577,7 @@
     "year_founded": null,
     "sector": "Utilities & Energy",
     "category": "Billing & Customer Systems",
-    "description": "Customer experience, billing, payments and field workforce platform for energy and water utilities and municipalities - exhibited at DISTRIBUTECH 2026",
+    "description": "Customer experience, billing, payments and field workforce platform for energy and water utilities and municipalities - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "html",
       "ref": "https://www.sew.ai/sew-career"
@@ -290590,7 +290590,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -290669,7 +290669,7 @@
     "year_founded": null,
     "sector": "Utilities & Energy",
     "category": "Grid & Energy",
-    "description": "Grid-edge orchestration software that manages EV charging and home batteries for electric utilities and cooperatives - exhibited at DISTRIBUTECH 2026",
+    "description": "Grid-edge orchestration software that manages EV charging and home batteries for electric utilities and cooperatives - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
       "type": "ashby",
       "ref": "weave-grid"
@@ -290682,7 +290682,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026",
+    "source": "conference sweep: DISTRIBUTECH 2026; DISTRIBUTECH 2027",
     "researched": true,
     "also_known_as": [
       "Weave Grid, Inc. (WeaveGrid)"
@@ -290768,7 +290768,7 @@
     "year_founded": null,
     "sector": "Public Safety",
     "category": "Fire",
-    "description": "RedAlert fire records management system with NERIS reporting, alerting, scheduling, inspections and LOSAP tracking for U.S. fire departments - exhibited at FDIC International 2026",
+    "description": "RedAlert fire records management system with NERIS reporting, alerting, scheduling, inspections and LOSAP tracking for U.S. fire departments - exhibited at FDIC International 2026, FDIC International 2027",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -290781,7 +290781,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: FDIC International 2026",
+    "source": "conference sweep: FDIC International 2026; FDIC International 2027",
     "researched": true,
     "competitors": [
       {
@@ -302180,7 +302180,7 @@
     "year_founded": null,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "AI-based underground utility mapping that combines records with multi-sensor scans, sold to transit agencies, state DOTs, municipalities and utilities",
+    "description": "AI-based underground utility mapping that combines records with multi-sensor scans, sold to transit agencies, state DOTs, municipalities and utilities - exhibited at DISTRIBUTECH 2026",
     "ats": {
       "type": "comeet",
       "ref": "https://www.comeet.com/jobs/exodigo/89.005"
@@ -302193,7 +302193,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "research pass: competitor research 2026-12-03",
+    "source": "research pass: competitor research 2026-12-03; DISTRIBUTECH 2026",
     "researched": true,
     "board_owner": "Exodigo",
     "ats_note": "wired 2026-12-03 on the owner's word ('wire Exodigo's Comeet board'): exodigo.com/open-roles lists the board's postings (seen in a browser read; the crawler is blocked on that site); the board names \"Exodigo\" at exodigo.com; 25 postings read"
@@ -302379,7 +302379,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "Permitting, licensing and code compliance platform with an inspector iPad app and AI plan review, sold to city and county building departments - exhibited at APA California Chapter 2026",
+    "description": "Permitting, licensing and code compliance platform with an inspector iPad app and AI plan review, sold to city and county building departments - exhibited at APA California Chapter 2026, APA Texas Chapter 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -302392,7 +302392,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: APA California Chapter 2026",
+    "source": "conference sweep: APA California Chapter 2026; APA Texas Chapter 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -303547,7 +303547,7 @@
     "year_founded": null,
     "sector": "Public Safety",
     "category": "Emergency Mgmt",
-    "description": "AI assistant, doctrine library and plan-review crosswalks for state, county and city emergency management agencies and campus emergency offices",
+    "description": "AI assistant, doctrine library and plan-review crosswalks for state, county and city emergency management agencies and campus emergency offices - exhibited at IAEM 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -303560,7 +303560,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "research pass: 2026 GovTech Market Map (Commonweal)",
+    "source": "research pass: 2026 GovTech Market Map (Commonweal); IAEM 2026",
     "researched": true,
     "profile": {
       "paragraphs": [

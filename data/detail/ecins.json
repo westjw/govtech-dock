@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "First Week Back Check-In Cards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ecins.com/resources/first-week-back-check-in-cards/"
+  },
+  {
    "date": "2026-11-13",
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://ecins.com/resources/asb-strategic-impact-review/"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-20",
-   "headline": "SSW Resource: SMART Goal Setting Worksheet",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ecins.com/resources/ssw-resource-smart-goal-setting-worksheet/"
   }
  ],
  "profile": {

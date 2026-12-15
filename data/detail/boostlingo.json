@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "New: The Language Intelligence Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://boostlingo.com/news/boostlingo-language-intelligence-platform"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "index-text",
    "first_seen": "2026-09-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://boostlingo.com/blog/2026-language-access-compliance-updates/"
-  },
-  {
-   "date": "2026-03-11",
-   "date_source": "index-text",
-   "first_seen": "2026-11-21",
-   "headline": "What is a Captioner and Do You Need One?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://boostlingo.com/blog/what-is-a-captioner/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-15",
+   "headline": "Building a More Connected Venue Operations Strategy for 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.247software.com/blog/building-a-more-connected-venue-operations-strategy-for-2027"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "near-h1",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.247software.com/blog/uc-2026-elevating-operational-excellence-through-peer-learning-and-innovation"
-  },
-  {
-   "date": "2026-05-12",
-   "date_source": "index-text",
-   "first_seen": "2026-09-09",
-   "headline": "Enterprise-Scale Venue Operations Management",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.247software.com/blog/enterprise-scale-venue-operations-management"
   }
  ],
  "profile": {

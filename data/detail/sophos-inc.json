@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Additional details on Cisco FMC attacks delivering Cyclops Blink",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/en-us/blog/additional-details-on-cisco-fmc-attacks-delivering-cyclops-blink"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Additional details on Cisco FMC attacks delivering Cyclops Blink",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/blog/additional-details-on-cisco-fmc-attacks-delivering-cyclops-blink"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sophos.com/blog/ai-and-cryptography-what-we-know-what-to-do"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "Sophos named a Leader in the 2026 Gartner\u00ae Magic Quadrant\u2122 for Integrated Security Operations Center Systems",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/blog/sophos-named-leader-2026-gartner-magic-quadrant-for-integrated-security-operations-center-systems"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "Sophos Named a Leader in the 2026 Gartner\u00ae Magic Quadrant\u2122 for Integrated Security Operations Center Systems",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/en-us/press/press-releases/2026/11/sophos-named-a-leader-in-the-2026-gartner-mq-for-isoc-systems"
   }
  ],
  "profile": {

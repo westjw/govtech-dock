@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Why Audit Readiness Starts Long Before Audit Season",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mysoftwaresolutions.com/news/why-audit-readiness-starts-long-before-audit-season"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mysoftwaresolutions.com/news/the-true-cost-of-local-government-erp-software"
-  },
-  {
-   "date": "2026-08-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "What to Expect at the 2026 IMPACT Conference",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.mysoftwaresolutions.com/news/what-to-expect-at-the-2026-impact-conference"
   }
  ],
  "profile": {

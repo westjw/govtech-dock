@@ -1439,5 +1439,32 @@
   "why": "name alone does not say what Whole Selves sells; no website given",
   "by": "agent:conf-scrub-2026-12-03",
   "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "event": "CEC Convention 2027",
+  "name": "Drexel University",
+  "verdict": "supplier",
+  "why": "university; exhibits at a special-education convention for its programmes, not a tech product vendor",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "event": "CEC Convention 2027",
+  "name": "TAESE",
+  "verdict": "supplier",
+  "why": "Technical Assistance for Excellence in Special Education, a centre at Utah State University (taese.org) giving technical assistance and training to state and local education agencies: a university programme, services",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "event": "CEC Convention 2027",
+  "name": "Time Timer, LLC.",
+  "verdict": "supplier",
+  "why": "maker of physical visual timers sold to schools and homes (timetimer.com: 'Visual Timers For Time Management'), apps beside them; a hardware product, not a government tech vendor",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
  }
 ]

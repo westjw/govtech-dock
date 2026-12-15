@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Carlin, NV Proves That Small Towns Can Deliver Big-City Service",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govwell.com/resources/carlin-nv-community-story"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govwell.com/resources/case-study-community-assistant"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-10",
-   "headline": "65% more capacity with the same code enforcement team",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://govwell.com/resources/case-study-code-enforcement"
   }
  ],
  "profile": {

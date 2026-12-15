@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Building Links That Communicate Intelligence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.skopenow.com/news/building-links"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-09-22",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Safeguarding Financial Crime Investigations: Why Governed OSINT Is a Control Imperative",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.skopenow.com/news/new-insider-fraud-playbook"
-  },
-  {
-   "date": "2026-04-29",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "Streamlining OSINT for Insurance",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.skopenow.com/news/osint-for-insurance-fraud"
   }
  ],
  "profile": {

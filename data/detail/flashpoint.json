@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Lowering the Bar: How Public Research, Tools, and Communities Fuel Prompt Injection and AI Attacks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://flashpoint.io/blog/how-public-research-tools-and-communities-fuel-prompt-injection-and-ai-attacks/"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/flashpoint-surpasses-8600-known-exploited-vulnerabilities-as-ai-accelerates-discovery/"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "AI Penetration Testing Frameworks Are Becoming Tools for Cybercriminals",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://flashpoint.io/blog/ai-penetration-testing-frameworks-are-becoming-tools-for-cybercriminals/"
   }
  ],
  "profile": {

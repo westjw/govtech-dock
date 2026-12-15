@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "time",
+   "first_seen": "2026-12-14",
+   "headline": "Your capital plan shouldn't start from a blank spreadsheet every year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.procore.com/blog/capital-plan-blank-spreadsheet"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "time",
+   "first_seen": "2026-12-14",
+   "headline": "Your portfolio dashboard is only as good as the data under it",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.procore.com/blog/portfolio-dashboard-good-data"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "time",
    "first_seen": "2026-12-11",
@@ -17,6 +35,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.procore.com/blog/capital-management-walkthrough"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "time",
+   "first_seen": "2026-12-14",
+   "headline": "Procore AI Skills: Put your company's best practices to work consistently on every project",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.procore.com/blog/procore-ai-skills-put-your-companys-best-practices-to-work-consistently-on-every-project"
   },
   {
    "date": "2026-11-17",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.procore.com/blog/announcing-procore-ai-on-amazon-bedrock"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "time",
-   "first_seen": "2026-10-29",
-   "headline": "Groundbreak 2026: Putting the future of construction to work",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.procore.com/blog/groundbreak-2026-putting-the-future-of-construction-to-work"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "time",
-   "first_seen": "2026-10-30",
-   "headline": "Eliminating equipment blind spots with integrated telematics",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.procore.com/blog/equipment-blind-spots-telematics"
-  },
-  {
-   "date": "2026-10-26",
-   "date_source": "time",
-   "first_seen": "2026-10-27",
-   "headline": "Procore Boards adds AI-powered SmartBench for daily crew assignments",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.procore.com/blog/procore-boards-adds-ai-powered-smartbench-for-daily-crew-assignments"
   }
  ],
  "profile": {

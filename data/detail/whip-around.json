@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-14",
+   "headline": "Multi-Location DOT Compliance: How to Keep Inspection Records Audit-Ready at Every Site",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://whiparound.com/blog/multi-location-dot-compliance/"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "index-text",
    "first_seen": "2026-12-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://whiparound.com/blog/distracted-driving-policy/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "index-text",
-   "first_seen": "2026-11-16",
-   "headline": "FMCSA Hours of Service Rules Explained: 11-Hour, 14-Hour, and 30-Minute Break",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://whiparound.com/blog/hours-of-service-rules/"
   }
  ],
  "profile": {

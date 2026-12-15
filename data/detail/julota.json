@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "What Is a CIT Officer? The Role, the Training, and Where Co-Responders Fit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.julota.com/news/what-is-a-cit-officer-the-role-the-training-and-where-co-responders-fit/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.julota.com/news/6-key-ways-cities-reduce-emergency-department-use/"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "The Overlooked MVP of Law Enforcement and Behavioral Health Programs\u2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.julota.com/news/the-overlooked-mvp-of-law-enforcement-and-behavioral-health-programs/"
   }
  ],
  "profile": {

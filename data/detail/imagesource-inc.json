@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Empowered Podcast: Why Content Repositories Matter in the AI Era",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imagesourceinc.com/resources/empowered-podcast-why-content-repositories-matter-in-the-ai-era/"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.imagesourceinc.com/resources/ilinx-9-7-demo-indirect-cost-rate-proposals/"
-  },
-  {
-   "date": "2026-07-22",
-   "date_source": "index-text",
-   "first_seen": "2026-11-11",
-   "headline": "ILINX 9.7 Demo: Global Search",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.imagesourceinc.com/resources/ilinx-9-7-demo-global-search/"
   }
  ]
 }

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Who decides whether AI-generated code is safe to ship?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://about.gitlab.com/blog/ai-generated-code-safe-to-ship/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://about.gitlab.com/blog/gitlab-scheduled-automations/"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Cut your vulnerability backlog with agentic remediation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/gitlab-agentic-remediation/"
   }
  ],
  "profile": {

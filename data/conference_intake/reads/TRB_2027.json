@@ -1014,5 +1014,59 @@
   "why": "District of Columbia Department of Transportation, a city government agency",
   "by": "agent:conf-scrub-2026-12-03",
   "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_TRB_2027.json",
+  "event": "TRB 2027",
+  "name": "2026 Attendee Demographics",
+  "verdict": "not_a_company",
+  "why": "TRB expo site navigation",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_TRB_2027.json",
+  "event": "TRB 2027",
+  "name": "AI-InfraSolutios",
+  "verdict": "vendor",
+  "why": "TRB 2027 exhibitor, booth #1025; its own site ai-infrasolutions.com shows the same Eelde, Netherlands address as the TRB listing; it sells AI geodata and asset software (Spatiall Data, Spatiall AI Data, Spatiall Studio) 'voor bedrijven en overheden' and offers 'Infra Asset Management in de publieke ruimte'. Skeptic agrees: a technology product sold to government. Caveat for the card round: Netherlands-based, no US state or local customer shown, and the floor spells the name without the n (AI-InfraSolutions)",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_TRB_2027.json",
+  "event": "TRB 2027",
+  "name": "CargoFish LLC",
+  "verdict": "unsure",
+  "why": "held by reader and skeptic: TRB 2027 exhibitor, booth #331, New Jersey address; the listing gives no description and no website. cargofish.com (a guess, title 'CargoFish LLC | Move What Matters') shows no text without a script on its home, about or terms page, so what it sells could not be read",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_TRB_2027.json",
+  "event": "TRB 2027",
+  "name": "Exhibit Opportunities",
+  "verdict": "not_a_company",
+  "why": "TRB expo site navigation",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_TRB_2027.json",
+  "event": "TRB 2027",
+  "name": "Patron & Engagement Opportunities",
+  "verdict": "not_a_company",
+  "why": "TRB expo site navigation",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_TRB_2027.json",
+  "event": "TRB 2027",
+  "name": "Privacy Notice",
+  "verdict": "not_a_company",
+  "why": "TRB expo site footer link to the event manager's privacy statement",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
  }
 ]

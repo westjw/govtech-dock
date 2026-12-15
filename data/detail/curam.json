@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Meet the people behind C\u00faram: Our 2026 employee spotlights",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.curaminnovations.com/blog/2026-employee-spotlights"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.curaminnovations.com/blog/social-work-month-honoring-the-workforce-at-the-heart-of-child-welfare"
-  },
-  {
-   "date": "2026-01-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Why the lowest bid is often the highest risk in CCWIS procurement",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.curaminnovations.com/blog/why-the-lowest-bid-is-often-the-highest-risk-in-ccwis-procurement"
   }
  ],
  "profile": {

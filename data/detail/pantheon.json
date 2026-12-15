@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Your Agency's Hours Are Moving. See Where Alloy's P1 Build Puts Them.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pantheon.io/blog/your-agencys-hours-are-moving-see-where-alloy-p1-build-puts-them"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://pantheon.io/press-releases/pantheon-achieves-iso-27001-certification-giving-enterprise-web-teams-clearer-path"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-05",
-   "headline": "Pantheon achieves ISO 27001 certification",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://pantheon.io/blog/pantheon-achieves-iso-27001-certification"
   }
  ],
  "profile": {

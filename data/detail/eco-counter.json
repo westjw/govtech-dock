@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Trail Counters: How Virginia DCR Protects Its Preserves",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eco-counter.com/blog/trail-counters-virginia-natural-area-preserves"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://de.eco-counter.com/blog/besucherprognosen-vorhersehen"
-  },
-  {
-   "date": "2026-06-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Velo-City 2026 Rimini: Our Lookback! International cycling event.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.eco-counter.com/blog/velo-city-2026-rimini-our-lookback"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "IIS2Bleed (CVE-2026-145705): From Memory Disclosure to Potential Server Compromise",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.action1.com/blog/iis2bleed-cve-2026-145705-from-memory-disclosure-to-potential-server-compromise/"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.action1.com/blog/microsoft-365-outage-exposes-a-risk-bigger-than-downtime/"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "index-text",
-   "first_seen": "2026-11-11",
-   "headline": "N-able N-central Vulnerabilities Expose a Bigger Risk",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.action1.com/blog/n-able-n-central-vulnerabilities-expose-a-bigger-risk/"
   }
  ],
  "profile": {

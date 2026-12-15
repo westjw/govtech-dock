@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Who Supports the People Who Support Your Students?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gravyty.com/blog/hr-virtual-assistant-higher-ed/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Small Teams, Big Gratitude: Fundraising and Stewardship Takeaways From Engagement Labs 2026",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-20",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Connection Comes First: Alumni and Community Engagement Takeaways From Engagement Labs 2026",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://gravyty.com/blog/why-prioritize-dafs/"
-  },
-  {
-   "date": "2026-09-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Spotting Student Disengagement Before It Becomes a Stop-Out",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gravyty.com/blog/student-disengagement-warning-signs/"
   }
  ],
  "profile": {

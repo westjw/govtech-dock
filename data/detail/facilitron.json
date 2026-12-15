@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Leading Through the Stewardship Era: What Great Districts Are Doing Differently",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.facilitron.com/resources/news/fu6-02-leading-through-the-stewardship-era"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.facilitron.com/resources/news/a-turning-point-for-public-school-facilities"
-  },
-  {
-   "date": "2026-06-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Facilitron University 6 to Convene National Leaders on School Facility Stewardship",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.facilitron.com/resources/news/facilitron-university-6-convene-national-leaders"
   }
  ],
  "profile": {

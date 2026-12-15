@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "CIMS Year in Review: Growing Together and Supporting What Matters in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cimscemeterysoftware.com/blog/2026-year-in-review/"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cimscemeterysoftware.com/blog/cemetery-software-security/"
-  },
-  {
-   "date": "2026-07-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Cemetery Software Migration: How to Switch Systems Without Disrupting Your Cemetery Operations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.cimscemeterysoftware.com/blog/cemetery-software-migration/"
   }
  ],
  "profile": {

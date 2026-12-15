@@ -83,7 +83,7 @@
   },
   {
    "date": "2023-07-13",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "ConnX Wins 2023 INTERNET TELEPHONY NaaS Product of the Year Award",
    "kind": "press",

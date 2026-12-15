@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-15",
  "total": 179,
  "stale": [
   {
@@ -7,7 +7,7 @@
    "tag": "APA Nebraska Chapter 2026",
    "dates": "March 4-6, 2026",
    "was": "2026-03-04",
-   "days_ago": 274,
+   "days_ago": 286,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://nebraska.planning.org/conferences-and-meetings/chapter-conference/"
@@ -17,7 +17,7 @@
    "tag": "APA-KY 2026",
    "dates": "April 16-17, 2026",
    "was": "2026-04-16",
-   "days_ago": 231,
+   "days_ago": 243,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://www.apaky.org/events.html"
@@ -27,57 +27,27 @@
    "tag": "APA West Virginia Chapter 2026",
    "dates": "May 5-7, 2026",
    "was": "2026-05-05",
-   "days_ago": 212,
+   "days_ago": 224,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://wv.planning.org/conferences-events/mountain-state-land-use-academy/"
-  },
-  {
-   "conference": "APA Virginia Annual Conference",
-   "tag": "APA Virginia Chapter 2026",
-   "dates": "July 26-29, 2026",
-   "was": "2026-07-26",
-   "days_ago": 130,
-   "next_edition": "2026",
-   "next_on_file": false,
-   "url": "https://virginia.planning.org/"
-  },
-  {
-   "conference": "MESC",
-   "tag": "MESC 2026",
-   "dates": "August 17-20, 2026",
-   "was": "2026-08-17",
-   "days_ago": 108,
-   "next_edition": null,
-   "next_on_file": false,
-   "url": "https://mesconference.org/"
   },
   {
    "conference": "2026 Joint Montana & Idaho Chapter Conference",
    "tag": "Joint Montana & Idaho Chapter Conference 2026",
    "dates": "September 9-11, 2026",
    "was": "2026-09-09",
-   "days_ago": 85,
+   "days_ago": 97,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://mtplanners.org/conference/montana-association-of-planners-2026-annual-conference/"
-  },
-  {
-   "conference": "APA Utah Fall Conference 2026",
-   "tag": "Utah Chapter American Planning Association 2026",
-   "dates": "September 9-10, 2026",
-   "was": "2026-09-09",
-   "days_ago": 85,
-   "next_edition": "2026",
-   "next_on_file": false,
-   "url": "https://web.cvent.com/event/ec079ae7-00a9-4789-93ad-81a27e9a2330/summary"
   },
   {
    "conference": "NATOA",
    "tag": "NATOA 2026",
    "dates": "September 14-17, 2026",
    "was": "2026-09-14",
-   "days_ago": 80,
+   "days_ago": 92,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://www.natoa.org/events/2026-annual-conference"
@@ -87,7 +57,7 @@
    "tag": "Kentucky League of Cities 2026",
    "dates": "September 22-25, 2026",
    "was": "2026-09-22",
-   "days_ago": 72,
+   "days_ago": 84,
    "next_edition": null,
    "next_on_file": false,
    "url": "http://www.klc.org"
@@ -97,27 +67,17 @@
    "tag": "Georgia Planning Association 2026",
    "dates": "September 23-25, 2026",
    "was": "2026-09-23",
-   "days_ago": 71,
+   "days_ago": 83,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://georgiaplanning.org/fall-conference/"
-  },
-  {
-   "conference": "NASPO Annual",
-   "tag": "NASPO 2026",
-   "dates": "September 27-30, 2026",
-   "was": "2026-09-27",
-   "days_ago": 67,
-   "next_edition": "2026",
-   "next_on_file": false,
-   "url": "https://www.naspo.org/events-and-webinars/naspo-annual/"
   },
   {
    "conference": "IPMA-HR International",
    "tag": "PSHRA 2026",
    "dates": "September 28-30, 2026",
    "was": "2026-09-28",
-   "days_ago": 66,
+   "days_ago": 78,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://www.pshra.org/"
@@ -127,7 +87,7 @@
    "tag": "AACE 2026",
    "dates": "September 28 - October 1, 2026",
    "was": "2026-09-28",
-   "days_ago": 66,
+   "days_ago": 78,
    "next_edition": null,
    "next_on_file": false,
    "url": "https://www.aace1.org/page/2026AACEconference"
@@ -137,7 +97,7 @@
    "tag": "Deep South Planning Conference 2026",
    "dates": "September 29 - October 1, 2026",
    "was": "2026-09-29",
-   "days_ago": 65,
+   "days_ago": 77,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://alabamaplanning.org/conference/"
@@ -147,47 +107,27 @@
    "tag": "NALIT 2026",
    "dates": "September 30 - October 3, 2026",
    "was": "2026-09-30",
-   "days_ago": 64,
+   "days_ago": 76,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://www.ncsl.org/events/details/2026-nalit-professional-development-seminar"
-  },
-  {
-   "conference": "American Planning Association - Illinois Chapter",
-   "tag": "APA - Illinois Chapter 2026",
-   "dates": "September 30 - October 2, 2026",
-   "was": "2026-09-30",
-   "days_ago": 64,
-   "next_edition": "2026",
-   "next_on_file": false,
-   "url": "https://www.ilapa.org/aws/APAIL/pt/sp/past-future-conference"
   },
   {
    "conference": "2026 OKI Regional Planning Conference",
    "tag": "American Planning Association Ohio Chapter 2026",
    "dates": "September 30 - October 2, 2026",
    "was": "2026-09-30",
-   "days_ago": 64,
+   "days_ago": 76,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://www.ohioplanning.org/aws/APAOH/pt/sp/conference_home_page"
-  },
-  {
-   "conference": "Planning Michigan Conference",
-   "tag": "Michigan Association of Planning 2026",
-   "dates": "September 30 - October 2, 2026",
-   "was": "2026-09-30",
-   "days_ago": 64,
-   "next_edition": "2026",
-   "next_on_file": false,
-   "url": "https://www.planningmi.org/aws/MAP/pt/sp/michigan-conference"
   },
   {
    "conference": "2026 Arkansas Chapter Conference",
    "tag": "APA Arkansas Chapter 2026",
    "dates": "September 30 - October 2, 2026",
    "was": "2026-09-30",
-   "days_ago": 64,
+   "days_ago": 76,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://arkansas.planning.org/conferences-and-events/past-conferences/2026-arkansas-chapter-conference/"
@@ -197,7 +137,7 @@
    "tag": "APA California Chapter 2026",
    "dates": "October 3-6, 2026",
    "was": "2026-10-03",
-   "days_ago": 61,
+   "days_ago": 73,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://www.apacalifornia.org/"
@@ -207,47 +147,27 @@
    "tag": "Vermont League of Cities and Towns 2027",
    "dates": "October 7, 2026",
    "was": "2026-10-07",
-   "days_ago": 57,
+   "days_ago": 69,
    "next_edition": null,
    "next_on_file": false,
    "url": "http://www.vlct.org"
-  },
-  {
-   "conference": "2026 APA WA Annual Conference",
-   "tag": "APA Washington Chapter 2026",
-   "dates": "October 7-9, 2026",
-   "was": "2026-10-07",
-   "days_ago": 57,
-   "next_edition": "2026",
-   "next_on_file": false,
-   "url": "https://www.washington-apa.org/"
   },
   {
    "conference": "SCAPA Fall 2026 Conference",
    "tag": "South Carolina Chapter of the APA 2026",
    "dates": "October 7-9, 2026",
    "was": "2026-10-07",
-   "days_ago": 57,
+   "days_ago": 69,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://scapa.org/conferences/2026fall_columbia/"
-  },
-  {
-   "conference": "APA Wisconsin Chapter",
-   "tag": "APA Wisconsin Chapter 2026",
-   "dates": "October 8-9, 2026",
-   "was": "2026-10-08",
-   "days_ago": 56,
-   "next_edition": "2026",
-   "next_on_file": false,
-   "url": "https://wisconsin.planning.org/conferences-and-events/apa-wi-2026-annual-conference-madison/"
   },
   {
    "conference": "SNEAPA 2026",
    "tag": "SNEAPA 2026",
    "dates": "October 8-9, 2026",
    "was": "2026-10-08",
-   "days_ago": 56,
+   "days_ago": 68,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://www.sneapa.org/"
@@ -257,7 +177,7 @@
    "tag": "URISA GIS-Pro 2026",
    "dates": "October 12-15, 2026",
    "was": "2026-10-12",
-   "days_ago": 52,
+   "days_ago": 64,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://thegpn.org"
@@ -267,7 +187,7 @@
    "tag": "APA Tennessee Chapter 2026",
    "dates": "October 12-14, 2026",
    "was": "2026-10-12",
-   "days_ago": 52,
+   "days_ago": 64,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://tennessee.planning.org/conferences-and-meetings/chapter-conference/"
@@ -277,47 +197,27 @@
    "tag": "CJJ 2026",
    "dates": "October 13-15, 2026",
    "was": "2026-10-13",
-   "days_ago": 51,
+   "days_ago": 63,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://juvjustice.org/events/conferences/"
-  },
-  {
-   "conference": "2026 Florida Planning Conference",
-   "tag": "APA Florida 2026",
-   "dates": "October 13-16, 2026",
-   "was": "2026-10-13",
-   "days_ago": 51,
-   "next_edition": "2026",
-   "next_on_file": false,
-   "url": "https://floridaplanningconference.org/"
   },
   {
    "conference": "APA Texas Chapter",
    "tag": "APA Texas Chapter 2026",
    "dates": "October 14-16, 2026",
    "was": "2026-10-14",
-   "days_ago": 50,
+   "days_ago": 62,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://texas.planning.org/conferences-and-events/chapter-conference/"
-  },
-  {
-   "conference": "NY Upstate Chapter of the American Planning Association",
-   "tag": "NY Upstate Chapter of the APA 2026",
-   "dates": "October 14-16, 2026",
-   "was": "2026-10-14",
-   "days_ago": 50,
-   "next_edition": "2026",
-   "next_on_file": false,
-   "url": "https://www.nyupstateplanning.org/2026-annual-conference"
   },
   {
    "conference": "2026 APA NYM Annual Conference",
    "tag": "APA NYM 2026",
    "dates": "October 15, 2026",
    "was": "2026-10-15",
-   "days_ago": 49,
+   "days_ago": 61,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://www.nyplanning.org/events-calender/egdeonhudson-fhdet-4ysfx"
@@ -327,7 +227,7 @@
    "tag": "Michigan Sheriffs Association 2026",
    "dates": "October 18-20, 2026",
    "was": "2026-10-18",
-   "days_ago": 46,
+   "days_ago": 58,
    "next_edition": null,
    "next_on_file": false,
    "url": "https://www.misheriff.org/"
@@ -337,7 +237,7 @@
    "tag": "Illinois Chapter of APCO 2026",
    "dates": "October 18-21, 2026",
    "was": "2026-10-18",
-   "days_ago": 46,
+   "days_ago": 58,
    "next_edition": null,
    "next_on_file": false,
    "url": "http://www.ilapco.org"
@@ -347,7 +247,7 @@
    "tag": "Pennsylvania Chapter of the APA 2026",
    "dates": "October 18-20, 2026",
    "was": "2026-10-18",
-   "days_ago": 46,
+   "days_ago": 58,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://planningpa.org/annual-conference/"
@@ -357,7 +257,7 @@
    "tag": "APA Maryland 2026",
    "dates": "October 18-20, 2026",
    "was": "2026-10-18",
-   "days_ago": 46,
+   "days_ago": 58,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://apamd2026conference.sched.com/"
@@ -367,47 +267,27 @@
    "tag": "APA New Mexico Chapter 2026",
    "dates": "October 19-21, 2026",
    "was": "2026-10-19",
-   "days_ago": 45,
+   "days_ago": 57,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://newmexico.planning.org/apa-new-mexico-annual-conference/"
-  },
-  {
-   "conference": "Housing Washington",
-   "tag": "Housing Washington 2026",
-   "dates": "October 20-22, 2026",
-   "was": "2026-10-20",
-   "days_ago": 44,
-   "next_edition": "2026",
-   "next_on_file": false,
-   "url": "https://www.housingwa.org/"
   },
   {
    "conference": "NAMD Fall Conference",
    "tag": "NAMD 2025",
    "dates": "October 21-23, 2026",
    "was": "2026-10-21",
-   "days_ago": 43,
+   "days_ago": 55,
    "next_edition": null,
    "next_on_file": false,
    "url": "https://medicaiddirectors.org/events/"
-  },
-  {
-   "conference": "APA-NC Fall Conference 2026",
-   "tag": "APA North Carolina Chapter 2026",
-   "dates": "October 21-23, 2026",
-   "was": "2026-10-21",
-   "days_ago": 43,
-   "next_edition": "2026",
-   "next_on_file": false,
-   "url": "https://northcarolina.planning.org/conference-and-events/"
   },
   {
    "conference": "APA MN Planning Conference 2026",
    "tag": "APA Minnesota Chapter 2026",
    "dates": "October 21-23, 2026",
    "was": "2026-10-21",
-   "days_ago": 43,
+   "days_ago": 55,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://minnesota.planning.org/conferences-and-meetings/minnesota-planning-conference-2024/"
@@ -417,47 +297,27 @@
    "tag": "APA Nevada Chapter 2026",
    "dates": "October 22-23, 2026",
    "was": "2026-10-22",
-   "days_ago": 42,
+   "days_ago": 54,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://nevada.planning.org/conferences-and-meetings/chapter-conference/"
-  },
-  {
-   "conference": "IACP Annual",
-   "tag": "IACP 2026",
-   "dates": "October 24-27, 2026",
-   "was": "2026-10-24",
-   "days_ago": 40,
-   "next_edition": "2026",
-   "next_on_file": false,
-   "url": "https://theiacpconference.org/"
   },
   {
    "conference": "ARMA InfoCon",
    "tag": "ARMA InfoCon 2026",
    "dates": "October 25-28, 2026",
    "was": "2026-10-25",
-   "days_ago": 39,
+   "days_ago": 51,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://infocon.arma.org"
-  },
-  {
-   "conference": "IEDC Annual",
-   "tag": "IEDC 2026",
-   "dates": "October 25-28, 2026",
-   "was": "2026-10-25",
-   "days_ago": 39,
-   "next_edition": "2026",
-   "next_on_file": false,
-   "url": "https://neworleans.iedconline.org/"
   },
   {
    "conference": "ULI Fall Meeting",
    "tag": "ULI Fall Meeting 2026",
    "dates": "October 26-28, 2026",
    "was": "2026-10-26",
-   "days_ago": 38,
+   "days_ago": 50,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://fall.uli.org/"
@@ -467,7 +327,7 @@
    "tag": "APA Quad State Conference 2026",
    "dates": "October 28-30, 2026",
    "was": "2026-10-28",
-   "days_ago": 36,
+   "days_ago": 48,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://kc-apa.org/2026-quadstate-conference"
@@ -477,27 +337,17 @@
    "tag": "APA Colorado Chapter 2026",
    "dates": "October 28-30, 2026",
    "was": "2026-10-28",
-   "days_ago": 36,
+   "days_ago": 48,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://colorado.planning.org/conferences-and-meetings/colorado-planning-conference/"
-  },
-  {
-   "conference": "NSGIC",
-   "tag": "NSGIC 2026",
-   "dates": "November 1-6, 2026",
-   "was": "2026-11-01",
-   "days_ago": 32,
-   "next_edition": "2026",
-   "next_on_file": false,
-   "url": "https://nsgic.org/events/2026-nsgic-annual-conference/"
   },
   {
    "conference": "NHCAA Annual Training Conference",
    "tag": "NHCAA 2025",
    "dates": "November 3-6, 2026",
    "was": "2026-11-03",
-   "days_ago": 30,
+   "days_ago": 42,
    "next_edition": null,
    "next_on_file": false,
    "url": "https://www.nhcaa.org/learn/annual-training-conference-2026/"
@@ -507,7 +357,7 @@
    "tag": "APA Arizona Chapter 2026",
    "dates": "November 4-5, 2026",
    "was": "2026-11-04",
-   "days_ago": 29,
+   "days_ago": 41,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://arizona.planning.org/conference-events/2026-state-planning-conference/"
@@ -517,7 +367,7 @@
    "tag": "APA Hawai'i Chapter 2026",
    "dates": "November 6, 2026",
    "was": "2026-11-06",
-   "days_ago": 27,
+   "days_ago": 39,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://www.eventleaf.com/e/APAWORLDTOWN26"
@@ -527,7 +377,7 @@
    "tag": "PTI 2026",
    "dates": "November 8-10, 2026",
    "was": "2026-11-08",
-   "days_ago": 25,
+   "days_ago": 37,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://www.pti.org/"
@@ -537,7 +387,7 @@
    "tag": "APA Oklahoma Chapter 2026",
    "dates": "November 8-10, 2026",
    "was": "2026-11-08",
-   "days_ago": 25,
+   "days_ago": 37,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://ok.planning.org/"
@@ -547,7 +397,7 @@
    "tag": "IAEM 2026",
    "dates": "November 9-11, 2026",
    "was": "2026-11-09",
-   "days_ago": 24,
+   "days_ago": 36,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://www.iaemconference.org/"
@@ -557,70 +407,60 @@
    "tag": "APA Louisiana Chapter 2026",
    "dates": "November 12-13, 2026",
    "was": "2026-11-12",
-   "days_ago": 21,
+   "days_ago": 33,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://louisiana.planning.org/conferences-events/2026-state-planning-conference/"
-  },
-  {
-   "conference": "AASHTO Annual",
-   "tag": "AASHTO 2026",
-   "dates": "November 15-18, 2026",
-   "was": "2026-11-15",
-   "days_ago": 18,
-   "next_edition": "2026",
-   "next_on_file": false,
-   "url": "https://www.transportation.org/meetings/events/"
-  },
-  {
-   "conference": "Athletic Business Show",
-   "tag": "AB Show 2026",
-   "dates": "November 17-19, 2026",
-   "was": "2026-11-17",
-   "days_ago": 16,
-   "next_edition": "2026",
-   "next_on_file": false,
-   "url": "https://abshow.com/"
   },
   {
    "conference": "NAYS",
    "tag": "NAYS 2026",
    "dates": "November 17-19, 2026",
    "was": "2026-11-17",
-   "days_ago": 16,
+   "days_ago": 28,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://www.nays.org/annual-youth-sports-congress"
-  },
-  {
-   "conference": "NLC City Summit",
-   "tag": "NLC City Summit 2026",
-   "dates": "November 18-21, 2026",
-   "was": "2026-11-18",
-   "days_ago": 15,
-   "next_edition": "2026",
-   "next_on_file": false,
-   "url": "https://www.nlc.org/events/city-summit-2026/"
-  },
-  {
-   "conference": "IFMA World Workplace",
-   "tag": "IFMA World Workplace 2026",
-   "dates": "November 18-20, 2026",
-   "was": "2026-11-18",
-   "days_ago": 15,
-   "next_edition": "2026",
-   "next_on_file": false,
-   "url": "https://worldworkplace.ifma.org/"
   },
   {
    "conference": "Broadband Nation Expo",
    "tag": "Broadband Nation 2026",
    "dates": "November 18-20, 2026",
    "was": "2026-11-18",
-   "days_ago": 15,
+   "days_ago": 27,
    "next_edition": "2026",
    "next_on_file": false,
    "url": "https://www.broadbandnationexpo.com/"
+  },
+  {
+   "conference": "2026 Alaska Planning Conference",
+   "tag": "APA - Alaska Chapter 2026",
+   "dates": "December 7-8, 2026",
+   "was": "2026-12-07",
+   "days_ago": 8,
+   "next_edition": "2026",
+   "next_on_file": false,
+   "url": "https://amlannual.org/apaak/"
+  },
+  {
+   "conference": "NAAG",
+   "tag": "NAAG 2026",
+   "dates": "December 8-10, 2026",
+   "was": "2026-12-08",
+   "days_ago": 7,
+   "next_edition": "2026",
+   "next_on_file": false,
+   "url": "https://www.naag.org/events/"
+  },
+  {
+   "conference": "APA Delaware Planning Conference 2026",
+   "tag": "APA Delaware 2026",
+   "dates": "December 9, 2026",
+   "was": "2026-12-09",
+   "days_ago": 6,
+   "next_edition": "2026",
+   "next_on_file": false,
+   "url": "https://delawareapa.org/event/apa-delaware-planning-conference-2026/"
   }
  ],
  "undated": [
@@ -680,12 +520,6 @@
     "May 25 \u2013 28 2027"
    ],
    "note": "the page does not carry our date. It may have been redesigned, or the date may be in an image. This is a flag for a person, not a change."
-  },
-  {
-   "conference": "NLC City Summit",
-   "state": "confirmed",
-   "held": "2026-11-18",
-   "saw": "November 18, 2026"
   },
   {
    "conference": "USCM Winter/Annual",
@@ -802,12 +636,6 @@
    "saw": "August 7 to 11, 2027"
   },
   {
-   "conference": "NASPO Annual",
-   "state": "confirmed",
-   "held": "2026-09-27",
-   "saw": "September 27, 2026"
-  },
-  {
    "conference": "IPMA-HR International",
    "state": "not found",
    "held": "2026-09-28",
@@ -858,12 +686,6 @@
    "why": "AtsError"
   },
   {
-   "conference": "NSGIC",
-   "state": "confirmed",
-   "held": "2026-11-01",
-   "saw": "November 1 - 6, 2026"
-  },
-  {
    "conference": "APWA PWX",
    "state": "unreadable",
    "why": "AtsError"
@@ -874,19 +696,6 @@
    "held": "2027-04-05",
    "saw": "April 5 (+2027 on the page)",
    "how": "month and start day, with the year elsewhere on the page"
-  },
-  {
-   "conference": "AASHTO Annual",
-   "state": "not found",
-   "held": "2026-11-15",
-   "url": "https://www.transportation.org/meetings/events/",
-   "other_dates_on_the_page": [
-    "August 18-21, 2024",
-    "August 18-22, 2024",
-    "August 26-27, 2024",
-    "August 28-30, 2024"
-   ],
-   "note": "the page does not carry our date. It may have been redesigned, or the date may be in an image. This is a flag for a person, not a change."
   },
   {
    "conference": "TRB Annual",
@@ -917,12 +726,6 @@
    "state": "confirmed",
    "held": "2027-06-15",
    "saw": "June 15 - 18, 2027"
-  },
-  {
-   "conference": "IFMA World Workplace",
-   "state": "confirmed",
-   "held": "2026-11-18",
-   "saw": "Nov. 18\u201320, 2026"
   },
   {
    "conference": "AWWA ACE",
@@ -977,14 +780,6 @@
    "state": "confirmed",
    "held": "2027-05-16",
    "saw": "May 16\u201318, 2027"
-  },
-  {
-   "conference": "IACP Annual",
-   "state": "not found",
-   "held": "2026-10-24",
-   "url": "https://theiacpconference.org/",
-   "other_dates_on_the_page": [],
-   "note": "the page does not carry our date. It may have been redesigned, or the date may be in an image. This is a flag for a person, not a change."
   },
   {
    "conference": "APCO Annual",
@@ -1065,14 +860,6 @@
    "saw": "July 20-23, 2027"
   },
   {
-   "conference": "MESC",
-   "state": "not found",
-   "held": "2026-08-17",
-   "url": "https://mesconference.org/",
-   "other_dates_on_the_page": [],
-   "note": "the page does not carry our date. It may have been redesigned, or the date may be in an image. This is a flag for a person, not a change."
-  },
-  {
    "conference": "APHSA National HHS Summit",
    "state": "confirmed",
    "held": "2027-06-27",
@@ -1124,22 +911,9 @@
    "why": "AtsError"
   },
   {
-   "conference": "IEDC Annual",
-   "state": "confirmed",
-   "held": "2026-10-25",
-   "saw": "October 25 (+2026 on the page)",
-   "how": "month and start day, with the year elsewhere on the page"
-  },
-  {
    "conference": "ULI Fall Meeting",
    "state": "unreadable",
    "why": "AtsError"
-  },
-  {
-   "conference": "Athletic Business Show",
-   "state": "confirmed",
-   "held": "2026-11-17",
-   "saw": "November 17-19, 2026"
   },
   {
    "conference": "NAYS",

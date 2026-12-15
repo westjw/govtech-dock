@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Bright Horizons Selects Agentic AI Procurement Leader Zycus to Begin Procurement Transformation Across Its UK Nurseries",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://zycus.com/press-releases/bright-horizons-selects-zycus-procurement-transformation"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "dateline",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://zycus.com/press-releases/zycus-develops-generative-ai-powered-source-to-pay-platform-in-collaboration-with-microsoft"
-  },
-  {
-   "date": "2024-02-01",
-   "date_source": "index-text",
-   "first_seen": "2026-12-04",
-   "headline": "Zycus positioned as a Visionary in the 2024 Gartner\u00ae Magic Quadrant\u2122 for Source-to-Pay Suites for its Ability to Execute and Completeness of Vision",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://zycus.com/press-releases/zycus-positioned-as-a-visionary-in-the-2024-gartner-magic-quadrant"
   }
  ],
  "profile": {

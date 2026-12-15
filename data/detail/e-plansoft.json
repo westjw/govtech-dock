@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Plan Review Software Implementation: Timeline, Phases, and What You Need to Prepare",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eplansoft.com/resources/plan-review-software-implementation-timeline"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eplansoft.com/resources/8-signs-youve-reached-the-breaking-point-with-your-plan-review-process"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Our Guide: The Best Plan Review Software",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.eplansoft.com/resources/the-best-plan-review-software-top-vendors-by-use-case"
   }
  ],
  "profile": {

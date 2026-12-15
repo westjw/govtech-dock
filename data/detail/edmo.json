@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "College Admissions Trends 2027 and What Enrollment Leaders Should Prepare For",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/college-admissions-trends/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Best Strategies to Improve Graduate Student Recruitment in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/graduate-student-recruitment/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Adult Learner Recruitment: How Colleges Can Attract and Enroll Adult Students",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/adult-learner-recruitment/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "What Is Enrollment Yield Rate? Formula and Strategies to Improve It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/enrollment-yield-rate/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://goedmo.com/blog/admissions-operations/"
-  },
-  {
-   "date": "2026-11-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-30",
-   "headline": "Student Data Integration: How Universities Build a Unified Student Record",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/student-data-integration/"
-  },
-  {
-   "date": "2026-11-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-30",
-   "headline": "Intelligent Document Processing: What It Is and How Universities Can Use It",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/intelligent-document-processing-higher-education/"
-  },
-  {
-   "date": "2026-11-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-30",
-   "headline": "Student Re-Enrollment: How Colleges Can Bring Stop-Out Students Back",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/student-re-enrollment/"
-  },
-  {
-   "date": "2026-11-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-30",
-   "headline": "Prior Learning Assessment: What It Is and How Colleges Award Credit for Prior Learning",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/prior-learning-assessment/"
   }
  ],
  "profile": {

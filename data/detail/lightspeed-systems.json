@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "How Lightspeed Customers are Handling Google\u2019s AI in Search",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lightspeedsystems.com/blog/how-lightspeed-customers-are-handling-googles-ai-in-search/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lightspeedsystems.com/blog/youtube-policy-for-schools/"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "How to Block Google\u2019s AI Overview and AI Mode for Students",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lightspeedsystems.com/blog/block-google-ai-overview-ai-mode-students/"
   }
  ],
  "profile": {

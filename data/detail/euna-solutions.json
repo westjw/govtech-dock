@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Bahamas Ministry of Finance Streamlines Government-Wide Purchasing with Euna Procurement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eunasolutions.com/resources/bahamas-ministry-of-finance-streamlines-procurement-with-euna/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "How Florida\u2019s Amendment 3 Property Tax Reform Makes Grants Management a Fiscal Priority for Local Governments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eunasolutions.com/resources/how-florida-amendment-3-impacts-local-government-budgets/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "How the Bahamas Ministry of Finance Brought Immediate, Reliable Support to Public Procurement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eunasolutions.com/resources/bahamas-ministry-of-finance-euna-procurement/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "As Funding Uncertainty Grows, Local Governments Face a Financial Preparedness Gap, New Report Finds",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eunasolutions.com/resources/local-governments-face-financial-preparedness-gap-new-report-finds/"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://eunasolutions.com/resources/how-to-prepare-for-the-aep-award/"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "How Increasing Bid Thresholds Impact Procurement and GovTech Compliance",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eunasolutions.com/resources/how-increasing-bid-thresholds-impact-procurement/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-01",
-   "headline": "Avivo Achieves Major Financial Turnaround with Euna Budget",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eunasolutions.com/resources/avivo-achieves-major-financial-turnaround-with-euna-budget/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-01",
-   "headline": "BEAD Audit Readiness Checklist",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eunasolutions.com/resources/bead-audit-readiness-checklist/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-01",
-   "headline": "BEAD Pitfalls for State Governments Checklist",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eunasolutions.com/resources/bead-pitfalls-state-governments/"
   }
  ],
  "profile": {

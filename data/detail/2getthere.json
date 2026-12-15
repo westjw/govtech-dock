@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "card-date",
+   "first_seen": "2026-12-15",
+   "headline": "Why wait for robotaxis when autonomous public transport is already operating?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2getthere.eu/insights/why-wait-for-robotaxis-when-autonomous-public-transport-is-already-operating"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "card-date",
+   "first_seen": "2026-12-15",
+   "headline": "Build transit at the pace of the district",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2getthere.eu/insights/build-transit-at-the-pace-of-the-district"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "card-date",
    "first_seen": "2026-11-25",

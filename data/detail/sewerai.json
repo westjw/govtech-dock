@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "card-date",
+   "first_seen": "2026-12-14",
+   "headline": "How leftover budget becomes next year's head start",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sewerai.com/resources/how-leftover-budget-becomes-next-years-head-start"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "card-date",
    "first_seen": "2026-12-07",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sewerai.com/resources/burns-mcdonnell-sewerai-strategic-partnership"
-  },
-  {
-   "date": "2026-09-21",
-   "date_source": "card-date",
-   "first_seen": "2026-09-28",
-   "headline": "How to Evaluate an AI Sewer Inspection Vendor",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sewerai.com/resources/how-to-evaluate-an-ai-sewer-inspection-vendor"
   }
  ],
  "profile": {

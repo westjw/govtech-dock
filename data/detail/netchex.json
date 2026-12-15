@@ -1,8 +1,44 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Why New Hire Paperwork Fails on a Phone and How to Fix Mobile Onboarding for Hourly Employees",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/mobile-onboarding-hourly-employees/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Netchex vs. Compass Payroll Services: Which HR and Payroll Platform Is Right for Your Business in 2026?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/netchex-vs-compass-payroll/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Multi-Entity Payroll: Paying Shared Employees Across Locations, Overtime and Journals",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/multi-entity-payroll-shared-employees/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Leaving a PEO: What You Need to Replace for Payroll, Benefits, 401(k) and HR Support",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/leaving-a-peo-what-to-replace/"
+  },
+  {
    "date": "2026-12-10",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "5 Best B2E Solutions Alternatives for Wisconsin and Midwest Employers in 2026",
    "kind": "press",
@@ -11,7 +47,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "Netchex vs. B2E Solutions: Which HR and Payroll Platform Is Right for Your Business in 2026?",
    "kind": "press",
@@ -20,7 +56,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Netchex vs. Abacus Payroll: Which HR and Payroll Platform Is Right for Your Business in 2026?",
    "kind": "press",
@@ -29,7 +65,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "5 Best Abacus Payroll Alternatives for South Jersey and Philadelphia-Area Businesses",
    "kind": "press",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://netchex.com/blog/payroll-backup-plan-when-one-person-runs-payroll/"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "index-text",
-   "first_seen": "2026-12-05",
-   "headline": "Payroll Price Creep: Spotting Per-Employee Fees Before Renewal",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/per-employee-payroll-fees/"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "index-text",
-   "first_seen": "2026-12-05",
-   "headline": "How to Compare Payroll Quotes When Every Vendor Prices Differently",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/compare-payroll-quotes-vendor-fees/"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "5 Best Complete Payroll Services Alternatives for Arkansas Businesses in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/best-complete-payroll-services-alternatives/"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "Moving Payroll History to a New Provider: What to Get and When",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/move-payroll-history-new-provider/"
   }
  ],
  "profile": {

@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Social Impact Measurement: How to Track and Interpret Program Outcomes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/social-impact-measurement-how-to-track-and-interpret-program-outcomes/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "What Strengths-Based Assessment Looks Like in Case Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/what-strengths-based-assessment-looks-like-in-case-management/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "What Are Social Work Interventions? Types and Examples",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/what-are-social-work-interventions-types-and-examples/"
+  },
+  {
+   "date": "2026-12-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Understanding the CCWIS Final Rule",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/understanding-the-ccwis-final-rule/"
+  },
+  {
    "date": "2026-12-12",
    "date_source": "json-ld",
    "first_seen": "2026-12-12",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.casebook.net/blog/the-role-of-culturally-responsive-case-management-in-tribal-tanf/"
-  },
-  {
-   "date": "2026-12-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "AI for Social Work: What Practitioners and Clients Need to Know",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/bringing-ai-into-social-work-what-it-means-for-practitioners-and-clients/"
-  },
-  {
-   "date": "2026-12-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "Social Work Case Notes: How To Write Them Clearly and Effectively",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/social-work-case-notes-how-to-write-them-clearly-and-effectively/"
-  },
-  {
-   "date": "2026-12-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "Client Records Management: How to Keep Full Client Records With Case Management Software",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/full-client-records-with-case-management-software/"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "10 Features to Look for in Case Management Systems for Human Services",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/10-features-to-look-for-in-case-management-systems-for-human-services/"
   }
  ],
  "profile": {

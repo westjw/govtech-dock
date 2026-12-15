@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "How Specsavers scales identity governance across 2,600+ optical stores with cloud agility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sailpoint.com/blog/how-specsavers-scales-identity-governance-across-2600-optical-stores-with-cloud-agility"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sailpoint.com/press-releases/sailpoint-leader-2026-idc-marketscape-augmented-identity-security"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-09",
-   "headline": "How a global consumer goods leader secures human and non-human identities across a multi-brand estate",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sailpoint.com/blog/how-a-global-consumer-goods-leader-secures-human-and-non-human-identities-across-a-multi-brand-estate"
   }
  ],
  "profile": {

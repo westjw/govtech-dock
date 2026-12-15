@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "UFA Awarded Multi-Million-Euro Contract to Evolve DSNA\u2019s STARSim Tower and Approach Simulators",
+   "kind": "contract",
+   "kind_rule": "Awarded Multi-Million-Euro Contract",
+   "url": "https://www.ufainc.com/post/ufa-awarded-multi-million-euro-contract-to-evolve-dsna-s-starsim-tower-and-approach-simulators"
+  },
+  {
    "date": "2026-11-10",
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ufainc.com/post/new-simulators-preparing-students-for-high-demand-air-traffic-careers"
-  },
-  {
-   "date": "2025-05-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "New Tech Dramatically Reduces Air Traffic Controller Workload, Increases Safety",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ufainc.com/post/new-tech-dramatically-reduces-air-traffic-controller-workload-increases-safety"
   }
  ],
  "profile": {

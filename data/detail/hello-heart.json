@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Making Heart Health Visible: Cardiologist Dr. Bernardo Perez-Villa on Prevention, Trust and Safe AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.helloheart.com/post/cardiologist-bernardo-perez-villa-prevention-trust-safe-ai"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "What Happens to Your Heart Health Between Doctor Visits: A Conversation With Cardiologist Dr. Bernardo Perez-Villa",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.helloheart.com/post/heart-health-between-doctor-visits-bernardo-perez-villa"
+  },
+  {
    "date": "2026-09-10",
    "date_source": "json-ld",
    "first_seen": "2026-09-11",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.helloheart.com/post/everyday-heart-healthy-habits-backed-by-your-own-data"
-  },
-  {
-   "date": "2026-08-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How Heart Health Benefits Can Close Care Gaps Across Your Workforce",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.helloheart.com/post/how-heart-health-benefits-can-close-care-gaps-across-your-workforce"
-  },
-  {
-   "date": "2026-08-25",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "The New Bar for Clinical AI in 2026: 3 Traits That Will Define the Leaders",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.helloheart.com/post/the-new-bar-for-clinical-ai-companies-in-2026"
   }
  ],
  "profile": {

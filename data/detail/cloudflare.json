@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2026-12-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "Cloudflare Announces Cloudflare Everywhere, Bringing Its Platform to Customers' Own Data Centers and Private Clouds",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cloudflare.com/press/coverage/"
+  },
+  {
+   "date": "2026-11-03",
+   "date_source": "time",
+   "first_seen": "2026-12-15",
+   "headline": "Industry and press awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cloudflare.com/press/awards/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Cloudflare provides a platform spanning cybersecurity, zero trust access, content delivery, and a developer platform for building applications. Its content delivery network caches static and dynamic content across data centers worldwide to accelerate delivery and reduce bandwidth costs. The company also offers website optimization tools such as image optimization, load balancing, and DNS services to improve site performance.",

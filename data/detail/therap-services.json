@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "How to Evaluate an EVV System for Home Care Agencies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.therapservices.net/blog/how-to-evaluate-an-evv-system-for-home-care-agencies/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.therapservices.net/blog/how-ai-is-changing-incident-management-in-idd-services/"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "Electronic MARs vs. Paper: What Actually Changes for Your Agency",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.therapservices.net/blog/electronic-mars-vs-paper-what-actually-changes-for-your-agency/"
   }
  ],
  "profile": {

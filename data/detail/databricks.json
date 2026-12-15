@@ -1,8 +1,71 @@
 {
  "news": [
   {
-   "date": "2026-12-11",
+   "date": "2026-12-15",
    "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Ask don\u2019t wait: four ways organizations are putting Databricks Genie to work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/ask-dont-wait-four-ways-organizations-are-putting-databricks-genie-work"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Building self-improving agents with Issue Detection powered by MLflow",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "How to implement data retention policies with Auto-TTL",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/how-implement-data-retention-policies-auto-ttl"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "The guide to real-time data processing tools in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/guide-real-time-data-processing-tools-2027"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Real-time speed, real-world results: What\u2019s new in Lakehouse//RT",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/real-time-speed-real-world-results-whats-new-lakehousert"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Breaking the Telco AI Glass Ceilings: How AT&T Built Open Telco (OTel) 2.5 on Databricks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/breaking-telco-ai-glass-ceilings-how-att-built-open-telco-25-databricks"
+  },
+  {
+   "date": "2026-12-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Placer.ai goes real-time with Databricks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/placerai-goes-real-time-databricks"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "index-text",
    "first_seen": "2026-12-12",
    "headline": "How Traackr built AI-native creator marketing on Databricks",
    "kind": "press",
@@ -11,7 +74,7 @@
   },
   {
    "date": "2026-12-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-12",
    "headline": "Bosch and Databricks: Shaping the intelligent manufacturing value chain",
    "kind": "press",
@@ -20,7 +83,7 @@
   },
   {
    "date": "2026-12-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-12",
    "headline": "Instructed-Retriever-2: frontier-quality search across enterprise data",
    "kind": "press",
@@ -44,69 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.databricks.com/blog/turn-usage-signals-answers-computer-devrev-genie-one"
-  },
-  {
-   "date": "2026-12-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-10",
-   "headline": "Power Genie Agents with SNOMED CT and other industry ontologies",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/power-genie-agents-snomed-ct-and-other-industry-ontologies"
-  },
-  {
-   "date": "2026-12-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-10",
-   "headline": "Genie Code CLI is Generally Available: A local coding agent for data and AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai"
-  },
-  {
-   "date": "2026-12-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-10",
-   "headline": "Surface and govern cloud secrets with Unity Catalog",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/surface-and-govern-cloud-secrets-unity-catalog"
-  },
-  {
-   "date": "2026-12-09",
-   "date_source": "index-text",
-   "first_seen": "2026-12-09",
-   "headline": "Running real-time analytics directly on Postgres storage",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/running-real-time-analytics-directly-postgres-storage"
-  },
-  {
-   "date": "2026-12-09",
-   "date_source": "index-text",
-   "first_seen": "2026-12-09",
-   "headline": "Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/rows-and-columns-one-lake-choosing-between-lakebase-postgres-and-lakehouse"
-  },
-  {
-   "date": "2026-12-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-09",
-   "headline": "How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "index-text",
-   "first_seen": "2026-12-09",
-   "headline": "Spark is now the best engine for batch and real-time processing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/spark-now-best-engine-batch-and-real-time-processing"
   }
  ],
  "profile": {

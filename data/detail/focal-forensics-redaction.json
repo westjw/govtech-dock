@@ -1,8 +1,35 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Body Camera Redaction Fees Hold Up in Court",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://focalforensics.com/blog/body-camera-redaction-fees"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "ALPR Redaction: What New State Privacy Laws Require",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://focalforensics.com/blog/alpr-redaction-state-privacy-laws"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Officer Identity Redaction: What Marsy's Law Allows",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://focalforensics.com/blog/officer-identity-redaction"
+  },
+  {
    "date": "2026-11-16",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Drone Footage Redaction: What Agencies Need to Know Now",
    "kind": "press",
@@ -11,7 +38,7 @@
   },
   {
    "date": "2026-10-31",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-31",
    "headline": "Medical Privacy Redaction in Body Camera Footage",
    "kind": "press",
@@ -20,7 +47,7 @@
   },
   {
    "date": "2026-10-30",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-30",
    "headline": "Redaction Deadlines Are Getting Shorter",
    "kind": "press",
@@ -29,7 +56,7 @@
   },
   {
    "date": "2026-10-21",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Forensic Metadata Analysis: What It Can and Cannot Prove",
    "kind": "press",
@@ -38,7 +65,7 @@
   },
   {
    "date": "2026-10-09",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-09",
    "headline": "Interview Room Recording Quality and Downstream Risk",
    "kind": "press",
@@ -47,7 +74,7 @@
   },
   {
    "date": "2026-10-02",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-06",
    "headline": "Audio Chain of Custody: A Forensic Checklist",
    "kind": "press",
@@ -56,7 +83,7 @@
   },
   {
    "date": "2026-09-26",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Body Camera Redaction Laws: What Agencies Must Do Now",
    "kind": "press",
@@ -65,7 +92,7 @@
   },
   {
    "date": "2026-09-18",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Forensic Audio Enhancement: What It Can and Cannot Do",
    "kind": "press",
@@ -74,39 +101,12 @@
   },
   {
    "date": "2026-09-18",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "AI Video Redaction: What Makes It Court-Defensible",
    "kind": "press",
    "kind_rule": null,
    "url": "https://focalforensics.com/blog/ai-video-redaction-defensible"
-  },
-  {
-   "date": "2026-09-04",
-   "date_source": "time",
-   "first_seen": "2026-09-10",
-   "headline": "School Surveillance Video Redaction Under FERPA",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://focalforensics.com/blog/school-surveillance-video-redaction-ferpa"
-  },
-  {
-   "date": "2026-08-31",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Colorado Body Camera Records Law: 2026 Update",
-   "kind": "product",
-   "kind_rule": "Update",
-   "url": "https://focalforensics.com/blog/colorado-body-camera-records-law-2026"
-  },
-  {
-   "date": "2026-08-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Body Camera Public Records Law: What Changed in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://focalforensics.com/blog/body-camera-public-records-law-2026"
   }
  ],
  "profile": {

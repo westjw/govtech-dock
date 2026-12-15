@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Boldyn Networks becomes official digital infrastructure sponsor of Pallacanestro Cant\u00f9",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boldyn.com/news/boldyn-networks-becomes-official-digital-infrastructure-sponsor-of-pallacanestro-cantu"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Verizon and Boldyn Networks expand 5G connectivity across critical New York City Subway tunnels",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Charlotte Hornets scale cellular 5G connectivity across Spectrum Center and new Novant Health Performance Center with Boldyn Networks",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "Viterbo chooses Boldyn Networks to monitor the environment and plan the city of the future",
    "kind": "contract",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-11-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Army expands high-speed barracks Wi-Fi at Fort Riley and Fort Wainwright",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-11-05",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "86% of students face campus connectivity issues, but just one in five report problems to IT",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "leadership",
    "kind_rule": "appoints",
    "url": "https://www.boldyn.com/news/smart-city-roma-appoints-brendan-oreilly-as-chairman-of-the-board"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "index-text",
-   "first_seen": "2026-10-29",
-   "headline": "Radford University resets the student experience with connectivity that feels like home",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.boldyn.com/news/radford-university-resets-the-student-experience-with-connectivity-that-feels-like-home"
   }
  ],
  "profile": {

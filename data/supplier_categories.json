@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generated": "2026-12-03",
+ "generated": "2026-12-15",
  "note": "Suppliers in the govtech sectors and categories (data/schema.json). Every assignment quotes its source; status follows the owner's rule that nothing is published without a confirmed website.",
  "sectors": [
   {
@@ -54647,8 +54647,8 @@
   {
    "supplier_id": "spatco-energy-solutions",
    "name": "SPATCO Energy Solutions",
-   "status": "publish",
-   "website": "https://www.spatco.com/"
+   "status": "held",
+   "held": "website not confirmed by what it sells"
   },
   {
    "supplier_id": "spectrashield-liner-systems",
@@ -54689,8 +54689,8 @@
   {
    "supplier_id": "key-systems-inc",
    "name": "Key Systems, Inc.",
-   "status": "publish",
-   "website": "https://www.keystorage.com/"
+   "status": "held",
+   "held": "website not confirmed by what it sells"
   },
   {
    "supplier_id": "morse-watchmans-inc",
@@ -54939,6 +54939,50 @@
    "name": "BEICAD Plasma Molecular Disintegrator",
    "status": "held",
    "held": "no website"
+  },
+  {
+   "supplier_id": "drexel-university",
+   "name": "Drexel University",
+   "status": "publish",
+   "website": "https://www.online.drexel.edu"
+  },
+  {
+   "supplier_id": "taese",
+   "name": "TAESE",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "time-timer-llc",
+   "name": "Time Timer, LLC.",
+   "status": "publish",
+   "website": "https://www.timetimer.com"
+  },
+  {
+   "supplier_id": "azavar-localgov",
+   "name": "Azavar/Localgov",
+   "status": {
+    "merged_into": {
+     "kind": "company",
+     "id": "azavar"
+    }
+   }
+  },
+  {
+   "supplier_id": "csg",
+   "name": "CSG",
+   "status": "publish",
+   "website": "https://www.csgi.com/"
+  },
+  {
+   "supplier_id": "fluxx-labs",
+   "name": "Fluxx Labs",
+   "status": {
+    "merged_into": {
+     "kind": "company",
+     "id": "fluxx"
+    }
+   }
   },
   {
    "supplier_id": "telephone-town-hall-meeting",
@@ -55717,16 +55761,6 @@
     "merged_into": {
      "kind": "company",
      "id": "with"
-    }
-   }
-  },
-  {
-   "supplier_id": "azavar-localgov",
-   "name": "Azavar/Localgov",
-   "status": {
-    "merged_into": {
-     "kind": "company",
-     "id": "azavar"
     }
    }
   },
@@ -138528,11 +138562,11 @@
   },
   {
    "supplier_id": "spatco-energy-solutions",
-   "industry": "public-works/water",
-   "basis": "own_site",
+   "industry": "k12-schools/transportation",
+   "basis": "conference",
    "source": {
-    "url": "https://spatco.com/shop",
-    "quote": "Manholes & Spill Containers"
+    "url": "https://homebase.map-dynamics.com/napt2026/floorplan",
+    "quote": "SPATCO Energy Solutions"
    }
   },
   {
@@ -138591,11 +138625,11 @@
   },
   {
    "supplier_id": "key-systems-inc",
-   "industry": "public-works/fleet-and-asset-mgmt",
-   "basis": "own_site",
+   "industry": "utilities-energy/grid-and-energy",
+   "basis": "conference",
    "source": {
-    "url": "https://www.keystorage.com/",
-    "quote": "Ensure the security and safety of your company with KSI \u2013 the industry leader in asset management."
+    "url": "https://dt2027.mapyourshow.com/8_0/explore/exhibitor-alphalist.cfm",
+    "quote": "Key Systems, Inc."
    }
   },
   {
@@ -138627,11 +138661,11 @@
   },
   {
    "supplier_id": "dnv-usa-inc",
-   "industry": "general-gov/hr-and-workforce",
+   "industry": "utilities-energy/grid-and-energy",
    "basis": "own_site",
    "source": {
-    "url": "https://www.dnv.us/about/diversity-dei/north-america/",
-    "quote": "Regional Manager, GSS HR North America"
+    "url": "https://www.dnv.us/about/in-brief/our-history/",
+    "quote": "These included renewable energy, carbon reduction and energy efficiency, power generation, transmission and distribution."
    }
   },
   {
@@ -138938,6 +138972,42 @@
    "source": {
     "url": "https://wasteexpo2027.smallworldlabs.com/exhibitors",
     "quote": "BEICAD Plasma Molecular Disintegrator"
+   }
+  },
+  {
+   "supplier_id": "drexel-university",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "Drexel University"
+   }
+  },
+  {
+   "supplier_id": "taese",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "TAESE"
+   }
+  },
+  {
+   "supplier_id": "time-timer-llc",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "Time Timer, LLC."
+   }
+  },
+  {
+   "supplier_id": "csg",
+   "industry": "general-gov/finance-and-erp",
+   "basis": "own_site",
+   "source": {
+    "url": "https://www.csgi.com/",
+    "quote": "Financial Services Fiber Healthcare Insurance Government Media & Tech Retail Telecommunications Tolling Utilities"
    }
   }
  ]

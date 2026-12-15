@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "time",
+   "first_seen": "2026-12-15",
+   "headline": "Creatio Unveils Always-On AI Experience and Expanded AI Platform and Industry Capabilities in Winter 2027 Release",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://www.creatio.com/company/news/25130"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "time",
    "first_seen": "2026-12-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.creatio.com/company/news/25091"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "time",
-   "first_seen": "2026-11-12",
-   "headline": "Creatio Winter 2027 Release Event to Showcase What\u2019s Next for AI, CRM and Industry Workflows",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.creatio.com/company/news/25078"
   }
  ],
  "profile": {

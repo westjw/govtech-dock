@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Doomers, Gloomers, Zoomers & Bloomers with Michael Nieling and Ben Moskowitz",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fluxx.io/blog/doomers-gloomers-zoomers-bloomers-michael-nieling-ben-moskowitz"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-12",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fluxx.io/blog/types-of-nonprofit-foundations"
-  },
-  {
-   "date": "2026-09-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Nonprofit Technology Strategy: What To Prioritize & Roadmap",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.fluxx.io/blog/nonprofit-technology-strategy"
   }
  ],
  "profile": {

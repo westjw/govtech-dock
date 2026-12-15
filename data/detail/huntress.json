@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "A TerminalFix Lure to Hands-on-Keyboard Intrusion",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Aurora Ransomware: From VPN Access to Encryption",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/aurora-ransomware"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Hostile Harbor Phishing Kit: Scripted Account Takeover | Huntress",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/hostile-harbor-phishing-kit"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.huntress.com/blog/detecting-artex-intrusions"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-04",
-   "headline": "Defending Forward: Huntress Selected to Help Protect America's Critical Infrastructure",
-   "kind": "contract",
-   "kind_rule": "Selected to",
-   "url": "https://www.huntress.com/blog/huntress-blue-team-resilient-si"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-04",
-   "headline": "ClickFix Incident Response: A No-Shame Playbook | Huntress",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/clickfix-incident-response"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "Operation Broken Ledger: Scrambaiters Take on Cybercrime",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/operation-broken-ledger"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "Celebrating Verkada's 2026 Safety Champions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verkada.com/blog/celebrating-verkadas-2026-safety-champions/"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "index-text",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.verkada.com/blog/introducing-the-aw33-wireless-access-controller/"
-  },
-  {
-   "date": "2026-09-16",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "Announcing the Upcoming Thermal Camera Series",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.verkada.com/blog/thermal-camera-series/"
   }
  ],
  "profile": {

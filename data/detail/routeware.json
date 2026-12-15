@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-04",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "Food Waste Collection Rounds Only Pay Off When the Caddies Come Out",
    "kind": "press",

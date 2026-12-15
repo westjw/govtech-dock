@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "PSTrax and Handtevy Connect Clinical and Controlled Substance Records for Fire and EMS Agencies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pstrax.com/news/pstrax-partners-with-handtevy-controlled-substance-tracking"
+  },
+  {
    "date": "2026-11-19",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Why Human Support Still Matters in Public Safety Software",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "PSTrax and ImageTrend Partner to Connect Clinical Documentation and Controlled Substance Tracking for Fire and EMS",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-06-26",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "PPE Accountability Is a Safety Issue. It's Time to Manage It Like One - Part 1.",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://pstrax.com/news/bloomington-police-improves-fleet-and-inventory-management"
-  },
-  {
-   "date": "2026-05-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Building a Mental Readiness Program",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://pstrax.com/news/building-a-mental-readiness-program"
   }
  ],
  "profile": {

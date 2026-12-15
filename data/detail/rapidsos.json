@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "What the NSA\u2019s quantum advisory means for 911 centers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rapidsos.com/blog/what-the-nsas-quantum-advisory-means-for-911-centers/"
+  },
+  {
+   "date": "2026-10-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "How to evaluate AI vendors for 911: five tests before you buy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rapidsos.com/blog/how-to-evaluate-ai-vendors-for-911-five-tests-before-you-buy/"
+  },
+  {
    "date": "2026-10-09",
    "date_source": "dateline",
    "first_seen": "2026-10-09",
@@ -8,6 +26,69 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://rapidsos.com/blog/rapidsos-and-siento-partner-to-provide-first-responders-anonymous-one-click-access-to-peer-support/"
+  },
+  {
+   "date": "2026-08-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Emergency SOS Live Video Is Now Available to Emergency Communications Centers in Brazil",
+   "kind": "product",
+   "kind_rule": "Now Available",
+   "url": "https://rapidsos.com/blog/emergency-sos-live-video-is-now-available-to-emergency-communications-centers-in-brazil/"
+  },
+  {
+   "date": "2026-08-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "How to Choose an Alyssa\u2019s Law Compliant Silent Panic Alarm System",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rapidsos.com/blog/how-to-choose-an-alyssas-law-compliant-silent-panic-alarm-system/"
+  },
+  {
+   "date": "2026-08-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Surviving the Summer 911 Surge",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rapidsos.com/blog/surviving-the-summer-911-surge/"
+  },
+  {
+   "date": "2026-07-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Lessons from the World Cup\u2019s Safety Playbook for Large-Scale Events",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rapidsos.com/blog/lessons-from-the-world-cups-safety-playbook-for-large-scale-events/"
+  },
+  {
+   "date": "2026-06-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Meet the Safety Network",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rapidsos.com/blog/meet-the-safety-network/"
+  },
+  {
+   "date": "2026-05-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "From AT&T to North Carolina: The Future of 911 Is Already Here",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rapidsos.com/blog/from-att-to-north-carolina-the-future-of-911-is-already-here/"
+  },
+  {
+   "date": "2025-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Google and RapidSOS Enable Emergency Live Video on Android for 911",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rapidsos.com/blog/google-and-rapidsos-enable-emergency-live-video-on-android-for-911/"
   },
   {
    "date": "2024-10-02",

@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-14",
+   "headline": "DroneShield Delivers Counter-UAS Capability to U.S. Air Forces Central",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.droneshield.com/media/press-releases/droneshield-delivers-counter-uas-capability-us-air-forces-central"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Opinion: \u201cI sensed a feeling of abandonment on my trip to Ukraine\u201d",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.droneshield.com/media/news/o69uvi492900h0dqc5rdaz2y8vznoa"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "time",
+   "first_seen": "2026-12-14",
+   "headline": "DroneShield Appoints Non-Executive Director",
+   "kind": "leadership",
+   "kind_rule": "Appoints",
+   "url": "https://www.droneshield.com/media/press-releases/droneshield-appoints-non-executive-director-richard-dammery"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "time",
    "first_seen": "2026-12-07",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.droneshield.com/media/press-releases/droneshield-q4-software-release-helps-operators-detect-identify-and-defeat-drone-threats-faster"
-  },
-  {
-   "date": "2026-10-07",
-   "date_source": "time",
-   "first_seen": "2026-10-07",
-   "headline": "DroneShield Access Portal Recognised with Australian Good Design Award",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.droneshield.com/media/press-releases/droneshield-access-portal-recognised-with-australian-good-design-award"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "time",
-   "first_seen": "2026-10-06",
-   "headline": "DroneShield Appoints Joint Company Secretary",
-   "kind": "leadership",
-   "kind_rule": "Appoints",
-   "url": "https://www.droneshield.com/media/press-releases/droneshield-appoints-joint-company-secretary-candice-driver"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-06",
-   "headline": "How ADS-B and AIS Illuminate the Full Counter-Drone Picture",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.droneshield.com/blog/how-ads-b-and-ais-illuminate-the-full-counter-drone-picture"
   }
  ],
  "profile": {

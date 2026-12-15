@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "card-date",
+   "first_seen": "2026-12-15",
+   "headline": "Milwaukee County Transit System Introduces New Digital Booking and Real-Time Ride Tracking for Transit Plus riders",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://spare.com/press-releases/milwaukee-county-transit-system-introduces-new-digital-booking-and-real-time-ride-tracking-for-transit-plus-riders"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "card-date",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://spare.com/press-releases/spare-partners-with-citemobil-to-modernize-paratransit-operations-in-western-ile-de-france"
-  },
-  {
-   "date": "2026-01-07",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "BC Transit Partners with Vancouver-Based Spare to Modernize handyDART Transportation Across 29 B.C. Communities",
-   "kind": "contract",
-   "kind_rule": "Transit Partners with",
-   "url": "https://spare.com/press-releases/bc-transit-partners-with-vancouver-based-spare-to-modernize-handydart-transportation-across-29-b-c-communities"
   }
  ],
  "profile": {

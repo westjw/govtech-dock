@@ -1,7 +1,16 @@
 {
  "news": [
   {
-   "date": "2026-11-24",
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-14",
+   "headline": "Cooperative Purchasing for US Airports",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aerosimple.com/blog/cooperative-purchasing-for-us-airports"
+  },
+  {
+   "date": "2026-12-14",
    "date_source": "time",
    "first_seen": "2026-11-25",
    "headline": "Why Airport Maps Matter More Than You Think",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aerosimple.com/blog/what-airport-boards-should-ask-before-approving-new-tech"
-  },
-  {
-   "date": "2026-02-18",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "Multi-Level Approvals Without Bottlenecks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.aerosimple.com/blog/multi-level-approvals-without-bottlenecks"
   }
  ],
  "profile": {

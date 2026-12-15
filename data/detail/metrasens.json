@@ -1,8 +1,8 @@
 {
  "news": [
   {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
+   "date": "2026-12-10",
+   "date_source": "index-text",
    "first_seen": "2026-12-12",
    "headline": "Joint Commission\u2019s 2027 Sentinel Event Changes: What MRI Professionals Need to Know",
    "kind": "press",
