@@ -42590,6 +42590,23 @@ def check_the_welcome_names_what_changed_and_what_did_not() -> int:
         if want not in text.lower() or want not in html.lower():
             errors += fail(f"the welcome does not say {want} stays ours, so "
                            f"the claimant learns it by being refused")
+    # CLAIM NOW, POST SOON (owner, 2026-12-11: "Launch with 'claim your page
+    # now, post jobs soon'"). A verified claimant links roles already posted
+    # elsewhere; "your ... roles go straight onto your page" right before
+    # "Posting jobs is coming soon" read as posting now (review, 2026-12-14)
+    import html as _h
+    for half, body in (("text", text), ("HTML", _h.unescape(re.sub(r"<[^>]+>", " ", html)))):
+        flat = " ".join(body.split())
+        if "the roles you link go straight onto your page" not in flat \
+                or "Posting jobs is coming soon" not in flat:
+            errors += fail(f"the {half} welcome does not say the roles you link go onto your page "
+                           f"and posting jobs is coming soon")
+        # (not "open roles" alone: the mail's footer is the brand line, "open
+        # roles at technology companies that serve ...")
+        said = re.search(r"\byour (open )?roles\b|\bopen roles go\b", flat, re.I)
+        if said:
+            errors += fail(f"the {half} welcome speaks of the claimant's roles as if posted here: "
+                           f"{flat[max(0, said.start() - 40):said.end() + 40]!r}")
     if "acme" not in sub.lower():
         errors += fail("the welcome subject does not name the company")
     # NOT "no @ anywhere" - the mail shell carries @media in its CSS, and a
@@ -42601,6 +42618,32 @@ def check_the_welcome_names_what_changed_and_what_did_not() -> int:
     masked = VC.mask("somebody@acme.com")
     if "somebody" in masked or "@acme.com" not in masked:
         errors += fail(f"verify_claims.mask does not mask: {masked}")
+    return errors
+
+
+def check_the_claim_page_links_roles_and_posts_none_yet() -> int:
+    """The claim page says what an employer can do now: claim its page, and
+    link a role it already posted on its own site or applicant tracking
+    system. Posting jobs is coming soon (owner, 2026-12-11: "Launch with
+    'claim your page now, post jobs soon'"), so the page never speaks of a
+    role posted HERE: the "Link a role" pane said "Posted roles expire after
+    60 days" (review, 2026-12-14).
+    """
+    import html as _h
+    errors = 0
+    src = (ROOT / "claim.html").read_text()
+    flat = " ".join(_h.unescape(re.sub(r"<[^>]+>", " ", src)).split())
+    if "Posting jobs is coming soon" not in flat:
+        errors += fail("claim.html no longer says posting jobs is coming soon")
+    i = src.find('id="pane-job"')
+    pane = src[i:src.find('id="m-job"', i)] if i >= 0 else ""
+    pane = " ".join(_h.unescape(re.sub(r"<[^>]+>", " ", pane)).split())
+    if "Link a role" not in pane or "Linked roles expire after 60 days unless your board still carries them" not in pane:
+        errors += fail(f"claim.html's Link a role pane does not say linked roles expire after 60 days "
+                       f"unless the company's board still carries them: {pane[:200]!r}")
+    for said in re.finditer(r"\bposted roles?\b|\bpost (a|your) (role|job)s?\b|\bposting roles\b", flat, re.I):
+        errors += fail(f"claim.html speaks of posting a role here while posting jobs is coming soon: "
+                       f"{flat[max(0, said.start() - 40):said.end() + 40]!r}")
     return errors
 
 
@@ -93759,6 +93802,7 @@ def main() -> int:
     errors += check_the_logo_fetch_never_raises()
     errors += check_the_two_self_serve_lists_agree()
     errors += check_the_welcome_names_what_changed_and_what_did_not()
+    errors += check_the_claim_page_links_roles_and_posts_none_yet()
     errors += check_a_company_can_correct_its_own_record()
     errors += check_the_two_applier_lists_agree()
     errors += check_the_claim_queue_draws_what_was_sent()

@@ -168,9 +168,13 @@ def sync_claims_registrable(url: str) -> str:
 # fall behind what actually goes live: `profile` was self-serve and unnamed
 # here, so a claimant whose write-up appeared unreviewed had been told a
 # person would read it first. check_the_welcome_names_what_changed_and_what_
-# did_not walks the list rather than three hardcoded words.
-PLAIN = {"description": "description", "profile": "write-up",
-         "logo": "logo", "job": "open roles"}
+# did_not walks the list rather than three hardcoded words. Each is written
+# as the welcome says it. A `job` is a role the company already posted on its
+# own site or applicant tracking system and LINKED here (claim.html "Link a
+# role"): "the roles you link", never "your roles", which read as posting
+# here while posting jobs is coming soon (review, 2026-12-14).
+PLAIN = {"description": "your description", "profile": "your write-up",
+         "logo": "your logo", "job": "the roles you link"}
 
 
 def live_now() -> list[str]:
@@ -214,7 +218,7 @@ def welcome(row: dict) -> tuple[str, str, str]:
     page = page_url(row["company_id"])
     sub = f"You can edit {row['name']} on {brand.NAME}"
     goes = live_now()
-    listed = ", ".join("your " + g for g in goes[:-1]) + " and your " + goes[-1]
+    listed = ", ".join(goes[:-1]) + " and " + goes[-1]
     text = (
         f"{row['name']} is verified on {brand.NAME}.\n\n"
         f"From now on {listed} go straight onto your page - no review, no "
