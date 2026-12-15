@@ -14280,6 +14280,27 @@ def check_a_job_ads_boilerplate_names_no_buyer() -> int:
         ("Giving back: Acme volunteers built a playground with the city parks department.", ()),
         ("We believe in giving back: last year we raised $50,000 for public schools in our city.",
          ()),
+        # the seventh review's pins: our customers and the front office in a verb's object,
+        # riders after a pass, run by Acme volunteers, personnel and professionals in a
+        # former list, and a donations product
+        ("Manage reduced-fare subsidies for our agency customers' transit riders.",
+         ("Transit & Parking",)),
+        ("Collect registration fees for youth sports leagues at the front office or online.",
+         ("Parks & Rec",)),
+        ("Support discounted passes for public transit riders and seniors.",
+         ("Transit & Parking",)),
+        ("Toy drives for foster care agencies, run by Acme volunteers each December.", ()),
+        ("Our sales team includes former teachers and school district personnel, and transit "
+         "agencies use our app.",
+         ("Transit & Parking",)),
+        ("Our team includes former police officers and public safety professionals, and courts "
+         "use our software.",
+         ("Courts & Justice",)),
+        ("Sell our donations platform to public libraries, library foundations and parks "
+         "departments.",
+         ("General Gov", "Parks & Rec")),
+        ("Sell our donations and payments software to school districts and education foundations.",
+         ("K-12 Schools",)),
     )
     boilerplate += tuple(text for text, groups in labelled if not groups)
     buyers += tuple((text, g) for text, groups in labelled for g in groups)
