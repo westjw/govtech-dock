@@ -484,7 +484,20 @@ Worker (`deploy/digest-cron/`). Until step 4, nothing changes: the nightly
 sends as it always has and the morning job does a dry run.
 
 **Your steps:**
-1. Once this is on main, nothing changes for subscribers yet.
+0. **Before this goes on main: tag rulesets.** From its first night on main
+   the nightly creates a tag, `digests/<date>`, before each weekday's
+   digests. GitHub → the repository → Settings → Rules → Rulesets: if a
+   ruleset there covers tags, let GitHub Actions create tags matching
+   `digests/*` (or take `digests/*` out of what it covers). With no tag
+   ruleset there is nothing to do. Skipped, nobody loses a digest before
+   step 4 (the nightly sends anyway and opens an issue, "The alert digests
+   need a look", every weekday until it is fixed); after step 4 no digest
+   goes out at all, because nobody can claim the day.
+1. Once this is on main, nothing changes for subscribers: the nightly sends
+   as it always has. What is new is the tag: each weekday the nightly first
+   creates `digests/<date>` (GitHub → Code → Tags lists them), which is how a
+   day's digests are sent once and only once. Leave them; they commit nothing
+   and build nothing.
 2. Make the GitHub token and deploy the Worker: `deploy/digest-cron/README.md`,
    steps 1 and 2.
 3. On the next weekday, check GitHub → Actions → **morning-digests**: a run
@@ -502,10 +515,6 @@ sends as it always has and the morning job does a dry run.
    nobody is mailed that day. Expect one weekday with no digest for daily
    subscribers: the evening digest carried that night's roles, and the next
    one is the following morning's.
-5. If a repository ruleset covers tags (Settings → Rules → Rulesets), let
-   GitHub Actions create tags matching `digests/*`, or the claim cannot be
-   made and nothing is sent (the run fails and says so). With no tag
-   ruleset there is nothing to do.
 
 **To hand it back to the nightly:** delete the variable, or set it to
 anything but `1`. **If morning-digests goes red:** "sent by the fallback
@@ -517,10 +526,10 @@ after a nightly that succeeded): it says so in a warning and in one issue
 assigned to you, "The alert digests need a look". "The nightly did" there
 means the morning sent nothing that day and the nightly sent last night's
 roles instead (the Worker again); "sent them anyway" means the day could
-not be claimed before the morning was live (a tag ruleset, step 5); "sent nothing" means
-it could not tell whether a morning run had. Close the issue when you have
-looked. Never re-run refresh.yml to send a digest: it re-runs the whole
-night.
+not be claimed before the morning was live (a tag ruleset: step 0); "sent
+nothing" means it could not tell whether a morning run had. Close the issue
+when you have looked. Never re-run refresh.yml to send a digest: it re-runs
+the whole night.
 
 ## 3. Signed-in only until launch (decided 2026-10-05)
 **Read §3a first. Since 2026-11-13 Access covers `/admin` ONLY, for good.**

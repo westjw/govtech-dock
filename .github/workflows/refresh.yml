@@ -436,7 +436,7 @@ jobs:
         #   claim_trouble=sent  the morning is not live and the day could not
         #                       be claimed after three tries, so the nightly
         #                       sent anyway, as before the claim existed (a tag
-        #                       ruleset: DEPLOY.md §3g)
+        #                       ruleset: DEPLOY.md §3g, step 0)
         #   claim_trouble=held  standing in, the day could not be claimed, so
         #                       nothing was sent: a morning run may have
         if: ${{ always() && (steps.digests.outputs.stood_in == '1' || steps.digests.outputs.claim_trouble != '') }}
@@ -446,7 +446,7 @@ jobs:
         run: |
           DAY=$(date +%F)
           if [ "$TROUBLE" = "sent" ]; then
-            SAID="$DAY: the nightly could not claim the day's alert digests (the tag digests/$DAY) after three tries, and sent them anyway, as before the morning job existed. If a repository ruleset covers tags, let GitHub Actions create digests/* (DEPLOY.md §3g); if not, GitHub did not answer and nothing is needed."
+            SAID="$DAY: the nightly could not claim the day's alert digests (the tag digests/$DAY) after three tries, and sent them anyway, as before the morning job existed. If a repository ruleset covers tags, let GitHub Actions create digests/* (DEPLOY.md §3g, step 0); if not, GitHub did not answer and nothing is needed."
           elif [ "$TROUBLE" = "held" ]; then
             SAID="$DAY: no morning run had claimed the day's alert digests by the nightly's send step, and the nightly could not claim the day either (three tries), so it sent nothing: a morning run may have. If none did, those roles go out in the next digest. Check digest.yml's runs and the Worker sledjobs-digest-clock (deploy/digest-cron/README.md)."
           else

@@ -16340,6 +16340,32 @@ def check_the_digest_switch_has_one_sender() -> int:
                 errors += fail("refresh.yml's stand-in alarm fails the run: daily-refresh then "
                                "concludes as a failure and role-review.yml, which runs only after "
                                "one that succeeded, skips the night")
+    # ---- the owner's steps, DEPLOY.md §3g, in the order the code needs them -------
+    # The nightly creates digests/<date> from its first night on main, so a tag
+    # ruleset is checked BEFORE the merge, not after the switch (review,
+    # 2026-12-14: step 5 came after it, and after the switch a ruleset stops
+    # every weekday's digests). And the switch has one window that costs a day.
+    deploy = (ROOT / "DEPLOY.md").read_text()
+    m = re.search(r"^## 3g\. Morning digests.*?(?=^## )", deploy, re.S | re.M)
+    if not m:
+        errors += fail("DEPLOY.md has no '## 3g. Morning digests': the owner's half of the move")
+    else:
+        steps_ = {int(n): " ".join(body.split()) for n, body in
+                  re.findall(r"^(\d+)\. (.*?)(?=^\d+\. |^\*\*|\Z)", m.group(0), re.S | re.M)}
+        ruleset = min((n for n, s_ in steps_.items() if "Rulesets" in s_), default=None)
+        on_main = min((n for n, s_ in steps_.items() if "Once this is on main" in s_), default=None)
+        switch_ = min((n for n, s_ in steps_.items() if "`MORNING_DIGESTS`" in s_), default=None)
+        if ruleset is None or on_main is None or ruleset >= on_main:
+            errors += fail(f"DEPLOY.md §3g checks tag rulesets in step {ruleset}, after the step "
+                           f"that puts this on main ({on_main}): the nightly claims digests/<date> "
+                           f"from its first night there")
+        if on_main is not None and "digests/<date>" not in steps_[on_main]:
+            errors += fail("DEPLOY.md §3g's on-main step does not say the nightly now creates "
+                           "the tag digests/<date>")
+        if switch_ is None or "Any day, any time" in steps_.get(switch_, "") or \
+                "06:30 to 09:00" not in steps_.get(switch_, ""):
+            errors += fail("DEPLOY.md §3g's switch step does not name the window that costs a "
+                           "day (a weekday between 06:30 and 09:00 New York time)")
     # ---- digest.yml, read as the structure it is ----------------------------------
     path = wf_dir / "digest.yml"
     if not path.exists():
