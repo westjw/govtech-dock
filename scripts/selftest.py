@@ -60490,7 +60490,8 @@ def check_rename_group_sends_old_names_where_members_went() -> int:
         kept alike) follow "to"; an empty category removed with no "to" and a
         catch-all are DROPPED from a phrase list rather than widened to the
         sector, and a phrase list's only target is left for a person; every
-        line rewritten or dropped is printed for a person to check;
+        line rewritten or dropped is printed for a person to check, past 60
+        of them too;
       - a split, removed or merged category's SLED HQ key is dropped, or
         carried to the category this run made for it;
       - write() stopped part way - a data file or a code file - puts back
@@ -60570,12 +60571,14 @@ def check_rename_group_sends_old_names_where_members_went() -> int:
              "agent_proposals.json": {"card:uniform": {"kind": "card", "id": "uniform", "status": "pending",
                                                        "sector": merge_from[0], "category": merge_from[1]}},
              "suppliers.json": [{"id": "s1", "name": "S1", "sector": merge_from[0], "category": merge_from[1]}]}
-    # the sample's phrase lists: each shape a regroup meets
+    # the sample's phrase lists: each shape a regroup meets, and past 60
+    # lines rewritten in all, so every one of them must still be printed
     concepts = [("sample split", [split_p, (sa["name"], other)]),
                 ("sample merge", [merge_from, merge_to]),
                 ("sample emptied", [rm_p, (sa["name"], other)]),
                 ("sample only", [only_p]),
                 ("sample catch-all", [(ss_sector, CA), (sa["name"], other)])]
+    concepts += [(f"sample merge {k}", [merge_from, (sa["name"], other)]) for k in range(32)]
     with _alias_sandbox(files) as tmp:
         (tmp / "companies.json").write_text(json.dumps(cos, indent=2) + "\n")
         root = pathlib.Path(tempfile.mkdtemp(prefix="gtd-rename-to-"))
@@ -60675,9 +60678,16 @@ def check_rename_group_sends_old_names_where_members_went() -> int:
                 if left:
                     errors += fail(f"rename_group.py stopped at {label} leaves journal entries for writes it took "
                                    f"back (check_journal_matches_reality reads them as unjournalled writes): {left[:2]}")
-            # 3. the regroup
+            # 3. the regroup. Every line it rewrites or drops in a code map is
+            # printed, however many
+            plan = RG.plan_schema(box, moves, RG._dict_literal(st, "SECTOR_KEYS"), sc_keys)
+            retargeted = RG.plan_code(root, plan)["retargeted"]
             if run(moves, True) != 0:
                 return errors + fail(f"rename_group.py refused the sample regroup: {said[-6:]}")
+            unsaid = [x for x in retargeted if f"    {x}" not in said]
+            if len(retargeted) <= 60 or unsaid:
+                errors += fail(f"rename_group.py rewrote or dropped {len(retargeted)} code-map line(s) and did not "
+                               f"print {len(unsaid)} of them: {unsaid[:2]}")
             new = json.loads((tmp / "schema.json").read_text())
             got_map = new.get("renamed") or {}
             want_map = {j(*split_p): j(*new_pair), j(*merge_from): j(*merge_to), j(*rm_p): rm_p[0],

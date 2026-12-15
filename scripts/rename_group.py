@@ -1116,10 +1116,9 @@ def run(moves: list, data_dir: pathlib.Path, root: pathlib.Path, do_write: bool,
     if code["retargeted"]:
         out(f"  rewritten or dropped where a split, removed or merged group was named "
             f"({len(code['retargeted'])}); check each says what the words mean now:")
-        for line in code["retargeted"][:60]:
+        # every one, however many: a person checks each (review, 2026-12-15)
+        for line in code["retargeted"]:
             out(f"    {line}")
-        if len(code["retargeted"]) > 60:
-            out(f"    ... and {len(code['retargeted']) - 60} more")
     if code["left"]:
         out(f"  still naming an old group ({len(code['left'])}; selftest "
             f"check_code_maps_name_only_live_groups is red while a code map does):")
