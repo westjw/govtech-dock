@@ -2064,6 +2064,36 @@ function openAdd(e){
   d.showModal();
   document.getElementById("add-url").focus();
 }
+/* A SIGNED-OUT SUBMIT KEEPS WHAT WAS TYPED (2026-12-14). The sign-in that
+   sendAdd asks for leaves this page and comes back with ?add=1, which
+   reopened an EMPTY form: the website and the note were gone. Just before
+   that link is followed (keepAddDraft, on its click), what is in the form is
+   kept in THIS TAB's sessionStorage - never localStorage, which would outlive
+   the tab, and never sent anywhere - and the ?add=1 that comes back puts it
+   in once and clears it (takeAddDraft, at boot). Storage refused (a private
+   window, a blocked site, a full quota): the form comes back empty, as it
+   did, and nothing else changes. */
+const ADD_DRAFT="sled-add-draft", ADD_FIELDS=["add-url","add-ctx","add-fax"];
+function keepAddDraft(){
+  try{
+    const d={};
+    for(const id of ADD_FIELDS){ const el=document.getElementById(id); if(el)d[id]=String(el.value||""); }
+    sessionStorage.setItem(ADD_DRAFT,JSON.stringify(d));
+  }catch{}
+}
+function takeAddDraft(){
+  let d=null;
+  try{
+    const s=sessionStorage.getItem(ADD_DRAFT);
+    sessionStorage.removeItem(ADD_DRAFT);   // once: a reload does not bring it back
+    d=JSON.parse(s||"null");
+  }catch{ return; }
+  if(!d||typeof d!=="object")return;
+  for(const id of ADD_FIELDS){
+    const el=document.getElementById(id);
+    if(el&&!el.value&&typeof d[id]==="string")el.value=d[id];
+  }
+}
 async function sendAdd(){
 /* THE FALLBACK LINK HAD NO ELEMENT BEHIND IT. Three places read
    document.getElementById("addco").href and nothing in this file has ever had
@@ -2115,6 +2145,9 @@ const ADD_FALLBACK="https://github.com/westjw/govtech-dock/issues/new?template=a
     msg.style.color="var(--ink)";
     msg.innerHTML="Suggestions are sent by signed-in members, so your note stays private. "
       +`<a href="${esc(signin)}">Sign in (free) to send this privately &rarr;</a>`;
+    // what was typed comes back with the form (keepAddDraft, takeAddDraft)
+    const a=msg.querySelector("a");
+    if(a)for(const t of ["click","auxclick"])a.addEventListener(t,keepAddDraft);
     return;
   }
   if(j && j.ok){
@@ -11100,8 +11133,11 @@ function start(d){
      at ?tab=submit, a tab this board never had, and landed on the job board
      with nothing to fill in (launch audit 2, 2026-10-09). With ?co= the
      context box starts on that company. The flag leaves the address once
-     read, so a reload does not reopen the form. */
+     read, so a reload does not reopen the form. Coming back from the
+     sign-in a signed-out Submit asked for, what was typed is put back first
+     (takeAddDraft), so the company's name does not replace the note. */
   if(wantAdd){
+    takeAddDraft();
     const o=addCo?(D.organizations||[]).find(x=>x.id===addCo):null;
     const ctx=document.getElementById("add-ctx");
     if(ctx&&o&&!ctx.value)ctx.value=`About ${o.name}: `;

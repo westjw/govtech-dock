@@ -9262,8 +9262,15 @@ key is added).
   any 403, or that word, as "Sign in (free) to send this privately", a link
   to `/signin?to=` this page with `?add=1`, which opens the form again; the
   GitHub route stays for not configured, the day full and the request lost.
+  **What was typed comes back with the form** (2026-12-14; the `?add=1`
+  reopened it empty): as that link is followed (`keepAddDraft`, on its
+  click), the form's fields are kept in that tab's sessionStorage, never
+  localStorage and never sent anywhere, and the `?add=1` boot puts them back
+  once and clears them (`takeAddDraft`), before `?co=` prefills the note.
+  Storage refused: the form comes back empty, as before. A sign-in finished
+  in another tab (a mail link opened there) has no draft to find.
   Held in `check_what_people_type_stays_out_of_the_public_repo` (sendAdd
-  run).
+  run, with a stub sessionStorage).
 - **Everything a claimant types stays in KV until a person accepts it**
   (owner, 2026-11-25, on a question card: "Private until reviewed"; it had
   crossed at the next nightly refresh, reviewed or not, and claim.html said

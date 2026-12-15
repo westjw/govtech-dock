@@ -7274,8 +7274,12 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
     # thanked for: sendAdd run as written, its page stubbed
     i = site.find("async function sendAdd(){")
     j = site.find("\n}\n", i)
+    d0 = site.find("const ADD_DRAFT=")
     if i < 0 or j < 0:
         errors += fail("index.html: sendAdd is gone, so the form's answer cannot be run")
+    elif not 0 <= d0 < i:
+        errors += fail("index.html: keepAddDraft/takeAddDraft (const ADD_DRAFT=...) are gone from "
+                       "before sendAdd, so a signed-out Submit loses what was typed at the sign-in")
     elif shutil.which("node"):
         script = (
             "const els = {};\n"
@@ -7284,10 +7288,15 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
             " checkValidity: () => true, reportValidity: () => {},"
             " getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; },"
             " setAttribute(k, v) { this.attrs[k] = String(v); },"
-            " removeAttribute(k) { delete this.attrs[k]; }});\n"
+            " removeAttribute(k) { delete this.attrs[k]; },"
+            # the one link the message draws, and the listeners put on it
+            " querySelector(q) { return q === 'a' && this.innerHTML.includes('<a ')"
+            " ? (this.link = this.link || {on: {}, addEventListener(t, f) {"
+            " (this.on[t] = this.on[t] || []).push(f); }}) : null; }});\n"
             "const document = {getElementById: mk};\n"
             "globalThis.location = {href: 'https://board.example/?tab=companies&co=acme'};\n"
             "const esc = (s) => String(s == null ? '' : s); const safeUrl = (u) => u;\n"
+            + site[d0:i] + "\n"
             + site[i:j + 2] + "\n"
             "(async () => { const out = {};\n"
             "  for (const kept of [true, false, null]) {\n"
@@ -7306,9 +7315,40 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
             " throw new SyntaxError('not JSON'); }})]]) {\n"
             "    for (const e of Object.keys(els)) delete els[e];\n"
             "    globalThis.fetch = answer; await sendAdd(); out[k] = els['add-msg'].innerHTML; }\n"
+            # what a signed-out visitor typed: kept as the sign-in link is
+            # followed, put back once by the ?add=1 that comes back
+            "  const store = {}; let touched = 0;\n"
+            "  const ss = {getItem: (k) => (k in store ? store[k] : null),"
+            " setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; }};\n"
+            "  const put = (name, v) => Object.defineProperty(globalThis, name,"
+            " {value: v, configurable: true, writable: true});\n"
+            "  put('sessionStorage', ss);\n"
+            "  Object.defineProperty(globalThis, 'localStorage', {configurable: true,"
+            " get() { touched++; return ss; }});\n"
+            "  const page = () => { for (const e of Object.keys(els)) delete els[e];"
+            " for (const f of ['add-url', 'add-ctx', 'add-fax']) mk(f).value = ''; };\n"
+            "  const follow = () => { const a = els['add-msg'].link;"
+            " for (const f of ((a && a.on.click) || [])) f({}); };\n"
+            "  const d = {};\n"
+            "  page(); mk('add-url').value = 'https://kept.example/'; mk('add-ctx').value = 'First words.';\n"
+            "  globalThis.fetch = async () => ({status: 403, json: async () => ({error: 'not_signed_in'})});\n"
+            "  await sendAdd(); d.before = Object.keys(store).length;\n"
+            "  mk('add-ctx').value = 'They sell to counties; the board is on Lever.';\n"
+            "  follow(); d.kept = JSON.stringify(store);\n"
+            "  page(); takeAddDraft();\n"
+            "  d.back = {url: els['add-url'].value, ctx: els['add-ctx'].value, left: Object.keys(store).length};\n"
+            "  page(); takeAddDraft(); d.again = {url: els['add-url'].value, ctx: els['add-ctx'].value};\n"
+            "  const no = () => { throw new Error('storage blocked'); };\n"
+            "  put('sessionStorage', {getItem: no, setItem: no, removeItem: no});\n"
+            "  try { page(); mk('add-url').value = 'https://kept.example/'; await sendAdd(); follow();\n"
+            "    const m = els['add-msg'].innerHTML; page(); takeAddDraft();\n"
+            "    d.blocked = {msg: m, url: els['add-url'].value}; }\n"
+            "  catch (e) { d.blocked = {msg: 'threw ' + e, url: ''}; }\n"
+            "  d.local = touched; out.draft = d;\n"
             "  console.log(JSON.stringify(out)); })();")
         r = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
         said = json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else {}
+        draft = said.pop("draft", None) or {}
         lost = "Your note could not be saved, so only the website went through."
         if not said or lost not in said.get("false", "") \
                 or lost in said.get("true", "") + said.get("null", ""):
@@ -7340,6 +7380,34 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
         if 'PENDING_URL.get("add")==="1"' not in site or "openAdd({preventDefault(){}})" not in site:
             errors += fail("index.html no longer opens the add-a-company form on ?add=1, so the "
                            "sign-in a signed-out Submit asks for does not come back to it")
+        # ...and what they typed comes back with it (2026-12-14): the ?add=1
+        # reopened an EMPTY form, the website and the note lost. Kept in this
+        # tab's sessionStorage as the sign-in link is followed (what is in the
+        # form then, not when the prompt was drawn), put back once, then
+        # gone; never localStorage; storage refused changes nothing else.
+        typed, note = "https://kept.example/", "They sell to counties; the board is on Lever."
+        if draft.get("before") != 0 or typed not in draft.get("kept", "") \
+                or note not in draft.get("kept", ""):
+            errors += fail(f"a signed-out Submit does not keep what is in the form as its sign-in link "
+                           f"is followed (kept before the link was followed: {draft.get('before')!r} "
+                           f"item(s); 0 due; kept on following it: {draft.get('kept')!r})")
+        if draft.get("back") != {"url": typed, "ctx": note, "left": 0}:
+            errors += fail(f"the form that ?add=1 reopens after the sign-in does not get back what was "
+                           f"typed, once, the draft then cleared: {draft.get('back')!r}")
+        if draft.get("again") != {"url": "", "ctx": ""}:
+            errors += fail(f"the draft came back a second time: {draft.get('again')!r}")
+        blocked = draft.get("blocked") or {}
+        if "Sign in (free) to send this privately" not in blocked.get("msg", "") or blocked.get("url"):
+            errors += fail(f"with this browser's storage refused, a signed-out Submit no longer asks "
+                           f"for the sign-in, or throws: {blocked!r}")
+        if draft.get("local") != 0:
+            errors += fail("the add-a-company draft touched localStorage, which outlives the tab; "
+                           "it belongs in this tab's sessionStorage only")
+        wa = site.find("if(wantAdd){")
+        ta = site.find("takeAddDraft();", wa)
+        if wa < 0 or not wa < ta < site.find("About ${o.name}", wa) or ta > site.find("openAdd(", wa):
+            errors += fail("the ?add=1 boot block does not put the kept draft back (takeAddDraft();) "
+                           "before the company's name prefills the note and the form opens")
 
     # 7. THE CLAIM PAGE SAYS WHAT GOES PUBLIC BEFORE IT IS SENT (privacy 7;
     # owner, 2026-11-25): what is written for the page stays private until it
