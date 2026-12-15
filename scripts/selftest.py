@@ -62192,6 +62192,38 @@ def check_rename_group_carries_the_key_hq_joins_on() -> int:
                 or plan["ck_carry"] != ([((s, carried), made)] if carried else []):
             errors += fail(f"{label}: {to} gets SLED HQ key {plan['category_keys'].get(made)!r}, not {want!r} "
                            f"(dropped {sorted(G.join(*p) for p in plan['ck_drop'])}, carried {plan['ck_carry']})")
+    # THE CARRY RULE IS HELD BEFORE ANYTHING IS WRITTEN (review, 2026-12-15,
+    # round 4): the export cannot tell a category added that carries a merged
+    # one's key from a category renamed that keeps its own, so selftest's
+    # check of it reads both as the category's own. _carry_unheld reads the
+    # run's `renamed` and keys - the source's sector renamed before the merge
+    # too - and plan_schema refuses a run it finds fault with.
+    ren = {"op": "rename", "from": s, "to": "Sample Renamed Sector"}
+    late = {"op": "merge", "from": "Sample Renamed Sector / Sample Ballots", "to": to}
+    try:
+        plan = RG.plan_schema(schema, [add, rolls, ren, late], sk, ck, weight)
+        right = plan["category_keys"]
+        wrong = {**right, made: keys["Sample Rolls"]}
+        if RG._carry_unheld(ck, plan["renamed"], right, {made}, weight) \
+                or right.get(made) != keys["Sample Ballots"]:
+            errors += fail(f"the carry of the key HQ joins 21 suppliers on, its sector renamed before the "
+                           f"merge, is found at fault, or not made: {right.get(made)}")
+        said = RG._carry_unheld(ck, plan["renamed"], wrong, {made}, weight)
+        if len(said) != 1 or "sample-probe/ballots (21)" not in said[0]:
+            errors += fail(f"{to} carrying sample-probe/rolls, which HQ joins no supplier on, where "
+                           f"sample-probe/ballots (21) was merged into it, is not found at fault: {said}")
+    except RG.Refused as e:
+        errors += fail(f"rename_group.py refused a merge after its sector was renamed: {e}")
+    keep_unheld = RG._carry_unheld
+    RG._carry_unheld = lambda *a: [f"{to} carries the probe key"]
+    try:
+        RG.plan_schema(schema, [add, ballots], sk, ck, weight)
+        errors += fail("rename_group.plan_schema does not refuse a run whose carry _carry_unheld finds at fault")
+    except RG.Refused as e:
+        if "the probe key" not in str(e) or "not in the moves" not in str(e):
+            errors += fail(f"rename_group.plan_schema's refusal of a carry at fault does not say it: {e}")
+    finally:
+        RG._carry_unheld = keep_unheld
     # run() reads the suppliers HQ joins on from the export, and says so
     files = {"schema.json": schema, "supplier_categories.json": {"assignments": [
         {"supplier_id": f"s{i}", "industry": "sample-probe/ballots"} for i in range(21)]}}
@@ -97555,45 +97587,73 @@ def check_every_category_keeps_its_industry_key() -> int:
         if len(_industries_hq_loses(probe, pk, {"Probe": "probe"}, m)) != want:
             errors += fail(f"an industry SLED HQ joins on, its category gone and its old name sent to "
                            f"{m.get('Probe / Gone', 'nowhere')}, is {'not ' if want else ''}reported lost")
-    # one HQ joins suppliers on, sent to a category that carries another key -
-    # an empty one's, carried there first - is lost; the empty one is not
+    # one HQ joins suppliers on, sent to a category carrying a key schema.json
+    # `renamed` never sent there - an empty one's, sent to the sector - is
+    # lost; the empty one is not. Sent there too, that key is the category's
+    # own: an added category carrying it reads exactly as one renamed (the
+    # carry is rename_group._carry_unheld's to hold), and nothing is lost.
     held = {"industries": probe["industries"] + [{"slug": "probe/empty", "name": "Empty", "sector": "probe"}],
             "assignments": [{"supplier_id": "s1", "industry": "probe/gone"}]}
-    for m, k, want in (({"Probe / Gone": "Probe / Made", "Probe / Empty": "Probe / Made"}, "probe/empty",
+    for m, k, want in (({"Probe / Gone": "Probe / Made", "Probe / Empty": "Probe"}, "probe/empty",
                         ["probe/gone"]),
+                       ({"Probe / Gone": "Probe / Made", "Probe / Empty": "Probe / Made"}, "probe/empty",
+                        []),
                        ({"Probe / Gone": "Probe / Made", "Probe / Empty": "Probe / Made"}, "probe/gone",
                         []),
                        ({"Probe / Gone": "Probe", "Probe / Empty": "Probe"}, None, [])):
         got = [x for x in ("probe/gone", "probe/empty") if any(repr(x) in line for line in _industries_hq_loses(
             held, {**pk, **({("Probe", "Made"): k} if k else {})}, {"Probe": "probe"}, m))]
         if got != want:
-            errors += fail(f"an industry HQ joins suppliers on, sent to {m['Probe / Gone']} carrying {k!r}: "
-                           f"reported lost {got}, not {want}")
+            errors += fail(f"an industry HQ joins suppliers on, sent to {m['Probe / Gone']} carrying {k!r} "
+                           f"(Empty sent to {m['Probe / Empty']}): reported lost {got}, not {want}")
     # one HQ joins suppliers on, merged into a category that keeps its own key
-    # (there before), or the smaller of two merged into one the run added, is
-    # a note to re-file its suppliers, not a FAIL; the larger sent where the
-    # smaller's key went is the carry taking the wrong key, a FAIL
+    # - there before, moved, RENAMED (review, 2026-12-15, round 4: Citizen
+    # Services renamed Resident Services, then given Strategy & Performance's
+    # 12 suppliers to its 10, failed), or its sector renamed after the merge
+    # - or into one the run added, is a note to re-file its suppliers, not a
+    # FAIL. A key `renamed` never sent to the category carrying it, HQ joining
+    # fewer suppliers on it, is a FAIL whatever the names are: Other Probe /
+    # Gone, carrying probe/gone (named as its category, in another sector).
     two = {"industries": held["industries"] + [{"slug": "probe/big", "name": "Big", "sector": "probe"}],
            "assignments": held["assignments"] + [{"supplier_id": f"b{i}", "industry": "probe/big"}
                                                  for i in range(2)]}
     made = {"Probe / Gone": "Probe / Made", "Probe / Big": "Probe / Made", "Probe / Empty": "Probe"}
     kept = {"Probe / Gone": "Probe / Kept", "Probe / Big": "Probe / Kept", "Probe / Empty": "Probe"}
-    # Probe / Kept moved to Other Probe (it keeps its key), and both merged into it there
-    moved = {"Probe / Kept": "Other Probe / Kept", "Probe / Gone": "Other Probe / Kept",
-             "Probe / Big": "Other Probe / Kept", "Probe / Empty": "Probe"}
-    for label, m, k, lost, said in (
-            ("two merged into Probe / Kept, there before", kept, None, [], ["probe/gone", "probe/big"]),
-            ("two merged into Probe / Kept, there before and moved to another sector", moved, None, [],
+
+    def keys_as(*moves):
+        def f(ks):
+            for was, now in moves:
+                ks[now] = ks.pop(was)
+            return ks
+        return f
+    same = keys_as()
+    renamed_kept = keys_as((("Probe", "Kept"), ("Probe", "Renamed")))
+    for label, m, k, ks_now, lost, said in (
+            ("two merged into Probe / Kept, there before", kept, None, same, [], ["probe/gone", "probe/big"]),
+            ("two merged into Probe / Kept, there before and moved to another sector",
+             {"Probe / Kept": "Other Probe / Kept", "Probe / Gone": "Other Probe / Kept",
+              "Probe / Big": "Other Probe / Kept", "Probe / Empty": "Probe"}, None,
+             keys_as((("Probe", "Kept"), ("Other Probe", "Kept"))), [], ["probe/gone", "probe/big"]),
+            ("two merged into Probe / Renamed, Probe / Kept renamed", {
+                "Probe / Kept": "Probe / Renamed", "Probe / Gone": "Probe / Renamed",
+                "Probe / Big": "Probe / Renamed", "Probe / Empty": "Probe"}, None, renamed_kept, [],
              ["probe/gone", "probe/big"]),
+            ("two merged into Probe / Kept, and Probe renamed Probe Now after", {
+                "Probe": "Probe Now", "Probe / Gone": "Probe Now / Kept", "Probe / Big": "Probe Now / Kept",
+                "Probe / Empty": "Probe Now"}, None,
+             keys_as((("Probe", "Kept"), ("Probe Now", "Kept")), (("Probe", "Fresh"), ("Probe Now", "Fresh"))),
+             [], ["probe/gone", "probe/big"]),
             ("the smaller of two merged into Probe / Made, which carries the larger's key", made, "probe/big",
-             [], ["probe/gone"]),
-            ("the larger of two merged into Probe / Made, which carries the smaller's key", made, "probe/gone",
-             ["probe/big"], [])):
+             same, [], ["probe/gone"]),
+            ("the larger of two merged into Probe / Made, which carries the smaller's key (an add or a rename: "
+             "the same here)", made, "probe/gone", same, [], ["probe/big"]),
+            ("Big merged into Other Probe / Gone, which carries probe/gone, its category never sent there",
+             {"Probe / Big": "Other Probe / Gone", "Probe / Empty": "Probe"}, None,
+             lambda ks: {**ks, ("Other Probe", "Gone"): "probe/gone"}, ["probe/big"], [])):
         notes: list = []
-        ks = {**pk, **({("Probe", "Made"): k} if k else {})}
-        if m is moved:
-            ks[("Other Probe", "Kept")] = ks.pop(("Probe", "Kept"))
-        got = _industries_hq_loses(two, ks, {"Probe": "probe", "Other Probe": "other-probe"}, m, notes)
+        ks = ks_now({**pk, **({("Probe", "Made"): k} if k else {})})
+        sk = {("Probe Now" if "Probe" in m else "Probe"): "probe", "Other Probe": "other-probe"}
+        got = _industries_hq_loses(two, ks, sk, m, notes)
         got_lost = [x for x in ("probe/gone", "probe/big") if any(repr(x) in line for line in got)]
         got_said = [x for x in ("probe/gone", "probe/big") if any(
             f"filed under {x} need re-filing: run supplier_categories.py --write" in line for line in notes)]
@@ -97677,25 +97737,32 @@ def _industries_hq_loses(doc: dict, keys: dict, sector_keys: dict, renamed: dict
     a split or removed one's old name opens its sector, and a removed or
     merged one's may open a category HQ already joins on. One sent to a
     category with a key HQ has never seen is a rename that lost its key.
+    Its old name is read under any name its sector has had (_hq_now).
 
     AND ONE HQ JOINS SUPPLIERS ON (the export's `assignments`), sent to a
     category carrying another key, takes them to another industry (review,
-    2026-12-15, round 2: the empty Elections & Voting's key carried into
-    Clerk, Records & Elections / Elections took general-gov/elections' 21
-    suppliers, and this said nothing). It is a key lost - returned - where
-    the target took its key from another category merged or removed into it
-    (that key's industry is named otherwise than the target) and HQ joins
-    fewer suppliers on that key than on this one: the carry took the wrong
-    key. Otherwise the target keeps its own key (moved to another sector,
-    its sector renamed, or not moved at all) or the larger one, and this
-    one's suppliers need re-filing under it: a line for `refile` (round 3: a
-    FAIL kept the nightly red until the owner's machine re-exported), not a
-    loss. The export does not say which categories a run added: a category
-    RENAMED and then given a larger one by a merge, before the export is
-    rebuilt, reads as the carry and fails."""
+    2026-12-15, round 2). That key is the target's OWN (review, round 4)
+    where HQ knows it by the target's own names, or where schema.json
+    `renamed` sends the category HQ knows it by to the target - the target
+    renamed or moved since, or a category it was merged or split into. Its
+    own, this one's suppliers need re-filing under it: a line for `refile`
+    (round 3: a FAIL kept the nightly red until the owner's machine
+    re-exported), not a loss, whichever has more suppliers. The target's
+    name is NOT read for whose the key is: General Gov / Citizen Services
+    renamed Resident Services and then given Strategy & Performance (12
+    suppliers to its 10) read as a category that took another's key, and
+    failed. A key the target carries that `renamed` never sent there, where
+    HQ joins fewer suppliers on it than on this one, is a key lost -
+    returned - whatever the names are.
+
+    A category a regroup ADDED that carries the key of one merged into it
+    reads here exactly as a category renamed that keeps its own: `renamed`
+    sends both old names to it alike, and the keys and the export are the
+    same. So whether the add carried the key HQ joins the most suppliers on
+    is held where the run is planned, before anything is written
+    (rename_group._carry_unheld), not here."""
     import collections
     import group_names as G
-    by_key = {v: s for s, v in sector_keys.items()}
     shipped = {i.get("slug"): i for i in doc.get("industries") or [] if isinstance(i, dict)}
     weight = collections.Counter(a.get("industry") for a in doc.get("assignments") or []
                                  if isinstance(a, dict))
@@ -97704,7 +97771,7 @@ def _industries_hq_loses(doc: dict, keys: dict, sector_keys: dict, renamed: dict
         slug = ind.get("slug")
         if slug in keys.values():
             continue
-        now = G.is_old(by_key.get(ind.get("sector"), ""), ind.get("name"), renamed)
+        now = _hq_now(ind.get("sector"), ind.get("name"), sector_keys, renamed)
         to = G.split(now) if now is not None else None
         lost = f"SLED HQ joins on industry {slug!r} ({ind.get('name')}), and no category carries that key now"
         if now is None or to[1] is not None and keys.get(to) not in shipped:
@@ -97714,9 +97781,12 @@ def _industries_hq_loses(doc: dict, keys: dict, sector_keys: dict, renamed: dict
             continue
         k = keys[to]
         there = shipped[k]
-        if there.get("name") != to[1] and weight[k] < weight[slug]:
+        own = (there.get("sector"), there.get("name")) == (sector_keys.get(to[0]), to[1]) \
+            or _hq_now(there.get("sector"), there.get("name"), sector_keys, renamed) == now
+        if not own and weight[k] < weight[slug]:
             out.append(f"{lost}: {now} carries the key of {there.get('name')}, which HQ joins "
-                       f"{weight[k]} supplier(s) on, not this one's {weight[slug]}")
+                       f"{weight[k]} supplier(s) on, not this one's {weight[slug]}, and schema.json "
+                       f"`renamed` never sent {there.get('name')} there")
         elif refile is not None:
             refile.append(f"SLED HQ: {weight[slug]} supplier(s) filed under {slug} need re-filing: run "
                           f"supplier_categories.py --write on the machine with the page caches "

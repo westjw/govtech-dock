@@ -61,12 +61,18 @@ added, which then carries the old key instead of a new one (it continues the
 old industry for HQ; one key per target). When several go to one target, it
 carries the key HQ joins the most suppliers on (data/supplier_categories.json
 assignments), whatever the order of the moves; a remove - a category with no
-company in it - carries its key only when HQ joins suppliers on it. A dropped
-key HQ joins suppliers on (a category merged into one that keeps its own key,
-or the smaller of two merged into a new one) is said with its count: those
-suppliers are filed under an industry HQ will not see again until the export
-is rebuilt (supplier_categories.py --write, which needs the supplier page
-caches, so only on the machine that has them); selftest notes them until then.
+company in it - carries its key only when HQ joins suppliers on it; a run
+whose carry breaks that rule is refused, nothing written (_carry_unheld). A
+dropped key HQ joins suppliers on (a category merged into one that keeps its
+own key, or the smaller of two merged into a new one) is said with its count:
+those suppliers are filed under an industry HQ will not see again until the
+export is rebuilt (supplier_categories.py --write, which needs the supplier
+page caches, so only on the machine that has them). Until then selftest says
+each as a note with that step, where schema.json `renamed` sends the dropped
+category to a live group (check_suppliers_land_in_the_govtech_categories,
+check_every_category_keeps_its_industry_key); it FAILS for a dropped key
+`renamed` sends nowhere live, and for a category carrying a key `renamed`
+never sent there where HQ joins more suppliers on one that was.
 
 IN CODE, the simple literals are rewritten in a fixed list of files (CODE):
 a renamed sector's "Name" wherever it is a whole string, a renamed or moved
@@ -388,9 +394,39 @@ def plan_schema(schema: dict, moves: list, sector_keys: dict, category_keys: dic
     bad = G.problems(new)
     if bad:
         raise Refused(f"the schema these moves make is not one the board can run on: {bad[0]}")
+    unheld = _carry_unheld(category_keys, renamed, ck, made, weight)
+    if unheld:
+        raise Refused(f"a category this run adds does not carry the SLED HQ key HQ joins the most "
+                      f"suppliers on - a fault in rename_group.py, not in the moves: {unheld[0]}")
     return {"schema": new, "steps": steps, "aliases": aliases, "renamed": renamed,
             "sector_keys": sk, "sk_add": {x: sk[x] for x in made_sec}, "category_keys": ck,
             "ck_add": {p: ck[p] for p in made}, "ck_drop": ck_drop, "ck_carry": ck_carry}
+
+
+def _carry_unheld(category_keys: dict, renamed: dict, keys_now: dict, added, weight: dict) -> list[str]:
+    """The categories a run adds that break the carry rule, said: of the keys
+    of the categories it sent to one (merged, split or removed into it,
+    renamed or moved on the way), it carries the one HQ joins the most
+    suppliers on, when HQ joins any on one of them.
+
+    THE CARRY, HELD WHERE IT CAN BE (review, 2026-12-15, round 4). This reads
+    what the run made - schema.json `renamed` and the keys - not the carry's
+    own bookkeeping, so a carry that took the lighter key is refused before
+    anything is written. selftest's check of the export cannot hold it: there
+    a category added that carries a merged one's key reads exactly as a
+    category renamed that keeps its own (`renamed` sends both old names to it
+    alike), and a renamed one may keep a key HQ joins fewer suppliers on than
+    one merged into it since."""
+    out = []
+    for now in sorted(added):
+        to = G.join(*now)
+        sent = sorted(((weight.get(k, 0), k) for (s, c), k in category_keys.items()
+                       if G.category_went(s, c, renamed) == to), reverse=True)
+        has = keys_now.get(now)
+        if sent and sent[0][0] > 0 and weight.get(has, 0) < sent[0][0]:
+            out.append(f"{to} carries {has} ({weight.get(has, 0)} supplier(s) HQ joins on it), not "
+                       f"{sent[0][1]} ({sent[0][0]}), the most of the keys sent to it")
+    return out
 
 
 def hq_weight(data_dir: pathlib.Path) -> dict:
