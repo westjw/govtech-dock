@@ -230,9 +230,24 @@ jobs:
         # back with nothing; what it read before stands. The browsers this
         # step launches (the render pre-pass, the reader's draw) are handed
         # the environment without the key (render_fetch.browser_env).
+        #
+        # THE BACKLOG, 2026-12-15: 715 boards read as unreadable on the board,
+        # 694 of them careers pages, and 450 of those the reader had never
+        # tried (150 calls is about 85 pages a night, and the 12-13 and 12-14
+        # nights failed before it ran). The owner, 2026-12-15: "yes, raise
+        # the reader limit". So 350 calls and $1.50 a night until every one
+        # has been tried once; then these two lines come out and the defaults
+        # (150 / $1.00) stand again. On 12-12 the reader's 150 calls took 29
+        # minutes and $0.50, so its own 60-minute cap (MAX_MINUTES, unchanged)
+        # is what ends a night, near 300 calls and $1.00: the run gets longer,
+        # about half an hour, inside the job's 300 minutes. 350 stays under
+        # llm.MAX_CALLS (400 a process). Open-problems row reader-backlog-cap
+        # says when.
         env:
           GOVTECH_DOCK_UNIFY_NIGHT: ${{ runner.temp }}/unify_night.json
           PAGE_READER: "1"
+          PAGE_READER_MAX_CALLS: "350"
+          PAGE_READER_MAX_USD: "1.50"
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python scripts/build_board.py --render-budget 900 --page-reader
 

@@ -109995,6 +109995,15 @@ def check_the_nightly_reads_pages_in_its_build_step_only() -> int:
         + [k for k in env if k.startswith("PAGE_READER_MAX") or k == "PAGE_READER_UNQUOTED"]
     src = (ROOT / "scripts" / "build_board.py").read_text()
     budget = re.search(r'"--page-reader-budget"[^)]*?default=([0-9.]+)', src, re.S)
+    # THE BACKLOG RAISE. The owner, 2026-12-15, asked whether the nightly may
+    # make 350 calls and spend $1.50 until every careers page has been tried
+    # once: "yes, raise the reader limit". The build step may set exactly
+    # these two, at exactly these values, and nothing else; when the backlog
+    # is read they come out (open-problems row reader-backlog-cap). Every
+    # other cap, and any other value of these two, is still his call.
+    backlog = {"PAGE_READER_MAX_CALLS": "350", "PAGE_READER_MAX_USD": "1.50"}
+    if all(env.get(k) == v for k, v in backlog.items()):
+        caps = [c for c in caps if c not in backlog]
     if caps or (pr.MAX_CALLS, pr.MAX_USD, pr.MAX_MINUTES) != (150, 1.00, 60) \
             or not budget or float(budget.group(1)) != 900:
         errors += fail(f"the nightly's reader caps are moved ({caps}; page_reader.MAX_CALLS "

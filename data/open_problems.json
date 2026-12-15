@@ -600,5 +600,21 @@
     "filed_on": "2026-12-15",
     "status": "open",
     "count": 4
+  },
+  {
+    "id": "reader-backlog-cap",
+    "area": "companies",
+    "topic": "boards",
+    "kind": "one",
+    "subject": "The nightly page reader runs at 350 calls and $1.50 until every careers page has been tried once",
+    "says": "On 2026-12-15 the board showed 715 boards it could not read: 694 careers pages with no job-board system behind them and 21 job boards that failed to fetch. The page reader had tried 339 of the careers pages and found listings on 89; 450 had never been tried, because 150 calls a night is about 85 pages and the 12-13 and 12-14 nights failed before it ran. On the owner's word (\"yes, raise the reader limit\"), refresh.yml's build step now sets PAGE_READER_MAX_CALLS=350 and PAGE_READER_MAX_USD=1.50 for the nightly; the reader's own 60-minute cap ends a night near 300 calls and $1.00.",
+    "next": "When data/page_reads.json holds a read for every html board on the board (about three nights from 12-16), take the two PAGE_READER_MAX lines out of refresh.yml so the defaults (150 calls, $1.00) stand again, and resolve this row.",
+    "evidence": [
+      "scripts/page_reader.py",
+      "data/page_reads.json"
+    ],
+    "filed_by": "agent:session-2026-12-15",
+    "filed_on": "2026-12-15",
+    "status": "open"
   }
 ]
