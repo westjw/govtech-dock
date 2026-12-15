@@ -28,7 +28,12 @@ reading is agent work against the `rules` the brief carries. `apply` takes the
 verdicts:
   B2B, FEDERAL   a ruling out of scope in scope_decisions.json, through the
                  admin's journalled door (save_decisions, under desk_lock),
-                 with the reader's reason and the words it quoted
+                 with the reader's reason and the words it quoted. A SELLER'S
+                 only: the owner's 2026-10-27 ruling is about sales roles. For a
+                 role that is NOT a seller's (staff_set) it is a read, kept in
+                 scope_reviews.json with its quote and ad digest and no ruling:
+                 the role keeps waiting, and is read again only for a changed ad
+                 (staff_second_look; review, 2026-12-14)
   SLED, MIXED    stay on the board
   UNCLEAR        stays on the board, and is listed by `unclear` for a person; AT A HELD
                  COMPANY (roles.held_companies) it waits instead, off the board, until a
@@ -162,7 +167,7 @@ quote that most of the company's other ads carry word for word. Quote the title,
 team, the product, the territory or the duties.
 
 A wrong SLED or MIXED call shows a job that is not a SLED role; a wrong B2B or FEDERAL
-call rules a real one off for good. So every verdict but UNCLEAR needs a "quote": the
+call keeps a real one off the board. So every verdict but UNCLEAR needs a "quote": the
 role's own words that name those buyers. When the role's words do not settle it, say
 UNCLEAR: the role waits, as the owner chose ("hide until read", 2026-11-30).
 
@@ -274,18 +279,28 @@ def pending(board: dict, scope: dict, reviews: dict, waiting=frozenset(), today:
                                             or (k in waiting and second_look(reviews[k], today)))}
 
 
+def staff_second_look(review: dict, today: str) -> bool:
+    """second_look, for a role that is NOT a seller's. Its B2B or FEDERAL read is no ruling
+    (the owner's ruling out is a seller's; review, 2026-12-14): the role keeps waiting, so
+    that read is offered again as an UNCLEAR one is, a fortnight on, and review_roles buys
+    it only when the role's ad has changed since (ad_changed)."""
+    if review.get("verdict") in OFF:
+        return second_look(dict(review, verdict="UNCLEAR"), today)
+    return second_look(review, today)
+
+
 def staff_pending(board: dict, scope: dict, reviews: dict, profiles, waiting=frozenset(),
                   today: str | None = None) -> dict:
     """The staff_set openings that WAIT (one on the board shows already: its title placed it,
     a reader read it in, or a person captured it) and that nobody has ruled on, nobody has
-    read, or whose read is due a second look (second_look). review_roles reads a second
+    read, or whose read is due a second look (staff_second_look). review_roles reads a second
     look again only when the role's ad has changed since (its `ad_sha`): an ad already
     read is never paid for twice."""
     today = today or dt.date.today().isoformat()
     waiting = frozenset(waiting or ())
     return {k: rs for k, rs in staff_set(board, profiles).items()
             if k in waiting and not ruled(k, rs, scope)
-            and (k not in reviews or second_look(reviews[k], today))}
+            and (k not in reviews or staff_second_look(reviews[k], today))}
 
 
 def ads_for(want: dict, companies: dict) -> dict:
@@ -455,8 +470,10 @@ def plan(verdicts: list, board: dict, scope: dict, reviews: dict, held=frozenset
          staff: dict | None = None) -> tuple[list, list]:
     """(accepted, refused) - each accepted row says what it will do. `staff` (staff_set) adds
     the roles that are not sellers' at a mixed company to what a verdict may be about
-    (2026-12-11); without it a verdict on one is refused, as before."""
-    on_board = {**(staff or {}), **review_set(board)}
+    (2026-12-11); without it a verdict on one is refused, as before. Such a row is marked
+    `staff`: its B2B or FEDERAL verdict is a read, never a ruling (apply)."""
+    sellers = review_set(board)
+    on_board = {**(staff or {}), **sellers}
     ok, bad, seen = [], [], set()
     for v in verdicts:
         k, verdict = v.get("opening_id"), str(v.get("verdict") or "").upper()
@@ -483,7 +500,8 @@ def plan(verdicts: list, board: dict, scope: dict, reviews: dict, held=frozenset
         ok.append({"opening_id": k, "verdict": verdict, "why": why, "quote": quote,
                    "title": on_board[k][0]["title"], "company": on_board[k][0].get("company"),
                    # the ad a role that is not a seller's was read with (review_roles.ad_digest)
-                   **({"ad_sha": v["ad_sha"]} if isinstance(v.get("ad_sha"), str) else {})})
+                   **({"ad_sha": v["ad_sha"]} if isinstance(v.get("ad_sha"), str) else {}),
+                   **({"staff": True} if k not in sellers else {})})
     return ok, bad
 
 
@@ -498,16 +516,25 @@ def apply(verdicts: list, write: bool, by: str) -> int:
         reviews = read_json(REVIEWS, {})
         ok, bad = plan(verdicts, board, scope, reviews, bb.held_ids(),
                        staff=staff_set(board, read_json(PROFILES, {})))
-        off = [r for r in ok if r["verdict"] in OFF]
+        # A RULING OUT IS A SELLER'S (the owner's 2026-10-27 ruling is about sales roles). A
+        # role that is not a seller's read B2B or FEDERAL is recorded below with its quote and
+        # ad digest and NO ruling: it keeps waiting, and is read again only for a changed ad
+        # (staff_second_look; review, 2026-12-14)
+        off = [r for r in ok if r["verdict"] in OFF and not r.get("staff")]
+        kept_waiting = [r for r in ok if r["verdict"] in OFF and r.get("staff")]
         counts = collections.Counter(r["verdict"] for r in ok)
         read_in = sum(1 for r in ok if r["verdict"] in ("SLED", "MIXED") and r["opening_id"] in waiting)
         print(f"read {len(ok)}: " + ", ".join(f"{n} {v}" for v, n in sorted(counts.items()))
               + f"; {len(off)} come off the board"
+              + (f"; {len(kept_waiting)} not a seller's read B2B or federal, kept waiting with no ruling"
+                 if kept_waiting else "")
               + (f"; {read_in} waiting role(s) read in, which show from the next crawl" if read_in else ""))
         for k, why in bad:
             print(f"  refused {k}: {why}")
         for r in off:
             print(f"  off  {r['verdict']:<7} {r['company']}: {r['title']}")
+        for r in kept_waiting:
+            print(f"  held {r['verdict']:<7} {r['company']}: {r['title']} (not a seller's: no ruling)")
         if not write:
             print("(look only: --write records them)")
             return 1 if bad else 0
@@ -523,7 +550,9 @@ def apply(verdicts: list, write: bool, by: str) -> int:
                                         "quote": r["quote"][:400] or None, "on": today, "by": by,
                                         **({"ad_sha": r["ad_sha"]} if "ad_sha" in r else {})}
         why = (f"daily scope review, {today}: {len(ok)} new roles read (a reader and a skeptic); "
-               f"{len(off)} B2B or federal off, per the owner's 2026-10-27 ruling")
+               f"{len(off)} B2B or federal off, per the owner's 2026-10-27 ruling"
+               + (f"; {len(kept_waiting)} not sellers' read B2B or federal, kept waiting (no ruling)"
+                  if kept_waiting else ""))
         # force: the count was printed above and the run's summary names
         # every role that came off; BLAST is for a person's bulk click
         if off:

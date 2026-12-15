@@ -2563,8 +2563,12 @@ rulings on those counts:
     `STAFF_SKEPTIC_SYSTEM`, kinds `role-review-staff` and `role-review-staff-skeptic`), the
     same `ground` allow-lists and the same doors: a mixed company is held, so SLED or MIXED
     needs a quote naming a public buyer and lands as a read-in (`read_in_ids`; the redraw
-    moves the note to `let_in` and the next crawl shows the role), B2B or FEDERAL with one is
-    a ruling out, everything else waits. ONE MORE CODE CHECK (`review_roles.boilerplate`): a
+    moves the note to `let_in` and the next crawl shows the role). B2B or FEDERAL with one
+    is NOT a ruling (review, 2026-12-14: the owner's 2026-10-27 ruling out is a seller's):
+    `scope_review.apply` keeps it in `scope_reviews.json` with its quote and `ad_sha`, writes
+    nothing to `scope_decisions.json`, and the role keeps waiting; `staff_second_look` offers
+    it again as an UNCLEAR read is (a fortnight on), bought only for a changed ad. Everything
+    else waits. ONE MORE CODE CHECK (`review_roles.boilerplate`): a
     quote that at least two, and at least half, of the company's OTHER ads read that night
     carry word for word is the company describing itself (its "About us" paragraph) and
     grounds nothing unless the role's own title carries it. Sellers do not get it (yet).
@@ -2588,8 +2592,9 @@ rulings on those counts:
     "abroad" when it is placed outside the US; business-first stays "b2b". The board's
     `unlisted` changes on the next crawl or redraw.
   - The summary has its own lines (waiting, read, share spent, unchanged, grounding) and
-    lists those read in and those ruled out, never the unclear (most corporate roles); the
-    commit message adds "; N of them not sellers', K let in".
+    lists those read in and those read B2B or federal (kept waiting, no ruling), never the
+    unclear (most corporate roles); the commit message's "N off (B2B/federal)" counts
+    sellers only and adds "; N of them not sellers', K let in".
   `check_the_ci_role_review_reads_a_mixed_companys_other_roles_and_lets_the_sled_ones_in`,
   `check_the_ci_role_review_reads_other_roles_out_of_their_own_share_after_the_sellers`,
   `check_the_ci_role_review_reads_an_other_roles_ad_once_unless_it_changes`,

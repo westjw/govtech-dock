@@ -18774,8 +18774,10 @@ def check_the_ci_role_review_reads_a_mixed_companys_other_roles_and_lets_the_sle
     consultant's SLED quote is its own duties and lands as a read-in, which build_board
     shows (out_of_scope None, note_let_in, quick_rebuild.let_in_notes); the payroll
     specialist's MIXED quote is the company's "About us" sentence that its other ads carry
-    (boilerplate) and so waits; the data engineer's B2B quote is a ruling out, through the
-    same door, and never shows. Each read keeps the digest of its ad. The site promises a
+    (boilerplate) and so waits; the data engineer's B2B quote is a READ, not a ruling (the
+    owner's ruling out is a seller's; review, 2026-12-14): kept in scope_reviews.json with
+    its quote and ad digest, nothing in scope_decisions.json, and the role keeps waiting.
+    Each read keeps the digest of its ad. The site promises a
     read to ACME's US roles and not to the London one, the summary names what was let in,
     and the commit message still reads as the review's own to the watchdog."""
     import build_board as bb
@@ -18859,15 +18861,18 @@ def check_the_ci_role_review_reads_a_mixed_companys_other_roles_and_lets_the_sle
             or any("ad_sha" in v for k, v in reviews.items() if k not in want):
         errors += fail("a read of a role that is not a seller's does not keep the digest of the ad it was read "
                        "with (or a seller's read gained one)")
-    if set(scope) != {_RR_DATA} or scope[_RR_DATA].get("in_scope") is not False:
-        errors += fail(f"scope_decisions.json after the review: {sorted(scope)}: the data engineer's B2B is a "
-                       f"ruling out, through the same door as a seller's, and nothing else is")
-    if shows != {_RR_IMPL: None, _RR_PAYROLL: "unread", _RR_DATA: "offtopic"} \
+    if scope:
+        errors += fail(f"scope_decisions.json after the review: {sorted(scope)}: a B2B or federal read of a role "
+                       f"that is not a seller's is no ruling (the owner's 2026-10-27 ruling is a seller's); it "
+                       f"is recorded in scope_reviews.json alone and the role keeps waiting")
+    if "commercial banking" not in str(reviews.get(_RR_DATA, {}).get("quote") or ""):
+        errors += fail(f"the data engineer's B2B read is not kept with its quote: {reviews.get(_RR_DATA)}")
+    if shows != {_RR_IMPL: None, _RR_PAYROLL: "unread", _RR_DATA: "unread"} \
             or [n["opening_id"] for n in let] != [_RR_IMPL] or _RR_IMPL in waits or _RR_PAYROLL not in waits \
-            or _RR_DATA in waits:
+            or _RR_DATA not in waits:
         errors += fail(f"after the review build_board says {shows}, lets in {[n['opening_id'] for n in let]} and "
                        f"keeps waiting {waits}: the role read SLED on its own words shows from the next crawl "
-                       f"(its note moves to let_in), the unclear one waits, the one ruled B2B neither")
+                       f"(its note moves to let_in), the unclear one and the one read B2B wait")
     home = {n["company_id"] for n in notes if n.get("is_us") is not False}
     promised = {k: bb.no_read_why(by_id[k], files["scope_profiles.json"], home)
                 for k in (_RR_PAYROLL, _RR_LONDON, _RR_BIZ_ENG, _RR_GOV_BOP)}
@@ -18879,7 +18884,8 @@ def check_the_ci_role_review_reads_a_mixed_companys_other_roles_and_lets_the_sle
             or "company's own words" not in said or "Data Engineer, Commercial Banking - B2B" not in said:
         errors += fail(f"the summary does not name the role let in, the one ruled out and the quote set aside: "
                        f"{said[-700:]!r}")
-    if not watchdog.ROLE_REVIEW_COMMIT.search(commit) or "3 of them not sellers', 1 let in" not in commit:
+    if not watchdog.ROLE_REVIEW_COMMIT.search(commit) or "3 of them not sellers', 1 let in" not in commit \
+            or " 0 off (B2B/federal)" not in commit or "kept waiting, no ruling (1)" not in said:
         errors += fail(f"the commit message {commit!r} does not say how many roles that are not sellers' were "
                        f"read and let in, or no longer reads as the review's own to the watchdog")
     # the boilerplate check on its own: of twelve ads, nine carry the company's "About" line
@@ -19017,34 +19023,65 @@ def check_the_ci_role_review_reads_an_other_roles_ad_once_unless_it_changes() ->
     now gives an ad whose digest (review_roles.ad_digest) differs from the one it was read
     with: the same ad, an ad the feed did not give tonight, or a role on a Workday board
     (which CI never reads) are not bought again, and a read with no digest on file is read
-    once more. A recent UNCLEAR is no second look at all; a role nobody read is read."""
+    once more. A recent UNCLEAR is no second look at all; a role nobody read is read.
+
+    A B2B or FEDERAL read of one is no ruling (review, 2026-12-14): the role waits, and the
+    read is offered again as an UNCLEAR one is (scope_review.staff_second_look), bought only
+    for a changed ad; a seller's B2B is never a second look (it is a ruling)."""
     import review_roles as rr
+    import scope_review as sr
     errors = 0
     old = {"verdict": "UNCLEAR", "why": "no buyer named", "quote": None, "on": "2026-10-01", "by": "agent:x"}
+    b2b = dict(old, verdict="B2B", why="commercial", quote="our commercial banking customers")
+    _today = dt.date.today().isoformat()
+    look = getattr(sr, "staff_second_look", None)
+    if look is None:
+        errors += fail("scope_review has no staff_second_look: a held B2B or FEDERAL read of a role that is not "
+                       "a seller's is never offered again, even for a changed ad")
+        look = sr.second_look
+    for rv, want_ in ((b2b, True), (dict(b2b, verdict="FEDERAL"), True), (dict(b2b, on=_today), False),
+                      (old, True), (dict(old, on=_today), False),
+                      (dict(old, verdict="SLED", quote="cities and counties"), False)):
+        if look(rv, _today) is not want_:
+            errors += fail(f"staff_second_look({rv['verdict']} read on {rv['on']}) is {not want_}: a role that is not "
+                           f"a seller's read B2B or FEDERAL waits like an UNCLEAR one, offered again a fortnight on")
+    if sr.second_look(b2b, _today):
+        errors += fail("a seller's B2B read is offered a second look; for a seller it is a ruling")
     files = _rr_staff_files(reviews={
         _RR_PAYROLL: dict(old, ad_sha=rr.ad_digest(_RR_STAFF_ADS[_RR_PAYROLL])),     # the same ad tonight
         _RR_IMPL: dict(old, ad_sha=rr.ad_digest("An older ad.")),                     # a new ad tonight
         _RR_DATA: dict(old),                                                          # no digest on file
         f"{_RR_ACME}::QA Analyst": dict(old, ad_sha=rr.ad_digest("QA for our apps.")),  # no ad tonight
         f"{_RR_ACME}::Support Engineer": dict(old, on=dt.date.today().isoformat(),    # read today
-                                              ad_sha=rr.ad_digest("old"))})
+                                              ad_sha=rr.ad_digest("old")),
+        # read B2B a fortnight ago and held (no ruling): the same ad tonight, and a new one
+        f"{_RR_ACME}::Integration Engineer": dict(b2b, ad_sha=rr.ad_digest("Integrate banks.")),
+        f"{_RR_ACME}::Solutions Architect": dict(b2b, ad_sha=rr.ad_digest("Design for banks."))})
     files["held_roles.json"]["roles"] += [_rr_staff_note(_RR_ACME, "QA Analyst", "2026-09-05"),
                                           _rr_staff_note(_RR_ACME, "Support Engineer", "2026-09-06"),
                                           _rr_staff_note(_RR_ACME, "Product Manager", "2026-09-07"),
-                                          _rr_staff_note(_RR_CCO, "Field Technician", "2026-09-08")]
+                                          _rr_staff_note(_RR_CCO, "Field Technician", "2026-09-08"),
+                                          _rr_staff_note(_RR_ACME, "Integration Engineer", "2026-09-09"),
+                                          _rr_staff_note(_RR_ACME, "Solutions Architect", "2026-09-10")]
     # CCO is mixed too, on a Workday board, and its technician was read before
     files["scope_profiles.json"][_RR_CCO] = _RR_PROFILE
     for c in files["companies.json"]:
         if c["id"] == _RR_CCO:
             c["ats"] = {"type": "workday", "ref": "cco.wd1.myworkdayjobs.com/cco"}
     files["scope_reviews.json"][f"{_RR_CCO}::Field Technician"] = dict(old, ad_sha="")
-    ads = {**_RR_STAFF_ADS, f"{_RR_ACME}::Product Manager": "Own our roadmap."}
+    ads = {**_RR_STAFF_ADS, f"{_RR_ACME}::Product Manager": "Own our roadmap.",
+           f"{_RR_ACME}::Integration Engineer": "Integrate banks.",
+           f"{_RR_ACME}::Solutions Architect": "Design for banks and for cities."}
     with _rr_world(files, _rr_staff_answer, ads=ads) as w:
         rep = rr.run(budget=rr.Budget(max_usd=5, max_profiles=0), dry_run=False, by="agent:role-review-ci-selftest")
         asked = {k for kind, user in w.asks if kind == rr.KIND_STAFF for k in _rr_openings(user)}
         reviews = json.loads((w.tmp / "scope_reviews.json").read_text())
-    want = {_RR_IMPL, _RR_DATA, f"{_RR_ACME}::Product Manager"}
-    if asked != want or rep["staff"]["unchanged"] != 3 or rep["staff"]["again"] != 5:
+        scope = json.loads((w.tmp / "scope_decisions.json").read_text())
+    want = {_RR_IMPL, _RR_DATA, f"{_RR_ACME}::Product Manager", f"{_RR_ACME}::Solutions Architect"}
+    if reviews.get(f"{_RR_ACME}::Integration Engineer", {}).get("verdict") != "B2B" or scope:
+        errors += fail(f"a held B2B read whose ad has not changed was rewritten, or a ruling was written "
+                       f"({sorted(scope)}): it waits, read again only for a changed ad")
+    if asked != want or rep["staff"]["unchanged"] != 4 or rep["staff"]["again"] != 7:
         errors += fail(f"the review read {sorted(asked)} again ({rep['staff']['unchanged']} left unchanged, "
                        f"{rep['staff']['again']} due): wanted {sorted(want)}: a changed ad, a read with no digest "
                        f"and a role nobody read; never the same ad, an ad the feed did not give, a Workday role, "

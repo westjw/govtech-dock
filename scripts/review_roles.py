@@ -89,7 +89,10 @@ same skeptic, the same grounding and the same doors, under rules of their own
     paragraph), not this job, and grounds nothing unless the role's own title carries it;
   - a SLED or MIXED read with a grounded quote is a read-in (build_board.read_in_ids):
     the redraw moves the role's note to `let_in` and the next crawl shows it. A B2B or
-    FEDERAL read with one is a ruling out, as for a seller. Everything else waits.
+    FEDERAL read with one is NOT a ruling, as it is for a seller (the owner's 2026-10-27
+    ruling out is about sales roles; review, 2026-12-14): it is kept in scope_reviews.json
+    with its quote and ad digest, the role keeps waiting, and it is read again only for a
+    changed ad (scope_review.staff_second_look). Everything else waits.
   A business-first company's other roles are NOT read (its own profile says its buyers
   are overwhelmingly private; a public-sector seat there has a title that places it,
   which shows unread); a government-first company's show already (roles.hold_for); a
@@ -1547,7 +1550,7 @@ def summary(report: dict, budget: Budget, today: str) -> str:
         lines += ["", f"### Not sellers' read in: shown from the next crawl ({len(let)})"]
         lines += [f"- {r['company']}: {r['title']} - {r['verdict']}" for r in let] or ["- none"]
         staff_off = [r for r in staff_ok if r["verdict"] in OFF]
-        lines += ["", f"### Not sellers' ruled out, never shown ({len(staff_off)})"]
+        lines += ["", f"### Not sellers' read B2B or federal: kept waiting, no ruling ({len(staff_off)})"]
         lines += [f"- {r['company']}: {r['title']} - {r['verdict']}: {clean(r['why'], 140)}"
                   for r in staff_off] or ["- none"]
     unclear = [r for r in ok if r["verdict"] == "UNCLEAR"]
@@ -1633,8 +1636,10 @@ def main(argv: list | None = None) -> int:
             fh.write(text)
     if a.commit_message:
         ok = report["accepted"]
-        off = sum(1 for r in ok if r["verdict"] in OFF)
         staff_ids = (report.get("staff") or {}).get("ids") or set()
+        # off the board: a seller's B2B or federal, a ruling; a role that is not a seller's
+        # read so is kept waiting with no ruling (review, 2026-12-14)
+        off = sum(1 for r in ok if r["verdict"] in OFF and r["opening_id"] not in staff_ids)
         staff_ok = [r for r in ok if r["opening_id"] in staff_ids]
         let = sum(1 for r in staff_ok if r["verdict"] in KEEP and r.get("quote"))
         pathlib.Path(a.commit_message).write_text(
