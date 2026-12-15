@@ -10032,8 +10032,10 @@ def check_a_job_ads_boilerplate_names_no_buyer() -> int:
     sentences ("Located in Austin, we build software used by 300 transit
     agencies", "digital transit passes for 200 transit agencies", "drug
     testing ... for treatment courts, probation", the company descriptions of
-    dims, maxxcontent, vimo and Metropolis' "checkout-free parking"). Every
-    one of those is in the second list below, and every phrase of both reviews is in the first, word for
+    dims, maxxcontent, vimo and Metropolis' "checkout-free parking"), and a
+    buyer sentence ending in "U.S.", "USA." or "EMS." was read together with
+    the boilerplate sentence after it. Every one of those is in the second
+    list below, and every phrase of both reviews is in the first, word for
     word - with a bare "youth sports", which names no buyer ("youth sports
     leagues" does).
 
@@ -10290,6 +10292,20 @@ def check_a_job_ads_boilerplate_names_no_buyer() -> int:
         ("Metropolis runs parking, and describes itself as the largest parking operator in the "
          "U.S. Its computer vision technology powers checkout-free drive-in, drive-out parking.",
          "Transit & Parking / Parking & Curb"),
+        # a buyer sentence ending in a capital's full stop, then boilerplate
+        ("Founded in 2010, Acme serves 3,000 school districts in the U.S. Our headquarters is "
+         "located in Austin, Texas.", "K-12 Schools / Operations & SIS"),
+        ("We build software for 911 centers and EMS. We offer medical, dental and vision "
+         "coverage.", "Public Safety / EMS"),
+        ("Our platform is used by 400 transit agencies across the USA. Benefits include a "
+         "401(k) match.", "Transit & Parking / Fleet & Operations"),
+        # ... and one that cuts its whole clause, so the two must be two
+        ("We serve 3,000 school districts in the U.S. We are an equal opportunity employer.",
+         "K-12 Schools / Operations & SIS"),
+        ("Dispatch software for 911 centers and EMS. Equal opportunity employer.",
+         "Public Safety / EMS"),
+        ("Used by 400 transit agencies across the USA. Veterans are encouraged to apply.",
+         "Transit & Parking / Fleet & Operations"),
         # a cue's span ends at a comma, a number or the next thought
         ("Located in Washington, DC, we serve state and local governments.",
          "General Gov / Citizen Services"),
@@ -10463,11 +10479,18 @@ def check_a_job_ads_boilerplate_names_no_buyer() -> int:
     if unused:
         errors += fail(f"no boilerplate sentence above is of the kind {unused}")
     # A CLAUSE ends at a sentence, a line, a bullet or a bar - not at the dot of
-    # "U.S." - and no buyer word reads across two of them
-    ad = "Used by U.S. transit agencies. Dental\n• Pre-tax | K-12"
-    if placements.clauses(ad) != ["Used by U.S. transit agencies.", "Dental", "Pre-tax", "K-12"]:
-        errors += fail(f"clauses() splits an ad where it should not, or not where it should: "
-                       f"{placements.clauses(ad)}")
+    # "U.S." before a lower-case word - and no buyer word reads across two of
+    # them. A full stop after a capital ends a sentence (second review)
+    for ad, want in (("Used by U.S. transit agencies. Dental\n• Pre-tax | K-12",
+                      ["Used by U.S. transit agencies.", "Dental", "Pre-tax", "K-12"]),
+                     ("Serves districts in the U.S. Our office", ["Serves districts in the U.S.",
+                                                                   "Our office"]),
+                     ("For 911 centers and EMS. We offer", ["For 911 centers and EMS.", "We offer"]),
+                     ("Across the USA. Benefits", ["Across the USA.", "Benefits"]),
+                     ("Courts, e.g. trial courts", ["Courts, e.g. trial courts"])):
+        if placements.clauses(ad) != want:
+            errors += fail(f"clauses() splits an ad where it should not, or not where it "
+                           f"should: {placements.clauses(ad)}")
     if placements.buyers_named("Built for the public\nTransit is a hobby of ours", pats):
         errors += fail("a buyer word ('public transit') was read across the end of a line")
     return errors

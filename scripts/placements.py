@@ -526,10 +526,14 @@ BOILERPLATE_CLAUSES = (
 )
 _BOILER = tuple((what, re.compile(src, re.I)) for what, src in BOILERPLATE)
 _BOILER_CLAUSES = tuple((what, re.compile(src, re.I)) for what, src in BOILERPLATE_CLAUSES)
-# Where one clause of an ad ends: a sentence end (not the dot of "U.S." or
-# "e.g."), a semicolon, a line, a bullet, a bar. plain_html already turned
-# each block of the ad into its own line.
-_CLAUSE_END = re.compile(r"(?<=[.!?;])(?<![A-Z]\.)(?<![a-z]\.[a-z]\.)\s+"
+# Where one clause of an ad ends: a sentence end, a semicolon, a line, a
+# bullet, a bar. plain_html already turned each block of the ad into its own
+# line. A full stop ends a sentence even after a capital ("in the U.S. Our
+# headquarters", "911 centers and EMS. We offer"); only an abbreviation's
+# dots ("U.S.", "e.g.", an initial) followed by a lower-case word do not
+# ("Used by U.S. transit agencies").
+_CLAUSE_END = re.compile(r"(?<=[!?;])\s+"
+                         r"|(?<=\.)(?:(?<![A-Za-z]\.[A-Za-z]\.)(?<!\b[A-Za-z]\.)|(?!\s+[a-z]))\s+"
                          r"|\s*[\n\r|\u2022\u00b7\u25aa\u25cf\u25e6]+\s*")
 
 
