@@ -10073,9 +10073,26 @@ def check_a_job_ads_boilerplate_names_no_buyer() -> int:
     for youth sports") and not as a perk ("supporters of local youth
     sports"). A role's title - the first line, short and in capitals - is
     read whole: it holds no boilerplate, and its buyer word is the line of
-    work ("Regional Account Executive EMS/Fire"). The lists hold every
-    sentence of the three reviews, both ways, and two held-out sets written
-    before the frames were tuned on them.
+    work ("Regional Account Executive EMS/Fire").
+
+    THE LINES OF A SALES AD NAME ITS BUYER; GIVING AND PERKS DO NOT (fourth
+    review, same day). SLED JOBS carries mostly sales and customer-facing
+    roles, and their ads say who they sell to in lines the frames missed:
+    "call on court administrators", "prospect into community colleges",
+    "respond to RFPs from housing authorities", "train judges and court
+    clerks on our e-filing system", "deep network among police chiefs",
+    "lead our higher education go-to-market", and a product line with the
+    functions it covers ("Municipal operations software: permitting,
+    licensing, code enforcement", sdl's own description). And giving read as
+    a buyer: "proud supporters of youth sports in our hometown", "a stipend
+    for public transit users", "our dependent care FSA can be used for ...
+    youth sports programs", "paid leave for foster care placement" (the perk
+    was cut before its "for" was read), "join us for volunteer days at ...
+    public schools" (a cue read across the cut). A sponsor or supporter of
+    anything is now giving, so "We're proud supporters of public libraries"
+    moved to the boilerplate. The lists hold every sentence of the four
+    reviews, both ways, and two held-out sets written before the frames
+    were tuned on them.
 
     Held both ways against the LIVE buyer words in schema.json: every
     sentence of boilerplate below names no group at all, and every sentence
@@ -10385,6 +10402,34 @@ def check_a_job_ads_boilerplate_names_no_buyer() -> int:
         "Tuition reimbursement at accredited universities.",
         "Our team loves the music scene and outdoor recreation.",
         "Coaching little league and youth sports on weekends is common here.",
+        # the fourth review (2026-12-15): giving and perks read as buyers - a sponsor or supporter of
+        # anything, what a perk pays for, a perk cut before its 'for', a cue across a cut
+        "We are proud supporters of youth sports in our hometown.",
+        "Proud supporters of youth sports across Colorado.",
+        "Our dependent care FSA can be used for summer camps and youth sports programs.",
+        "We reimburse registration fees for kids' youth sports programs.",
+        "Employees enjoy youth sports discounts and family programs.",
+        "Proud supporters of the Denver Public Schools Foundation.",
+        "Our team are big supporters of public libraries and the arts.",
+        "Monthly stipend for public transit users.",
+        "Reimbursement for public transportation users who commute daily.",
+        "We match employee volunteer hours with grants for volunteering at public schools.",
+        "We hire from community colleges, coding bootcamps and universities nationwide.",
+        "Paid leave for foster care placement.",
+        "Paid time off for volunteer firefighter and EMS calls.",
+        "Tuition reimbursement for community college courses.",
+        "Join us for monthly volunteer days at food banks, animal shelters, and public schools.",
+        "Employees can enroll in our employee assistance program for behavioral health support.",
+        "We offer up to 40 hours of paid leave for volunteer firefighter and EMS duty.",
+        "Leave for foster care placement.",
+        "Join us for quarterly volunteer days at local nonprofits: food banks, animal shelters "
+        "and public schools.",
+        "We support former police officers, firefighters and EMS crews who move into tech.",
+        "We're proud supporters of public libraries.",
+        # ... and what each of its cuts must hold on its own: volunteering after "for", and
+        # where the volunteering is, list and all
+        "Our team is known for volunteering at public schools and public libraries.",
+        "Quarterly volunteer days at food banks and public schools nationwide.",
     )
     buyers = (
         ("We help school districts keep students safe", "K-12 Schools / Operations & SIS"),
@@ -10712,7 +10757,6 @@ def check_a_job_ads_boilerplate_names_no_buyer() -> int:
          "Housing & Community Dev / Housing & Assistance"),
         ("We help agencies that must maintain public health records.",
          "Health & Human Services / Public Health"),
-        ("We're proud supporters of public libraries.", "General Gov / Citizen Services"),
         ("Payments for local government. 5+ years of K-12 sales experience.",
          "K-12 Schools / Operations & SIS"),
         ("the platform for youth sports", "Parks & Rec / Recreation Management"),
@@ -11013,6 +11057,36 @@ def check_a_job_ads_boilerplate_names_no_buyer() -> int:
          "Parks & Rec / Recreation Management"),
         ("Help public libraries give back to their communities.",
          "General Gov / Citizen Services"),
+        # the fourth review: the lines of a sales or implementation ad, and a product line followed
+        # by the functions it covers
+        ("Municipal operations software: permitting, licensing, code enforcement.",
+         "Housing & Community Dev"),
+        ("Modular municipal management software including permits, licenses and code enforcement.",
+         "Housing & Community Dev"),
+        ("Call on planning directors and city planners in your territory.",
+         "Housing & Community Dev"),
+        ("Run discovery calls with economic development directors.", "Housing & Community Dev"),
+        ("Respond to RFPs from housing authorities.", "Housing & Community Dev"),
+        ("Train judges and court clerks on our e-filing system.", "Courts & Justice"),
+        ("Call on court administrators and clerks of court.", "Courts & Justice"),
+        ("Call on electric cooperatives in the Southeast.", "Utilities & Energy"),
+        ("You will prospect into community colleges and universities.", "Higher Education"),
+        ("Our customer base is mostly public utilities.", "Utilities & Energy"),
+        ("Over half of our revenue comes from K-12.", "K-12 Schools"),
+        ("Deep network in higher ed.", "Higher Education"),
+        ("Deep network among police chiefs and sheriffs in Florida is a plus.", "Public Safety"),
+        ("Lead our higher education go-to-market.", "Higher Education"),
+        ("Trusted supporters of 300 transit agencies.", "Transit & Parking"),
+        ("We are trusted supporters of hundreds of school districts.", "K-12 Schools"),
+        # a client in the past tense, as a company's own story tells it
+        ("Our first client was a city fire department.", "Public Safety"),
+        # product headlines on file the third design lost (icc-innovation, swiftgov,
+        # govstream-ai): a function and its product, past a slash or an "and"
+        ("Code Council digital permitting/code solutions", "Housing & Community Dev"),
+        ("AI permitting and plan review: automated GIS/code compliance checks",
+         "Housing & Community Dev"),
+        ("AI permitting and land-use copilot: research assistant, guided applications",
+         "Housing & Community Dev"),
     )
     for text in boilerplate:
         named = placements.buyers_named(text, pats)
@@ -11051,6 +11125,59 @@ def check_a_job_ads_boilerplate_names_no_buyer() -> int:
                            f"should: {placements.clauses(ad)}")
     if placements.buyers_named("Built for the public\nTransit is a hobby of ours", pats):
         errors += fail("a buyer word ('public transit') was read across the end of a line")
+    return errors
+
+
+def check_a_sales_ad_files_the_role_under_the_buyer_it_names() -> int:
+    """THE ROLE RULE ON THE RECORDS THE FOURTH REVIEW NAMED (2026-12-15).
+    Each company below is filed as companies.json filed it that day: a main
+    group and one extra in another group. A sales or implementation line
+    naming the extra's buyer files the role there too (placements.role_also
+    over buyers_named, as build_board reads "<title>\\n<ad>"); a giving or
+    perk line naming the same words files it under the main group alone.
+    Before the fourth review every positive line below filed nothing, and
+    the granicus and oracle lines filed a role under Parks & Rec and Transit
+    & Parking. The group names go through schema.json `renamed`, so the
+    regroup's own map carries each to the group it becomes."""
+    import group_names
+    import placements
+    schema = json.loads((DATA / "schema.json").read_text())
+    renamed = group_names.renamed_of(schema)
+    pats = placements.buyer_patterns(schema)
+    errors = 0
+    gg = "General Gov"
+    records = {  # id: (main group, the extra in another group)
+        "tyler-technologies": (gg, "Courts & Justice"), "opengov": (gg, "Housing & Community Dev"),
+        "harris": (gg, "Utilities & Energy"), "sdl": (gg, "Housing & Community Dev"),
+        "munilogic": (gg, "Housing & Community Dev"), "granicus": (gg, "Parks & Rec"),
+        "oracle": ("Public Safety", "Transit & Parking")}
+    lines = (
+        ("tyler-technologies", "Train judges and court clerks on our e-filing system.", True),
+        ("tyler-technologies", "Call on court administrators and clerks of court.", True),
+        ("opengov", "Call on planning directors and city planners in your territory.", True),
+        ("opengov", "Run discovery calls with economic development directors.", True),
+        ("opengov", "Respond to RFPs from housing authorities.", True),
+        ("harris", "Call on electric cooperatives in the Southeast.", True),
+        ("harris", "Our customer base is mostly public utilities.", True),
+        # the companies' own descriptions on file
+        ("sdl", "Municipal operations software: permitting, licensing, code enforcement; "
+                "NJ-rooted, going national", True),
+        ("munilogic", "Modular municipal management software including permits, licenses and "
+                      "code enforcement", True),
+        ("granicus", "We are proud supporters of youth sports in our hometown.", False),
+        ("granicus", "Our dependent care FSA can be used for summer camps and youth sports "
+                     "programs.", False),
+        ("oracle", "Monthly stipend for public transit users.", False))
+    for cid, line, files in lines:
+        main, extra = (group_names.resolve(s, None, renamed)[0] for s in records[cid])
+        also = [{"sector": extra, "category": "Fixture Extra"}]
+        named = placements.buyers_named(f"Account Executive\n{line}", pats)
+        got = placements.role_also(also, main, named)
+        if bool(got) != files:
+            errors += fail(f"{cid} (main {main}, extra {extra}): the line {line!r} "
+                           f"{'names' if files else 'does not name'} the extra's buyer, and the "
+                           f"role rule filed the role under {got} (read {named}; frames "
+                           f"{placements.buyer_frames(line, pats)})")
     return errors
 
 
@@ -105205,6 +105332,7 @@ def main() -> int:
     errors += check_file_roles_reads_every_rows_title()
     errors += check_every_group_names_its_buyers()
     errors += check_a_job_ads_boilerplate_names_no_buyer()
+    errors += check_a_sales_ad_files_the_role_under_the_buyer_it_names()
     errors += check_the_spreadsheet_says_where_else_a_company_is_filed()
     errors += check_every_reader_sees_every_group_a_company_is_filed_under()
     errors += check_the_desk_adds_removes_and_promotes_extra_groups()
