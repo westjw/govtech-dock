@@ -594,6 +594,7 @@ def q_websites(companies, board) -> list:
                                      for o in (has_site or twins)] or None,
                     "proposed": proposed.get(c["id"]),
                     "finding": None if c["id"] in proposed else finding.get(c["id"]),
+                    # NOT build_board.TIER (known divergence): TIER-None sectors are 2 here
                     "tier": 1 if c["sector"] in ("General Gov", "Public Works", "Parks & Rec")
                             else 2})
     return out
@@ -3984,6 +3985,7 @@ def q_leads(companies, board) -> list:
                     "board": (c.get("ats") or {}).get("ref"),
                     "note": h.get("note") or "",
                     "checked": h.get("checked"),
+                    # NOT build_board.TIER (known divergence): Public Safety 1 here, TIER-None sectors 2
                     "tier": 1 if c["sector"] in ("General Gov", "Public Safety",
                                                  "Public Works", "Parks & Rec") else 2})
     out.sort(key=lambda r: (r["tier"], r["name"].lower()))

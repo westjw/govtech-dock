@@ -45742,24 +45742,40 @@ def check_the_sector_maps_follow_the_schema() -> int:
     names, and nothing else; and no page types a count of them.
 
     build_board.TIER had no entry for Courts & Justice, Health & Human
-    Services, Higher Education or Housing & Community Dev, so 368 companies
-    printed no tier and sorted last on the desk's worklists; companyStory's
+    Services, Higher Education or Housing & Community Dev; companyStory's
     buyers clause in index.html ("sells into X - <who buys>") had no guard
     at all. A sector added or renamed in schema.json left both silently
     short. And the Companies tab said "12 sectors and 69 categories" while
     the map it describes reached 77; it counts them off the map now
-    (2026-12-15)."""
+    (2026-12-15).
+
+    TIER holds a key for every sector, each 1, 2 or None, so a new sector
+    cannot slip by; but the tier is printed on every company page and the
+    owner has not ruled on one for any sector that had none, so those four
+    and any sector added since are None (no tier printed, as before) and
+    the sectors with a tier are exactly the eight that had one before
+    2026-12-15, at their values. A tier for another sector is his ruling:
+    record it here when he makes it."""
     import build_board as bb
     errors = 0
     schema = json.loads((DATA / "schema.json").read_text())
     names = {s["name"] for s in schema["sectors"]}
     if set(bb.TIER) != names:
-        errors += fail(f"build_board.TIER and schema.json differ: no tier for "
-                       f"{sorted(names - set(bb.TIER))}, a tier for no sector "
+        errors += fail(f"build_board.TIER and schema.json differ: no key for "
+                       f"{sorted(names - set(bb.TIER))}, a key for no sector "
                        f"{sorted(set(bb.TIER) - names)}")
-    odd = {k: v for k, v in bb.TIER.items() if v not in (1, 2)}
+    odd = {k: v for k, v in bb.TIER.items() if v not in (1, 2, None)}
     if odd:
-        errors += fail(f"build_board.TIER holds {odd}; a tier is 1 (municipal) or 2 (adjacent)")
+        errors += fail(f"build_board.TIER holds {odd}; a tier is 1 (municipal), 2 (adjacent) "
+                       f"or None (no tier printed)")
+    ruled = {"General Gov": 1, "Public Works": 1, "Parks & Rec": 1, "Public Safety": 2,
+             "Transit & Parking": 2, "K-12 Schools": 2, "Utilities & Energy": 2,
+             "Airports & Aviation": 2}
+    tiered = {k: v for k, v in bb.TIER.items() if v is not None}
+    if tiered != ruled:
+        errors += fail(f"build_board.TIER prints a tier the owner never ruled on, or changed "
+                       f"one: {sorted(set(tiered.items()) ^ set(ruled.items()))}; a sector "
+                       f"with no ruling is None (no tier printed, as before 2026-12-15)")
     page = (ROOT / "index.html").read_text()
     m = re.search(r"function companyStory\(.*?const buyers=\{(.*?)\}\[o\.sector\]", page, re.S)
     if not m:

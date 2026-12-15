@@ -128,15 +128,15 @@ TIER = {"General Gov": 1, "Public Works": 1, "Parks & Rec": 1,
         # Municipal utilities and airports are public-sector buyers with the same
         # procurement motion, one step further from the city-hall relationship.
         "Utilities & Energy": 2, "Airports & Aviation": 2,
-        # FOUR SECTORS HAD NO ENTRY (2026-12-15), so 368 companies printed no
-        # tier and sorted last on the desk's worklists. Courts, human services
-        # and colleges buy at a county, a state or a campus: adjacent. Housing
-        # & Community Dev is city hall's planning and development office, and
-        # the owner's ruling of 2026-12-15 moves Permitting (tier 1 under
-        # General Gov) into it.
-        # selftest holds a key for every sector schema.json names.
-        "Courts & Justice": 2, "Health & Human Services": 2, "Higher Education": 2,
-        "Housing & Community Dev": 1}
+        # NO TIER PRINTED, AS BEFORE (2026-12-15): the owner has not ruled on a
+        # tier for these, and a tier is printed on every company page
+        # (build_site, index.html), so None until he does. A sector schema.json
+        # adds gets a key here too, None until he rules: selftest holds a key
+        # for every sector it names, each 1, 2 or None, and the sectors with a
+        # tier to the eight that had one before 2026-12-15
+        # (check_the_sector_maps_follow_the_schema).
+        "Courts & Justice": None, "Health & Human Services": None,
+        "Higher Education": None, "Housing & Community Dev": None}
 
 # Which applicant-tracking systems actually rank applicants. A resume seeded with
 # exact keywords helps on the first two and does close to nothing on the third.
