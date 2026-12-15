@@ -420,9 +420,8 @@ def evidence(c: dict, scope: dict | None, pages: list[dict], budget: int = BUDGE
     In order: our description, buyer note, scope note and write-up (the write-up shorter
     when the company's own pages are there to read); then the quotes from its own pages
     (verified_quotes, up to QUOTE_SHARE of the budget, QUOTE_SHARE_ALONE with no pages);
-    then its stored pages with what
-    is left, split across them, what one page leaves passed to the next, a line already
-    sent as a quote not sent twice. THE QUOTES AND THE PAGES KEEP THEIR ROOM: our own
+    then its stored pages with what is left, split across them, what one page leaves
+    passed to the next, a line already sent as a quote not sent twice. THE QUOTES AND THE PAGES KEEP THEIR ROOM: our own
     notes take only what QUOTE_SHARE (as far as there are quotes) and PAGE_SHARE (when
     there are pages) leave, so a long write-up cannot crowd out the company's words.
     What does not fit is cut."""
@@ -597,7 +596,8 @@ def plan(companies: list[dict], scope: dict, doc: dict, pages_dir=None, budget: 
 def cache_path(out: pathlib.Path, b: dict) -> pathlib.Path:
     """A batch's answer, by its read, its companies (in their order) and the prompt it
     was asked under - not by the text: a description edited after a batch was read
-    changes nothing the read was given, and does not pay for it again."""
+    does not make it a new batch to pay for again, and the read's quotes are checked
+    against the text it WAS given, which the cache row keeps."""
     return pathlib.Path(out) / "cache" / f"{b['read']}-{b['members']}-{b['prompt'][:10]}.json"
 
 
