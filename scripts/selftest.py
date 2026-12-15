@@ -18685,6 +18685,426 @@ def check_the_ci_role_review_does_not_buy_a_workday_second_look() -> int:
     return errors
 
 
+# THE ROLES THAT ARE NOT SELLERS' AT A MIXED COMPANY (owner, 2026-12-11: non-sales roles at
+# companies that sell to government and businesses, "Read each one and show the SLED ones
+# (~$0.35 a night)"). A fixture of waiting roles at ACME (profiled mixed), GOV (profiled
+# government-first, with a marker) and BIZ (business-first), on top of _rr_files' sellers.
+_RR_GOV, _RR_BIZ = "selftest-rr-gov", "selftest-rr-biz"
+_RR_BOILER = "ACME serves banks, cities and school districts alike."
+_RR_IMPL = f"{_RR_ACME}::Implementation Consultant"
+_RR_PAYROLL = f"{_RR_ACME}::Payroll Specialist"
+_RR_DATA = f"{_RR_ACME}::Data Engineer, Commercial Banking"
+_RR_LONDON = f"{_RR_ACME}::Designer, London"
+_RR_GOV_ENG = f"{_RR_GOV}::Software Engineer"
+_RR_GOV_BOP = f"{_RR_GOV}::Program Manager, BOP"
+_RR_BIZ_ENG = f"{_RR_BIZ}::Software Engineer"
+_RR_STAFF_ADS = {
+    _RR_IMPL: f"{_RR_BOILER} You will implement our platform for cities and counties across Ohio and "
+              f"train their finance staff.",
+    _RR_PAYROLL: f"{_RR_BOILER} Run payroll for our 400 employees.",
+    _RR_DATA: f"{_RR_BOILER} Build pipelines for our commercial banking customers.",
+    _RR_GOV_BOP: "Manage our Bureau of Prisons programs.",
+    _RR_BIZ_ENG: "Build our retail point of sale.",
+}
+
+
+def _rr_staff_note(cid: str, title: str, first_seen: str, us: bool = True) -> dict:
+    """A waiting role's note as the crawl writes it (build_board.held_note)."""
+    import build_board as bb
+    return bb.held_note({"id": cid, "name": cid.split("-")[-1].upper()}, f"{cid}::{title}::x",
+                        f"{cid}::{title}", title, "Columbus, OH" if us else "London, UK",
+                        f"https://jobs.example.invalid/{cid}/{len(title)}", first_seen, us)
+
+
+def _rr_staff_files(reviews=None) -> dict:
+    """_rr_files' sellers, and the roles that are not sellers': three waiting at ACME (mixed)
+    in the US and one in London; at GOV (government-first, marker "BOP") an engineer on the
+    board and a marker title waiting; at BIZ (business-first) an engineer waiting."""
+    files = _rr_files(reviews=reviews)
+    for cid in (_RR_GOV, _RR_BIZ):
+        files["companies.json"].append({"id": cid, "name": cid.split("-")[-1].upper(),
+                                        "website": f"https://{cid}.example.invalid",
+                                        "ats": {"type": "greenhouse", "ref": cid},
+                                        "description": f"{cid} makes software.", "sector": "S"})
+    files["scope_profiles.json"] = {
+        _RR_ACME: _RR_PROFILE,
+        _RR_GOV: dict(_RR_PROFILE, buyers="government-first", federal_markers=["BOP"]),
+        _RR_BIZ: dict(_RR_PROFILE, buyers="business-first")}
+    gov_eng = _rr_staff_note(_RR_GOV, "Software Engineer", "2026-08-01")
+    files["board.json"]["postings"].append(dict(gov_eng, id=f"{_RR_GOV_ENG}::x"))
+    files["held_roles.json"] = {"roles": [
+        _rr_staff_note(_RR_ACME, "Implementation Consultant", "2026-10-01"),
+        _rr_staff_note(_RR_ACME, "Payroll Specialist", "2026-10-02"),
+        _rr_staff_note(_RR_ACME, "Data Engineer, Commercial Banking", "2026-10-03"),
+        _rr_staff_note(_RR_ACME, "Designer, London", "2026-09-01", us=False),
+        _rr_staff_note(_RR_GOV, "Program Manager, BOP", "2026-09-01"),
+        _rr_staff_note(_RR_BIZ, "Software Engineer", "2026-09-01")]}
+    return files
+
+
+def _rr_staff_answer(system, user, kind):
+    """The stubbed model: sellers UNCLEAR; of ACME's other roles the implementation
+    consultant SLED on its own duties, the payroll specialist MIXED on the company's own
+    "About us" sentence, the data engineer B2B on its commercial banking customers; the
+    skeptic upholds every call it is handed, with no quote of its own."""
+    import review_roles as rr
+    ids = _rr_openings(user)
+    if kind == rr.KIND_STAFF:
+        calls = {_RR_IMPL: ("SLED", "implement our platform for cities and counties across Ohio"),
+                 _RR_PAYROLL: ("MIXED", _RR_BOILER),
+                 _RR_DATA: ("B2B", "our commercial banking customers")}
+        return {"verdicts": [{"opening_id": k, "verdict": calls.get(k, ("UNCLEAR", ""))[0], "why": "reader",
+                              "quote": calls.get(k, ("UNCLEAR", ""))[1]} for k in ids]}
+    if kind == rr.KIND_STAFF_SKEPTIC:
+        return {"verdicts": [{"opening_id": k, "verdict": {_RR_IMPL: "SLED", _RR_PAYROLL: "MIXED",
+                                                            _RR_DATA: "B2B"}.get(k, "UNCLEAR"),
+                              "why": "upheld", "quote": ""} for k in ids]}
+    return {"verdicts": [{"opening_id": k, "verdict": "UNCLEAR", "why": "no ad", "quote": ""} for k in ids]}
+
+
+def check_the_ci_role_review_reads_a_mixed_companys_other_roles_and_lets_the_sled_ones_in() -> int:
+    """The nightly review reads the waiting roles that are not sellers' at a company
+    profiled mixed, and a SLED read on the role's own words lets it in.
+
+    Owner, 2026-12-11, of the non-sales roles at companies that sell to government and
+    businesses (Motorola 18 of 213 US roles shown, Verkada 22 of 229, Flock 0): "Read
+    each one and show the SLED ones". In the sandbox, through review_roles.main: after
+    the sellers, ACME's three US roles that are not sellers' are read under their own
+    rules and kinds (never its London designer, nor GOV's or BIZ's); the implementation
+    consultant's SLED quote is its own duties and lands as a read-in, which build_board
+    shows (out_of_scope None, note_let_in, quick_rebuild.let_in_notes); the payroll
+    specialist's MIXED quote is the company's "About us" sentence that its other ads carry
+    (boilerplate) and so waits; the data engineer's B2B quote is a ruling out, through the
+    same door, and never shows. Each read keeps the digest of its ad. The site promises a
+    read to ACME's US roles and not to the London one, the summary names what was let in,
+    and the commit message still reads as the review's own to the watchdog."""
+    import build_board as bb
+    import quick_rebuild as qr
+    import review_roles as rr
+    import roles
+    import scope_review as sr
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import watchdog
+    errors = 0
+    files = _rr_staff_files()
+    notes = files["held_roles.json"]["roles"]
+    if any(n["quota_carrying"] for n in notes):
+        errors += fail("a fixture role meant not to be a seller's is classified as one")
+    board = sr.with_held(files["board.json"], notes)
+    got = sorted(sr.staff_set(board, files["scope_profiles.json"]))
+    if got != sorted([_RR_IMPL, _RR_PAYROLL, _RR_DATA]):
+        errors += fail(f"scope_review.staff_set gave {got}: the roles that are not sellers', in the US or "
+                       f"unplaced, at a company profiled mixed, and no other")
+    giant = sr.with_held(board, [_rr_staff_note("axon", "Software Engineer", "2026-10-01")])
+    if any(k.startswith("axon::") for k in sr.staff_set(giant, {**files["scope_profiles.json"], "axon": _RR_PROFILE})):
+        errors += fail("staff_set reads a listed giant's role that is not a seller's (a giant keeps sellers only)")
+    if "who the role sells to" in rr.STAFF_ANSWER or "THIS JOB" not in sr.STAFF_RULES \
+            or "NOT sales roles" not in rr.STAFF_READER_SYSTEM:
+        errors += fail("the reader of roles that are not sellers' is asked whom the role sells to: its rules "
+                       "ask whom THIS JOB's work serves")
+    # the order: never-read roles first, the company whose role waited longest, then the most waiting
+    items = [{"company_id": c, "opening_id": f"{c}::{t}", "first_seen": d, "earlier_read": er}
+             for c, t, d, er in (("b", "x", "2026-09-01", None), ("a", "x", "2026-09-01", None),
+                                 ("b", "y", "2026-11-01", None), ("c", "x", "2026-08-01", {"verdict": "UNCLEAR"}),
+                                 ("d", "x", "2026-10-01", None))]
+    if [(c, [i["opening_id"] for i in its]) for c, its in rr.staff_order(items)] != [
+            ("b", ["b::x", "b::y"]), ("a", ["a::x"]), ("d", ["d::x"]), ("c", ["c::x"])]:
+        errors += fail(f"staff_order gave {rr.staff_order(items)}: the roles never read first, the company "
+                       f"whose role waited longest first, ties to the one with most waiting, a second look last")
+
+    asked_systems = []
+
+    def answer(system, user, kind):
+        asked_systems.append((kind, system))
+        return _rr_staff_answer(system, user, kind)
+    with _rr_world(files, answer, ads={**_RR_ADS, **_RR_STAFF_ADS}) as w:
+        out, msg = w.tmp / "summary.md", w.tmp / "commit.txt"
+        rc = rr.main(["--max-usd", "5", "--max-profiles", "0", "--summary", str(out), "--commit-message", str(msg)])
+        said, commit = out.read_text(), msg.read_text()
+        reviews = json.loads((w.tmp / "scope_reviews.json").read_text())
+        scope = json.loads((w.tmp / "scope_decisions.json").read_text())
+        kinds = [k for k, _ in w.asks]
+        staff_asked = {k for kind, user in w.asks if kind == rr.KIND_STAFF for k in _rr_openings(user)}
+        all_asked = {k for _kind, user in w.asks for k in _rr_openings(user)}
+        # THE LET-IN PATH, as the redraw and the crawl read the files the review wrote
+        profiles = bb.scope_profiles()
+        read_in = bb.read_in_ids()
+        cos = {c["id"]: c for c in files["companies.json"]}
+        hold = roles.hold_for(_RR_ACME, profiles)
+        by_id = {n["opening_id"]: n for n in notes}
+        shows = {k: bb.out_of_scope(by_id[k]["title"], by_id[k]["id"], k, scope, False, hold, read_in)
+                 for k in (_RR_IMPL, _RR_PAYROLL, _RR_DATA)}
+        let = qr.let_in_notes([], notes, lambda n: bb.note_let_in(n, cos.get(n["company_id"]), scope, profiles,
+                                                                  read_in), set(cos))
+        waits = [n["opening_id"] for n in notes
+                 if bb.note_waits(n, cos.get(n["company_id"]), scope, profiles, read_in)]
+    if rc != 0 or staff_asked != {_RR_IMPL, _RR_PAYROLL, _RR_DATA} \
+            or all_asked & {_RR_LONDON, _RR_GOV_ENG, _RR_GOV_BOP, _RR_BIZ_ENG}:
+        errors += fail(f"the review (exit {rc}) read {sorted(staff_asked)} as roles that are not sellers' and "
+                       f"asked about {sorted(all_asked & {_RR_LONDON, _RR_GOV_ENG, _RR_GOV_BOP, _RR_BIZ_ENG})}: "
+                       f"ACME's three US roles, never its London one, GOV's or BIZ's")
+    if any(s_ != (rr.STAFF_READER_SYSTEM if k == rr.KIND_STAFF else rr.STAFF_SKEPTIC_SYSTEM)
+           for k, s_ in asked_systems if k in rr.STAFF_KINDS) or rr.KIND_STAFF_SKEPTIC not in kinds:
+        errors += fail("the roles that are not sellers' were not read by their own reader and skeptic")
+    first_staff = next((i for i, k in enumerate(kinds) if k in rr.STAFF_KINDS), len(kinds))
+    if any(k in (rr.KIND_READ, rr.KIND_SKEPTIC) for k in kinds[first_staff:]):
+        errors += fail(f"the calls ran {kinds}: the sellers are read first, then the roles that are not sellers'")
+    want = {_RR_IMPL: ("SLED", True), _RR_PAYROLL: ("UNCLEAR", False), _RR_DATA: ("B2B", True)}
+    got = {k: (reviews.get(k, {}).get("verdict"), bool(reviews.get(k, {}).get("quote"))) for k in want}
+    if got != want:
+        errors += fail(f"the review recorded {got}, wanted {want}: the consultant SLED on its own duties, the "
+                       f"payroll specialist UNCLEAR (its quote was the company's own words, in its other ads), "
+                       f"the data engineer B2B on its commercial banking customers")
+    if any(reviews.get(k, {}).get("ad_sha") != rr.ad_digest(_RR_STAFF_ADS[k]) for k in want) \
+            or any("ad_sha" in v for k, v in reviews.items() if k not in want):
+        errors += fail("a read of a role that is not a seller's does not keep the digest of the ad it was read "
+                       "with (or a seller's read gained one)")
+    if set(scope) != {_RR_DATA} or scope[_RR_DATA].get("in_scope") is not False:
+        errors += fail(f"scope_decisions.json after the review: {sorted(scope)}: the data engineer's B2B is a "
+                       f"ruling out, through the same door as a seller's, and nothing else is")
+    if shows != {_RR_IMPL: None, _RR_PAYROLL: "unread", _RR_DATA: "offtopic"} \
+            or [n["opening_id"] for n in let] != [_RR_IMPL] or _RR_IMPL in waits or _RR_PAYROLL not in waits \
+            or _RR_DATA in waits:
+        errors += fail(f"after the review build_board says {shows}, lets in {[n['opening_id'] for n in let]} and "
+                       f"keeps waiting {waits}: the role read SLED on its own words shows from the next crawl "
+                       f"(its note moves to let_in), the unclear one waits, the one ruled B2B neither")
+    home = {n["company_id"] for n in notes if n.get("is_us") is not False}
+    promised = {k: bb.no_read_why(by_id[k], files["scope_profiles.json"], home)
+                for k in (_RR_PAYROLL, _RR_LONDON, _RR_BIZ_ENG, _RR_GOV_BOP)}
+    if promised != {_RR_PAYROLL: None, _RR_LONDON: "abroad", _RR_BIZ_ENG: "b2b", _RR_GOV_BOP: "marker"}:
+        errors += fail(f"no_read_why gave {promised}: a role that is not a seller's at a mixed company in the US "
+                       f"waits to be read (a read comes); one placed outside the US, at a business-first company "
+                       f"or with a government-first company's marker is not listed")
+    if "Not sellers' read in" not in said or "Implementation Consultant - SLED" not in said \
+            or "company's own words" not in said or "Data Engineer, Commercial Banking - B2B" not in said:
+        errors += fail(f"the summary does not name the role let in, the one ruled out and the quote set aside: "
+                       f"{said[-700:]!r}")
+    if not watchdog.ROLE_REVIEW_COMMIT.search(commit) or "3 of them not sellers', 1 let in" not in commit:
+        errors += fail(f"the commit message {commit!r} does not say how many roles that are not sellers' were "
+                       f"read and let in, or no longer reads as the review's own to the watchdog")
+    # the boilerplate check on its own: of twelve ads, nine carry the company's "About" line
+    # and three a 911 team's paragraph
+    ads = {f"o{i}": f"About ACME: we serve cities. Role {i}." for i in range(9)}
+    for i in (4, 5, 6):
+        ads[f"o{i}"] += " Our 911 team builds dispatch software for counties."
+    ads.update({f"o{i}": f"Role {i}." for i in range(9, 12)})
+    b = rr.boilerplate(ads, {"o0": "Engineer", "o9": "Engineer, About ACME: we serve cities"})
+    if b("o4", "builds dispatch software for counties") or not b("o0", "About ACME: we serve cities") \
+            or b("o9", "About ACME: we serve cities"):
+        errors += fail("boilerplate(): a quote two of eleven other ads carry was set aside, one eight of them "
+                       "carry was kept, or one the role's own title carries was set aside")
+    if rr.boilerplate({"a": "x y z w", "b": "x y z w"})("a", "x y z w"):
+        errors += fail(f"boilerplate(): a quote one other ad carries was set aside: it takes {rr.BOILER_MIN}")
+    return errors
+
+
+def check_the_ci_role_review_reads_other_roles_out_of_their_own_share_after_the_sellers() -> int:
+    """The roles that are not sellers' are read out of their own share, after the sellers,
+    and never at the sellers' expense or past the run's cap.
+
+    The owner's answer priced it "~$0.35 a night" (review_roles.STAFF_USD). In the
+    sandbox: with no share the sellers' calls are the very same as with a large one, and
+    every call about a role that is not a seller's comes after the last seller's; a share
+    below the first call's worst case asks nothing and stops only that phase (the run did
+    not stop, and does not say NOTHING WAS READ); with each call billed its worst case, a
+    share that pays for one chunk and a little reads the oldest twelve and never spends
+    past it;
+    a run the sellers stopped at its cap reads none; a run with no seller waiting that its
+    cap stops before the first call says NOTHING WAS READ; and on a refresh's run the share
+    is the day's, less what those reads spent today (and the day's cap counts them)."""
+    import copy
+    import llm
+    import review_roles as rr
+    errors = 0
+    files = _rr_staff_files()
+
+    def run_with(share, files_=None, max_usd=5.0, bill_worst=False):
+        with _rr_world(files_ or files, _rr_staff_answer, ads={**_RR_ADS, **_RR_STAFF_ADS}) as w:
+            if bill_worst:
+                stub = llm.ask
+
+                def ask(system, user, kind, **kw):
+                    got = stub(system, user, kind, **kw)
+                    llm._spent += rr.estimate(system, user, kw.get("max_tokens", 4000)) - 0.01
+                    return got
+                llm.ask = ask
+            b = rr.Budget(max_usd=max_usd, max_profiles=0, staff_usd=share)
+            rep = rr.run(budget=b, dry_run=False, by="agent:role-review-ci-selftest")
+            reviews = json.loads((w.tmp / "scope_reviews.json").read_text())
+            return rep, b, list(w.asks), reviews, rr.summary(rep, b, "2026-12-11")
+    rep0, b0, asks0, _r, _s = run_with(0.0)
+    rep5, b5, asks5, _r, _s = run_with(5.0)
+    sellers0 = [a for a in asks0 if a[0] not in rr.STAFF_KINDS]
+    sellers5 = [a for a in asks5 if a[0] not in rr.STAFF_KINDS]
+    staff5 = [i for i, a in enumerate(asks5) if a[0] in rr.STAFF_KINDS]
+    if any(a[0] in rr.STAFF_KINDS for a in asks0) or not staff5 or sellers0 != sellers5 \
+            or staff5[0] < len(sellers5):
+        errors += fail(f"with no share the review asked {[a[0] for a in asks0]}, with a large one "
+                       f"{[a[0] for a in asks5]}: the sellers' calls are the same either way, and every call "
+                       f"about a role that is not a seller's comes after them")
+    if b0.stopped or "share" not in rep0["staff"]["stopped"] or "NOTHING WAS READ" in rr.summary(rep0, b0, "x"):
+        errors += fail(f"a share of $0 stopped the run ({b0.stopped!r}) or did not say it stopped that phase "
+                       f"({rep0['staff']['stopped']!r}): the share binds the roles that are not sellers' alone")
+    # BILLED AT THEIR WORST CASE, a share that pays for one chunk and a little reads the oldest twelve
+    many = copy.deepcopy(files)
+    many["held_roles.json"]["roles"] = [_rr_staff_note(_RR_ACME, f"Engineer {i:02d}", f"2026-09-{i + 1:02d}")
+                                        for i in range(30)]
+    probe = rr.Budget(max_usd=5, max_profiles=0)
+    first = [{"opening_id": n["opening_id"], "title": n["title"], "places": [n["location"]],
+              "url": n["url"]} for n in many["held_roles.json"]["roles"][:rr.CHUNK]]
+    pair = rr._pair_cost({"id": _RR_ACME, "name": "ACME", "description": f"{_RR_ACME} makes software.",
+                          "sector": "S"}, _RR_PROFILE, True, first, staff=True)
+    share = round(1.2 * pair, 6)
+    rep, b, asks, reviews, said = run_with(share, many, bill_worst=True)
+    read = sorted(k for k in reviews if k.startswith(f"{_RR_ACME}::Engineer"))
+    oldest = sorted(n["opening_id"] for n in many["held_roles.json"]["roles"][:len(read)])
+    if not (rr.CHUNK <= len(read) < 30) or read != oldest or rep["staff"]["usd"] > share + 1e-9 \
+            or probe.staff_usd != rr.STAFF_USD:
+        errors += fail(f"a ${share:.4f} share (1.2 chunks at their worst) read {len(read)} of 30, the oldest "
+                       f"first: {read == oldest}, for ${rep['staff']['usd']:.4f}: it reads what it can pay for, "
+                       f"the longest waiting first, and never spends past its share")
+    if "Not sellers'" not in said or "share" not in said:
+        errors += fail("the summary does not say what the roles that are not sellers' read and spent of their share")
+    # THE RUN'S OWN CAP: the sellers used it up, so none is read, and the run says it stopped
+    rep, b, asks, reviews, said = run_with(5.0, max_usd=0.0001)
+    if any(a[0] in rr.STAFF_KINDS for a in asks) or not b.stopped:
+        errors += fail("a run whose cap the sellers' read could not pay still asked about roles that are not "
+                       "sellers' (the share never lifts a run past its cap)")
+    # no seller waiting, and the run's cap cannot pay the first call: NOTHING WAS READ
+    lone = copy.deepcopy(files)
+    lone["board.json"]["postings"] = [p_ for p_ in lone["board.json"]["postings"] if not p_["quota_carrying"]]
+    rep, b, asks, reviews, said = run_with(5.0, lone, max_usd=0.0001)
+    if asks or "NOTHING WAS READ" not in said or "3 opening(s)" not in said:
+        errors += fail(f"with no seller waiting and no room for a call the review asked {len(asks)} and said "
+                       f"{said.split(chr(10))[2][:160]!r}: the roles that are not sellers' waiting are a night "
+                       f"lost too, and it says so")
+    # PER DAY: what those reads spent today comes off the share, and off the day's cap too
+    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    keep_env = {k: os.environ.pop(k, None) for k in ("ROLE_REVIEW_STAFF_USD", "ROLE_REVIEW_PER_DAY",
+                                                      "ROLE_REVIEW_MAX_USD")}
+    try:
+        with _rr_world(files, _rr_staff_answer) as w:
+            (w.tmp / "llm_log.jsonl").write_text(
+                json.dumps({"at": now, "kind": rr.KIND_STAFF, "usd": 0.20}) + "\n"
+                + json.dumps({"at": now, "kind": rr.KIND_STAFF_SKEPTIC, "usd": 0.05}) + "\n"
+                + json.dumps({"at": now, "kind": rr.KIND_READ, "usd": 1.0}) + "\n"
+                + json.dumps({"at": now, "kind": rr.KIND_STAFF + rr.DRY_RUN_KIND, "usd": 9.0}) + "\n")
+            day = rr.caps_from(usd="2.00", per_day=True)
+            by_hand = rr.caps_from(usd="2.00")
+            os.environ["ROLE_REVIEW_STAFF_USD"] = "nan"
+            odd = rr.caps_from()
+            flagged = rr.caps_from(staff_usd="0.10")
+        if abs(day.staff_usd - (rr.STAFF_USD - 0.25)) > 1e-9 or abs(day.max_usd - 0.75) > 1e-9 \
+                or by_hand.staff_usd != rr.STAFF_USD or odd.staff_usd != rr.STAFF_USD or flagged.staff_usd != 0.10:
+            errors += fail(f"per day the share is ${day.staff_usd:.2f} and the cap ${day.max_usd:.2f}, by hand "
+                           f"${by_hand.staff_usd:.2f}, from 'nan' ${odd.staff_usd:.2f}, flagged ${flagged.staff_usd:.2f}: "
+                           f"a refresh's run takes today's reads of roles that are not sellers' off their share "
+                           f"and off the day's cap, never a dry run's; a share that is not a number is the default")
+    finally:
+        for k, v in keep_env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    return errors
+
+
+def check_the_ci_role_review_reads_an_other_roles_ad_once_unless_it_changes() -> int:
+    """A role that is not a seller's, read once, is read again only when its ad changed.
+
+    The owner's ~$0.35 a night is for roles nobody has read. A second look (an UNCLEAR a
+    fortnight old, scope_review.second_look) reaches the model only when the role's feed
+    now gives an ad whose digest (review_roles.ad_digest) differs from the one it was read
+    with: the same ad, an ad the feed did not give tonight, or a role on a Workday board
+    (which CI never reads) are not bought again, and a read with no digest on file is read
+    once more. A recent UNCLEAR is no second look at all; a role nobody read is read."""
+    import review_roles as rr
+    errors = 0
+    old = {"verdict": "UNCLEAR", "why": "no buyer named", "quote": None, "on": "2026-10-01", "by": "agent:x"}
+    files = _rr_staff_files(reviews={
+        _RR_PAYROLL: dict(old, ad_sha=rr.ad_digest(_RR_STAFF_ADS[_RR_PAYROLL])),     # the same ad tonight
+        _RR_IMPL: dict(old, ad_sha=rr.ad_digest("An older ad.")),                     # a new ad tonight
+        _RR_DATA: dict(old),                                                          # no digest on file
+        f"{_RR_ACME}::QA Analyst": dict(old, ad_sha=rr.ad_digest("QA for our apps.")),  # no ad tonight
+        f"{_RR_ACME}::Support Engineer": dict(old, on=dt.date.today().isoformat(),    # read today
+                                              ad_sha=rr.ad_digest("old"))})
+    files["held_roles.json"]["roles"] += [_rr_staff_note(_RR_ACME, "QA Analyst", "2026-09-05"),
+                                          _rr_staff_note(_RR_ACME, "Support Engineer", "2026-09-06"),
+                                          _rr_staff_note(_RR_ACME, "Product Manager", "2026-09-07"),
+                                          _rr_staff_note(_RR_CCO, "Field Technician", "2026-09-08")]
+    # CCO is mixed too, on a Workday board, and its technician was read before
+    files["scope_profiles.json"][_RR_CCO] = _RR_PROFILE
+    for c in files["companies.json"]:
+        if c["id"] == _RR_CCO:
+            c["ats"] = {"type": "workday", "ref": "cco.wd1.myworkdayjobs.com/cco"}
+    files["scope_reviews.json"][f"{_RR_CCO}::Field Technician"] = dict(old, ad_sha="")
+    ads = {**_RR_STAFF_ADS, f"{_RR_ACME}::Product Manager": "Own our roadmap."}
+    with _rr_world(files, _rr_staff_answer, ads=ads) as w:
+        rep = rr.run(budget=rr.Budget(max_usd=5, max_profiles=0), dry_run=False, by="agent:role-review-ci-selftest")
+        asked = {k for kind, user in w.asks if kind == rr.KIND_STAFF for k in _rr_openings(user)}
+        reviews = json.loads((w.tmp / "scope_reviews.json").read_text())
+    want = {_RR_IMPL, _RR_DATA, f"{_RR_ACME}::Product Manager"}
+    if asked != want or rep["staff"]["unchanged"] != 3 or rep["staff"]["again"] != 5:
+        errors += fail(f"the review read {sorted(asked)} again ({rep['staff']['unchanged']} left unchanged, "
+                       f"{rep['staff']['again']} due): wanted {sorted(want)}: a changed ad, a read with no digest "
+                       f"and a role nobody read; never the same ad, an ad the feed did not give, a Workday role, "
+                       f"or a read too recent for a second look")
+    if reviews.get(_RR_IMPL, {}).get("ad_sha") != rr.ad_digest(_RR_STAFF_ADS[_RR_IMPL]) \
+            or reviews.get(_RR_PAYROLL, {}).get("on") != "2026-10-01":
+        errors += fail("a role read again does not keep its new ad's digest, or one not read again was rewritten")
+    if rr.ad_changed({"ad_sha": rr.ad_digest("Our  Ad.")}, "our ad.") or not rr.ad_changed({}, "an ad") \
+            or rr.ad_changed({"ad_sha": "x"}, None) or rr.ad_digest("") != "":
+        errors += fail("ad_changed: a change of spacing or case is no change, a read with no digest is read once "
+                       "more, and no ad tonight is no new words")
+    return errors
+
+
+def check_a_government_first_companys_other_roles_are_untouched_by_the_staff_read() -> int:
+    """Reading the roles that are not sellers' at mixed companies changes nothing for a
+    government-first company's, nor a business-first one's.
+
+    A government-first company's roles that are not sellers' already show unread
+    (roles.STAFF_SHOW_BUYERS), except a title carrying one of its profile's markers, which
+    waits and is promised no read ("marker"); a business-first company's wait and are
+    promised none ("b2b": its buyers are overwhelmingly private). Neither is in
+    scope_review.staff_set or staff_pending, the review asks about neither, writes no read
+    of either, and hold_for and out_of_scope answer for them as before."""
+    import build_board as bb
+    import review_roles as rr
+    import roles
+    import scope_review as sr
+    errors = 0
+    files = _rr_staff_files()
+    profiles = files["scope_profiles.json"]
+    notes = files["held_roles.json"]["roles"]
+    board = sr.with_held(files["board.json"], notes)
+    touched = [k for k in list(sr.staff_set(board, profiles))
+               + list(sr.staff_pending(board, {}, {}, profiles, {n["opening_id"] for n in notes} | {_RR_GOV_ENG}))
+               if k.startswith((_RR_GOV, _RR_BIZ))]
+    if touched:
+        errors += fail(f"the staff read would read {touched}: never a government-first or business-first "
+                       f"company's roles")
+    gov, biz = roles.hold_for(_RR_GOV, profiles), roles.hold_for(_RR_BIZ, profiles)
+    if (gov.sellers, gov.staff, biz.sellers, biz.staff) != (False, False, True, True) \
+            or bb.out_of_scope("Software Engineer", f"{_RR_GOV_ENG}::x", _RR_GOV_ENG, {}, False, gov) is not None \
+            or bb.out_of_scope("Program Manager, BOP", "x", _RR_GOV_BOP, {}, False, gov) != "unread" \
+            or bb.out_of_scope("Software Engineer", "x", _RR_BIZ_ENG, {}, False, biz) != "unread":
+        errors += fail("a government-first company's engineer no longer shows unread, its marker title no longer "
+                       "waits, or a business-first company's engineer no longer waits")
+    with _rr_world(files, _rr_staff_answer, ads={**_RR_ADS, **_RR_STAFF_ADS}) as w:
+        before = json.loads((w.tmp / "board.json").read_text())
+        rr.run(budget=rr.Budget(max_usd=5, max_profiles=0, staff_usd=5), dry_run=False,
+               by="agent:role-review-ci-selftest")
+        asked = {k for _kind, user in w.asks for k in _rr_openings(user)}
+        reviews = json.loads((w.tmp / "scope_reviews.json").read_text())
+        after = json.loads((w.tmp / "board.json").read_text())
+    hit = sorted(k for k in asked | set(reviews) if k.startswith((_RR_GOV, _RR_BIZ)))
+    if hit or before != after:
+        errors += fail(f"the review asked about or recorded {hit} (or changed the board itself): a "
+                       f"government-first or business-first company's roles are not the staff read's")
+    return errors
+
+
 def check_a_ruling_on_one_requisition_covers_the_role() -> int:
     """A person who ruled one requisition of a role ruled on the role: nothing reads it again.
 
@@ -83856,6 +84276,11 @@ def check_a_waiting_role_is_promised_only_the_read_it_gets() -> int:
     those are not listed, and why, with no promise; the rest still wait to be read. Driven
     on a fixture; then the page's own functions over the committed board marked again,
     every company and the cases written onto copies of real records.
+
+    THIRD ROUND (owner, 2026-12-11: "Read each one and show the SLED ones"): the nightly
+    review reads a role that is not a seller's at a MIXED company (scope_review.staff_set),
+    so such a role in the US or unplaced waits to be read, and one placed outside the US
+    is not listed as "abroad"; at a business-first company it is still "b2b".
     """
     import copy
     import build_board as bb
@@ -83871,6 +84296,8 @@ def check_a_waiting_role_is_promised_only_the_read_it_gets() -> int:
                 "zz-unk": {"buyers": "unknown"}, "axon": {"buyers": "mixed"}}
     notes = [held("zz-mixed", "Software Engineer"), held("zz-mixed", "Data Scientist"),
              held("zz-mixed", "Account Executive"), held("zz-mixed", "Account Executive, EMEA", False),
+             # not a seller's, at a mixed company, placed outside the US: the staff read is US only
+             held("zz-mixed", "Designer, London", False),
              held("zz-bfirst", "Software Engineer"),
              # nobody has worked out who buys: a read of the company comes, as one waiting
              # role is not placed outside the US (its Munich engineer is reached with it)
@@ -83888,7 +84315,7 @@ def check_a_waiting_role_is_promised_only_the_read_it_gets() -> int:
                       "zz-gov", "zz-unk", "zz-none")]
     bb.mark_waiting(orgs, notes, [], profiles, {})
     got = {o["id"]: (o.get("unread_waiting"), o.get("unlisted")) for o in orgs}
-    want = {"zz-mixed": (4, {"b2b": 2, "abroad": 1}), "zz-bfirst": (1, {"b2b": 1}),
+    want = {"zz-mixed": (5, {"abroad": 2}), "zz-bfirst": (1, {"b2b": 1}),
             "zz-unprof": (2, None), "zz-abroad": (2, {"abroad": 2}), "zz-unprof2": (1, None),
             "axon": (2, {"abroad": 1}), "zz-gov": (2, {"marker": 1}), "zz-unk": (1, {"unknown": 1}),
             "zz-none": (None, None)}
@@ -93824,6 +94251,10 @@ def main() -> int:
     errors += check_the_ci_role_review_never_reads_a_list_of_jobs_as_one_roles_page()
     errors += check_the_ci_role_review_never_reads_a_page_read_roles_careers_page()
     errors += check_the_ci_role_review_does_not_buy_a_workday_second_look()
+    errors += check_the_ci_role_review_reads_a_mixed_companys_other_roles_and_lets_the_sled_ones_in()
+    errors += check_the_ci_role_review_reads_other_roles_out_of_their_own_share_after_the_sellers()
+    errors += check_the_ci_role_review_reads_an_other_roles_ad_once_unless_it_changes()
+    errors += check_a_government_first_companys_other_roles_are_untouched_by_the_staff_read()
     errors += check_a_ruling_on_one_requisition_covers_the_role()
     errors += check_the_role_review_workflow_follows_the_refresh_and_holds_the_key()
     errors += check_the_role_review_commits_nothing_on_a_night_that_landed_and_billed_nothing()
