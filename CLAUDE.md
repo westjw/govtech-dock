@@ -4115,7 +4115,9 @@ starts, the 12-10 digest at 22:21 UTC). What holds now:
   not to flip it then. **The day the switch is turned on after that
   morning's dry runs is no alarm** (review 2026-12-14, twice): standing in,
   the send step asks GitHub once (`morning_ran_dry`: `gh run list` of the
-  day's digest.yml runs that SUCCEEDED, which were dry runs; GH_TOKEN and
+  digest.yml runs created that NEW YORK day that SUCCEEDED, which were dry
+  runs, asked as a range with New York's own offsets and re-checked run by
+  run, because GitHub reads a bare date as a UTC day; GH_TOKEN and
   `actions: read`) and, when one is listed, prints a `::notice::` ("the switch
   was turned on after this morning's run; nothing is wrong") and hands the
   alarm step `morning_dry=1`, which writes the line to the summary and opens
