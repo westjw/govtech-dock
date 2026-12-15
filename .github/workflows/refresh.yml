@@ -425,7 +425,9 @@ jobs:
         # digests by this evening, so the step above sent them. The mail went
         # out; this fails the run so the owner hears that digest.yml did not
         # run on a weekday (the Worker's token, or GitHub dropping the
-        # fallback schedule). Nothing after it depends on it.
+        # fallback schedule). The steps after it each carry their own if:
+        # (!cancelled() or always()), so they still run; a step added after it
+        # without one would be skipped on such a night.
         if: ${{ always() && steps.digests.outputs.stood_in == '1' }}
         run: |
           echo "::error::No morning run sent today's alert digests, so the nightly did. Check digest.yml's runs and the Worker sledjobs-digest-clock (deploy/digest-cron/README.md)."
