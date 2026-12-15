@@ -327,99 +327,217 @@ def buyer_patterns(schema: dict) -> dict[str, list[re.Pattern]]:
 # period"), its schedule ("time permitting"), the EEO statement, a health
 # policy, a volunteering programme, an invitation ("former teachers
 # welcome"). The owner's rule files a role under another group "only when the
-# job ad names that buyer", so a CLAUSE of the ad that is any of these names
-# nobody, whatever words it holds. Precision over reach: a role no clause
-# files is still filed under its company's main group. selftest's
+# job ad names that buyer", so those words name nobody.
+#
+# WHAT IS CUT IS THE BOILERPLATE, NOT THE SENTENCE (second review, same day).
+# Cutting every clause that held a cue word lost real buyer sentences:
+# "Located in Austin, we build software used by 300 transit agencies", "drug
+# testing for treatment courts and probation", "digital transit passes for
+# 200 transit agencies". So each pattern in BOILERPLATE matches the SPAN it is
+# about - its cue and the words the cue governs ("located in" and the place,
+# up to a comma or the word that starts the next thought; "Bachelor's degree"
+# and the field or school after "in" or "from") - and only that span is cut;
+# the rest of the clause is still read. Each cue is held to its job-terms
+# frame: "of accredited" only after a degree, "top universities" only where
+# the company recruits, "guidance" only a health authority's, "drug testing"
+# only what an applicant must pass, "free parking" not "checkout-free
+# parking". Two frames are about hiring from end to end and cut their whole
+# clause (BOILERPLATE_CLAUSES): the EEO statement, whose lists run over
+# commas ("without regard to race, color, ... or Medicaid"), and an
+# invitation to apply. Precision over reach still: a role no clause files is
+# filed under its company's main group. selftest's
 # check_a_job_ads_boilerplate_names_no_buyer holds both lists.
+#
+# The words a cue governs (_NP): a determiner or two, then up to eight words,
+# never across a comma, a bar or a clause end, and never past a word that
+# starts the next thought (_NEXT: "Located in Austin and serving transit
+# agencies" stops at "serving", "a 3.0 GPA" at "with"), nor past a number
+# ("located in 40 states and 300 transit agencies").
+_NEXT = (r"we|our|us|you|they|it|that|which|who|whose|where|when|while|if|because|but|so"
+         r"|for|by|with|without|to|into|is|are|was|were|be|been|has|have|had|will|would|can"
+         r"|could|may|must|should|do|does|did|plus|across|nationwide|worldwide|globally"
+         r"|serv\w*|us(?:e|es|ed|ing)|trust\w*|help\w*|build\w*|built|sell\w*|sold"
+         r"|partner\w*|power\w*|provid\w*|mak(?:e|es|ing)|made|enabl\w*|run|runs|running"
+         r"|rel(?:y|ies|ied)|support\w*|work|works|working|offer\w*|includ\w*|experience\w*"
+         r"|years?|knowledge|familiar\w*|ability|skills?")
+_NP = (r"(?:\s+(?:the|a|an|our|your|their|its|this|local|major|several|two|three)\b)*"
+       r"(?:\s+(?!(?:" + _NEXT + r")\b)(?!\d[\d,.]*%?(?![\w-]))[\w'/.&-]+){1,8}")
+# a list of them, as a degree names its fields: "in Criminal Justice, Public
+# Administration or a related field"
+_NPS = _NP + r"(?:\s*,(?:\s+(?:and|or)\b)?" + _NP + r")*"
+# a list of places ("near the state capitol, city hall and public library"):
+# past a comma only into the item that ends the list - one holding "and" or
+# "or" and running to the next mark - so "Located in Austin, police
+# departments use it" and "near Chicago, and police departments in 40 states
+# use it" stop at the comma
+_NPL = (_NP + r"(?:\s*,(?=(?:\s+(?!(?:" + _NEXT + r")\b)[\w'/.&-]+){0,7}?\s+(?:and|or)\s)"
+        + _NP + r"(?=\s*(?:[,;:.!?)]|$)))*")
+# what follows "close to" / "near" when it is a place: a determiner, a
+# transit word or a proper name - not "close to 500 transit agencies", not
+# "near real-time"
+_PLACE = (r"(?=\s+(?:(?:the|our|a|an|major|downtown|public|several|two|three|light rail"
+          r"|transit|metro|commuter)\b|(?-i:[A-Z])))")
+# the people a job ad invites ("former teachers", "retired police officers
+# and firefighters")
+_FORMER = (r"(?:(?:k-12|school|public school|law enforcement|police|fire) )?(?:teachers?"
+           r"|educators?|principals?|officers?|firefighters?|librarians?|case ?workers?"
+           r"|dispatchers?|nurses?|social workers?|administrators?|superintendents?|judges?"
+           r"|prosecutors?|police|cops?)")
 BOILERPLATE = (
     ("the degree it asks for",
-     r"\bbachelor|\b(?:master|associate)(?:'s|s'|s) (?:degree|in)\b"
-     r"|\b(?:master|associate|bachelor) of (?:arts|science|applied|business|public|fine)\b"
-     r"|\bmba\b|\bph\.? ?d\b|\bdoctora(?:te|l)\b|\bged\b|\bdiplomas?\b|\bcoursework\b"
-     r"|\b(?:college|university|four-year|4-year|two-year|2-year|graduate|undergraduate"
-     r"|advanced|technical|relevant|related|equivalent) degrees?\b"
-     r"|\bdegrees? (?:in|from|required|preferred|or equivalent)\b"
-     r"|\b(?:from|of|at) (?:an? )?accredited\b|\baccredited (?:college|university|institution|school)"
-     r"|\bgraduat(?:e|es|ed|ing) (?:of|from)\b|\bequivalent combination of\b"),
+     r"(?:\b(?:bachelor|master|associate|doctoral|doctorate|graduate|undergraduate|college"
+     r"|university|four-year|4-year|two-year|2-year|advanced|technical|relevant|related"
+     r"|equivalent)(?:'s|s'|s)? degrees?\b|\bbachelor(?:'s|s'|s)?\b|\b(?:master|associate)(?:'s|s')"
+     r"|\b(?:master|bachelor|associate|doctor)s? of\b" + _NP +
+     r"|(?-i:\b(?:BA|BS|BSc|MA|MS|MSc|MBA|MPA|MPH|MSW|JD|PhD|B\.A\.|B\.S\.|M\.A\.|M\.S\.)"
+     r"(?:\s*/\s*(?:BA|BS|BSc|MA|MS|MSc|MBA|MPA|MPH|MSW))*(?![\w.]))"
+     r"|\bdegrees?\b|\bcoursework\b|\bhigh school diploma\b|\bdiploma (?:or (?:a )?(?:ged|equivalent)"
+     r"|required|preferred)\b|\bged\b|\bph\.? ?d\b)"
+     r"(?:\s+(?:in|from|of|at)\b" + _NPS + r")*"
+     r"|\bgraduat(?:e|es|ed|ing|ion) (?:of|from)\b" + _NPS +
+     r"|\b(?:enrolled|studying|studies) (?:in|at) (?:an? )?accredited\b" + _NP +
+     r"|\bequivalent combination of\b"),
+    ("the experience it asks for",
+     r"\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\+?(?: or more)? years?(?: of)?"
+     r"(?: [\w-]+){0,2} experience\b"
+     r"|\b(?:prior |previous |past )?(?:work )?experience as an?\b" + _NPS),
     ("its benefits",
-     r"\bpre-?tax\b|\bcommuter (?:benefits?|pass(?:es)?|programs?|checks?|subsid\w*)"
-     r"|\bcommuting (?:costs?|benefits?|allowance|reimburse\w*|stipend)"
-     r"|\b(?:transit|transportation|commute|parking|travel|mileage|gym|fitness|wellness|phone"
-     r"|internet|home office) (?:reimburse\w*|subsid\w*|allowance|stipend|benefits?|pass(?:es)?)\b"
-     r"|\b(?:reimburse\w*|subsidi[sz]ed|allowance|stipend) for (?:public |your )?(?:transportation"
-     r"|transit|parking|commut\w*)|\b401 ?\(?k\)?|\bpaid (?:time off|leave|holidays|parental)"
-     r"|\bpto\b|\bparental leave\b|\b(?:medical|health),? (?:and )?dental\b|\bdental,? (?:and )?vision\b"
+     r"\bpre-?tax\b(?:" + _NP + r")?"
+     r"|\b(?:commut(?:er|ing) (?:benefits?|pass(?:es)?|programs?|checks?|subsid\w*|costs?"
+     r"|allowance|reimburse\w*|stipend)|(?:public )?(?:transit|transportation|commute|parking"
+     r"|travel|mileage) (?:benefits?|subsid\w*|allowance|reimburse\w*|stipend))\b"
+     r"(?: for (?:public |your |daily )?(?:transit|transportation|commut\w*|parking|travel"
+     r"|the bus|buses|rail|trains?)\b(?:" + _NP + r")?)?"
+     r"|\b(?:gym|fitness|wellness|phone|internet|home office) (?:reimburse\w*|subsid\w*|allowance"
+     r"|stipend|benefits?)\b(?: for\b" + _NP + r")?"
+     r"|(?<![\w-])(?:subsidi[sz]ed|free|discounted|reduced|monthly|annual|reimbursed"
+     r"|company-paid|employer-paid) (?:public )?(?:transit|transportation|bus|rail|metro"
+     r"|commuter|parking|train)(?: and (?:parking|transit))? (?:pass(?:es)?|cards?)\b"
+     r"|\b(?:reimburse\w*|subsidi[sz]ed|allowance|stipend) for (?:public |your )?"
+     r"(?:transportation|transit|parking|commut\w*)"
+     r"|\b40[13] ?\(?[kb]\)?|\bpaid (?:time off|leave|holidays|parental|sick)\b|\bpto\b"
+     r"|\bparental leave\b|\b(?:medical|health),? (?:and )?dental\b|\bdental,? (?:and )?vision\b"
      r"|\b(?:dental|vision) (?:insurance|coverage|plans?|benefits)\b"
      r"|\b(?:health|life|disability|medical) insurance\b|\b(?:medical|health) (?:coverage|benefits)\b"
-     r"|\bbehavioral health (?:coverage|benefits|plans?)\b|\btuition (?:reimbursement|assistance)"
-     r"|\bemployee assistance\b|\bperks?\b|\bbenefits? (?:package|include|includes|including)\b"
-     r"|\bcompetitive (?:salary|pay|compensation|benefits)\b"
+     r"|\bbehavioral health (?:coverage|benefits|plans?)\b|\btuition (?:reimbursement|assistance)\b"
+     r"(?:(?: for (?:courses|classes|degrees|coursework|study|studies|programs?))?"
+     r" (?:at|from)\b" + _NPS + r")?"
+     r"|\bemployee assistance(?: programs?)?\b|\bperks?\b|\bbenefits? (?:package|include|includes"
+     r"|including)\b|\bcompetitive (?:salary|pay|compensation|benefits)\b"
      r"|\b(?:employee|personal) (?:development|growth)\b|\b(?:professional|career) growth\b"
      r"|\blearning and development\b"
-     r"|\bfor (?:every|each|all|our) (?:employees?|team members?|staff)\b"),
+     r"|\binvest(?:s|ing|ment)? in (?:your |our |the )?(?:people|team|employees?|staff|workforce"
+     r"|careers?|professional|personal|growth|development|learning|training)\b(?:" + _NP + r")?"
+     r"|\bfor (?:every|each|all|our) (?:employees?|team members?|staff(?: members?)?)\b"
+     r"|\b(?:employee |exclusive )?discounts? (?:at|on)\b" + _NP),
     ("the office and what is near it",
-     r"\bclose to (?:the|our|a|an|major|downtown|public|several|two|three)\b"
-     r"|\bnear(?:by)? (?:the|our|a|an|major|downtown|several|two|three|light rail|public"
-     r"|transit|metro|commuter)\b|\bminutes (?:away )?(?:from|to) (?:the|our|downtown|campus|headquarters)\b"
-     r"|\bminutes away\b|\bwalking distance\b|\b(?:from|to) the airport\b"
-     r"|\bshort walk\b|\bsteps (?:from|away)\b|\baccessible (?:by|via)\b|\beasy access to\b"
-     r"|\blocated (?:in|at|near|on|off|across|next|downtown|just)\b"
-     r"|\bacross (?:the street )?from\b"
-     r"|\bconvenient(?:ly)? (?:located|to)\b|\b(?:office|offices|headquarters|hq) (?:is|are)"
-     r" (?:located|in|near|close)\b|\baccess to (?:an? |the |our )?(?:on-?site |free )?(?:gym"
-     r"|fitness|tennis|pool|aquatics|recreation|community|basketball|pickleball|amenit\w*|wellness)"
-     r"|\btennis\b|\bpickleball\b|\b(?:basketball|food|padel|squash|volleyball|sports?) courts?\b"
-     r"|\bamenit(?:y|ies)\b|\b(?:thriving|vibrant|booming|bustling) (?:[\w-]+ ){0,3}(?:scene|tourism"
-     r"|nightlife|culture)\b|\b(?:music|food|arts?|nightlife|restaurant) scenes?\b"
-     r"|\b(?:world-class|year-round|abundant) (?:[\w-]+ ){0,2}(?:outdoor|recreation|hiking|skiing|beaches)\b"
-     r"|\benjoy (?:the |our |easy )?(?:[\w-]+ ){0,2}(?:outdoors?|mountains|beaches|lifestyle|sunshine)\b"
-     r"|\b(?:top|leading|best|elite) (?:universities|colleges|schools)\b|\brecruit\w* (?:from|at|on)\b"
-     r"|\bcampus recruit\w*"
-     r"|\bfree (?:parking|lunch|lunches|snacks|meals)\b|\bon-?site (?:parking|gym|fitness|cafe"
-     r"|cafeteria|childcare)\b|\bfitness (?:center|membership|reimbursement|stipend)\b"
+     r"\b(?:close|next|adjacent) to\b" + _PLACE + _NPL +
+     r"|\bnear(?:by)?\b" + _PLACE + _NPL +
+     r"|\bminutes (?:away )?(?:from|to|of)\b" + _NPL + r"|\bminutes away\b"
+     r"|\b(?:close )?proximity (?:to|of)\b" + _NPL +
+     r"|\bshuttles? (?:service )?(?:to|from)\b" + _NPL +
+     r"|\bwalking distance(?: (?:of|to|from)\b(?:" + _NPL + r")?)?"
+     r"|\b(?:short|quick|easy) (?:walk|drive|ride|commute) (?:from|to)\b" + _NPL +
+     r"|\bsteps (?:from|away from|to)\b" + _NPL +
+     r"|\baccessible (?:by|via|from)\b" + _NPL +
+     r"|\beasy access to(?=\s+(?:public transit|public transportation|light rail|highways?"
+     r"|freeways?|interstates?|downtown|restaurants|transit|metro|the (?:airport|highway"
+     r"|freeway|interstate))\b)" + _NPL +
+     r"|\blocated (?:in|at|near|on|off|across|next to|downtown|just|within|close to)\b(?:" + _NPL + r")?"
+     r"|\bacross (?:the street )?from\b" + _NPL +
+     r"|\bconvenient(?:ly)? (?:located|to)\b(?:" + _NPL + r")?"
+     r"|\b(?:office|offices|headquarters|hq|campus)(?: (?:is|are|sits|sit))?(?: located)?"
+     r" (?:in|near|close to|next to|by|at|on)\b" + _NPL +
+     r"|\baccess to (?:an? |the |our )?(?:on-?site |free |nearby )?(?:gym|fitness|tennis|pool"
+     r"|aquatics|recreation|community|basketball|pickleball|amenit\w*|wellness|parks?|trails?)\b"
+     r"(?:" + _NPL + r")?"
+     r"|\b(?:tennis|pickleball|basketball|padel|squash|volleyball|food|sports?)(?: and (?:tennis"
+     r"|pickleball|basketball|padel|squash|volleyball))? courts?\b"
+     r"|\b(?:thriving|vibrant|booming|bustling) (?:[\w-]+ ){0,3}(?:scene|tourism|nightlife"
+     r"|culture)\b|\b(?:music|food|arts?|nightlife|restaurant) scenes?\b"
+     r"|\b(?:world-class|year-round|abundant) (?:[\w-]+ ){0,2}(?:outdoor recreation|outdoors?"
+     r"|recreation|hiking|skiing|beaches)\b"
+     r"|\benjoy (?:the |our |easy )?(?:[\w-]+ ){0,2}(?:outdoor recreation|outdoors?|mountains"
+     r"|beaches|lifestyle|sunshine)\b"
+     r"|\b(?:recruit\w*|hir(?:e|es|ed|ing)) (?:from|at|on)\b" + _NPS + r"|\bcampus recruit\w*"
+     r"|\b(?:alumni|alums|grads) (?:of|from)\b" + _NPS +
+     r"|(?<![\w-])free (?:on-street |on-site |covered |garage |street |employee )?(?:parking"
+     r"|lunch(?:es)?|snacks|meals)\b"
+     r"|\bon-?site (?:parking|gym|fitness|cafe|cafeteria|childcare|clinic|pool|community center"
+     r"|recreation center)\b"
+     r"|\bfitness (?:center|membership|reimbursement|stipend)s?\b"
      r"|\bparking (?:is |are )?(?:available|on-?site|provided)\b"),
     ("its terms of employment",
-     r"\bprobation(?:ary)? period\b|\b(?:introductory|trial) period\b|\b\d+-(?:day|month)"
-     r" probation\b|\bat-will\b|\b(?:pass|undergo|complete|subject to|satisfactory|successful)"
-     r" (?:an? )?(?:[\w-]+ ){0,2}background (?:checks?|screening|investigation)\b"
+     r"\bprobation(?:ary)? period\b|\bprobationary\b|\b(?:introductory|trial) period\b"
+     r"|\b(?:\d+|one|two|three|four|six|nine|twelve)[- ](?:day|week|month|year) probation\b"
+     r"|\bat-will\b"
+     r"|\b(?:pass|passing|undergo|complete|satisfactory|successful(?:ly)?)\b(?: (?:an?|the)\b)?"
+     r"(?: [\w-]+){0,2} background (?:checks?|screening|investigation)\b"
      r"|\bbackground (?:checks?|screening|investigation) (?:is |are |will be )?required\b"
+     r"|\bsubject to\b" + _NP +
+     r"|\bmust (?:pass|undergo|complete|obtain|maintain|hold|possess)\b" + _NP +
      r"|\bpolice (?:checks?|clearance|record)\b|\bcriminal (?:records?|history|background)"
-     r" (?:check|screening)|\bdrug (?:and alcohol )?(?:tests?|testing|screens?|screening)\b"
-     r"|\bmust pass\b"),
+     r" (?:checks?|screening)\b"
+     r"|\b(?:pre-employment|random|post-accident|reasonable suspicion) (?:drug|alcohol)\b"
+     r"(?: and alcohol)?(?: (?:tests?|testing|screens?|screening))?"
+     r"|\b(?:department of transportation|dot|fta|faa)(?:[- ](?:regulated|mandated))?"
+     r" (?:drug|alcohol)\b(?: and alcohol)?(?: (?:tests?|testing|screens?|screening))?"
+     r"|\bdrug-free workplace\b"),
     ("its schedule",
      r"\b(?:time|weather|schedule|scheduling|budget|budgets|conditions|circumstances|workload"
      r"|space|staffing|capacity|law|laws|travel|business needs) permitting\b"
-     r"|\bpermitted by (?:applicable )?law\b|\bwhere permitted\b"
-     r"|\bpermitting (?:you|employees|staff|team members|remote|hybrid|flexible|work|us|them)\b"),
+     r"|\bpermitted by (?:applicable )?laws?\b|\bwhere permitted\b"
+     r"|\bpermitting (?:you|employees|staff|team members|remote|hybrid|flexible|us|them)\b"),
+    ("a health policy",
+     r"\b(?:fully )?vaccinated\b(?: against\b" + _NP + r")?"
+     r"|\bproof of vaccination\b|\bvaccination (?:policy|requirement|mandate)s?\b"
+     r"|\bcovid(?:-19)? (?:vaccin\w*|policy|protocols?|safety|precautions|requirements?"
+     r"|guidelines)\b|\bmasks?\b"
+     r"|\b(?:(?:local|state|county|federal|public|cdc)\s+)*health (?:departments?'? |officials'? "
+     r"|authorit(?:y|ies)'? |agency'? )?(?:guidance|guidelines|orders?|recommendations"
+     r"|mandates?|protocols)\b"
+     r"|\b(?:cdc|osha) (?:guidance|guidelines)\b"),
+    ("an invitation to apply",
+     r"\b(?:former|retired|ex-)\s*" + _FORMER + r"(?:(?:,| and| or|, and|, or) " + _FORMER + r")*\b"),
+    ("a volunteering programme",
+     r"\b(?:paid )?volunteer(?:ing)? (?:time(?: off)?|days?|hours|opportunit\w*|events?|leave)\b"
+     r"(?: to (?:serve|volunteer|help|support|give back|work)(?: (?:in|at|with|for)\b)?" + _NPS + r")?"
+     r"|\bvolunteer(?:s|ing|ed)? (?:at|with|in)\b" + _NP +
+     r"|\bvto\b|\bgiv(?:e|es|ing) back\b(?: to\b" + _NP + r")?"
+     r"|\bcommunity service\b|\bdonation matching\b|\bmatching gifts?\b"
+     r"|\b(?:charitable (?:giving|donations?|contributions?|match\w*)|match(?:es|ing)? (?:your |our |"
+     r"employees'? |employee )?(?:charitable )?(?:donations?|gifts?|contributions?))\b"
+     r"(?: (?:to|for)\b" + _NPS + r")?"
+     r"|\b(?:proud )?(?:sponsors?|supporters?) of\b" + _NP +
+     r"|\b(?:coach|coaches|coaching|sponsor|sponsors|sponsoring)"
+     r" (?:local |our |my |their |kids'? )?(?:youth|little league"
+     r"|kids|high school|club)\b(?:" + _NP + r")?"),
+)
+# Frames that are about hiring from the first word of their clause to the
+# last: the clause is cut whole.
+BOILERPLATE_CLAUSES = (
     ("its EEO statement",
      r"\bequal (?:employment )?opportunity\b|\beeo\b|\baffirmative action\b|\bwithout regard to\b"
-     r"|\bprotected (?:veteran|class|characteristic|status)|\breasonable accommodation"
-     r"|\be-verify\b|\bfair chance\b|\bdiscriminat\w*|\bgenetic information\b|\bsexual orientation\b"
-     r"|\bgender identity\b|\bnational origin\b|\bpay transparency\b|\barrest (?:and|or) conviction\b"
-     r"|\bjustice-involved\b"),
-    ("a health policy",
-     r"\bvaccinated\b|\bproof of vaccination\b|\bvaccination (?:policy|requirement|status|mandate)"
-     r"|\bcovid(?:-19)? (?:policy|protocols?|safety|precautions|requirements?|guidelines)\b"
-     r"|\bmasks?\b|\bpublic health (?:guidance|guidelines|emergency|orders?|recommendations)\b"
-     r"|\b(?:follow|follows|following|per|according to|in line with|consistent with"
-     r"|in accordance with)\b[^.;]{0,60}\bguidance\b|\bguidance (?:from|of|issued by)\b"),
+     r"|\bprotected (?:veteran|class|characteristic|status)|\breasonable accommodations?\b"
+     r"|\be-verify\b|\bfair chance (?:ordinance|act|hiring|employer|initiative|law)s?\b"
+     r"|\bgenetic information\b|\bsexual orientation\b|\bgender identity\b|\bnational origin\b"
+     r"|\bpay transparency\b|\barrest (?:and|or) conviction\b"
+     r"|\bqualified (?:applicants|candidates) (?:will )?(?:receive|be considered|are considered"
+     r"|regardless)\b|\bqualified (?:applicants|candidates) with (?:arrest|criminal|conviction)"
+     r"|\b(?:does|do|will) not discriminate\b"),
     ("an invitation to apply",
-     r"\bto apply\b|\b(?:are|is|also|especially|all) (?:welcome|encouraged)\b|\bwelcome\W*$"
-     r"|\b(?:former|retired) (?:k-12 |school |public school |law enforcement |police )?(?:teachers?"
-     r"|educators?|principals?|officers?|firefighters?|librarians?|caseworkers?|case workers?"
-     r"|dispatchers?|nurses?|social workers?|administrators?|superintendents?)\b"),
-    ("a volunteering programme",
-     r"\bvolunteer(?:s|ing|ed)? (?:at|with|in|for|time|days?|hours|opportunit\w*|programs?"
-     r"|events?)\b|\bvto\b|\bgiv(?:e|ing) back\b|\bcommunity service\b|\bdonation matching\b"
-     r"|\bmatching gifts?\b|\bcharitable (?:giving|donations?|contributions?|match\w*)\b"
-     r"|\b(?:coach|coaches|coaching|sponsor|sponsors"
-     r"|sponsoring) (?:local |our )?(?:youth|little league|kids)"),
+     r"\b(?:encouraged|invited|welcome|welcomed) to apply\b|\bwelcome\W*$"),
 )
 _BOILER = tuple((what, re.compile(src, re.I)) for what, src in BOILERPLATE)
-# Where one clause of an ad ends: a sentence end (not the dot of "U.S." or
-# "e.g."), a semicolon, a line, a bullet, a bar. plain_html already turned
-# each block of the ad into its own line.
-_CLAUSE_END = re.compile(r"(?<=[.!?;])(?<![A-Z]\.)(?<![a-z]\.[a-z]\.)\s+"
+_BOILER_CLAUSES = tuple((what, re.compile(src, re.I)) for what, src in BOILERPLATE_CLAUSES)
+# Where one clause of an ad ends: a sentence end, a semicolon, a line, a
+# bullet, a bar. plain_html already turned each block of the ad into its own
+# line. A full stop ends a sentence even after a capital ("in the U.S. Our
+# headquarters", "911 centers and EMS. We offer"); only an abbreviation's
+# dots ("U.S.", "e.g.", an initial) followed by a lower-case word do not
+# ("Used by U.S. transit agencies").
+_CLAUSE_END = re.compile(r"(?<=[!?;])\s+"
+                         r"|(?<=\.)(?:(?<![A-Za-z]\.[A-Za-z]\.)(?<!\b[A-Za-z]\.)|(?!\s+[a-z]))\s+"
                          r"|\s*[\n\r|\u2022\u00b7\u25aa\u25cf\u25e6]+\s*")
 
 
@@ -429,19 +547,47 @@ def clauses(text: str) -> list[str]:
 
 
 def boilerplate(clause: str) -> str | None:
-    """What kind of boilerplate this clause is (BOILERPLATE), or None when it
-    is not - when it may name a buyer."""
-    for what, pat in _BOILER:
+    """What kind of boilerplate this clause holds (BOILERPLATE_CLAUSES, then
+    BOILERPLATE), or None when it holds none."""
+    for what, pat in _BOILER_CLAUSES + _BOILER:
         if pat.search(clause):
             return what
     return None
 
 
+def buyer_text(clause: str) -> str:
+    """The clause as the buyer words read it: every span of boilerplate cut
+    out, a bar in its place (no buyer word reads across one), or nothing at
+    all when the clause is an EEO statement or an invitation to apply."""
+    if any(pat.search(clause) for _what, pat in _BOILER_CLAUSES):
+        return ""
+    # every match, overlapping ones too: in "pre-tax commuter benefits for
+    # public transportation" one kind's "pre-tax ..." stops at "for", and its
+    # "commuter benefits for ..." starts inside it
+    spans = []
+    for _what, pat in _BOILER:
+        m = pat.search(clause)
+        while m:
+            if m.end() > m.start():
+                spans.append(m.span())
+            m = pat.search(clause, m.start() + 1)
+    spans.sort()
+    out, at = [], 0
+    for a, b in spans:
+        if b <= at:
+            continue
+        out += [clause[at:a]] if a > at else []
+        out.append(" | ")
+        at = b
+    out.append(clause[at:])
+    return "".join(out)
+
+
 def buyers_named(text: str, patterns: dict[str, list[re.Pattern]]) -> list[str]:
     """The sectors whose buyer this text names, in schema order: read clause
-    by clause, a clause of boilerplate naming nobody. The clauses left are
-    joined by a bar, which no buyer word can match across."""
-    t = " | ".join(c for c in clauses(text) if not boilerplate(c))
+    by clause, with each clause's boilerplate cut out (buyer_text). The
+    clauses are joined by a bar, which no buyer word can match across."""
+    t = " | ".join(x for x in (buyer_text(c) for c in clauses(text)) if x.strip(" |"))
     if not t:
         return []
     return [s for s, ps in patterns.items() if any(p.search(t) for p in ps)]

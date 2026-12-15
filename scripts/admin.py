@@ -4695,8 +4695,16 @@ def act_merge(body: dict) -> dict:
     was_main = {"sector": drop.get("sector"), "category": drop.get("category"),
                 placements.FROM_MAIN: True, "by": (body.get("by") or "owner"),
                 "on": dt.date.today().isoformat()}
+    # A CATCH-ALL MAIN GROUP IS NOT CARRIED (second review, 2026-12-15), as
+    # Make main drops it: an extra names a sub-group whose buyer the
+    # company's words name, and "Suppliers & Services" names none - carried
+    # marked from_main, it was an unquoted extra validate() takes for good
+    carried = [was_main]
+    dropped_main = None
+    if drop.get("category") == placements.CATCH_ALL:
+        carried, dropped_main = [], f"{drop.get('sector')} / {drop.get('category')}"
     unsourced = []
-    for a in (drop.get("also") or []) + [was_main]:
+    for a in (drop.get("also") or []) + carried:
         pair = (a.get("sector"), a.get("category"))
         if pair in have or not all(pair):
             continue
@@ -4762,7 +4770,9 @@ def act_merge(body: dict) -> dict:
     if bad:
         return {"error": bad}
     msg = f"merged {drop['name']} into {keep['name']}" + (
-        f", inherited {', '.join(sorted(set(filled)))}" if filled else "")
+        f", inherited {', '.join(sorted(set(filled)))}" if filled else "") + (
+        f"; {drop['name']}'s main group {dropped_main} was a catch-all, so it was dropped, "
+        f"not kept as an extra" if dropped_main else "")
     carried, bad = _carry_twin_rulings(carry, why=(body.get("why") or ""),
                                        by=(body.get("by") or "owner"))
     if bad:
