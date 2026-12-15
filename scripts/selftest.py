@@ -10121,7 +10121,8 @@ def check_a_job_ads_boilerplate_names_no_buyer() -> int:
     skipped. A clause is now a product line only where its product is the
     subject at its head and does something, or an imperative product verb
     heads it, and what it acts on is not the company's own people, hires,
-    payroll or offices; a product word that names people ("engineers",
+    offices or things ("for the Denver office", "our internal giving
+    campaign"); a product word that names people ("engineers",
     "leaders", "team") is no product, and a product word later in the clause
     ("using our own scheduling software") makes none. Even in a product line
     only the cut its verb governs - its object, two words at most after it -
@@ -13228,6 +13229,13 @@ def check_a_job_ads_boilerplate_names_no_buyer() -> int:
          "as a giving-back project.",
          ()),
         # the sixth review's own probes of its rules, both ways
+        ("Our platform runs company giving campaigns for public schools and public libraries.", ()),
+        ("Run demos for prospects, then join volunteer days at public schools each quarter.", ()),
+        ("Acme digitizes registration fees for recreation centers and community centers.",
+         ("Parks & Rec",)),
+        ("Acme modernizes registration fees for youth sports leagues and camps.", ("Parks & Rec",)),
+        ("Our product support specialists volunteer at public schools every month.", ()),
+        ("Our software support engineers donate to public libraries.", ()),
         ("Employee donations to public schools flow through our giving platform.", ()),
         ("Stipends for teachers who mentor our interns are disbursed monthly.", ()),
         ("Reimbursement for youth sports fees is automated through payroll.", ()),
@@ -13492,7 +13500,10 @@ def check_the_role_rule_reads_a_long_ad_in_linear_time() -> int:
     walked every bar again for each word. Each shape is read at two sizes,
     the second six times the first, best of three in CPU time: linear work
     takes about six times as long, each quadratic shape 18 to 33 times, and
-    the check fails at twelve."""
+    the check fails at twelve. The sixth review's former list goes on past
+    a former item to the people after it (", and transit agency staff"), at
+    most fifteen of them: unbounded, a list of "former staff and former
+    managers, ..." read 27 times as long at six times the size."""
     import time
     import placements
     pats = placements.buyer_patterns(json.loads((DATA / "schema.json").read_text()))
@@ -13502,7 +13513,8 @@ def check_the_role_rule_reads_a_long_ad_in_linear_time() -> int:
               ("where its team volunteers", "", "volunteer days at public schools, "),
               ("a first line with no space", "", "x"),
               ("a customer list of benefit terms", "We sell to employers with ",
-               "PTO and public schools, "))
+               "PTO and public schools, "),
+              ("a long list of former people", "", "former staff and former managers, "))
 
     def cpu(text: str) -> float:
         best = None
