@@ -60,8 +60,12 @@ proposed only when both reads name it with a checked quote. Everything else is f
 owner: a main the reads split on, a failed quote, a company put in a school group AND
 given the schools label, an extra or a schools label only one read found. Each
 existing 'also' entry is confirmed only when both reads name the SAME sub-group
-drawing from that old pair as a checked extra (that code is its new home); where both
-put the main there it "collapses into the main", where they name different ones it is
+drawing from that old pair as a checked extra (that code is its new home). A confirmed
+one is NOT a choice of its own: that code is an agreed extra, and the extra's box
+alone decides it (the sheet notes "takes over" the old pair on that box; results.json
+records it under defaults' `takes_over`, never in `also`), so his answers cannot
+untick one and keep the other. Where both put the SAME main there it "collapses into
+the main", where they name different places (two different mains included) it is
 "split"; neither lands unless the owner ticks it. defaults() is what lands if he
 changes nothing, and results.json carries it for the migration.
 
@@ -885,23 +889,35 @@ def defaults(row: dict) -> dict | None:
     starting point (results.json carries it on every company), from one function.
 
     None for a company neither read answered for: nothing about it was read, so the
-    migration leaves it exactly as it is. Otherwise {main, extra, schools, also}:
+    migration leaves it exactly as it is. Otherwise {main, extra, schools, also, takes_over}:
       main     the code both reads agree on, or None (held until he picks)
       extra    {code: bool}: both reads found it with a checked quote, and the main
                is agreed. NOTHING OF A HELD COMPANY STARTS TICKED: its extras land
                only with the main he picks ("nothing lands until you pick").
       schools  both reads quoted it, neither also put the company in a school group,
                and the main is agreed
-      also     {old pair: bool}: "confirmed", and the main is agreed"""
+      also     {old pair: bool}: an extra on file with a box of its own - every one
+               not confirmed - starting unticked (his also_keep lands it)
+      takes_over  {old pair: code}: an extra on file "confirmed" by both reads. NOT
+               A CHOICE OF ITS OWN (review 2026-12-15): its new home is an agreed
+               extra, and extra[code] - that box, his extra_on/extra_off for it -
+               decides both; a second box for the same sub-group would let his
+               answers untick one and keep the other. It cannot lack that extra
+               (both reads gave the code as a checked extra, which is what agree()
+               lists), but if it ever did it would keep a box of its own in `also`,
+               ticked where the main is agreed, never vanish."""
     v = row["v"]
     if v["status"] == "not read":
         return None
     on = bool(v["main"])
     extra = {x["g"]: on for x in v["extras"]}
     extra.update({x["g"]: False for x in v["one_read"]})
+    agreed = {x["g"] for x in v["extras"]}
+    takes = {e["old"]: e["code"] for e in row["also"] if e["status"] == "confirmed" and e["code"] in agreed}
     return {"main": v["main"], "extra": extra,
             "schools": on and v["schools"] == "agree" and not v.get("schools_conflict"),
-            "also": {e["old"]: on and e["status"] == "confirmed" for e in row["also"]}}
+            "also": {e["old"]: on and e["status"] == "confirmed" for e in row["also"] if e["old"] not in takes},
+            "takes_over": takes}
 
 
 # ------------------------------------------------------------------ asking
@@ -1199,8 +1215,11 @@ def _extra_rows(groups: dict, row: dict, both_only: bool = False) -> str:
     v, cid, out = row["v"], row["id"], []
     d = row["defaults"] or {"extra": {}, "schools": False}
     for x in v["extras"]:
+        # A confirmed extra on file rides on this box: noted here, no box of its own.
+        over = "".join(f' <span class="tag ok">takes over {_e(o)}</span>'
+                       for o, g in (d.get("takes_over") or {}).items() if g == x["g"])
         out.append(f'<div class="xr">{_box("extra", cid + "|" + x["g"], d["extra"][x["g"]], "also " + _e(_gname(groups, x["g"])), x["g"])}'
-                   f'{_quote(x["a"], "A")}{_quote(x["b"], "B")}</div>')
+                   f'{over}{_quote(x["a"], "A")}{_quote(x["b"], "B")}</div>')
     for x in [] if both_only else v["one_read"]:
         out.append(f'<div class="xr one">{_box("extra", cid + "|" + x["g"], d["extra"][x["g"]], "also " + _e(_gname(groups, x["g"])), x["g"])}'
                    f' <span class="tag">read {x["read"]} only</span>{_quote(x["x"])}</div>')
@@ -1268,12 +1287,19 @@ ALSO_CLASS = {"confirmed": "ok", "collapses into the main": "warn", "split": "wa
 
 
 def _also_row(groups: dict, row: dict, e: dict) -> str:
-    on = (row["defaults"] or {}).get("also", {}).get(e["old"], False)
+    d = row["defaults"] or {}
+    on = d.get("also", {}).get(e["old"], False)
     found = "".join(f'<div class="q"><b class="rd">{r.upper()}</b> as {_e(h["as"])}: {_e(_gname(groups, h["g"]))}'
                     + (f' <q>{_e(h["q"])}</q><span class="u">{_e(h["u"])}</span>' if h["q"] else "") + "</div>"
                     for r in ("a", "b") for h in e[r])
     home = f' <span class="small">now {_e(_gname(groups, e["code"]))}</span>' if e.get("code") else ""
     held = ' <span class="tag">held with the company</span>' if not row["v"]["main"] else ""
+    if e["old"] in (d.get("takes_over") or {}):
+        # No box: the extra group it became decides it (defaults()), one box a choice.
+        return (f'<div class="row"><b>{_e(row["name"])}</b> also under {_e(e["old"])}'
+                f' <span class="tag {ALSO_CLASS[e["status"]]}">{_e(e["status"])}</span>{home}{held}'
+                f'<p class="small mute why">No box here: it lands with the box for that extra group on '
+                f'<a href="#co-{_e(row["id"])}">the company\'s row</a>, marked "takes over".</p>{found}</div>')
     return (f'<div class="row">{_box("also", row["id"] + "|" + e["old"], on, "<b>" + _e(row["name"]) + "</b> also under " + _e(e["old"]), e.get("code") or "")}'
             f' <span class="tag {ALSO_CLASS[e["status"]]}">{_e(e["status"])}</span>{home}{held}{found}</div>')
 
@@ -1440,7 +1466,8 @@ def sheet(results: dict, doc: dict, run_id: str) -> str:
     rank = {st: i for i, st in enumerate(ALSO_STATUSES)}
     also = sorted(((r, e) for r in rows for e in r["also"]),
                   key=lambda re_: (rank[re_[1]["status"]], re_[0]["name"].lower()))
-    also_drop = sum(1 for r, e in also if not r["defaults"]["also"].get(e["old"]))
+    also_drop = sum(1 for r, e in also if e["old"] not in r["defaults"]["takes_over"]
+                    and not r["defaults"]["also"].get(e["old"]))
     planned = len(rows) or 1
     scheme = scheme_hash(doc)
 
@@ -1517,7 +1544,7 @@ def sheet(results: dict, doc: dict, run_id: str) -> str:
 <p class="mute">Each company under the sub-group both readers chose, with the extra groups both found. Untick a company to hold its move; untick an extra to drop it.</p>
 {"".join(sec_html) or '<p class="mute">None.</p>'}
 <h2 id="also">The extras on file today: {len(also):,}</h2>
-<p class="mute">Re-read in the same pass. Confirmed means both readers, on their own, named the same new sub-group that takes over that old one as a checked extra; those stay ticked where the main group is agreed. Collapses into the main means both put the company's main group there (kept, it would file the company twice); split means they named different places. The {also_drop:,} unticked are listed first: the migration drops them unless you tick them.</p>
+<p class="mute">Re-read in the same pass. Confirmed means both readers, on their own, named the same new sub-group that takes over that old one as a checked extra. A confirmed one has no box here: it is that extra group, and the extra group's box on the company's row (marked "takes over") decides both, ticked where the main group is agreed. Collapses into the main means both put the company's agreed main group there (kept, it would file the company twice); split means they named different places, two different main groups included. The {also_drop:,} unticked are listed first: the migration drops them unless you tick them.</p>
 {"".join(_also_row(groups, r, e) for r, e in also) or '<p class="mute">None.</p>'}
 <h2 id="schools">Sells to: schools: {len(sch):,} agreed</h2>
 <p class="mute">Horizontal products that list schools or colleges as customers get this label instead of a school group. The agreed ones are ticked here; those one reader found are under One read only, and a company also put in a school group is under Your picks.</p>
@@ -1674,6 +1701,14 @@ def run_pass(companies: list[dict], scope: dict, doc: dict, *, out=None, pages=N
     return 0 if not (guard.stopped or failed or short) else 1
 
 
+RESULTS_NOTES = {
+    "defaults": "what lands if the owner changes nothing; null: not read, leave the company exactly as it is",
+    "takes_over": "an extra on file both reads confirmed has no box of its own: it lands, or not, with "
+                  "defaults.extra[code] and his extra_on / extra_off for 'id|code'; also_keep and also_drop "
+                  "never name it",
+}
+
+
 def _write(out, results: dict, doc: dict, fails: list, stopped: str) -> None:
     out = pathlib.Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -1682,6 +1717,7 @@ def _write(out, results: dict, doc: dict, fails: list, stopped: str) -> None:
     (out / "results.json").write_text(json.dumps(
         {"made_at": _now(), "model": MODEL, "run": run_id, "scheme": scheme_hash(doc),
          "prompt": results.get("prompt"), "failed_batches": fails, "stopped": stopped,
+         "notes": RESULTS_NOTES,
          "summary": results["summary"], "companies": results["rows"]}, ensure_ascii=False, indent=1))
     (out / "review.html").write_text(sheet(results, doc, run_id))
 

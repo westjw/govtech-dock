@@ -16023,19 +16023,34 @@ def check_group_placer_agrees_only_where_both_reads_do() -> int:
         c = next(x for x in w.cos if x["id"] == i)
         return {"v": v[i], "also": pg.confirm_also(c, a, b, t)}
     d = {i: pg.defaults(row(i)) for i in v}
+    # A CONFIRMED EXTRA ON FILE IS NO CHOICE OF ITS OWN (review 2026-12-15): it is the
+    # extra both reads found, and that extra's box decides both (takes_over), so his
+    # answers can never untick one and keep the other; `also` holds only the rest.
     want_d = {
         "fx-agree": {"main": w.X, "extra": {w.Y: True}, "schools": False,
-                     "also": {w.old: False, "Nowhere / Gone": False}},
+                     "also": {w.old: False, "Nowhere / Gone": False}, "takes_over": {}},
         # NOTHING OF A HELD COMPANY STARTS TICKED, not even an extra both found.
-        "fx-split2": {"main": None, "extra": {w.W: False}, "schools": False, "also": {w.wpair: False}},
-        "fx-k12": {"main": w.K, "extra": {}, "schools": False, "also": {}},
-        "fx-half": {"main": w.X, "extra": {w.Y: False}, "schools": False, "also": {}},
+        "fx-split2": {"main": None, "extra": {w.W: False}, "schools": False, "also": {},
+                      "takes_over": {w.wpair: w.W}},
+        "fx-k12": {"main": w.K, "extra": {}, "schools": False, "also": {}, "takes_over": {}},
+        "fx-half": {"main": w.X, "extra": {w.Y: False}, "schools": False, "also": {}, "takes_over": {}},
         "fx-also": {"main": w.Z, "extra": {w.T1: True, w.S1: False, w.S2: False}, "schools": False,
-                    "also": {w.P: True, w.Q: False}},
+                    "also": {w.Q: False}, "takes_over": {w.P: w.T1}},
     }
     for i, want in want_d.items():
         if d[i] != want:
             errors += fail(f"{i}: what lands by default is {d[i]}, not {want}")
+    # A confirmed one with no agreed extra to ride on cannot come from two reads (both
+    # gave its code as a checked extra, which agree() lists); handed one anyway, it
+    # keeps a box of its own, ticked as that extra would be - never silently dropped.
+    orphan = {"v": dict(v["fx-also"], extras=[]), "also": row("fx-also")["also"]}
+    got = pg.defaults(orphan)
+    page = pg._also_row(w.groups, dict(orphan, id="fx-also", name="Alsoware", defaults=got),
+                        orphan["also"][0])
+    if got["takes_over"] or got["also"] != {w.P: True, w.Q: False} \
+            or not re.search(r'<input[^>]*data-a="also"[^>]*data-g="%s"[^>]*checked' % w.T1, page):
+        errors += fail(f"a confirmed extra on file with no extra box to ride on vanished or lost its tick: "
+                       f"{got}")
     if pg.defaults({"v": pg.agree(None, None), "also": []}) is not None:
         errors += fail("a company no read answered for has defaults: the migration would move it unread")
     return errors
@@ -16481,14 +16496,17 @@ def _groups_sheet_defaults_pinned(page: str, res: dict) -> int:
       extra:id|G      both reads found G, BOTH quotes checked, and the main is agreed
       schools:id      both reads quoted the label, neither put it in a school group,
                       and the main is agreed
-      also:id|OLD     both reads named the same new home for it as a checked extra,
-                      and the main is agreed
+      also:id|OLD     never ticked: an extra on file both reads confirmed (named the
+                      same new home for it as a checked extra) has NO box of its own -
+                      it is noted "takes over OLD" on that extra's box, which decides
+                      both (review 2026-12-15: two boxes for one sub-group let his
+                      answers untick one and keep the other)
     Everything else starts unticked: one read's extras and labels, extras on file not
     confirmed, a held company's everything. A split main starts on Hold. A quote that
     failed has no ticked box. Every box is on the page once, its tick is its data-d,
     and results.json's `defaults` (the migration's starting point) says the same."""
     import html.parser
-    errors = 0
+    errors = noted = 0
 
     class Boxes(html.parser.HTMLParser):
         def __init__(self):
@@ -16530,9 +16548,22 @@ def _groups_sheet_defaults_pinned(page: str, res: dict) -> int:
             want[("extra", f"{cid}|{x['g']}")] = "0"
         if v["schools"]:
             want[("schools", cid)] = "1" if main and v["schools"] == "agree" and not v["schools_conflict"] else "0"
+        rides = {}
         for e in r["also"]:
+            if e["status"] == "confirmed" and e["code"] in {x["g"] for x in v["extras"]}:
+                rides[e["old"]] = e["code"]
+                box = re.search(r'<input[^>]*data-a="extra" data-k="%s"[^>]*>(.*?)</div>'
+                                % re.escape(html.escape(f"{cid}|{e['code']}")), page, re.S)
+                if not box or f">takes over {html.escape(e['old'])}<" not in box.group(1):
+                    errors += fail(f"{cid}: the confirmed extra on file {e['old']} is not noted on its "
+                                   f"extra's box {e['code']}")
+                continue
             want[("also", f"{cid}|{e['old']}")] = "1" if main and e["status"] == "confirmed" and e["code"] else "0"
         d = r["defaults"]
+        if d["takes_over"] != rides:
+            errors += fail(f"{cid}: results.json's takes_over {d['takes_over']} is not the confirmed extras on "
+                           f"file the sheet rides on their extra boxes {rides}")
+        noted += len(rides)
         mirror = {("hold", cid): "1"} if d["main"] else {}
         mirror.update({("extra", f"{cid}|{g}"): "1" if on else "0" for g, on in d["extra"].items()})
         if v["schools"]:
@@ -16544,6 +16575,11 @@ def _groups_sheet_defaults_pinned(page: str, res: dict) -> int:
             k = ("extra", f"{cid}|{f_['g']}") if f_["what"] == "extra" else ("schools", cid)
             if want.get(k) == "1":
                 errors += fail(f"{cid}: a placement whose quote failed starts ticked: {f_}")
+    if page.count(">takes over ") != noted or not noted:
+        errors += fail(f"the review sheet notes {page.count('>takes over ')} extras on file as taken over, "
+                       f"not the {noted} confirmed")
+    if json.dumps(res.get("notes", {})).find("takes_over") < 0:
+        errors += fail("results.json does not say how a confirmed extra on file (takes_over) lands")
     got = {(b["data-a"], b["data-k"]): b.get("data-d") for b in p.boxes}
     for k in sorted(set(want) | set(got)):
         if want.get(k) != got.get(k):
@@ -16557,7 +16593,7 @@ def _groups_sheet_defaults_pinned(page: str, res: dict) -> int:
         if need not in statuses:
             errors += fail(f"the review sheet's fixture has no {need!r} case, so its default goes unchecked")
     for kind in ("hold", "extra", "schools", "also"):
-        if {d for (a, _), d in want.items() if a == kind} != ({"1"} if kind == "hold" else {"0", "1"}):
+        if {d for (a, _), d in want.items() if a == kind} != {"hold": {"1"}, "also": {"0"}}.get(kind, {"0", "1"}):
             errors += fail(f"the review sheet's fixture does not show a {kind} box both ticked and unticked")
     return errors
 
