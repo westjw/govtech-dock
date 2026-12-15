@@ -19027,7 +19027,12 @@ def check_the_ci_role_review_reads_an_other_roles_ad_once_unless_it_changes() ->
 
     A B2B or FEDERAL read of one is no ruling (review, 2026-12-14): the role waits, and the
     read is offered again as an UNCLEAR one is (scope_review.staff_second_look), bought only
-    for a changed ad; a seller's B2B is never a second look (it is a ruling)."""
+    for a changed ad; a seller's B2B is never a second look (it is a ruling).
+
+    A second look whose feed gave NO AD that night had nothing checked (review, 2026-12-14):
+    it is said under `never` (`no_ad`), never as checked and unchanged nor as offered again,
+    and it stays offered, read the night its feed gives a changed ad."""
+    import copy
     import review_roles as rr
     import scope_review as sr
     errors = 0
@@ -19073,7 +19078,9 @@ def check_the_ci_role_review_reads_an_other_roles_ad_once_unless_it_changes() ->
            f"{_RR_ACME}::Integration Engineer": "Integrate banks.",
            f"{_RR_ACME}::Solutions Architect": "Design for banks and for cities."}
     with _rr_world(files, _rr_staff_answer, ads=ads) as w:
-        rep = rr.run(budget=rr.Budget(max_usd=5, max_profiles=0), dry_run=False, by="agent:role-review-ci-selftest")
+        b = rr.Budget(max_usd=5, max_profiles=0)
+        rep = rr.run(budget=b, dry_run=False, by="agent:role-review-ci-selftest")
+        said = rr.summary(rep, b, "2026-12-14")
         asked = {k for kind, user in w.asks if kind == rr.KIND_STAFF for k in _rr_openings(user)}
         reviews = json.loads((w.tmp / "scope_reviews.json").read_text())
         scope = json.loads((w.tmp / "scope_decisions.json").read_text())
@@ -19082,14 +19089,35 @@ def check_the_ci_role_review_reads_an_other_roles_ad_once_unless_it_changes() ->
         errors += fail(f"a held B2B read whose ad has not changed was rewritten, or a ruling was written "
                        f"({sorted(scope)}): it waits, read again only for a changed ad")
     # the counts (review, 2026-12-14): the Workday technician is no second look at all
-    # (scope_review.no_new_words), so it is neither due nor unchanged but `never`
-    if asked != want or rep["staff"]["unchanged"] != 3 or rep["staff"]["again"] != 6 \
-            or rep["staff"].get("never") != 1 or rep["staff"]["pending"] != 1:
+    # (scope_review.no_new_words), so it is neither due nor unchanged but `never`; and the QA
+    # analyst, whose feed gave NO AD tonight, had nothing to check: under `never` too (no_ad),
+    # never "checked tonight, unchanged" nor one of the reads offered again
+    if asked != want or rep["staff"]["unchanged"] != 2 or rep["staff"]["again"] != 5 \
+            or rep["staff"].get("never") != 2 or rep["staff"].get("no_ad") != 1 or rep["staff"]["pending"] != 1:
         errors += fail(f"the review read {sorted(asked)} again ({rep['staff']['unchanged']} left unchanged, "
                        f"{rep['staff']['again']} due a second look, {rep['staff'].get('never')} never again, "
-                       f"{rep['staff']['pending']} waiting): wanted {sorted(want)}: a changed ad, a read with no "
-                       f"digest and a role nobody read; never the same ad, an ad the feed did not give, a Workday "
-                       f"role, or a read too recent for a second look")
+                       f"{rep['staff'].get('no_ad')} with no ad tonight, {rep['staff']['pending']} waiting): wanted "
+                       f"{sorted(want)}: a changed ad, a read with no digest and a role nobody read; never the "
+                       f"same ad, an ad the feed did not give, a Workday role, or a read too recent for a second "
+                       f"look; 2 checked and unchanged, 5 offered again, 2 never (1 of them with no ad tonight)")
+    line = next((ln for ln in said.splitlines() if ln.startswith("- Not sellers'")), "")
+    if "; 5 read before and still waiting" not in line or "(2 of them checked tonight, unchanged" not in line \
+            or "; 1 read before on a Workday board or off a careers page" not in line \
+            or "; 1 read before whose feed gave no ad tonight, so nothing was checked" not in line:
+        errors += fail(f"the summary's line for the roles that are not sellers' is {line!r}: a second look whose "
+                       f"feed gave no ad tonight is said apart (nothing was checked), never as checked and "
+                       f"unchanged, nor with the roles this job can never buy again")
+    # ... and it stays offered: the night its feed gives a changed ad, that ad is read
+    qa = f"{_RR_ACME}::QA Analyst"
+    later = copy.deepcopy(files)
+    later["scope_reviews.json"] = reviews
+    with _rr_world(later, _rr_staff_answer, ads=dict(ads, **{qa: "QA for our apps, for cities and counties."})) as w:
+        rep2 = rr.run(budget=rr.Budget(max_usd=5, max_profiles=0), dry_run=False, by="agent:role-review-ci-selftest")
+        asked2 = {k for kind, user in w.asks if kind == rr.KIND_STAFF for k in _rr_openings(user)}
+    if asked2 != {qa} or rep2["staff"].get("no_ad"):
+        errors += fail(f"the night after, its feed giving the QA analyst a changed ad, the review asked about "
+                       f"{sorted(asked2)} ({rep2['staff'].get('no_ad')} with no ad): a role whose feed gave no ad "
+                       f"one night is still offered, and read the night it gives one")
     if reviews.get(_RR_IMPL, {}).get("ad_sha") != rr.ad_digest(_RR_STAFF_ADS[_RR_IMPL]) \
             or reviews.get(_RR_PAYROLL, {}).get("on") != "2026-10-01":
         errors += fail("a role read again does not keep its new ad's digest, or one not read again was rewritten")

@@ -332,7 +332,10 @@ def no_new_words(review, rs: list, co) -> bool:
         every earlier read there; the owner's machine reads Workday);
       - a role the PAGE READER read off a careers page, for a second look: no feed gives it
         an ad, so its ad can never change (review_roles.ad_changed), and only a changed ad
-        buys a second look. Its one more try (retry_due) is still bought."""
+        buys a second look. Its one more try (retry_due) is still bought.
+    A role on a feed that gave NO AD one night is not here: its feed may give one another
+    night, so it stays offered, and review_roles.read_company says it under `never` that
+    night (`no_ad`: nothing to check), never as checked and unchanged."""
     p = (rs or [{}])[0]
     if on_workday(co, p.get("url")):
         return True

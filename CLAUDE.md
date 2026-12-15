@@ -2609,7 +2609,12 @@ rulings on those counts:
     again only for a changed ad" the second looks, with how many were checked that night
     and unchanged; the roles CI can never buy again are said apart; and a read paid for that
     gave no verdict is "paid, no answer" (`review_roles.no_answer`), never one of the "N
-    read" (summary, commit message, `scope_review.apply`'s line and journal reason).
+    read" (summary, commit message, `scope_review.apply`'s line and journal reason). A
+    second look whose FEED GAVE NO AD that night had nothing checked (`ad_changed` buys
+    nothing without an ad): `read_company` counts it under `never` (`no_ad`, "whose feed
+    gave no ad tonight, so nothing was checked"), never as checked and unchanged nor as
+    offered again; it stays offered and is read the night its feed gives a changed ad
+    (review, 2026-12-14).
   `check_the_ci_role_review_reads_a_mixed_companys_other_roles_and_lets_the_sled_ones_in`,
   `check_the_ci_role_review_reads_other_roles_out_of_their_own_share_after_the_sellers`,
   `check_the_ci_role_review_reads_an_other_roles_ad_once_unless_it_changes`,

@@ -1146,7 +1146,19 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
         fresh = [it for it in items if not it.get("earlier_read")
                  or ad_changed(it["earlier_read"], sent_ads.get(it["opening_id"]))
                  or sr.retry_due(it["earlier_read"])]
-        report["unchanged"] += len(items) - len(fresh)
+        # A FEED THAT GAVE NO AD TONIGHT CHECKED NOTHING (review, 2026-12-14): with no ad,
+        # ad_changed can buy nothing, so such a second look is said under `never` (`no_ad`:
+        # no ad to check), never as checked tonight and unchanged, nor as one of the reads
+        # offered again. It stays offered (scope_review.staff_pending), and the night its
+        # feed gives an ad that differs from the one it was read with, that ad is read
+        bought = {it["opening_id"] for it in fresh}
+        stale = [it for it in items if it["opening_id"] not in bought]
+        no_ad = sum(1 for it in stale if not sent_ads.get(it["opening_id"]))
+        report["unchanged"] += len(stale) - no_ad
+        if no_ad:
+            report["no_ad"] = report.get("no_ad", 0) + no_ad
+            report["never"] = report.get("never", 0) + no_ad
+            report["again"] = max(0, report.get("again", 0) - no_ad)
         items = fresh
         boiler = boilerplate(sent_ads, {it["opening_id"]: it.get("title") or "" for it in items})
 
@@ -1285,10 +1297,14 @@ def _staff_report(log: list) -> dict:
     offered again only for a changed ad, and `unchanged` those of them whose ad was checked
     tonight and had not changed; `never` the roles read before that this job can never buy
     again (scope_review.no_new_words: a Workday board, a page-read role's second look),
-    which are no second look at all; `no_verdict` the paid reads that gave no verdict."""
+    which are no second look at all, and with them `no_ad`, the second looks whose feed gave
+    no ad tonight (read_company: nothing to check, so neither unchanged nor offered again
+    tonight; read the night their feed gives a changed ad); `no_verdict` the paid reads
+    that gave no verdict."""
     return {"log": log, "grounding": collections.Counter(), "with_ad": 0, "with_page": 0, "unanswered": 0,
             "skipped": 0, "skeptic_changed": 0, "listing_skipped": 0, "unchanged": 0, "pending": 0,
-            "again": 0, "never": 0, "ids": set(), "usd": 0.0, "share": 0.0, "stopped": "", "no_verdict": 0}
+            "again": 0, "never": 0, "no_ad": 0, "ids": set(), "usd": 0.0, "share": 0.0, "stopped": "",
+            "no_verdict": 0}
 
 
 def no_answer(r: dict) -> bool:
@@ -1566,6 +1582,8 @@ def summary(report: dict, budget: Budget, today: str) -> str:
              + (f"; ${budget.usd / len(every):.4f} an opening read." if every else ".")]
     if st["pending"] or st["again"] or st.get("never") or staff_ok or staff_none:
         sc = collections.Counter(r["verdict"] for r in staff_ok)
+        no_ad = st.get("no_ad") or 0
+        cant = max(0, (st.get("never") or 0) - no_ad)
         # THE COUNTS NAME WHAT HAPPENS (review, 2026-12-14): waiting to be read is what a read
         # comes for; a role read before is offered again only for a changed ad, and one this
         # job can never buy again is said apart, never counted as waiting or unchanged
@@ -1578,8 +1596,11 @@ def summary(report: dict, budget: Budget, today: str) -> str:
                      + (f"; {st['again']} read before and still waiting, offered again only for a changed ad"
                         + (f" ({st['unchanged']} of them checked tonight, unchanged, not read again)"
                            if st["unchanged"] else "") if st["again"] else "")
-                     + (f"; {st['never']} read before on a Workday board or off a careers page, not read "
-                        f"again: no new words can reach them here" if st.get("never") else "")
+                     + (f"; {cant} read before on a Workday board or off a careers page, not read "
+                        f"again: no new words can reach them here" if cant else "")
+                     # under `never` too, but not for good: its feed may give an ad another night
+                     + (f"; {no_ad} read before whose feed gave no ad tonight, so nothing was checked "
+                        f"(read again when it gives a changed one)" if no_ad else "")
                      + ".")
         if st["stopped"]:
             lines.append(f"- Not sellers' stopped: {st['stopped']}. The rest are read on the next run.")
