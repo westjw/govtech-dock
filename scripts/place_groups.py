@@ -378,10 +378,10 @@ def system_prompt(doc: dict) -> str:
 THE GROUPS. Each line is CODE, then Group / Sub-group, then what belongs there.
 {chr(10).join(lines)}
 
-THE OWNER'S RULES, in his words:
-- Group cap: "{rule}".
-- Schools: "Show a 'Sells to: schools' label; keep the school groups for school products".
-- Each extra group needs the company's own words naming that buyer.
+THE OWNER'S RULES:
+- Group cap, in his words: "{rule}".
+- Schools, in his words: "Show a 'Sells to: schools' label; keep the school groups for school products".
+- Each extra group needs a quote from the company's own site naming that buyer.
 
 FOR EACH COMPANY
 1. main: the ONE code for the department that buys the product line the company leads with: its first "who we serve" segment or solution, or the department most of its named customers belong to. Always give one.
@@ -1132,11 +1132,11 @@ def sheet(results: dict, doc: dict, run_id: str) -> str:
 <main class="wrap">
 <h1>{s.get("main_agree", 0):,} of {len(rows):,} companies placed by two readers who agree</h1>
 <p>Two readers that never saw each other's answers placed every company in the groups you approved, from the text we hold on it. Code checked every quote against that text: an extra group or a schools label only counts with the company's own words, found word for word.</p>
-<p class="mute">Ticked rows land when you send your answers, and nothing lands before. Agreed placements are ticked: untick what is wrong. Where the readers split or a quote failed, nothing lands until you pick. The cap is the main group plus {cap}, and {suite_cap} for the six suites you named.</p>
+<p class="mute">Ticked rows land when you send your answers, and nothing lands before. Agreed placements are ticked: untick what is wrong. Where the readers split on the main group, nothing lands until you pick; a quote that failed its check voids only its own extra group. The cap is the main group plus {cap}, and {suite_cap} for the six suites you named.</p>
 <div class="nums">{nums}</div>
 <nav class="scroll"><a href="#pick">Your picks</a><a href="#one">One read only</a><a href="#agreed">Agreed</a><a href="#also">Extras on file</a><a href="#schools">Schools labels</a><a href="#answers">Your answers</a></nav>
 <h2 id="pick">Needs your pick: {len(picks):,}</h2>
-<p class="mute">The readers split on the main group, a quote failed its check, or one reader gave no answer. Both reads side by side; the pick starts on Hold.</p>
+<p class="mute">The readers split on the main group, a quote failed its check, or one reader gave no answer. Both reads side by side. Where they split, the pick starts on Hold; where they agree, the main group is ticked and only the failed quote's extra is void.</p>
 {"".join(_pick_card(groups, r) for r in picks) or '<p class="mute">None.</p>'}
 <h2 id="one">Extra groups and labels only one read found: {sum(len(r["v"]["one_read"]) + (r["v"]["schools"] == "one") for r in one):,}</h2>
 <p class="mute">The main group is agreed; one reader also found these with a checked quote. Unticked: tick the ones that are right.</p>
