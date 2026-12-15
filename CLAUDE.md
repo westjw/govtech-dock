@@ -147,6 +147,17 @@ and the eight-colour palette. Nothing may hardcode any of them.
   domains at this Pages project so those resolve, and expect them to break the
   day solesourcejobs.com moves. One confirmation email has ever been sent, so
   the blast radius is one address.
+- **Since 2026-12-14 the old name only redirects** (owner: "Redirect it to
+  sledjobs.com and lock its mail records now"). `movedHost()` in
+  `functions/_middleware.js` sends every request on `solesourcejobs.com` and
+  its www to the same path and query on `SITE`, before the gate: 301 for a
+  read, 308 for anything else (a one-click unsubscribe POST stays a POST),
+  `no-store` so no browser keeps it past the handover. The name is
+  brand.json `old_domain`, restated as `_brand.js` `OLD_DOMAIN`. The
+  `*.pages.dev` alias and its previews are served, never indexed
+  (`unlisted()`, `X-Robots-Tag: noindex`); a redirect there would have sent
+  every preview deployment to production. Both held by
+  `check_the_site_is_signed_in_only_until_launch`.
 - **`functions/_brand.js` restates four values** (`SITE`, `DOMAIN`, `NAME`,
   `FROM`) because a Pages Function cannot read a repo file at runtime. That
   duplication is the thing that will rot, so `selftest.py::check_brand` fails

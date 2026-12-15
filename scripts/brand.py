@@ -16,6 +16,8 @@ LINE = _DATA["line"]
 WHAT = _DATA["what"]
 SITE = _DATA["site"]
 DOMAIN = _DATA["domain"]
+# The name before 2026-09-02, redirected to SITE (functions/_middleware.js).
+OLD_DOMAIN = _DATA["old_domain"]
 FROM = f'{NAME} <{_DATA["from_email"]}>'
 PUBLIC_ASSETS = _DATA["public_assets"]
 PALETTE = {k: v["hex"] for k, v in _DATA["palette"].items()}

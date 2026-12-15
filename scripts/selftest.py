@@ -4118,6 +4118,44 @@ def check_the_site_is_signed_in_only_until_launch(out: dict | None = None) -> in
             errors += fail(f"{path} refuses to be framed; the board is public and "
                            f"embedding it is a use, not an attack")
 
+    # THE OLD NAME SENDS EVERYONE TO THE NEW ONE (owner, 2026-12-14:
+    # "Redirect it to sledjobs.com and lock its mail records now"), before
+    # the gate: the same path and query on the site, 301 for a read and 308
+    # (method and body kept) for a mail client's one-click POST, never kept
+    # by a browser past the day the name moves, and never anywhere but the
+    # site whatever the path says. A host that only ends in the name is not it.
+    import brand as _brand
+    site = _brand.SITE.rstrip("/")
+    t43 = "t" * 43
+    moved = out.pop("moved", None) or {}
+    for k, code, where in (("home", 301, "/"), ("head", 301, "/c/verkada"),
+                           ("www", 301, "/c/verkada?x=1&y=%20z"),
+                           ("alerts", 301, f"/alerts?t={t43}&stop=1"),
+                           ("post", 308, f"/api/alerts?t={t43}"), ("admin", 301, "/admin/"),
+                           ("trick", 301, "//x.example/y"), ("back", 301, "/%5Cx.example")):
+        c = moved.get(k) or {}
+        if (c.get("status") != code or c.get("reached") or c.get("location") != site + where
+                or "no-store" not in c.get("cache", "")):
+            errors += fail(f"{_brand.OLD_DOMAIN} ({k}) did not send {where!r} to the site with a "
+                           f"{code}, uncached: {c.get('status')} {c.get('location')!r} {c.get('cache')!r}")
+        elif up.urlsplit(c["location"]).netloc != up.urlsplit(site).netloc:
+            errors += fail(f"{_brand.OLD_DOMAIN} ({k}) sends a visitor off the site: {c['location']!r}")
+    if (moved.get("near") or {}).get("status") != 200 or (moved.get("near") or {}).get("location"):
+        errors += fail(f"a host that merely ends in {_brand.OLD_DOMAIN} was redirected as if it were it")
+    # THE pages.dev ALIAS AND ITS PREVIEWS ARE NEVER INDEXED, refused or
+    # served; the site's own address is (a redirect would have sent every
+    # preview to production, so noindex it is)
+    unl = out.pop("unlisted", None) or {}
+    for k in ("alias", "preview", "refused"):
+        c = unl.get(k) or {}
+        if "noindex" not in c.get("robots", "") or c.get("status") not in (200, 403):
+            errors += fail(f"the pages.dev alias ({k}) answers without noindex: "
+                           f"{c.get('status')} {c.get('robots')!r}")
+    if (unl.get("preview") or {}).get("status") != 200 or not (unl.get("preview") or {}).get("reached"):
+        errors += fail("a preview deployment's address no longer serves the site")
+    if "noindex" in (unl.get("site") or {}).get("robots", ""):
+        errors += fail("the site's own address answers noindex")
+
     gated = out.pop("gated", None)
     boards_open = out.pop("boards_open", None)
     cases = {k: c for k, c in out.items() if isinstance(c, dict) and "reached" in c}
@@ -4151,8 +4189,9 @@ def check_the_site_is_signed_in_only_until_launch(out: dict | None = None) -> in
     # the sign-in page, never to the board.
     for k in ("front_home", "front_utm", "front_alias", "front_bad_token", "certs_down_home"):
         c = out.get(k) or {}
+        # (the alias's landing page is the one copy that is noindex, above)
         if (c.get("status") != 200 or c.get("reached") or "LANDING-PAGE-MARKER" not in c.get("body", "")
-                or "noindex" in c.get("robots", "") or "no-store" not in c.get("cache", "")
+                or ("noindex" in c.get("robots", "")) != (k == "front_alias") or "no-store" not in c.get("cache", "")
                 or "cookie" not in c.get("vary", "").lower()):
             errors += fail(f"the front door ({k}) did not answer the landing page, uncached and "
                            f"indexable: {({x: c.get(x) for x in ('status', 'reached', 'robots', 'cache', 'vary')})}")
@@ -40008,6 +40047,7 @@ def check_brand() -> int:
     text = js.read_text()
     bad = 0
     for const, want in (("SITE", brand.SITE), ("DOMAIN", brand.DOMAIN),
+                        ("OLD_DOMAIN", brand.OLD_DOMAIN),
                         ("NAME", brand.NAME), ("FROM", brand.FROM),
                         ("PUBLIC_ASSETS", brand.PUBLIC_ASSETS),
                         ("WHAT", brand.WHAT)):

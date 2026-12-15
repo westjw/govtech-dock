@@ -14,6 +14,7 @@ import { generateKeyPairSync, createSign } from "node:crypto";
 const { onRequest } = await import(new URL("../functions/_middleware.js", import.meta.url));
 const { GATED, BOARDS_OPEN } = await import(new URL("../functions/_gate.js", import.meta.url));
 const login = await import(new URL("../functions/admin/api/login.js", import.meta.url));
+const { OLD_DOMAIN } = await import(new URL("../functions/_brand.js", import.meta.url));
 
 const TEAM = "solesource-c6g-pages.cloudflareaccess.com";
 const AUD = "80b769d2980cc241d0df575dd9fc1f67d68c6e23eb2e3065396e6ecac95cead9";
@@ -67,6 +68,7 @@ async function ask(path, { host = "sledjobs.com", method = "GET", header, cookie
            fa: res.headers.get("content-security-policy") || "",
            type: res.headers.get("content-type") || "",
            robots: res.headers.get("x-robots-tag") || "",
+           location: res.headers.get("location") || "",
            cache: res.headers.get("cache-control") || "",
            vary: res.headers.get("vary") || "",
            json: text.startsWith("{") ? JSON.parse(text) : null,
@@ -92,6 +94,29 @@ out.public_sitemap   = await ask("/sitemap.xml");
 landingUp = false;
 out.front_no_landing = await ask("/");
 landingUp = true;
+// THE OLD NAME (owner, 2026-12-14): every request on it, or its www, goes
+// to the same path and query on the site, before anything else runs; and
+// the pages.dev alias and its previews answer as the site, never indexed.
+// Nested, so no state of the gate counts them among the cases it lets in.
+const T43_ = "t".repeat(43);
+out.moved = {
+  home:   await ask("/", { host: OLD_DOMAIN }),
+  head:   await ask("/c/verkada", { host: OLD_DOMAIN, method: "HEAD" }),
+  www:    await ask("/c/verkada?x=1&y=%20z", { host: `www.${OLD_DOMAIN}` }),
+  alerts: await ask(`/alerts?t=${T43_}&stop=1`, { host: OLD_DOMAIN }),
+  post:   await ask(`/api/alerts?t=${T43_}`, { host: OLD_DOMAIN, method: "POST",
+                    ctype: "application/x-www-form-urlencoded", body: "List-Unsubscribe=One-Click" }),
+  admin:  await ask("/admin/", { host: OLD_DOMAIN }),
+  trick:  await ask("//x.example/y", { host: OLD_DOMAIN }),
+  back:   await ask("/%5Cx.example", { host: OLD_DOMAIN }),
+  near:   await ask("/", { host: `x${OLD_DOMAIN}` }),
+};
+out.unlisted = {
+  alias:   await ask("/", { host: ALIAS }),
+  preview: await ask("/c/verkada", { host: `0a1b2c3d.${ALIAS}`, cookie: mint({}) }),
+  refused: await ask("/?tab=jobs", { host: ALIAS }),
+  site:    await ask("/c/verkada", { cookie: mint({}) }),
+};
 // ways in that must be shut while the boards are signed-in
 out.anon_home        = await ask("/?tab=jobs");
 out.anon_role        = await ask("/?role=acme::ae&utm_source=x");
