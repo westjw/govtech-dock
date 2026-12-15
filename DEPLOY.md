@@ -474,6 +474,42 @@ Switching the panel off for everybody is deleting the `board popout` service
 token (Zero Trust → Service Tokens): the panel then says Job Hunter did not
 answer, and nothing else changes.
 
+## 3g. Morning digests (2026-12-14, ~15 minutes, in this order)
+
+The alerts promise "every weekday morning"; they arrived in the afternoon or
+evening because GitHub starts the nightly hours late (your answer, 12-11:
+"Send them in the morning"). `.github/workflows/digest.yml` sends them from
+the board last night committed, woken at 06:30 New York time by a Cloudflare
+Worker (`deploy/digest-cron/`). Until step 4, nothing changes: the nightly
+sends as it always has and the morning job does a dry run.
+
+**Your steps:**
+1. Once this is on main, nothing changes for subscribers yet.
+2. Make the GitHub token and deploy the Worker: `deploy/digest-cron/README.md`,
+   steps 1 and 2.
+3. On the next weekday, check GitHub → Actions → **morning-digests**: a run
+   at about 06:31 New York time, started by workflow_dispatch, listing who
+   would be mailed (a dry run). If none came, the Worker's Logs say why.
+4. **Hand sending to the morning.** GitHub → the repository → Settings →
+   Secrets and variables → Actions → **Variables** tab → New repository
+   variable: name `MORNING_DIGESTS`, value `1`. Any day, any time: whichever
+   job sends on that day claims it first (the tag `digests/<date>`), so
+   nobody is mailed twice, and from noon on the nightly stands in for a
+   weekday the morning has not sent, so nobody loses their day. Expect one
+   weekday with no digest for daily subscribers: the evening digest carried
+   that night's roles, and the next one is the following morning's.
+5. If a repository ruleset covers tags (Settings → Rules → Rulesets), let
+   GitHub Actions create tags matching `digests/*`, or the claim cannot be
+   made and nothing is sent (the run fails and says so). With no tag
+   ruleset there is nothing to do.
+
+**To hand it back to the nightly:** delete the variable, or set it to
+anything but `1`. **If a run goes red:** "sent by the fallback schedule" or
+"the nightly stood in" means the mail went out late and the Worker did not
+ask GitHub that morning (its token expires: README step 1 again). "COULD NOT
+CLAIM" means nothing was sent; those roles go out in the next digest. Never
+re-run refresh.yml to send a digest: it re-runs the whole night.
+
 ## 3. Signed-in only until launch (decided 2026-10-05)
 **Read §3a first. Since 2026-11-13 Access covers `/admin` ONLY, for good.**
 Steps 3 to 5 and the Verify below are the 2026-10-05 history, when Access
