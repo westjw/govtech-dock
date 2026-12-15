@@ -7934,6 +7934,16 @@ DEPLOY.md §3g.
 - **Read everything, then write.** A failed read exits 2 with no night written
   and nothing pruned. Pruning removes only real date-named folders inside a
   folder that carries its marker, never through a symlink.
+- **A fall is not a success, and never prunes the last full night** (review,
+  2026-12-14: pruning was unconditional, so fourteen nights of an emptied
+  namespace pushed out every good copy with exit 0 and one warning). A night
+  holding less than half of what the full nights before it held, of anything
+  there were `FALL_FLOOR` (10) of (the whole, each `FALL_WATCH` prefix, each
+  D1 table), is written, exits 4 and warns EVERY night; `prune` keeps the
+  newest full night outside the window until a night holds them again.
+  `--accept-fall`, by hand and never in the plist, makes a real fall the new
+  measure (`full_nights` stops at it). Claim proposals and release
+  tombstones expire by design, so they count only in the whole.
 - **Counts only in the log.** It never prints a key (a `sub:` key IS the
   subscriber's credential), a value, a row, an exception's text (requests
   puts the URL in it, and a value's URL holds the key), or Cloudflare's own

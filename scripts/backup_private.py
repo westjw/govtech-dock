@@ -6,6 +6,7 @@ Mac (nightly export, never in the public repo)").
     python3 scripts/backup_private.py --save-token   # once: the token, from the clipboard
     python3 scripts/backup_private.py --check        # can the token read both? writes nothing
     python3 scripts/backup_private.py                # tonight's copy; keeps the last 14 nights
+    python3 scripts/backup_private.py --accept-fall  # tonight's copy, and a fall in it is real
     python3 scripts/backup_private.py --restore-kit NIGHT_FOLDER
                                                      # the files that put records back
                                                      # (DEPLOY.md §3g, RESTORE)
@@ -46,13 +47,22 @@ WHAT IT NEVER DOES.
   - Write anything when a read failed. Everything is read into memory first;
     a failure exits non-zero (2), writes no night and prunes nothing, so a
     week of failures still leaves the last good nights.
+  - Prune away the last good night. A read that WORKS can still find an
+    emptied namespace, and that night is written like any other; but when it
+    holds less than half of what the nights before held (in all, or of one
+    kind it watches), it exits 4, says so every night it stays that way, and
+    the newest night that still held them is kept outside the --keep window.
+    Fourteen empty nights do not push the last full one out. When the fall is
+    real (a purge, say), one run with --accept-fall makes that night the one
+    the next are measured against.
   - Hold a token that can write. It reads ~/.config/sledjobs/cf_backup_token,
     an API token with Workers KV Storage: Read and D1: Read on this account
     only; the ids it needs are in ~/.config/sledjobs/cf_backup.json, which
     holds nothing secret. Restoring is wrangler, signed in as the owner.
 
 Exit codes: 0 done; 1 refused (setup, token, destination); 2 could not read
-from Cloudflare; 3 could not write the copy.
+from Cloudflare; 3 could not write the copy; 4 written, but it holds far fewer
+records than the nights before (the last full night is kept).
 """
 from __future__ import annotations
 
@@ -75,6 +85,14 @@ CF = "https://api.cloudflare.com/client/v4"
 AGENT = "govtech-dock/1.0 private-backup (+https://github.com/westjw/govtech-dock)"
 
 KEEP = 14
+# A night "fell" when it holds less than half of the most any full night
+# before it held, of something there were at least FALL_FLOOR of: all its
+# records and rows, each KV prefix in FALL_WATCH, or each D1 table. Claim
+# proposals (90 days) and release tombstones (400 days) expire by design, so
+# they count in the whole and are not watched on their own.
+FALL_FLOOR = 10
+FALL_WATCH = ("sub", "em", "claim", "claimco")
+ALL_PARTS = "records and rows"
 MARKER = ".sledjobs-private-backup"
 # Every file this writes ends .private.json or .private.sql, and .gitignore
 # ignores both anywhere in the tree (check_a_private_backup_cannot_be_committed).
@@ -539,12 +557,58 @@ def nights(root: pathlib.Path) -> list[pathlib.Path]:
     return sorted(out, key=lambda d: d.name, reverse=True)
 
 
-def total_of(night: pathlib.Path) -> int | None:
+def summary_of(night: pathlib.Path) -> dict | None:
     try:
         s = json.loads((night / SUMMARY_FILE).read_text())
-        return int(s["kv_records"]) + int(s["d1_rows"])
-    except (OSError, ValueError, KeyError, TypeError):
+    except (OSError, ValueError):
         return None
+    return s if isinstance(s, dict) else None
+
+
+def parts_of(s: dict | None) -> dict[str, int] | None:
+    """A night's counts as the fall check compares them: the whole, each
+    watched KV prefix and each D1 table (a table not made yet is 0)."""
+    if not isinstance(s, dict):
+        return None
+    try:
+        out = {ALL_PARTS: int(s["kv_records"]) + int(s["d1_rows"])}
+        kv, d1 = s.get("kv_by_prefix"), s.get("d1_by_table")
+        if isinstance(kv, dict):
+            out.update({f"KV {p}": int(kv.get(p) or 0) for p in FALL_WATCH})
+        if isinstance(d1, dict):
+            out.update({f"D1 {t}": int(d1.get(t) or 0) for t in D1_COLUMNS})
+    except (KeyError, TypeError, ValueError):
+        return None
+    return out
+
+
+def full_nights(root: pathlib.Path, tonight: str) -> list[tuple[pathlib.Path, dict]]:
+    """The nights a new one is measured against, newest first: every night
+    but tonight whose summary reads and that did not fall, back to the newest
+    one whose fall was accepted (--accept-fall), where the count starts again."""
+    out = []
+    for d in nights(root):
+        if d.name == tonight:
+            continue
+        s = summary_of(d)
+        parts = parts_of(s)
+        if parts is None or s.get("fell"):
+            continue
+        out.append((d, parts))
+        if s.get("accepted_fall"):
+            break
+    return out
+
+
+def fallen(parts: dict[str, int], full: list[tuple[pathlib.Path, dict]]) -> list[tuple[str, int, int]]:
+    """(what, tonight, the most a full night held) for each count tonight
+    holds less than half of."""
+    out = []
+    for k, n in parts.items():
+        most = max((p[k] for _, p in full if k in p), default=0)
+        if most >= FALL_FLOOR and n * 2 < most:
+            out.append((k, n, most))
+    return out
 
 
 def clear_leftovers(root: pathlib.Path) -> None:
@@ -576,10 +640,12 @@ def write_night(root: pathlib.Path, night: str, files: dict[str, str]) -> pathli
     return final
 
 
-def prune(root: pathlib.Path, keep: int, tonight: str) -> list[str]:
+def prune(root: pathlib.Path, keep: int, tonight: str, pinned: str | None = None) -> list[str]:
+    """The nights past the newest `keep`, but never tonight's and never
+    `pinned`, the last full night while the nights since have fallen."""
     gone = []
     for d in nights(root)[keep:]:
-        if d.name == tonight:
+        if d.name in (tonight, pinned):
             continue
         shutil.rmtree(d)
         gone.append(d.name)
@@ -591,7 +657,7 @@ def counted(c: collections.Counter) -> str:
 
 
 def backup(cfg: dict, token: str, root: pathlib.Path, keep: int, today: dt.date,
-           http=None, sleep=time.sleep) -> int:
+           http=None, sleep=time.sleep, accept_fall: bool = False) -> int:
     cf = Cloudflare(cfg["account_id"], token, http, sleep)
     # EVERYTHING IS READ BEFORE ANYTHING IS WRITTEN: a failure below raises
     # out of here with no night written and nothing pruned.
@@ -606,7 +672,15 @@ def backup(cfg: dict, token: str, root: pathlib.Path, keep: int, today: dt.date,
                "d1_by_table": {t: (None if r is None else len(r)) for t, r in tables.items()}}
     prepare_root(root)
     clear_leftovers(root)
-    before = next((total_of(d) for d in nights(root) if d.name != night), None)
+    # A NIGHT THAT READ AN EMPTIED NAMESPACE IS STILL A NIGHT: it is written,
+    # since it is what Cloudflare holds. What it may not do is push the last
+    # full night out of the window, a night at a time, until none is left.
+    full = full_nights(root, night)
+    fall = fallen(parts_of(summary), full)
+    summary["fell"] = [] if accept_fall else [k for k, _, _ in fall]
+    if fall and accept_fall:
+        summary["accepted_fall"] = True
+    pinned = full[0][0].name if summary["fell"] else None
     try:
         where = write_night(root, night, {
             KV_FILE: json.dumps(records, ensure_ascii=False, indent=1) + "\n",
@@ -617,20 +691,25 @@ def backup(cfg: dict, token: str, root: pathlib.Path, keep: int, today: dt.date,
         print(f"backup_private: could not write tonight's copy under {root}: "
               f"{e.strerror or type(e).__name__}. Nothing was pruned.", file=sys.stderr)
         return 3
-    removed = prune(root, keep, night)
+    removed = prune(root, keep, night, pinned)
     print(f"{stamp} backup_private: {night} written to {where}")
     print(f"  KV: {len(records)} records ({counted(kept)})"
           + (f"; {gone} deleted while it read" if gone else ""))
     print(f"  KV left out (counters and caps, or a prefix this does not know): {counted(left)}")
     print("  D1: " + ", ".join(f"{t} {'not made yet' if r is None else f'{len(r)} rows'}"
                                for t, r in tables.items()))
-    print(f"  nights on this Mac: {len(nights(root))} (keeping {keep})"
+    print(f"  nights on this Mac: {len(nights(root))} (keeping {keep}"
+          + (f", and {pinned}, the last full night" if pinned else "") + ")"
           + (f"; removed {', '.join(sorted(removed))}" if removed else ""))
-    total = len(records) + d1_rows
-    if before is not None and before >= 10 and total * 2 < before:
-        print(f"  WARNING: tonight holds {total} records and rows; the night before held "
-              f"{before}. If something was lost, restore from an older night before it is "
-              f"pruned (DEPLOY.md §3g).")
+    if fall:
+        print("  " + ("the fall was accepted (--accept-fall): " if accept_fall else "WARNING: ")
+              + "tonight holds less than half of what the nights before held: "
+              + "; ".join(f"{k} {n} (up to {most} before)" for k, n, most in fall) + ".")
+    if summary["fell"]:
+        print(f"  {pinned} is the newest night that held them. It is kept, whatever --keep "
+              f"says, until a night holds them again. If something was lost, restore from it "
+              f"(DEPLOY.md §3g). If the fall is real, run once with --accept-fall.")
+        return 4
     return 0
 
 
@@ -757,6 +836,9 @@ def parser() -> argparse.ArgumentParser:
                       help="write the files that put a night's records back")
     ap.add_argument("--prefix", action="append", choices=sorted(KV_PREFIXES),
                     help="with --restore-kit: only these KV prefixes (repeatable)")
+    ap.add_argument("--accept-fall", action="store_true",
+                    help="tonight holds far fewer records than the nights before, and that is "
+                         "real: measure the next nights against it, and stop keeping the old one")
     return ap
 
 
@@ -782,7 +864,8 @@ def main(argv=None, *, http=None, sleep=time.sleep, today: dt.date | None = None
         cfg, token = read_config(config), read_token(token_file)
         if a.check:
             return check(cfg, token, http, sleep)
-        return backup(cfg, token, root, a.keep, today or dt.date.today(), http, sleep)
+        return backup(cfg, token, root, a.keep, today or dt.date.today(), http, sleep,
+                      accept_fall=a.accept_fall)
     except Refused as e:
         print(f"backup_private: refused: {e}", file=sys.stderr)
         return 1

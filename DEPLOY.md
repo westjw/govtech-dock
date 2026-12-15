@@ -272,6 +272,20 @@ ignores its files as a second lock.
 anything when a read fails (it exits non-zero, keeps the last good nights and
 says why), or hold a token that can write.
 
+**If the records fall.** A read that works can still find an emptied
+namespace. When a night holds less than half of what the nights before held
+(in all, or of subscriptions, claims or saved roles), its log says WARNING
+with the counts, the run exits 4, and the newest night that still held them
+is kept past the 14 until a night holds them again. It says so every night,
+not once. If something was lost, restore from the night the warning names
+(RESTORE, below). If the fall is real (you cleared out test sign-ups, say),
+say so once, by hand:
+```
+python3 ~/govtech-dock-backup/scripts/backup_private.py --accept-fall
+```
+That run's night becomes the one the next are measured against, and the
+night it was keeping is pruned like any other.
+
 **Your steps:**
 1. **Its own copy of the code**, which nothing else edits:
    ```

@@ -15174,8 +15174,16 @@ def check_the_private_backup_keeps_n_nights() -> int:
     else that sits there. A run that could not read Cloudflare - a 403, a
     database that answers 500 every time - writes no night and prunes nothing,
     so a week of failures still leaves the last good copies. A second run on
-    the same day replaces that night whole. A night with less than half the
-    records of the one before says so (a wipe is what this exists for).
+    the same day replaces that night whole.
+
+    A READ THAT WORKS CAN STILL FIND AN EMPTIED NAMESPACE (review, 2026-12-14:
+    pruning was unconditional, so fourteen empty nights pushed out every good
+    copy, with exit 0 and one warning on the first night). A night holding
+    less than half of what the full nights before it held, in all or of one
+    watched prefix or table, is written, exits 4 and says so EVERY night, and
+    the newest full night stays outside the --keep window: KEEP+1 empty nights
+    after good ones still leave a good night whole. A night that holds them
+    again releases it; --accept-fall makes a real fall the new measure.
     """
     errors = 0
     w = _backup_world()
@@ -15239,14 +15247,85 @@ def check_the_private_backup_keeps_n_nights() -> int:
         rc, out = w.run("--keep", "0")
         if rc != 1:
             errors += fail(f"--keep 0 was accepted (exit {rc}); it would prune every night")
-        # a sharp fall says so
+        # a sharp fall says so, and is not a success
         n = w.dest / "2026-12-08"
         bp.make_private_dir(n)
         bp.write_private(n / bp.SUMMARY_FILE, json.dumps({"kv_records": 400, "d1_rows": 100}))
         rc, out = w.run("--keep", "30", today=dt.date(2026, 12, 9))
-        if rc != 0 or "WARNING" not in out or "500" not in out:
-            errors += fail(f"a night with a fraction of the last night's records passed without "
-                           f"a word: {out.strip()[-200:]!r}")
+        if rc != 4 or "WARNING" not in out or "500" not in out:
+            errors += fail(f"a night with a fraction of the last night's records passed as a "
+                           f"success (exit {rc}): {out.strip()[-200:]!r}")
+    finally:
+        w.close()
+    return errors + _backup_survives_a_wipe()
+
+
+def _backup_survives_a_wipe() -> int:
+    """KEEP+1 nights of an emptied namespace after good ones, then a wipe of
+    one prefix alone, then a fall the owner says is real."""
+    errors = 0
+    w = _backup_world()
+    bp = w.bp
+    try:
+        for i in range(30):
+            w.kv[f"sub:FALLSUB{i:02d}"] = (b'{"confirmed": true}', None, None)
+            w.kv[f"em:{i:064x}"] = (f"FALLSUB{i:02d}".encode(), None, None)
+        kept_kv, kept_rows = dict(w.kv), w.db.execute("SELECT * FROM saved_roles").fetchall()
+        day = dt.date(2026, 12, 1)
+        for _ in range(2):                                   # two good nights
+            rc, out = w.run(today=day)
+            if rc != 0:
+                errors += fail(f"a good night exited {rc}: {out.strip()[-200:]!r}")
+            day += dt.timedelta(days=1)
+        good = w.dest / "2026-12-02"
+        good_kv = (good / bp.KV_FILE).read_text()
+        # the namespace emptied and the table cleared: every read still works
+        w.kv.clear()
+        w.db.execute("DELETE FROM saved_roles")
+        quiet = []
+        for _ in range(bp.KEEP + 1):
+            rc, out = w.run(today=day)
+            if rc != 4 or "WARNING" not in out or "2026-12-02" not in out:
+                quiet.append(f"{day} exit {rc}")
+            if any(m in out for m in w.marks):
+                errors += fail("the warning about a fall printed a record")
+            day += dt.timedelta(days=1)
+        if quiet:
+            errors += fail(f"an emptied namespace passed as a good night: {quiet[:3]}; every "
+                           f"night that falls exits 4 and says so, not only the first")
+        left = [d.name for d in bp.nights(w.dest)]
+        if not good.is_dir() or (good / bp.KV_FILE).read_text() != good_kv:
+            errors += fail(f"{bp.KEEP + 1} empty nights pruned the last good one away: {left}")
+        elif len(left) != bp.KEEP + 1 or "2026-12-01" in left:
+            errors += fail(f"while the nights fall it keeps {bp.KEEP} and the last full one, "
+                           f"no more: {left}")
+        # the records come back: that night is full, and the old one is let go
+        w.kv.update(kept_kv)
+        w.db.executemany("INSERT INTO saved_roles VALUES (?, ?, ?, ?, ?)", kept_rows)
+        rc, out = w.run(today=day)
+        if rc != 0 or "WARNING" in out or good.exists():
+            errors += fail(f"a full night after the fall did not release the kept one "
+                           f"(exit {rc}, {good.name} still there: {good.exists()})")
+        back = day.isoformat()
+        day += dt.timedelta(days=1)
+        # only the subscriptions go: the whole falls by less than half, `sub` by all of it
+        for k in [k for k in w.kv if k.startswith("sub:")]:
+            del w.kv[k]
+        rc, out = w.run(today=day)
+        if rc != 4 or "KV sub 0" not in out or not (w.dest / back).is_dir():
+            errors += fail(f"every subscription gone, and the night passed (exit {rc}): "
+                           f"{out.strip()[-200:]!r}")
+        day += dt.timedelta(days=1)
+        # the owner says it is real: that night is the measure from now on
+        rc, out = w.run("--accept-fall", today=day)
+        s = bp.summary_of(w.dest / day.isoformat()) or {}
+        if rc != 0 or "accepted" not in out or not s.get("accepted_fall") or s.get("fell"):
+            errors += fail(f"--accept-fall did not take the fall (exit {rc}): {out.strip()[-200:]!r}")
+        day += dt.timedelta(days=1)
+        rc, out = w.run(today=day)
+        if rc != 0 or "WARNING" in out:
+            errors += fail(f"the night after an accepted fall still fell (exit {rc}): "
+                           f"{out.strip()[-200:]!r}")
     finally:
         w.close()
     return errors
@@ -15487,6 +15566,10 @@ def check_a_private_backup_cannot_be_committed() -> int:
                 a = bp.parser().parse_args(args[2:])
             if a.check or a.save_token or a.restore_kit:
                 errors += fail(f"the nightly job runs a one-off mode: {args[2:]}")
+            # a fall accepted every night is a wipe nobody is told about
+            if a.accept_fall:
+                errors += fail("the nightly job accepts every fall (--accept-fall): that is "
+                               "the owner's word, given once, by hand")
             # THE DEFAULT FOLDER, ALWAYS: it is the one the check above holds to the
             # rules, and a --dest here could not be checked until the Mac runs it
             # (in the job's own worktree, for one, which backup_private would refuse
