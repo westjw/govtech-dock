@@ -428,7 +428,7 @@ jobs:
             python scripts/send_digests.py --sender nightly
           fi
 
-      - name: Say if the nightly stood in for the morning or could not claim the day
+      - name: Say if the alert digests need a look (a stand-in, an unsettled claim, a KV blip)
         # SAID, NEVER FAILED (review, 2026-12-14). This step ended in exit 1,
         # and role-review.yml runs only after a daily-refresh that SUCCEEDED,
         # so every night the nightly stood in also skipped the role review and
@@ -446,6 +446,16 @@ jobs:
         #                       ruleset: DEPLOY.md §3g, step 0)
         #   claim_trouble=held  standing in, the day could not be claimed, so
         #                       nothing was sent: a morning run may have
+        #   digest_trouble=...  Cloudflare KV would not give the list of
+        #                       subscriptions (keys), read one (unreadable) or
+        #                       record a send that went out (at_risk), after
+        #                       three tries; digest_said is the send step's own
+        #                       words, what happened and what to do
+        #                       (send_digests.kv_trouble). The send step exited
+        #                       1 over these until review 2026-12-14, which
+        #                       failed the nightly and skipped the role review.
+        #                       Any of the others may come with it: each is its
+        #                       own warning and its own paragraph of the issue.
         # THE DAY THE SWITCH IS TURNED ON IS NO ALARM (review, 2026-12-14). Flipped
         # after 09:00, that morning's digest.yml runs did dry runs (the switch was
         # off when they ran), and the nightly rightly stands in; blaming the
@@ -456,38 +466,54 @@ jobs:
         # set neither job sends, so none stands in). The send step asks GitHub
         # ONCE (send_digests.morning_ran_dry) and, when it lists one, leaves the
         # run's notice and tells this step (morning_dry=1), which puts the same
-        # line in the summary and opens no issue; when it lists none, or cannot
-        # say, both steps warn and the issue stands. One answer, so the send
-        # step's words and this step's never disagree.
-        if: ${{ always() && (steps.digests.outputs.stood_in == '1' || steps.digests.outputs.claim_trouble != '') }}
+        # line in the summary and opens no issue for the stand-in; when it lists
+        # none, or cannot say, both steps warn and the issue stands. One answer,
+        # so the send step's words and this step's never disagree.
+        if: ${{ always() && (steps.digests.outputs.stood_in == '1' || steps.digests.outputs.claim_trouble != '' || steps.digests.outputs.digest_trouble != '') }}
         env:
           GH_TOKEN: ${{ github.token }}
           TROUBLE: ${{ steps.digests.outputs.claim_trouble }}
+          STOOD_IN: ${{ steps.digests.outputs.stood_in }}
           MORNING_DRY: ${{ steps.digests.outputs.morning_dry }}
+          DIGEST_TROUBLE: ${{ steps.digests.outputs.digest_trouble }}
+          DIGEST_SAID: ${{ steps.digests.outputs.digest_said }}
         run: |
           DAY=$(date +%F)
+          BODY=""
+          say() {
+            echo "::warning::$1"
+            echo "$1" >> "$GITHUB_STEP_SUMMARY"
+            if [ -n "$BODY" ]; then BODY="$BODY"$'\n\n'"$1"; else BODY="$1"; fi
+          }
           if [ "$TROUBLE" = "sent" ]; then
-            SAID="$DAY: the nightly could not claim the day's alert digests (the tag digests/$DAY) after three tries, and sent them anyway, as before the morning job existed. If a repository ruleset covers tags, let GitHub Actions create digests/* (DEPLOY.md §3g, step 0); if not, GitHub did not answer and nothing is needed."
+            say "$DAY: the nightly could not claim the day's alert digests (the tag digests/$DAY) after three tries, and sent them anyway, as before the morning job existed. If a repository ruleset covers tags, let GitHub Actions create digests/* (DEPLOY.md §3g, step 0); if not, GitHub did not answer and nothing is needed."
           elif [ "$TROUBLE" = "held" ]; then
-            SAID="$DAY: no morning run had claimed the day's alert digests by the nightly's send step, and the nightly could not claim the day either (three tries), so it sent nothing: a morning run may have. If none did, those roles go out in the next digest. Check digest.yml's runs and the Worker sledjobs-digest-clock (deploy/digest-cron/README.md)."
-          else
-            if [ "$MORNING_DRY" = "1" ]; then
-              # the send step left the run's notice; this is its line in the summary
-              SAID="$DAY: this morning's alert digest run (digest.yml) was a dry run, because MORNING_DIGESTS was not yet 1 when it ran, so the nightly sent the day's digests (the roles through last night): the switch was turned on after this morning's run; nothing is wrong."
-              echo "$SAID"
-              echo "$SAID" >> "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
-            SAID="$DAY: no morning run sent the day's alert digests, so the nightly did (the roles through last night). Check digest.yml's runs and the Worker sledjobs-digest-clock (deploy/digest-cron/README.md): its GitHub token may have expired."
+            say "$DAY: no morning run had claimed the day's alert digests by the nightly's send step, and the nightly could not claim the day either (three tries), so it sent nothing: a morning run may have. If none did, those roles go out in the next digest. Check digest.yml's runs and the Worker sledjobs-digest-clock (deploy/digest-cron/README.md)."
+          elif [ "$STOOD_IN" = "1" ] && [ "$MORNING_DRY" = "1" ]; then
+            # the send step left the run's notice; this is its line in the summary
+            NOTE="$DAY: this morning's alert digest run (digest.yml) was a dry run, because MORNING_DIGESTS was not yet 1 when it ran, so the nightly sent the day's digests (the roles through last night): the switch was turned on after this morning's run; nothing is wrong."
+            echo "$NOTE"
+            echo "$NOTE" >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$STOOD_IN" = "1" ]; then
+            say "$DAY: no morning run sent the day's alert digests, so the nightly did (the roles through last night). Check digest.yml's runs and the Worker sledjobs-digest-clock (deploy/digest-cron/README.md): its GitHub token may have expired."
           fi
-          echo "::warning::$SAID"
-          echo "$SAID" >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$DIGEST_TROUBLE" ]; then
+            # the subscriptions Cloudflare KV would not list, read or record: the send step's own words
+            KV_SAID="$DIGEST_SAID"
+            if [ -z "$KV_SAID" ]; then
+              KV_SAID="the Send alert digests step could not list, read or record every alert subscription in Cloudflare KV ($DIGEST_TROUBLE); its log says which, and what to do."
+            fi
+            say "$DAY: $KV_SAID"
+          fi
+          if [ -z "$BODY" ]; then
+            exit 0
+          fi
           TITLE="The alert digests need a look"
           N=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty' 2>/dev/null || true)
           if [ -n "$N" ]; then
-            gh issue comment "$N" --body "$SAID" || echo "Could not comment on issue #$N; the warning above stands."
+            gh issue comment "$N" --body "$BODY" || echo "Could not comment on issue #$N; the warning above stands."
           else
-            gh issue create --title "$TITLE" --body "$SAID" --assignee "$GITHUB_REPOSITORY_OWNER" \
+            gh issue create --title "$TITLE" --body "$BODY" --assignee "$GITHUB_REPOSITORY_OWNER" \
               || echo "Could not open an issue; the warning above stands."
           fi
 

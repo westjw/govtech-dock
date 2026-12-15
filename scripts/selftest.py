@@ -19299,6 +19299,7 @@ def check_a_kv_blip_never_fails_the_nightly() -> int:
             return rc, out, err, told, len(w.mailed), dict(w.claims)
 
     # ---- the nightly: said, never failed -------------------------------------
+    nightly_told = []
     for label, switch, kw, kinds, mailed in (
             ("on its turn, one subscription unreadable", None, {"unreadable": True}, "unreadable", 2),
             ("on its turn, its sends unrecorded", None, {"at_risk": True}, "at_risk", 3),
@@ -19308,6 +19309,7 @@ def check_a_kv_blip_never_fails_the_nightly() -> int:
             ("standing in, its sends unrecorded", "1", {"at_risk": True}, "at_risk", 3),
             ("standing in, the list refused three times", "1", {"keys_down": True}, "keys", 0)):
         rc, out, err, told, sent, claims = drive("nightly", switch, 18, **kw)
+        nightly_told.append((label, told))
         said = told.get("digest_said", "")
         what = f"the nightly {label}"
         if rc != 0:
@@ -19373,6 +19375,94 @@ def check_a_kv_blip_never_fails_the_nightly() -> int:
         if kw.get("keys_down") and claims:
             errors += fail(f"{what} claimed the day ({list(claims)}) with no list to send to: a hand "
                            f"run or the fallback could no longer send it")
+
+    # ---- refresh.yml's alarm step: what the nightly told it reaches the owner --
+    # The step's own shell, under bash -eo pipefail with a stand-in gh, handed
+    # exactly what each nightly above told its workflow (the step's env), plus
+    # the day the switch is turned on (its stand-in is a notice, the KV blip is
+    # still the issue), an issue already open (a comment, not a second issue)
+    # and words that did not arrive (the kinds, and the log, still said).
+    wf = _mini_yaml((ROOT / ".github" / "workflows" / "refresh.yml").read_text())
+    steps = [s_ for job in (wf.get("jobs") or {}).values() for s_ in (job.get("steps") or [])]
+    send = next((s_ for s_ in steps if "send_digests.py" in str(s_.get("run") or "")), None) or {}
+    sid = send.get("id")
+    alarm = next((s_ for s_ in steps[(steps.index(send) + 1 if send in steps else 0):]
+                  if f"steps.{sid}.outputs.digest_trouble" in str(s_.get("if") or "")), None)
+    if not sid or not alarm or "always()" not in str(alarm.get("if")) or \
+            not re.search(rf"steps\.{sid}\.outputs\.digest_trouble\s*!=\s*''", str(alarm.get("if"))):
+        return errors + fail("refresh.yml has no step after the digests' send step that fires on its "
+                             "digest_trouble output (if: always() && ... steps.<id>.outputs.digest_trouble "
+                             "!= ''): a KV blip the nightly no longer fails over would reach nobody")
+    env_ = alarm.get("env") or {}
+    for var, key in (("TROUBLE", "claim_trouble"), ("STOOD_IN", "stood_in"), ("MORNING_DRY", "morning_dry"),
+                     ("DIGEST_TROUBLE", "digest_trouble"), ("DIGEST_SAID", "digest_said")):
+        if str(env_.get(var, "")).replace(" ", "") != f"${{{{steps.{sid}.outputs.{key}}}}}":
+            errors += fail(f"refresh.yml's alarm step is not handed {var}: ${{{{ steps.{sid}.outputs.{key} }}}} "
+                           f"(it has {env_.get(var)!r})")
+    if not shutil.which("bash"):
+        return errors + fail("bash is missing here: refresh.yml's alarm step cannot be tried")
+    gh = ('#!/bin/sh\nprintf \'%s\' "$*" | tr \'\\n\' \' \' >> "$GH_LOG"\necho >> "$GH_LOG"\n'
+          'if [ "$1 $2" = "issue list" ]; then echo "$FAKE_OPEN"; fi\nexit 0\n')
+
+    def ring(given: dict, open_: str = ""):
+        """The alarm step's shell with `given` as the send step's outputs:
+        (exit, what it printed, the run's summary, its gh issue calls)."""
+        with tempfile.TemporaryDirectory(prefix="selftest-kv-alarm-") as t:
+            tmp = pathlib.Path(t)
+            bin_, log, summary = tmp / "bin", tmp / "gh.log", tmp / "summary.md"
+            bin_.mkdir()
+            (tmp / "home").mkdir()
+            (bin_ / "gh").write_text(gh)
+            (bin_ / "gh").chmod(0o755)
+            env = {"PATH": f"{bin_}{os.pathsep}{os.environ.get('PATH', '')}", "HOME": str(tmp / "home"),
+                   "TZ": "America/New_York", "GITHUB_STEP_SUMMARY": str(summary), "GH_LOG": str(log),
+                   "GITHUB_REPOSITORY_OWNER": "selftest-owner", "GH_TOKEN": "selftest-not-a-token",
+                   "FAKE_OPEN": open_}
+            env.update({var: given.get(key, "") for var, key in (
+                ("TROUBLE", "claim_trouble"), ("STOOD_IN", "stood_in"), ("MORNING_DRY", "morning_dry"),
+                ("DIGEST_TROUBLE", "digest_trouble"), ("DIGEST_SAID", "digest_said"))})
+            try:
+                r = subprocess.run(["bash", "-eo", "pipefail", "-c", str(alarm.get("run") or "")], cwd=t,
+                                   env=env, capture_output=True, text=True, timeout=60)
+            except subprocess.TimeoutExpired:
+                return "a hang", "", "", []
+            calls = log.read_text().splitlines() if log.exists() else []
+            return (r.returncode, r.stdout + r.stderr, summary.read_text() if summary.exists() else "",
+                    [c for c in calls if c.startswith(("issue create", "issue comment"))])
+
+    notice = "the switch was turned on after this morning's run; nothing is wrong"
+    unread = next((t_ for lb, t_ in nightly_told if t_.get("digest_trouble") == "unreadable"), {})
+    cases = [(f"the nightly {lb}", t_, "", t_.get("digest_said", ""), "") for lb, t_ in nightly_told]
+    cases += [
+        ("the day the switch is turned on, and a subscription unreadable",
+         dict(unread, stood_in="1", morning_dry="1"), "", unread.get("digest_said", ""), notice),
+        ("a subscription unreadable, the issue already open", unread, "7", unread.get("digest_said", ""), ""),
+        ("digest_trouble with no words", {"digest_trouble": "keys"}, "", "(keys)", "")]
+    for label, given, open_, words, quiet in cases:
+        rc, out, summary, issued = ring(given, open_)
+        what = f"refresh.yml's alarm step, {label}"
+        if rc != 0:
+            errors += fail(f"{what}: exited {rc} ({out.strip()[-200:]!r}); it never fails the nightly")
+            continue
+        if not words or len(issued) != 1 or words not in issued[0]:
+            errors += fail(f"{what}: asked gh {issued}; one issue call carrying the send step's words "
+                           f"({words[:120]!r}), so the owner hears it")
+            continue
+        if open_ and not issued[0].startswith(f"issue comment {open_} "):
+            errors += fail(f"{what}: {issued[0][:80]!r}; a comment on the open issue #{open_}, not a second one")
+        if not open_ and (not issued[0].startswith("issue create ") or
+                          "--assignee selftest-owner" not in issued[0] or
+                          "--title The alert digests need a look" not in issued[0]):
+            errors += fail(f"{what}: {issued[0][:160]!r}; the one assigned issue, 'The alert digests "
+                           f"need a look' (GitHub mails the owner only when assigned)")
+        if f"::warning::" not in out or words not in out or words not in summary:
+            errors += fail(f"{what}: the words are not a warning on the run and a line in its summary")
+        if given.get("stood_in") == "1" and given.get("morning_dry") != "1" and \
+                "token may have expired" not in issued[0]:
+            errors += fail(f"{what}: the stand-in's own paragraph is missing from the issue: {issued[0][:200]!r}")
+        if quiet and (quiet in issued[0] or quiet not in summary or out.count("::warning::") != 1):
+            errors += fail(f"{what}: the switch-on day's stand-in must stay a line in the summary "
+                           f"({quiet!r}), never the issue or a warning, while the KV blip is both")
     return errors
 
 
@@ -20264,12 +20354,14 @@ def check_the_day_the_switch_is_turned_on_is_a_notice_not_an_alarm() -> int:
                        f"each ask, and could disagree")
 
     # ---- the alarm step's own shell ----------------------------------------------
-    # (label, claim_trouble, morning_dry, a summary line and no issue?, words the run must say)
-    for label, trouble, dry, quiet, words in (
-            ("the send step found the morning's runs dry", "", "1", True, notice),
-            ("the send step found no dry morning run", "", "", False, "token may have expired"),
-            ("a claim nobody settled, sent anyway", "sent", "", False, "sent them anyway"),
-            ("a claim nobody settled while standing in", "held", "", False, "so it sent nothing")):
+    # (label, claim_trouble, stood_in, morning_dry, a summary line and no issue?, words the run must
+    # say). stood_in is the send step's own output, handed to the step since it also fires on a KV
+    # blip with nobody standing in (check_a_kv_blip_never_fails_the_nightly)
+    for label, trouble, stood, dry, quiet, words in (
+            ("the send step found the morning's runs dry", "", "1", "1", True, notice),
+            ("the send step found no dry morning run", "", "1", "", False, "token may have expired"),
+            ("a claim nobody settled, sent anyway", "sent", "", "", False, "sent them anyway"),
+            ("a claim nobody settled while standing in", "held", "", "", False, "so it sent nothing")):
         with tempfile.TemporaryDirectory(prefix="selftest-digest-alarm-") as t:
             tmp = pathlib.Path(t)
             bin_, log, summary = tmp / "bin", tmp / "gh.log", tmp / "summary.md"
@@ -20280,7 +20372,7 @@ def check_the_day_the_switch_is_turned_on_is_a_notice_not_an_alarm() -> int:
             env = {"PATH": f"{bin_}{os.pathsep}{os.environ.get('PATH', '')}", "HOME": str(tmp / "home"),
                    "TZ": "America/New_York", "GITHUB_STEP_SUMMARY": str(summary), "GH_LOG": str(log),
                    "GITHUB_REPOSITORY_OWNER": "selftest-owner", "TROUBLE": trouble, "MORNING_DRY": dry,
-                   "FAKE_RUNS": "1", "GH_TOKEN": "selftest-not-a-token"}
+                   "STOOD_IN": stood, "FAKE_RUNS": "1", "GH_TOKEN": "selftest-not-a-token"}
             r = subprocess.run(["bash", "-eo", "pipefail", "-c", str(alarm.get("run") or "")], cwd=t, env=env,
                                capture_output=True, text=True)
             asked = log.read_text().splitlines() if log.exists() else []

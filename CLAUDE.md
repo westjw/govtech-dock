@@ -4066,7 +4066,9 @@ wait-age only; the repo is public). It has carried no real claim yet:
 because nobody has been verified. (This paragraph said "no workflow calls it"
 for a week after one did.) And that same run **failed on exit 1** because the digest sent and the `last_sent`
 write-back to KV did not — `advance last_sent in KV by hand, or accept the
-repeat`, because re-running sends again.
+repeat`, because re-running sends again. Since review 2026-12-14 the nightly
+no longer fails over it; the same words reach the owner's issue instead (the
+KV bullet under "Digests go out in the morning", below).
 
 **Digests go out in the morning (owner, 2026-12-11: "Send them in the
 morning").** The promise is "every weekday morning"; refresh.yml sent them at
@@ -4124,6 +4126,23 @@ starts, the 12-10 digest at 22:21 UTC). What holds now:
   no issue. None listed, or GitHub cannot say: the warning and the issue, as
   before. The alarm step asked GitHub itself for a day, and the send step
   still warned.
+- **A Cloudflare KV blip never fails the nightly either (review
+  2026-12-14).** The send step exited 1 when one subscription could not be
+  read, when a mail left and its `last_sent` could not be written (at risk:
+  the 2026-09-17 failure), or when the list of subscriptions could not be
+  read, so one blip skipped the night's role review too. `KV.keys` now gets
+  three tries a page, as `get` and `put` do (a 403 or 404 is not asked
+  again), and raises `KVUnreadable`; that list is read before the claim, so
+  a list that cannot be read claims nothing and mails nobody. Who fails is
+  `kv_trouble`'s rule: the nightly (sending or standing in) prints a
+  `::warning::` and hands its alarm step `digest_trouble` (`keys`,
+  `at_risk`, `unreadable`, comma-joined) and `digest_said` (the plain
+  sentence, with the at-risk wording and the KV key labels), exit 0, and
+  the alarm step puts it in the summary and on the one issue (a paragraph of
+  its own beside any stand-in's, and still the issue on the day the switch
+  is turned on); a dry run, whoever asked, exits 0 (it mailed nobody); the
+  morning on its turn and a person's `--send` exit 1, as before. Step
+  outputs are held to one line (`_tell_the_workflow`).
 - **A window is nights, not days.** `last_sent` is the night of the board
   that was sent (`digest.board_through` = board.json `generated`), and a
   digest carries first_seen from the night after `last_sent` through that
@@ -4160,7 +4179,12 @@ starts, the 12-10 digest at 22:21 UTC). What holds now:
   `check_a_digest_day_is_claimed_once` (real git
   on a bare repo in a temp folder: same commit, four runs racing, a
   hand-made tag, a look and a push that fail once, a push refused every
-  time, an unreachable origin), `check_each_role_is_mailed_once_across_the_morning_move`
+  time, an unreachable origin), `check_the_subscription_list_is_asked_again`
+  (`KV.keys` over a stubbed transport, and the nightly with the list refused
+  once), `check_a_kv_blip_never_fails_the_nightly` (main() for the nightly,
+  a dry run, the morning sending and a person, each with a subscription
+  unreadable, sends unrecorded and the list refused; then the alarm step's
+  own shell handed what each nightly told it), `check_each_role_is_mailed_once_across_the_morning_move`
   (three weeks of December through main(): every role once to a daily, a
   twice and a weekly subscriber, never two digests a day, no cadence day
   lost but the daily's two days of the move itself),
