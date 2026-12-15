@@ -19147,6 +19147,107 @@ def check_a_failed_kv_write_says_which_failure_it_was() -> int:
     return errors
 
 
+def check_the_subscription_list_is_asked_again() -> int:
+    """KV.keys asks Cloudflare again, as get and put do (review, 2026-12-14).
+
+    It called raise_for_status() on the first answer, so one 503 from
+    Cloudflare KV raised out of send_digests.main() before anybody was served,
+    the nightly's send step failed daily-refresh, and role-review.yml, which
+    runs only after a refresh that succeeded, skipped the night. Driven here
+    against a stubbed transport (no network): a 503, a 401, a 429, a dropped
+    connection and an answer that is not the list, each once, are asked again
+    and the whole list comes back, after a pause; a second page that fails
+    once is asked again from its own cursor and nothing is lost; three 503s
+    raise KVUnreadable naming the status after three asks, and a 403 after
+    one; and main() as the nightly, the list refused once, still serves its
+    subscriber.
+    """
+    import send_digests as sd
+    errors = 0
+
+    class Resp:
+        def __init__(self, code, body=None):
+            self.status_code, self.ok, self._b = code, code < 400, body
+
+        def json(self):
+            if isinstance(self._b, Exception):
+                raise self._b
+            return self._b
+
+        def raise_for_status(self):
+            if not self.ok:
+                raise RuntimeError(f"HTTP {self.status_code}")
+
+    page1 = {"result": [{"name": "sub:a"}, {"name": "sub:b"}], "result_info": {"cursor": "c2"}}
+    page2 = {"result": [{"name": "sub:c"}], "result_info": {}}
+    whole = {"result": [{"name": "sub:a"}], "result_info": {}}
+
+    def drive(answers):
+        """KV.keys against `answers`, one per request in order: (the keys or
+        what it raised, the params of each request, the pauses)."""
+        asked, slept, queue = [], [], list(answers)
+
+        def get(url, params=None, **kw):
+            asked.append(dict(params or {}))
+            a = queue.pop(0) if queue else Resp(500)
+            if isinstance(a, BaseException):
+                raise a
+            return a
+        sd.requests = types.SimpleNamespace(get=get, RequestException=OSError, HTTPError=RuntimeError)
+        sd.time = types.SimpleNamespace(sleep=slept.append)
+        try:
+            got = sd.KV("a", "n", "t").keys("sub:")
+        except Exception as exc:                                # noqa: BLE001
+            got = exc
+        return got, asked, slept
+
+    keep = (sd.requests, sd.time)
+    try:
+        for label, first in (("a 503", Resp(503)), ("a 401", Resp(401)), ("a 429", Resp(429)),
+                             ("a dropped connection", OSError("connection reset")),
+                             ("an answer that is not JSON", Resp(200, ValueError("not JSON"))),
+                             ("an answer with no list in it", Resp(200, ["sub:a"]))):
+            got, asked, slept = drive([first, Resp(200, whole)])
+            if got != ["sub:a"] or len(asked) != 2:
+                errors += fail(f"KV.keys, Cloudflare answering {label} once: got {got!r} after "
+                               f"{len(asked)} request(s); the list, on the second ask. One blip "
+                               f"failed daily-refresh and skipped the night's role review")
+            elif not slept:
+                errors += fail(f"KV.keys asked again after {label} without a pause")
+        got, asked, _ = drive([Resp(200, page1), Resp(503), Resp(200, page2)])
+        if got != ["sub:a", "sub:b", "sub:c"] or [a_.get("cursor") for a_ in asked] != [None, "c2", "c2"]:
+            errors += fail(f"KV.keys, its second page refused once: got {got!r}, asking with cursors "
+                           f"{[a_.get('cursor') for a_ in asked]}; all three keys, page two asked again")
+        got, asked, _ = drive([Resp(503)] * 3)
+        if not isinstance(got, getattr(sd, "KVUnreadable", ())) or "503" not in str(got) or len(asked) != 3:
+            errors += fail(f"KV.keys refused three times raised {type(got).__name__} ({got}) after "
+                           f"{len(asked)} request(s); KVUnreadable naming the 503, after three")
+        got, asked, _ = drive([Resp(403), Resp(200, whole)])
+        if not isinstance(got, getattr(sd, "KVUnreadable", ())) or "403" not in str(got) or len(asked) != 1:
+            errors += fail(f"KV.keys refused with a 403 gave {got!r} after {len(asked)} request(s); "
+                           f"KVUnreadable naming the 403, asked once (asking again changes nothing)")
+    finally:
+        sd.requests, sd.time = keep
+
+    # ---- and through main(): the nightly, the list refused once, still serves
+    tok = _DigestWorld.TOKENS[0]
+    subs = {"sub:" + tok: {"email": "daily@example.org", "confirmed": True,
+                           "last_sent": "2026-12-13", "prefs": {"cadence": "daily"}}}
+    board = {"generated": "2026-12-15",
+             "postings": [_digest_posting("r1", "2026-12-14"), _digest_posting("r2", "2026-12-15")]}
+    with _digest_world(subs, board) as w:
+        w.keys_answers = [503]
+        try:
+            rc, out, err = w.run("nightly", "2026-12-15", None)
+        except Exception as exc:                                # noqa: BLE001
+            rc, out, err = f"by raising {type(exc).__name__}", "", str(exc)
+        if rc != 0 or len(w.mailed) != 1 or w.keys_asked != 2:
+            errors += fail(f"the nightly, Cloudflare refusing the subscription list once (503): exited "
+                           f"{rc}, mailed {len(w.mailed)}, asked for the list {w.keys_asked} time(s); "
+                           f"0, one digest, twice ({err[-160:]!r})")
+    return errors
+
+
 def check_one_subscriber_never_silences_the_rest() -> int:
     """A KV write that fails after the mail left must not end the run.
 
@@ -19361,12 +19462,21 @@ class _DigestWorld:
         self.claims, self.claim_answer = {}, None
         self.day, self.sender, self.when = None, None, None
         self.morning_ok, self.asked_github, self.github_cannot_say = [], [], False
+        # Cloudflare's answers to the next requests for the list of keys (a
+        # status, or an exception to raise), before it answers with the list
+        self.keys_answers, self.keys_asked = [], 0
 
     def set_board(self, board: dict) -> None:
         (self.root / "data" / "board.json").write_text(json.dumps(board))
 
     def get(self, url, **kw):
         if url.endswith("/keys"):
+            self.keys_asked += 1
+            if self.keys_answers:
+                answer = self.keys_answers.pop(0)
+                if isinstance(answer, BaseException):
+                    raise answer
+                return self.Resp(answer, {"success": False})
             return self.Resp(200, {"result": [{"name": k} for k in sorted(self.store)],
                                    "result_info": {}})
         key = url.rsplit("/values/", 1)[1]
@@ -99144,6 +99254,7 @@ def main() -> int:
     errors += check_a_proposal_is_about_the_company_it_was_asked_about()
     errors += check_federal_is_out_and_a_city_is_not_federal()
     errors += check_one_subscriber_never_silences_the_rest()
+    errors += check_the_subscription_list_is_asked_again()
     errors += check_the_digest_switch_has_one_sender()
     errors += check_the_day_the_switch_is_turned_on_is_a_notice_not_an_alarm()
     errors += check_a_digest_day_is_claimed_once()

@@ -352,24 +352,71 @@ def label(key: str) -> str:
     return f"{key[:8]}..."
 
 
+class KVUnreadable(RuntimeError):
+    """The list of keys could not be read from Cloudflare KV, after KV_TRIES
+    tries of a page (or one refusal that asking again would not change). The
+    message says what Cloudflare answered."""
+
+
+KV_TRIES = 3
+
+
 class KV:
     def __init__(self, account: str, namespace: str, token: str):
         self.base = f"{CF}/accounts/{account}/storage/kv/namespaces/{namespace}"
         self.h = {"authorization": f"Bearer {token}"}
 
     def keys(self, prefix: str) -> list[str]:
+        """Every key under `prefix`, a page of 1,000 at a time. Raises
+        KVUnreadable, saying why, when a page cannot be read.
+
+        RETRIED, AS get AND put ARE (review, 2026-12-14). It called
+        raise_for_status() on the first answer, so one 503 or one dropped
+        connection from Cloudflare raised out of main() before anybody was
+        served, and the nightly's send step failed daily-refresh, which
+        role-review.yml waits on. Each page gets KV_TRIES tries, a second and
+        then two apart: a 401 (put's docstring says why a 401 is asked again),
+        a 429, a 5xx, a connection that never answered and an answer that is
+        not the list are asked again; any other refusal (a 403, a 404) is not,
+        since asking again changes nothing. A list cut short is never handed
+        back: half the subscribers served and the rest silently skipped is
+        worse than nobody served and every one of them told."""
         out, cursor = [], None
         while True:
             p = {"prefix": prefix, "limit": 1000}
             if cursor:
                 p["cursor"] = cursor
-            r = requests.get(f"{self.base}/keys", headers=self.h, params=p, timeout=30)
-            r.raise_for_status()
-            body = r.json()
-            out += [k["name"] for k in body.get("result", [])]
-            cursor = (body.get("result_info") or {}).get("cursor")
+            names, cursor = self._keys_page(p)
+            out += names
             if not cursor:
                 return out
+
+    def _keys_page(self, params: dict) -> "tuple[list[str], str | None]":
+        """One page of keys and the cursor to the next: KV_TRIES tries."""
+        why, tried = "no attempt was made", 0
+        for attempt in range(KV_TRIES):
+            if attempt:
+                time.sleep(2 ** (attempt - 1))
+            tried += 1
+            try:
+                r = requests.get(f"{self.base}/keys", headers=self.h, params=params, timeout=30)
+            except requests.RequestException as exc:
+                why = type(exc).__name__
+                continue
+            if not r.ok:
+                why = f"HTTP {r.status_code}"
+                if r.status_code in (401, 429) or r.status_code >= 500:
+                    continue
+                raise KVUnreadable(f"{why}, which asking again would not change")
+            try:
+                body = r.json()
+                names = [str(k["name"]) for k in (body.get("result") or [])]
+                cursor = (body.get("result_info") or {}).get("cursor")
+            except (ValueError, TypeError, KeyError, AttributeError):
+                why = "an answer that was not the list of keys"
+                continue
+            return names, (str(cursor) if cursor else None)
+        raise KVUnreadable(f"{why} on all {tried} tries")
 
     def get(self, key: str) -> dict | None:
         r = requests.get(f"{self.base}/values/{key}", headers=self.h, timeout=30)
