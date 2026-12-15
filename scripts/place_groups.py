@@ -60,8 +60,12 @@ proposed only when both reads name it with a checked quote. Everything else is f
 owner: a main the reads split on, a failed quote, a company put in a school group AND
 given the schools label, an extra or a schools label only one read found. Each
 existing 'also' entry is confirmed only when both reads name the SAME sub-group
-drawing from that old pair as a checked extra (that code is its new home); where both
-put the main there it "collapses into the main", where they name different ones it is
+drawing from that old pair as a checked extra (that code is its new home). A confirmed
+one is NOT a choice of its own: that code is an agreed extra, and the extra's box
+alone decides it (the sheet notes "takes over" the old pair on that box; results.json
+records it under defaults' `takes_over`, never in `also`), so his answers cannot
+untick one and keep the other. Where both put the SAME main there it "collapses into
+the main", where they name different places (two different mains included) it is
 "split"; neither lands unless the owner ticks it. defaults() is what lands if he
 changes nothing, and results.json carries it for the migration.
 
@@ -74,7 +78,10 @@ answered batch is cached under --out by its read, its companies and the prompt i
 asked under, so a crash or a re-run never pays for a batch twice, and an answer given
 under another version of the groups is set aside, never re-mapped. The first --run
 freezes the plan (--out/plan.json: the seed, the batch size, the order), so a company
-added or edited later cannot re-shuffle and re-price finished batches. A batch that
+added or edited later cannot re-shuffle and re-price finished batches: one added is
+read in batches of its own after that order (the run that first sees it freezes it
+there, as one more of plan.json's "waves"), under the same ledger and --max-usd; one
+deleted keeps its place in its batch, unsent, and nothing is asked again. A batch that
 comes back unreadable is asked once more, then reported; one whose answer leaves
 companies out is asked once more for those, then reported, and its unread companies
 are on the sheet as "not read"; a call that comes back with nothing and costs nothing
@@ -536,14 +543,21 @@ def prompt_hash(system: str) -> str:
 
 def plan(companies: list[dict], scope: dict, doc: dict, pages_dir=None, budget: int = BUDGET,
          seed: str = SEED, limit: int | None = None, batch: int | None = None,
-         order: list[str] | None = None) -> dict:
+         order: list[str] | None = None, waves: list[list[str]] | None = None) -> dict:
     """Both reads' batches, each with the exact prompt it would send.
 
     `order` is a frozen plan's read-A order (plan.json under --out); without one it is
-    every company on file, shuffled by the seed. A FROZEN ORDER IS NEVER RE-SHUFFLED: a
-    company added since is left out (and said so: "added"), one gone since keeps its
-    place in its batch and is simply not sent ("gone"), so no finished batch changes
-    its companies and none is asked twice.
+    every company on file, shuffled by the seed. A FROZEN ORDER IS NEVER RE-SHUFFLED: one
+    gone since keeps its place in its batch and is simply not sent ("gone"), so no
+    finished batch changes its companies and none is asked twice.
+
+    A COMPANY ADDED SINCE IS READ IN BATCHES OF ITS OWN, after the frozen order (review
+    2026-12-15). `waves` are plan.json's later groups, each the companies one run found
+    added and froze; each is read in its own runs of BATCH, its read B shuffled among
+    itself. The companies on file in neither the order nor a wave are one more wave
+    ("added"), which the next --run freezes. So a finished batch never gains a company,
+    nothing is re-priced, and every company on file is read by some run into the same
+    --out, under its one ledger and --max-usd.
 
     --limit N reads the first N of read A's order (a sample, not the first N names),
     and both reads read the same N. Read A's batches ARE that order in runs of BATCH,
@@ -554,7 +568,15 @@ def plan(companies: list[dict], scope: dict, doc: dict, pages_dir=None, budget: 
     by_id = {c["id"]: c for c in companies}
     _, _, suites = cap_of()
     full = list(order) if order is not None else shuffled(by_id, f"{seed}:A")
-    chosen = full[:limit] if limit else full
+    waves = [list(w) for w in waves or []] if order is not None else []
+    added = sorted(set(by_id) - set(full).union(*waves)) if order is not None else []
+    if added:
+        waves.append(shuffled(added, f"{seed}:A:{len(waves) + 1}"))
+    parts, room = [], limit
+    for seg in [full, *waves]:
+        parts.append(seg[:max(room, 0)] if room is not None else seg)
+        room = room - len(parts[-1]) if room is not None else None
+    chosen = [cid for part in parts for cid in part]
     sent, with_pages = {}, 0
     for cid in chosen:
         if cid not in by_id:
@@ -566,9 +588,11 @@ def plan(companies: list[dict], scope: dict, doc: dict, pages_dir=None, budget: 
     prompt = prompt_hash(system)
     batches = []
     for read in READS:
-        order_r = chosen if read == READS[0] else shuffled(chosen, f"{seed}:{read}")
-        for n, start in enumerate(range(0, len(order_r), batch), 1):
-            ids = order_r[start:start + batch]
+        runs = []                       # the frozen order, then each wave; read B shuffles within each
+        for w_i, part in enumerate(parts):
+            order_r = part if read == READS[0] else shuffled(part, f"{seed}:{read}" + (f":{w_i}" if w_i else ""))
+            runs += [order_r[start:start + batch] for start in range(0, len(order_r), batch)]
+        for n, ids in enumerate(runs, 1):
             every = {f"c{i:02d}": cid for i, cid in enumerate(ids, 1)}
             keys = {k: cid for k, cid in every.items() if cid in by_id}
             if not keys:
@@ -588,9 +612,8 @@ def plan(companies: list[dict], scope: dict, doc: dict, pages_dir=None, budget: 
                             "user": user_prompt(rows), "members": members, "prompt": prompt,
                             "max_tokens": max_tokens_for(len(keys))})
     return {"system": system, "prompt": prompt, "batches": batches, "chosen": chosen, "order": full,
-            "sent": sent, "with_pages": with_pages, "seed": seed, "batch": batch,
-            "gone": [cid for cid in chosen if cid not in by_id],
-            "added": sorted(set(by_id) - set(full)) if order is not None else []}
+            "waves": waves, "sent": sent, "with_pages": with_pages, "seed": seed, "batch": batch,
+            "gone": [cid for cid in chosen if cid not in by_id], "added": added}
 
 
 def cache_path(out: pathlib.Path, b: dict) -> pathlib.Path:
@@ -632,11 +655,23 @@ def frozen(out) -> dict | None:
     return doc if isinstance(doc, dict) and isinstance(doc.get("order"), list) else None
 
 
-def freeze(out, p: dict) -> None:
+def waves_of(fz: dict | None) -> list[list[str]]:
+    """plan.json's waves: the companies later runs found added, each read in batches of its own."""
+    return [list(w["order"]) for w in (fz or {}).get("waves") or []
+            if isinstance(w, dict) and isinstance(w.get("order"), list)]
+
+
+def freeze(out, p: dict, fz: dict | None = None) -> None:
+    """Write --out/plan.json: the first run's order, and every wave (a run that finds
+    companies added since freezes them as one more, keeping the waves before it)."""
     f = pathlib.Path(out) / PLAN_FILE
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps({"made_at": _now(), "seed": p["seed"], "batch": p["batch"],
-                             "companies": len(p["order"]), "order": p["order"]}, indent=0))
+    at = {tuple(w["order"]): w.get("at") for w in (fz or {}).get("waves") or []
+          if isinstance(w, dict) and isinstance(w.get("order"), list)}
+    f.write_text(json.dumps({"made_at": (fz or {}).get("made_at") or _now(), "seed": p["seed"], "batch": p["batch"],
+                             "companies": len(p["order"]), "order": p["order"],
+                             "waves": [{"at": at.get(tuple(w)) or _now(), "order": w} for w in p["waves"]]},
+                            indent=0))
 
 
 def costs(p: dict) -> dict:
@@ -822,10 +857,12 @@ def confirm_also(c: dict, a: dict | None, b: dict | None, targets: dict) -> list
 
     "confirmed" only when both reads name the SAME sub-group drawing from that old pair
     as a checked extra, and that code is recorded as its new home. Both reads putting
-    the company's MAIN group there is "collapses into the main": kept, it would file
-    the company twice in one place. The reads naming different sub-groups (or one as
-    main, one as extra) is "split". One read placing it there is "one read"; neither,
-    "not confirmed". Only "confirmed" starts ticked (defaults())."""
+    the company's MAIN group there - the same main, so the company's agreed one - is
+    "collapses into the main": kept, it would file the company twice in one place. The
+    reads naming different sub-groups (two different mains there included: no main is
+    agreed to collapse into) or one as main, one as extra, is "split". One read placing
+    it there is "one read"; neither, "not confirmed". Only "confirmed" lands by default,
+    and through its new home's extra box (defaults())."""
     out = []
     for e in c.get("also") or []:
         old = f"{e.get('sector')} / {e.get('category')}"
@@ -840,7 +877,7 @@ def confirm_also(c: dict, a: dict | None, b: dict | None, targets: dict) -> list
         common = [x["g"] for x in ext["A"] if x["g"] in {y["g"] for y in ext["B"]}]
         n = sum(1 for r in ("A", "B") if hits[r])
         status = ("confirmed" if common else
-                  "collapses into the main" if as_main["A"] and as_main["B"] else
+                  "collapses into the main" if as_main["A"] and as_main["B"] and a["main"] == b["main"] else
                   "split" if n == 2 else "one read" if n == 1 else "not confirmed")
         out.append({"old": old, "status": status, "code": common[0] if common else None,
                     "a": hits["A"], "b": hits["B"]})
@@ -852,23 +889,35 @@ def defaults(row: dict) -> dict | None:
     starting point (results.json carries it on every company), from one function.
 
     None for a company neither read answered for: nothing about it was read, so the
-    migration leaves it exactly as it is. Otherwise {main, extra, schools, also}:
+    migration leaves it exactly as it is. Otherwise {main, extra, schools, also, takes_over}:
       main     the code both reads agree on, or None (held until he picks)
       extra    {code: bool}: both reads found it with a checked quote, and the main
                is agreed. NOTHING OF A HELD COMPANY STARTS TICKED: its extras land
                only with the main he picks ("nothing lands until you pick").
       schools  both reads quoted it, neither also put the company in a school group,
                and the main is agreed
-      also     {old pair: bool}: "confirmed", and the main is agreed"""
+      also     {old pair: bool}: an extra on file with a box of its own - every one
+               not confirmed - starting unticked (his also_keep lands it)
+      takes_over  {old pair: code}: an extra on file "confirmed" by both reads. NOT
+               A CHOICE OF ITS OWN (review 2026-12-15): its new home is an agreed
+               extra, and extra[code] - that box, his extra_on/extra_off for it -
+               decides both; a second box for the same sub-group would let his
+               answers untick one and keep the other. It cannot lack that extra
+               (both reads gave the code as a checked extra, which is what agree()
+               lists), but if it ever did it would keep a box of its own in `also`,
+               ticked where the main is agreed, never vanish."""
     v = row["v"]
     if v["status"] == "not read":
         return None
     on = bool(v["main"])
     extra = {x["g"]: on for x in v["extras"]}
     extra.update({x["g"]: False for x in v["one_read"]})
+    agreed = {x["g"] for x in v["extras"]}
+    takes = {e["old"]: e["code"] for e in row["also"] if e["status"] == "confirmed" and e["code"] in agreed}
     return {"main": v["main"], "extra": extra,
             "schools": on and v["schools"] == "agree" and not v.get("schools_conflict"),
-            "also": {e["old"]: on and e["status"] == "confirmed" for e in row["also"]}}
+            "also": {e["old"]: on and e["status"] == "confirmed" for e in row["also"] if e["old"] not in takes},
+            "takes_over": takes}
 
 
 # ------------------------------------------------------------------ asking
@@ -948,9 +997,16 @@ def ask_batch(p: dict, b: dict, out: pathlib.Path, guard: Guard) -> str:
     A SHORT ANSWER IS NOT AN ANSWER for the companies it leaves out: an answer is
     counted against the batch's own keys, and the second ask carries only the
     companies the first did not answer for (the same read, its own batch: still blind).
-    A batch an earlier run left short starts from what that run cached."""
+    A batch an earlier run left short starts from what that run cached.
+
+    EACH COMPANY KEEPS THE TEXT IT WAS ASKED WITH: the row's `sent` is this run's text
+    only for the companies this run asked; one an earlier run answered keeps the text
+    that run gave it (a write-up refreshed between the runs must not void the quotes it
+    gave), on the stopped path too (review 2026-12-15)."""
     prior = cached(out, b) or {}
     got_by = {k: it for k, it in (answered(prior.get("answer"), b["keys"]) or {}).items()}
+    prior_sent = prior.get("sent") if isinstance(prior.get("sent"), dict) else {}
+    asked: set = set()
     usd_all = float(prior.get("usd") or 0)
     stopped = False
     for attempt in (1, 2):
@@ -972,6 +1028,7 @@ def ask_batch(p: dict, b: dict, out: pathlib.Path, guard: Guard) -> str:
         except llm.Refused as exc:
             guard.stopped, stopped = f"llm.py refused the call: {exc}", True
             break
+        asked |= {b["keys"][r["k"]] for r in rest}
         calls1, usd1 = llm.spent()
         usd = max(0.0, usd1 - usd0)
         usd_all += usd
@@ -996,7 +1053,8 @@ def ask_batch(p: dict, b: dict, out: pathlib.Path, guard: Guard) -> str:
     f.write_text(json.dumps({"read": b["read"], "batch": b["n"], "members": b["members"], "prompt": b["prompt"],
                              "at": _now(), "usd": round(usd_all, 6), "model": MODEL, "keys": b["keys"],
                              "missing": missing,
-                             "sent": {cid: p["sent"][cid] for cid in b["ids"]},
+                             "sent": {cid: p["sent"][cid] if cid in asked or cid not in prior_sent
+                                      else prior_sent[cid] for cid in b["ids"]},
                              "answer": {"companies": list(got_by.values())}}, ensure_ascii=False))
     return "stopped" if stopped else "short" if missing else "ok"
 
@@ -1019,11 +1077,12 @@ def assemble(cache: list[dict], companies: list[dict], doc: dict, planned: dict 
 
     ONLY READS ASKED UNDER TODAY'S PROMPT COUNT: a cached batch asked under another
     version of the groups (its codes meant other sub-groups) is set aside and counted,
-    never re-mapped. `planned` is the plan's {"order": ids, "added": ids}: every company
-    in it is a row, read or not - a company the run never reached (a failed or short
-    batch, a stop, a --limit) is "not read", with the reason, and so is one added to
-    companies.json after the plan was frozen. `status` is the last run's
-    {failed_batches, stopped}, for those reasons."""
+    never re-mapped. `planned` is the plan's {"order": ids, "later": ids, "added": ids}:
+    every company in it is a row, read or not - a company the run never reached (a
+    failed or short batch, a stop, a --limit) is "not read", with the reason, and so is
+    one added to companies.json since the last run froze the plan ("added": the next
+    --run reads it in a batch of its own; "later": the waves already frozen). `status`
+    is the last run's {failed_batches, stopped}, for those reasons."""
     groups = groups_of(doc)
     cap, suite_cap, suites = cap_of()
     prompt = prompt_hash(system_prompt(doc))
@@ -1060,14 +1119,19 @@ def assemble(cache: list[dict], companies: list[dict], doc: dict, planned: dict 
                "suite": cid in suites, "a": a, "b": b, "v": agree(a, b),
                "also": confirm_also(c, a, b, targets) if (a or b) else []}
         if row["v"]["status"] == "not read":
-            row["unread"] = ("added to companies.json after this pass's plan was frozen: not in it"
-                             if cid in added else why_not.get(cid) or
+            row["unread"] = ("added to companies.json since this pass's last run: the next --run into this "
+                             "folder reads it in a batch of its own" if cid in added else why_not.get(cid) or
                              (f"the run stopped before its batch: {status['stopped']}" if status.get("stopped")
                               else "not asked yet"))
         row["defaults"] = defaults(row)
         rows.append(row)
     s = summary(rows, groups)
     s["set_aside_batches"] = set_aside
+    if planned.get("later") or added:
+        s["added_after_freeze"] = len({i for i in planned.get("later") or [] if i in by_id} | added)
+    gone = [i for i in planned.get("order") or [] if i not in by_id]
+    if gone:
+        s["gone_after_freeze"] = len(gone)
     return {"rows": rows, "summary": s, "prompt": prompt}
 
 
@@ -1151,8 +1215,11 @@ def _extra_rows(groups: dict, row: dict, both_only: bool = False) -> str:
     v, cid, out = row["v"], row["id"], []
     d = row["defaults"] or {"extra": {}, "schools": False}
     for x in v["extras"]:
+        # A confirmed extra on file rides on this box: noted here, no box of its own.
+        over = "".join(f' <span class="tag ok">takes over {_e(o)}</span>'
+                       for o, g in (d.get("takes_over") or {}).items() if g == x["g"])
         out.append(f'<div class="xr">{_box("extra", cid + "|" + x["g"], d["extra"][x["g"]], "also " + _e(_gname(groups, x["g"])), x["g"])}'
-                   f'{_quote(x["a"], "A")}{_quote(x["b"], "B")}</div>')
+                   f'{over}{_quote(x["a"], "A")}{_quote(x["b"], "B")}</div>')
     for x in [] if both_only else v["one_read"]:
         out.append(f'<div class="xr one">{_box("extra", cid + "|" + x["g"], d["extra"][x["g"]], "also " + _e(_gname(groups, x["g"])), x["g"])}'
                    f' <span class="tag">read {x["read"]} only</span>{_quote(x["x"])}</div>')
@@ -1220,12 +1287,19 @@ ALSO_CLASS = {"confirmed": "ok", "collapses into the main": "warn", "split": "wa
 
 
 def _also_row(groups: dict, row: dict, e: dict) -> str:
-    on = (row["defaults"] or {}).get("also", {}).get(e["old"], False)
+    d = row["defaults"] or {}
+    on = d.get("also", {}).get(e["old"], False)
     found = "".join(f'<div class="q"><b class="rd">{r.upper()}</b> as {_e(h["as"])}: {_e(_gname(groups, h["g"]))}'
                     + (f' <q>{_e(h["q"])}</q><span class="u">{_e(h["u"])}</span>' if h["q"] else "") + "</div>"
                     for r in ("a", "b") for h in e[r])
     home = f' <span class="small">now {_e(_gname(groups, e["code"]))}</span>' if e.get("code") else ""
     held = ' <span class="tag">held with the company</span>' if not row["v"]["main"] else ""
+    if e["old"] in (d.get("takes_over") or {}):
+        # No box: the extra group it became decides it (defaults()), one box a choice.
+        return (f'<div class="row"><b>{_e(row["name"])}</b> also under {_e(e["old"])}'
+                f' <span class="tag {ALSO_CLASS[e["status"]]}">{_e(e["status"])}</span>{home}{held}'
+                f'<p class="small mute why">No box here: it lands with the box for that extra group on '
+                f'<a href="#co-{_e(row["id"])}">the company\'s row</a>, marked "takes over".</p>{found}</div>')
     return (f'<div class="row">{_box("also", row["id"] + "|" + e["old"], on, "<b>" + _e(row["name"]) + "</b> also under " + _e(e["old"]), e.get("code") or "")}'
             f' <span class="tag {ALSO_CLASS[e["status"]]}">{_e(e["status"])}</span>{home}{held}{found}</div>')
 
@@ -1392,7 +1466,8 @@ def sheet(results: dict, doc: dict, run_id: str) -> str:
     rank = {st: i for i, st in enumerate(ALSO_STATUSES)}
     also = sorted(((r, e) for r in rows for e in r["also"]),
                   key=lambda re_: (rank[re_[1]["status"]], re_[0]["name"].lower()))
-    also_drop = sum(1 for r, e in also if not r["defaults"]["also"].get(e["old"]))
+    also_drop = sum(1 for r, e in also if e["old"] not in r["defaults"]["takes_over"]
+                    and not r["defaults"]["also"].get(e["old"]))
     planned = len(rows) or 1
     scheme = scheme_hash(doc)
 
@@ -1469,7 +1544,7 @@ def sheet(results: dict, doc: dict, run_id: str) -> str:
 <p class="mute">Each company under the sub-group both readers chose, with the extra groups both found. Untick a company to hold its move; untick an extra to drop it.</p>
 {"".join(sec_html) or '<p class="mute">None.</p>'}
 <h2 id="also">The extras on file today: {len(also):,}</h2>
-<p class="mute">Re-read in the same pass. Confirmed means both readers, on their own, named the same new sub-group that takes over that old one as a checked extra; those stay ticked where the main group is agreed. Collapses into the main means both put the company's main group there (kept, it would file the company twice); split means they named different places. The {also_drop:,} unticked are listed first: the migration drops them unless you tick them.</p>
+<p class="mute">Re-read in the same pass. Confirmed means both readers, on their own, named the same new sub-group that takes over that old one as a checked extra. A confirmed one has no box here: it is that extra group, and the extra group's box on the company's row (marked "takes over") decides both, ticked where the main group is agreed. Collapses into the main means both put the company's agreed main group there (kept, it would file the company twice); split means they named different places, two different main groups included. The {also_drop:,} unticked are listed first: the migration drops them unless you tick them.</p>
 {"".join(_also_row(groups, r, e) for r, e in also) or '<p class="mute">None.</p>'}
 <h2 id="schools">Sells to: schools: {len(sch):,} agreed</h2>
 <p class="mute">Horizontal products that list schools or colleges as customers get this label instead of a school group. The agreed ones are ticked here; those one reader found are under One read only, and a company also put in a school group is under Your picks.</p>
@@ -1477,7 +1552,7 @@ def sheet(results: dict, doc: dict, run_id: str) -> str:
          + "".join(_quote(q, rd) for rd, q in r["v"]["schools_quotes"].items()) + "</div>" for r in sch)
  or '<p class="mute">None.</p>'}
 <h2 id="unread">Not read: {len(unread):,}</h2>
-<p class="mute">No reader answered for these (a batch that failed or came back short, a run that stopped, or a company added after the plan was made). Nothing about them changes; a later run reads them.</p>
+<p class="mute">No reader answered for these (a batch that failed or came back short, a run that stopped, or a company added since the last run). Nothing about them changes until a later --run into the same folder reads them; one added since the plan was frozen is read in a batch of its own, so no finished batch is asked again.</p>
 {f'<details><summary>{len(unread):,} companies</summary><div><ul class="ex">{unread_html}</ul></div></details>' if unread else '<p class="mute">None.</p>'}
 <h2 id="answers">Your answers</h2>
 <p>Press Copy and paste the text into the chat. It lists only what you changed from the ticks above; an empty list means every default stands.</p>
@@ -1538,7 +1613,9 @@ def run_pass(companies: list[dict], scope: dict, doc: dict, *, out=None, pages=N
         planned = None
         if fz:
             ids = {c["id"] for c in companies}
-            planned = {"order": fz["order"], "added": sorted(ids - set(fz["order"]))}
+            later = [i for w in waves_of(fz) for i in w]
+            planned = {"order": fz["order"] + later, "later": later,
+                       "added": sorted(ids - set(fz["order"]) - set(later))}
         results = assemble(cache, companies, doc, planned, st)
         _write(out, results, doc, st.get("failed_batches") or [], st.get("stopped") or "")
         say(f"rebuilt {pathlib.Path(out) / 'review.html'} from {len(cache)} cached batch(es)"
@@ -1546,7 +1623,9 @@ def run_pass(companies: list[dict], scope: dict, doc: dict, *, out=None, pages=N
                f"set aside" if results["summary"].get("set_aside_batches") else ""))
         return 0
     p = plan(companies, scope, doc, pages, budget, fz.get("seed", seed) if fz else seed, limit,
-             batch=fz.get("batch") if fz else None, order=fz.get("order") if fz else None)
+             batch=fz.get("batch") if fz else None, order=fz.get("order") if fz else None,
+             waves=waves_of(fz) if fz else None)
+    later = [i for w in p["waves"] for i in w]
     todo = [b for b in p["batches"] if not done(out, b)]
     c, t = costs(p), costs({**p, "batches": todo})
     over = [b for b in p["batches"] if len(p["system"]) + len(b["user"]) > llm.MAX_INPUT_CHARS]
@@ -1555,7 +1634,10 @@ def run_pass(companies: list[dict], scope: dict, doc: dict, *, out=None, pages=N
                                                   "  (no site pages: --pages DIR adds them)"))
     if fz:
         say(f"  plan        frozen in {pathlib.Path(out) / PLAN_FILE} ({fz.get('made_at')}); "
-            f"{len(p['added']):,} added since (not in it), {len(p['gone']):,} gone since")
+            f"{len(later):,} added since, read after it in batches of their own"
+            + (f" ({len(p['added']):,} new since the last run: {'this run freezes' if mode == 'run' else 'a --run freezes'}"
+               f" them as one more)" if p["added"] else "")
+            + f"; {len(p['gone']):,} gone since (not sent, nothing re-priced)")
     say(f"  calls       {c['calls']:,} ({len(READS)} blind reads, {p['batch']} companies a call); "
         f"{len(todo):,} not cached")
     say(f"  model       {MODEL}, thinking off; {budget:,} characters a company ({budget * SUITE_SCALE:,} a suite)")
@@ -1571,9 +1653,9 @@ def run_pass(companies: list[dict], scope: dict, doc: dict, *, out=None, pages=N
         say(f"  a --run needs --out and --max-usd (at most ${MAX_USD:.0f}, counting every run into "
             f"that --out); nothing was written")
         return 0
-    if not fz:
-        freeze(out, p)                  # the first run fixes who is read with whom, for every later run
-        fz = frozen(out)
+    if not fz or p["added"]:
+        freeze(out, p, fz)              # who is read with whom, for every later run: the first run's order,
+        fz = frozen(out)                # and the companies added since as one more wave
     guard = Guard(max_usd, ledger_total(out))
     if guard.prior:
         say(f"  earlier runs into this --out spent ${guard.prior:.2f}; it counts against --max-usd")
@@ -1596,7 +1678,7 @@ def run_pass(companies: list[dict], scope: dict, doc: dict, *, out=None, pages=N
                           "why": f"the answer left out {len(miss)} of {len(b['ids'])} companies, twice"})
     status = {"at": _now(), "failed_batches": fails, "stopped": guard.stopped}
     (pathlib.Path(out) / STATUS_FILE).write_text(json.dumps(status, indent=1))
-    results = assemble(load_cache(out), companies, doc, {"order": p["order"], "added": p["added"]}, status)
+    results = assemble(load_cache(out), companies, doc, {"order": p["order"] + later, "later": later}, status)
     _write(out, results, doc, fails, guard.stopped)
     this_run = guard.spent() - guard.prior
     say(f"  asked       {made:,} batch(es), ${this_run:.2f} this run, ${guard.spent():.2f} into this --out"
@@ -1619,6 +1701,14 @@ def run_pass(companies: list[dict], scope: dict, doc: dict, *, out=None, pages=N
     return 0 if not (guard.stopped or failed or short) else 1
 
 
+RESULTS_NOTES = {
+    "defaults": "what lands if the owner changes nothing; null: not read, leave the company exactly as it is",
+    "takes_over": "an extra on file both reads confirmed has no box of its own: it lands, or not, with "
+                  "defaults.extra[code] and his extra_on / extra_off for 'id|code'; also_keep and also_drop "
+                  "never name it",
+}
+
+
 def _write(out, results: dict, doc: dict, fails: list, stopped: str) -> None:
     out = pathlib.Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -1627,6 +1717,7 @@ def _write(out, results: dict, doc: dict, fails: list, stopped: str) -> None:
     (out / "results.json").write_text(json.dumps(
         {"made_at": _now(), "model": MODEL, "run": run_id, "scheme": scheme_hash(doc),
          "prompt": results.get("prompt"), "failed_batches": fails, "stopped": stopped,
+         "notes": RESULTS_NOTES,
          "summary": results["summary"], "companies": results["rows"]}, ensure_ascii=False, indent=1))
     (out / "review.html").write_text(sheet(results, doc, run_id))
 

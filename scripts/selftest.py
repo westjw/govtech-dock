@@ -16000,6 +16000,15 @@ def check_group_placer_agrees_only_where_both_reads_do() -> int:
     two = pg.confirm_also(fx_also, reads[("A", "fx-also")], reads[("B", "fx-also")], t)
     if [(e["status"], e["code"]) for e in two] != [("confirmed", w.T1), ("split", None)]:
         errors += fail(f"an extra on file was confirmed by two different new homes, or without its code: {two}")
+    # "COLLAPSES INTO THE MAIN" ONLY INTO ONE MAIN (review 2026-12-15): two reads whose
+    # different mains both draw from the old pair agree on no main to collapse into.
+    p_two = sorted(t[w.P])[:2]
+    pair = {"also": [{"sector": w.P.split(" / ")[0], "category": w.P.split(" / ")[1]}]}
+    mains = [pg.confirm_also(pair, {"main": ma, "extras": []}, {"main": mb, "extras": []}, t)[0]["status"]
+             for ma, mb in ((p_two[0], p_two[1]), (p_two[0], p_two[0]))]
+    if mains != ["split", "collapses into the main"]:
+        errors += fail(f"an extra on file both reads made two DIFFERENT mains was called {mains[0]!r}, "
+                       f"or one both made the same main {mains[1]!r}")
     # BOTH READS NAME EXTRA Y, ONLY ONE QUOTE IS REAL: Y is one read's, not agreed.
     if v["fx-half"]["extras"] or [(x["g"], x["read"]) for x in v["fx-half"]["one_read"]] != [(w.Y, "A")] \
             or not v["fx-half"]["needs_pick"]:
@@ -16014,19 +16023,34 @@ def check_group_placer_agrees_only_where_both_reads_do() -> int:
         c = next(x for x in w.cos if x["id"] == i)
         return {"v": v[i], "also": pg.confirm_also(c, a, b, t)}
     d = {i: pg.defaults(row(i)) for i in v}
+    # A CONFIRMED EXTRA ON FILE IS NO CHOICE OF ITS OWN (review 2026-12-15): it is the
+    # extra both reads found, and that extra's box decides both (takes_over), so his
+    # answers can never untick one and keep the other; `also` holds only the rest.
     want_d = {
         "fx-agree": {"main": w.X, "extra": {w.Y: True}, "schools": False,
-                     "also": {w.old: False, "Nowhere / Gone": False}},
+                     "also": {w.old: False, "Nowhere / Gone": False}, "takes_over": {}},
         # NOTHING OF A HELD COMPANY STARTS TICKED, not even an extra both found.
-        "fx-split2": {"main": None, "extra": {w.W: False}, "schools": False, "also": {w.wpair: False}},
-        "fx-k12": {"main": w.K, "extra": {}, "schools": False, "also": {}},
-        "fx-half": {"main": w.X, "extra": {w.Y: False}, "schools": False, "also": {}},
+        "fx-split2": {"main": None, "extra": {w.W: False}, "schools": False, "also": {},
+                      "takes_over": {w.wpair: w.W}},
+        "fx-k12": {"main": w.K, "extra": {}, "schools": False, "also": {}, "takes_over": {}},
+        "fx-half": {"main": w.X, "extra": {w.Y: False}, "schools": False, "also": {}, "takes_over": {}},
         "fx-also": {"main": w.Z, "extra": {w.T1: True, w.S1: False, w.S2: False}, "schools": False,
-                    "also": {w.P: True, w.Q: False}},
+                    "also": {w.Q: False}, "takes_over": {w.P: w.T1}},
     }
     for i, want in want_d.items():
         if d[i] != want:
             errors += fail(f"{i}: what lands by default is {d[i]}, not {want}")
+    # A confirmed one with no agreed extra to ride on cannot come from two reads (both
+    # gave its code as a checked extra, which agree() lists); handed one anyway, it
+    # keeps a box of its own, ticked as that extra would be - never silently dropped.
+    orphan = {"v": dict(v["fx-also"], extras=[]), "also": row("fx-also")["also"]}
+    got = pg.defaults(orphan)
+    page = pg._also_row(w.groups, dict(orphan, id="fx-also", name="Alsoware", defaults=got),
+                        orphan["also"][0])
+    if got["takes_over"] or got["also"] != {w.P: True, w.Q: False} \
+            or not re.search(r'<input[^>]*data-a="also"[^>]*data-g="%s"[^>]*checked' % w.T1, page):
+        errors += fail(f"a confirmed extra on file with no extra box to ride on vanished or lost its tick: "
+                       f"{got}")
     if pg.defaults({"v": pg.agree(None, None), "also": []}) is not None:
         errors += fail("a company no read answered for has defaults: the migration would move it unread")
     return errors
@@ -16124,8 +16148,12 @@ def check_group_placer_spends_only_what_it_may() -> int:
                 errors += fail(f"a stopped run left the companies it never read off its results or sheet: "
                                f"{[(r['id'], r['v']['status']) for r in res['companies']]}")
             pg.run_pass(w.cos, scope, w.doc, out=out, mode="sheet", say=lambda s_: None)
-            if "STOPPED" in said and not json.loads((out / "results.json").read_text())["stopped"]:
+            res = json.loads((out / "results.json").read_text())
+            if "STOPPED" in said and not res["stopped"]:
                 errors += fail("--sheet-only forgot that the run it rebuilt from had stopped")
+            if [r["unread"] for r in res["companies"] if r["id"] in unread and "stopped" not in r["unread"]]:
+                errors += fail(f"--sheet-only lost why the companies it never read were not read: "
+                               f"{[r.get('unread') for r in res['companies'] if r['id'] in unread]}")
             rc, said = run(out, mode="run", max_usd=cap)
             if len(calls) != 4:
                 errors += fail(f"a second run into the same --out forgot what the first spent "
@@ -16197,6 +16225,36 @@ def check_group_placer_spends_only_what_it_may() -> int:
                         or res["summary"].get("not_read", 0) or res["failed_batches"]:
                     errors += fail(f"the next run did not ask only for the companies left out, or misread "
                                    f"'c1' as no company ({[c['names'] for c in calls]}, rc {rc})")
+        # A RE-ASK KEEPS THE TEXT EACH COMPANY WAS ANSWERED ON (review 2026-12-15): a
+        # batch left short is asked again for the rest, and only those take this run's
+        # text; a company an earlier run answered keeps the text it was given, so a
+        # write-up refreshed between the runs cannot void its checked quotes - on the
+        # stopped path, which rewrites the row with no new answer, too.
+        with tempfile.TemporaryDirectory() as td6:
+            out6 = pathlib.Path(td6)
+            with _groups_fake_model(w, skip={"fx-plain"}) as calls:
+                pg.BATCH = 5
+                run(out6, mode="run", max_usd=5)
+            now = copy.deepcopy(w.cos)
+            for c in now:
+                if c["id"] in ("fx-agree", "fx-plain"):
+                    c["profile"]["provenance"][0]["quote"] = f"Since then, a refreshed write-up of {c['id']}"
+            with _groups_fake_model(w) as calls:
+                pg.BATCH = 5
+                stop = pg.run_pass(now, scope, w.doc, out=out6, mode="run", say=lambda s_: None,
+                                   max_usd=pg.ledger_total(out6) + 1e-6)
+                kept = [json.loads(f_.read_text())["sent"] for f_ in sorted((out6 / "cache").glob("*.json"))]
+                pg.run_pass(now, scope, w.doc, out=out6, mode="run", max_usd=5, say=lambda s_: None)
+                res = json.loads((out6 / "results.json").read_text())
+                sent = [json.loads(f_.read_text())["sent"] for f_ in sorted((out6 / "cache").glob("*.json"))]
+            agree_ = next(r for r in res["companies"] if r["id"] == "fx-agree")
+            if stop == 0 or len(calls) != 2 or [x["g"] for x in agree_["v"]["extras"]] != [w.Y] \
+                    or agree_["v"]["failed"] or any("refreshed" in json.dumps(x) for x in kept) \
+                    or any("refreshed" in json.dumps(x["fx-agree"]) for x in sent) \
+                    or not all("refreshed" in json.dumps(x["fx-plain"]) for x in sent):
+                errors += fail(f"a re-ask of a short batch checked an answered company's quotes against text it "
+                               f"was never given ({len(calls)} calls; fx-agree {agree_['v']['status']}, extras "
+                               f"{[x['g'] for x in agree_['v']['extras']]}, failed {agree_['v']['failed']})")
         # THE FIRST RUN FREEZES THE PLAN: a company added, a description edited or a
         # new batch size since cannot re-shuffle and re-price finished batches; and an
         # answer given under another version of the groups is set aside, never re-mapped
@@ -16206,16 +16264,44 @@ def check_group_placer_spends_only_what_it_may() -> int:
             pg.BATCH = 2
             run(out5, mode="run", max_usd=5)
             n0 = len(calls)
-            later = [dict(c, buyer=c["buyer"] + ", and more since") for c in w.cos] + \
-                [dict(w.cos[3], id="fx-new", name="Newcomer")]
+            # A COMPANY ADDED AFTER THE FREEZE IS READ, IN BATCHES OF ITS OWN after the
+            # frozen order (review 2026-12-15): under the same ledger and --max-usd, its
+            # read B among the companies added with it; a later addition is one more
+            # wave, so no finished batch - the first wave's included - is asked again.
+            # (Named as fx-plain, the fake model answers for them as for it.)
+            new = [dict(w.cos[3], id=f"fx-new{i}", name=w.cos[3]["name"], website=f"https://fx-new{i}.example.org/")
+                   for i in (1, 2, 3)]
+            later = [dict(c, buyer=c["buyer"] + ", and more since") for c in w.cos] + new[:2]
             pg.BATCH = 3
+            said = []
+            rc = pg.run_pass(later, scope, w.doc, out=out5, mode="run", say=said.append,
+                             max_usd=pg.ledger_total(out5) + 1e-6)
+            if n0 != 6 or len(calls) != n0 or rc == 0 or "STOPPED" not in "\n".join(said):
+                errors += fail(f"the companies added after the freeze were not read under the --out's own "
+                               f"ledger and --max-usd ({n0} then {len(calls)} calls, rc {rc})")
             said = []
             rc = pg.run_pass(later, scope, w.doc, out=out5, mode="run", max_usd=5, say=said.append)
             res = json.loads((out5 / "results.json").read_text())
-            new = next((r for r in res["companies"] if r["id"] == "fx-new"), {})
-            if n0 != 6 or len(calls) != n0 or rc != 0 or "added" not in str(new.get("unread")):
-                errors += fail(f"a company added or edited after the plan was frozen re-priced finished "
-                               f"batches ({n0} then {len(calls)} calls) or was not shown as not in the plan: {new}")
+            asked = [sorted(re.findall(r'"website":"https://([\w-]+)\.example\.org/"', c["user"])) for c in calls[n0:]]
+            if rc != 0 or len(calls) != n0 + 2 or res["summary"].get("not_read", 0) \
+                    or asked != [["fx-new1", "fx-new2"]] * 2 or res["summary"].get("added_after_freeze") != 2:
+                errors += fail(f"a company added after the plan was frozen was not read in a batch of its own "
+                               f"({n0} then {len(calls)} calls, rc {rc}, {res['summary']})")
+            pg.run_pass(later + new[2:], scope, w.doc, out=out5, mode="sheet", say=lambda s_: None)
+            res = json.loads((out5 / "results.json").read_text())
+            third = next((r for r in res["companies"] if r["id"] == "fx-new3"), {})
+            if "next --run" not in str(third.get("unread")):
+                errors += fail(f"a company added since the last run is not shown as one the next run reads: "
+                               f"{third.get('unread')}")
+            rc = pg.run_pass(later + new[2:], scope, w.doc, out=out5, mode="run", max_usd=5, say=lambda s_: None)
+            rc2 = pg.run_pass(later + new[2:], scope, w.doc, out=out5, mode="run", max_usd=5, say=lambda s_: None)
+            res = json.loads((out5 / "results.json").read_text())
+            waves = json.loads((out5 / pg.PLAN_FILE).read_text()).get("waves")
+            if rc or rc2 or len(calls) != n0 + 4 or res["summary"].get("not_read", 0) \
+                    or [sorted(w_["order"]) for w_ in waves or []] != [["fx-new1", "fx-new2"], ["fx-new3"]]:
+                errors += fail(f"a second addition re-asked the first one's batches or was not read on its own "
+                               f"({len(calls) - n0} calls since the freeze; want 4; waves {waves})")
+            n1 = len(calls)
             doc2 = copy.deepcopy(w.doc)
             sec = next(s for s in doc2["sectors"] if any(g["code"] == w.X for g in s["subgroups"]))
             a_, b_ = sec["subgroups"][0], sec["subgroups"][1]
@@ -16223,10 +16309,29 @@ def check_group_placer_spends_only_what_it_may() -> int:
             said = []
             pg.run_pass(w.cos, scope, doc2, out=out5, mode="sheet", say=said.append)
             res = json.loads((out5 / "results.json").read_text())
-            if res["summary"].get("set_aside_batches") != n0 or res["summary"].get("read", 0) \
+            if res["summary"].get("set_aside_batches") != n1 or res["summary"].get("read", 0) \
                     or "set aside" not in " ".join(said):
                 errors += fail(f"answers given under another version of the groups were re-mapped, not set "
                                f"aside: {res['summary']}")
+            # ...AND A RUN UNDER THE NEW GROUPS ASKS AGAIN, then reads every company: a
+            # cached answer is found by the prompt it was asked under, never by its
+            # companies alone (review 2026-12-15).
+            rc = pg.run_pass(w.cos, scope, doc2, out=out5, mode="run", max_usd=5, say=lambda s_: None)
+            res = json.loads((out5 / "results.json").read_text())
+            if rc != 0 or len(calls) != n1 + 6 or res["summary"].get("read") != len(w.cos) \
+                    or res["summary"].get("not_read", 0):
+                errors += fail(f"a run after the groups changed did not ask again and read every company "
+                               f"({len(calls) - n1} calls; want 6; {res['summary']})")
+            # A COMPANY DELETED AFTER THE FREEZE costs nothing: it keeps its place in its
+            # batch, unsent, so no finished batch is priced again (review 2026-12-15).
+            n2 = len(calls)
+            rc = pg.run_pass([c for c in w.cos if c["id"] != "fx-schools"], scope, doc2, out=out5, mode="run",
+                             max_usd=5, say=lambda s_: None)
+            res = json.loads((out5 / "results.json").read_text())
+            if rc != 0 or len(calls) != n2 or "fx-schools" in [r["id"] for r in res["companies"]] \
+                    or res["summary"].get("gone_after_freeze") != 4:
+                errors += fail(f"a company deleted after the freeze re-priced its batch ({len(calls) - n2} new "
+                               f"calls; want 0) or is still on the results: {res['summary']}")
     after = {f.name: f.stat().st_mtime_ns for f in DATA.iterdir() if f.is_file()}
     if after != stamp:
         errors += fail("the placement pass wrote into data/: "
@@ -16395,14 +16500,17 @@ def _groups_sheet_defaults_pinned(page: str, res: dict) -> int:
       extra:id|G      both reads found G, BOTH quotes checked, and the main is agreed
       schools:id      both reads quoted the label, neither put it in a school group,
                       and the main is agreed
-      also:id|OLD     both reads named the same new home for it as a checked extra,
-                      and the main is agreed
+      also:id|OLD     never ticked: an extra on file both reads confirmed (named the
+                      same new home for it as a checked extra) has NO box of its own -
+                      it is noted "takes over OLD" on that extra's box, which decides
+                      both (review 2026-12-15: two boxes for one sub-group let his
+                      answers untick one and keep the other)
     Everything else starts unticked: one read's extras and labels, extras on file not
     confirmed, a held company's everything. A split main starts on Hold. A quote that
     failed has no ticked box. Every box is on the page once, its tick is its data-d,
     and results.json's `defaults` (the migration's starting point) says the same."""
     import html.parser
-    errors = 0
+    errors = noted = 0
 
     class Boxes(html.parser.HTMLParser):
         def __init__(self):
@@ -16444,9 +16552,22 @@ def _groups_sheet_defaults_pinned(page: str, res: dict) -> int:
             want[("extra", f"{cid}|{x['g']}")] = "0"
         if v["schools"]:
             want[("schools", cid)] = "1" if main and v["schools"] == "agree" and not v["schools_conflict"] else "0"
+        rides = {}
         for e in r["also"]:
+            if e["status"] == "confirmed" and e["code"] in {x["g"] for x in v["extras"]}:
+                rides[e["old"]] = e["code"]
+                box = re.search(r'<input[^>]*data-a="extra" data-k="%s"[^>]*>(.*?)</div>'
+                                % re.escape(html.escape(f"{cid}|{e['code']}")), page, re.S)
+                if not box or f">takes over {html.escape(e['old'])}<" not in box.group(1):
+                    errors += fail(f"{cid}: the confirmed extra on file {e['old']} is not noted on its "
+                                   f"extra's box {e['code']}")
+                continue
             want[("also", f"{cid}|{e['old']}")] = "1" if main and e["status"] == "confirmed" and e["code"] else "0"
         d = r["defaults"]
+        if d["takes_over"] != rides:
+            errors += fail(f"{cid}: results.json's takes_over {d['takes_over']} is not the confirmed extras on "
+                           f"file the sheet rides on their extra boxes {rides}")
+        noted += len(rides)
         mirror = {("hold", cid): "1"} if d["main"] else {}
         mirror.update({("extra", f"{cid}|{g}"): "1" if on else "0" for g, on in d["extra"].items()})
         if v["schools"]:
@@ -16458,6 +16579,11 @@ def _groups_sheet_defaults_pinned(page: str, res: dict) -> int:
             k = ("extra", f"{cid}|{f_['g']}") if f_["what"] == "extra" else ("schools", cid)
             if want.get(k) == "1":
                 errors += fail(f"{cid}: a placement whose quote failed starts ticked: {f_}")
+    if page.count(">takes over ") != noted or not noted:
+        errors += fail(f"the review sheet notes {page.count('>takes over ')} extras on file as taken over, "
+                       f"not the {noted} confirmed")
+    if json.dumps(res.get("notes", {})).find("takes_over") < 0:
+        errors += fail("results.json does not say how a confirmed extra on file (takes_over) lands")
     got = {(b["data-a"], b["data-k"]): b.get("data-d") for b in p.boxes}
     for k in sorted(set(want) | set(got)):
         if want.get(k) != got.get(k):
@@ -16471,7 +16597,7 @@ def _groups_sheet_defaults_pinned(page: str, res: dict) -> int:
         if need not in statuses:
             errors += fail(f"the review sheet's fixture has no {need!r} case, so its default goes unchecked")
     for kind in ("hold", "extra", "schools", "also"):
-        if {d for (a, _), d in want.items() if a == kind} != ({"1"} if kind == "hold" else {"0", "1"}):
+        if {d for (a, _), d in want.items() if a == kind} != {"hold": {"1"}, "also": {"0"}}.get(kind, {"0", "1"}):
             errors += fail(f"the review sheet's fixture does not show a {kind} box both ticked and unticked")
     return errors
 
