@@ -453,8 +453,9 @@ _FORMER = (r"(?:(?:k-12|school|public school|law enforcement|police|fire) )?(?:t
 # ("police chiefs and transit agency staff", "county executives and transit
 # agency leaders", seventh review)
 _FORMER_MORE = (r"(?:(?:,| and| or|, and|, or) (?:[\w-]+ ){0,2}(?:" + _FORMER
-                + r"|staff|managers?|officials?|employees|planners?|clerks?|personnel|professionals?"
-                r"|workers?|leaders?|executives?|directors?|chiefs?|members?|trustees?|commissioners?))")
+                + r"|staff|managers?|officials?|employees|planners?|clerks?|personnel"
+                r"|professionals?|workers?|leaders?|executives?|directors?|chiefs?|members?"
+                r"|trustees?|commissioners?))")
 # who conducts or grants it ("a background check conducted by the state
 # police"), and what a check is for ("a TSA background check for airport
 # access")
@@ -668,7 +669,8 @@ BOILERPLATE_OWN = (
      r" (?:at|on|for|to)\b" + _NOT_ORGS + _NPS +
      # what a perk covers ("Our childcare stipend covers summer camps run by
      # city parks departments", seventh review)
-     r"|\b" + _PERK_WORDS + r"\s+(?:(?:can|may|also|will)\s+)?(?:covers?|pays? for)\b" + _NOT_ORGS + _NPS +
+     r"|\b" + _PERK_WORDS + r"\s+(?:(?:can|may|also|will)\s+)?(?:covers?|pays? for)\b" + _NOT_ORGS
+     + _NPS +
      r"(?:\s+(?:run|operated|offered|hosted|organi[sz]ed|provided) by\b" + _NPS + r")?"
      # backup care, and through whom ("backup child care through our
      # partnership with family services providers", seventh review)
@@ -676,8 +678,8 @@ BOILERPLATE_OWN = (
      r"(?:\s+(?:a|an|our)\s+(?:[\w-]+\s+)?partnerships?\s+with\b)?" + _NPS + r")?"
      # a perk for the families of anyone ("Tutoring stipends for families of
      # school district employees", seventh review)
-     r"|\b" + _PERK_WORDS + _PERK_UNTIL + r"\s+for\s+(?:the\s+)?(?:families|dependents|children|kids)"
-     r"\s+of\b" + _NPS +
+     r"|\b" + _PERK_WORDS + _PERK_UNTIL + r"\s+for\s+(?:the\s+)?(?:families|dependents|children"
+     r"|kids)\s+of\b" + _NPS +
      # an employee assistance program, unless "for" says whom it serves
      # ("Employee assistance programs for first responders" is a product)
      r"|\bemployee assistance(?! programs? for\b)(?! for\b)(?: programs?)?\b"
@@ -908,17 +910,18 @@ BOILERPLATE_OWN_VOICE = (
      r"|summer) )*(?:[\w-]+ ){0,2}?(?:internships?|interns?|apprenticeships?|externships?"
      r"|co-?ops?|hiring|recruiting|recruitment|mentorships?|mentoring|scholarships?|camps?|clubs?"
      r"|classes|workshops?|bootcamps?|hackathons?|drives?)\b"
-     r"(?!(?:\s+programs?)?\s+(?:on|through|with|using|via|in)\s+(?:our|its|the)\s+(?:[\w-]+\s+){0,2}?"
-     r"(?:" + _PRODUCT_NOUNS + r")\b)(?: programs?)?"),
+     r"(?!(?:\s+programs?)?\s+(?:on|through|with|using|via|in)\s+(?:our|its|the)\s+"
+     r"(?:[\w-]+\s+){0,2}?(?:" + _PRODUCT_NOUNS + r")\b)(?: programs?)?"),
     ("a volunteering programme",
      # giving, and to whom ("our foundation donates to affordable housing
      # nonprofits", "we donate to public schools")
-     r"\bdonat(?:e|es|ed|ing|ions) (?:(?!(?:" + _PRODUCT_NOUNS + r")\b)[\w$%.,-]+ ){0,4}?(?:to|toward"
-     r"|towards)\b" + _NPS +
+     r"\bdonat(?:e|es|ed|ing|ions) (?:(?!(?:" + _PRODUCT_NOUNS + r")\b)[\w$%.,-]+ ){0,4}?"
+     r"(?:to|toward|towards)\b" + _NPS +
      # the scholarships it funds ("We sponsor a scholarship for students at
      # community colleges", seventh review)
-     r"|\b(?:sponsor|fund|endow|award|offer)(?:s|ed|ing)?\s+(?:(?:an?|our|the|annual|two|three)\s+)*"
-     r"(?:[\w-]+\s+){0,2}?scholarships?\b(?:\s+(?:for|at|to|with|through)\b" + _NPS + r")?" +
+     r"|\b(?:sponsor|fund|endow|award|offer)(?:s|ed|ing)?\s+"
+     r"(?:(?:an?|our|the|annual|two|three)\s+)*(?:[\w-]+\s+){0,2}?scholarships?\b"
+     r"(?:\s+(?:for|at|to|with|through)\b" + _NPS + r")?" +
      # volunteering in a role ("Our engineers volunteer as mentors in K-12
      # STEM programs"), building with a community ("spent the summer
      # building playgrounds with city parks departments"), the classes and
@@ -929,12 +932,15 @@ BOILERPLATE_OWN_VOICE = (
      r"|\b(?:build|builds|built|building) (?:playgrounds?|homes|houses|gardens|trails)\b"
      r"(?: (?:with|for|at|in)\b" + _NPS + r")?"
      r"|\b(?:run|runs|ran|running|host|hosts|hosted|hosting|teach|teaches|taught|teaching|lead"
-     r"|leads|led|leading|sponsor|sponsors|sponsored|sponsoring)\s+(?:(?:an?|free|weekly|monthly|annual|summer)\s+)*(?:[\w-]+\s+){0,2}?"
-     r"(?:camps?|clubs?|class(?:es)?|workshops?|bootcamps?|hackathons?)\s+(?:for|at|in|with)\b" + _NPS +
+     r"|leads|led|leading|sponsor|sponsors|sponsored|sponsoring)\s+"
+     r"(?:(?:an?|free|weekly|monthly|annual|summer)\s+)*(?:[\w-]+\s+){0,2}?"
+     r"(?:camps?|clubs?|class(?:es)?|workshops?|bootcamps?|hackathons?)\s+(?:for|at|in|with)\b"
+     + _NPS +
      # the meals its people pack ("our employees packed 20,000 meals for SNAP
      # recipients", seventh review)
-     r"|\b(?:pack|packs|packed|packing|cook|cooked|prepare|prepared|assemble|assembled)\s+(?:[\d,]+\s+)?"
-     r"(?:meals|lunches|food boxes|care packages|hygiene kits)\b(?:\s+(?:for|to|at|with)\b" + _NPS + r")?" +
+     r"|\b(?:pack|packs|packed|packing|cook|cooked|prepare|prepared|assemble|assembled)\s+"
+     r"(?:[\d,]+\s+)?(?:meals|lunches|food boxes|care packages|hygiene kits)\b"
+     r"(?:\s+(?:for|to|at|with)\b" + _NPS + r")?" +
      r"|\b(?:build|builds|built|building|made|make|makes|making|creat(?:e|es|ed|ing)|develop"
      r"(?:s|ed|ing)?)\b(?:\s+[\w'-]+){1,12}?\s+as\s+(?:a|an|our)\s+(?:giving[- ]back|pro[- ]bono"
      r"|volunteer|charity|community[- ]service)\s+(?:project|effort|initiative)\b"
@@ -1020,7 +1026,8 @@ _IMPERATIVE = (r"collect|manage|automate|discover|run(?!\s+for\b)|track|process|
                r"|verify|screen|streamline|simplify|digitize|modernize|administer|distribute"
                r"|disburse|launch|reconcile|monitor")
 # what a product does, after its name
-_DOES = (r"(?:collect|manage|automate|run|track|process|accept|issue|verif(?:y|ie)|screen|streamline"
+_DOES = (r"(?:collect|manage|automate|run|track|process|accept|issue|verif(?:y|ie)|screen"
+         r"|streamline"
          r"|digitize|modernize|administer|distribute|disburse|launch|reconcile|monitor|help|let"
          r"|bring|offer|provide|deliver|power|handle|support|host|take|capture|enable|make|keep"
          r"|give|send|calculate|connect|match|schedule|route|book|sell|build|organi[sz]e"
@@ -1040,7 +1047,8 @@ _STAFF = (r"account (?:managers?|executives?|teams?)|solutions? (?:engineers?|co
           r" (?:consultants?|teams?)|onboarding (?:specialists?|teams?)")
 _STAFF_DOES = (r"(?:configur|implement|deploy|onboard|integrat|migrat)\w*|launch(?:es)?"
                r"|sets?\s+up|rolls?\s+out|helps?\s+(?:agencies|customers|clients|cities|counties"
-               r"|districts|departments|governments|utilities|courts|schools|colleges|universities)")
+               r"|districts|departments|governments|utilities|courts|schools|colleges"
+               r"|universities)")
 # A product's head: its name and what it does ("Our software tracks"), or
 # what it is ("Our recruiting platform is built for campus recruiting", "Our
 # donation platform is how parents donate", seventh review)
@@ -1105,9 +1113,11 @@ _OWN_VOICE = re.compile(
     # staff", "run by Acme volunteers", "are run by Acme every quarter", "to
     # provide internships"
     r"|we\s+(?:also\s+)?(?:hold|host|run|organi[sz]e)|(?:the|our)\s+(?:company|office|offices|hq"
-    r"|headquarters)\s+(?:also\s+)?(?:holds|hosts|runs|organi[sz]es|sponsors)|(?:employee|business)\s+resource\s+groups?|(?-i:ERGs?)"
+    r"|headquarters)\s+(?:also\s+)?(?:holds|hosts|runs|organi[sz]es|sponsors)"
+    r"|(?:employee|business)\s+resource\s+groups?|(?-i:ERGs?)"
     r"|our\s+own|(?:all|full-time)\s+(?:staff|employees)"
-    r"|(?:run|hosted|held|organi[sz]ed|led)\s+by\s+(?:(?-i:[A-Z])[\w&.-]*\s+)?(?:volunteers|employees"
+    r"|(?:run|hosted|held|organi[sz]ed|led)\s+by\s+(?:(?-i:[A-Z])[\w&.-]*\s+)?"
+    r"(?:volunteers|employees"
     r"|staff|team members|teammates)"
     r"|(?:is|are|was|were)\s+(?:run|hosted|held|organi[sz]ed|sponsored|led)\s+by\s+(?:us|our"
     r"|(?-i:[A-Z])[\w&.-]*\b(?!'s))"
@@ -1115,7 +1125,8 @@ _OWN_VOICE = re.compile(
     r"|externships)"
     # ... and its causes ("we put our software to work for good causes", "Our
     # CSR program")
-    r"|good\s+causes|(?-i:CSR)|corporate\s+(?:social\s+)?responsibility|(?:community|social)\s+impact)\b"
+    r"|good\s+causes|(?-i:CSR)|corporate\s+(?:social\s+)?responsibility"
+    r"|(?:community|social)\s+impact)\b"
     # ("Acme holds food drives for SNAP families", "The Company hosts")
     r"|^\W*(?-i:[A-Z])[\w&.'-]*(?:\s+(?-i:[A-Z])[\w&.'-]*){0,2}\s+(?:also\s+)?(?:holds|hosts"
     r"|organi[sz]es|sponsors)\b", re.I)
@@ -1415,8 +1426,8 @@ _FOR = re.compile(r"\bfor\b", re.I)
 # In a product line, whom donations go to is its customer ("Process
 # donations to public schools and education foundations through one portal",
 # seventh review); elsewhere it is a cause the company gives to.
-_DONATIONS_TO = re.compile(r"\bdonat(?:e|es|ed|ing|ions?)\s+(?:[\w$%.,'-]+\s+){0,4}?(?:to|toward|towards)\b",
-                           re.I)
+_DONATIONS_TO = re.compile(r"\bdonat(?:e|es|ed|ing|ions?)\s+(?:[\w$%.,'-]+\s+){0,4}?"
+                           r"(?:to|toward|towards)\b", re.I)
 # what may stand between a perk and its "for" ("paid parental leave,
 # including for", "a dependent care account you can use for")
 _PERK_FILL = (r"(?:,?\s+(?:is|are|be|also|can|may|could|used|use|usable|you|employees|including"
@@ -1652,7 +1663,8 @@ _PERKS_OBJECT = re.compile(r"\s*(?:for|to|toward|towards|on|at)\b", re.I)
 _FORMER_ON = re.compile(r"\s*(?:,\s*)?(?:(?:and|or|nor|plus)\s+)?(?:[\w'-]+\s+){0,3}?(?:" + _FORMER
                         + r"|staff|crews?|chiefs?|workers?|personnel|officials?|managers?|employees"
                         r"|leaders?|executives?|directors?|professionals?|veterans?|responders?"
-                        r"|paramedics?|emts?|deputies|troopers?|clerks?|planners?|colleagues)\b", re.I)
+                        r"|paramedics?|emts?|deputies|troopers?|clerks?|planners?|colleagues)\b",
+                        re.I)
 
 
 def _governs(t: str, ends: list[int], start: int, a: int, f: dict) -> bool:
