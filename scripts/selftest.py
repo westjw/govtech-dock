@@ -112270,6 +112270,14 @@ def check_page_reader_keeps_a_tables_cells_apart() -> int:
     row's title a unit. A cell with no job word and a shut word anywhere in
     it now shuts the row (page_reader._shut_cell); "Open" and "Open until
     filled" do not.
+
+    A FIFTH BLIND REVIEW (2026-12-16): "anywhere in it" shut the rows of OPEN
+    roles - "Open until position is filled", "Closes when filled", "Deadline:
+    when filled", "Visa sponsorship not available", "Not open to relocation",
+    "Inactive clearance accepted" - and dropped their titles, or refused a
+    whole table. A cell that does not open with a shut word is now shut only
+    when the whole of it is the status (page_reader._SHUT_WHOLE: "Position
+    has been filled", "Not accepting applications", "Inactive").
     """
     import page_reader as pr
     import render_fetch
@@ -112385,6 +112393,64 @@ def check_page_reader_keeps_a_tables_cells_apart() -> int:
             errors += fail(f"a table row 'Field Technician | Austin, TX | {status}' was read as "
                            f"{got}, want {want}: a status cell with a shut word anywhere in it "
                            f"shuts its row, and '(open) until filled' says the role is open")
+    # ...BUT ONLY A CELL THAT IS, WHOLE, THE STATUS (a fifth blind review,
+    # 2026-12-16): a shut word beside other words about an OPEN role shut its
+    # row, its title was dropped, and a table whose every row carried one was
+    # refused whole - each of these was published before the third review
+    two = [("Field Technician", "Austin, TX"), ("Grants Analyst", "Denver, CO")]
+    for status, want in (("Open until position is filled", "listings"),
+                         ("Open until the position has been filled", "listings"),
+                         ("Open until positions are filled", "listings"),
+                         ("Open till filled", "listings"), ("Until position filled", "listings"),
+                         ("Closes when filled", "listings"), ("Deadline: when filled", "listings"),
+                         ("Accepting applications until position is filled", "listings"),
+                         ("Visa sponsorship not available", "listings"),
+                         ("Sponsorship unavailable", "listings"),
+                         ("Relocation not available", "listings"),
+                         ("Remote not available", "listings"), ("Not open to relocation", "listings"),
+                         ("Will be hired on contract", "listings"),
+                         ("Inactive clearance accepted", "listings"),
+                         ("Status: Open until position is filled", "listings"),
+                         # ...and a status that is the whole cell still shuts it
+                         ("Position has been filled", "rejected"),
+                         ("This position has been filled", "rejected"),
+                         ("Status: Inactive", "rejected"), ("Job closed", "rejected"),
+                         ("Position no longer available", "rejected"),
+                         ("Applications are closed", "rejected"), ("Not available", "rejected"),
+                         ("Position closed on 12/01/2026", "rejected"),
+                         ("Not currently accepting applications", "rejected")):
+        text = pr._cells("Careers\nTitle\tLocation\tStatus\nField Technician\tAustin, TX\t" + status +
+                         "\nGrants Analyst\tDenver, CO\t" + status + "\nWe build software.")
+        got = listed(text, two)
+        if got[0] != want or (want == "listings" and [t for t, _ in got[1]] != [t for t, _ in two]):
+            errors += fail(f"a table whose every row ends in the status {status!r} was read as "
+                           f"{got}, want {want}: a cell is shut only when the whole of it is the "
+                           f"status")
+    three = [("Field Technician", "Austin, TX"), ("Grants Analyst", "Denver, CO"),
+             ("Permit Clerk", "Remote")]
+    for sep in (" | ", " - ", " \u2022 "):
+        for status in ("Open until position is filled", "Open till filled", "Closes when filled",
+                       "Visa sponsorship not available"):
+            text = ("Careers\nOpen positions\n"
+                    + "\n".join(t + sep + p_ + sep + (status if t == "Field Technician" else "Open")
+                                for t, p_ in three) + "\nWe build software for cities.")
+            for drawn in (True, False):
+                got = listed(text, three, drawn)
+                if got[0] != "listings" or [t for t, _ in got[1]] != [t for t, _ in three]:
+                    errors += fail(f"three open roles set out with {sep!r}, the first ending in "
+                                   f"{status!r} ({'drawn' if drawn else 'plain'}), were read as "
+                                   f"{got}: an open role's status is no shut cell")
+    for line, title in (("Field Technician | Full-time | Status: Open until position is filled",
+                         "Field Technician"),
+                        ("Field Technician | Austin, TX | Deadline: when filled", "Field Technician"),
+                        ("Systems Engineer | Herndon, VA | Inactive clearance accepted",
+                         "Systems Engineer"),
+                        ("Field Technician | Austin, TX | Relocation not available",
+                         "Field Technician")):
+        got = listed("Careers\nOpen positions\n" + line + "\nWe build software for cities.",
+                     [(title, "")])
+        if got[0] != "listings" or [t for t, _ in got[1]] != [title]:
+            errors += fail(f"the one open role {line!r} was read as {got}: its status is no shut cell")
     got = listed("Open roles\nClosed Captioning Editor | Remote\nWe build software.",
                  [("Closed Captioning Editor", "Remote")])
     if got != ("listings", [("Closed Captioning Editor", "Remote")]):

@@ -900,7 +900,37 @@ _SHUT_CELL = re.compile(
 _SHUT_STATUS = re.compile(
     r"\bnot\s+(?:accepting|available|open|hiring)\b|\bcancel+ed\b|\bwithdrawn\b|\barchived\b"
     r"|\binactive\b|\bhired\b|\brescinded\b|\bsuspended\b|\bunavailable\b", re.I)
-_UNTIL_FILLED = re.compile(r"\buntil\s+(?:the\s+(?:position|role|job)\s+is\s+)?filled\b", re.I)
+# ...NARROWED: A CELL IS SHUT ONLY WHEN THE WHOLE OF IT IS THE STATUS (a fifth
+# blind review, 2026-12-16). A shut word ANYWHERE in a cell with no job word
+# shut the row of an OPEN role, so its title was dropped as not on the page,
+# and a page whose every row carried one was refused whole: "Open until
+# position is filled", "Open until the position has been filled", "Open till
+# filled", "Until position filled", "Closes when filled", "Deadline: when
+# filled", "Visa sponsorship not available", "Sponsorship unavailable",
+# "Relocation not available", "Remote not available", "Not open to
+# relocation", "Will be hired on contract", "Inactive clearance accepted". A
+# cell that does not OPEN with a shut word (_SHUT_CELL) is shut only when it
+# is, whole, a status (_SHUT_WHOLE): at most "Status:", a role's own noun
+# ("Position", "Applications", "This job") and a verb of being, then the shut
+# word, then at most a date or a time word - "Applications closed", "Position
+# has been filled", "Not accepting applications", "Cancelled", "Inactive",
+# "Hired". Another word before or after it ("sponsorship", "to relocation",
+# "clearance accepted", "on contract") is a fact about an open role.
+_SHUT_DATE = (r"(?:\d{1,4}[/.-]\d{1,2}(?:[/.-]\d{2,4})?|\d{4}|(?:\d{1,2}\s+)?(?:jan|feb|mar|apr|may|"
+              r"jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?(?:\s+\d{1,2}(?:st|nd|rd|th)?)?"
+              r"(?:,?\s+\d{4})?)")
+_SHUT_WHOLE = re.compile(
+    r"^(?:status\s*[:\u2013\u2014-]?\s*)?(?:(?:this|the)\s+)?"
+    r"(?:(?:position|role|job|posting|opening|vacancy|requisition|recruitment|search|"
+    r"application)s?\s+)?(?:(?:is|are|has\s+been|have\s+been|was|were|now|currently)\s+)*"
+    r"(?:closed|filled|cancel+ed|withdrawn|archived|inactive|hired|rescinded|suspended|expired|"
+    r"paused|on\s+hold|unavailable|not\s+(?:available|open|active)"
+    r"|no\s+longer\s+(?:available|open|active|accepted|accepting(?:\s+(?:applications|"
+    r"applicants|candidates|resumes))?)"
+    r"|not\s+(?:currently\s+)?accepting(?:\s+(?:any\s+)?(?:new\s+)?(?:applications|applicants|"
+    r"candidates|resumes))?)"
+    r"(?:\s+(?:(?:on|as\s+of|since)\s+)?" + _SHUT_DATE
+    + r"|\s+(?:at\s+this\s+time|for\s+now|at\s+the\s+moment))?$", re.I)
 # A LABEL'S REST THAT NAMES NO ROLE (2026-12-16, after a third blind review).
 # "Now hiring: Future Opportunities - Remote", "We're hiring: Various
 # positions", "Hiring for: Open application", "Now hiring: General Interest",
@@ -940,15 +970,14 @@ def _job_furniture(seg: str) -> bool:
 
 def _shut_cell(seg: str) -> bool:
     """A segment with no job word that says its role is shut: it opens with
-    a shut word (_SHUT_CELL), or one is anywhere in it (_SHUT, _SHUT_STATUS)
-    once an "(open) until filled" is set aside."""
+    a shut word (_SHUT_CELL), or the whole of it is a status (_SHUT_WHOLE:
+    "Applications closed", "Not accepting applications", "Inactive") - never
+    a shut word with other words about an open role beside it ("Open until
+    position is filled", "Relocation not available")."""
     seg = seg.strip(" .:;,()[]")
     if not seg or _title_word(seg):
         return False
-    if _SHUT_CELL.match(seg):
-        return True
-    rest = _UNTIL_FILLED.sub(" ", seg)
-    return bool(_SHUT.search(rest) or _SHUT_STATUS.search(rest))
+    return bool(_SHUT_CELL.match(seg) or _SHUT_WHOLE.match(seg))
 
 
 def _shut_row(segs: list) -> bool:
