@@ -1150,17 +1150,129 @@ def role_lines(page: dict) -> list[str]:
     them, and not the page's furniture. A closing full stop does not make a
     line a sentence ("Account Executive."), and a row that carries its place
     and kind beside the title ("Title | Austin, TX | Sales | Full time") is
-    still short."""
+    still short. A line that is only a department's menu words is not one
+    (_menu_words_only)."""
     out = []
-    for ln in page["text"].splitlines():
-        ln = ln.strip()
+    lines = [ln.strip() for ln in page["text"].splitlines()]
+    for i, ln in enumerate(lines):
         body = ln.rstrip(".!?:;, ")
         if not (6 <= len(body) <= 160) or len(body.split()) > 16:
             continue
         if furniture(body) or not _title_word(body):
             continue
+        if _menu_words_only(page, lines, i, ln, body):
+            continue
         out.append(ln)
     return out
+
+
+# A DEPARTMENT'S MENU WORDS ARE NOT A JOB'S TITLE (2026-12-16). The structural
+# reader's title words (render_fetch.TITLEISH) include "support", "sales" and
+# "success", and they fire on a careers page's menu ("Support", "Customer
+# Success", "Contact Sales") and on links to a support portal: that alone
+# refused pages that say in their own whole sentence that nothing is open
+# (a page diagnosis, 2026-12-15). A line is passed over only when EVERY part
+# of it that has a title word is one of these, and nothing else:
+#   (C) judge()'s own drop rule for a heading: every word a department's or a
+#       menu's (heading_only), its job words only sales / support / success,
+#       no word for a person or a rank ("Rep", "Lead", "Senior", "Associate",
+#       "II"), no count ("Sales (3)"), and nothing of a job's beside it - no
+#       "Full-time", "Posted", "Apply", work arrangement or place on its line
+#       or the line above or the two below. judge() would never publish it;
+#   (D) or the words of a link that goes to a page that is not a job's (not a
+#       job's address, not a job board's, not named after the words, not a
+#       file or a Google Doc), with the same department-only job words, no
+#       person word and no count ("Technical Support" -> /support-portal).
+# "Inside Sales", "Technical Support" and "Support - Austin, TX" as lines,
+# "Sales (3)", "Sales Associate - send resume to ...", and every sentence
+# about hiring are still title lines. The diagnosis's first, wider version of
+# this rule cleared all of those and was refuted.
+_DEPARTMENT = frozenset({"sales", "support", "success"})
+_PERSON = re.compile(
+    r"\b(?:rep|reps|representative|vp|svp|evp|avp|rvp|head|chief|senior|sr|junior|jr|lead|"
+    r"entry[- ]level|trainee|worker|coach|associate|intern|ii|iii|iv)\b|\(m/[wf]/d\)", re.I)
+_COUNTED = re.compile(r"\(\s*\d+\s*\)|\b\d+\s+(?:open|jobs?|roles?|positions?|openings?)\b", re.I)
+_GOOGLE_DOCS = re.compile(r"(?:^|\.)(?:docs|drive|forms)\.google\.com$", re.I)
+
+
+def _job_words(s: str) -> set:
+    rx = render_fetch.TITLEISH if render_fetch is not None else ats._TITLEISH
+    return {m.group(0).casefold() for r in (ROLE_LINE, rx) for m in r.finditer(s)}
+
+
+def _department_only(s: str) -> bool:
+    """Its job words are only sales, support or success, with no word for a
+    person or a rank, and no count."""
+    words = _job_words(s)
+    return bool(words) and words <= _DEPARTMENT and not _PERSON.search(s) \
+        and not _COUNTED.search(s)
+
+
+def _beside_a_job(lines: list, i: int, ln: str, seg: str) -> bool:
+    """A job's furniture is beside `seg` (line i): a kind, a posted date or
+    "Apply" (JOB_META), a work arrangement or a place, in the rest of its line
+    or on the line above or the two below."""
+    if render_fetch is None:
+        return True                     # cannot tell a place: it stays a title line
+    others = [x.strip(" .:;,") for x in _SEP.split(ln) if x.strip(" .:;,") not in ("", seg)] \
+        if _SEP.search(ln) else []
+    near = [lines[j] for j in range(max(0, i - 1), min(len(lines), i + 3)) if j != i]
+    if JOB_META.search(seg):
+        return True
+    return any(JOB_META.search(x) or _ARRANGEMENT.match(x.strip())
+               or render_fetch._looks_like_location(x) for x in others + near)
+
+
+def _named_after(title: str, address: str) -> bool:
+    """The address's last path segment carries the title's words in a row."""
+    try:
+        segs = [s for s in urllib.parse.urlsplit(address or "").path.split("/") if s]
+    except ValueError:
+        return False
+    words = lambda s: [w for w in re.split(r"[^0-9a-z]+", _norm(s)) if w]
+    tw = words(title)
+    if not segs or not tw:
+        return False
+    sw = words(urllib.parse.unquote(segs[-1]))
+    return any(sw[k:k + len(tw)] == tw for k in range(len(sw) - len(tw) + 1))
+
+
+def _link_not_a_job(page: dict, seg: str) -> bool:
+    """`seg` is the words of a link of the page, and EVERY link with those
+    words goes to a page that is not a job's."""
+    k, found = _norm(seg), False
+    for t, u in page["links"]:
+        if _norm(t) != k:
+            continue
+        try:
+            p = urllib.parse.urlsplit(u)
+        except ValueError:
+            return False
+        if _job_href(u) or _on_host(u, _board_hosts()) or _named_after(seg, u) \
+                or _GOOGLE_DOCS.search(p.hostname or "") or DOC_LINK.search(p.path):
+            return False
+        found = True
+    return found
+
+
+def _menu_words_only(page: dict, lines: list, i: int, ln: str, body: str) -> bool:
+    """Every part of line i that has a title word is a department's menu
+    words, by (C) or (D) above; and at least one part was."""
+    segs = [x.strip(" .:;,") for x in _SEP.split(body)] if _SEP.search(body) else [body]
+    told = False
+    for s in segs:
+        if not s or furniture(s) or not _title_word(s):
+            continue
+        if not _department_only(s) or JOB_META.search(s):
+            return False
+        if heading_only(s) and not _beside_a_job(lines, i, ln, s):
+            told = True                 # (C)
+            continue
+        if _link_not_a_job(page, s):
+            told = True                 # (D)
+            continue
+        return False
+    return told
 
 
 def _job_href(u: str) -> bool:

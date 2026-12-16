@@ -111482,6 +111482,88 @@ def check_page_reader_passes_over_a_frame_that_cannot_be_a_board() -> int:
     return errors
 
 
+def check_page_reader_a_department_menu_is_not_a_title_line() -> int:
+    """A department's menu words are not a line that reads as a job's title
+    (2026-12-16).
+
+    role_lines refuses "no roles listed" for any short line with a title
+    word, and the structural reader's title words include "support",
+    "sales" and "success": they fire on a careers page's menu ("Support",
+    "Customer Success", "Contact Sales") and on a link to a support portal.
+    That alone refused three careers pages that say in their own whole
+    sentence that nothing is open, and three more once their chat frames
+    were passed over (a page diagnosis, 2026-12-15). A line is passed over
+    only when every part of it that has a title word is (C) judge()'s own
+    heading rule - every word a department's or a menu's, job words only
+    sales / support / success, no word for a person or a rank, no count, and
+    nothing of a job's beside it (a kind, "Posted", "Apply", an arrangement,
+    a place: on its line, the line above or the two below) - or (D) the
+    words of a link to a page that is not a job's (not a job's address, not
+    a board's, not named after the words, not a file or a Google Doc), with
+    the same department-only words. The diagnosis's first, wider version
+    cleared hiring sentences, "Inside Sales", "Technical Support", "Support -
+    Austin, TX", "Sales (3)" and "Sales Associate - send resume to ...": it
+    was refuted, and every one of those is a case below.
+    """
+    import page_reader as pr
+    errors = 0
+    HOME = _PR_HOME
+    gap = "\nThis sentence keeps the row above clear of the row below it.\n"
+
+    def flagged(text, links=()):
+        return bool(pr.role_lines(pr.prepare(_pr_view(gap + text + gap, links, drawn=True))))
+
+    for text in ("Support", "Customer Success", "Contact Sales", "Sales & Marketing", "Sales Team",
+                 "Careers | Customer Success"):
+        if flagged(text):
+            errors += fail(f"the menu line {text!r} reads as a job's title: every word of it is a "
+                           f"department's or a menu's, with nothing of a job's beside it (C)")
+    for text, href in (("Technical Support", HOME.replace("/careers", "/support-portal")),
+                       ("Acme Support Portal", "https://support.acmegov.example.invalid/")):
+        if flagged(text, [(text, href)]):
+            errors += fail(f"the line {text!r}, the words of a link to {href}, reads as a job's "
+                           f"title: a link to a page that is not a job's, with only a "
+                           f"department's job words (D)")
+    for text in ("Inside Sales", "Technical Support", "Support - Austin, TX", "Support\nAustin, TX",
+                 "Austin, TX\nSupport", "Support\nFull-time", "Support\nRemote", "Support | Apply",
+                 "Sales (3)", "Support (2)", "Customer Success (1)", "Sales Lead",
+                 "Customer Support Representative", "Sales Associate - send resume to "
+                 "jobs@acmegov.example.invalid", "Sales Ops", "Partner Success",
+                 "We are looking for a Senior Engineer to join our team.",
+                 "We are currently seeking a Field Technician for our Dallas office.",
+                 "We are hiring support staff for our growing team."):
+        if not flagged(text):
+            errors += fail(f"{text!r} no longer reads as a job's title line: only a department's "
+                           f"menu words with nothing of a job's beside them are passed over")
+    for text, href in (("Technical Support", HOME.replace("/careers", "/technical-support")),
+                       ("Technical Support", HOME.replace("/careers", "/jobs/77")),
+                       ("Technical Support", "https://boards.greenhouse.io/acmegov/jobs/1"),
+                       ("Technical Support", "https://docs.google.com/document/d/abc"),
+                       ("Technical Support", HOME.replace("/careers", "/files/support.pdf")),
+                       ("Sales (3)", HOME.replace("/careers", "/teams/sales")),
+                       ("Sales Rep", HOME.replace("/careers", "/about/sales")),
+                       ("Inside Sales Rep", HOME.replace("/careers", "/products/x"))):
+        if not flagged(text, [(text, href)]):
+            errors += fail(f"{text!r}, the words of a link to {href}, no longer reads as a job's "
+                           f"title line: a link named after it, a job's, a board's, a file or a "
+                           f"Doc may be the role's own, and a person's word or a count is a role's")
+    two = [("Technical Support", HOME.replace("/careers", "/support-portal")),
+           ("Technical Support", HOME.replace("/careers", "/jobs/77"))]
+    if not flagged("Technical Support", two):
+        errors += fail("'Technical Support', the words of a support-portal link AND of a job's "
+                       "link, was passed over: every link with those words must be no job's")
+    # the whole verdict: a page saying no role is open, with a menu, is read
+    said = dict(_PR_NONE_ANSWER)
+    for text, want in ((_PR_NONE + "\nSupport\nCustomer Success\nContact Sales", "quoted"),
+                       (_PR_NONE + "\nSupport\nInside Sales", "the page has lines that read as job titles"),
+                       (_PR_NONE + "\nCustomer Success\nRemote", "the page has lines that read as job titles")):
+        got = pr.judge(said, pr.prepare(_pr_view(text, drawn=True)))
+        if got.get("why") != want:
+            errors += fail(f"a page saying no role is open, ending {text.split(chr(10), 3)[-1]!r}: "
+                           f"read as {got}, want {want}")
+    return errors
+
+
 def main() -> int:
     errors = 0
     # THE SUITE MUST NOT WRITE TO WHAT IT CHECKS. Two checks stub write_atomic
@@ -112121,6 +112203,7 @@ def main() -> int:
     errors += check_page_reader_sends_a_link_without_its_tracking_tokens()
     errors += check_page_reader_a_link_to_the_page_itself_is_not_elsewhere()
     errors += check_page_reader_passes_over_a_frame_that_cannot_be_a_board()
+    errors += check_page_reader_a_department_menu_is_not_a_title_line()
     errors += check_a_long_location_is_published_short()
     errors += check_hirebridge_and_applicantpro_read_what_their_boards_publish()
     errors += check_teamtailor_is_read_and_found_as_its_sites_are()
