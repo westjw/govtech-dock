@@ -32544,21 +32544,6 @@
    "source": "ats"
   },
   {
-   "id": "docusign-inc::Account Executive, Enterprise (Healthcare & Life Sciences)::380b57d3",
-   "opening_id": "docusign-inc::Account Executive, Enterprise (Healthcare & Life Sciences)",
-   "company": "Docusign Inc.",
-   "company_id": "docusign-inc",
-   "title": "Account Executive, Enterprise (Healthcare & Life Sciences)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "United States; California, United States",
-   "url": "https://uscareers-docusign.icims.com/jobs/30641/login",
-   "first_seen": "2026-12-16",
-   "source": "ats"
-  },
-  {
    "id": "docusign-inc::Account Executive, SMB::0a2609d7",
    "opening_id": "docusign-inc::Account Executive, SMB",
    "company": "Docusign Inc.",
@@ -45158,21 +45143,6 @@
    "source": "ats"
   },
   {
-   "id": "fiserv::Outside Sales Representative (BC) -Austin, TX::07f8ff18",
-   "opening_id": "fiserv::Outside Sales Representative (BC) -Austin, TX",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "Outside Sales Representative (BC) -Austin, TX",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Austin, Texas, United States of America",
-   "url": "https://careers.fiserv.com/us/en/job/R-10407670/Outside-Sales-Representative-BC-Austin-TX",
-   "first_seen": "2026-12-16",
-   "source": "ats"
-  },
-  {
    "id": "fiserv::Outside Sales Representative (Orlando Metro)::224859eb",
    "opening_id": "fiserv::Outside Sales Representative (Orlando Metro)",
    "company": "Fiserv",
@@ -48800,21 +48770,6 @@
    "location": "3 Locations",
    "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/North-Carolina-USA/Senior-Delivery-Consultant-VoC_JR112548-1",
    "first_seen": "2026-11-30",
-   "source": "ats"
-  },
-  {
-   "id": "genesys::Senior Director, Enterprise Sales \u2013 Healthcare & Life Sciences (Enterprise East)::25a8d55e",
-   "opening_id": "genesys::Senior Director, Enterprise Sales \u2013 Healthcare & Life Sciences (Enterprise East)",
-   "company": "GENESYS",
-   "company_id": "genesys",
-   "title": "Senior Director, Enterprise Sales \u2013 Healthcare & Life Sciences (Enterprise East)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "11 Locations",
-   "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/North-Carolina-USA/Senior-Director--Enterprise-Sales---Healthcare---Life-Sciences--Enterprise-East-_JR113415-1",
-   "first_seen": "2026-12-16",
    "source": "ats"
   },
   {
@@ -75508,21 +75463,6 @@
    "source": "ats"
   },
   {
-   "id": "lightcast::Associate Account Executive - 1099::a3b31a8b",
-   "opening_id": "lightcast::Associate Account Executive - 1099",
-   "company": "Lightcast",
-   "company_id": "lightcast",
-   "title": "Associate Account Executive - 1099",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "junior",
-   "is_us": true,
-   "location": "Moscow, ID",
-   "url": "https://jobs.lever.co/economicmodeling/98ae412f-d8be-4653-ab35-9650f81eba57",
-   "first_seen": "2026-12-01",
-   "source": "ats"
-  },
-  {
    "id": "lightcast::Associate Applied ML Scientist - 1087::1bc1a9f5",
    "opening_id": "lightcast::Associate Applied ML Scientist - 1087",
    "company": "Lightcast",
@@ -89065,6 +89005,22 @@
    "is_us": null,
    "location": "",
    "url": "https://mprest.com/mprest_careers/co/petah-tikva-israel/6D.174/information-security-and-cyber-specialist/all",
+   "first_seen": "2026-12-15",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "mprest::International Sales Manager::45b29d18",
+   "opening_id": "mprest::International Sales Manager",
+   "company": "Mprest",
+   "company_id": "mprest",
+   "title": "International Sales Manager",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://mprest.com/mprest_careers/co/petah-tikva-israel/00.968/international-sales-manager/all",
    "first_seen": "2026-12-15",
    "source": "ats",
    "read_by": "page-reader"
@@ -142041,6 +141997,38 @@
    "source": "ats"
   },
   {
+   "id": "threatlocker::Account Executive::61ed8458",
+   "opening_id": "threatlocker::Account Executive",
+   "company": "ThreatLocker",
+   "company_id": "threatlocker",
+   "title": "Account Executive",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.threatlocker.com/company/careers.html",
+   "first_seen": "2026-12-16",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "threatlocker::Account Manager::61ed8458",
+   "opening_id": "threatlocker::Account Manager",
+   "company": "ThreatLocker",
+   "company_id": "threatlocker",
+   "title": "Account Manager",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.threatlocker.com/company/careers.html",
+   "first_seen": "2026-12-16",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
    "id": "threatlocker::Application Technician I::61ed8458",
    "opening_id": "threatlocker::Application Technician I",
    "company": "ThreatLocker",
@@ -144975,22 +144963,6 @@
    "url": "https://jobs.ashbyhq.com/trm-labs/cceaec25-75b1-4e71-981c-c2082783ee2c",
    "first_seen": "2026-10-09",
    "source": "ats"
-  },
-  {
-   "id": "trueroll::Lead Implementation Project Manager::3e3556a6",
-   "opening_id": "trueroll::Lead Implementation Project Manager",
-   "company": "TrueRoll",
-   "company_id": "trueroll",
-   "title": "Lead Implementation Project Manager",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.trueroll.io/_files/ugd/3c8862_63f81e0a1c014de4a64d5f520daad315.pdf",
-   "first_seen": "2026-12-16",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "truv::Community & Content Lead::61fd14fe",
@@ -168712,6 +168684,24 @@
    "url": "https://job-boards.greenhouse.io/zscaler/jobs/5139660007",
    "first_seen": "2026-11-20",
    "source": "ats"
+  }
+ ],
+ "let_in": [
+  {
+   "id": "lightcast::Associate Account Executive - 1099::a3b31a8b",
+   "opening_id": "lightcast::Associate Account Executive - 1099",
+   "company_id": "lightcast",
+   "title": "Associate Account Executive - 1099",
+   "url": "https://jobs.lever.co/economicmodeling/98ae412f-d8be-4653-ab35-9650f81eba57",
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "trueroll::Lead Implementation Project Manager::3e3556a6",
+   "opening_id": "trueroll::Lead Implementation Project Manager",
+   "company_id": "trueroll",
+   "title": "Lead Implementation Project Manager",
+   "url": "https://www.trueroll.io/_files/ugd/3c8862_63f81e0a1c014de4a64d5f520daad315.pdf",
+   "first_seen": "2026-12-16"
   }
  ]
 }

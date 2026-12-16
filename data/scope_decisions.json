@@ -11458,5 +11458,41 @@
    "company": "Workday",
    "description": "Medium Enterprise Customer Base Account Executive - Manufacturing"
   }
+ },
+ "docusign-inc::Account Executive, Enterprise (Healthcare & Life Sciences)": {
+  "in_scope": false,
+  "on": "2026-12-16",
+  "at": "2026-12-16T12:57:21-05:00",
+  "by": "agent:role-review-ci-2026-12-16",
+  "why": "B2B: The role explicitly targets Healthcare & Life Sciences enterprise accounts, a private-sector vertical, with no mention of government or public sector buyers.",
+  "saw": {
+   "title": "Account Executive, Enterprise (Healthcare & Life Sciences)",
+   "company": "Docusign Inc.",
+   "description": "Strategic Enterprise Account Executive (AE) for Healthcare & Life Sciences (HLS)"
+  }
+ },
+ "fiserv::Outside Sales Representative (BC) -Austin, TX": {
+  "in_scope": false,
+  "on": "2026-12-16",
+  "at": "2026-12-16T12:57:21-05:00",
+  "by": "agent:role-review-ci-2026-12-16",
+  "why": "B2B: The ad explicitly describes a Restaurant Depot field sales role selling Clover POS to restaurant owners and business owners, with no government buyers named, matching Fiserv's non-gov Clover/BC merchant markers.",
+  "saw": {
+   "title": "Outside Sales Representative (BC) -Austin, TX",
+   "company": "Fiserv",
+   "description": "Proactively engage with business owners & restauranteurs within Restaurant Depot, initiating face-to-face conversations to identify their needs and offer tailored solutions."
+  }
+ },
+ "genesys::Senior Director, Enterprise Sales \u2013 Healthcare & Life Sciences (Enterprise East)": {
+  "in_scope": false,
+  "on": "2026-12-16",
+  "at": "2026-12-16T12:57:21-05:00",
+  "by": "agent:role-review-ci-2026-12-16",
+  "why": "B2B: The title names Enterprise and Healthcare & Life Sciences, both explicit non-gov markers in Genesys's profile, with no state/local government or education signal to override them.",
+  "saw": {
+   "title": "Senior Director, Enterprise Sales \u2013 Healthcare & Life Sciences (Enterprise East)",
+   "company": "GENESYS",
+   "description": "Senior Director, Enterprise Sales \u2013 Healthcare & Life Sciences (Enterprise East)"
+  }
  }
 }

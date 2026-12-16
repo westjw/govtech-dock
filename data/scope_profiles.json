@@ -28832,5 +28832,250 @@
   ],
   "read_on": "2026-12-15",
   "by": "agent:role-review-ci-2026-12-15"
+ },
+ "mprest": {
+  "does": "Builds mission-critical C4I/C2 software for defense (air and missile defense, counter-drone, ground forces, maritime, border security) and DERMS/asset health management software for power utilities, plus an mCity platform for municipal smart-city monitoring",
+  "buyers_why": "The page foregrounds defense C4I systems sold to militaries (Iron Dome, air/missile defense, border/coastal defense) alongside energy utility customers ('deployed in some of the world's largest energy companies'); our own notes add a municipal mCity product, so customers span defense/military, private utilities, and some local government, not overwhelmingly one category.",
+  "generic_title_rule": "A generic title like Account Executive is not tied to any one buyer segment on this page; it could sell C4I defense systems to militaries, DERMS/asset health software to utilities, or mCity to municipalities depending on the business unit.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Smart & Safe Cities",
+   "Smart Cities & Critical Infrastructure"
+  ],
+  "gov_markers": [
+   "Smart & Safe Cities",
+   "Smart Cities & Critical Infrastructure",
+   "municipalities"
+  ],
+  "non_gov_markers": [
+   "Energy",
+   "Distributed Energy Resource Management",
+   "Asset Health Management",
+   "energy companies"
+  ],
+  "federal_markers": [
+   "Defence",
+   "Defense mC4I Solutions",
+   "Air Defense C4I Systems",
+   "Border and Coastal Defense",
+   "Military Command and Control"
+  ],
+  "sources": [
+   {
+    "url": "https://mprest-landing.pages.dev/",
+    "quote": "Deployed in some of the world's largest energy companies and other forward-looking organizations worldwide."
+   },
+   {
+    "url": "https://mprest-landing.pages.dev/",
+    "quote": "Industries Energy\nDefence\nIndustry 4.0\nSmart & Safe Cities\nAll Industries"
+   }
+  ],
+  "read_on": "2026-12-16",
+  "by": "agent:role-review-ci-2026-12-16"
+ },
+ "prodigiq-inc": {
+  "does": "Builds airfield/airport management software (Part 139 inspections, work orders, badging, gate management, maintenance, safety management) sold to civil airport authorities and to military/defense aviation organizations.",
+  "buyers_why": "Homepage features a civilian municipal airport customer (Minneapolis-St. Paul International Airport, a public airport authority) praising its compliance/inspection system, while a dedicated 'military' product section markets airfield operations and maintenance systems explicitly for military organizations, Airmen, and combat readiness\u2014indicating both public-sector airport (state/local) and federal/defense buyers.",
+  "generic_title_rule": "A generic title like 'Account Executive' is not tied to a buyer segment on these pages; it could serve either civil airport authorities (state/local/public) or military/defense accounts depending on the product line (ProSafeT/ITHACA vs. SANTORINI/ANDROS).",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "ProSafeT Safety Management System",
+   "KRATOS Readiness Management System"
+  ],
+  "gov_markers": [
+   "airport",
+   "airfield",
+   "compliance",
+   "Part 139",
+   "municipal airport",
+   "international airport"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [
+   "military",
+   "Airmen",
+   "combat readiness",
+   "defense",
+   "aerospace and defense"
+  ],
+  "sources": [
+   {
+    "url": "https://www.prodigiq.com/",
+    "quote": "Minneapolis had a very successful Notice of Violation (ITHACA) system for our airfield drivers in place for over a decade."
+   },
+   {
+    "url": "https://www.prodigiq.com/military/products/operations-management-system",
+    "quote": "SANTORINI streamlines data sharing and communication with aircrews, air traffic control, and other base agencies to ensure a safe airfield environment for aircraft operations."
+   },
+   {
+    "url": "https://www.prodigiq.com/military/products/computerized-maintenance-management-system",
+    "quote": "ANDROS increases equipment uptime and improves combat readiness of critical operational assets."
+   }
+  ],
+  "read_on": "2026-12-16",
+  "by": "agent:role-review-ci-2026-12-16"
+ },
+ "the-sidwell-company": {
+  "does": "Sells GIS/parcel mapping and land records software, implementation, and support services (built on Esri ArcGIS) primarily to county and local government assessor, GIS, and land records offices across the US.",
+  "buyers_why": "All case studies are counties and cities (Jefferson County AL, Randolph County IL, Logan County CO, Denver CO, Merced County CA, Tioga County PA, Fulton County GA, Napa County CA). Homepage explicitly targets 'local government' and is an Esri 'Local Government Specialist' partner. No private-sector or federal customers are named.",
+  "generic_title_rule": "A generic title like Account Executive at Sidwell almost certainly sells GIS/parcel mapping solutions to county and municipal government land records, assessor, and GIS departments, since that is the only customer base shown on the site.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Local Government Specialist",
+   "Land Records Solutions & Services for local governments"
+  ],
+  "gov_markers": [
+   "county",
+   "municipality",
+   "city",
+   "local government",
+   "assessor",
+   "parcel"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.sidwellco.com/",
+    "quote": "Founded in 1927, Sidwell is one of the oldest and most respected companies providing geospatial technology solutions and services for government and private industries nationwide."
+   },
+   {
+    "url": "https://www.sidwellco.com/company/resources/case-studies/",
+    "quote": "How Sidwell Supports Cities, Municipalities, and Counties with Leading Geospatial Solutions in GIS Products, Services, and Solutions"
+   },
+   {
+    "url": "https://www.sidwellco.com/solutions/esri-implementations/parcel-fabric/",
+    "quote": "Parcels are the most vital spatial components of a local government GIS."
+   }
+  ],
+  "read_on": "2026-12-16",
+  "by": "agent:role-review-ci-2026-12-16"
+ },
+ "threatlocker": {
+  "does": "Sells Zero Trust cybersecurity software (application allowlisting, ringfencing, network and cloud access control, privileged access management, AI agent control) via an agent and management portal, to schools, colleges, universities, aviation operators, and businesses generally.",
+  "buyers_why": "The site features a dedicated education industry page listing 130+ school districts, colleges and universities as customers (Davis School District, University of Arkansas, Niles Community Schools, etc.), showing real state/local/education business. But it equally targets aviation (airports, airlines like Heathrow, Emirates Flight Catering) and general commercial customers (TM Floyd & Company), with no indication government/education dominates overall revenue.",
+  "generic_title_rule": "A generic title like Account Executive is not segmented by buyer on these pages; it could sell into any vertical (education, aviation, commercial) unless paired with explicit words like 'K-12', 'public sector', 'SLED' or 'education'.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Education industry page covering K-12 school districts, colleges and universitie"
+  ],
+  "gov_markers": [
+   "school district",
+   "K-12",
+   "public schools",
+   "college",
+   "university",
+   "education"
+  ],
+  "non_gov_markers": [
+   "business",
+   "airline",
+   "aviation",
+   "enterprise",
+   "company"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.threatlocker.com/industries/education.html",
+    "quote": "130+ school districts, colleges and universities"
+   },
+   {
+    "url": "https://www.threatlocker.com/industries/aviation.html",
+    "quote": "Aviation organizations that use ThreatLocker"
+   },
+   {
+    "url": "https://www.threatlocker.com/",
+    "quote": "It\u2019s really great to find a company that\u2019s doing what we wanted from day one\u2014stop everything first, then allow what you need."
+   }
+  ],
+  "read_on": "2026-12-16",
+  "by": "agent:role-review-ci-2026-12-16"
+ },
+ "trueroll": {
+  "does": "Sells AI-powered workflow software to county tax assessor offices for homestead exemption monitoring, application vetting, eligibility verification, and property transfer automation.",
+  "buyers_why": "The pages describe customers exclusively as county tax assessor and property appraiser offices (e.g. Williamson County TX, St. John's County FL, Effingham County GA), serving '150+ assessment offices across 10+ states' and '162 progressive counties.' No commercial or consumer customers are mentioned.",
+  "generic_title_rule": "A generic title like 'Account Executive' at TrueRoll would be a government-facing sales role selling to county assessor/appraiser offices, since that is the company's entire customer base.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "homestead administration",
+   "assessment office workflows"
+  ],
+  "gov_markers": [
+   "county assessor",
+   "assessment office",
+   "property appraiser",
+   "tax assessor",
+   "homestead exemption",
+   "local government"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.trueroll.io/",
+    "quote": "Serving the community in 150+ assessment offices across 10+ states:"
+   },
+   {
+    "url": "https://www.trueroll.io/",
+    "quote": "Trusted by 150+ assessing offices including counties over 1M and under 10k population"
+   },
+   {
+    "url": "https://www.trueroll.io/about-us",
+    "quote": "Today, TrueRoll builds AI-powered automation for county assessor offices."
+   }
+  ],
+  "read_on": "2026-12-16",
+  "by": "agent:role-review-ci-2026-12-16"
+ },
+ "waterly-inc": {
+  "does": "Sells operations data logging, sampling, maintenance, and regulatory compliance reporting software for water and wastewater systems, serving utilities from small rural systems to larger enterprise and contract operators.",
+  "buyers_why": "Customer references are village/town utilities, sanitary districts, county public works, and municipal utility superintendents (West Dundee IL, Mukwonago WI, Fountain Hills AZ, San Luis Obispo County CA). These are municipal/county water and wastewater systems, which are local government entities. One reference (American Water) is a private water utility, but the bulk of named customers and the 'rural communities' focus point to government-operated water/wastewater systems as the core buyer base.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Waterly most likely sells to municipal, county, and rural water/wastewater utility systems (local government and public utility buyers), not to private businesses or consumers.",
+  "buyers": "government-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Water and Wastewater Utilities",
+   "Rural Water Systems"
+  ],
+  "gov_markers": [
+   "village",
+   "county",
+   "sanitary district",
+   "public works",
+   "utilities superintendent",
+   "rural water system",
+   "municipal"
+  ],
+  "non_gov_markers": [
+   "private water utility",
+   "American Water"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.waterly.com/who-we-serve",
+    "quote": "Adam Peters, Utilities Superintendent at West Dundee, IL"
+   },
+   {
+    "url": "https://www.waterly.com/why-us",
+    "quote": "Cori Burnett, P.E. / Engineer III (Public Works, County of San Luis Obispo, CA)"
+   },
+   {
+    "url": "https://www.waterly.com/why-us",
+    "quote": "Dana Trompke / District Manager (Fountain Hills Sanitary District, AZ)"
+   },
+   {
+    "url": "https://www.waterly.com/who-we-serve",
+    "quote": "Dave Brown, Wastewater Operations Supervisor, Village of Mukwonago, WI"
+   }
+  ],
+  "read_on": "2026-12-16",
+  "by": "agent:role-review-ci-2026-12-16"
  }
 }

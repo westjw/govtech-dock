@@ -6347,8 +6347,8 @@
    "state": null,
    "approx_count": 36,
    "companies": 17,
-   "hiring": 6,
-   "open_roles": 215
+   "hiring": 5,
+   "open_roles": 213
   },
   {
    "tag": "PTI 2026",
@@ -8080,8 +8080,8 @@
    "state": null,
    "approx_count": null,
    "companies": 74,
-   "hiring": 23,
-   "open_roles": 55
+   "hiring": 22,
+   "open_roles": 54
   },
   {
    "tag": "PWX 2026",
@@ -9718,15 +9718,15 @@
  "manual_postings": 113,
  "manual_already_fetched": 5,
  "totals": {
-  "postings": 3463,
-  "quota_carrying_postings": 883,
-  "openings": 3019,
-  "quota_carrying": 742,
+  "postings": 3460,
+  "quota_carrying_postings": 880,
+  "openings": 3016,
+  "quota_carrying": 739,
   "us": 1851,
   "non_us": 489,
   "families": {
    "engineering": 538,
-   "gtm": 1132,
+   "gtm": 1129,
    "ops": 75,
    "field": 269,
    "ga": 160,
@@ -9741,12 +9741,12 @@
    "Public Safety": 512,
    "Public Works": 219,
    "Transit & Parking": 345,
-   "General Gov": 816,
+   "General Gov": 814,
    "Housing & Community Dev": 36,
    "Courts & Justice": 29,
    "Parks & Rec": 36,
    "K-12 Schools": 311,
-   "Utilities & Energy": 35,
+   "Utilities & Energy": 34,
    "Airports & Aviation": 74,
    "Health & Human Services": 404,
    "Higher Education": 239
@@ -9758,7 +9758,7 @@
    "text": 517
   },
   "jd_read_postings": 1756,
-  "jd_unread_postings": 1707
+  "jd_unread_postings": 1704
  },
  "claim_at": null,
  "hq_post_at": "https://hq.sledjobs.com/recruit",
@@ -164118,12 +164118,12 @@
    "source": "conference sweep: NACUBO 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 186,
+   "unread_waiting": 185,
    "unlisted": {
     "b2b": 162,
     "abroad": 20
    },
-   "phase_unlisted": 186
+   "phase_unlisted": 185
   },
   {
    "id": "doxy-me",
@@ -164798,7 +164798,7 @@
    "source": "conference sweep: NASWA 2025",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 161,
+   "unread_waiting": 160,
    "unlisted": {
     "abroad": 61
    }
@@ -167058,7 +167058,7 @@
    "source": "conference sweep: NASWA 2025; IEDC 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 12
+   "unread_waiting": 11
   },
   {
    "id": "locus-technologies",
@@ -170396,18 +170396,16 @@
     "GMIS International 2026"
    ],
    "conference": "GMIS International 2026",
-   "open_roles": 2,
-   "open_postings": 2,
-   "quota_roles": 2,
-   "quota_postings": 2,
-   "families": {
-    "gtm": 2
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "building: hiring mostly engineers and product",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 32,
+   "offtopic_dropped": 34,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -170425,9 +170423,8 @@
     "kind": "listings",
     "on": "2026-12-16"
    },
-   "seller_debut": true,
-   "unread_waiting": 32,
-   "phase_unlisted": 32
+   "unread_waiting": 34,
+   "phase_unlisted": 34
   },
   {
    "id": "tikler",
@@ -172413,7 +172410,7 @@
    "source": "conference sweep: Healthcare IT Connect 2026; MESC 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 107,
+   "unread_waiting": 106,
    "unlisted": {
     "abroad": 66
    }
@@ -180510,7 +180507,6 @@
     "on": "2026-12-16"
    },
    "seller_debut": true,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -184374,18 +184370,16 @@
     "DISTRIBUTECH 2027"
    ],
    "conference": "DISTRIBUTECH 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "building: hiring mostly engineers and product",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 10,
+   "offtopic_dropped": 11,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -184403,8 +184397,11 @@
     "kind": "listings",
     "on": "2026-12-16"
    },
-   "unread_waiting": 10,
-   "phase_unlisted": 10
+   "unread_waiting": 11,
+   "unlisted": {
+    "abroad": 1
+   },
+   "phase_unlisted": 11
   },
   {
    "id": "noteworthy-ai",
@@ -308749,70 +308746,6 @@
    "opening_locations": 1
   },
   {
-   "id": "threatlocker::Account Executive::61ed8458",
-   "opening_id": "threatlocker::Account Executive",
-   "company": "ThreatLocker",
-   "company_id": "threatlocker",
-   "title": "Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://www.threatlocker.com/company/careers.html",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-12-16",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
-   "id": "threatlocker::Account Manager::61ed8458",
-   "opening_id": "threatlocker::Account Manager",
-   "company": "ThreatLocker",
-   "company_id": "threatlocker",
-   "title": "Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://www.threatlocker.com/company/careers.html",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-12-16",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
    "id": "workiva::Senior Account Executive - SLED::90e0cfa6",
    "opening_id": "workiva::Senior Account Executive - SLED",
    "company": "Workiva",
@@ -312850,38 +312783,6 @@
    "also": null,
    "first_seen": "2026-11-01",
    "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
-   "id": "mprest::International Sales Manager::45b29d18",
-   "opening_id": "mprest::International Sales Manager",
-   "company": "Mprest",
-   "company_id": "mprest",
-   "title": "International Sales Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://mprest.com/mprest_careers/co/petah-tikva-israel/00.968/international-sales-manager/all",
-   "sector": "Utilities & Energy",
-   "category": "Grid & Energy",
-   "also": null,
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader",
    "opening_postings": 1,
    "opening_locations": 0
   },
@@ -323008,5 +322909,9 @@
   "page read": 193,
   "blocked": 192,
   "unchecked": 114
+ },
+ "redrawn": {
+  "at": "2026-12-16T17:57:35Z",
+  "inputs": "93e64648dbc8c1a512b84acb958f9b5b63273a625869b53ca216d9fdf887d2df"
  }
 }
