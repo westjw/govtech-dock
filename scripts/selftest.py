@@ -112938,12 +112938,13 @@ def _pr_address(user: str) -> str:
 
 def _pr_hop_night(pages: dict, answers: dict, *, cache=None, budget=None,
                   today: str = "2026-12-16", draw_seconds: float = 600.0, usd: float = 0.01,
-                  during=None, index=None, allowed=lambda u: True):
+                  during=None, index=None, allowed=lambda u: True, names=None):
     """One company's night in a Reader, the model answering by the address of
     the page it is sent (`answers`). `during(rd, w)`: run inside the world
     before the read. `index`: every record's website (site_index), by
     default this company's and one record's whose website is a part of its
-    site; `allowed`: robots.txt's word on an address.
+    site; `allowed`: robots.txt's word on an address; `names`: {company id:
+    its name}, as read_boards fills Reader.names.
     -> (outcome, reader, addresses asked, [(how, url)] fetched)."""
     import page_reader as pr
 
@@ -112955,7 +112956,8 @@ def _pr_hop_night(pages: dict, answers: dict, *, cache=None, budget=None,
         rd = pr.Reader(cache if cache is not None else {}, today=today,
                        budget=budget if budget is not None else pr.Budget(),
                        draw_seconds=draw_seconds, homes={_PR_HOP_CO["id"]: _PR_HOP_SITE},
-                       index=index if index is not None else pr.site_index([_PR_HOP_CO, _PR_HOP_SUB]))
+                       index=index if index is not None else pr.site_index([_PR_HOP_CO, _PR_HOP_SUB]),
+                       names=names)
         if during:
             during(rd, w)
         o = rd.read(_PR_HOP_CO["id"], _PR_HOP_CAREERS) or {}
@@ -113359,7 +113361,12 @@ def check_page_reader_holds_a_list_split_over_pages() -> int:
             # ...and still not: a sentence or a heading that says "next" or
             # "last", a lone "First" or "Last", a blog's "Read next"
             ("Up next: our benefits", (), False), ("Read next", (), False),
-            ("Last", (), False), ("First", (), False), ("What happens next", (), False)):
+            ("Last", (), False), ("First", (), False), ("What happens next", (), False),
+            # A PAGE COUNT ON A LINE OF 41 TO 80 CHARACTERS (a ninth blind
+            # review, 2026-12-16: no case had one, and "Page N of M" is the only
+            # arm that hears it there)
+            ("Showing page 1 of 6 of our open positions", (), True),
+            ("You are viewing page 1 of 3 of current job openings", (), True)):
         page = pr.prepare(_pr_view(_PR_HOP_ROLES + ("\n" + text if text else ""),
                                    _PR_HOP_ROLE_LINKS + tuple(links), drawn=True, url=L))
         page = dict(page, came_from=[_PR_HOP_CAREERS])          # as follow() hands it
@@ -113432,7 +113439,14 @@ def check_page_reader_holds_a_list_split_over_pages() -> int:
                             # (a fifth blind review), never one role's seats
                             ("Open Positions: 12", True), ("Results: 34", True),
                             ("Open roles - 34", True), ("Job openings: 12", True),
-                            ("Positions: 3", False), ("Open positions: 2", False)):
+                            ("Positions: 3", False), ("Open positions: 2", False),
+                            # a count on a line of 41 to 80 characters, and the
+                            # LARGEST count where a smaller one comes first (a
+                            # ninth blind review, 2026-12-16: no case had either)
+                            ("We currently have 58 open positions across our offices in "
+                             "three states", True),
+                            ("Open positions (2)\nOpen positions (58)", True),
+                            ("2 open positions in Austin\n58 open positions", True)):
         lst = _pr_view("Open positions\n" + said + "\n" + _PR_HOP_ROLES, _PR_HOP_ROLE_LINKS,
                        drawn=True, url=L)
         cache = {}
@@ -113988,6 +114002,90 @@ def check_page_reader_asks_no_call_when_its_careers_page_no_longer_leads_to_its_
     return errors
 
 
+def check_page_reader_the_wide_test_hears_every_none_the_quote_test_takes() -> int:
+    """EVERY LINE IN WHICH says_none TAKES A SENTENCE IS ONE says_nothing_open
+    HEARS (a ninth blind review, 2026-12-16). The wide test, which refuses a
+    first hop, ends a hop on file and keeps a plain page of a drawn page that
+    was not read from being asked, was NARROWER than the quote test it is
+    meant to contain: NONE_SHAPE allows four words between the negator and the
+    noun where _NONE_STRICT allows six, and its hiring arm had neither
+    "presently" nor "recruiting". So a careers page that says "We are not
+    currently recruiting." or "We do not currently have any open career
+    opportunities." beside a link to its list was hopped from and its two roles
+    published (the reader before the owner's answers: none), a hop on file
+    whose careers page changed to say so was confirmed with no call every
+    night for ever, and a plain list beside it was kept. The wide test now
+    asks _NONE_STRICT of each line too, as written and as _norm spells it (the
+    quote is _norm'd before says_none: "We aren’t recruiting at the
+    moment."), so it is the wider of the two by construction. Pinned over the
+    sentences that review probed and over every sentence a grid of negators,
+    the words _NONE_GAP allows between, and the nouns for an opening makes:
+    each one says_none takes is heard. And three a page says that neither test
+    took ("hiring freeze", "Applications are currently closed.", "no current
+    hiring needs") are heard."""
+    import page_reader as pr
+    errors = 0
+    probed = ("We are not currently recruiting.", "We are not recruiting at this time.",
+              "We are not presently hiring.", "We are not presently hiring at this time.",
+              "We're not recruiting right now.",
+              "We do not currently have any open career opportunities.",
+              "We do not currently have any open employment opportunities.",
+              "We do not at this time have any open positions.",
+              "We do not presently have any current open positions.",
+              "There are no current open postings at this time.",
+              "We don't currently have any open career opportunities at this time.",
+              "We aren't recruiting at the moment.", "We are not actively recruiting.",
+              "We are not presently recruiting.",
+              "We do not have any current open career positions.",
+              # as a page writes it: a typographic apostrophe, which _norm makes plain
+              "We aren’t recruiting at the moment.", "We’re not recruiting right now.",
+              "We don’t currently have any open career opportunities.",
+              "We aren’t hiring.")
+    for s in probed:
+        if not pr.says_none(pr._norm(s)):
+            errors += fail(f"setup: says_none no longer takes {s!r}; pick a sentence it takes")
+        elif not pr.says_nothing_open({"all_text": s, "text": s}):
+            errors += fail(f"the quote test takes {s!r} and the wide test does not hear it: a page "
+                           f"that says so would be hopped from, keep a hop on file and have its "
+                           f"plain list kept")
+    negs = ("no", "not", "none", "aren't", "aren’t", "isn't", "don't", "don’t", "doesn't",
+            "does not", "do not", "are not", "is not", "without", "zero", "0")
+    gaps = ("", "open", "currently", "any open", "current open", "any current open",
+            "currently have any open", "have any current open", "at this time have any open",
+            "presently have any current open", "currently have any current open job",
+            "any open career", "any open employment", "any current employment",
+            "available", "new", "immediate", "vacant", "posted", "listed", "of our open")
+    nouns = ("opening", "openings", "position", "positions", "vacancy", "vacancies", "job", "jobs",
+             "role", "roles", "opportunity", "opportunities", "listing", "listings", "posting",
+             "postings")
+    corpus = [f"We {n} {g + ' ' if g else ''}{noun}{tail}." for n in negs for g in gaps
+              for noun in nouns for tail in ("", " at this time")]
+    corpus += [f"{who} {n} {adv}{verb}{tail}." for who in ("We are", "We're", "We")
+               for n in ("not", "aren't", "aren’t", "isn't")
+               for adv in ("", "currently ", "actively ", "presently ")
+               for verb in ("hiring", "recruiting")
+               for tail in ("", " at this time", " right now", " at the moment")]
+    taken = missed = 0
+    for s in corpus:
+        if not pr.says_none(pr._norm(s)):
+            continue
+        taken += 1
+        if not pr.says_nothing_open({"all_text": s, "text": s}):
+            missed += 1
+            if missed <= 5:
+                errors += fail(f"the quote test takes {s!r} and the wide test does not hear it")
+    if taken < 1000:
+        errors += fail(f"setup: the quote test takes only {taken} of the grid's {len(corpus)} "
+                       f"sentences; the grid no longer probes it")
+    if missed > 5:
+        errors += fail(f"...and {missed - 5} more of the grid's sentences the quote test takes")
+    for s in ("We are currently under a hiring freeze.", "Applications are currently closed.",
+              "Applications have closed.", "We have no current hiring needs."):
+        if not pr.says_nothing_open({"all_text": s, "text": s}):
+            errors += fail(f"the wide test does not hear {s!r}")
+    return errors
+
+
 def check_page_reader_a_hop_on_file_ends_where_a_first_hop_is_refused() -> int:
     """A careers page whose roles were read ONE LINK AWAY stops leading there
     the night a line of it is one the wide "says nothing is open" test takes -
@@ -114141,6 +114239,14 @@ def check_page_reader_a_hop_on_file_ends_where_a_first_hop_is_refused() -> int:
                 "Join our team\nNone at this time.",
                 "Careers at CobbleStone Software: we have no vacancies at this time.",
                 "Careers at First Student: we do not have any openings at this time.",
+                # ...and what says_none takes that NONE_SHAPE did not hear (a
+                # ninth blind review, 2026-12-16), and three that neither took
+                "We are not currently recruiting.", "We are not presently hiring.",
+                "We do not currently have any open career opportunities.",
+                "We do not at this time have any open positions.",
+                "We aren\u2019t recruiting at the moment.",
+                "We are currently under a hiring freeze.", "Applications are currently closed.",
+                "We have no current hiring needs.",
                 # ...a cause after the status, a promise about later, a negator
                 # that governs the "open" in its own clause, a label too long to
                 # be one, a heading or a line above that is no part's
@@ -114177,7 +114283,11 @@ def check_page_reader_a_hop_on_file_ends_where_a_first_hop_is_refused() -> int:
     if (first.get(cid) or {}).get("hop") != _PR_HOP_LIST or len(first[cid].get("roles") or []) != 2:
         return errors + fail(f"setup: a careers page's two roles read one link away came out {first}")
     for said in boiler[:2] + ("We have no open positions at this time.",
-                              "Internships: no open positions at this time."):
+                              "Internships: no open positions at this time.",
+                              # (a ninth blind review: heard by says_none, not by
+                              # the wide test, so the hop on file was kept)
+                              "We are not currently recruiting.",
+                              "We do not currently have any open career opportunities."):
         cache = json.loads(json.dumps(first))
         pages = _pr_hop_pages(careers=_pr_hop_careers(text=said))
         seq = []
@@ -114222,13 +114332,69 @@ def check_page_reader_a_hop_on_file_ends_where_a_first_hop_is_refused() -> int:
                            f"asked) {seq}, on file {e.get('kind')} hop {e.get('hop')!r}; want {want}")
     # ...and a FIRST hop, the Reader's own night: no list drawn
     for said in ("Careers - Open Positions (0)", "Current Openings | None",
-                 "Don't see a role that fits? Send us a note."):
+                 "Don't see a role that fits? Send us a note.",
+                 "We are not currently recruiting.", "We aren\u2019t recruiting at the moment.",
+                 "We do not currently have any open career opportunities."):
         cache = {}
         o, rd, asked, fetched = _pr_hop_night(_pr_hop_pages(careers=_pr_hop_careers(text=said)),
                                               answers, cache=cache, today="2026-12-16")
         if o.get("roles") or ("drawn", _PR_HOP_LIST) in fetched or (cache.get(cid) or {}).get("hop"):
             errors += fail(f"a careers page that says {said!r} on its first night: came out {o}, "
                            f"drew {fetched}. Want no hop taken and no roles")
+    # THE COMPANY'S OWN NAME, WHERE IT IS ALL THAT MAKES A HEADING A LIST'S (a
+    # ninth blind review, 2026-12-16: every name case above ends in words the
+    # wide test hears without it - "None at this time.", "not accepting
+    # applications" - so taking the name out was never what was checked). A
+    # heading over a bare "None", "(0)", a lone "0", ": N/A" or "TBD" names a
+    # list only once the name is out: by its shape after "at" (_AT_NAME, no
+    # record's name needed), and by the record's own name where it opens the
+    # heading - handed to follow_link by the Reader (Reader.names) and to the
+    # Reader by the nightly (read_boards)
+    for said in ("Open Positions at Public Surplus (The Public Group)\nNone",
+                 "Open Positions at Public Surplus (The Public Group) (0)",
+                 "Open Positions at Public Surplus (The Public Group)\n0",
+                 "Open Positions at Public Surplus (The Public Group): N/A",
+                 "Current Openings at Hop Gov Systems International Ltd\nN/A"):
+        v = _pr_hop_careers(text=said)
+        if not pr.says_nothing_open(pr.prepare(v)) or pick(v):
+            errors += fail(f"a careers page that says {said!r} gives {pick(v)!r} to follow: the "
+                           f"company's name after 'at' is taken out, and the heading over a count "
+                           f"or a word of none is the list's")
+    named = "Hop Gov Systems International Ltd"
+    for said in (f"{named} Current Openings\nTBD", f"{named} Open Positions (0)",
+                 f"{named} Open Positions\n0"):
+        v = _pr_hop_careers(text=said)
+        if pick(v) != _PR_HOP_LIST:
+            errors += fail(f"setup: {said!r} is heard without the company's name ({pick(v)!r}); "
+                           f"pick a heading only the name makes a list's")
+            continue
+        if pick(v, named):
+            errors += fail(f"a careers page of {named!r} that says {said!r} gives {pick(v, named)!r} "
+                           f"to follow: its own name is taken out of the heading")
+        cache = {}
+        o, rd, asked, fetched = _pr_hop_night(_pr_hop_pages(careers=v), answers, cache=cache,
+                                              names={cid: named})
+        if o.get("roles") or ("drawn", _PR_HOP_LIST) in fetched or (cache.get(cid) or {}).get("hop"):
+            errors += fail(f"the Reader, over a careers page of {named!r} that says {said!r} on its "
+                           f"first night: came out {o}, drew {fetched}. Want no hop taken: "
+                           f"Reader.names reaches follow_link")
+        cache = json.loads(json.dumps(first))
+        o, rd, asked, fetched = _pr_hop_night(_pr_hop_pages(careers=v), answers, cache=cache,
+                                              today="2026-12-17", names={cid: named})
+        if o.get("roles") or (cache.get(cid) or {}).get("hop"):
+            errors += fail(f"the Reader, over a careers page of {named!r} whose roles were read one "
+                           f"link away, that now says {said!r}: came out {o}, on file "
+                           f"{(cache.get(cid) or {}).get('hop')!r}. Want the roles gone")
+    with _pr_world(_pr_hop_pages(careers=_pr_hop_careers(text=f"{named} Current Openings\nTBD")),
+                   lambda user: answers.get(_pr_address(user))) as w:
+        out = pr.read_boards([dict(_PR_HOP_CO, name=named)], today="2026-12-16", budget=pr.Budget(),
+                             workers=1, on_file=[_PR_HOP_CO, _PR_HOP_SUB])
+        fetched = list(w.fetched)
+    o = out.get(cid) or {}
+    if o.get("roles") or ("drawn", _PR_HOP_LIST) in fetched:
+        errors += fail(f"the nightly, over a careers page of {named!r} that says '{named} Current "
+                       f"Openings' over 'TBD': came out {o}, drew {fetched}. Want no hop taken: "
+                       f"read_boards hands the Reader each record's name")
     return errors
 
 
@@ -114246,13 +114412,20 @@ def check_page_reader_a_hop_on_file_is_asked_whatever_its_careers_page_answers()
     import page_reader as pr
     errors = 0
     cid = _PR_HOP_CO["id"]
-    said = "We have no open positions at this time."
-    later = _pr_hop_careers(text=said)
-    for label, answer in (("none_posted, quoting it",
-                           {"page_kind": "none_posted", "roles": [], "none_quote": said}),
-                          ("not_a_careers_page",
-                           {"page_kind": "not_a_careers_page", "roles": [], "none_quote": ""}),
-                          ("unclear", _PR_UNCLEAR_ANSWER)):
+    # (the second and third: says_none takes them, and before a ninth blind
+    # review the wide test did not, so the roles were confirmed with no call
+    # every night for ever)
+    for said, label, answer in [
+            (said, label, answer)
+            for said in ("We have no open positions at this time.",
+                         "We are not currently recruiting.",
+                         "We do not currently have any open career opportunities.")
+            for label, answer in (("none_posted, quoting it",
+                                   {"page_kind": "none_posted", "roles": [], "none_quote": said}),
+                                  ("not_a_careers_page",
+                                   {"page_kind": "not_a_careers_page", "roles": [], "none_quote": ""}),
+                                  ("unclear", _PR_UNCLEAR_ANSWER))]:
+        later = _pr_hop_careers(text=said)
         cache = {}
         _pr_hop_night(_pr_hop_pages(), {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER,
                                         _PR_HOP_LIST: _PR_HOP_ROLES_ANSWER},
@@ -114270,6 +114443,38 @@ def check_page_reader_a_hop_on_file_is_asked_whatever_its_careers_page_answers()
                            f"answered {label}: (roles, calls, list drawn) per night {seq}, on file "
                            f"{e.get('kind')} hop {e.get('hop')!r}. Want the roles gone the night it "
                            f"changed and the careers page asked once")
+    # NO CALL COMES BACK (a ninth blind review, 2026-12-16): the API refusing (a
+    # spend limit, as from 2026-12-08) or the call cap reached. The careers page
+    # that changed is still drawn - a read on file is confirmed even with the
+    # caps reached - and plain code hears it, so the roles read one link away
+    # go that night: carried, they stayed on the board beside its "none" until
+    # `checked` aged out, 13 nights. Its own "unclear" is what is on file, and
+    # nothing is followed. One that changed with no such line, still leading
+    # to its list, carries them as before
+    for said, keep in (("We have no open positions at this time.", False),
+                       ("We are not currently recruiting.", False),
+                       ("Meet the team that builds our permit tools.", True)):
+        for how in ("the API refusing", "the call cap reached"):
+            cache = {}
+            _pr_hop_night(_pr_hop_pages(), {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER,
+                                            _PR_HOP_LIST: _PR_HOP_ROLES_ANSWER},
+                          cache=cache, today="2026-12-16")
+            seq = []
+            for day in ("2026-12-17", "2026-12-20", "2026-12-29"):
+                o, rd, asked, fetched = _pr_hop_night(
+                    _pr_hop_pages(careers=_pr_hop_careers(text=said)),
+                    (lambda user: None) if how == "the API refusing"
+                    else {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER, _PR_HOP_LIST: _PR_HOP_ROLES_ANSWER},
+                    cache=cache, today=day,
+                    budget=None if how == "the API refusing" else pr.Budget(max_calls=0))
+                seq.append((len(o.get("roles") or []), ("drawn", _PR_HOP_LIST) in fetched))
+            e = cache.get(cid) or {}
+            want = ([(2, False)] * 3, "listings", _PR_HOP_LIST) if keep else \
+                ([(0, False)] * 3, "unclear", None)
+            if (seq, e.get("kind"), e.get("hop")) != want:
+                errors += fail(f"a careers page whose roles were read one link away now says "
+                               f"{said!r}, with {how}: (roles, list drawn) per night {seq}, on file "
+                               f"{e.get('kind')} hop {e.get('hop')!r}; want {want}")
     # ...and one that answered so with NO line the wide test takes still leads
     # to its list, which is drawn and, unchanged, confirmed with no call
     cache = {}
@@ -114398,6 +114603,10 @@ def check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_r
                          "openings : 2", True),
                         ("Permit Clerk\nPosition filled\nGIS Analyst\nPosition filled", True),
                         ("Springbrook Software: we are currently not accepting applications.", True),
+                        # (says_none takes these; before a ninth blind review the
+                        # wide test did not, and the plain list beside them was kept)
+                        ("We are not currently recruiting.", True),
+                        ("We do not currently have any open career opportunities.", True),
                         ("Join our team\nNone", False)):
         pages = {_PR_HOME: {"plain": _pr_view(_PR_LISTING + "\n" + line, _PR_LISTING_LINKS),
                             "drawn": _pr_view(_PR_MARKETING, drawn=True)}}
@@ -114408,6 +114617,54 @@ def check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_r
         if got != want or (pr.PLAIN_SAYS_NONE in rd.stats) != heard:
             errors += fail(f"a careers page on file off a drawn page, its plain page listing roles "
                            f"beside {line!r}: came out {got}, counted {rd.stats}; want {want}")
+    # THE GATE READS THE WHOLE PLAIN PAGE AND KNOWS THE COMPANY'S NAME (a ninth
+    # blind review, 2026-12-16: no case had its "none" past TEXT_CAP, where the
+    # part sent stops, or a heading that only the record's name makes a
+    # list's). Not asked, drawn as before
+    filler = "\n".join(f"Our story, part {i}: we have built permitting software for city halls "
+                       f"since 2004." for i in range(160))
+    named = "Acme Gov Public Sector Software Group"
+    for label, line, kw in (
+            ("its 'none' past TEXT_CAP", filler + "\nThere are no open positions available.", {}),
+            ("its own name over a count of none", f"{named} Open Positions (0)",
+             {"names": {co["id"]: named}}),
+            ("its own name over 'TBD'", f"{named} Current Openings\nTBD",
+             {"names": {co["id"]: named}})):
+        pages = {_PR_HOME: {"plain": _pr_view(_PR_LISTING + "\n" + line, _PR_LISTING_LINKS),
+                            "drawn": _pr_view(_PR_MARKETING, drawn=True)}}
+        if kw:
+            o, e_, asks, fetched, rd = night(pages, [_PR_LISTING_ANSWER, unclear], entry())
+            if (o.get("kind"), e_.get("via")) != ("listings", "plain"):
+                errors += fail(f"setup: a plain page listing roles beside {line!r} is not read "
+                               f"plain without the company's name ({o.get('kind')} via "
+                               f"{e_.get('via')}); pick a heading only the name makes a list's")
+        o, e_, asks, fetched, rd = night(pages, [unclear], entry(), **kw)
+        got = (o.get("kind"), e_.get("via"), asks, [h for h, _ in fetched])
+        if got != ("unclear", "drawn", 1, ["plain", "drawn"]) or pr.PLAIN_SAYS_NONE not in rd.stats:
+            errors += fail(f"a careers page on file off a drawn page, its plain page listing roles "
+                           f"with {label}: came out {got}, counted {rd.stats}; want it not asked "
+                           f"and drawn as before")
+    # A PLAIN PAGE THAT LEAVES THE SITE IS A PLAIN PAGE THAT DID NOT OPEN (a ninth
+    # blind review, 2026-12-16): sent off the company's own site, or into
+    # another record's part of it, it dropped the entry - and from then on the
+    # page was taken plain every night as one never read, and never drawn. A
+    # plain client and a browser can be sent different ways: the entry stays,
+    # and the page is drawn as before the owner's "Yes"
+    other = {"id": "selftest-pr-c5-transit", "website": "https://acmegov.example.invalid/transit",
+             "ats": {"type": "html", "ref": "https://acmegov.example.invalid/transit/careers"}}
+    for label, plain_page, kw in (
+            ("its plain page is sent off the company's own site",
+             pr.OffSite("selftest: leads off the company's own site, to sso.elsewhere.invalid"), {}),
+            ("its plain page ends in another record's part of the site",
+             _pr_view(_PR_LISTING, _PR_LISTING_LINKS,
+                      url="https://acmegov.example.invalid/transit/careers"),
+             {"index": pr.site_index([co, other])})):
+        o, e_, asks, fetched, rd = night({_PR_HOME: {"plain": plain_page, "drawn": drawn}},
+                                         [_PR_LISTING_ANSWER], entry(), **kw)
+        got = (o.get("kind"), e_.get("via"), asks, [h for h, _ in fetched])
+        if got != ("listings", "drawn", 1, ["plain", "drawn"]):
+            errors += fail(f"a careers page on file off a drawn page, {label}: came out {got}; "
+                           f"want it drawn and read as before, its entry kept")
     # A PLAIN ANSWER THAT DID NOT READ THE PAGE CHANGES NOTHING ON FILE, AND THE
     # PLAIN PAGE IS TAKEN ONCE A FORTNIGHT (a blind review, 2026-12-16). With no
     # browser turn left, it replaced the drawn verdict, and a plain page with
@@ -115196,6 +115453,7 @@ def main() -> int:
     errors += check_page_reader_counts_a_hop_in_its_caps()
     errors += check_page_reader_drops_roles_read_off_a_page_it_may_no_longer_read()
     errors += check_page_reader_asks_no_call_when_its_careers_page_no_longer_leads_to_its_list()
+    errors += check_page_reader_the_wide_test_hears_every_none_the_quote_test_takes()
     errors += check_page_reader_a_hop_on_file_ends_where_a_first_hop_is_refused()
     errors += check_page_reader_a_hop_on_file_is_asked_whatever_its_careers_page_answers()
     errors += check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_read()

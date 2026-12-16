@@ -2730,7 +2730,13 @@ _NOTHING_OPEN = re.compile(
     r"|\bnothing\b(?:\s+(?:is|currently|right|now|at|the|moment|yet))*\s+"
     r"(?:open|posted|available|listed|advertised)\b"
     r"|\bnothing\s+to\s+see\b"
-    r"|\bteam\s+is\s+(?:currently\s+|now\s+)?(?:complete|full)\b(?!\s+of\b)", re.I)
+    r"|\bteam\s+is\s+(?:currently\s+|now\s+)?(?:complete|full)\b(?!\s+of\b)"
+    # ...and these, which a ninth blind review found neither this net nor
+    # says_none hearing: "We are currently under a hiring freeze.",
+    # "Applications are currently closed.", "We have no current hiring needs."
+    r"|\bhiring\s+freeze\b"
+    r"|\bapplications\s+(?:are\s+|have\s+)?(?:now\s+|currently\s+|temporarily\s+)?closed\b"
+    r"|\bno\s+(?:current\s+|immediate\s+|open\s+)?hiring\s+needs\b", re.I)
 # a bare status line: "Positions filled", "All roles filled."
 _FILLED_LINE = re.compile(r"^(?:all\s+)?(?:positions?|roles?|jobs?|openings?|vacanc(?:y|ies))\s+"
                           r"(?:(?:have\s+been|are|now)\s+)?filled\s*[.!]?$", re.I)
@@ -2815,7 +2821,10 @@ def _filled(ln: str) -> bool:
 
 def says_nothing_open(page: dict, *, name: str = "") -> bool:
     """A line of the page's WHOLE text (not only the part sent) says, in any
-    words this net takes, that nothing is open: NONE_SHAPE, _NOTHING_OPEN, a
+    words this net takes, that nothing is open: NONE_SHAPE, _NOTHING_OPEN,
+    _NONE_STRICT (the quote test's own net, so every line in which says_none
+    takes a sentence is heard here too: this test is never the narrower of
+    the two), each asked of the line as written and as _norm spells it, a
     bare "Positions filled" (_FILLED_LINE), or a list's heading with "None",
     "N/A", "TBD", "Coming soon", "check back" or a talent network after it on
     its line or on either of the next two lines (_LABEL_NO_ROLE) - or with a
@@ -2843,7 +2852,16 @@ def _nothing_open_lines(page: dict, name: str = ""):
     lines = [ln for ln in lines if ln]
     for i, ln in enumerate(lines):
         below = lines[i + 1] if i + 1 < len(lines) else ""
-        if _filled(ln) or NONE_SHAPE.search(ln) or _NOTHING_OPEN.search(ln):
+        # EVERY LINE IN WHICH says_none COULD TAKE A SENTENCE IS HEARD, as the
+        # line is written and as _norm spells it (none_rule asks says_none of
+        # the _norm'd quote: "aren’t", a ligature, a wide letter), so the wide
+        # test is never narrower than the quote test (a ninth blind review,
+        # 2026-12-16: NONE_SHAPE allows four words where _NONE_STRICT allows
+        # six, and neither "presently" nor "recruiting" was in its hiring arm,
+        # so "We are not currently recruiting." and "We do not currently have
+        # any open career opportunities." refused no hop and no plain ask)
+        if any(_filled(x) or NONE_SHAPE.search(x) or _NOTHING_OPEN.search(x)
+               or _NONE_STRICT.search(x) for x in (ln, _norm(ln))):
             yield ln
             continue
         m = _HEADING_ZERO.match(ln)
@@ -3469,7 +3487,10 @@ class Reader:
          file, and a list split over pages is held for a person (2026-12-16,
          the owner's "Yes, but not paged lists": follow_link, _hop).
     A page that cannot be reached, or a call that did not happen, carries
-    the entry on file while it is younger than FRESH_DAYS, and no longer.
+    the entry on file while it is younger than FRESH_DAYS, and no longer -
+    but roles read one link away are never carried off a careers page drawn
+    tonight that no longer leads there by follow_link's plain code (_draw;
+    a ninth blind review, 2026-12-16).
 
     WHOSE PAGE. `homes` is {company id: its website}. Every view - fetched
     here or handed in - is held to it by the address it ENDED on (landed):
@@ -3644,12 +3665,24 @@ class Reader:
             self._count("held for a person: its list is split over pages")
         return e
 
-    def _view(self, cid: str, fn, url: str, given=None, failed: str = "could not be reached"):
+    def _view(self, cid: str, fn, url: str, given=None, failed: str = "could not be reached",
+              plain_of_drawn: bool = False):
         """A page, or None with the reason counted. `given`: a view (or the
         exception its fetch raised) taken already. A page robots.txt keeps us
         out of, or one that left the company's own site, loses its entry: what
         we may not read, or what is not theirs, we do not keep saying we
-        read. `failed`: what a page that did not answer is counted as."""
+        read. `failed`: what a page that did not answer is counted as.
+
+        `plain_of_drawn`: the PLAIN page of a page on file off a drawn page
+        (Reader.read's plain-first read). One that left the company's own
+        site, or ends in another record's part of it, is no read at all and
+        keeps the entry: it is counted as a plain page that did not open, and
+        the page is drawn as before the owner's "Yes" - the drawn page,
+        held to the same rules, decides (a ninth blind review, 2026-12-16: a
+        plain client and a browser can be sent different ways, and dropping
+        the entry here turned a page drawn once a fortnight into one fetched
+        plain every night and never drawn or read again). A robots.txt refusal
+        still drops it: the browser is refused too."""
         home = self.homes.get(cid) or url
         try:
             if isinstance(given, BaseException):
@@ -3658,6 +3691,10 @@ class Reader:
             if self.index and closer_claim(page["url"], {"id": cid, "website": home}, self.index):
                 # WHERE IT ENDED is held to every record's website too, as the
                 # address asked is (read_boards) and a link followed is (follow)
+                if plain_of_drawn:
+                    self._count("its plain page ends in another record's part of the site")
+                    self._count(failed)
+                    return None
                 self.cache.pop(cid, None)
                 self._count("ends in another record's part of the site")
                 return None
@@ -3665,6 +3702,10 @@ class Reader:
                 self.framed.add(cid)
             return page
         except OffSite:
+            if plain_of_drawn:
+                self._count("its plain page leads off the company's own site")
+                self._count(failed)
+                return None
             self.cache.pop(cid, None)
             self._count("leads off the company's own site")
         except robots.Refused as exc:
@@ -3716,7 +3757,13 @@ class Reader:
         answer is dropped - the drawn verdict stands, and the page is drawn as
         before - and a page whose plain read was taken since it was drawn and
         asked (its turn, `tried`, after `asked`, inside FRESH_DAYS:
-        plain_first) goes straight to its draw, as before this rule."""
+        plain_first) goes straight to its draw, as before this rule.
+
+        A PLAIN PAGE OF SUCH A PAGE THAT LEAVES THE COMPANY'S SITE, or ends in
+        another record's part of it, did not open (_view's `plain_of_drawn`; a
+        ninth blind review, 2026-12-16): the entry stays and the page is drawn,
+        where it dropped the entry and the page was taken plain every night
+        from then on and never drawn again."""
         e = self.entry(cid, url)
         again = bool(e) and e.get("via") == "drawn"
         if again:
@@ -3738,7 +3785,7 @@ class Reader:
             self._turn(cid, url)
         page = self._view(cid, plain_view, url, plain,
                           failed="did not open plain, drawn as before" if again
-                          else "could not be reached")
+                          else "could not be reached", plain_of_drawn=again)
         if page is None:
             if again and cid in self.cache:
                 return self._draw(cid, url, e, None)    # it did not open plain: drawn as before
@@ -3851,6 +3898,23 @@ class Reader:
         res = ask(page, self.budget, model=self.model)
         if res is None:
             self._count("not asked")
+            if e and e.get("hop") and e.get("kind") in READ \
+                    and _hop_key(self._follow(cid, url, page, e)) != _hop_key(e["hop"]):
+                # NO CALL CAME BACK FOR A CAREERS PAGE THAT CHANGED, AND IT NO
+                # LONGER LEADS TO THE PAGE ITS ROLES WERE READ OFF (a ninth
+                # blind review, 2026-12-16): plain code says so with no call -
+                # a line the wide test hears, or its link gone or moved - so
+                # the roles read one link away go tonight, as on a night the
+                # careers page is unchanged (_hop). Carried (settle), they
+                # stayed on the board beside its "We have no open positions at
+                # this time." until `checked` aged out: 13 nights of the API
+                # refusing or the caps reached. Its own "unclear" is what is
+                # on file, dated as the entry was asked, its hash the one that
+                # answer was on (_led_elsewhere): drawn, so a plain read of it
+                # is held to PLAIN_SAYS_NONE as before; nothing is followed. (A
+                # hold, PAGED, has no roles to drop: it is carried as before.)
+                return self._led_elsewhere(cid, url, e, str(e.get("hash") or ""), None,
+                                           HOP_LED_ELSEWHERE)
             return settle()
         if res["kind"] == "unclear" or (res["kind"] not in READ and bool(e) and e.get("hop")):
             # (a hop ON FILE is asked whatever the careers page's answer, but

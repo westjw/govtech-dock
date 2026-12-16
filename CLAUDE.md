@@ -10339,7 +10339,12 @@ produced nothing", which the board counts as not read.
   A FORTNIGHT, its turn stamped when it is taken whatever comes of it
   (`plain_first`: not again while `tried` is after `asked` and inside
   FRESH_DAYS) - nor opened by the nightly with the caps reached
-  (`read_boards`' prefetch asks the same). A plain page the wide test hears is
+  (`read_boards`' prefetch asks the same). A plain page that leaves the
+  company's own site or ends in another record's part of it DID NOT OPEN
+  (`Reader._view`'s `plain_of_drawn`; a ninth blind review): the entry stays
+  and the page is drawn as before - it dropped the entry, and the page was
+  then taken plain every night and never drawn again; a robots.txt refusal
+  still drops it. A plain page the wide test hears is
   NOT ASKED and is drawn as before (`PLAIN_SAYS_NONE`, counted in the run's
   summary): its markup can carry rows a stylesheet hides - one careers page
   has two under its visible "There are no open positions available." - so a
@@ -10372,23 +10377,39 @@ produced nothing", which the board counts as not read.
   (`Reader._view`); with no browser turn, `Reader._carry` - and `on_file`,
   build_board's net - asks robots.txt and the site index of that page too.
   While the careers page leads there its hash is kept up, so one that changed
-  while its list did not is not asked again the next night. Not built: a list
-  one link away that answers "unclear" over the roles read off it keeps them
-  and is asked again each night inside the fortnight (`_record` keeps the read
-  on file, and its old `hop_hash` with it).
+  while its list did not is not asked again the next night. NOR WITH NO CALL
+  BACK (a ninth blind review): a careers page drawn tonight that changed,
+  whose call did not come back (the API refusing, the caps reached - a read
+  on file is still drawn to confirm), and that no longer leads there by
+  `follow_link`'s plain code loses the roles read one link away that night
+  (`Reader._draw`, `_led_elsewhere`; its own "unclear" on file, nothing
+  followed): carried, they stayed beside its "none" for 13 nights. Not
+  built: a list one link away that answers "unclear" over the roles read off
+  it keeps them and is asked again each night inside the fortnight (`_record`
+  keeps the read on file, and its old `hop_hash` with it).
 - **One wide test decides every hop and every plain-first ask (a design
   review, 2026-12-16).** "Says nothing is open" is ONE test,
   `says_nothing_open`, over every line of the page's WHOLE text (`all_text`,
   past TEXT_CAP, where the digest does not look): `NONE_SHAPE`;
-  `_NOTHING_OPEN` ("none at this time", "all positions have been filled", "not
-  accepting applications", hiring or recruiting paused or on hold in either
-  order, "fully staffed", "nothing open", "nothing posted", "nothing to see",
-  "our team is complete", "check back", "no results"); a bare status line
-  (`_filled`, `_FILLED_LINE`: "Positions filled", a table's "All positions |
-  Filled"); a list's heading with "None", "N/A", "TBD", "Coming soon", "check
-  back" or a talent network after it on its line or the next two
-  (`_LABEL_NO_ROLE`), or with a count of none ("Open Positions (0)", "Open
-  positions: 0", a "0" under it). A heading is found after any section label
+  `_NONE_STRICT`, the quote test's own net, so EVERY LINE IN WHICH `says_none`
+  TAKES A SENTENCE IS HEARD and the wide test is never the narrower of the two
+  (a ninth blind review: `NONE_SHAPE` allows four words where `_NONE_STRICT`
+  allows six, and had neither "presently" nor "recruiting", so "We are not
+  currently recruiting." and "We do not currently have any open career
+  opportunities." were hopped from, kept a hop on file for ever and had a
+  plain list kept); each net asked of the line as written AND as `_norm`
+  spells it (the quote is `_norm`'d before `says_none`: "We aren’t
+  recruiting", and a typographic "Don’t see a role?" is heard as the plain
+  one is); `_NOTHING_OPEN` ("none at this time", "all positions have been
+  filled", "not accepting applications", hiring or recruiting paused or on
+  hold in either order, "fully staffed", "nothing open", "nothing posted",
+  "nothing to see", "our team is complete", "check back", "no results",
+  "hiring freeze", "applications are closed", "no current hiring needs"); a
+  bare status line (`_filled`, `_FILLED_LINE`: "Positions filled", a table's
+  "All positions | Filled"); a list's heading with "None", "N/A", "TBD",
+  "Coming soon", "check back" or a talent network after it on its line or
+  the next two (`_LABEL_NO_ROLE`), or with a count of none ("Open Positions
+  (0)", "Open positions: 0", a "0" under it). A heading is found after any section label
   and at every colon, dash or table cell (`_a_list_heading`, `_HEAD_SEP`:
   "Careers - Open Positions (0)", "Current Openings | None"), the company's
   own name taken out first (`_less_the_name`: the record's name -
@@ -10428,13 +10449,21 @@ produced nothing", which the board counts as not read.
   confirmed with no call while unchanged. A first hop is still taken only off
   "unclear". Replayed with no model: 0 of 192 and 0 of 152 judged answers
   move, none of the 163 READ entries on file moves on an ordinary night, and
-  all 611 saved views decide the same. Nine checks pin the one-link rules:
+  all 611 saved views decide the same. After the ninth review's fix, the same
+  replays: 0 judged answers and 0 READ nights move, and 23 of the 611 saved
+  views are newly heard - every one by `NONE_SHAPE` on the `_norm`'d line
+  ("Don’t see your role?", "isn’t just a job"), none with a link to its list,
+  so no first hop moves; `_NONE_STRICT` and the three new phrases newly hear
+  none. Not built: phrasings neither net takes ("We do not have any current or
+  upcoming open positions.", "no new full time or part time job opportunities
+  available") still let a hop be taken. Ten checks pin the one-link rules:
   `check_page_reader_follows_one_link_to_its_list`,
   `check_page_reader_keeps_a_read_on_file_over_a_link_followed`,
   `check_page_reader_holds_a_list_split_over_pages`,
   `check_page_reader_counts_a_hop_in_its_caps`,
   `check_page_reader_drops_roles_read_off_a_page_it_may_no_longer_read`,
   `check_page_reader_asks_no_call_when_its_careers_page_no_longer_leads_to_its_list`,
+  `check_page_reader_the_wide_test_hears_every_none_the_quote_test_takes`,
   `check_page_reader_a_hop_on_file_ends_where_a_first_hop_is_refused`,
   `check_page_reader_a_hop_on_file_is_asked_whatever_its_careers_page_answers`,
   `check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_read`.
