@@ -9346,10 +9346,10 @@
  },
  "amano-mcgann::Sales Executive": {
   "verdict": "UNCLEAR",
-  "why": "Settled nothing new. The ad is not readable (the ADP career page is an empty shell and the posting has no ad text), so only the title 'Sales Executive' and three branch locations (Boston/Woburn MA, Fort Lauderdale/Pompano Beach FL, Totowa NJ) are known. The company is mixed, not government-first: it sells PARCS through geographic branches to hotels, offices, retail, healthcare and event venues as well as cities, airports and campuses, with no vertical sales team or state-and-local team named, so a generic branch seat is not safely SLED or MIXED. No commercial or federal wording in the title or",
+  "why": "Only a generic title and branch location are available; no ad text names a public-sector segment, and the company's profile says a generic title here is not safe to place on the public side.",
   "quote": null,
-  "on": "2026-11-30",
-  "by": "agent:scope-review-2026-11-30"
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
  },
  "econolite::Account Executive": {
   "verdict": "SLED",
@@ -9682,10 +9682,10 @@
  },
  "fiserv::Sales Executive Sr Professional I (SIP)": {
   "verdict": "UNCLEAR",
-  "why": "Stays UNCLEAR. The ad body is only 'TBD' plus salary and boilerplate: no buyer, team or segment word; the title is a generic Sales Executive label and (SIP) reads as a compensation-plan tag, not a seat. Tallahassee is no state-government signal: the careers feed files Florida field roles under it (the Orlando Clover posting sits there too). A generic seat with no ad at a vendor with a real public line is UNCLEAR, never B2B and never SLED. The first pass found the live page says the job has been filled.",
+  "why": "The ad body is just 'TBD' with no buyer, team, or segment information beyond boilerplate company description; nothing ties this to a public-sector line.",
   "quote": null,
-  "on": "2026-11-30",
-  "by": "agent:scope-review-2026-11-30"
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
  },
  "fiserv::Sales Executive, Card Manufacturing and Personalization": {
   "verdict": "B2B",
@@ -9934,10 +9934,10 @@
  },
  "qualtrics::Senior Account Executive - Account Management Organization": {
   "verdict": "UNCLEAR",
-  "why": "Unchanged: the profile does not settle it. Qualtrics names its public seats in the title (SLG, State and Local Government, K-12, Higher Education), so an unlabeled seat is not SLED by default, but the ad names no commercial buyer either, so B2B has no quote. Account Management Organization is the existing-accounts team, not a buyer, and Dallas hosts healthcare, life sciences, corporate, K-12 and SLG seats, so the location settles nothing.",
+  "why": "This is an unlabeled Account Management Organization seat with no SLG/K-12/Higher Ed marker and no named commercial vertical, so per the company's profile it cannot be called SLED, MIXED, or B2B.",
   "quote": null,
-  "on": "2026-11-30",
-  "by": "agent:scope-review-2026-11-30"
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
  },
  "qualtrics::Senior Account Executive New Logo - Dallas": {
   "verdict": "B2B",
@@ -10627,10 +10627,10 @@
  },
  "ibm::Account Executive - Confluent": {
   "verdict": "UNCLEAR",
-  "why": "Plain Confluent seat, no ad. Confluent sells to five industries and public sector is only one, so a bare title is not SLED (rule b). A separate '- SLED' sibling exists, which suggests this unlabeled seat is something else, but nothing in the title or the company's words quotes it as commercial or federal, so B2B is not allowed (rule a).",
+  "why": "Bare Confluent title with no ad; IBM is held until read and this gives no SLED quote, nor a commercial/federal one.",
   "quote": null,
-  "on": "2026-11-30",
-  "by": "agent:scope-review-2026-11-30"
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
  },
  "ibm::Account Executive - Confluent - SLED": {
   "verdict": "SLED",
@@ -10648,17 +10648,17 @@
  },
  "ibm::Enterprise Account Executive - Confluent": {
   "verdict": "UNCLEAR",
-  "why": "'Enterprise' is a sales-segment word, and with a separate '- SLED' seat it leans commercial. But IBM's own pages use 'enterprise' for every buyer, including its government clients, and there is no ad, so the title alone is not a quotable commercial or federal seat. Left UNCLEAR rather than risk taking a real SLED job off the board.",
+  "why": "Only 'Enterprise' qualifies the title, which the profile says is not enough for B2B, and there is no ad to confirm SLED.",
   "quote": null,
-  "on": "2026-11-30",
-  "by": "agent:scope-review-2026-11-30"
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
  },
  "ibm::Regional Sales Director - Confluent": {
   "verdict": "UNCLEAR",
-  "why": "Sales-leadership title with a US-wide region and no ad or segment word. Could cover commercial, SLED or federal territories at Confluent. The profile gives no way to place it.",
+  "why": "US-wide sales leadership title with no ad or segment word to place it as SLED, commercial, or federal.",
   "quote": null,
-  "on": "2026-11-30",
-  "by": "agent:scope-review-2026-11-30"
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
  },
  "ibm::Technology Seller - Spring Co-op Sales Program 2027": {
   "verdict": "UNCLEAR",
@@ -10669,17 +10669,17 @@
  },
  "ibm::Technology Seller Intern - Entry Level Sales Program 2027": {
   "verdict": "UNCLEAR",
-  "why": "Same as the co-op program: an IBM-wide early-career seller seat with no buyer segment in the title and no ad. Not safe as SLED, no quote for B2B or FEDERAL.",
+  "why": "Generic early-career seller program title with no buyer segment named and no ad.",
   "quote": null,
-  "on": "2026-11-30",
-  "by": "agent:scope-review-2026-11-30"
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
  },
  "ibm::Technology Seller \u2013 Entry Level Sales Program 2027": {
   "verdict": "UNCLEAR",
-  "why": "Same early-career IBM seller program. Nothing in the title or the company's careers pages places it in a state-and-local, commercial or federal segment.",
+  "why": "Generic early-career seller program title with no buyer segment named and no ad.",
   "quote": null,
-  "on": "2026-11-30",
-  "by": "agent:scope-review-2026-11-30"
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
  },
  "kaltura-inc::Enterprise Account Executive, Education": {
   "verdict": "MIXED",
@@ -10907,10 +10907,10 @@
  },
  "amazon-web-services::Sr. ProServe Sales Manager, U.S. Cross Industry Professional Services": {
   "verdict": "UNCLEAR",
-  "why": "Still UNCLEAR. 'U.S. Cross Industry' names no buyer type, public or private, and carries none of AWS's public tags (WWPS, SLG, FedCiv, FED, DoW) nor a commercial vertical tag; the 'enterprise cloud' sentence is org boilerplate that also appears in the federal FedCiv posting. Nothing to quote.",
+  "why": "The title names no buyer type (no SLG/WWPS/FedCiv tag, no commercial vertical), and the ad's language is generic enterprise cloud boilerplate that does not settle public vs private.",
   "quote": null,
-  "on": "2026-11-30",
-  "by": "agent:scope-review-2026-11-30"
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
  },
  "amazon-web-services::Sr. Worldwide Specialist Seller - Amazon Connect, Amazon Connect Sales Team - WWPS": {
   "verdict": "SLED",
@@ -10963,10 +10963,10 @@
  },
  "esri::Account Manager - Native Nations": {
   "verdict": "UNCLEAR",
-  "why": "Buyers are tribal governments and tribal enterprises. Esri lists Tribal under both State and Local Government and National Government, but this seat sits on the National Government account team and (per the first pass) wants federal experience. Tribal governments are neither state/local nor US federal, so the profile does not settle it; an owner ruling is needed.",
-  "quote": "National Government account team",
-  "on": "2026-11-30",
-  "by": "agent:scope-review-2026-11-30"
+  "why": "This is Esri's National Government (federal) account team serving tribal customers; tribal governments are neither US state/local nor clearly federal, and the ad requires federal government experience, so the buyer segment doesn't clearly settle as SLED.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
  },
  "esri::Account Manager - Transit": {
   "verdict": "SLED",
@@ -10991,10 +10991,10 @@
  },
  "esri::Account Manager \u2013 Natural Resources": {
   "verdict": "UNCLEAR",
-  "why": "Esri's own Natural Resources page lists agriculture, forestry, mining, petroleum, pipeline and renewables in business language, which leans commercial. But the ad head names no buyer, so no quote supports B2B. Esri files public natural-resource agencies under State and Local Government, and this seat is not labelled Commercial like its San Antonio siblings, so a public agency seat cannot be ruled out. Left for the owner.",
-  "quote": "natural resources account team",
-  "on": "2026-11-30",
-  "by": "agent:scope-review-2026-11-30"
+  "why": "Esri's Natural Resources account team serves agriculture, forestry, mining, petroleum, pipeline and similar commercial industries per the company profile, but the ad itself names no specific buyer type, so neither SLED nor B2B is supported by the ad's own words.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
  },
  "esri::Account Manager \u2013 Utilities, Telecom, Rail": {
   "verdict": "B2B",
@@ -11012,10 +11012,10 @@
  },
  "esri::GIS Account Manager": {
   "verdict": "UNCLEAR",
-  "why": "Generic seat: the ad says 'various industries' and names no buyer. Esri is a mixed company that sells to commercial, federal and state/local buyers, so a generic Esri seat is not SLED, and nothing in the ad can be quoted for B2B either.",
-  "quote": "passion for various industries",
-  "on": "2026-11-30",
-  "by": "agent:scope-review-2026-11-30"
+  "why": "The ad is generic, naming 'various industries' and no specific buyer segment, and Esri is a mixed-buyer company held until read, so this cannot be placed as SLED or MIXED.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
  },
  "esri::GIS Account Manager - Commercial": {
   "verdict": "B2B",
@@ -11124,10 +11124,10 @@
  },
  "oracle::Applications Sales Representative III": {
   "verdict": "UNCLEAR",
-  "why": "Generic Oracle applications-sales stub with no SLED, public-sector, vertical or segment word. Oracle is mixed with a larger commercial side, so a bare title is not safe as SLED, and no quote supports B2B. Stays UNCLEAR.",
+  "why": "B2B not shown by the role's own words, so unclear: The ad names a commercial vertical (Energy & Construction) and Enterprise accounts, matching Oracle's own non-gov markers, with no SLED or public-sector language anywhere.",
   "quote": null,
-  "on": "2026-11-30",
-  "by": "agent:scope-review-2026-11-30"
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
  },
  "oracle::Applications Sales Representative V": {
   "verdict": "UNCLEAR",
@@ -11243,10 +11243,10 @@
  },
  "oracle::NA Sales Representative, Applications - Opower": {
   "verdict": "UNCLEAR",
-  "why": "Opower is Oracle Utilities' customer-engagement product; Oracle lists Utilities as its own industry (energy and water), apart from Government and Public Safety, and the ad says utility leaders without saying public or investor-owned. Public utilities are SLED and energy companies are B2B, so neither can be quoted. Stays UNCLEAR.",
+  "why": "Opower sells to electric and gas utilities broadly, which can be public or investor-owned, and the ad does not specify public-sector buyers.",
   "quote": null,
-  "on": "2026-11-30",
-  "by": "agent:scope-review-2026-11-30"
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
  },
  "oracle::NA Sales Representative, Applications - Retail (West Coast)": {
   "verdict": "B2B",
@@ -11523,10 +11523,10 @@
  },
  "oracle::Sales Representative, CSS NA, SaaS Co-Prime - Northeast": {
   "verdict": "UNCLEAR",
-  "why": "Generic Oracle customer-success sales stub (Northeast) with no vertical, segment or public word. Not safe as SLED for a mixed company and no B2B quote. Stays UNCLEAR.",
+  "why": "Generic territory/vertical sales stub with no SLED, public-sector, vertical or segment word identifying the buyer.",
   "quote": null,
-  "on": "2026-11-30",
-  "by": "agent:scope-review-2026-11-30"
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
  },
  "oracle::Senior Sales Representative, CSS NA - Comms & Media": {
   "verdict": "B2B",
@@ -11963,11 +11963,11 @@
   "by": "agent:scope-review-2026-11-30"
  },
  "brandkit::B2B SaaS BD/Sales Executive (Hybrid, Base Salary + Commission)": {
-  "verdict": "UNCLEAR",
-  "why": "Changed from B2B: the first reader's quote does not name commercial buyers. The ad's only buyer line is \"We sell to organisations with mid-size marketing teams typically\", and the same ad says the firm has \"a strong presence in the National and Local Government, Economic Development, and Tourism sectors in several markets\"; the site's sector menu lists government, education, tourism boards and also retail and financial services. The title's \"B2B\" is the company's SaaS label, not a statement that buyers are private. It leans non-SLED (5-person New Zealand firm, no US territory, generalist marke",
-  "quote": null,
-  "on": "2026-11-30",
-  "by": "agent:scope-review-2026-11-30"
+  "verdict": "MIXED",
+  "why": "The ad itself states the company has a strong presence in National and Local Government, Economic Development, and Tourism sectors, which are public-sector buyers alongside other industries, meeting the quote requirement for MIXED at a held-until-read company.",
+  "quote": "We have a strong presence in the National and Local Government, Economic Development, and Tourism sectors in several markets.",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
  },
  "cloudflare::Senior Account Executive, Startups (Southeast) (opens in a new tab) Sales \u00b7 , US Today Date posted:": {
   "verdict": "UNCLEAR",
@@ -15755,5 +15755,1012 @@
   "quote": null,
   "on": "2026-12-12",
   "by": "agent:role-review-ci-2026-12-12"
+ },
+ "fiserv::Account Manager Sr Professional II": {
+  "verdict": "UNCLEAR",
+  "why": "The ad describes generic account management duties with no named client segment, buyer type, or product line that would place it in the public sector.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "fiserv::Outside Sales Representative ( BC- Orlando) Weekends": {
+  "verdict": "B2B",
+  "why": "The ad explicitly targets restaurant owners and business owners via Restaurant Depot, a private small-business merchant channel with no government buyer mentioned.",
+  "quote": "Proactively engage with business owners & restauranteurs within Restaurant Depot, initiating face-to-face conversations to identify their needs and offer tailored solutions.",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "fiserv::Senior Account Manager": {
+  "verdict": "UNCLEAR",
+  "why": "The ad describes operational account management for unnamed clients within banking or fintech experience, with no government, education, or public-sector buyer named.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "amazon-web-services::District Sales Manager, ISV": {
+  "verdict": "B2B",
+  "why": "The role leads a district of ISV accounts building and selling software across commercial industries (HCLS, Media, Retail, Auto, Manufacturing), with heavy PE-portfolio engagement; no public-sector buyer is named.",
+  "quote": "representing our Cross-Industry team (Customers building and selling Software across HCLS, Media, Retail, Auto, Manufacturing Industries)",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "amazon-web-services::District Sales Manager, ISV Security": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: The role owns a district of independent software vendors that build and sell cybersecurity products to their own end customers, engaging CISOs/CTOs and PE operating partners, with no government buyer mentioned.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "oracle::NA AI Data Platform Sales Representative, State and Local - Dallas/Houston": {
+  "verdict": "SLED",
+  "why": "Title and ad explicitly restrict this role to State & Local Government accounts in named Texas counties, matching Oracle's own SLED markers.",
+  "quote": "specifically for State & Local Government",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "oracle::NA Sales Representative, E&U, M&T Software Sales Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Energy and utilities/manufacturing & transportation territory covers both public utilities and private energy/manufacturing companies, and the ad names 'enterprise energy and utilities territory' without specifying public buyers.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "oracle::Oracle NetSuite - Account Executive - Corporate - Business Services - West": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: Title names the Corporate segment and Business Services vertical, both listed among Oracle's own non-gov markers, and the ad describes a generic commercial customer base with no government mention.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "adobe::Account Director, Enterprise Sales - HLS": {
+  "verdict": "UNCLEAR",
+  "why": "This role targets Healthcare and Life Sciences enterprise customers, with no mention of state/local government, SLED, or education buyers, so it stays unclear under the held-until-read policy.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "adp::Sales Manager - National Accounts": {
+  "verdict": "UNCLEAR",
+  "why": "Role is an Enterprise Accounts sales manager role in India selling HCM/payroll outsourcing to businesses with B2B selling experience required; no government or public sector mention appears.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "adp::Sales Representative- Insurance": {
+  "verdict": "UNCLEAR",
+  "why": "This Digital Sales Associate role sells payroll, tax, HR and benefits to companies from Fortune 100 to small businesses, with no mention of government, education, or public sector buyers.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "airgarage::Account Executive (Detroit, MI)": {
+  "verdict": "UNCLEAR",
+  "why": "Ad targets property owners, managers and brokers in commercial real estate, consistent with the company's private-sector profile; no public-sector buyer named, so it stays unclear rather than a confident B2B call since company is held until read.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "airgarage::Account Executive (San Diego, CA)": {
+  "verdict": "UNCLEAR",
+  "why": "Ad targets property owners, managers and brokers in commercial real estate, matching the company's private-sector profile; no city, airport or public buyer named in the role's own words.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "badger-meter::Sales Manager- Midwest": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text to show whether this sits on the municipal water or the commercial/industrial side of Badger Meter, so it cannot be placed by title alone at a held-until-read company.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "buspatrol::Regional Sales Manager - Florida": {
+  "verdict": "SLED",
+  "why": "The role explicitly sells to school districts, law enforcement, and municipalities, guiding public-sector RFPs and procurement, consistent with the company's SLED-only profile.",
+  "quote": "you will help school districts, law enforcement agencies, municipalities, and other community stakeholders evaluate and adopt BusPatrol's violator-funded safety programs",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "catalis::Account Executive (Tax & CAMA)": {
+  "verdict": "SLED",
+  "why": "Tax and CAMA is a government-only product line (property tax billing and mass appraisal for counties and assessors) per the company profile, and the title itself names this line.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "cloudflare::Senior Account Executive, Startups (Bay Area) (opens in a new tab) Sales \u00b7 , San Francisco, US Today Date posted:": {
+  "verdict": "UNCLEAR",
+  "why": "This is a Digital Native/Startups segment role selling to venture-backed tech companies, a commercial segment with no public-sector words; at a company held until read this stays unclear rather than B2B without being shown.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "cloudflare::Senior Majors Account Executive - Austin (opens in a new tab) Sales \u00b7 , Austin, TX Yesterday Date posted:": {
+  "verdict": "UNCLEAR",
+  "why": "Majors/Enterprise Field Sales role targeting CIOs/CISOs/CTOs with no state, local, or education wording, so it waits unclear at this held-until-read company.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "courtreserve::Senior SMB Account Executive": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text exists beyond the generic title, and the company's profile says this would likely be private club/franchise sales, but there's no quote establishing public-sector buyers so the role stays unresolved.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "cribl-inc::Regional Sales Manager, Civilian DoE": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: The ad explicitly and repeatedly names the Department of Defense (Army) as the buyer for this specific role, a federal agency out of scope.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "crowdstrike::Corporate Account Executive (Remote, PER)": {
+  "verdict": "UNCLEAR",
+  "why": "Generic corporate account executive title with no ad text and no public-sector terms; company is held until read and profile indicates business-first buyers by default.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "docusign-inc::Account Executive, Commercial Sales": {
+  "verdict": "UNCLEAR",
+  "why": "Title explicitly names Commercial Sales and the ad describes install-base commercial accounts, consistent with business buyers per the company profile; no SLED or MIXED quote present so it stays held.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "docusign-inc::Account Executive, Small to Medium Business - Install": {
+  "verdict": "UNCLEAR",
+  "why": "Title names Small to Medium Business, a segment the profile marks as business buyers, and the ad targets SMB customer acquisition with no government language.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "earthdaily::Account Executive, MEA": {
+  "verdict": "UNCLEAR",
+  "why": "The role is explicitly based in and territory-focused on the Middle East (UAE/Dubai/Bahrain), so any government accounts referenced are foreign governments, not US state or local government, making it out of scope rather than SLED/MIXED for this board.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "everbridge::Strategic Account Executive, Major Accounts": {
+  "verdict": "UNCLEAR",
+  "why": "The ad targets Fortune 500 companies and organizations with over 50,000 employees, with no mention of government or public sector buyers; held-until-read company requires explicit SLED/MIXED quote to post.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "ge-vernova::Sr Sales Manager - Proposals": {
+  "verdict": "UNCLEAR",
+  "why": "Held-until-read company with mixed public/private buyers; generic proposals sales title with no ad text gives no words naming a public-sector buyer, so it stays unclear.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "genesys::Director, Enterprise Sales - Enterprise East": {
+  "verdict": "UNCLEAR",
+  "why": "Title names Enterprise, a commercial segment marker at Genesys, with no quote naming state, local government or education buyers; held until read with no qualifying quote.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "gitlab::Commercial Account Executive, Financial Services - US Midwest": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: The role explicitly targets commercial mid-market companies in the Financial Services segment, a private industry vertical, with no mention of government or public-sector buyers.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "gitlab::Major Account Executive, Financial Services - Southeast": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: The role is on the FINS Enterprise team selling to large regulated private enterprises in Financial Services, with no SLED or public-sector language in the ad.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "govworx::Account Executive": {
+  "verdict": "UNCLEAR",
+  "why": "No profile exists yet for GovWorx, and this is a generic title with no ad text to confirm buyers, though it serves public safety agencies.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "govworx::Client Account Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No profile exists yet for GovWorx, and this is a generic title with no ad text to confirm buyers.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "govworx::National Sales Director": {
+  "verdict": "UNCLEAR",
+  "why": "No profile exists yet for GovWorx, and this is a generic title with no ad text to confirm buyers.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "granicus::Account Executive - Atlanta, GA": {
+  "verdict": "SLED",
+  "why": "Role is on the Local Government sales team managing a portfolio of government customers, matching Granicus's SLED generic-title profile.",
+  "quote": "join our Local Government sales team",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "granicus::Account Executive - Georgia, South Carolina": {
+  "verdict": "SLED",
+  "why": "Role is on the Local Government sales team managing a portfolio of government customers, matching Granicus's SLED generic-title profile.",
+  "quote": "join our Local Government sales team",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "granicus::Account Executive - Kentucky, Tennessee, Arkansas": {
+  "verdict": "SLED",
+  "why": "Role is on the Local Government sales team managing a portfolio of government customers, matching Granicus's SLED generic-title profile.",
+  "quote": "join our Local Government sales team",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "granicus::Account Executive - New Jersey, Maryland, Delaware": {
+  "verdict": "SLED",
+  "why": "Role is on the Local Government sales team managing a portfolio of government customers, matching Granicus's SLED generic-title profile.",
+  "quote": "join our Local Government sales team",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "granicus::Account Executive - Phoenix,AZ": {
+  "verdict": "SLED",
+  "why": "Role explicitly targets local government technology sales and net-new logo acquisition in local government, no private buyers named.",
+  "quote": "a technology sales background in local government to expand our market presence through net-new logo acquisition",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "granicus::Account Executive - St. Louis, MO": {
+  "verdict": "SLED",
+  "why": "Role is on the Local Government sales team managing a portfolio of government customers, matching Granicus's SLED generic-title profile.",
+  "quote": "join our Local Government sales team",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "granicus::Account Executive - Washington DC Metro": {
+  "verdict": "SLED",
+  "why": "Role is on the Local Government sales team managing a portfolio of government customers, matching Granicus's SLED generic-title profile.",
+  "quote": "join our Local Government sales team",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "granicus::Enterprise Account Executive - Special District - Health & Housing (National)": {
+  "verdict": "SLED",
+  "why": "Ad names public housing authorities and public hospital/health districts as the buyers, all government special districts, with named accounts confirming this.",
+  "quote": "Public housing authorities, hospital and healthcare districts, and public health plans and behavioral health authorities are the Special Districts",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "here-technologies::Senior Strategic Account Manager": {
+  "verdict": "UNCLEAR",
+  "why": "This is an enterprise account role across DACH focused on enterprise software, SaaS, logistics and mobility customers, with no mention of state or local government buyers, so it does not meet the quote bar required to put a held company role on the board.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "hyland::Senior Account Executive, Healthcare Enterprise Imaging": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: The role explicitly targets health systems, hospitals, and healthcare organizations with no mention of government or public-sector buyers, naming private healthcare buyers for this specific role.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "kev-group::Account Executive - Pacific Northwest": {
+  "verdict": "SLED",
+  "why": "The ad explicitly names the buyer as School District Business Officials, a public K-12 government customer, consistent with the company's government-first profile.",
+  "quote": "introducing KEV's School Cash Suite of solutions to C-level School District Business Officials in your assigned territory",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "lightcast::Account Executive - 1118": {
+  "verdict": "SLED",
+  "why": "The ad explicitly targets higher education, stating the role helps colleges and universities use Lightcast's workforce analytics to align academic programs with labor market demand.",
+  "quote": "helping colleges and universities leverage Lightcast's workforce analytics to address institutional challenges and align academic programs with labor market demand",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "lightcast::Account Executive II - 1115": {
+  "verdict": "UNCLEAR",
+  "why": "The quote only lists acceptable candidate backgrounds (Education, Public Sector, or EdTech experience), not the role's actual customer base or territory, and the rest of the ad is generic sales language without naming buyers.",
+  "quote": "Experience in Education, Public Sector, or EdTech required",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "mark43::Account Executive, ForceMetrics (South East)": {
+  "verdict": "SLED",
+  "why": "The role explicitly sells to law enforcement agencies, command staff, and crime analysts, and references public sector procurement, RFPs, and budget cycles, matching Mark43's government-first profile.",
+  "quote": "Met with law enforcement executives, command staff, crime analysts, and technology leaders to understand their challenges and identify how ForceMetrics could improve their operations.",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "medsuite::Sales Enterprise Account Executive": {
+  "verdict": "UNCLEAR",
+  "why": "Generic enterprise AE title with no ad text; MedSuite is held until read and per its profile a generic title targets mixed/private provider orgs rather than explicitly government, so no quote places it in SLED without more.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "momentus-technologies::Account Manager (B2B SaaS)": {
+  "verdict": "UNCLEAR",
+  "why": "Company is held until read and sells to a mixed audience; the generic title plus explicit 'B2B SaaS' label gives no public-sector quote to confirm SLED or MIXED.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "motorola-solutions::Regional Sales Manager - Government (Video)": {
+  "verdict": "UNCLEAR",
+  "why": "The title says only Government with no ad text to confirm state/local versus federal buyers, and the company is held until read so a bare generic-but-government title does not settle it without a quote naming state or local government specifically.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "motorola-solutions::Regional Sales Manager - Video (Central)": {
+  "verdict": "UNCLEAR",
+  "why": "Generic Video regional title with no ad and no government marker; profile says generic titles don't settle the buyer here.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "motorola-solutions::Regional Sales Manager - Video (Northeast)": {
+  "verdict": "UNCLEAR",
+  "why": "Generic Video regional title with no ad and no government marker; profile says generic titles don't settle the buyer here.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "motorola-solutions::Regional Sales Manager - Video (Southeast)": {
+  "verdict": "UNCLEAR",
+  "why": "Generic Video regional title with no ad and no government marker; profile says generic titles don't settle the buyer here.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "motorola-solutions::Regional Sales Manager - Video (West)": {
+  "verdict": "UNCLEAR",
+  "why": "Generic Video regional title with no ad and no government marker; profile says generic titles don't settle the buyer here.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "motorola-solutions::Senior VS&A Channel Account Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Channel Account Manager seats are flagged commercial in the profile but there is no ad text here to confirm; treated as unresolved without a quote.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "mprest::International Sales Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No profile exists yet for this company, and this generic title gives no indication of whether the buyers are state/local government, municipalities, utilities, or defense/federal customers; no ad text is available to clarify.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "netchex::HigherMe Account Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Generic account manager title with no ad text; at this business-first company held until read, this does not rise to SLED or MIXED without a quote naming public-sector buyers.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "omnitronics-inc::West Coast Sales Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Generic sales title with no ad text or sector qualifier at a company that sells to mixed public and private buyers; held until read with no quote to place it in SLED or B2B.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "overgrad::Full-Cycle Account Executive": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting page could be read for this opening; the quoted phrase comes from the company profile, not this role's own words, so there is nothing from the role itself to confirm its buyers.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "palo-alto-networks::Regional Sales Manager - Albania & Kosovo": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text beyond title and location; selling to Albania/Kosovo could be government or business buyers and is outside US SLED scope regardless, so it is unresolved rather than confidently FEDERAL without a quote.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "planstreet::Sales Representative": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text exists beyond a generic title at a company held until read with mixed government/nonprofit buyers, so there are no role-specific words to confirm a public-sector seat.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "playmetrics::Account Executive - Motion": {
+  "verdict": "UNCLEAR",
+  "why": "PlayMetrics is business-first with no government buyers found, and this generic title has no ad to show a SLED seat; it waits per the held-until-read rule.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "playmetrics::Account Executive - Soccer": {
+  "verdict": "UNCLEAR",
+  "why": "PlayMetrics is business-first with no government buyers found, and this generic title has no ad to show a SLED seat; it waits per the held-until-read rule.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "playon::Strategic Account Manager": {
+  "verdict": "UNCLEAR",
+  "why": "SLED not shown by the role's own words at a company held until read: The role's own words name a territory of school and district accounts for digital ticketing adoption, which matches the profile's K-12 school rule and is a public education buyer.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "psyrin::Founding Account Executive": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text is available beyond a generic title, and the company's buyers are business-first (behavioral health clinics and addiction centers); without the role's own words naming public-sector buyers it must wait.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "pulse-for-good::AI Solutions Sales Representative \u2014 Part Time": {
+  "verdict": "UNCLEAR",
+  "why": "No profile exists for this company yet, and with no ad text beyond a generic sales title, the buyer base cannot be determined even though the company description suggests health/human-services organizations which could include public agencies.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "samsara::Core Account Executive": {
+  "verdict": "UNCLEAR",
+  "why": "No Public Sector designation in title or ad; this is a general Core Enterprise AE role covering broad industries with no public-sector quote, so it waits per the held-until-read rule.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "samsara::Inside Sales Manager, Account Development": {
+  "verdict": "UNCLEAR",
+  "why": "This is a UK-based inside sales manager role for a general ADR team covering UK&I and Continental Europe with no public sector or government language.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "screencomply::Enterprise Account Executive": {
+  "verdict": "UNCLEAR",
+  "why": "Generic enterprise AE title with no ad text, and ScreenComply's profile requires a vertical qualifier to determine if it targets higher ed or commercial buyers.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "scylla-ai::Account Executive": {
+  "verdict": "UNCLEAR",
+  "why": "No profile exists yet for this company, and with no ad text to read, a generic Account Executive title alone cannot settle whether buyers are public or private.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "tcp-software::Enterprise Growth Account Executive": {
+  "verdict": "UNCLEAR",
+  "why": "No profile exists for this company yet and the generic title alone does not settle who it sells to.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "tcp-software::Growth Account Executive": {
+  "verdict": "UNCLEAR",
+  "why": "No profile exists for this company yet and the generic title alone does not settle who it sells to.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "tcp-software::Mid Market Account Executive - SLED": {
+  "verdict": "SLED",
+  "why": "The title itself explicitly names the SLED segment, which is the role's own words placing it in state and local government sales regardless of the company having no profile yet.",
+  "quote": "Mid Market Account Executive - SLED",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "tcp-software::Mid-Market Account Executive": {
+  "verdict": "UNCLEAR",
+  "why": "No profile exists for this company yet and the generic title alone does not settle who it sells to.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "tcp-software::Mid-Market Sales Manager (SLED)": {
+  "verdict": "SLED",
+  "why": "The title itself explicitly names the SLED segment, which is the role's own words placing it in state and local government sales regardless of the company having no profile yet.",
+  "quote": "Mid-Market Sales Manager (SLED)",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "teledyne-flir::Account Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Teledyne FLIR has no profile here, and this generic title with no ad does not itself settle whether buyers are public or private.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "teledyne-flir::Inside Sales Representative \u2013 Machine Vision & Automation (US Pacific Northwest)": {
+  "verdict": "UNCLEAR",
+  "why": "No profile exists for this company and no ad text names buyers; the title alone referencing machine vision and automation does not establish private-only buyers without an ad, and the company has not been understood yet.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "thomson-reuters::Commercial Account Executive": {
+  "verdict": "UNCLEAR",
+  "why": "Generic commercial title with no ad; per profile this is UNCLEAR and held until read, not B2B.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "thomson-reuters::LSEG Account Manager - Reuters": {
+  "verdict": "UNCLEAR",
+  "why": "No ad and a generic account manager title tied to Reuters/LSEG; nothing names a US state or local buyer.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "thomson-reuters::Sales Manager, Growth - Corporates SMB": {
+  "verdict": "UNCLEAR",
+  "why": "Title names Corporates SMB, a commercial segment, but with no ad to confirm and per profile generic titles stay UNCLEAR until read.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "trimble::Sales Director": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or product line named; a bare title at Trimble cannot be assumed to be the state-and-local Unity/Cityworks line versus construction, geospatial or logistics.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "vaisala::Senior Sales Manager": {
+  "verdict": "FEDERAL",
+  "why": "The role's actual responsibilities name only federal accounts (NOAA, NWS, FAA, DoD, ECCC) and the role is titled with responsibility for key federal accounts; the single generic B2G mention of state and local is not matched by any named state or local buyer in the ad.",
+  "quote": "you will have responsibility for key federal accounts, business development, and large programs",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "vector-solutions::Account Executive - Education Partnerships": {
+  "verdict": "UNCLEAR",
+  "why": "Despite the 'Education' title, the ad explicitly says this role targets non-traditional markets like nonprofits, associations, youth-serving organizations, staffing and substitute agencies, not public school districts or SLED education buyers.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "via::Senior Account Executive (Remix)": {
+  "verdict": "MIXED",
+  "why": "The ad explicitly names both public agencies and private-sector stakeholders as targets within one territory, confirming the mixed call.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "wavetronix::Sales Manager (CA)": {
+  "verdict": "SLED",
+  "why": "Regional technical-sales seat in a US territory selling traffic detection to transportation agencies and traffic engineers, matching the company's government-first profile with no disqualifying markers.",
+  "quote": "Our sales team works with traffic engineers, transportation agencies, consultants, and other industry professionals to help solve traffic challenges and improve transportation systems.",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "wavetronix::Sales Manager (TX)": {
+  "verdict": "SLED",
+  "why": "Same regional technical-sales role in a US territory selling radar detection to transportation agencies and traffic engineers, consistent with the company's SLED profile.",
+  "quote": "Our sales team works with traffic engineers, transportation agencies, consultants, and other industry professionals to help solve traffic challenges and improve transportation systems.",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "workday::Medium Enterprise Customer Base Account Executive - Manufacturing": {
+  "verdict": "B2B",
+  "why": "Manufacturing is explicitly listed as a non-gov commercial vertical marker in the company profile, and the title names it directly.",
+  "quote": "Medium Enterprise Customer Base Account Executive - Manufacturing",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "workday::Medium Enterprise | Customer Base | Account Executive | Local Government": {
+  "verdict": "SLED",
+  "why": "Title names Local Government, a gov marker the profile says applies even under a Medium Enterprise or Large Enterprise segment label.",
+  "quote": "Medium Enterprise | Customer Base | Account Executive | Local Government",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "workday::Principal, Partner Account Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No vertical, segment, or ad text identifies the buyers for this partner-facing role.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "zoll-medical::Associate Territory Manager - Iowa City": {
+  "verdict": "UNCLEAR",
+  "why": "A bare title with no ad text at a mixed-buyer company held until read; no indication of which business unit this seat belongs to.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "verkada::Channel Solutions Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Describes technical enablement of channel/reseller partners generally, naming no public-sector buyer segment.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "e4feeffcdeec5ad4"
+ },
+ "verkada::Communications Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Mentions school security as one of several vertical narratives but the role itself is a general press/media function naming no specific public-sector buyer it serves.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "70f4d5f9cbae50a3"
+ },
+ "verkada::Director of Firmware Engineering, Cameras": {
+  "verdict": "UNCLEAR",
+  "why": "Pure firmware engineering leadership role for the camera product line with no buyer segment named.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "1a5f94a26e4f78b8"
+ },
+ "verkada::Director, Global Enterprise Accounts": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: The role's own words restrict it to leading a team acquiring and expanding Fortune 500 accounts, a commercial-only target with no public buyer named for this job.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "cff505552c4f6bd0"
+ },
+ "verkada::Embedded Linux Security Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Device security engineering role with no named buyer or vertical.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "7aef261cdc2dd6d2"
+ },
+ "verkada::Embedded Software Engineer, Access Control": {
+  "verdict": "UNCLEAR",
+  "why": "Engineering role on the Access Control product line, no buyer segment named.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "1ece30c9276cf471"
+ },
+ "verkada::Engineering Manager - Storage Systems": {
+  "verdict": "UNCLEAR",
+  "why": "Engineering management role for camera storage infrastructure, no buyer named.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "bcc4ca4ea3dd59ef"
+ },
+ "verkada::Global Solutions Engineer": {
+  "verdict": "B2B",
+  "why": "The role's own words name its purpose as expanding upmarket into Fortune 500 companies, a private-sector target with no SLED buyer named.",
+  "quote": "expand the Verkada footprint upmarket into Fortune 500 companies",
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "5f723f1f1da94131"
+ },
+ "verkada::Hardware Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Electrical hardware engineering role in Taipei with no buyer segment named.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "59f2c73ad18aebe6"
+ },
+ "verkada::Head of Marketing Operations": {
+  "verdict": "UNCLEAR",
+  "why": "Internal marketing operations and demand-gen tooling role, no buyer segment named.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "291a6c8ec96283da"
+ },
+ "verkada::Lead Embedded Linux Engineer - Intercom": {
+  "verdict": "UNCLEAR",
+  "why": "Engineering role on the Intercom product line, no buyer segment named.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "d915dcb98154b4b6"
+ },
+ "verkada::Lead Product Manager, New Alarms Product": {
+  "verdict": "UNCLEAR",
+  "why": "Product management role names retail and manufacturing customers but no public-sector buyer segment.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "821cfa779208e2bc"
+ },
+ "verkada::Project Architect, Global Services": {
+  "verdict": "UNCLEAR",
+  "why": "Describes post-sales deployment and training for large customers generally without naming public-sector buyers.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "b211a8cadbb4423c"
+ },
+ "verkada::Sales Development Representative (AAE), Bay Area": {
+  "verdict": "UNCLEAR",
+  "why": "Generic sales development role promoting into Mid-Market Account Executive track with no named public-sector buyers.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "23019350cbbac146"
+ },
+ "verkada::Sales Development Representative (AAE), Phoenix": {
+  "verdict": "UNCLEAR",
+  "why": "Same Verkademy SDR program description with no public-sector buyer named in the role's own words.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "88d90a4e1d219a7d"
+ },
+ "verkada::Sales Strategy & Operations Renewals Associate (Sr)": {
+  "verdict": "UNCLEAR",
+  "why": "Internal sales operations/renewals analytics role with no buyer segment named.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "6080547a69d9f1cf"
+ },
+ "verkada::Sales Strategy and Operations Associate": {
+  "verdict": "UNCLEAR",
+  "why": "Internal sales strategy and operations role with no named buyer segment.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "63be2da37b77be8a"
+ },
+ "verkada::Sales Strategy and Operations Division Lead": {
+  "verdict": "UNCLEAR",
+  "why": "Internal strategy/operations leadership role supporting sales org broadly, no named buyer segment.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "d695f65acbeb3441"
+ },
+ "verkada::Senior Backend Engineer - Virtual Guard": {
+  "verdict": "UNCLEAR",
+  "why": "Builds backend AI detection systems described as protecting schools, hospitals, and businesses generally, not tied to a specific public buyer or government line.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "5fde61741387b975"
+ },
+ "verkada::Senior Backend Engineer, Growth": {
+  "verdict": "UNCLEAR",
+  "why": "Builds growth engineering/applied AI tools for Sales and Marketing teams internally, no buyer segment named.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "39166ec9ac3fc53c"
+ },
+ "verkada::Senior Backend Software Engineer - Workplace Products": {
+  "verdict": "UNCLEAR",
+  "why": "General backend engineering role for a flagship software product line with no buyer segment named.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "2070f563b5db8d48"
+ },
+ "verkada::Senior Director/ VP, People Operations": {
+  "verdict": "UNCLEAR",
+  "why": "Internal HR/People operations leadership role, no buyer named.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "9bc7d5d2dd6cf6cb"
+ },
+ "verkada::Senior Embedded Linux Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Builds intercom product firmware for customers generally, no public-sector buyer named.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "a39a90492ff89786"
+ },
+ "verkada::Senior Frontend Engineer, Business Systems": {
+  "verdict": "UNCLEAR",
+  "why": "Internal business systems engineering for resellers, finance, and internal teams, no public-sector buyer named.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "90acf444fbe2a4c6"
+ },
+ "verkada::Senior Marketing Operations Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Internal marketing operations role with no mention of which customer segment it serves.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "396add9864f4f5b1"
+ },
+ "verkada::Senior People Business Partner, Sales": {
+  "verdict": "UNCLEAR",
+  "why": "Internal HR partner role supporting the Sales organization, names no buyers.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "9c4a275ca8091221"
+ },
+ "verkada::Senior Project Engineer, Global Services": {
+  "verdict": "UNCLEAR",
+  "why": "Post-sales deployment role for 'large and strategic customers' without naming any public-sector buyers.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "7268f73b7e3091c5"
+ },
+ "verkada::Senior Software Engineer - C++": {
+  "verdict": "UNCLEAR",
+  "why": "Embedded camera firmware engineering role with no buyer-facing language at all.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "8516ec676cc4c297"
+ },
+ "verkada::Senior Software Engineer \u2013 Storage Systems": {
+  "verdict": "UNCLEAR",
+  "why": "Builds on-camera storage infrastructure; no mention of customer segment or buyers.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "675c37d0990620b0"
+ },
+ "verkada::Senior Software Engineer, Data Platform": {
+  "verdict": "UNCLEAR",
+  "why": "Internal data infrastructure role with no reference to specific buyers or sectors.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "17986f5f6b9b731f"
+ },
+ "verkada::Senior Technical Support Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: The role's own description of its customer base names only enterprise customers, with no public-sector buyer named for this job.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "082e43e9530464be"
+ },
+ "verkada::Senior Test Engineer \u2013 Alarms": {
+  "verdict": "UNCLEAR",
+  "why": "Hardware test engineering role for alarm products, no buyer segment named.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "60f84a6448813db5"
+ },
+ "verkada::Senior-Staff Software Engineer, Engineering Productivity": {
+  "verdict": "UNCLEAR",
+  "why": "Internal engineering tooling role (Bazel/C++ infra), no customer-facing language.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "d7dcfdf036f4999d"
+ },
+ "verkada::Software Engineer - Data Platform": {
+  "verdict": "UNCLEAR",
+  "why": "Internal data platform engineering role serving internal teams like Engineering and Finance, no external buyer named.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "2047bc4765b0ae64"
+ },
+ "verkada::Software Engineer - Imaging Systems": {
+  "verdict": "UNCLEAR",
+  "why": "Embedded imaging systems engineering role with no mention of buyers or customer segments.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "1f5c4e1dc825354e"
+ },
+ "verkada::Software Engineering Manager - Alarms": {
+  "verdict": "UNCLEAR",
+  "why": "Engineering management role for the Alarms response-layer product, mentions no specific customer segment though references mission-critical B2B software as a nice-to-have.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "67af3cc12ee000fb"
+ },
+ "verkada::Software Engineering Manager - Intercom": {
+  "verdict": "UNCLEAR",
+  "why": "Describes building the Intercom product line generally with no mention of public sector or government buyers in the role's own duties.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "97e6249510d356f0"
+ },
+ "verkada::Solutions Engineering Manager, Select & Territory": {
+  "verdict": "UNCLEAR",
+  "why": "This is a presales SE management role with no named buyer segment beyond general sales team leadership.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "9f8c225b65fdbcf3"
+ },
+ "verkada::Sr. Analyst Business Systems": {
+  "verdict": "UNCLEAR",
+  "why": "An internal GTM systems/analytics role supporting Sales and RevOps tooling, naming no specific buyer segment.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "a50d5f2c03790e34"
+ },
+ "verkada::Sr. Channel Enablement Program Manager": {
+  "verdict": "UNCLEAR",
+  "why": "A channel partner enablement role with no mention of public sector, government, or education buyers.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "a167eb37085e426b"
+ },
+ "verkada::Staff Backend Engineer - Device Security": {
+  "verdict": "UNCLEAR",
+  "why": "An internal device security infrastructure engineering role with no buyer-facing language at all.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "4ca6e0dd0ce63603"
+ },
+ "verkada::Staff Backend Engineer - Streaming": {
+  "verdict": "UNCLEAR",
+  "why": "Describes backend video streaming infrastructure work with no mention of specific public or private buyer segments.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "11f2c399b1ad2bc8"
+ },
+ "verkada::Staff Software Engineer - Detection and Response Platform": {
+  "verdict": "UNCLEAR",
+  "why": "An internal security monitoring/SIEM engineering role with no customer-facing or buyer-segment language.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "7dbd950686e10a8f"
+ },
+ "verkada::Staff+ Security Engineer, Core Command": {
+  "verdict": "UNCLEAR",
+  "why": "An internal application security engineering role embedded with the Command platform team, naming no buyer segment.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "7d622289ba0ba41e"
+ },
+ "verkada::Technical Support Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Support role explicitly serving 'enterprise customers' in EMEA with no mention of government, education, or public sector buyers.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "118f3edcaba981e8"
+ },
+ "verkada::Technical Support Engineer - University Graduate 2026": {
+  "verdict": "UNCLEAR",
+  "why": "Support role explicitly serving 'enterprise customers' with no mention of government, education, or public sector buyers.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "92c75de3437183cf"
+ },
+ "verkada::Technical Support Engineering Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Manages a technical support team serving customers generally, with no named public sector or government buyer segment.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "d3562963d279732a"
+ },
+ "verkada::Senior Product Designer": {
+  "verdict": "UNCLEAR",
+  "why": "A general product design role with no mention of specific buyer segments or government/education customers.",
+  "quote": null,
+  "on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15",
+  "ad_sha": "f0b349913adcc535"
  }
 }

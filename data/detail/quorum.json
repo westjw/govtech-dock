@@ -1,13 +1,22 @@
 {
  "news": [
   {
-   "date": "2026-12-11",
+   "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "Introducing Quincy Hub: The Command Center for AI Agents in Government Affairs",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.quorum.us/blog/introducing-quincy-hub/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "2026 in Review: AI Agents, Election-Year Data and New Ways to Reach Lawmakers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.quorum.us/blog/2026-lookback/"
   },
   {
    "date": "2026-12-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.quorum.us/blog/12-days-of-ga-2026-agriculture-policy/"
-  },
-  {
-   "date": "2026-12-10",
-   "date_source": "index-text",
-   "first_seen": "2026-12-11",
-   "headline": "The 12 Days of GA: Courts and State Power in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.quorum.us/blog/12-days-of-ga-2026-courts-state-power/"
   }
  ],
  "profile": {

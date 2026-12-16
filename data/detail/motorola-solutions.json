@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Business Continuity Risk: Examples & How to Mitigate Risk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.motorolasolutions.com/en_us/blog/business-continuity-risk"
+  },
+  {
    "date": "2026-11-09",
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.motorolasolutions.com/en_us/blog/cctv-camera-types"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "How to choose right gate access control systems",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.motorolasolutions.com/en_us/blog/gate-access-control"
   }
  ],
  "profile": {

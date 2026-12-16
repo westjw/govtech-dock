@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-18",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-18",
    "headline": "OSINT Best Practices: Public Information, Real Responsibility",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-09-22",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-10-05",
    "headline": "Safeguarding Financial Crime Investigations: Why Governed OSINT Is a Control Imperative",
    "kind": "press",

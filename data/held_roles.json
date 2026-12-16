@@ -5497,21 +5497,6 @@
    "source": "ats"
   },
   {
-   "id": "amazon-web-services::District Sales Manager, ISV::0f49c3a2",
-   "opening_id": "amazon-web-services::District Sales Manager, ISV",
-   "company": "Amazon Web Services (AWS)",
-   "company_id": "amazon-web-services",
-   "title": "District Sales Manager, ISV",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "US, CA, San Francisco",
-   "url": "https://www.amazon.jobs/en/jobs/10620974/district-sales-manager-isv",
-   "first_seen": "2026-12-15",
-   "source": "ats"
-  },
-  {
    "id": "amazon-web-services::District Sales Manager, ISV Security::6611fed3",
    "opening_id": "amazon-web-services::District Sales Manager, ISV Security",
    "company": "Amazon Web Services (AWS)",
@@ -13290,21 +13275,6 @@
    "location": "San Francisco Bay Area",
    "url": "https://jobs.ashbyhq.com/brainco/5a6a73fd-8b2b-41ab-af35-f0827c004599",
    "first_seen": "2026-12-04",
-   "source": "ats"
-  },
-  {
-   "id": "brandkit::B2B SaaS BD/Sales Executive (Hybrid, Base Salary + Commission)::3adffc36",
-   "opening_id": "brandkit::B2B SaaS BD/Sales Executive (Hybrid, Base Salary + Commission)",
-   "company": "Brandkit",
-   "company_id": "brandkit",
-   "title": "B2B SaaS BD/Sales Executive (Hybrid, Base Salary + Commission)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://brandkit.com/job-sales",
-   "first_seen": "2026-11-30",
    "source": "ats"
   },
   {
@@ -45338,21 +45308,6 @@
    "source": "ats"
   },
   {
-   "id": "fiserv::Outside Sales Representative ( BC- Orlando) Weekends::f3103f69",
-   "opening_id": "fiserv::Outside Sales Representative ( BC- Orlando) Weekends",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "Outside Sales Representative ( BC- Orlando) Weekends",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Tallahassee, Florida, United States of America",
-   "url": "https://careers.fiserv.com/us/en/job/R-10407702/Outside-Sales-Representative-BC-Orlando-Weekends",
-   "first_seen": "2026-12-15",
-   "source": "ats"
-  },
-  {
    "id": "fiserv::Outside Sales Representative (Orlando Metro)::224859eb",
    "opening_id": "fiserv::Outside Sales Representative (Orlando Metro)",
    "company": "Fiserv",
@@ -75349,21 +75304,6 @@
    "source": "ats"
   },
   {
-   "id": "lightcast::Account Executive - 1118::bee7936a",
-   "opening_id": "lightcast::Account Executive - 1118",
-   "company": "Lightcast",
-   "company_id": "lightcast",
-   "title": "Account Executive - 1118",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Moscow, ID",
-   "url": "https://jobs.lever.co/economicmodeling/ea52914e-987f-41b1-8c6b-bf16f750bd65",
-   "first_seen": "2026-12-15",
-   "source": "ats"
-  },
-  {
    "id": "lightcast::Account Executive I - 1096 (Remote)::f457a27a",
    "opening_id": "lightcast::Account Executive I - 1096 (Remote)",
    "company": "Lightcast",
@@ -79612,6 +79552,22 @@
    "is_us": true,
    "location": "Fargo, ND",
    "url": "http://mcneilus.com/job-application/?location=Fargo&position=Day/Night%20Shift%20Material%20Handlers",
+   "first_seen": "2026-12-15",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "medsuite::Sales Enterprise Account Executive::d8279c06",
+   "opening_id": "medsuite::Sales Enterprise Account Executive",
+   "company": "MedSuite",
+   "company_id": "medsuite",
+   "title": "Sales Enterprise Account Executive",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.medsuite.com/careers/enterprise-account-executive?hsLang=en",
    "first_seen": "2026-12-15",
    "source": "ats",
    "read_by": "page-reader"
@@ -92323,6 +92279,22 @@
    "read_by": "page-reader"
   },
   {
+   "id": "netchex::HigherMe Account Manager::8457e82a",
+   "opening_id": "netchex::HigherMe Account Manager",
+   "company": "Netchex",
+   "company_id": "netchex",
+   "title": "HigherMe Account Manager",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Covington, LA",
+   "url": "https://app.higherme.com/jobs/6b048b4180e83",
+   "first_seen": "2026-12-15",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
    "id": "netchex::Onboarding Lead, Payroll::24bf7a92",
    "opening_id": "netchex::Onboarding Lead, Payroll",
    "company": "Netchex",
@@ -99108,6 +99080,22 @@
    "title": "System Specialist",
    "family": "other",
    "quota_carrying": false,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.omnitronicsworld.com/company-profile/employment/",
+   "first_seen": "2026-12-15",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "omnitronics-inc::West Coast Sales Manager::2c7fe2cd",
+   "opening_id": "omnitronics-inc::West Coast Sales Manager",
+   "company": "Omnitronics, Inc.",
+   "company_id": "omnitronics-inc",
+   "title": "West Coast Sales Manager",
+   "family": "gtm",
+   "quota_carrying": true,
    "seniority": "mid",
    "is_us": null,
    "location": "",
@@ -107609,6 +107597,22 @@
    "read_by": "page-reader"
   },
   {
+   "id": "planstreet::Sales Representative::bff38509",
+   "opening_id": "planstreet::Sales Representative",
+   "company": "PlanStreet",
+   "company_id": "planstreet",
+   "title": "Sales Representative",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Lexington, Kentucky (On-Site)",
+   "url": "https://www.planstreet.com/careers",
+   "first_seen": "2026-12-15",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
    "id": "playmetrics::Account Executive - Motion::9820b251",
    "opening_id": "playmetrics::Account Executive - Motion",
    "company": "PlayMetrics",
@@ -110791,6 +110795,22 @@
    "is_us": null,
    "location": "",
    "url": "https://www.psyrin.com/careers/clinical-research-scientist-precision-psychiatry",
+   "first_seen": "2026-12-15",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "psyrin::Founding Account Executive::988c2a73",
+   "opening_id": "psyrin::Founding Account Executive",
+   "company": "Psyrin",
+   "company_id": "psyrin",
+   "title": "Founding Account Executive",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.psyrin.com/careers/founding-account-executive",
    "first_seen": "2026-12-15",
    "source": "ats",
    "read_by": "page-reader"
@@ -120135,6 +120155,22 @@
    "url": "https://ats.rippling.com/schoolai/jobs",
    "first_seen": "2026-12-11",
    "source": "ats"
+  },
+  {
+   "id": "screencomply::Enterprise Account Executive::07d73c79",
+   "opening_id": "screencomply::Enterprise Account Executive",
+   "company": "ScreenComply",
+   "company_id": "screencomply",
+   "title": "Enterprise Account Executive",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "Remote",
+   "url": "https://screencomply.ai/company/careers",
+   "first_seen": "2026-12-15",
+   "source": "ats",
+   "read_by": "page-reader"
   },
   {
    "id": "screencomply::Machine Learning Engineer::07d73c79",
@@ -147692,21 +147728,6 @@
    "source": "ats"
   },
   {
-   "id": "vaisala::Senior Sales Manager::89941069",
-   "opening_id": "vaisala::Senior Sales Manager",
-   "company": "Vaisala",
-   "company_id": "vaisala",
-   "title": "Senior Sales Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Boulder, US",
-   "url": "https://careers.vaisala.com/job/Boulder-Senior-Sales-Manager-MT-59632/1380253857/",
-   "first_seen": "2026-12-15",
-   "source": "ats"
-  },
-  {
    "id": "vaisala::Senior Software Developer::d5c92501",
    "opening_id": "vaisala::Senior Software Developer",
    "company": "Vaisala",
@@ -156629,21 +156650,6 @@
    "location": "6 Locations",
    "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Medium-Enterprise-Account-Executive--oCFO---Financial-Services_JR-0112330",
    "first_seen": "2026-12-05",
-   "source": "ats"
-  },
-  {
-   "id": "workday::Medium Enterprise Customer Base Account Executive - Manufacturing::02a6fe3d",
-   "opening_id": "workday::Medium Enterprise Customer Base Account Executive - Manufacturing",
-   "company": "Workday",
-   "company_id": "workday",
-   "title": "Medium Enterprise Customer Base Account Executive - Manufacturing",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "USA, CO, Denver",
-   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CO-Denver/Medium-Enterprise---Customer-Base---Account-Executive---Manufacturing_JR-0111715",
-   "first_seen": "2026-12-15",
    "source": "ats"
   },
   {
@@ -166830,6 +166836,24 @@
    "url": "https://job-boards.greenhouse.io/zscaler/jobs/5139660007",
    "first_seen": "2026-11-20",
    "source": "ats"
+  }
+ ],
+ "let_in": [
+  {
+   "id": "brandkit::B2B SaaS BD/Sales Executive (Hybrid, Base Salary + Commission)::3adffc36",
+   "opening_id": "brandkit::B2B SaaS BD/Sales Executive (Hybrid, Base Salary + Commission)",
+   "company_id": "brandkit",
+   "title": "B2B SaaS BD/Sales Executive (Hybrid, Base Salary + Commission)",
+   "url": "https://brandkit.com/job-sales",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "lightcast::Account Executive - 1118::bee7936a",
+   "opening_id": "lightcast::Account Executive - 1118",
+   "company_id": "lightcast",
+   "title": "Account Executive - 1118",
+   "url": "https://jobs.lever.co/economicmodeling/ea52914e-987f-41b1-8c6b-bf16f750bd65",
+   "first_seen": "2026-12-15"
   }
  ]
 }

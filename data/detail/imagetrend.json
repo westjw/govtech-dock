@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "From the Field to the ED: Where Hospital-EMS Data Sharing Breaks Down",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imagetrend.com/blog/hospital-ems-data-disconnect/"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.imagetrend.com/blog/ems-documentation-quality-cqi-workflow/"
-  },
-  {
-   "date": "2026-10-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-16",
-   "headline": "From Scheduled Reports to Unified Analytics for Fire and EMS",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.imagetrend.com/blog/connecting-fire-ems-data-insights/"
   }
  ],
  "profile": {

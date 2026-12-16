@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-07-23",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "The Process Automation Maturity Path: From Systems of Record to Systems of Action",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-07-22",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "ILINX 9.7 Demo: Indirect Cost Rate Proposals",
    "kind": "press",

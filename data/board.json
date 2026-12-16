@@ -4039,8 +4039,8 @@
    "state": null,
    "approx_count": 250,
    "companies": 62,
-   "hiring": 20,
-   "open_roles": 247
+   "hiring": 19,
+   "open_roles": 246
   },
   {
    "tag": "Illinois Chapter of APCO 2026",
@@ -4410,8 +4410,8 @@
    "state": null,
    "approx_count": null,
    "companies": 53,
-   "hiring": 8,
-   "open_roles": 15
+   "hiring": 5,
+   "open_roles": 12
   },
   {
    "tag": "Broadband Communities Summit 2026",
@@ -6324,8 +6324,8 @@
    "state": null,
    "approx_count": null,
    "companies": 146,
-   "hiring": 37,
-   "open_roles": 205
+   "hiring": 36,
+   "open_roles": 204
   },
   {
    "tag": "GMIS International 2026",
@@ -6532,8 +6532,8 @@
    "state": null,
    "approx_count": null,
    "companies": 14,
-   "hiring": 3,
-   "open_roles": 4
+   "hiring": 2,
+   "open_roles": 3
   },
   {
    "tag": "NAMPI 2026",
@@ -8167,8 +8167,8 @@
    "state": null,
    "approx_count": null,
    "companies": 16,
-   "hiring": 2,
-   "open_roles": 4
+   "hiring": 1,
+   "open_roles": 3
   },
   {
    "tag": "ARMA InfoCon 2026",
@@ -9717,15 +9717,15 @@
  "manual_postings": 113,
  "manual_already_fetched": 5,
  "totals": {
-  "postings": 3456,
-  "quota_carrying_postings": 876,
-  "openings": 3012,
-  "quota_carrying": 731,
-  "us": 1839,
+  "postings": 3450,
+  "quota_carrying_postings": 870,
+  "openings": 3006,
+  "quota_carrying": 725,
+  "us": 1837,
   "non_us": 498,
   "families": {
    "engineering": 536,
-   "gtm": 1123,
+   "gtm": 1117,
    "ops": 75,
    "field": 270,
    "ga": 164,
@@ -9737,18 +9737,18 @@
    "exec": 55
   },
   "sectors": {
-   "Public Safety": 507,
+   "Public Safety": 506,
    "Public Works": 220,
    "Transit & Parking": 346,
-   "General Gov": 810,
+   "General Gov": 809,
    "Housing & Community Dev": 39,
    "Courts & Justice": 28,
    "Parks & Rec": 35,
    "K-12 Schools": 313,
    "Utilities & Energy": 35,
    "Airports & Aviation": 73,
-   "Health & Human Services": 408,
-   "Higher Education": 237
+   "Health & Human Services": 405,
+   "Higher Education": 236
   },
   "pay_stated": 837,
   "pay_stated_postings": 951,
@@ -9757,7 +9757,7 @@
    "text": 514
   },
   "jd_read_postings": 1751,
-  "jd_unread_postings": 1705
+  "jd_unread_postings": 1699
  },
  "claim_at": null,
  "hq_post_at": "https://hq.sledjobs.com/recruit",
@@ -11662,7 +11662,7 @@
      "why": "PSAPs buying location services"
     }
    ],
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -17854,7 +17854,7 @@
      "website": "https://www.salary.com"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-12-01",
@@ -21481,7 +21481,7 @@
      "why": "Electric utilities buying grid-edge intelligence and smart meter tech"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -21619,7 +21619,7 @@
      "why": "Utilities buying AI climate/asset risk analytics for storm and outage risk"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -21912,7 +21912,7 @@
      "why": "Both sell crowdsourced/vehicle-camera road condition imagery and defect detection to DOTs and cities"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
@@ -23283,7 +23283,7 @@
      "why": "Both sell municipal parks staff software that holds asset records and the resulting maintenance work orders."
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
@@ -23625,7 +23625,7 @@
      "why": "Cities buying permit workflow software including event permits"
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -25156,7 +25156,7 @@
      "why": "Government agencies buying budgeting and performance software"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -25231,7 +25231,7 @@
      "why": "County recorders buying land records software"
     }
    ],
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -27242,7 +27242,7 @@
      "why": "Clerks buying agenda and meeting tools"
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -28291,7 +28291,7 @@
      "why": "Agencies buying e-procurement solicitation and evaluation"
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -31573,7 +31573,7 @@
      "why": "County election offices buying e-pollbooks"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -32871,7 +32871,7 @@
      "why": "both sell asset/maintenance management to municipal public works departments"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
@@ -34238,7 +34238,7 @@
      "why": "Both sell pavement/asset management platforms to cities and counties"
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
@@ -35909,7 +35909,7 @@
      "why": "CJIS-aligned intelligence request and case workflow for the same fusion center and agency intel unit buyer Kaseware targets."
     }
    ],
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-09-02",
@@ -36370,7 +36370,7 @@
      "why": "Field digital forensic triage software competing with XRY Express for the same patrol/investigator field-extraction rollout"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-09-02",
@@ -36523,7 +36523,7 @@
      "why": "Digital investigation suite analyzing comms data for the same police intelligence analyst"
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-09-02",
@@ -36610,7 +36610,7 @@
      "why": "Open-source intelligence investigation platform, an alternative analyst subscription for the same LE intelligence unit"
     }
    ],
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-09-02",
@@ -38261,7 +38261,7 @@
      "why": "Indoor tactical drone competing for the same SWAT remote-reconnaissance dollar"
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-09-02",
@@ -39304,7 +39304,7 @@
      "why": "Off-duty and secondary-employment detail management with payment processing, the identical purchase for the same agency buyer"
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-09-02",
@@ -40345,7 +40345,7 @@
      "why": "Cities buying parking pay stations (Flowbird)"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -41348,7 +41348,7 @@
      "why": "AI smart-city sensing and video systems sold to the same municipality modernizing street-level public safety technology"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-09-02",
@@ -42354,7 +42354,7 @@
      "why": "Agencies buying solicitation posting and evaluation"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -43760,7 +43760,7 @@
      "why": "Correctional facilities buying detention security systems"
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -45674,7 +45674,7 @@
      "why": "Drone detection radar for security sites, radar alternative to RF detection for the same requirement"
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-09-02",
@@ -47213,7 +47213,7 @@
      "why": "Canadian agencies buying eProcurement bid management"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -49260,7 +49260,7 @@
      "why": "Transit agencies buying account-based ticketing"
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -50161,7 +50161,7 @@
      "why": "Transit agencies buying operations management and passenger info"
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -53527,7 +53527,7 @@
      "why": "Transit agencies buying real-time display screens at stops"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -53791,7 +53791,7 @@
      "why": "Agencies buying microtransit scheduling software"
     }
    ],
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -54611,7 +54611,7 @@
      "why": "Transit agencies contracting assisted ADA paratransit overflow trips"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -55592,7 +55592,7 @@
    "acquired": null,
    "also_known_as": null,
    "competitors": null,
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
@@ -56088,7 +56088,7 @@
    "source": "ICMA 2025; NACM 2026; AIRA 2026; EDUCAUSE 2026; NASWA 2025; ITS America 2026; NCSL Legislative Summit 2026; DISTRIBUTECH 2026; DISTRIBUTECH 2027; Healthcare IT Connect 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 8
+   "unread_waiting": 7
   },
   {
    "id": "ambient-ai",
@@ -56927,7 +56927,7 @@
      "why": "School districts buying GPS tracking for student and staff transport vehicles"
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -57065,7 +57065,7 @@
      "why": "Police forensics units buying digital evidence and case management software"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -57205,7 +57205,7 @@
      "why": "Police departments buying a CJIS-compliant AI assistant for officers"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -58935,7 +58935,7 @@
      "why": "Both pitch AI monitoring and analytics software to the same public works operations buyer, competing for one analytics budget."
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
@@ -62080,7 +62080,7 @@
      "why": "Fire/EMS departments buying asset, inventory and fleet tracking software"
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -62445,18 +62445,16 @@
     "AB Show 2026"
    ],
    "conference": "AB Show 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "selling: a go-to-market push",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 6,
+   "offtopic_dropped": 7,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -62481,9 +62479,11 @@
     "kind": "listings",
     "on": "2026-12-15"
    },
-   "seller_debut": true,
-   "unread_waiting": 6,
-   "phase_unlisted": 6
+   "unread_waiting": 7,
+   "unlisted": {
+    "b2b": 6
+   },
+   "phase_unlisted": 7
   },
   {
    "id": "neutralaiz-inc",
@@ -63784,7 +63784,7 @@
    "acquired": null,
    "also_known_as": null,
    "competitors": null,
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
@@ -67878,7 +67878,7 @@
      "why": "Law enforcement investigators buying an identity and records data platform"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -67989,7 +67989,7 @@
    "researched": null,
    "claimed": null,
    "read_since": "2026-08-20",
-   "unread_waiting": 153,
+   "unread_waiting": 152,
    "unlisted": {
     "abroad": 67
    }
@@ -70583,7 +70583,7 @@
      "why": "Airport/municipal PARCS hardware and cloud management procurement"
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -72261,7 +72261,7 @@
      "why": "Airport planners buying airfield simulation and capacity modeling"
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -73855,7 +73855,7 @@
      "why": "Digital evidence management for police, an alternative system of record for the same evidence custodian and records unit"
     }
    ],
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-09-02",
@@ -74796,7 +74796,7 @@
      "why": "Applicant background investigation platform for law enforcement agencies - the same product for the same police hiring/backgrounds unit, and the direct eSOPH alternative."
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-09-02",
@@ -75341,7 +75341,7 @@
      "why": "Fleets buying AI dashcams and video telematics"
     }
    ],
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -75898,7 +75898,7 @@
      "why": "Public sector fleet division buying fleet maintenance/asset software"
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -76778,7 +76778,7 @@
      "why": "Municipal and airport parking departments buying PARCS access and revenue control"
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -94892,7 +94892,7 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 2,
+   "unread_waiting": 1,
    "phase_unlisted": 2
   },
   {
@@ -130068,7 +130068,7 @@
    "source": "competitor sweep; NACE 2026; TRB 2027",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 21,
+   "unread_waiting": 20,
    "unlisted": {
     "abroad": 11
    }
@@ -141903,18 +141903,16 @@
     "NACCHO 360 2026"
    ],
    "conference": "NatCon 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "selling: a go-to-market push",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 3,
+   "offtopic_dropped": 4,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -141939,9 +141937,8 @@
     "kind": "listings",
     "on": "2026-12-15"
    },
-   "seller_debut": true,
-   "unread_waiting": 3,
-   "phase_unlisted": 3
+   "unread_waiting": 4,
+   "phase_unlisted": 4
   },
   {
    "id": "radicle-health",
@@ -148900,18 +148897,16 @@
     "NatCon 2026"
    ],
    "conference": "NatCon 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "too few openings to read",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": null,
+   "offtopic_dropped": 1,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -148929,7 +148924,8 @@
     "kind": "listings",
     "on": "2026-12-15"
    },
-   "seller_debut": true
+   "unread_waiting": 1,
+   "phase_unlisted": 1
   },
   {
    "id": "proven-software",
@@ -159480,18 +159476,16 @@
     "NatCon 2026"
    ],
    "conference": "NatCon 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "mixed: building and selling at once",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 6,
+   "offtopic_dropped": 7,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -159509,9 +159503,11 @@
     "kind": "listings",
     "on": "2026-12-15"
    },
-   "seller_debut": true,
-   "unread_waiting": 6,
-   "phase_unlisted": 6
+   "unread_waiting": 7,
+   "unlisted": {
+    "b2b": 6
+   },
+   "phase_unlisted": 7
   },
   {
    "id": "simplifyance",
@@ -164603,7 +164599,7 @@
    "source": "conference sweep: NASWA 2025",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 158,
+   "unread_waiting": 157,
    "unlisted": {
     "abroad": 57
    }
@@ -166861,7 +166857,7 @@
    "source": "conference sweep: NASWA 2025; IEDC 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 13
+   "unread_waiting": 12
   },
   {
    "id": "locus-technologies",
@@ -169111,18 +169107,16 @@
     "EDUCAUSE 2026"
    ],
    "conference": "EDUCAUSE 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "building: hiring mostly engineers and product",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 3,
+   "offtopic_dropped": 4,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -169140,9 +169134,8 @@
     "kind": "listings",
     "on": "2026-12-15"
    },
-   "seller_debut": true,
-   "unread_waiting": 3,
-   "phase_unlisted": 3
+   "unread_waiting": 4,
+   "phase_unlisted": 4
   },
   {
    "id": "secto-io",
@@ -173248,18 +173241,16 @@
     "APCO 2026"
    ],
    "conference": "APCO 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "too few openings to read",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 2,
+   "offtopic_dropped": 3,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -173277,9 +173268,8 @@
     "kind": "listings",
     "on": "2026-12-15"
    },
-   "seller_debut": true,
-   "unread_waiting": 2,
-   "phase_unlisted": 2
+   "unread_waiting": 3,
+   "phase_unlisted": 3
   },
   {
    "id": "onit",
@@ -256875,41 +256865,6 @@
    "opening_locations": 1
   },
   {
-   "id": "netchex::HigherMe Account Manager::8457e82a",
-   "opening_id": "netchex::HigherMe Account Manager",
-   "company": "Netchex",
-   "company_id": "netchex",
-   "title": "HigherMe Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Covington",
-    "state": "LA"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Covington, LA",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://app.higherme.com/jobs/6b048b4180e83",
-   "sector": "General Gov",
-   "category": "HR & Workforce",
-   "also": null,
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "ninjaone::ABM Manager, Public Sector::d6b800a8",
    "opening_id": "ninjaone::ABM Manager, Public Sector",
    "company": "NinjaOne",
@@ -298170,41 +298125,6 @@
    "opening_locations": 1
   },
   {
-   "id": "planstreet::Sales Representative::bff38509",
-   "opening_id": "planstreet::Sales Representative",
-   "company": "PlanStreet",
-   "company_id": "planstreet",
-   "title": "Sales Representative",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Lexington",
-    "state": "KY"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "onsite",
-   "location": "Lexington, Kentucky (On-Site)",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://www.planstreet.com/careers",
-   "sector": "Health & Human Services",
-   "category": "Case Management & Social Care",
-   "also": null,
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "ad-astra-information-systems::Implementation Consultant::171ff495",
    "opening_id": "ad-astra-information-systems::Implementation Consultant",
    "company": "Ad Astra Information Systems",
@@ -301490,38 +301410,6 @@
    "opening_locations": 1
   },
   {
-   "id": "medsuite::Sales Enterprise Account Executive::d8279c06",
-   "opening_id": "medsuite::Sales Enterprise Account Executive",
-   "company": "MedSuite",
-   "company_id": "medsuite",
-   "title": "Sales Enterprise Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://www.medsuite.com/careers/enterprise-account-executive?hsLang=en",
-   "sector": "Health & Human Services",
-   "category": "Behavioral Health",
-   "also": null,
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
    "id": "jenzabar::Application Programmer II::9c903ed6",
    "opening_id": "jenzabar::Application Programmer II",
    "company": "Jenzabar",
@@ -304484,38 +304372,6 @@
    "also": null,
    "first_seen": "2026-11-04",
    "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
-   "id": "psyrin::Founding Account Executive::988c2a73",
-   "opening_id": "psyrin::Founding Account Executive",
-   "company": "Psyrin",
-   "company_id": "psyrin",
-   "title": "Founding Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://www.psyrin.com/careers/founding-account-executive",
-   "sector": "Health & Human Services",
-   "category": "Behavioral Health",
-   "also": null,
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader",
    "opening_postings": 1,
    "opening_locations": 0
   },
@@ -308018,38 +307874,6 @@
    "opening_locations": 1
   },
   {
-   "id": "screencomply::Enterprise Account Executive::07d73c79",
-   "opening_id": "screencomply::Enterprise Account Executive",
-   "company": "ScreenComply",
-   "company_id": "screencomply",
-   "title": "Enterprise Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Remote",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://screencomply.ai/company/careers",
-   "sector": "Higher Education",
-   "category": "IT & Administration",
-   "also": null,
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "siteimprove::Account Executive (DACH) - German Speaking::594e0e27",
    "opening_id": "siteimprove::Account Executive (DACH) - German Speaking",
    "company": "Siteimprove",
@@ -309289,38 +309113,6 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
-  },
-  {
-   "id": "omnitronics-inc::West Coast Sales Manager::2c7fe2cd",
-   "opening_id": "omnitronics-inc::West Coast Sales Manager",
-   "company": "Omnitronics, Inc.",
-   "company_id": "omnitronics-inc",
-   "title": "West Coast Sales Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": "West",
-    "stated": true
-   },
-   "office": null,
-   "states": [],
-   "region": "West",
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://www.omnitronicsworld.com/company-profile/employment/",
-   "sector": "Public Safety",
-   "category": "Police",
-   "also": null,
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 0
   },
   {
    "id": "syniverse::Customer Account Manager::64054ba7",
@@ -322466,5 +322258,9 @@
   "page read": 163,
   "blocked": 192,
   "unchecked": 114
+ },
+ "redrawn": {
+  "at": "2026-12-16T03:33:33Z",
+  "inputs": "b5184498a5b84da67e30a064bd5d29e0edefaeeea3589505e9a36c6ef817eb3f"
  }
 }

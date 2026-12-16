@@ -28551,5 +28551,286 @@
   ],
   "read_on": "2026-12-12",
   "by": "agent:role-review-ci-2026-12-12"
+ },
+ "medsuite": {
+  "does": "Sells an integrated EMR, revenue cycle management, and I/DD case management software platform (MedSuite One) to behavioral health, substance use disorder, ABA, I/DD, and human services provider organizations, plus county boards of I/DD that oversee them.",
+  "buyers_why": "The platform is bought by private and nonprofit provider organizations (behavioral health clinics, ABA providers, SUD/OTP programs, I/DD providers, community-based organizations) as well as explicitly named county boards of I/DD, which are local government entities overseeing providers. The pages emphasize 'providers and county boards, connected' as a core use case, but most named customer types (clinics, ABA, SUD treatment, adult day services) are private/nonprofit organizations rather than government bodies.",
+  "generic_title_rule": "A generic title like 'Account Executive' at MedSuite most likely targets behavioral health, SUD, ABA, or I/DD provider organizations generally, not specifically government; county board or public-sector focus would typically be called out explicitly given it is one of several named segments.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "County boards of I/DD"
+  ],
+  "gov_markers": [
+   "county board",
+   "I/DD county board",
+   "state compliance",
+   "public system"
+  ],
+  "non_gov_markers": [
+   "behavioral health clinics",
+   "ABA providers",
+   "SUD treatment",
+   "opioid treatment programs",
+   "I/DD service providers",
+   "community-based organizations"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.medsuite.com/",
+    "quote": "County boards manage service and support administration, incidents, provider oversight and state compliance on one platform built for their work."
+   },
+   {
+    "url": "https://www.medsuite.com/",
+    "quote": "Providers and county boards, connected\nAgencies delivering services and the county boards overseeing them work on one platform, with shared, permissioned information."
+   },
+   {
+    "url": "https://www.medsuite.com/",
+    "quote": "Outpatient and community mental health programs run documentation, scheduling, billing and reporting on one platform built for how they work."
+   }
+  ],
+  "read_on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "netchex": {
+  "does": "Sells an all-in-one payroll, HR, time and attendance, benefits, hiring, onboarding, training and performance platform to small and mid-sized businesses across industries such as restaurants, dealerships, hospitality, manufacturing, nonprofits and professional services.",
+  "buyers_why": "Case studies and homepage copy overwhelmingly describe private-sector customers: auto dealerships, restaurants, law firms, manufacturing, home care, nonprofits, a logistics contractor. Only one case study (a parish police jury) and one K-12 nonprofit school appear among many commercial examples, and the company explicitly frames its customers as 'hotel managers, nursing home administrators, restaurant owners, and automotive dealership GMs.'",
+  "generic_title_rule": "A generic title like Account Executive at Netchex almost certainly targets private businesses (SMB/mid-market across industries like hospitality, retail, healthcare, manufacturing) rather than government or education buyers, since the pages show no dedicated public-sector sales motion or team.",
+  "buyers": "business-first",
+  "confidence": "high",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "restaurant",
+   "dealership",
+   "hospitality",
+   "manufacturing",
+   "law firm",
+   "nonprofit",
+   "home care"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://netchex.com/solutions/",
+    "quote": "Our customers are hotel managers, nursing home administrators, restaurant owners, and automotive dealership GMs, and we build around what they actually deal with every day."
+   },
+   {
+    "url": "https://netchex.com/resources/case-studies/",
+    "quote": "Kelsie LaCombe runs payroll for Grant Parish Police Jury by hand every cycle."
+   },
+   {
+    "url": "https://netchex.com/resources/case-studies/",
+    "quote": "Dr. Takisha Gastile is the Founder & CEO of HomeSTEM Academy, a K-12 school in Texas."
+   },
+   {
+    "url": "https://netchex.com/resources/case-studies/",
+    "quote": "Brandi Williams, Recruiter, handles recruiting and onboarding across Underriner's three dealership locations."
+   }
+  ],
+  "read_on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "omnitronics-inc": {
+  "does": "Makes radio dispatch software, Radio over IP (RoIP) gateways, and radio interoperability hardware/software for two-way radio networks, sold to public safety, government/military, education, maritime/sea rescue, utilities, and mining/oil & gas organizations worldwide.",
+  "buyers_why": "Site highlights Government & Military and Dispatch in Education as named solution pages, plus case studies with a county government (Leslie County, KY) and statewide P25 networks, alongside non-government sectors like maritime/sea rescue, electricity network operators, and mining/oil & gas, indicating both public-sector and commercial/industrial customers.",
+  "generic_title_rule": "A generic title like Account Executive is not tied to a buyer segment by the pages; it would need a sector qualifier (e.g., Government, Public Safety, Education, Maritime) to indicate whether the seat sells to SLED or to commercial/industrial radio users.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Government & Military",
+   "Dispatch in Education"
+  ],
+  "gov_markers": [
+   "Government & Military",
+   "Dispatch in Education",
+   "statewide P25 network",
+   "County",
+   "law enforcement"
+  ],
+  "non_gov_markers": [
+   "Maritime \u2013 Ports",
+   "Maritime \u2013 Sea Rescue",
+   "Mining, Oil & Gas Dispatch",
+   "electricity network operator"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.omnitronicsworld.com/",
+    "quote": "Government & Military"
+   },
+   {
+    "url": "https://www.omnitronicsworld.com/",
+    "quote": "Dispatch in Education"
+   },
+   {
+    "url": "https://www.omnitronicsworld.com/",
+    "quote": "CASE STUDY | Omnitronics Dispatch connects Leslie County, KY"
+   },
+   {
+    "url": "https://www.omnitronicsworld.com/",
+    "quote": "CASE STUDY | Resilient Radio Dispatch for a New Zealand Electricity Network Operator"
+   }
+  ],
+  "read_on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "overgrad": {
+  "does": "Sells a college and career readiness/planning SaaS platform to K-12 school districts and charter networks, community-based college-access and scholarship organizations (including TRIO), and higher education institutions, for tracking student plans, applications, financial aid, and verified post-graduation enrollment and persistence",
+  "buyers_why": "Primary named customers are public school districts, charter networks (KIPP, Noble Schools), and NYC DOE, a public school system; higher education institutions (often public colleges/universities) and nonprofit community organizations are secondary but still largely public-sector-adjacent or government-funded entities, with no business/consumer market mentioned",
+  "generic_title_rule": "A generic title like Account Executive almost certainly targets school districts, charter networks, or public higher-ed institutions, since these are the only customer types described on the pages; there is no commercial/private-sector buyer segment",
+  "buyers": "government-first",
+  "confidence": "medium",
+  "gov_line": [
+   "For District Leaders and Network Directors",
+   "Districts and Networks",
+   "Trusted by districts and charter networks"
+  ],
+  "gov_markers": [
+   "district",
+   "charter network",
+   "school district",
+   "K-12",
+   "CCMR",
+   "FAFSA reporting",
+   "DOE",
+   "public school"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [
+   "TRIO",
+   "National Student Clearinghouse"
+  ],
+  "sources": [
+   {
+    "url": "https://www.overgrad.com/",
+    "quote": "One plan for every student, one approach across every school, and one report that shows where graduates enrolled and whether they stayed."
+   },
+   {
+    "url": "https://www.overgrad.com/solutions/schools",
+    "quote": "With over 200 high schools across NYC, we needed postsecondary tracking that integrated with our existing STARS system."
+   },
+   {
+    "url": "https://www.overgrad.com/solutions/community-organizations",
+    "quote": "For college access and success organizations, scholarship programs, and TRIO"
+   }
+  ],
+  "read_on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "planstreet": {
+  "does": "Configurable case management, intake, referral, and reporting software (plus EHR and revenue cycle management) for health and human services organizations, including housing/homelessness agencies, behavioral health providers, county health departments, child and family services, and nonprofits.",
+  "buyers_why": "Case studies show a mix of county/government agencies (Dane County Sheriff's Office, Bermuda Housing Corporation, New Jersey Children's Alliance, county health departments) and nonprofit/private human services organizations (Lantern Community Services, Living Grace Homes, Creighton Oaks Treatment Center, Persevere, Pinnacle Services). Government references exist but nonprofits appear equally or more prominent.",
+  "generic_title_rule": "A generic title like Account Executive likely covers the whole health-and-human-services customer base, spanning both government agencies (county offices, sheriff's reentry programs) and nonprofit/private providers, without a distinct government-only seat indicated.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [
+   "county health department",
+   "county",
+   "sheriff's office",
+   "state-wide"
+  ],
+  "non_gov_markers": [
+   "nonprofit",
+   "behavioral health providers",
+   "housing corporation",
+   "treatment center",
+   "foundation"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.planstreet.com/",
+    "quote": "Housing and Homelessness Organizations Behavioral Health Providers County Health Departments Workforce Development Programs Child and Family Services Substance Use Programs"
+   },
+   {
+    "url": "https://www.planstreet.com/case-studies",
+    "quote": "Dane County Sheriff's Office (Wisconsin) DCSO's Reentry Services team supports individuals transitioning from jail to the community, often under tight deadlines and rapidly ch"
+   }
+  ],
+  "read_on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "psyrin": {
+  "does": "Sells an AI voice-agent/kiosk platform (Mira) that runs patient intake, structured psychiatric assessments, scribing and EHR documentation for behavioral health clinics, addiction centers, and similar care providers (including CCBHCs).",
+  "buyers_why": "Testimonials and clinic references are from a CCBHC, a behavioral health clinic, and a private addiction center. One mention of court settings and correctional facilities as possible kiosk locations hints at public-sector touchpoints, but there is no mention of government agencies, public health departments, or education buyers as actual customers. The core buyer described throughout is private clinical practices and healthcare organizations, not SLED government or education entities.",
+  "generic_title_rule": "A generic title like Account Executive at Psyrin almost certainly refers to selling the Mira platform to behavioral health clinics, addiction treatment centers, and similar private healthcare providers, not to state/local government or education agencies.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "behavioral health clinic",
+   "CCBHC",
+   "private addiction center",
+   "clinic",
+   "EHR",
+   "clinician"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.psyrin.com/",
+    "quote": "The kiosk flow pauses. The phone call routes through."
+   },
+   {
+    "url": "https://www.psyrin.com/",
+    "quote": "We were skeptical at first, but the results speak for themselves."
+   },
+   {
+    "url": "https://www.psyrin.com/",
+    "quote": "A physical kiosk in the clinic: waiting room, intake room, partner site, court setting, or correctional facility."
+   }
+  ],
+  "read_on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
+ },
+ "screencomply": {
+  "does": "Sells AI-based fraud and identity-integrity detection software that monitors interviews, assessments and exams at the device level, catching deepfakes, remote access, AI assistants and impersonation; marketed to employers and staffing firms, assessment platforms, and universities/colleges for proctoring and hiring-integrity use cases.",
+  "buyers_why": "The pages explicitly segment the product into three customer groups: employers/staffing firms, assessment/testing platforms, and universities/colleges. Higher education (public universities, certification/licensure exams) is a major named vertical with its own product page and EDUCAUSE/HECVAT compliance focus, but staffing, RPO and corporate hiring are equally prominent, with a dedicated industries page for staffing and contingent workforce. No state/local government agencies, public safety or municipal buyers are mentioned at all; education is the only public-sector-adjacent market shown.",
+  "generic_title_rule": "A generic title like 'Account Executive' is not tied to a buyer segment by default; ScreenComply's materials split go-to-market by vertical (education, employers/staffing, assessment platforms), so the seat would need a qualifier (e.g., 'Higher Education AE' or 'Staffing AE') to indicate a government/education-facing vs commercial-facing role.",
+  "buyers": "mixed",
+  "confidence": "high",
+  "gov_line": [
+   "Higher Education and Certification",
+   "For universities and colleges"
+  ],
+  "gov_markers": [
+   "universities and colleges",
+   "Canvas",
+   "Blackboard",
+   "integrity office",
+   "instructor",
+   "HECVAT Lite published to the EDUCAUSE Cloud Broker Index",
+   "certification and licensure exams"
+  ],
+  "non_gov_markers": [
+   "employers and staffing firms",
+   "assessment platforms",
+   "staffing, RPO and contingent workforce",
+   "hiring managers",
+   "client",
+   "program managers"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://screencomply.ai/",
+    "quote": "Employers, assessment platforms and universities get the evidence. A person makes the call."
+   },
+   {
+    "url": "https://screencomply.ai/products/education",
+    "quote": "ScreenComply is proctoring for the AI era: it runs on the student's device during a computer-based exam"
+   },
+   {
+    "url": "https://screencomply.ai/industries/staffing-and-contingent-workforce",
+    "quote": "A Staffing Industry Analysts 2025 buyer survey found 41% of contingent workforce professionals in the Americas report candidate validation and fraud challenges."
+   }
+  ],
+  "read_on": "2026-12-15",
+  "by": "agent:role-review-ci-2026-12-15"
  }
 }

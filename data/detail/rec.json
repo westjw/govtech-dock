@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "How Douglas County Makes Registration Easier and Gives Staff Time Back",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://partner.rec.us/blog/how-douglas-county-makes-registration-easier-and-gives-staff-time-back"
+  },
+  {
    "date": "2026-12-04",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "How Prescott Valley Gives its Team More Capacity with AI",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-30",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-30",
    "headline": "How Yerba Buena Gardens is Scaling Operations with Rec",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "How Door County is Growing its Recreation Business with Rec",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Why Pflugerville Chose Rec for Its Next Era of Recreation",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "How Smyrna Made Recreation Easier to Book, Day or Night",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-10-28",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "Wilf Family\u2019s WISE Ventures Backs Rec to Power Community Play",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-10-26",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "How Paradise Is Rebuilding Recreation Access with Rec",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-10-21",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Golf, Now Built Into Rec",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://partner.rec.us/blog/why-bloomington-chose-rec-to-modernize-recreation-access"
-  },
-  {
-   "date": "2026-09-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "55 Tools, One Teammate: Giving Seb Real Administrative Capabilities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://partner.rec.us/blog/55-tools-one-teammate"
   }
  ],
  "profile": {

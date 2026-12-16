@@ -64,33 +64,6 @@
    "url": "https://withforerunner.com/post/recap-the-role-of-codes-and-standards-in-supporting-safe-and-resilient-communities"
   },
   {
-   "date": "2026-11-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Introducing Route History: See Where Your Team Has Been",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://withforerunner.com/post/route-history"
-  },
-  {
-   "date": "2026-11-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-26",
-   "headline": "Object Relationships lets teams link the things they manage, so each one keeps its own history and still shows what it belongs to.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://withforerunner.com/post/object-relationships"
-  },
-  {
-   "date": "2026-11-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-14",
-   "headline": "Ready to see how Forerunner can support your community?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://withforerunner.com/post/related-records"
-  },
-  {
    "date": "2026-11-25",
    "date_source": "card-date",
    "first_seen": "2026-11-25",
@@ -107,6 +80,33 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://withforerunner.com/post/managing-swppp-compliance-across-multiple-project-sites"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "card-date",
+   "first_seen": "2026-11-10",
+   "headline": "Introducing Route History: See Where Your Team Has Been",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://withforerunner.com/post/route-history"
+  },
+  {
+   "date": "2026-11-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-20",
+   "headline": "Recognizing the Teams Making a Difference: The 2026 Forerunner Partner Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://withforerunner.com/post/recognizing-the-teams-making-a-difference-the-2026-forerunner-partner-awards"
+  },
+  {
+   "date": "2026-11-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-20",
+   "headline": "How Forerunner Approaches Responsible AI in Government",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://withforerunner.com/post/how-forerunner-approaches-responsible-ai-in-government"
   }
  ],
  "profile": {

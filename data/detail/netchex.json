@@ -19,6 +19,15 @@
    "url": "https://netchex.com/blog/netchex-vs-compass-payroll/"
   },
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "5 Best Compass Payroll Services Alternatives for Northeast Ohio Small Businesses",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/best-compass-payroll-alternatives/"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-10",
    "headline": "Netchex vs. Abacus Payroll: Which HR and Payroll Platform Is Right for Your Business in 2026?",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://netchex.com/blog/best-tip-pool-calculators/"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "index-text",
-   "first_seen": "2026-12-05",
-   "headline": "Payroll Backup Plan for When the Only Person Who Knows It Is Out",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/payroll-backup-plan-when-one-person-runs-payroll/"
   }
  ],
  "profile": {

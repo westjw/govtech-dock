@@ -46,6 +46,24 @@
    "url": "https://www.procore.com/blog/procore-ai-skills-put-your-companys-best-practices-to-work-consistently-on-every-project"
   },
   {
+   "date": "2026-12-03",
+   "date_source": "time",
+   "first_seen": "2026-12-15",
+   "headline": "Introducing the Construction AI Benchmark v1.0: How AI actually performs on real construction work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.procore.com/blog/introducing-the-construction-ai-benchmark-v1-0-how-ai-actually-performs-on-real-construction-work"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "time",
+   "first_seen": "2026-12-15",
+   "headline": "Magpie 3.0 is here. Meet the reasoning engine behind Procore AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.procore.com/blog/magpie-3-0-is-here-meet-the-reasoning-engine-behind-procore-ai"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "time",
    "first_seen": "2026-11-17",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.procore.com/blog/helping-general-and-specialty-contractors-get-more-done-whats-new-at-groundbreak-2026"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "card-date",
-   "first_seen": "2026-11-04",
-   "headline": "Procore Announces Third Quarter 2026 Financial Results",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.procore.com/press/procore-announces-third-quarter-2026-financial-results"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "time",
-   "first_seen": "2026-10-29",
-   "headline": "Announcing Procore AI on Amazon Bedrock",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.procore.com/blog/announcing-procore-ai-on-amazon-bedrock"
   }
  ],
  "profile": {

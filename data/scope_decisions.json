@@ -11410,5 +11410,53 @@
    "company": "Perry Weather",
    "description": "This team will focus primarily on Manufacturing, Energy, and other Emerging Markets, where we've established early customer traction"
   }
+ },
+ "fiserv::Outside Sales Representative ( BC- Orlando) Weekends": {
+  "in_scope": false,
+  "on": "2026-12-15",
+  "at": "2026-12-15T22:33:22-05:00",
+  "by": "agent:role-review-ci-2026-12-15",
+  "why": "B2B: The ad explicitly targets restaurant owners and business owners via Restaurant Depot, a private small-business merchant channel with no government buyer mentioned.",
+  "saw": {
+   "title": "Outside Sales Representative ( BC- Orlando) Weekends",
+   "company": "Fiserv",
+   "description": "Proactively engage with business owners & restauranteurs within Restaurant Depot, initiating face-to-face conversations to identify their needs and offer tailored solutions."
+  }
+ },
+ "amazon-web-services::District Sales Manager, ISV": {
+  "in_scope": false,
+  "on": "2026-12-15",
+  "at": "2026-12-15T22:33:22-05:00",
+  "by": "agent:role-review-ci-2026-12-15",
+  "why": "B2B: The role leads a district of ISV accounts building and selling software across commercial industries (HCLS, Media, Retail, Auto, Manufacturing), with heavy PE-portfolio engagement; no public-sector buyer is named.",
+  "saw": {
+   "title": "District Sales Manager, ISV",
+   "company": "Amazon Web Services (AWS)",
+   "description": "representing our Cross-Industry team (Customers building and selling Software across HCLS, Media, Retail, Auto, Manufacturing Industries)"
+  }
+ },
+ "vaisala::Senior Sales Manager": {
+  "in_scope": false,
+  "on": "2026-12-15",
+  "at": "2026-12-15T22:33:22-05:00",
+  "by": "agent:role-review-ci-2026-12-15",
+  "why": "out of scope (federal or another country's government): The role's actual responsibilities name only federal accounts (NOAA, NWS, FAA, DoD, ECCC) and the role is titled with responsibility for key federal accounts; the single generic B2G mention of state and local is not matched by any named state or local buyer in the ad.",
+  "saw": {
+   "title": "Senior Sales Manager",
+   "company": "Vaisala",
+   "description": "you will have responsibility for key federal accounts, business development, and large programs"
+  }
+ },
+ "workday::Medium Enterprise Customer Base Account Executive - Manufacturing": {
+  "in_scope": false,
+  "on": "2026-12-15",
+  "at": "2026-12-15T22:33:22-05:00",
+  "by": "agent:role-review-ci-2026-12-15",
+  "why": "B2B: Manufacturing is explicitly listed as a non-gov commercial vertical marker in the company profile, and the title names it directly.",
+  "saw": {
+   "title": "Medium Enterprise Customer Base Account Executive - Manufacturing",
+   "company": "Workday",
+   "description": "Medium Enterprise Customer Base Account Executive - Manufacturing"
+  }
  }
 }
