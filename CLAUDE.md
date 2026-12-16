@@ -10412,8 +10412,39 @@ produced nothing", which the board counts as not read.
   filled", "not accepting applications", hiring or recruiting paused or on
   hold in either order, "fully staffed", "nothing open", "nothing posted",
   "nothing to see", "our team is complete", "check back", "no results",
-  "hiring freeze", "applications are closed", "no current hiring needs"); a
-  bare status line (`_filled`, `_FILLED_LINE`: "Positions filled", a table's
+  "hiring freeze", "applications are closed", "no current hiring needs"; and,
+  after an eleventh review's sweep of 11,831 ways US and UK careers pages say
+  it found 5,282 unheard - among them the tenth review's "We aren't accepting
+  applications at this time." (either apostrophe) and "We do not accept
+  applications at this time." - any negator a page types (`_NOT_NOW`: "n't"
+  with or without its apostrophe, "unable to", "cannot", "are/is/we no
+  longer") with "accept / take / receive / review / consider / process"
+  applications, CVs or candidates (a list of them too), "Applications are not
+  being accepted", the application window closed, "not hiring / recruiting /
+  seeking / looking for / taking on / open to" staff (`_STAFF`), "not looking
+  to hire", "no plans to hire", "no hiring needs", "no recruitment", vacancies
+  "not available" or "closed", "haven't any vacancies", UK "posts", "nothing to
+  show", "we've filled all our roles", "fully recruited", "our roster is full",
+  "at capacity", hiring "remains paused", "halted", "on pause", "Hiring:
+  paused", a "recruitment freeze", "pausing hiring", "put hiring on hold").
+  WHERE A JOB AD SAYS THE SAME WORDS ABOUT WHOM, HOW OR ONE ROLE, THOSE ARMS
+  NEED THE CLAUSE TO END after words of time (`_NOW_END`: a bag of time words,
+  then a mark or "but / and / so / because / while ...", and a comma or "and"
+  only when no further noun of what is applied with follows): "We aren't
+  accepting applications from recruiters.", "We do not accept applications by
+  email.", "We cannot accept applications, CVs or cover letters via email.",
+  "We are no longer accepting applications for this position.", a closed
+  card's bare "No longer accepting applications" and "This role is not open to
+  visa sponsorship." still hop (an older arm already hears the spelled-out
+  "We are not accepting applications from recruiters.", an accepted
+  over-refusal). Over the 611 saved views, 163 READ nights, 344 judged answers
+  and 303,524 lines of every saved page text, the new arms newly hear no line
+  and lose no first hop and no hop on file. `says_none` and `_NONE_STRICT` are
+  untouched (what main publishes as a quoted none does not change); a
+  heading's "Nil" (`_LABEL_NO_ROLE`) and a UK "Live Vacancies" heading
+  (`_LIVE_LIST`) are heard too. Pinned in
+  `check_page_reader_the_wide_test_hears_how_careers_pages_say_nothing_is_open`;
+  a bare status line (`_filled`, `_FILLED_LINE`: "Positions filled", a table's
   "All positions | Filled"); a list's heading with "None", "N/A", "TBD",
   "Coming soon", "check back" or a talent network after it on its line or
   the next two (`_LABEL_NO_ROLE`), or with a count of none ("Open Positions

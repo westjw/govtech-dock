@@ -114147,6 +114147,203 @@ def check_page_reader_the_wide_test_hears_every_none_the_quote_test_takes() -> i
     return errors
 
 
+def check_page_reader_the_wide_test_hears_how_careers_pages_say_nothing_is_open() -> int:
+    """THE WIDE TEST HEARS THE WAYS US AND UK CAREERS PAGES SAY NOTHING IS OPEN,
+    AND NOT A JOB AD'S LINE ABOUT WHOM, HOW OR ONE ROLE (an eleventh review,
+    2026-12-16). The owner's word: "never hop from a page that says nothing is
+    open". The tenth blind review found a careers page that says "We aren't
+    accepting applications at this time." (either apostrophe) or "We do not
+    accept applications at this time." beside a link to its list hopped from:
+    the wide test's arm took only "not accepting" and "not taking". A sweep of
+    11,831 ways such pages say it - contractions with either apostrophe or
+    none, "accept / take / receive / review / consider" applications, CVs or
+    candidates, "not hiring / recruiting / seeking / looking for / taking on"
+    staff, "no plans to hire", vacancies "not available", "haven't any", UK
+    "posts" and "Live Vacancies", "we've filled all our roles", "fully
+    recruited", hiring "remains paused" or "on pause", a heading over "Nil" -
+    found 5,282 the wide test did not hear; _NOTHING_OPEN's new arms hear all
+    but two count tables. A miss publishes roles one link away from a page
+    that says nothing is open; a false match only leaves the page as main
+    left it (no hop).
+
+    ...BUT NOT A LINE ABOUT WHOM, HOW OR ONE ROLE. Where a job ad says the same
+    words ("We aren't accepting applications from recruiters.", "We do not
+    accept applications by email.", "We are no longer accepting applications
+    for this position.", a closed card's bare "No longer accepting
+    applications", "This role is not open to visa sponsorship."), the new
+    arms need the clause to END after words of time (_NOW_END), so the careers
+    page beside its list still hops. (The older arm already hears the
+    spelled-out "We are not accepting applications from recruiters.": an
+    accepted over-refusal, left as it was.) Over the 611 saved views, 163 READ
+    nights, 344 judged answers and 303,524 lines of every saved page text, the
+    new arms newly hear no line and lose no first hop and no hop on file.
+
+    Pinned: a line for each new arm, each refusing a first hop; a grid of
+    the sweep's shapes, each heard; boilerplate a careers page carries beside
+    its list (some of it from saved pages), each still hopping; and a grid of
+    the new arms' words followed by whom, how or which, none heard."""
+    import page_reader as pr
+    errors = 0
+    index = pr.site_index([_PR_HOP_CO, _PR_HOP_SUB])
+
+    def pick(text):
+        return pr.follow_link(pr.prepare(_pr_hop_careers(text=text)), _PR_HOP_SITE,
+                              asked=_PR_HOP_CAREERS, company=_PR_HOP_CO, index=index)
+
+    def heard(text):
+        return pr.says_nothing_open({"all_text": text, "text": text})
+    if pick("Meet the team that builds our permit tools.") != _PR_HOP_LIST:
+        errors += fail("setup: a drawn careers page with its list's link and a line about the team "
+                       "no longer gives that link to follow")
+    # ONE LINE FOR EACH NEW ARM (the tenth review's three first): none of them
+    # is heard by the older nets, and each refuses a first hop
+    for said in ("We aren't accepting applications at this time.",
+                 "We aren’t accepting applications at this time.",
+                 "We do not accept applications at this time.",
+                 "We are unable to accept new applications right now.",
+                 "We cannot review resumes at the moment.",
+                 "We’re no longer taking applications.", "We no longer accept applications.",
+                 "We are not open to applications at present.",
+                 "We aren't accepting applications or CVs at this time.",
+                 "We aren't accepting applications at this time and will post new roles here.",
+                 "Applications aren’t being accepted at this time.",
+                 "Unfortunately, applications are not currently being accepted.",
+                 "No applications are being accepted at this time.", "Applications are currently paused.",
+                 "The application window is currently closed.", "Our hiring window is closed.",
+                 "We're closed to new applications.", "We are no longer hiring.", "We’re no longer recruiting.",
+                 "We aren't seeking new team members at the moment.",
+                 "We're not taking on new staff at present.", "We are not open to new hires right now.",
+                 "We aren't adding new team members.", "We are not looking to hire at this time.",
+                 "We are not able to recruit right now.", "We aren't growing our team right now.",
+                 "We do not hire at this time.", "We do not currently recruit.",
+                 "We don't anticipate hiring in the near future.", "We have no plans to hire at present.",
+                 "We don't have any hiring needs right now.", "There is no recruitment at this time.",
+                 "No hiring is taking place right now.", "We have no open requisitions.",
+                 "Vacancies aren't available at this time.", "Our roles are closed for now.",
+                 "We are not advertising any posts at present.",
+                 "We haven’t got any vacancies at the moment.", "There are no posts available at present.",
+                 "Nothing to show yet.", "Nothing at the moment.", "We’ve filled all of our open roles.",
+                 "All roles filled for now.", "We're fully recruited.", "Our roster is full at the moment.",
+                 "We have a full team in place for now.", "We have all the staff we need right now.",
+                 "We are currently at capacity.", "Hiring remains paused.",
+                 "Hiring has been halted until further notice.", "Recruitment has closed.",
+                 "Hiring on pause.", "Hiring: paused", "There is a recruitment freeze in place.",
+                 "We are pausing all hiring.", "We have put a pause on hiring.", "Current Vacancies: Nil",
+                 "Open Positions\nNil", "Live Vacancies\nNone", "Live Vacancies: N/A"):
+        if pick(said):
+            errors += fail(f"a drawn careers page that says {said!r} gives {pick(said)!r} to follow: "
+                           f"never hop from a page that says nothing is open (says_nothing_open)")
+    # THE SWEEP'S SHAPES, each heard
+    ing = ("We are not", "We aren't", "We aren’t", "We arent", "We're not", "We’re not",
+           "We are no longer", "We’re no longer", "We will not be", "We won’t be", "Acme isn't",
+           "Acme is not currently")
+    bare = ("We do not", "We don't", "We don’t", "We dont", "We cannot", "We can’t",
+            "We are unable to", "We are not able to", "We no longer", "Acme doesn’t")
+    objs = ("applications", "new applications", "any applications", "resumes", "CVs", "applicants",
+            "candidates", "applications or CVs")
+    tails = ("", " at this time", " right now", " at the moment", " at present", " for now",
+             " for the time being", " until further notice")
+    grid = [f"{n} {v}ing {o}{t}{e}" if v[-1] != "e" else f"{n} {v[:-1]}ing {o}{t}{e}"
+            for n in ing for v in ("accept", "take", "receive", "review", "consider")
+            for o in objs for t in tails[::2] + tails[1:2] for e in (".", ", but we keep CVs on file.")]
+    grid += [f"{n} {v} {o}{t}." for n in bare for v in ("accept", "take", "receive", "review", "consider")
+             for o in objs for t in tails]
+    grid += [f"{n} {a}{t}." for n in ing
+             for a in ("hiring", "recruiting", "seeking new team members", "looking for new staff",
+                       "taking on new staff", "open to new hires", "adding new team members",
+                       "looking to hire", "growing our team", "planning to recruit")
+             for t in tails]
+    grid += [f"{x} {s}{t}." for x in ("Vacancies", "Openings", "Positions", "Roles", "Jobs", "Opportunities")
+             for s in ("are not available", "aren't available", "aren’t open", "are unavailable",
+                       "are currently closed", "are not being advertised") for t in tails]
+    grid += [f"{h}{sep}{v}" for h in ("Open Positions", "Current Vacancies", "Live Vacancies", "Job Openings")
+             for v in ("None", "Nil", "N/A", "0") for sep in ("\n", ": ", " | ")]
+    grid += [f"{s}{t}." for s in ("We've filled all our positions", "We have filled every role",
+                                   "We are fully recruited", "Our staff is complete", "Our roster is full",
+                                   "We have a full team", "We are at capacity", "Hiring remains paused",
+                                   "Recruitment has been put on hold", "Hiring has been halted",
+                                   "We are pausing recruitment", "We've put hiring on hold",
+                                   "There is a hiring pause", "We haven't any vacancies",
+                                   "We haven't got any job openings", "We have no plans to recruit",
+                                   "There is no hiring", "Applications are not being reviewed",
+                                   "The application period has closed")
+             for t in tails]
+    missed = [s for s in grid if not heard(s)]
+    if len(grid) < 4000:
+        errors += fail(f"setup: the sweep's grid is only {len(grid)} lines")
+    for s in missed[:5]:
+        errors += fail(f"the wide test does not hear {s!r}: a careers page that says so would be hopped from")
+    if len(missed) > 5:
+        errors += fail(f"...and {len(missed) - 5} more of the sweep's {len(grid)} lines")
+    # BOILERPLATE BESIDE A LIST: each still hops (the last six are saved
+    # careers pages' own lines)
+    for said in ("We aren't accepting applications from recruiters.",
+                 "We aren’t accepting applications from recruitment agencies.",
+                 "We do not accept applications by email.",
+                 "We don't accept applications through LinkedIn; apply on our site.",
+                 "We cannot accept applications, CVs or cover letters via email.",
+                 "We do not accept applications and resumes from agencies.",
+                 "We are unable to accept applications from candidates who require sponsorship.",
+                 "We are no longer accepting applications for this position.",
+                 "No longer accepting applications",
+                 "This role is not open to visa sponsorship.",
+                 "This position is not eligible for visa sponsorship.",
+                 "We don't offer visa sponsorship at this time.",
+                 "We aren't able to offer relocation at this time.",
+                 "We aren't looking for rockstars.", "We're not looking for people who just want a job.",
+                 "We're not looking to hire clones of ourselves.", "We don't hire for culture fit.",
+                 "We do not hire through agencies.", "We don't recruit, we partner.",
+                 "We are not open to remote candidates.", "We have no plans to hire a recruiter.",
+                 "No hiring fees.", "No recruitment agencies, please.", "Remote positions are not available.",
+                 "Roles are not open to agencies.", "Late applications are not accepted.",
+                 "Incomplete applications are not accepted.",
+                 "We don't review applications until they are complete.",
+                 "We will not consider applications received after the closing date.",
+                 "We do not take applications in person.",
+                 "The county filled all open positions in 30 days with Acme.",
+                 "Police departments are fully recruited with Acme.", "Staffing is complete for this shift.",
+                 "We are at full capacity to serve our customers.",
+                 "We have a full team of engineers in Austin.",
+                 "Direct applications only please. We have a preferred suppliers list for recruitment "
+                 "agencies that is not currently under review.",
+                 "Whether we are actively hiring or not, we're always excited to hear from talented "
+                 "individuals.",
+                 "We are always accepting resumes for future openings.",
+                 "Now accepting applications for our Founding Departments Program.",
+                 "We review every application personally.",
+                 "You don't need to hold a clearance already."):
+        if pick(said) != _PR_HOP_LIST:
+            errors += fail(f"a drawn careers page that says {said!r} beside its list's link gives "
+                           f"{pick(said)!r} to follow: a line about whom, how or one role is no "
+                           f"'nothing is open'")
+    stems = ("We aren't accepting applications", "We aren’t accepting resumes",
+             "We do not accept applications", "We don't accept CVs", "We can't accept applications",
+             "We are unable to accept applications", "We're no longer accepting applications",
+             "We don't review applications", "We aren't considering candidates",
+             "We aren't accepting applications or CVs", "We aren't looking for new team members",
+             "We're not seeking candidates", "We aren't taking on new staff", "We aren't open to new hires",
+             "We aren't looking to hire", "We don't anticipate hiring", "We have no plans to hire",
+             "Applications aren't being accepted", "Vacancies aren't available",
+             "We've filled all our positions", "We are fully recruited", "Our staff is complete",
+             "We have a full team", "We are at capacity", "We do not currently hire")
+    whom = (" from recruiters.", " by email.", " via LinkedIn.", " who require visa sponsorship.",
+            " without a cover letter.", " through third-party agencies.", " in person.",
+            " for our Austin office.", " over the phone.", " for internships.",
+            " from outside the United States.", " with a criminal record.",
+            ", CVs or portfolios by email.", " and resumes from agencies.")
+    for s in stems:
+        if not heard(s + " at this time."):
+            errors += fail(f"setup: the wide test does not hear {s + ' at this time.'!r}")
+    boiler = [s + w for s in stems for w in whom]
+    taken = [s for s in boiler if heard(s)]
+    for s in taken[:5]:
+        errors += fail(f"the wide test hears {s!r}: a line about whom, how or one role beside a list "
+                       f"would keep its careers page from being followed")
+    if len(taken) > 5:
+        errors += fail(f"...and {len(taken) - 5} more of the {len(boiler)} such lines")
+    return errors
+
+
 def check_page_reader_a_hop_on_file_ends_where_a_first_hop_is_refused() -> int:
     """A careers page whose roles were read ONE LINK AWAY stops leading there
     the night a line of it is one the wide "says nothing is open" test takes -
@@ -115557,6 +115754,7 @@ def main() -> int:
     errors += check_page_reader_drops_roles_read_off_a_page_it_may_no_longer_read()
     errors += check_page_reader_asks_no_call_when_its_careers_page_no_longer_leads_to_its_list()
     errors += check_page_reader_the_wide_test_hears_every_none_the_quote_test_takes()
+    errors += check_page_reader_the_wide_test_hears_how_careers_pages_say_nothing_is_open()
     errors += check_page_reader_a_hop_on_file_ends_where_a_first_hop_is_refused()
     errors += check_page_reader_a_hop_on_file_is_asked_whatever_its_careers_page_answers()
     errors += check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_read()
