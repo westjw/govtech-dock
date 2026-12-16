@@ -889,13 +889,42 @@ _SHUT = re.compile(r"\b(?:closed|filled|no\s+longer|paused|on\s+hold|expired)\b"
 _SHUT_CELL = re.compile(
     r"^(?:status\s*[:\u2013\u2014-]?\s*)?(?:closed|filled|position\s+filled|no\s+longer|"
     r"paused|hiring\s+paused|on\s+hold|expired)\b", re.I)
+# A SHUT WORD ANYWHERE IN A CELL (2026-12-16, after a third blind review). A
+# status cell that does not OPEN with a shut word - "Applications closed",
+# "Position closed", "Not accepting applications", "Cancelled", "Archived",
+# "Inactive", "Withdrawn", "Hired" - made its row's title a unit, and the
+# shut role was published; base read a drawn table's row as one run of words
+# and grounded none of it. A segment with no job word is now shut when a
+# shut word (_SHUT, _SHUT_STATUS) is anywhere in it, past an "(open) until
+# filled", which says the role is open.
+_SHUT_STATUS = re.compile(
+    r"\bnot\s+(?:accepting|available|open|hiring)\b|\bcancel+ed\b|\bwithdrawn\b|\barchived\b"
+    r"|\binactive\b|\bhired\b|\brescinded\b|\bsuspended\b|\bunavailable\b", re.I)
+_UNTIL_FILLED = re.compile(r"\buntil\s+(?:the\s+(?:position|role|job)\s+is\s+)?filled\b", re.I)
+# A LABEL'S REST THAT NAMES NO ROLE (2026-12-16, after a third blind review).
+# "Now hiring: Future Opportunities - Remote", "We're hiring: Various
+# positions", "Hiring for: Open application", "Now hiring: General Interest",
+# "Multiple positions", "Spontaneous Application" and "Resume Drop" each
+# grounded their words as a title: the closed list of hedges (_LABEL_NO_ROLE)
+# cannot name every way of saying "send us your resume". A rest, or its first
+# segment, that holds a noun for an opening or an application
+# (_OPENING_NOUN) and no job word (_title_word) is no role.
+_OPENING_NOUN = re.compile(
+    r"\b(?:positions?|openings?|opportunit(?:y|ies)|roles?|jobs?|vacanc(?:y|ies)|"
+    r"applications?|interest|resumes?|cvs?)\b", re.I)
 
 
 def _label_rest_is_a_role(rest: str) -> bool:
     """The rest of a hiring label's line may be a title: it does not say
-    there is none, and nothing in it says the role is shut (the label's own
-    words never do)."""
-    return not (_LABEL_NO_ROLE.search(rest) or NONE_SHAPE.search(rest) or _SHUT.search(rest))
+    there is none, nothing in it says the role is shut (the label's own
+    words never do), and neither it nor its first segment is an opening's or
+    an application's noun with no job word ("Various positions", "Open
+    application")."""
+    if _LABEL_NO_ROLE.search(rest) or NONE_SHAPE.search(rest) or _SHUT.search(rest) \
+            or _SHUT_STATUS.search(rest):
+        return False
+    first = _SEP.split(rest)[0]
+    return not any(_OPENING_NOUN.search(x) and not _title_word(x) for x in (rest, first))
 
 
 def _job_furniture(seg: str) -> bool:
@@ -909,10 +938,22 @@ def _job_furniture(seg: str) -> bool:
                 or (render_fetch is not None and render_fetch._looks_like_location(seg)))
 
 
+def _shut_cell(seg: str) -> bool:
+    """A segment with no job word that says its role is shut: it opens with
+    a shut word (_SHUT_CELL), or one is anywhere in it (_SHUT, _SHUT_STATUS)
+    once an "(open) until filled" is set aside."""
+    seg = seg.strip(" .:;,()[]")
+    if not seg or _title_word(seg):
+        return False
+    if _SHUT_CELL.match(seg):
+        return True
+    rest = _UNTIL_FILLED.sub(" ", seg)
+    return bool(_SHUT.search(rest) or _SHUT_STATUS.search(rest))
+
+
 def _shut_row(segs: list) -> bool:
-    """One segment of a row of several says its role is shut (_SHUT_CELL)."""
-    return len(segs) > 1 and any(_SHUT_CELL.match(x.strip(" .:;,()[]"))
-                                 and not _title_word(x) for x in segs)
+    """One segment of a row of several says its role is shut (_shut_cell)."""
+    return len(segs) > 1 and any(_shut_cell(x) for x in segs)
 
 
 def _units(text: str) -> tuple[dict, dict]:
@@ -1517,8 +1558,20 @@ def role_lines(page: dict) -> list[str]:
 # link from its careers page says "Sorry! No jobs to show." under such a
 # filter. A role set out with anything of its own beside it (a blurb, a
 # button, a town) is no run of department words.
+# A RUN IS A FILTER'S ONLY WITH THE FILTER'S RESET ABOVE THE LINE (2026-12-16,
+# after a third blind review). Every word of a list's own heading ("Open
+# Positions", "Open Roles", "Jobs") and of a site's menu ("Products",
+# "Pricing", "Company") is a department's or a menu's word too, so two roles
+# titled "Customer Success" and "Customer Support" under "Open Positions", or
+# one just above the footer's menu, made a run of three, and a stale "There
+# are no open positions at this time." read each page as listing nothing. A
+# board's filter opens on its reset choice, "All Departments" or "All Teams"
+# (_FILTER_RESET), and the careers list this rule was written for has it at
+# the top of its run; so a run now counts only when a line of it at or above
+# line i is that reset.
 _DEPARTMENT = frozenset({"sales", "support", "success"})
 _MENU_RUN = 3
+_FILTER_RESET = re.compile(r"^all\s+(?:departments?|teams?|categories|functions|groups)$", re.I)
 _PERSON = re.compile(
     r"\b(?:rep|reps|representative|vp|svp|evp|avp|rvp|head|chief|senior|sr|junior|jr|lead|"
     r"entry[- ]level|trainee|worker|coach|associate|intern|ii|iii|iv)\b|\(m/[wf]/d\)", re.I)
@@ -1588,37 +1641,80 @@ def _anchor_named_after(title: str, address: str) -> bool:
 
 def _in_a_menu_run(lines: list, i: int) -> bool:
     """Line i is one of at least _MENU_RUN consecutive lines of the page
-    (blank lines aside) each made only of department words (heading_only)."""
+    (blank lines aside) each made only of department words (heading_only),
+    and a line of that run at or above line i is a filter's reset choice
+    ("All Departments": _FILTER_RESET)."""
     shown = [j for j, ln in enumerate(lines) if ln.strip()]
     if i not in shown:
         return False
     at = shown.index(i)
     dept = lambda j: heading_only(lines[j].strip(" .:;,"))
-    run, k = 1, at - 1
-    while k >= 0 and dept(shown[k]):
-        run, k = run + 1, k - 1
-    k = at + 1
-    while k < len(shown) and dept(shown[k]):
-        run, k = run + 1, k + 1
-    return run >= _MENU_RUN
+    first = last = at
+    while first - 1 >= 0 and dept(shown[first - 1]):
+        first -= 1
+    while last + 1 < len(shown) and dept(shown[last + 1]):
+        last += 1
+    if last - first + 1 < _MENU_RUN:
+        return False
+    return any(_FILTER_RESET.match(lines[shown[k]].strip(" .:;,")) for k in range(first, at + 1))
+
+
+# A MENU'S LINK GOES TO A MENU'S ADDRESS (2026-12-16, after a third blind
+# review). (C) took the words of ANY link of the page, wherever it went, so a
+# role whose own link is /open-roles/customer-success, /join/customer-support,
+# a Google Form or a numbered anchor on the page ("#role-1") was passed over,
+# and a stale none sentence read the page as listing nothing; (D) took the
+# numbered anchor too. A link whose words make a line a menu's must now go to
+# a menu's address (_a_menus_address): the page itself with no anchor, or
+# another page that is no anchor or script route on this one, not a job's
+# address (JOB_HREF), not on a job board's host, not a Google Doc or Form,
+# not a file, and filed under no folder named like jobs (_JOBS_FOLDER:
+# "/open-roles/", "/join/", "/careers/"). Every link the diagnosis passed
+# over goes to such an address ("Support" -> /product-support/). Still
+# unseen: a role's own page at a top-level address named after it
+# ("/customer-success"), which no rule here tells from a department's page.
+_JOBS_FOLDER = re.compile(
+    r"job|career|position|opening|role|vacanc|hiring|recruit|apply|posting|listing|join|"
+    r"employment|opportunit|work-?with-?us", re.I)
+
+
+def _a_menus_address(u: str, here: str) -> bool:
+    """`u` may be a menu item's address: the page itself with no #fragment,
+    or a page that is not an anchor or a script route on this one, not a
+    job's address, not a job board's, not a Google Doc or Form, not a file,
+    and under no folder named like jobs (_JOBS_FOLDER)."""
+    try:
+        p = urllib.parse.urlsplit((u or "").strip())
+    except ValueError:
+        return False
+    if _url_key(u) == here:
+        return not p.fragment           # the page's own menu item; an anchor may be a role's
+    if _job_href(u) or _on_host(u, _board_hosts()) \
+            or _GOOGLE_DOCS.search(p.hostname or "") or DOC_LINK.search(p.path):
+        return False
+    folders = [urllib.parse.unquote(s) for s in p.path.split("/") if s][:-1]
+    return not any(_JOBS_FOLDER.search(s) for s in folders)
 
 
 def _a_menus_words(page: dict, lines: list, i: int, seg: str) -> bool:
     """(C): `seg` is the words of a link of the page, or line i is in a run of
-    department lines (_in_a_menu_run); and no link with those words is an
+    department lines under a filter's reset (_in_a_menu_run); and every link
+    with those words goes to a menu's address (_a_menus_address) and is no
     anchor named after them."""
-    k = _norm(seg)
+    k, here = _norm(seg), _url_key(page["url"])
     mine = [u for t, u in page["links"] if _norm(t) == k]
-    if any(_anchor_named_after(seg, u) for u in mine):
+    if any(_anchor_named_after(seg, u) or not _a_menus_address(u, here) for u in mine):
         return False
     return bool(mine) or _in_a_menu_run(lines, i)
 
 
 def _link_not_a_job(page: dict, seg: str) -> bool:
     """`seg` is the words of a link of the page, and EVERY link with those
-    words goes to a page that is not a job's, and is no anchor named after
-    the words (the role's own part of this page)."""
-    k, found = _norm(seg), False
+    words goes to a page that is not a job's: a menu's address
+    (_a_menus_address: no anchor on this page, no job's or board's address,
+    no Doc or Form, no file, no jobs folder), not named after the words, and
+    no anchor named after them (the role's own part of a page)."""
+    k, found, here = _norm(seg), False, _url_key(page["url"])
     for t, u in page["links"]:
         if _norm(t) != k:
             continue
@@ -1628,7 +1724,8 @@ def _link_not_a_job(page: dict, seg: str) -> bool:
             return False
         if _job_href(u) or _on_host(u, _board_hosts()) or _named_after(seg, u) \
                 or _anchor_named_after(seg, u) \
-                or _GOOGLE_DOCS.search(p.hostname or "") or DOC_LINK.search(p.path):
+                or _GOOGLE_DOCS.search(p.hostname or "") or DOC_LINK.search(p.path) \
+                or not _a_menus_address(u, here):
             return False
         found = True
     return found

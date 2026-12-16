@@ -111803,6 +111803,16 @@ def check_page_reader_a_department_menu_is_not_a_title_line() -> int:
     filter drawn as plain lines: one careers list one link from its careers
     page says "Sorry! No jobs to show." under one); (D) asks the same of its
     links. Those layouts are cases below.
+
+    A THIRD BLIND REVIEW (2026-12-16) found the run rule counted a list's own
+    heading ("Open Positions", "Jobs") and a site's menu ("Products",
+    "Pricing", "Company") as department lines, so two roles under "Open
+    Positions" made a run; and (C) took the words of a link wherever it went
+    (a role's own /open-roles/<title>, /join/<title>, a Google Form, a
+    numbered anchor "#role-1"), as (D) took the anchor. A run now counts only
+    with a filter's reset ("All Departments") at or above the line, and a
+    link that makes a line a menu's must go to a menu's address
+    (page_reader._a_menus_address). Those layouts are cases below.
     """
     import page_reader as pr
     errors = 0
@@ -111892,12 +111902,57 @@ def check_page_reader_a_department_menu_is_not_a_title_line() -> int:
                            f"title line: another part of the row, a place with or without a comma, "
                            f"a 'Location:' line or a kind beside it make it a role's row, whatever "
                            f"a menu link with the same words says")
-    # a board's department filter, drawn as plain lines (a run of three or more)
+    # a board's department filter, drawn as plain lines (a run of three or more
+    # under its reset choice)
     for text in ("All Departments\nEngineering\nCustomer Success\nMarketing",
-                 "Engineering\nCustomer Success\nSales Team"):
+                 "All Teams\nAll Teams\nEngineering\nCustomer Success\nMarketing"):
         if flagged(text):
             errors += fail(f"the department filter {text!r} reads as a job's title: a run of three "
-                           f"or more lines of department words is a menu's")
+                           f"or more lines of department words under 'All Departments' is a "
+                           f"filter's")
+    # ...but NOT a run with no filter's reset at or above the line (a third
+    # blind review, 2026-12-16): a list's own heading and a site's menu are
+    # department words too, so two roles under "Open Positions", one above the
+    # footer's menu, or three in a row made a run, and a stale none sentence
+    # read the page as listing nothing
+    for text in ("Engineering\nCustomer Success\nSales Team",
+                 "Open Positions\nCustomer Success\nCustomer Support",
+                 "Open Roles\nCustomer Success\nSales Operations",
+                 "Jobs\nCustomer Support\nSales Engineering",
+                 "Customer Success\nProducts\nPricing\nCompany",
+                 "Current openings:\nCustomer Support\nCustomer Success\nSales Operations",
+                 "Customer Success\nCustomer Support\nAll Departments"):
+        if not flagged(text):
+            errors += fail(f"{text!r} no longer reads as a job's title line: a run of department "
+                           f"lines is a filter's only under its reset ('All Departments'), and a "
+                           f"list's heading or a site's menu is no reset")
+    # a menu's link goes to a menu's address (a third blind review,
+    # 2026-12-16): not a role's own page under a jobs folder, a Google Form,
+    # an anchor or a script route on this page, a job's or a board's address,
+    # or a file
+    root = HOME.replace("/careers", "")
+    for text, links, url in (
+            ("Customer Success", [("Customer Success", root + "/open-roles/customer-success")], HOME),
+            ("Customer Support", [("Customer Support", root + "/join/customer-support")], HOME),
+            ("Customer Success", [("Customer Success", root + "/work-with-us/customer-success")], HOME),
+            ("Customer Success", [("Customer Success", "https://docs.google.com/forms/d/e/xyz/viewform")],
+             HOME),
+            ("Customer Success", [("Customer Success", root + "/about/join#role-1")], root + "/about/join"),
+            ("Customer Success", [("Customer Success", HOME + "#/jobs/12")], HOME),
+            ("Customer Success", [("Customer Success", root + "/customer-success?gh_jid=4012")], HOME),
+            ("Customer Success", [("Customer Success", "https://apply.workable.com/acmegov/j/AB12CD")],
+             HOME),
+            ("Customer Success", [("Customer Success", root + "/files/customer-success.pdf")], HOME),
+            ("Customer Success", [("Customer Success", root + "/about/customer-success"),
+                                  ("Customer Success", root + "/open-roles/12")], HOME),
+            ("Technical Support", [("Technical Support", root + "/about/join#role-1")],
+             root + "/about/join"),
+            ("Technical Support", [("Technical Support", root + "/open-roles/12")], HOME)):
+        page = pr.prepare(_pr_view(gap + text + gap, links, drawn=True, url=url))
+        if not pr.role_lines(page):
+            errors += fail(f"{text!r} on {url} with the links {links} no longer reads as a job's "
+                           f"title line: a menu's link goes to a menu's address, never a role's "
+                           f"own page, form or anchor")
     for text in ("Support | Partners | Resources", "Sales \u00b7 Request a Demo \u00b7 Login"):
         if flagged(text, [("Support", portal), ("Sales", contact)]):
             errors += fail(f"the menu line {text!r} reads as a job's title: its other parts are "
@@ -111916,11 +111971,21 @@ def check_page_reader_a_department_menu_is_not_a_title_line() -> int:
                        (_PR_NONE + "\nSupport - Austin, TX", "the page has lines that read as job titles"),
                        (_PR_NONE + "\nSupport - Denver", "the page has lines that read as job titles"),
                        (_PR_NONE + "\nCustomer Support\nAnswer calls and emails from county clerks.",
-                        "the page has lines that read as job titles")):
+                        "the page has lines that read as job titles"),
+                       (_PR_NONE + "\nOpen Positions\nCustomer Success\nCustomer Support",
+                        "the page has lines that read as job titles"),
+                       (_PR_NONE + "\nAll Departments\nEngineering\nCustomer Support\nMarketing",
+                        "quoted")):
         got = pr.judge(said, pr.prepare(_pr_view(text, nav, drawn=True)))
         if got.get("why") != want:
             errors += fail(f"a page saying no role is open, ending {text.split(chr(10), 3)[-1]!r}: "
                            f"read as {got}, want {want}")
+    got = pr.judge(said, pr.prepare(_pr_view(
+        _PR_NONE + "\nCustomer Success\nHelp cities run their programs.",
+        [("Customer Success", HOME.replace("/careers", "/open-roles/customer-success"))], drawn=True)))
+    if got.get("why") != "the page has lines that read as job titles":
+        errors += fail(f"a page saying no role is open, with a role 'Customer Success' linked to "
+                       f"/open-roles/customer-success, was read as {got}")
     return errors
 
 
@@ -112061,6 +112126,13 @@ def check_page_reader_grounds_a_title_behind_a_hiring_label_or_an_arrow() -> int
     to be a job's furniture (a kind, a date, an arrangement, a place); and
     "Position:" and "Job Title:" are no labels (a staff card's, as "Role:"
     and "Title:" are). Every one of those is a case below.
+
+    A THIRD BLIND REVIEW (2026-12-16) published rests that name no role
+    ("Future Opportunities", "Various positions", "Open application",
+    "General Interest", "Multiple positions", "Spontaneous Application",
+    "Resume Drop"). A rest, or its first segment, with a noun for an opening
+    or an application and no job word now grounds nothing, and a status
+    cell's shut words ("Cancelled", "Withdrawn") shut a rest as _SHUT's do.
     """
     import page_reader as pr
     errors = 0
@@ -112084,7 +112156,10 @@ def check_page_reader_grounds_a_title_behind_a_hiring_label_or_an_arrow() -> int
                         ("We are hiring Budget Analyst", "Budget Analyst"),
                         ("Opening: Records Clerk", "Records Clerk"),
                         ("Now hiring: Field Technician | Full-time | Remote", "Field Technician"),
-                        ("Opening: Records Clerk - Denver, CO - Posted 12/01/2026", "Records Clerk")):
+                        ("Opening: Records Clerk - Denver, CO - Posted 12/01/2026", "Records Clerk"),
+                        # an opening's noun beside a job word is a title's word
+                        ("Now hiring: Applications Engineer - Remote", "Applications Engineer"),
+                        ("Hiring for Interest Rate Analyst", "Interest Rate Analyst")):
         if verdict(line, title) != ("listings", [(title, "")]):
             errors += fail(f"the line {line!r} did not ground {title!r} ({verdict(line, title)}): "
                            f"a title behind a hiring label or in front of an arrow is the "
@@ -112126,7 +112201,23 @@ def check_page_reader_grounds_a_title_behind_a_hiring_label_or_an_arrow() -> int
              "a rest whose other part is a sentence, not a job's furniture"),
             # a staff card's labels, as "Role:" and "Title:" are
             ("Position: Permit Technician", "Permit Technician", "a staff card's 'Position:'"),
-            ("Job Title: GIS Analyst", "GIS Analyst", "a staff card's 'Job Title:'")):
+            ("Job Title: GIS Analyst", "GIS Analyst", "a staff card's 'Job Title:'"),
+            # a rest that names an opening or an application and no job (a
+            # third blind review, 2026-12-16)
+            ("Now hiring: Future Opportunities - Remote", "Future Opportunities", "no job named"),
+            ("We're hiring: Various positions - Austin, TX", "Various positions", "no job named"),
+            ("Hiring for: Open application - Remote", "Open application", "no job named"),
+            ("Now hiring: General Interest - Remote", "General Interest", "no job named"),
+            ("Now hiring: Multiple positions - Full-time", "Multiple positions", "no job named"),
+            ("We are hiring: Spontaneous Application - Remote", "Spontaneous Application",
+             "no job named"),
+            ("Now hiring: Resume Drop - Remote", "Resume Drop", "no job named"),
+            ("Now hiring: Various positions - Field Technician", "Various positions - Field Technician",
+             "a rest whose first part names no job"),
+            # a shut word a status cell uses, in a label's rest
+            ("Opening: Field Technician (Cancelled)", "Field Technician (Cancelled)", "a cancelled role"),
+            ("Now hiring: Field Technician (Withdrawn)", "Field Technician (Withdrawn)",
+             "a withdrawn role")):
         if verdict(line, title)[0] != "rejected":
             errors += fail(f"the line {line!r} grounded {title!r} ({why}): read as "
                            f"{verdict(line, title)}")
@@ -112169,6 +112260,13 @@ def check_page_reader_keeps_a_tables_cells_apart() -> int:
     case held before; and a row with a cell that says its role is shut
     ("Account Executive<TAB>Filled", "<TAB>Closed", "<TAB>Filled March
     2026") grounds none of its cells (page_reader._shut_row).
+
+    A THIRD BLIND REVIEW (2026-12-16): a status cell that does not open with
+    a shut word ("Applications closed", "Position closed", "Not accepting
+    applications", "Cancelled", "Archived", "Inactive", "Withdrawn") left its
+    row's title a unit. A cell with no job word and a shut word anywhere in
+    it now shuts the row (page_reader._shut_cell); "Open" and "Open until
+    filled" do not.
     """
     import page_reader as pr
     import render_fetch
@@ -112270,6 +112368,20 @@ def check_page_reader_keeps_a_tables_cells_apart() -> int:
         if got[0] != "rejected":
             errors += fail(f"a table whose rows say each role is shut ({text!r}) was read as {got}: "
                            f"a filled or closed role is no opening")
+    # a status cell with a shut word anywhere in it, drawn as a table's cells
+    # (a third blind review, 2026-12-16), and one that says the role is open
+    for status, want in (("Applications closed", "rejected"), ("Position closed", "rejected"),
+                         ("Not accepting applications", "rejected"), ("Cancelled", "rejected"),
+                         ("Archived", "rejected"), ("Inactive", "rejected"),
+                         ("Withdrawn", "rejected"), ("Hired", "rejected"),
+                         ("Open", "listings"), ("Open until filled", "listings")):
+        text = pr._cells("Careers\nTitle\tLocation\tStatus\nField Technician\tAustin, TX\t" + status +
+                         "\nWe build software.")
+        got = listed(text, [("Field Technician", "Austin, TX")])
+        if got[0] != want:
+            errors += fail(f"a table row 'Field Technician | Austin, TX | {status}' was read as "
+                           f"{got}, want {want}: a status cell with a shut word anywhere in it "
+                           f"shuts its row, and '(open) until filled' says the role is open")
     got = listed("Open roles\nClosed Captioning Editor | Remote\nWe build software.",
                  [("Closed Captioning Editor", "Remote")])
     if got != ("listings", [("Closed Captioning Editor", "Remote")]):

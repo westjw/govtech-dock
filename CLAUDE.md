@@ -10116,11 +10116,17 @@ produced nothing", which the board counts as not read.
   is a department's menu words - judge()'s own heading rule (every word a
   heading word, job words only sales / support / success, no person or rank
   word, no count) AND the words of a link of the page or one of a run of three
-  or more lines each of department words (`_in_a_menu_run`: a board's
-  department filter drawn as plain lines), or the words of a link to a page
-  that is not a job's; for both, no link with those words may be an anchor
-  named after them (`_anchor_named_after`: `#customer-success` is the role's
-  own part of the page) - AND,
+  or more lines each of department words with a filter's reset ("All
+  Departments", "All Teams": `_FILTER_RESET`) at or above the line
+  (`_in_a_menu_run`: a board's department filter drawn as plain lines), or
+  the words of a link to a page that is not a job's; for both, every link
+  with those words goes to a menu's address (`_a_menus_address`: the page
+  itself with no anchor, or a page that is no anchor or script route on this
+  one, no job's or board's address, no Google Doc or Form, no file, under no
+  folder named like jobs - "/open-roles/", "/join/", "/careers/",
+  `_JOBS_FOLDER`) and none is an anchor named after them
+  (`_anchor_named_after`: `#customer-success` is the role's own part of the
+  page) - AND,
   for both, nothing of a job's beside it (`_beside_a_job`: no kind, date or
   "Apply", no arrangement or place - with or without a comma - on its line, the
   line above or the two below, no "Location:" line there, no other part of
@@ -10169,11 +10175,17 @@ produced nothing", which the board counts as not read.
   over "Position: Account Executive"), nor a rest with a shut word anywhere
   in it (closed, filled, no longer, paused, on hold, expired: `_SHUT`) or
   that says none or later ("none", "nothing", "coming soon", "stay tuned", a
-  talent network; `_label_rest_is_a_role`); the rest's first segment is a
+  talent network; `_label_rest_is_a_role`), or that, in whole or in its
+  first segment, names an opening or an application with no job word
+  ("Various positions", "Open application", "Resume Drop": `_OPENING_NOUN`);
+  the rest's first segment is a
   unit only when its other segments are a job's furniture (kind, date,
   arrangement, place: `_job_furniture`), and a row with a segment that says
-  its role is shut ("Account Executive | Filled", a table's status column)
-  grounds none of its segments (`_shut_row`); a "Location:" label's rest
+  its role is shut ("Account Executive | Filled", a table's status column:
+  no job word, and a shut word at its start or anywhere in it - "Applications
+  closed", "Not accepting applications", "Cancelled", "Withdrawn",
+  "Archived", "Inactive", "Hired"; "Open until filled" is open) grounds none
+  of its segments (`_shut_row`, `_shut_cell`); a "Location:" label's rest
   grounds a place only; (C3) in a DRAWN
   view a table row's tabs become " | " (`_cells`), and judge() drops a title
   shaped like a town and its state with no job word in it (`_PLACE_SHAPE`,
@@ -10240,6 +10252,21 @@ produced nothing", which the board counts as not read.
   rule taken out: `check_the_drawn_page_puts_back_each_menus_style`,
   `check_page_reader_a_sentence_about_part_is_not_none`,
   `check_page_reader_a_link_under_the_careers_page_may_be_a_role`.
+- **A third blind review (2026-12-16).** Its four should-fix findings are
+  narrowed above, each a case in the check it belongs to:
+  the filter's run of department lines needs the filter's reset at or above
+  the line (a list's heading, "Open Positions" / "Jobs", and a site's menu,
+  "Products" / "Pricing" / "Company", made a run of two roles); a menu's
+  link must go to a menu's address, in (C) and (D) alike (a role's own
+  /open-roles/<title>, /join/<title>, a Google Form or a "#role-1" anchor
+  was passed over); a table's status cell is shut by a shut word anywhere in
+  it; and a hiring label's rest that names an opening or an application and
+  no job is no title. Replayed with no model: the 184 regression views and
+  the 85 diagnosed answers judge as before (the lines that lose the run rule
+  are on pages read the same either way), every menu link the diagnosis
+  passed over still passes, and a stale none sentence planted at 29,472
+  spots on the 101 drawn pages that list roles reads as listing nothing
+  nowhere. Every new guard was seen to fail its check when taken out.
 - **The page is untrusted data and stays out of the repository.** Its text
   goes in the user message only, inside a fence it cannot close; "ignore the
   above" on a page changes nothing because the checks do not read prompts.
