@@ -10115,10 +10115,12 @@ produced nothing", which the board counts as not read.
   (6) `role_lines` passes over a line only when every title-worded part of it
   is a department's menu words - judge()'s own heading rule (every word a
   heading word, job words only sales / support / success, no person or rank
-  word, no count) AND the words of a link of the page, or the words of a link
-  to a page that is not a job's; for both, no link with those words may be an
-  anchor named after them (`_anchor_named_after`: `#customer-success` is the
-  role's own part of the page) - AND,
+  word, no count) AND the words of a link of the page or one of a run of three
+  or more lines each of department words (`_in_a_menu_run`: a board's
+  department filter drawn as plain lines), or the words of a link to a page
+  that is not a job's; for both, no link with those words may be an anchor
+  named after them (`_anchor_named_after`: `#customer-success` is the role's
+  own part of the page) - AND,
   for both, nothing of a job's beside it (`_beside_a_job`: no kind, date or
   "Apply", no arrangement or place - with or without a comma - on its line, the
   line above or the two below, no "Location:" line there, no other part of
@@ -10132,7 +10134,9 @@ produced nothing", which the board counts as not read.
   role set out as a plain line (a title over a blurb, a "View details" or
   "Learn more" button, "Send your resume to us.", a bare town), so a plain
   line of department words is a title line again: every line the diagnosis
-  wrote the rule for is a menu link's words. On saved and fresh draws (no model), eight careers pages that say
+  wrote the rule for is a menu link's words, and the one careers list found
+  one link away that says "Sorry! No jobs to show." has its department
+  filter as a run of plain lines. On saved and fresh draws (no model), eight careers pages that say
   in their own sentence that nothing is open now read as none listed; with a
   stale "no open positions" sentence planted on 18 pages that list roles or
   link to them, every one is still refused. Six checks, each seen to fail with its rule
@@ -10210,7 +10214,8 @@ produced nothing", which the board counts as not read.
   `check_page_reader_hears_a_boards_empty_state_and_a_promise_about_later`,
   `check_the_drawn_page_is_scrolled_when_its_list_may_not_be_drawn`.
 - **A second blind review of those twelve (2026-12-16).** Its should-fix
-  findings are narrowed above: the heading rule needs a menu link's words, a
+  findings are narrowed above: the heading rule needs a menu link's words or
+  a filter's run of department lines, a
   job's self link with an anchor counts, a hiring label's rest is held to
   every shut and none spelling (and "Position:" / "Job Title:" are a staff
   card's), the drawn read's restore runs under node. Two older holes it showed

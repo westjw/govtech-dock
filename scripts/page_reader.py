@@ -1510,8 +1510,15 @@ def role_lines(page: dict) -> list[str]:
 # an anchor named after them (_anchor_named_after: "Customer Success" ->
 # careers#customer-success is the role's own part of the page, not a menu
 # item). (D) asks the same of its links. A plain line of department words is
-# a title line again, as it was before 2026-12-16.
+# a title line again, as it was before 2026-12-16 - unless it is one of a run
+# of at least _MENU_RUN consecutive lines each made of department words: a
+# board's department filter ("All Departments" / "Engineering" / "Customer
+# Success" / "Marketing") is drawn as plain lines, and one careers list one
+# link from its careers page says "Sorry! No jobs to show." under such a
+# filter. A role set out with anything of its own beside it (a blurb, a
+# button, a town) is no run of department words.
 _DEPARTMENT = frozenset({"sales", "support", "success"})
+_MENU_RUN = 3
 _PERSON = re.compile(
     r"\b(?:rep|reps|representative|vp|svp|evp|avp|rvp|head|chief|senior|sr|junior|jr|lead|"
     r"entry[- ]level|trainee|worker|coach|associate|intern|ii|iii|iv)\b|\(m/[wf]/d\)", re.I)
@@ -1579,12 +1586,32 @@ def _anchor_named_after(title: str, address: str) -> bool:
     return bool(fw and tw) and any(fw[k:k + len(tw)] == tw for k in range(len(fw) - len(tw) + 1))
 
 
-def _a_menu_links_words(page: dict, seg: str) -> bool:
-    """`seg` is the words of a link of the page, and no link with those words
-    is an anchor named after them (C)."""
+def _in_a_menu_run(lines: list, i: int) -> bool:
+    """Line i is one of at least _MENU_RUN consecutive lines of the page
+    (blank lines aside) each made only of department words (heading_only)."""
+    shown = [j for j, ln in enumerate(lines) if ln.strip()]
+    if i not in shown:
+        return False
+    at = shown.index(i)
+    dept = lambda j: heading_only(lines[j].strip(" .:;,"))
+    run, k = 1, at - 1
+    while k >= 0 and dept(shown[k]):
+        run, k = run + 1, k - 1
+    k = at + 1
+    while k < len(shown) and dept(shown[k]):
+        run, k = run + 1, k + 1
+    return run >= _MENU_RUN
+
+
+def _a_menus_words(page: dict, lines: list, i: int, seg: str) -> bool:
+    """(C): `seg` is the words of a link of the page, or line i is in a run of
+    department lines (_in_a_menu_run); and no link with those words is an
+    anchor named after them."""
     k = _norm(seg)
     mine = [u for t, u in page["links"] if _norm(t) == k]
-    return bool(mine) and not any(_anchor_named_after(seg, u) for u in mine)
+    if any(_anchor_named_after(seg, u) for u in mine):
+        return False
+    return bool(mine) or _in_a_menu_run(lines, i)
 
 
 def _link_not_a_job(page: dict, seg: str) -> bool:
@@ -1617,8 +1644,8 @@ def _menu_words_only(page: dict, lines: list, i: int, ln: str, body: str) -> boo
             continue
         if not _department_only(s) or _beside_a_job(lines, i, ln, s):
             return False
-        if (heading_only(s) and _a_menu_links_words(page, s)) or _link_not_a_job(page, s):
-            told = True                 # (C) as a menu link's words, or (D)
+        if (heading_only(s) and _a_menus_words(page, lines, i, s)) or _link_not_a_job(page, s):
+            told = True                 # (C) as a menu's words, or (D)
             continue
         return False
     return told

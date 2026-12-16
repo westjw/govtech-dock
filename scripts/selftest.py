@@ -111798,8 +111798,11 @@ def check_page_reader_a_department_menu_is_not_a_title_line() -> int:
     nothing. Every line the diagnosis wrote (C) for is a menu link's words.
     So (C) now also needs the line to be the words of a link of the page, none
     of them an anchor named after the words ("Customer Success" ->
-    careers#customer-success is the role's own part of the page); (D) asks
-    the same. Those layouts are cases below.
+    careers#customer-success is the role's own part of the page), or one of a
+    run of three or more lines each of department words (a board's department
+    filter drawn as plain lines: one careers list one link from its careers
+    page says "Sorry! No jobs to show." under one); (D) asks the same of its
+    links. Those layouts are cases below.
     """
     import page_reader as pr
     errors = 0
@@ -111835,7 +111838,10 @@ def check_page_reader_a_department_menu_is_not_a_title_line() -> int:
                         ("Customer Success", [("Customer Success", HOME.replace("/careers", "/about")),
                                               ("Customer Success", HOME + "#customer-success")]),
                         ("Customer Support", [("Customer Support",
-                                               "https://support.acmegov.example.invalid/#customer-support")])):
+                                               "https://support.acmegov.example.invalid/#customer-support")]),
+                        # two department lines are no filter's run
+                        ("Engineering\nCustomer Success\nAnswer calls from county clerks.", ()),
+                        ("Customer Success\nSales Support\nSend your resume to us.", ())):
         if not flagged(text, links):
             errors += fail(f"{text!r} with the links {list(links)} no longer reads as a job's title "
                            f"line: department words are passed over only as a menu link's words, "
@@ -111886,6 +111892,12 @@ def check_page_reader_a_department_menu_is_not_a_title_line() -> int:
                            f"title line: another part of the row, a place with or without a comma, "
                            f"a 'Location:' line or a kind beside it make it a role's row, whatever "
                            f"a menu link with the same words says")
+    # a board's department filter, drawn as plain lines (a run of three or more)
+    for text in ("All Departments\nEngineering\nCustomer Success\nMarketing",
+                 "Engineering\nCustomer Success\nSales Team"):
+        if flagged(text):
+            errors += fail(f"the department filter {text!r} reads as a job's title: a run of three "
+                           f"or more lines of department words is a menu's")
     for text in ("Support | Partners | Resources", "Sales \u00b7 Request a Demo \u00b7 Login"):
         if flagged(text, [("Support", portal), ("Sales", contact)]):
             errors += fail(f"the menu line {text!r} reads as a job's title: its other parts are "
