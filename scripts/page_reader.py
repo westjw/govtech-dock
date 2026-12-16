@@ -75,12 +75,18 @@ split over several pages is held for a person rather than published as page
 under the same caps (follow_link, paged, Reader._hop) - and never in place of
 a read on file: a careers page whose own answer READ it is not followed on a
 flaky "unclear" (a blind review, 2026-12-16). "Says nothing is open" is a wide
-test there (says_nothing_open), since a false one only leaves a page unread.
-Roles read one link away stand only while the careers page leads there and
-that page may be read and is the company's (a third blind review: _hop,
-_led_elsewhere, _carry), and an unchanged careers page is not asked again
-inside the fortnight for a link that moved. A list that states more rows
-than its answer read is held as split (short_of_count). A careers page on
+test there (says_nothing_open), since a false one only leaves a page unread -
+but not for a hop on file: roles read one link away are dropped only when the
+careers page says outright that nothing is open (says_nothing_open(narrow=
+True)), never on a line of boilerplate such as "Don't see a role that fits?"
+(a fifth blind review). Roles read one link away stand only while the careers
+page leads there and that page may be read and is the company's (a third blind
+review: _hop, _led_elsewhere, _carry); when it leads to another page now, that
+page is followed the same night as a first hop (a fifth blind review), and an
+unchanged careers page is not asked again inside the fortnight. A list that
+states more rows than its answer read is held as split (short_of_count), the
+hold replacing any read on file so the list is not asked again nightly. A
+careers page on
 file off a drawn page whose answer did not read it is taken plain first when
 its fortnight is out - "Yes", at one more request and up to one more call per
 page every two weeks, the request stamped whatever comes of it - its answer
@@ -2527,9 +2533,11 @@ def own_place(title: str, place: str, page: dict, titles=()) -> bool:
 #     "unclear" - that answer stands (Reader._record), as it did before this
 #     rule - unless the roles on file were read off the very page the link
 #     leads to (`hop`). Roles read off ANOTHER page one link away, which the
-#     careers page no longer leads to, are no read of it: they go, and no
-#     link is followed in their place that night (a third blind review,
-#     2026-12-16: Reader._led_elsewhere). The
+#     careers page no longer leads to, are no read of it: they go (a third
+#     blind review, 2026-12-16: Reader._led_elsewhere), and the page it
+#     leads to now is followed that night as a first hop would be (a fifth
+#     blind review: with no link followed, the roles were off the board for a
+#     fortnight while their list was one link away). The
 #     review's replay: of the careers pages on file that list their own roles,
 #     5 have a link this rule would take, and 3 of those lead to no list (a
 #     leadership page, one role's own page, a news post), each of which would
@@ -2543,7 +2551,11 @@ def own_place(title: str, place: str, page: dict, titles=()) -> bool:
 #     here a false "says nothing" only leaves the page as it was: seven ways a
 #     careers page says none passed says_none, and the reader hopped off them
 #     (the same review). A careers page that says "No Open Positions" over two
-#     old roles' pages is saying none, and its links are not its list;
+#     old roles' pages is saying none, and its links are not its list. A HOP
+#     ON FILE is held to the narrow test instead (says_nothing_open with
+#     narrow=True; a fifth blind review): the wide one heard "Don't see a
+#     role that fits?" and "check back!", and the roles read one link away
+#     went at once, with nothing asked for a fortnight;
 #   - THE LINK (follow_link) is one of the WHOLE page's, before LINKS_CAP (one
 #     careers page's link to its list came after 150 of a consent dialog's),
 #     on the company's own site (theirs) and inside no other record's
@@ -2577,7 +2589,10 @@ def own_place(title: str, place: str, page: dict, titles=()) -> bool:
 #   - A LIST SPLIT OVER PAGES IS HELD (paged): no call is made for it, and the
 #     company is on file as refused, its reason PAGED - not read, so the desk
 #     offers it to a person as it does every careers page that reads nothing,
-#     and the run's summary counts it and names it;
+#     and the run's summary counts it and names it. The hold REPLACES a read
+#     on file and keeps the list's hash (a fifth blind review: kept under the
+#     read, the list was asked again every night - and billed - for a
+#     fortnight, and short_of_count held it each time);
 #   - IT COSTS ONE DRAW AND ONE CALL, under every cap a page is under
 #     (MAX_CALLS, MAX_USD, MAX_MINUTES, the browser's seconds and
 #     LISTINGS_SHARE), and the fortnight's rule covers it: the entry keeps the
@@ -2590,7 +2605,8 @@ def own_place(title: str, place: str, page: dict, titles=()) -> bool:
 #     record now claims that page, its link moved past LINKS_CAP where the
 #     digest does not see, these rules changed - is not asked again: the
 #     roles read off that page go, and its own "unclear" is on file (a third
-#     blind review, 2026-12-16: it was asked every night for a fortnight);
+#     blind review, 2026-12-16: it was asked every night for a fortnight) -
+#     or, where it leads to another page now, what that page reads;
 #   - WHAT WE MAY NOT READ, OR WHAT IS NOT THEIRS, WE DO NOT KEEP SAYING WE
 #     READ (Reader._view's rule for the careers page, held to the page one
 #     link away too after the same review): a page whose roles are on file
@@ -2705,6 +2721,62 @@ _FILLED_LINE = re.compile(r"^(?:all\s+)?(?:positions?|roles?|jobs?|openings?|vac
 # a count of none: "(0)", "0", ": 0" - after a list's heading
 _ZERO = re.compile(r"^\(?\s*0\s*\)?$")
 _HEADING_ZERO = re.compile(r"^(?P<head>.+?)\s*\(\s*0\s*\)$")
+# WHAT ENDS A HOP ON FILE IS NARROWER (a fifth blind review, 2026-12-16). The
+# wide net above takes a careers page's own boilerplate - "Don't see a role
+# that fits? Send us a note.", "New roles are posted often, so check back!",
+# "Our benefits are second to none and available from day one.", "Not sure
+# which job is right for you?", "Positions are filled on a rolling basis.",
+# "Our team is complete with experts in GIS." - and refusing a FIRST hop on
+# it only leaves a page unread. But a careers page that gained such a line
+# lost the roles read one link away at once, and its "unclear" was carried
+# for a fortnight: nothing was asked or followed. So a hop ON FILE ends only
+# on a line that says nothing is open in so many words (says_nothing_open
+# with narrow=True): a sentence says_none hears, or one that ENDS on a shut
+# status with at most a time word after it (_CLEARLY: "All positions have
+# been filled.", "Hiring is paused for now.", "We are not accepting
+# applications at this time.", "We are fully staffed.", "Nothing posted right
+# now.", "Our team is complete for now.", "We have no actively open roles at
+# this time.", "None at this time."), never a question; a bare "Positions
+# filled"; a list's heading with a count of none, or with "None", "N/A",
+# "TBD" or "Coming soon" right after it on its line or the next.
+_CLEARLY = re.compile(
+    r"(?:\b(?:(?:positions?|roles?|jobs?|openings?|vacanc(?:y|ies))\s+(?:have\s+(?:all\s+)?been\s+"
+    r"|has\s+been\s+|are\s+(?:all\s+)?|is\s+)(?:currently\s+|now\s+)?filled"
+    r"|not\s+(?:currently\s+|actively\s+|presently\s+)?(?:accepting|taking|reviewing)\s+"
+    r"(?:any\s+)?(?:new\s+)?(?:applications|applicants|resumes|résumés|cvs?)"
+    r"|(?:hiring|recruiting|recruitment)\s+(?:is\s+|has\s+been\s+)?(?:currently\s+|temporarily\s+|now\s+)?"
+    r"(?:paused|on\s+hold|frozen|closed|suspended)"
+    r"|(?:paused|suspended|frozen|froze|halted|stopped)\s+(?:all\s+|our\s+|any\s+)?"
+    r"(?:hiring|recruiting|recruitment)"
+    r"|fully\s+staffed"
+    r"|nothing\b(?:\s+(?:is|currently|right|now|at|the|moment|yet))*\s+"
+    r"(?:open|posted|available|listed|advertised)"
+    r"|nothing\s+to\s+see(?:\s+here)?"
+    r"|team\s+is\s+(?:currently\s+|now\s+)?(?:complete|full)"
+    r"|no\s+(?:(?:actively|currently|presently)\s+)?(?:open|available|current|active)\s+"
+    r"(?:roles?|positions?|jobs?|openings?|vacanc(?:y|ies)|opportunit(?:y|ies)))"
+    r"|^(?:currently\s+|presently\s+)?none)\b(?P<tail>[^.!?]*)$", re.I)
+_TIME_WORDS = frozenset("at this the time moment present right now for currently yet here being "
+                        "again today anymore any more".split())
+_NONE_AFTER_HEADING = re.compile(r"^(?:none|n/?a|tbd|tba|nothing|coming\s+soon)\b(?!\s+of\b)", re.I)
+
+
+def _says_clearly(line: str) -> bool:
+    """A sentence of this line says nothing is open in so many words (see
+    _CLEARLY): says_none hears it, or it ends on a shut status with at most a
+    time word after it. A question never does ("Don't see a role that
+    fits?")."""
+    for s in re.split(r"(?<=[.!?;])\s+", line or ""):
+        s = s.strip()
+        if not s or s.endswith("?"):
+            continue
+        s = s.rstrip(".!;")
+        if says_none(s):
+            return True
+        m = _CLEARLY.search(s)
+        if m and all(w in _TIME_WORDS for w in re.findall(r"[^\W\d_]+", m.group("tail").lower())):
+            return True
+    return False
 
 
 def _a_list_heading(ln: str) -> str:
@@ -2718,7 +2790,7 @@ def _a_list_heading(ln: str) -> str:
     return "", ""
 
 
-def says_nothing_open(page: dict) -> bool:
+def says_nothing_open(page: dict, *, narrow: bool = False) -> bool:
     """A line of the page's WHOLE text (not only the part sent) says, in any
     words this net takes, that nothing is open: NONE_SHAPE, _NOTHING_OPEN, a
     bare "Positions filled" (_FILLED_LINE), or a list's heading with "None",
@@ -2726,17 +2798,28 @@ def says_nothing_open(page: dict) -> bool:
     its line or on either of the next two lines (_LABEL_NO_ROLE) - or with a
     count of none: "Open Positions (0)", "Open positions: 0", or a line that
     is only "0" under it (a careers widget's count; a third blind review,
-    2026-12-16)."""
+    2026-12-16).
+
+    `narrow` (what ends a hop ON FILE, a fifth blind review): only a line
+    that says so in so many words (_says_clearly), a bare "Positions
+    filled", and a list's heading with a count of none or with "None",
+    "N/A", "TBD" or "Coming soon" right after it (_NONE_AFTER_HEADING), on
+    its line or the next."""
     lines = [ln.strip() for ln in (page.get("all_text") or page.get("text") or "").splitlines()]
     lines = [ln for ln in lines if ln]
     for i, ln in enumerate(lines):
-        if NONE_SHAPE.search(ln) or _NOTHING_OPEN.search(ln) or _FILLED_LINE.match(ln):
+        if _FILLED_LINE.match(ln) or (_says_clearly(ln) if narrow
+                                      else NONE_SHAPE.search(ln) or _NOTHING_OPEN.search(ln)):
             return True
         m = _HEADING_ZERO.match(ln)
         if m and _a_list_heading(m.group("head"))[0]:
             return True
         head, rest = _a_list_heading(ln)
-        if head and any(_LABEL_NO_ROLE.search(x) for x in [rest] + lines[i + 1:i + 3] if x):
+        if head and narrow:
+            after = rest or (lines[i + 1] if i + 1 < len(lines) else "")
+            if _NONE_AFTER_HEADING.match(after):
+                return True
+        elif head and any(_LABEL_NO_ROLE.search(x) for x in [rest] + lines[i + 1:i + 3] if x):
             return True
         if head and (_ZERO.match(rest) if rest else i + 1 < len(lines) and _ZERO.match(lines[i + 1])):
             return True
@@ -2756,12 +2839,31 @@ def _title_lines(page: dict) -> list:
 
 
 def follow_link(page: dict, home: str | None, *, asked: str = "", company: dict | None = None,
-                index: dict | None = None) -> str:
+                index: dict | None = None, on_file: str = "") -> str:
     """The one link of a DRAWN page the reader may follow to its list, or ""
     (see the rules above this). `home` is the website the page is held to,
-    `asked` the address on file, `company` and `index` what closer_claim asks."""
-    if not page.get("drawn") or not home or says_nothing_open(page):
+    `asked` the address on file, `company` and `index` what closer_claim asks.
+
+    `on_file`: the page one link away whose read is on file (`hop`). A page
+    the wide test takes for saying nothing is open (says_nothing_open) gives no NEW
+    link; the link on file it still gives unless the page says so in so many
+    words (narrow=True; a fifth blind review, 2026-12-16: "Don't see a role
+    that fits?" and "check back!" took the roles read off it at once)."""
+    if not page.get("drawn") or not home:
         return ""
+    wide = says_nothing_open(page)
+    if wide and not on_file:
+        return ""
+    to = _list_link(page, home, asked=asked, company=company, index=index)
+    if wide and (_hop_key(to) != _hop_key(on_file) or says_nothing_open(page, narrow=True)):
+        return ""
+    return to
+
+
+def _list_link(page: dict, home: str, *, asked: str = "", company: dict | None = None,
+               index: dict | None = None) -> str:
+    """follow_link's choice among the page's links, before what the page says
+    of its openings is asked."""
     here = {_url_key(x) for x in (page.get("url"), asked) if x} - {""}
     me = company or {"id": "", "website": home}
     titles = None
@@ -2882,6 +2984,17 @@ def follow(url: str, home: str | None, came_from, *, company: dict | None = None
 #     of 2 or more ("/careers/jobs?page=2", "/search?page=2") - but "?p=", which
 #     is also a WordPress post's number, only on the list's own address or
 #     behind a pager's words ("Next page" to "/jobs/list?p=2").
+#
+# AND A PAGER WITH NO NUMBERS (a fifth blind review, 2026-12-16): "« Previous
+# | Next »", "Prev | Next", "Previous   Next", "< Previous | Next >", "First
+# Previous Next Last", "« Older Entries", "Older listings", "Newer | Older"
+# each published page 1 as the whole list. A line made only of a pager's
+# words (_PAGER_NAV) and arrows, with "next" or "older" among them, is a
+# pager. A page-turning link on the same site under "www." or not
+# (_turns_the_page) turns it too; and a count after a list's heading and a
+# colon or a dash ("Open Positions: 12", "Results: 34", "Open roles - 34";
+# _LABEL_COUNT) is a count of its rows - never a bare "Positions: 3", which
+# is one role's seats.
 _OF_TOTAL = re.compile(r"(?<![\d.,])(\d{1,5})\s*(?:-|–|—|to)\s*(\d{1,5})\s+"
                        r"(?:of|out\s+of)\s+(\d{1,6})(?![\d.,])", re.I)
 _OF_ROWS = re.compile(r"(?<![\d.,])(\d{1,5})\s+(?:of|out\s+of)\s+(\d{1,6})\s+(?:open\s+|current\s+)?"
@@ -2921,6 +3034,10 @@ _PAGE_KEYS = frozenset("page pg p paged pagenum pageno pagenumber page_num page_
 _OFFSET_KEYS = frozenset("start offset from skip startrow startindex".split())
 _PAGE_WORDS = re.compile(r"^(?:next(?:\s+page)?\s*[" + _ARROWS + r"]*|[" + _ARROWS + r"]{1,2}|"
                          r"[2-9]|[1-9]\d{1,2})$", re.I)
+_PAGER_NAV = _PAGER_WORDS | frozenset("older newer entries entry posts listings results".split())
+_LABEL_COUNT = re.compile(r"^(?:(?:(?:open|current|available|active|total|all|search|job)\s+){1,2}"
+                          + _ROWS_WORDS + r"|(?:total\s+|search\s+)?(?:results|matches))"
+                          r"\s*[:\u2013\u2014-]\s*(\d{1,5})$", re.I)
 
 
 def _tokens(ln: str) -> list:
@@ -2951,6 +3068,14 @@ def _pager_past_one(ln: str) -> bool:
         and any(t.isdigit() and int(t) >= 2 for t in toks)
 
 
+def _pager_words_only(ln: str) -> bool:
+    """A line of nothing but a pager's words (_PAGER_NAV) and arrows, "next"
+    or "older" among them ("« Previous | Next »", "Newer | Older")."""
+    toks = _tokens(ln)
+    return bool(toks) and all(t in _PAGER_NAV or not t.isalnum() for t in toks) \
+        and any(t in ("next", "older") for t in toks)
+
+
 def _part_of(ln: str) -> str:
     """ "N of M" with N under M, on a short line whose other words are a
     count's ("Showing 25 of 100", "1 of 4"), or ""."""
@@ -2972,8 +3097,8 @@ def _turns_the_page(here: str, label: str, href: str) -> bool:
         p, q = urllib.parse.urlsplit(here or ""), urllib.parse.urlsplit(href or "")
     except ValueError:
         return False
-    if q.netloc.lower() != p.netloc.lower():
-        return False
+    if re.sub(r"^www\.", "", q.netloc.lower()) != re.sub(r"^www\.", "", p.netloc.lower()):
+        return False                    # (the same site with "www." or without)
     base, path = p.path.rstrip("/"), q.path.rstrip("/")
     m = re.match(r"^(.*)/page[-_/]?(\d+)$", path, re.I)
     if m and m.group(1) == base and int(m.group(2)) >= 2:
@@ -3031,7 +3156,7 @@ def paged(page: dict) -> str:
         nums = _pager_line(ln)
         after = nums[nums.index("1") + 1:nums.index("1") + 2] if "1" in nums else []
         below = _pager_line(lines[i + 1])[:1] if nums == ["1"] and i + 1 < len(lines) else []
-        if after == ["2"] or below == ["2"] or _pager_past_one(ln):
+        if after == ["2"] or below == ["2"] or _pager_past_one(ln) or _pager_words_only(ln):
             return "it shows a pager"
     for label, href in links:
         if _turns_the_page(page.get("url") or "", label, href):
@@ -3055,7 +3180,8 @@ def paged(page: dict) -> str:
 def said_count(page: dict) -> int:
     """The largest count of its rows the page states, on a short line or in a
     link's words ("See all 58 jobs", "58 open positions", "Open positions
-    (58)", "58 jobs found", "We have 58 openings"), or 0."""
+    (58)", "Open positions: 58", "58 jobs found", "We have 58 openings"), or
+    0."""
     lines = [ln.strip() for ln in (page.get("all_text") or page.get("text") or "").splitlines()
              if ln.strip()]
     links = page.get("all_links") or page.get("links") or []
@@ -3063,7 +3189,8 @@ def said_count(page: dict) -> int:
     for said in lines + [_squash(t or "").strip() for t, _ in links]:
         found = [m.group(1) for m in _SEE_ALL_N.finditer(said)]
         if len(said) <= 80:
-            found += [m.group(1) for m in (_ROW_COUNT.match(said), _HEAD_COUNT.match(said)) if m]
+            found += [m.group(1) for m in (_ROW_COUNT.match(said), _HEAD_COUNT.match(said),
+                                           _LABEL_COUNT.match(said)) if m]
         best = max([best] + [int(n) for n in found])
     return best
 
@@ -3646,20 +3773,18 @@ class Reader:
             self._count("unchanged, not asked")
             return outcome(e, True)
         if unchanged:
-            if _hop_key(e.get("hop")) == _hop_key(self._follow(cid, url, page)):
-                # the careers page is as it was when its answer was "unclear",
-                # and its list is still one link away: only that page is asked
-                # again, and only if it changed
-                return self._hop(cid, url, e, page, h, None, settle)
-            # ...AND WHEN IT NO LONGER LEADS THERE, NO CALL (a blind review,
-            # 2026-12-16): on this hash it was answered "unclear" already, and
-            # asking it again changed nothing but cost a call a night for up
-            # to FRESH_DAYS - when another record's website came to claim the
-            # page one link away, when its link moved past LINKS_CAP (which
-            # the digest does not see), or when follow_link's rules changed.
-            # The roles read off a page it no longer leads to go, and its own
-            # answer is what is on file (_led_elsewhere)
-            return self._led_elsewhere(cid, url, e, h, None, HOP_LED_ELSEWHERE)
+            # the careers page is as it was when its answer was "unclear": it
+            # is NOT ASKED AGAIN (a blind review, 2026-12-16: asked again, it
+            # changed nothing but cost a call a night for up to FRESH_DAYS).
+            # Still leading to its list, only that page is asked again, and
+            # only if it changed; leading nowhere now (another record's
+            # website came to claim the page one link away, the rules
+            # changed), the roles read off it go and its own "unclear" is what
+            # is on file; leading to ANOTHER page now (its link moved past
+            # LINKS_CAP, which the digest does not see), that page is followed
+            # as a first hop would be (a fifth blind review) - all in _hop
+            got = self._hop(cid, url, e, page, h, None, settle)
+            return got if got is not None else settle()
         res = ask(page, self.budget, model=self.model)
         if res is None:
             self._count("not asked")
@@ -3679,8 +3804,8 @@ class Reader:
         read on file left to keep); otherwise "unclear", its answer on hash
         `h`, put on file with no call and dated as the entry was asked - so
         it is carried, not asked, until its fortnight is out, as every drawn
-        page answered "unclear" is (Reader.read). No link is followed in their
-        place tonight."""
+        page answered "unclear" is (Reader.read). A link the careers page now
+        leads to instead is followed by the caller, _hop, as a first hop."""
         self.cache.pop(cid, None)
         self._count(why)
         self._count(HOP_DROPPED)
@@ -3692,12 +3817,15 @@ class Reader:
         self.cache[cid] = own
         return outcome(own, True)
 
-    def _follow(self, cid: str, url: str, page: dict) -> str:
+    def _follow(self, cid: str, url: str, page: dict, e=None) -> str:
         """The one link this company's drawn careers page may be followed by
-        (follow_link), held to its website and to every record's."""
+        (follow_link), held to its website and to every record's; `e`, the
+        entry on file, names the page one link away read before (`hop`),
+        which only a page that says nothing is open in so many words stops
+        leading to (follow_link's `on_file`)."""
         home = self.homes.get(cid) or url
         return follow_link(page, home, asked=url, company={"id": cid, "website": home},
-                           index=self.index)
+                           index=self.index, on_file=str((e or {}).get("hop") or ""))
 
     def _hop(self, cid: str, url: str, e, origin: dict, h: str, res, settle):
         """ONE LINK FURTHER (see follow_link): the careers page `origin`
@@ -3713,14 +3841,24 @@ class Reader:
         recorded - which keeps that read (_record). A flaky "unclear" on a
         page that lists its own roles had replaced them with a news post's, a
         stale page's "none" or a leadership page's titles. A page held as
-        split (PAGED) is named in the run's summary only when the hold is
-        what is on file.
+        split (PAGED) is named in the run's summary (the hold is always what
+        is on file: see below).
 
         ROLES READ ONE LINK AWAY STAND ONLY WHILE THE CAREERS PAGE LEADS THERE,
         AND WHILE THAT PAGE MAY BE READ AND IS THE COMPANY'S (a third blind
         review, 2026-12-16). When follow_link gives no link or another, they
-        go and no link is followed in their place tonight (_led_elsewhere):
-        they were kept for up to FRESH_DAYS, and asked about every night. And
+        go (_led_elsewhere): they were kept for up to FRESH_DAYS, and asked
+        about every night. "Leads there" is follow_link's with the hop on file
+        (`on_file`): a careers page that gains boilerplate the wide "says
+        nothing is open" test takes ("Don't see a role that fits?", "check
+        back!") still leads there; only one that says so in so many words
+        stops (a fifth blind review, 2026-12-16: the roles went at once, and
+        the careers page's "unclear" was carried for a fortnight). WHEN IT
+        LEADS TO ANOTHER PAGE NOW (its list moved), that page is followed
+        tonight as a first hop would be, under the same caps (the same
+        review: the roles were off the board for a fortnight with their list
+        one link away); with no room, or that page not read, the careers
+        page's own answer is what is on file, as for a first hop. And
         when the page they were read off is now kept out by robots.txt, ends
         off the company's site or in another record's part of it (HOP_DROPS),
         they go as Reader._view drops the careers page's own: they had been
@@ -3739,12 +3877,30 @@ class Reader:
         recorded, as before this rule (its call is spent, and a page left
         owed would be asked again every night the room ran out first), and
         its list is followed on its next turn; with no answer just asked,
-        what is on file stands."""
-        to = self._follow(cid, url, origin)
+        what is on file stands.
+
+        A LIST NOW SPLIT REPLACES THE READ OFF IT (a fifth blind review,
+        2026-12-16). A hold (PAGED: paged, short_of_count) went through
+        _record, which keeps a read on file inside FRESH_DAYS and so never
+        took the hold's hop_hash: the unchanged list was asked again every
+        night, a paid call that could not change the answer, for up to
+        FRESH_DAYS. The hold is the page's own words, read by plain code, that
+        the list is split, and the read on file is of that same page before
+        it was: it is put on file in its place (no call again while it is),
+        and the company is held for a person."""
+        to = self._follow(cid, url, origin, e)
         read = bool(e) and e.get("kind") in READ and fresh(e.get("checked"), self.today)
         same = bool(e) and bool(e.get("hop")) and _hop_key(e.get("hop")) == _hop_key(to)
         if read and e.get("hop") and not same:
-            return self._led_elsewhere(cid, url, e, h, res, HOP_LED_ELSEWHERE)
+            got = self._led_elsewhere(cid, url, e, h, res, HOP_LED_ELSEWHERE)
+            if not to:
+                return got
+            # IT LEADS TO ANOTHER PAGE NOW: followed tonight as a first hop
+            # (see above). On file is the careers page's own "unclear" (no
+            # answer just asked: what settle() carries if that page is not
+            # read tonight) or nothing (`res`, which the caller then records)
+            e, read = self.cache.get(cid), False
+            self._count("its list link moved to another page")
         if not to:
             return None
         if read and not same:
@@ -3787,11 +3943,14 @@ class Reader:
             self._count("unchanged, not asked")
             return outcome(e, True)
         def hold():
-            out = self._record(cid, url, page, {"kind": "rejected", "roles": [], "dropped": 0,
-                                                "why": PAGED}, h, (_hop_key(to), h2))
-            if (self.cache.get(cid) or {}).get("why") == PAGED:
-                self.held.add(cid)      # (not when a read on file was kept: _record)
-            return out
+            # NOT THROUGH _record, WHICH WOULD KEEP A READ ON FILE (see above):
+            # any read on file here is of this same page before it was split
+            if (self.cache.get(cid) or {}).get("kind") in READ:
+                self._count(HOP_DROPPED)
+            kept = self._keep(cid, url, page, {"kind": "rejected", "roles": [], "dropped": 0,
+                                               "why": PAGED}, h, (_hop_key(to), h2))
+            self.held.add(cid)
+            return outcome(kept, True)
         if paged(page):
             return hold()
         got = ask(page, self.budget, model=self.model)

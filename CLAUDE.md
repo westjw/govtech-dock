@@ -10259,7 +10259,8 @@ produced nothing", which the board counts as not read.
   link must go to a menu's address, in (C) and (D) alike (a role's own
   /open-roles/<title>, /join/<title>, a Google Form or a "#role-1" anchor
   was passed over); a table's status cell is shut by a shut word anywhere in
-  it; and a hiring label's rest that names an opening or an application and
+  it (narrowed again to a whole status by a fifth blind review: below); and a
+  hiring label's rest that names an opening or an application and
   no job is no title. Replayed with no model: the 184 regression views and
   the 85 diagnosed answers judge as before (the lines that lose the run rule
   are on pages read the same either way), every menu link the diagnosis
@@ -10292,7 +10293,8 @@ produced nothing", which the board counts as not read.
   applications", "hiring is paused", "check back", "no results", a list's
   heading over "None" or "Coming soon" - not the narrow `says_none`, which
   decides a page READS as listing nothing; here a false match only leaves a
-  page unread). NEVER IN PLACE OF A READ ON FILE: a careers page whose answer
+  page unread) - a hop ON FILE is held to a narrow test instead (a fifth
+  blind review: below). NEVER IN PLACE OF A READ ON FILE: a careers page whose answer
   on file READ it (inside FRESH_DAYS) is not followed on a flaky "unclear",
   unless its roles were read off the very page the link leads to - the read
   on file stands (`Reader._hop`, `_record`). The page followed to is drawn as
@@ -10311,8 +10313,9 @@ produced nothing", which the board counts as not read.
   WITHOUT ITS QUERY (`_hop_key`, as `digest` reads a link: a per-visit token
   is neither kept in the public file nor makes the page new every night) and
   its hash (`hop`, `hop_hash`, in ENTRY_KEYS): unchanged inside FRESH_DAYS it
-  is confirmed with no call, changed it is asked. A hold is named in the
-  run's summary only when it is what is on file. (C5) Asked whether a careers
+  is confirmed with no call, changed it is asked. A hold is what is on file,
+  in place of a read of that list (a fifth blind review: below), and is named
+  in the run's summary. (C5) Asked whether a careers
   page on file off a drawn page whose answer did not read it should be read
   plain first, at one more request and up to one more call per page every two
   weeks, he said "Yes": once its fortnight is out it is taken plain first
@@ -10368,9 +10371,11 @@ produced nothing", which the board counts as not read.
   LINKS_CAP where the digest does not see, the rules changed), it was asked
   every night for a fortnight; now no call - the roles read off a page it no
   longer leads to go, and its own "unclear" is on file, dated as the entry
-  was asked (`Reader._led_elsewhere`). A careers page that changed and now
-  leads elsewhere is asked (it changed) and those roles go too, with no link
-  followed in their place that night; roles read off the careers page itself
+  was asked (`Reader._led_elsewhere`) - and where it leads to another page
+  now, that page is followed the same night as a first hop (a fifth blind
+  review: below). A careers page that changed and now leads elsewhere is asked
+  (it changed) and those roles go too, the page it leads to now followed in
+  their place; roles read off the careers page itself
   still stand on a flaky "unclear". While it leads there its hash is kept up,
   so a careers page that changed while its list did not, or whose list then
   answered "unclear", is not asked again the next night. (3) THE PLAIN TURN IS
@@ -10407,6 +10412,66 @@ produced nothing", which the board counts as not read.
   with it taken out (75 mutations, all caught):
   `check_page_reader_drops_roles_read_off_a_page_it_may_no_longer_read`,
   `check_page_reader_asks_no_call_when_its_careers_page_no_longer_leads_to_its_list`.
+- **One link further, after a fifth blind review (2026-12-16; five findings,
+  each reproduced on the code and narrowed).** (1) A TABLE'S STATUS CELL IS
+  SHUT ONLY WHEN THE WHOLE CELL IS A STATUS (`_shut_cell`: `_SHUT_CELL`, or
+  `_SHUT_WHOLE` - an optional "Status:", "this" / "the" and a role's noun, a
+  verb of being, then closed, filled, cancelled, withdrawn, archived,
+  inactive, on hold, no longer available, not accepting applications and the
+  like, with at most a date or "at this time" after it): a shut word anywhere
+  in the cell dropped open roles - "Open until position is filled", "Closes
+  when filled", "Deadline: when filled", "Visa sponsorship not available",
+  "Inactive clearance accepted", "Relocation not available". (2) A HOP ON FILE
+  ENDS ONLY WHERE THE CAREERS PAGE SAYS NONE OUTRIGHT: `follow_link(on_file=)`
+  keeps the link on file off a page the wide test takes unless
+  `says_nothing_open(narrow=True)` - a sentence `says_none` hears or one that
+  ends on a shut status with at most a time word after it (`_CLEARLY`: "All
+  positions have been filled.", "We are not accepting applications at this
+  time.", "We have no actively open roles at this time."), never a question;
+  a bare "Positions filled"; a list heading's zero count, or "None" / "N/A" /
+  "TBD" / "Coming soon" after it. The wide test still refuses a FIRST hop and
+  any NEW link. Before, a careers page that gained "Don't see a role that
+  fits?" or "check back!" - or such a line past TEXT_CAP, where the digest
+  does not look - lost the roles read one link away and carried "unclear" for
+  a fortnight with nothing asked. (3) A LIST LINK THAT MOVED IS FOLLOWED THE
+  SAME NIGHT AS A FIRST HOP (`Reader._hop`, now on the unchanged path too):
+  the roles read off the old page go (`_led_elsewhere`) and the page it leads
+  to now is drawn and asked under the same caps; with no room, or that page
+  not read, the careers page's own "unclear" is what is on file and handed
+  on (never the old roles), and it waits out its fortnight as a first hop's
+  does. Before, the roles were off the board for a fortnight with their list
+  one link away.
+  (4) A SPLIT LIST WITH NO NUMBERS IS HELD (`paged`, `_pager_words_only`): a
+  line of nothing but a pager's words and arrows with "next" or "older" in it
+  ("« Previous | Next »", "Prev | Next", "First Previous Next Last", "« Older
+  Entries", "Older listings", "Newer | Older"; not "Up next: our benefits",
+  "Read next", "What happens next"); a page-turning link under the list's
+  host with or without "www." (`_turns_the_page`); and a label's count is a
+  stated count (`said_count`, `_LABEL_COUNT`: "Open Positions: 12", "Results:
+  34", "Open roles - 34", "Job openings: 12"; not "Positions: 3"). (5) A HOLD
+  REPLACES THE READ ON FILE (`Reader._hop`'s `hold`, through `_keep`, not
+  `_record`): kept under a read inside FRESH_DAYS, the hold never took the
+  list's hash, so the unchanged list was asked again - a paid call - every
+  night for a fortnight; now it is asked once and held, and named in the
+  run's summary. Replayed with no model: the 184 regression views and the 85
+  diagnosed answers judge as on the code before (0 of 192 and 0 of 152
+  answers moved; the 26 fresh views are no longer on disk); the 95 READ
+  entries on file come out the same on an ordinary night; `paged`,
+  `said_count` and the wide test decide as before on all 269 saved views; of
+  358 saved views one prose line ("... are no longer just ideas - they") is
+  no longer a shut row, and no answer moved; of the 69 saved pages the wide
+  test takes, the narrow one takes 37 (the rest say "If you don't see a
+  position that interests you...", a search's "No results" and the like). Not
+  built: a list one link away that answers "unclear" is still asked again
+  each night inside the fortnight (the checks pin that re-ask after a flaky
+  "unclear"); `_label_rest_is_a_role` still reads `_SHUT_STATUS` anywhere in
+  a hiring label's rest. One new check and three extended, all four failing
+  on the reader before this round and each rule seen to fail a check with it
+  taken out (30 mutations, all caught):
+  `check_page_reader_a_hop_on_file_ends_only_where_the_page_says_none_outright`,
+  `check_page_reader_keeps_a_tables_cells_apart`,
+  `check_page_reader_asks_no_call_when_its_careers_page_no_longer_leads_to_its_list`,
+  `check_page_reader_holds_a_list_split_over_pages`.
 - **The page is untrusted data and stays out of the repository.** Its text
   goes in the user message only, inside a fence it cannot close; "ignore the
   above" on a page changes nothing because the checks do not read prompts.
