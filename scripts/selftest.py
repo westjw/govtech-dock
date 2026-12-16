@@ -112938,21 +112938,24 @@ def _pr_address(user: str) -> str:
 
 def _pr_hop_night(pages: dict, answers: dict, *, cache=None, budget=None,
                   today: str = "2026-12-16", draw_seconds: float = 600.0, usd: float = 0.01,
-                  during=None):
+                  during=None, index=None, allowed=lambda u: True):
     """One company's night in a Reader, the model answering by the address of
     the page it is sent (`answers`). `during(rd, w)`: run inside the world
-    before the read. -> (outcome, reader, addresses asked, [(how, url)] fetched)."""
+    before the read. `index`: every record's website (site_index), by
+    default this company's and one record's whose website is a part of its
+    site; `allowed`: robots.txt's word on an address.
+    -> (outcome, reader, addresses asked, [(how, url)] fetched)."""
     import page_reader as pr
 
     def answer(user):
         if callable(answers):
             return answers(user)
         return answers.get(_pr_address(user))
-    with _pr_world(pages, answer, usd=usd) as w:
+    with _pr_world(pages, answer, usd=usd, allowed=allowed) as w:
         rd = pr.Reader(cache if cache is not None else {}, today=today,
                        budget=budget if budget is not None else pr.Budget(),
                        draw_seconds=draw_seconds, homes={_PR_HOP_CO["id"]: _PR_HOP_SITE},
-                       index=pr.site_index([_PR_HOP_CO, _PR_HOP_SUB]))
+                       index=index if index is not None else pr.site_index([_PR_HOP_CO, _PR_HOP_SUB]))
         if during:
             during(rd, w)
         o = rd.read(_PR_HOP_CO["id"], _PR_HOP_CAREERS) or {}
@@ -113017,7 +113020,16 @@ def check_page_reader_follows_one_link_to_its_list() -> int:
                  "We have no open positions at this time. Apply now to join our talent network!",
                  "There are no current openings. See what roles we usually hire for below.",
                  "Hiring is paused for now.", "We are not accepting applications at this time.",
-                 "Open roles\nComing soon", "Job openings: N/A", "Sorry! No results found."):
+                 "Open roles\nComing soon", "Job openings: N/A", "Sorry! No results found.",
+                 # WIDENED after a third blind review (2026-12-16): each of these
+                 # was hopped off - a careers widget's zero count, "fully
+                 # staffed", "nothing" open or posted, recruiting paused or on
+                 # hold, a bare "Positions filled", a team that is complete
+                 "Open Positions (0)", "Open positions: 0", "Open Roles\n0",
+                 "We are fully staffed.", "Open positions\nWe're fully staffed at the moment.",
+                 "Nothing open right now.", "We have nothing posted.", "Nothing to see here yet!",
+                 "Hiring update: we have paused recruiting.", "Recruiting is on hold.",
+                 "Positions filled", "Our team is complete for now."):
         if pick(_pr_hop_careers(text=said)):
             errors += fail(f"a drawn careers page that says {said!r} gives {pick(_pr_hop_careers(text=said))!r} "
                            f"to follow: never hop from a page that says nothing is open, in any "
@@ -113040,12 +113052,24 @@ def check_page_reader_follows_one_link_to_its_list() -> int:
                         ("Open positions", site + "/careers/open-positions?gh_jid=4411"),
                         ("Open positions", site + "/careers/open-positions?x=" + "a" * 400),
                         # a list's name is SHORT (LIST_LABEL_WORDS words at most)
-                        ("See all current open positions now at Hop Gov", site + "/join")):
+                        ("See all current open positions now at Hop Gov", site + "/join"),
+                        # "opportunities" only after a job's, a career's or
+                        # employment's word (a third blind review: no case held
+                        # this, so any "opportunities" passed every check)
+                        ("Explore opportunities", site + "/grants"),
+                        ("Current opportunities", site + "/programs/current"),
+                        ("Explore opportunities", site + "/investors/opportunities")):
         v = _pr_hop_careers(((label, href),), text="Field Technician")
         if pick(v):
             errors += fail(f"a drawn careers page whose only list-like link is {label!r} -> "
                            f"{href[:70]!r} gives {pick(v)!r} to follow: not a list's name or a "
                            f"list's page")
+    # ...and a count that is not none is no "nothing open": still followed
+    for said in ("Open Positions (3)", "Open positions: 12", "Open Roles\n10", "Positions filled quickly here."):
+        if pick(_pr_hop_careers(text=said)) != _PR_HOP_LIST:
+            errors += fail(f"a drawn careers page that says {said!r} gives "
+                           f"{pick(_pr_hop_careers(text=said))!r} to follow: only a count of none "
+                           f"says nothing is open")
     for label, href in (("See open jobs See open jobs", site + "/join"),
                         ("Current openings (3)", site + "/work-here"),
                         ("EXPLORE JOBS", site + "/careers/jobs"),
@@ -113168,7 +113192,13 @@ def check_page_reader_keeps_a_read_on_file_over_a_link_followed() -> int:
     STILL FOLLOWED: the page the roles on file were read off (`hop`, compared
     without its query), and any link once the read on file is older than
     FRESH_DAYS (it is no longer carried, and the careers page's own "unclear"
-    would replace it).
+    would replace it). "Confirmed inside FRESH_DAYS" is `checked`, not
+    `asked`: a page confirmed nightly with no call keeps an old `asked`.
+
+    Roles on file read off ANOTHER page one link away, which the careers page
+    no longer leads to, are not a read of the careers page: they go (a third
+    blind review, 2026-12-16; see
+    check_page_reader_asks_no_call_when_its_careers_page_no_longer_leads_to_its_list).
     """
     import page_reader as pr
     errors = 0
@@ -113183,10 +113213,10 @@ def check_page_reader_keeps_a_read_on_file_over_a_link_followed() -> int:
         {"title": "Grants Analyst", "location": "Austin, TX", "url": ""}]}
     none = {"page_kind": "none_posted", "roles": [], "none_quote": "Sorry! No jobs to show."}
 
-    def entry(kind="listings", via="drawn", checked="2026-12-15", hop=None):
+    def entry(kind="listings", via="drawn", checked="2026-12-15", hop=None, asked=None):
         e = {"url": _PR_HOP_CAREERS, "via": via, "hash": "0" * 64, "kind": kind,
              "roles": three if kind == "listings" else [], "dropped": 0, "why": "",
-             "asked": checked, "checked": checked, "tried": checked}
+             "asked": asked or checked, "checked": checked, "tried": checked}
         if hop:
             e["hop"], e["hop_hash"] = hop, "1" * 64
         return e
@@ -113198,8 +113228,12 @@ def check_page_reader_keeps_a_read_on_file_over_a_link_followed() -> int:
             ("its three roles, read off it plain", entry(via="plain"), one),
             ("its three roles, and the link leads to a page that says none", entry(), none),
             ("none listed, read off it", entry(kind="none_posted"), one),
-            ("its three roles, read off another page than the link's",
-             entry(hop=_PR_HOP_SITE + "/careers/old-list"), one)):
+            # A READ CONFIRMED YESTERDAY, ASKED 20 DAYS AGO (a third blind review,
+            # 2026-12-16: a stable page that lists its roles is confirmed every
+            # night with no call, so `asked` ages while `checked` stays fresh;
+            # a guard keyed on `asked` hopped off it and replaced its roles)
+            ("its three roles, confirmed yesterday and asked 20 days ago",
+             entry(checked="2026-12-15", asked="2026-11-26"), one)):
         cache = {_PR_HOP_CO["id"]: e}
         before = json.loads(json.dumps(e))
         o, rd, asked, fetched = _pr_hop_night(pages, {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER,
@@ -113276,9 +113310,39 @@ def check_page_reader_holds_a_list_split_over_pages() -> int:
             # numbered page, a count that is all the rows shown
             ("2 of 2 results", (), False), ("1 / 1", (), False),
             ("", (("Grants Analyst", L + "/2"),), False),
-            ("See all 2 jobs", (), False), ("Next steps for applicants", (), False)):
+            ("See all 2 jobs", (), False), ("Next steps for applicants", (), False),
+            # WIDENED AGAIN after a third blind review (2026-12-16), by kind: a
+            # short line of pager tokens past page 1, "N of M" on a short line
+            # with a count's words only, "Show N more", a "per page" control, a
+            # control to see all of the list, a link to <list>/page-2, and a
+            # page key of 2 or more anywhere on the site ("p" only on the list's
+            # own address or behind a pager's words: a WordPress post's number)
+            ("\u2039 1 of 4 \u203a", (), True), ("< 1 of 4 >", (), True),
+            ("Showing 25 of 100", (), True), ("1 of 4", (), True), ("Results 1 of 4", (), True),
+            ("Next 10", (), True), ("Next 25 jobs", (), True), ("Show 10 more", (), True),
+            ("Pages: 1 2 3", (), True), ("Page 2", (), True), ("Show 25 per page", (), True),
+            ("Items per page: 10", (), True), ("View all openings", (), True),
+            ("Featured openings", (("View all openings", _PR_HOP_SITE + "/careers/all"),), True),
+            ("", (("2", L + "/page-2"),), True), ("", (("Next", L + "/page-2"),), True),
+            ("", (("2", _PR_HOP_SITE + "/careers/jobs?page=2"),), True),
+            ("", (("Next", _PR_HOP_SITE + "/search?page=2"),), True),
+            ("", (("Next page", _PR_HOP_SITE + "/jobs/list?p=2"),), True),
+            # (a bare pager of numbers, on one line or several; a count of a
+            # part inside a longer sentence)
+            ("1 2 3", (), True), ("1\n2", (), True),
+            ("We found 10 of 58 jobs that match your search", (), True),
+            # ...and still not: a role's "(1 of 2)", an application's steps, a
+            # date, a post's number, a control to see all that leads back to
+            # this page or to the careers page it was followed from
+            ("Grants Analyst (1 of 2)", (), False), ("Step 1 of 3", (), False),
+            ("Last updated 10/12", (), False), ("10/12", (), False),
+            ("", (("Read more", _PR_HOP_SITE + "/?p=1234"),), False),
+            ("", (("Blog", _PR_HOP_SITE + "/blog?p=2"),), False),
+            ("", (("View all openings", L),), False),
+            ("", (("View all openings", _PR_HOP_CAREERS + "/"),), False)):
         page = pr.prepare(_pr_view(_PR_HOP_ROLES + ("\n" + text if text else ""),
                                    _PR_HOP_ROLE_LINKS + tuple(links), drawn=True, url=L))
+        page = dict(page, came_from=[_PR_HOP_CAREERS])          # as follow() hands it
         if bool(pr.paged(page)) != want:
             errors += fail(f"a list page with {text!r} and links {links}: paged() says "
                            f"{pr.paged(page)!r}, want {'a split' if want else 'none'}")
@@ -113316,6 +113380,33 @@ def check_page_reader_holds_a_list_split_over_pages() -> int:
         errors += fail(f"a list one link away read inside FRESH_DAYS, now split over pages: "
                        f"came out {o}, held {sorted(rd.held)}. The read on file stands, and the "
                        f"company is not named as held")
+    # A COUNT OF ITS ROWS GREATER THAN THE ROLES ITS ANSWER READ IS A PART (a
+    # third blind review, 2026-12-16): "58 open positions" over two rows
+    # published them as the whole list. Held against the answer, held to the
+    # page (short_of_count), not against the rows the page seems to show: one
+    # saved list says "2 jobs" over its two roles, of which role_lines finds
+    # one and job_links none. One call (the list's own), then held.
+    for said, want_held in (("58 open positions", True), ("Open positions (58)", True),
+                            ("58 jobs found", True), ("We have 58 openings", True),
+                            ("Showing 10 jobs", True), ("See all 58 jobs", True),
+                            ("2 jobs", False), ("Open positions (2)", False)):
+        lst = _pr_view("Open positions\n" + said + "\n" + _PR_HOP_ROLES, _PR_HOP_ROLE_LINKS,
+                       drawn=True, url=L)
+        cache = {}
+        o, rd, asked, fetched = _pr_hop_night(_pr_hop_pages(hop=lst), answers, cache=cache)
+        e = cache.get(_PR_HOP_CO["id"]) or {}
+        held = (e.get("kind"), e.get("why"), e.get("hop")) == ("rejected", pr.PAGED, L) \
+            and not o.get("roles") and _PR_HOP_CO["id"] in rd.held
+        read = o.get("kind") == "listings" and len(o.get("roles") or []) == 2 and not rd.held
+        if (held if want_held else read) is not True or len(asked) > 2:
+            errors += fail(f"a list one link away that says {said!r} over the two roles its answer "
+                           f"read: came out {o}, on file {e.get('kind')}/{e.get('why')!r}, held "
+                           f"{sorted(rd.held)}, asked {asked}; want "
+                           f"{'held for a person' if want_held else 'its two roles read'}")
+        page = pr.prepare(lst)
+        got = pr.short_of_count(page, pr.judge(_PR_HOP_ROLES_ANSWER, page))
+        if bool(got) != want_held:
+            errors += fail(f"short_of_count over {said!r} and an answer of two roles says {got!r}")
     return errors
 
 
@@ -113412,9 +113503,44 @@ def check_page_reader_counts_a_hop_in_its_caps() -> int:
         e = cache.get(_PR_HOP_CO["id"]) or {}
         if asked != want_asked or len([u for h, u in fetched if h == "drawn"]) != want_drawn \
                 or o.get("kind") != "listings" or not o.get("fetched") \
-                or e.get("hop") != _PR_HOP_LIST:
+                or e.get("hop") != _PR_HOP_LIST or o.get("on") != kw.get("today", "2026-12-03"):
             errors += fail(f"a careers page read one link away, drawn again ({label}): asked "
                            f"{asked} (want {want_asked}), drew {fetched}, came out {o}")
+        if label == "the careers page changed, its list did not":
+            # ...AND THE NIGHT AFTER, BOTH AS THEY WERE: no call (a third blind
+            # review, 2026-12-16: with the careers page's hash left as it was,
+            # it was asked again every night - its answer on the new hash is
+            # "unclear", known since the night before)
+            o, rd, asked, fetched = _pr_hop_night(pages, answers, cache=cache, today="2026-12-04")
+            if asked or o.get("kind") != "listings" or not o.get("fetched"):
+                errors += fail(f"a careers page that changed while its list one link away did "
+                               f"not, drawn again the night after: asked {asked}, came out {o}. "
+                               f"No call: its own answer on its new hash is known")
+    # ---- the browser's share for a page that listed roles, and a browser gone --
+    # (a third blind review, 2026-12-16: neither was held by a case). A page
+    # that listed roles may take LISTINGS_SHARE of the browser's seconds, the
+    # hop's draw too: with 20 s and draws of 11, the careers page takes 11 and
+    # its list (past 10, half of 20) is not drawn; nor once the browser is gone
+    def gone_after_one(rd, w):
+        inner = pr.drawn_view
+
+        def drawn(url, home=None):
+            pr.can_draw = lambda: False         # (the world puts it back)
+            return inner(url, home)
+        pr.drawn_view = drawn
+    for label, kw in (("past LISTINGS_SHARE of the browser's seconds",
+                       {"draw_seconds": 20.0, "during": slow}),
+                      ("with the browser gone after the careers page's draw",
+                       {"during": gone_after_one})):
+        cache = json.loads(json.dumps(first))
+        o, rd, asked, fetched = _pr_hop_night(_pr_hop_pages(careers=moved), answers, cache=cache,
+                                              today="2026-12-03", **kw)
+        if [u for h, u in fetched if h == "drawn"] != [_PR_HOP_CAREERS] or asked != [_PR_HOP_CAREERS] \
+                or o.get("kind") != "listings" or len(o.get("roles") or []) != 2 \
+                or "a link to its list, not followed tonight (no room left)" not in rd.stats:
+            errors += fail(f"a careers page read one link away, changed, {label}: drew {fetched}, "
+                           f"asked {asked}, came out {o}, counted {rd.stats}. Its list is not "
+                           f"drawn, and the roles on file stand")
     # A LINK WITH A PER-VISIT TOKEN IS THE SAME LINK (a blind review,
     # 2026-12-16): `hop` is kept and compared without its query, as digest()
     # reads a link, so two nights whose list link differs only in "?sid=..."
@@ -113449,6 +113575,193 @@ def check_page_reader_counts_a_hop_in_its_caps() -> int:
     if [u for h, u in fetched if h == "drawn"] != [_PR_HOP_CAREERS]:
         errors += fail(f"past the reader's clock (MAX_MINUTES) the page one link away was drawn: "
                        f"{fetched}")
+    return errors
+
+
+def check_page_reader_drops_roles_read_off_a_page_it_may_no_longer_read() -> int:
+    """Roles read ONE LINK from the careers page leave the board as soon as the
+    page they were read off is kept out by robots.txt, ends off the company's
+    site, or ends inside another record's part of it (HOP_DROPS) - as the
+    careers page's own roles do (Reader._view: what we may not read, or what
+    is not theirs, we do not keep saying we read) - whether or not the
+    careers page changed (a third blind review, 2026-12-16). They had stayed
+    published for up to FRESH_DAYS: follow() refused the page, and _hop
+    carried them (settle, _carry) or kept them (_record); a list page now in
+    another record's part of the site published that record's roles under
+    this company. What is on file then is the careers page's own answer,
+    "unclear", with no `hop`, and the next night nothing is asked.
+
+    NOT A PAGE THAT DID NOT ANSWER: what is on file is carried, as before.
+    AND WITH NO BROWSER TURN TONIGHT, _carry asks robots.txt and the site
+    index of the page one link away too, and so does on_file (build_board's
+    net when the reader fails): only the careers page's address was asked.
+    """
+    import page_reader as pr
+    errors = 0
+    cid = _PR_HOP_CO["id"]
+    answers = {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER, _PR_HOP_LIST: _PR_HOP_ROLES_ANSWER}
+    first: dict = {}
+    _pr_hop_night(_pr_hop_pages(), answers, cache=first, today="2026-12-16")
+    if (first.get(cid) or {}).get("hop") != _PR_HOP_LIST or len(first[cid].get("roles") or []) != 2:
+        return fail(f"setup: a careers page's two roles read one link away came out {first}")
+    moved = _pr_hop_careers(text="We moved into a new office this year.")
+    for label, hop, why in (
+            ("is now kept out by robots.txt", robots.Refused("robots.txt disallows it"),
+             pr.HOP_KEPT_OUT),
+            ("now ends off the company's site",
+             _pr_view(_PR_HOP_ROLES, _PR_HOP_ROLE_LINKS, drawn=True,
+                      url="https://jobs.elsewhere.example.invalid/x"), pr.HOP_OFF_SITE),
+            ("now ends in another record's part of the site",
+             _pr_view(_PR_HOP_ROLES, _PR_HOP_ROLE_LINKS, drawn=True,
+                      url=_PR_HOP_SITE + "/transit/careers"), pr.HOP_CLAIMED)):
+        for changed in (False, True):
+            pages = _pr_hop_pages(hop=hop, careers=moved if changed else None)
+            cache = json.loads(json.dumps(first))
+            o, rd, asked, fetched = _pr_hop_night(pages, answers, cache=cache, today="2026-12-18")
+            e = cache.get(cid) or {}
+            o2, rd2, asked2, _f = _pr_hop_night(pages, answers, cache=cache, today="2026-12-19")
+            if o.get("roles") or o2.get("roles") or o.get("kind") in pr.READ \
+                    or (e.get("kind"), e.get("hop"), e.get("roles")) != ("unclear", None, []) \
+                    or asked != ([_PR_HOP_CAREERS] if changed else []) or asked2 \
+                    or why not in rd.stats or pr.HOP_DROPPED not in rd.stats:
+                errors += fail(f"roles read one link away, and on a later night that page {label} "
+                               f"(the careers page {'changed' if changed else 'unchanged'}): came "
+                               f"out {o} then {o2}, asked {asked} then {asked2}, on file "
+                               f"{e.get('kind')} hop {e.get('hop')!r} with "
+                               f"{len(e.get('roles') or [])} role(s), counted {rd.stats}. Want its "
+                               f"roles gone at once and the careers page's own answer on file")
+    # a page one link away that did not answer is no refusal: carried
+    cache = json.loads(json.dumps(first))
+    o, rd, asked, fetched = _pr_hop_night(_pr_hop_pages(hop=pr.ats.AtsError("selftest: timeout")),
+                                          answers, cache=cache, today="2026-12-18")
+    if o.get("kind") != "listings" or len(o.get("roles") or []) != 2 or o.get("fetched") \
+            or (cache.get(cid) or {}).get("hop") != _PR_HOP_LIST or pr.HOP_DROPPED in rd.stats:
+        errors += fail(f"roles read one link away, and that page did not answer tonight: came out "
+                       f"{o}, counted {rd.stats}. Carried, not dropped")
+    # no browser turn tonight (draw_seconds 0): _carry asks of the page one link away too
+    claimed = pr.site_index([_PR_HOP_CO, _PR_HOP_SUB,
+                             {"id": "selftest-pr-hop-list", "website": _PR_HOP_LIST}])
+    for label, kw, want in (
+            ("as it was", {}, 2),
+            ("kept out by robots.txt", {"allowed": lambda u: not u.startswith(_PR_HOP_LIST)}, 0),
+            ("inside another record's website", {"index": claimed}, 0)):
+        cache = json.loads(json.dumps(first))
+        o, rd, asked, fetched = _pr_hop_night(_pr_hop_pages(), answers, cache=cache,
+                                              today="2026-12-18", draw_seconds=0.0, **kw)
+        if len((o or {}).get("roles") or []) != want or fetched or asked \
+                or (want == 0 and cid in cache):
+            errors += fail(f"roles read one link away, carried with no browser turn, that page "
+                           f"{label}: came out {o}, opened {fetched}, on file "
+                           f"{(cache.get(cid) or {}).get('kind')}. Want {want} role(s) carried")
+    # ...and build_board's net (on_file) leaves them out the same way
+    for label, allowed, everyone, want in (
+            ("as it was", lambda u: True, [_PR_HOP_CO, _PR_HOP_SUB], 2),
+            ("kept out by robots.txt", lambda u: not u.startswith(_PR_HOP_LIST),
+             [_PR_HOP_CO, _PR_HOP_SUB], 0),
+            ("inside another record's website", lambda u: True,
+             [_PR_HOP_CO, _PR_HOP_SUB, {"id": "selftest-pr-hop-list", "website": _PR_HOP_LIST}], 0)):
+        with _pr_world({}, lambda user: None, allowed=allowed) as w:
+            pr.save_cache(json.loads(json.dumps(first)))
+            got = pr.on_file([_PR_HOP_CO], today="2026-12-18", everyone=everyone)
+            asks = len(w.asks)
+        n = len((got.get(cid) or {}).get("roles") or [])
+        if n != want or asks:
+            errors += fail(f"build_board's net (on_file) over roles read one link away, that page "
+                           f"{label}: carried {n} role(s); want {want}")
+    return errors
+
+
+def check_page_reader_asks_no_call_when_its_careers_page_no_longer_leads_to_its_list() -> int:
+    """Roles read one link away stand only while the careers page LEADS THERE
+    (follow_link, under the rules and the records of tonight), and an
+    unchanged careers page is never asked again inside FRESH_DAYS (a third
+    blind review, 2026-12-16). An unchanged careers page whose hop on file
+    was no longer the link follow_link takes was asked every night for up to
+    a fortnight - its answer on that hash is "unclear", known - while the
+    roles read off a page it no longer leads to were carried: when a record
+    whose website claims that page was added, when the list link moved past
+    LINKS_CAP (which the digest does not see), or when follow_link's rules
+    changed. Now no call: those roles go, and the careers page's own
+    "unclear" is on file, dated as the entry was asked, so it is carried
+    until its fortnight is out (Reader._draw, _led_elsewhere).
+
+    A CAREERS PAGE THAT CHANGED and leads elsewhere is asked (it changed),
+    and the roles read off the old page go too, with no link followed in
+    their place that night. And while it still leads there, its hash is
+    brought up to date when it is asked: a careers page that changed, whose
+    list then answered "unclear" (the roles on file kept), costs only the
+    list's call the next night, not the careers page's again.
+    """
+    import page_reader as pr
+    errors = 0
+    cid = _PR_HOP_CO["id"]
+    answers = {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER, _PR_HOP_LIST: _PR_HOP_ROLES_ANSWER}
+    first: dict = {}
+    _pr_hop_night(_pr_hop_pages(), answers, cache=first, today="2026-12-16")
+    if (first.get(cid) or {}).get("hop") != _PR_HOP_LIST:
+        return fail(f"setup: a careers page's roles read one link away came out {first}")
+    board = _PR_HOP_SITE + "/careers/jobs-board"
+    moved_link = _pr_hop_careers((("Open positions", board),))   # past the 160 consent links
+    pages_moved = dict(_pr_hop_pages(careers=moved_link),
+                       **{board: {"drawn": _pr_view(_PR_HOP_ROLES, _PR_HOP_ROLE_LINKS, drawn=True,
+                                                    url=board)}})
+    if pr.digest(pr.prepare(moved_link)) != pr.digest(pr.prepare(_pr_hop_careers())):
+        errors += fail("setup: a list link moved past LINKS_CAP changed the careers page's digest")
+    claimed = pr.site_index([_PR_HOP_CO, _PR_HOP_SUB,
+                             {"id": "selftest-pr-hop-list", "website": _PR_HOP_LIST}])
+    for label, pages, kw in (
+            ("a record whose website is that page is added", _pr_hop_pages(), {"index": claimed}),
+            ("its list link moved past LINKS_CAP", pages_moved, {})):
+        cache = json.loads(json.dumps(first))
+        calls, outs = [], []
+        for day in ("2026-12-17", "2026-12-18", "2026-12-19"):
+            o, rd, asked, fetched = _pr_hop_night(pages, answers, cache=cache, today=day, **kw)
+            calls.append(asked)
+            outs.append(o)
+            if day == "2026-12-17":
+                stats = dict(rd.stats)
+        e = cache.get(cid) or {}
+        if calls != [[], [], []] or any(x.get("roles") for x in outs) \
+                or (e.get("kind"), e.get("hop"), e.get("asked")) != ("unclear", None, "2026-12-16") \
+                or pr.HOP_LED_ELSEWHERE not in stats \
+                or "a link to its list, not followed: a read of the careers page is on file" in stats:
+            errors += fail(f"an unchanged careers page whose roles were read one link away, and "
+                           f"{label}: asked {calls} over three nights, came out {outs}, on file "
+                           f"{e.get('kind')} hop {e.get('hop')!r} asked {e.get('asked')}, counted "
+                           f"{stats}. Want no call, its roles gone, its own 'unclear' on file")
+    # the careers page changed and now leads elsewhere: asked once (it changed);
+    # the roles read off the old page go, no link is followed in their place
+    # tonight, and the next night no call
+    moved_both = _pr_hop_careers((("Open positions", board),), text="We moved into a new office.")
+    pages = dict(_pr_hop_pages(careers=moved_both),
+                 **{board: {"drawn": _pr_view(_PR_HOP_ROLES, _PR_HOP_ROLE_LINKS, drawn=True, url=board)}})
+    cache = json.loads(json.dumps(first))
+    o, rd, asked, fetched = _pr_hop_night(pages, answers, cache=cache, today="2026-12-17")
+    o2, rd2, asked2, fetched2 = _pr_hop_night(pages, answers, cache=cache, today="2026-12-18")
+    e = cache.get(cid) or {}
+    if asked != [_PR_HOP_CAREERS] or ("drawn", board) in fetched or o.get("roles") or asked2 \
+            or (e.get("kind"), e.get("hop"), e.get("roles")) != ("unclear", None, []):
+        errors += fail(f"a careers page whose roles were read one link away, changed and leading "
+                       f"elsewhere now: asked {asked} then {asked2}, drew {fetched}, came out {o}, "
+                       f"on file {e.get('kind')} hop {e.get('hop')!r}. Want it asked once, its "
+                       f"roles gone, no link followed in their place, and no call the next night")
+    # STILL LEADING THERE, ITS HASH IS KEPT UP: the careers page changed and its
+    # list changed and answered "unclear" (the roles on file kept, _record); the
+    # night after, both as they were, only the list is asked again
+    more = _pr_view(_PR_HOP_ROLES.replace("Remote (U.S.)\n", "Remote (U.S.)\nPermit Clerk\nDenver, CO\n"),
+                    _PR_HOP_ROLE_LINKS, drawn=True, url=_PR_HOP_LIST)
+    moved = _pr_hop_careers(text="We moved into a new office this year.")
+    flaky = {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER, _PR_HOP_LIST: _PR_UNCLEAR_ANSWER}
+    cache = json.loads(json.dumps(first))
+    seq = []
+    for day in ("2026-12-17", "2026-12-18"):
+        o, rd, asked, fetched = _pr_hop_night(_pr_hop_pages(hop=more, careers=moved), flaky,
+                                              cache=cache, today=day)
+        seq.append((asked, len(o.get("roles") or [])))
+    if seq != [([_PR_HOP_CAREERS, _PR_HOP_LIST], 2), ([_PR_HOP_LIST], 2)]:
+        errors += fail(f"a careers page that changed, whose list changed and answered 'unclear', "
+                       f"over two nights: (asked, roles) {seq}. Want the roles on file kept, and "
+                       f"the careers page not asked again the second night")
     return errors
 
 
@@ -113575,6 +113888,34 @@ def check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_r
         if opened != want:
             errors += fail(f"the nightly, over a careers page on file off a drawn page ({label}), "
                            f"opened {opened}; want {want}")
+    # A PLAIN PAGE THAT IS THIN OR DOES NOT OPEN IS TAKEN ONCE A FORTNIGHT TOO (a
+    # third blind review, 2026-12-16): only a call stamped the page's turn, so
+    # with no browser turn left such a page was opened plain every night until
+    # it was drawn - where it had cost nothing. Over four nights with no
+    # browser, by the Reader and by the nightly's prefetch: one page opened
+    for label, plain_page in (("its plain page is a shell", _pr_view("Loading...")),
+                              ("its plain page does not open", pr.ats.AtsError("selftest: timeout"))):
+        e_, opened, calls = entry(), [], 0
+        for day in ("2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19"):
+            with _pr_world({_PR_HOME: {"plain": plain_page, "drawn": drawn}}, lambda user: unclear) as w:
+                cache = {co["id"]: e_}
+                rd = pr.Reader(cache, today=day, budget=pr.Budget(), draw_seconds=0.0,
+                               homes={co["id"]: co["website"]})
+                rd.read(co["id"], _PR_HOME)
+                opened += [h for h, _ in w.fetched]
+                calls += len(w.asks)
+                e_ = cache.get(co["id"]) or {}
+        with _pr_world({_PR_HOME: {"plain": plain_page, "drawn": drawn}}, lambda user: unclear) as w:
+            pr.save_cache({co["id"]: entry()})
+            for day in ("2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19"):
+                pr.read_boards([co], today=day, budget=pr.Budget(), draw_seconds=0.0, workers=1)
+            nightly = [h for h, _ in w.fetched]
+        if opened != ["plain"] or calls or nightly != ["plain"] \
+                or (e_.get("via"), e_.get("kind"), e_.get("why")) != ("drawn", "rejected", "selftest"):
+            errors += fail(f"a careers page on file off a drawn page not read, {label}, no browser "
+                           f"turn on four nights: the Reader opened {opened} ({calls} call(s)), the "
+                           f"nightly opened {nightly}, on file {e_.get('via')}/{e_.get('kind')}. "
+                           f"Its plain page is taken once a fortnight, whatever comes of it")
     # ---- the trial reads plain first, then drawn, then one link further ------
     # (a: its plain page lists roles; hop: a shell, drawn "unclear", its list one
     # link away; n: its plain page says none, which only a drawn page settles)
@@ -113614,6 +113955,13 @@ def check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_r
             or asked != [_PR_HOP_CAREERS]:
         errors += fail(f"the trial over a list one link away that shows 1-2 of 58 read {b} and "
                        f"asked {asked}: held, as the nightly holds it")
+    counted = _pr_view("Open positions\n58 open positions\n" + _PR_HOP_ROLES, _PR_HOP_ROLE_LINKS,
+                       drawn=True, url=_PR_HOP_LIST)
+    res, fetched, asked = trial([_PR_HOP_CO], hop=counted)
+    b = res.get(_PR_HOP_CO["id"]) or {}
+    if (b.get("kind"), b.get("why"), b.get("hop"), b.get("roles")) != ("rejected", pr.PAGED, _PR_HOP_LIST, []):
+        errors += fail(f"the trial over a list one link away that says '58 open positions' over "
+                       f"the two roles its answer read: {b}; held, as the nightly holds it")
     # the trial's caps: no page is drawn, and no link followed, past them
     for rows, want in (([n_co], [("plain", n_url)]),
                        ([_PR_HOP_CO], [("plain", _PR_HOP_CAREERS), ("drawn", _PR_HOP_CAREERS)])):
@@ -114277,6 +114625,8 @@ def main() -> int:
     errors += check_page_reader_keeps_a_read_on_file_over_a_link_followed()
     errors += check_page_reader_holds_a_list_split_over_pages()
     errors += check_page_reader_counts_a_hop_in_its_caps()
+    errors += check_page_reader_drops_roles_read_off_a_page_it_may_no_longer_read()
+    errors += check_page_reader_asks_no_call_when_its_careers_page_no_longer_leads_to_its_list()
     errors += check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_read()
     errors += check_a_long_location_is_published_short()
     errors += check_hirebridge_and_applicantpro_read_what_their_boards_publish()

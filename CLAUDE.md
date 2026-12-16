@@ -10354,6 +10354,59 @@ produced nothing", which the board counts as not read.
   `check_page_reader_holds_a_list_split_over_pages`,
   `check_page_reader_counts_a_hop_in_its_caps`,
   `check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_read`.
+- **One link further and the plain page first, after a third blind review
+  (2026-12-16; six findings, each narrowed).** (1) ROLES READ ONE LINK AWAY GO
+  WHEN THAT PAGE MAY NO LONGER BE READ OR IS NOT THE COMPANY'S: a page whose
+  roles are on file that is now kept out by robots.txt, ends off the
+  company's site or ends in another record's part of it (`HOP_DROPS`) loses
+  them at once, as the careers page itself does (`Reader._view`); they had
+  stayed published for up to FRESH_DAYS. With no browser turn,
+  `Reader._carry` - and `on_file`, build_board's net - asks robots.txt and the
+  site index of that page too. (2) AN UNCHANGED CAREERS PAGE IS NOT ASKED
+  AGAIN FOR A LINK THAT MOVED: whose hop on file is no longer the link
+  `follow_link` takes (a record now claims that page, its link moved past
+  LINKS_CAP where the digest does not see, the rules changed), it was asked
+  every night for a fortnight; now no call - the roles read off a page it no
+  longer leads to go, and its own "unclear" is on file, dated as the entry
+  was asked (`Reader._led_elsewhere`). A careers page that changed and now
+  leads elsewhere is asked (it changed) and those roles go too, with no link
+  followed in their place that night; roles read off the careers page itself
+  still stand on a flaky "unclear". While it leads there its hash is kept up,
+  so a careers page that changed while its list did not, or whose list then
+  answered "unclear", is not asked again the next night. (3) THE PLAIN TURN IS
+  STAMPED WHEN THE PLAIN PAGE IS TAKEN, whatever comes of it (`Reader.read`):
+  a thin or failing plain page with no browser turn was opened every night,
+  where the owner's "Yes" was to one request a fortnight. (4) "SAYS NOTHING
+  IS OPEN" IS WIDER: a list heading's zero count ("Open Positions (0)", ":
+  0", a "0" under it), "fully staffed", "nothing open/posted", "nothing to
+  see", recruiting or hiring paused or on hold in either order, a bare
+  "Positions filled", "our team is complete". (5) A SPLIT LIST IS READ BY KIND,
+  not form by form (`paged`): a short line of pager tokens past page 1 ("‹ 1
+  of 4 ›", "Pages: 1 2 3", "Page 2", "Next 10"), "N of M" with a count's
+  words only ("Showing 25 of 100", "1 of 4"; not "Step 1 of 3"), "Show 10
+  more", a "per page" control, a "View all openings" control (not one back to
+  the page or the careers page), a link to `<list>/page-2`, a page key of 2 or
+  more anywhere on the site ("?p=" only on the list's own address or behind a
+  pager's words: it is also a WordPress post's number); and a COUNT of rows
+  greater than the roles the page's answer read ("58 open positions", "Open
+  positions (58)", "58 jobs found") is held after that one call
+  (`short_of_count`) - not against the rows the page seems to show, since a
+  saved list says "2 jobs" over two roles of which `role_lines` finds one.
+  (6) The checks now hold what five mutants slipped past: a read confirmed
+  yesterday but asked 20 days ago, a third night after the careers page
+  changed (its hash kept up), LISTINGS_SHARE and a browser gone for the hop,
+  and "Explore opportunities" to a page that is no list. Replayed on saved pages (no
+  model): the 95 READ entries on file come out the same on an ordinary night
+  and on a flaky "unclear"; `follow_link` and `paged` decide as before on all
+  269 saved views of the regression and diagnosed sets, but for one careers
+  page whose rows say "POSITION FILLED" (now "says nothing is open": no hop
+  off it, the safe side); of the 8 saved pages that state a count, 2 state
+  more than the roles on file (one "5 roles found" over 3, one "11 roles"
+  counting openings over 7 rows) and would be held if they were a page one
+  link away. Two new checks; each rule, old and new, seen to fail a check
+  with it taken out (75 mutations, all caught):
+  `check_page_reader_drops_roles_read_off_a_page_it_may_no_longer_read`,
+  `check_page_reader_asks_no_call_when_its_careers_page_no_longer_leads_to_its_list`.
 - **The page is untrusted data and stays out of the repository.** Its text
   goes in the user message only, inside a fence it cannot close; "ignore the
   above" on a page changes nothing because the checks do not read prompts.
