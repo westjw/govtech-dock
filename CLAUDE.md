@@ -10321,7 +10321,8 @@ produced nothing", which the board counts as not read.
   weeks, he said "Yes": once its fortnight is out it is taken plain first
   (`Reader.read`), its answer kept when it READ, and drawn as before
   otherwise or when the plain page does not open; a plain list on a page that
-  also says nothing is open (the same wide test) is not kept
+  also says outright that nothing is open (the narrow test since a sixth
+  blind review: below) is not kept
   (`PLAIN_SAYS_NONE`: one careers page's markup carries two rows a stylesheet
   hides under its visible "There are no open positions available."). A plain
   answer that did not read the page CHANGES NOTHING ON FILE (the drawn
@@ -10472,6 +10473,73 @@ produced nothing", which the board counts as not read.
   `check_page_reader_keeps_a_tables_cells_apart`,
   `check_page_reader_asks_no_call_when_its_careers_page_no_longer_leads_to_its_list`,
   `check_page_reader_holds_a_list_split_over_pages`.
+- **One link further and the plain page first, after a sixth blind review
+  (2026-12-16; four findings, each reproduced on the code and narrowed).**
+  (1) A SHUT STATUS MAY HAVE A CLAUSE AFTER IT: the narrow test
+  (`says_nothing_open(narrow=True)`, what ends a hop on file) wanted the
+  status to END its sentence, so "We are not accepting applications at this
+  time, but please check back soon.", "All positions have been filled, but
+  we're always looking for great people.", "Hiring is currently on hold due
+  to the merger." and "Current openings - none at the moment" kept the roles
+  read one link away - past TEXT_CAP with no call at all. Now only the rest of
+  the status's OWN clause is held to words of time or of the whole company
+  (`_clear_from`, `_CLEAR_TAIL`: "at this time", "for any open positions",
+  "in any of our offices"; not "via email", "from recruiters", "for
+  engineering roles"), the clause ending at a comma, a dash, "but",
+  "please", "due to", "until" ("until further notice") and the like
+  (`_SHUT_CLAUSE_END`); after it nothing may take part of it back
+  ("except ...", "but not ...", "but one": `_TAKES_BACK`) or say that
+  something is open; every shut status in the sentence is asked; and a
+  list's heading is parted from what follows
+  on its line by a colon OR a dash (`_HEAD_SEP`). (2) A LINE ABOUT ONE PART
+  SAYS NOTHING OF THE REST: the narrow test took "Internships: no open
+  positions at this time.", "Austin, TX: no open positions right now." and
+  an "Internships" heading over "None at this time." (says_none refuses the
+  first two, `_only_part`), and the full-time roles one link away went at
+  once, carried "unclear" for a fortnight. Now a line that opens with a
+  label naming a department, a kind of job or a town before a colon or a
+  dash, or a shut status with such a label before its colon in its sentence
+  (`_names_a_part`), or a line right under a short heading of a kind of job
+  or a town (`_a_part_heading` - not a department's word alone, which is a
+  site's menu too: one saved careers page says "No open job listings right
+  now, check back later!" under its menu's "Contact Us"), is no outright
+  none; "None", "N/A", "TBD", "Coming soon" count only under a heading of the
+  WHOLE list ("Current Openings", not "Open positions in Engineering") and
+  with no more than when after them ("Nothing compares to our culture." is
+  not one), never on a line alone. The wide test is unchanged for a FIRST
+  hop. (3) A LABEL'S COUNT IS THE LIST'S ONLY WHERE IT HEADS THE LIST
+  (`said_count`, `_first_role_line`, `_a_count`): `_LABEL_COUNT` read a role
+  card's seats ("Grants Analyst / Austin, TX / Open positions: 3", "Total
+  openings: 4") and a year's heading ("Open Positions - 2026", "Job
+  openings: 2026") as the number of rows, and the whole list - a read on file
+  replaced at once - was held for a fortnight. Now a label counts on a line
+  above the first line carrying one of the answer's titles (a job's word's
+  line when no titles are given) or in a link's words, and no count is a
+  year (19xx, 20xx; "Open positions (2026)" too) - no other bound: "Total
+  openings: 5000" over two rows is a part, and held. A bare "N openings"
+  under a role (`_ROW_COUNT`) is as before. (4) THE PLAIN
+  PAGE FIRST ASKS THE NARROW TEST (`PLAIN_SAYS_NONE`): the wide one threw
+  away the plain list the owner's "Yes" paid for beside a job ad's "Visa
+  sponsorship is not available for this position." or "Don't see a role that
+  fits?", and drew the page "unclear" again, every fortnight (19 of 89 such
+  saved pages by the review's count). "There are no open positions
+  available." over hidden rows is still refused. Replayed with no model: the
+  184 regression views and 85 diagnosed answers judge as before (0 of 192
+  and 0 of 152 answers moved); the 163 READ entries on file come out the same
+  on an ordinary night; `paged`, `said_count`, the wide and the narrow test
+  decide as before on all 269 saved views; of 83 saved plain views whose
+  answer lists roles, the wide test takes 18 and the narrow 5 (as before:
+  "No current job openings.", "We don't have any open roles at this time.",
+  "No Openings Found", and two a role's own line trips: "No of openings : 1",
+  "Position filled"). Not built: `says_none` and `_FILLED_LINE` are
+  untouched, so those two role lines still read as a page's none, and a
+  label's "it" before a colon ("It's simple: we are not hiring right now.")
+  still reads as a department there, as before. Three checks extended, each
+  failing on the reader before this round, and each new rule seen to fail a
+  check with it taken out (35 mutations, all caught):
+  `check_page_reader_a_hop_on_file_ends_only_where_the_page_says_none_outright`,
+  `check_page_reader_holds_a_list_split_over_pages`,
+  `check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_read`.
 - **The page is untrusted data and stays out of the repository.** Its text
   goes in the user message only, inside a fence it cannot close; "ignore the
   above" on a page changes nothing because the checks do not read prompts.
