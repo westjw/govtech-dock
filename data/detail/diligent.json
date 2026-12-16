@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Who owns the decision to accept third-party risk ?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.diligent.com/resources/blog/third-party-risk-acceptance"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.diligent.com/resources/blog/lancaster-isd-case-study"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "IN-DEPTH: Perquisite disclosures would drop sharply under SEC plan",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/in-depth-perquisite-disclosures-would-drop-sharply-under-sec-plan"
   }
  ],
  "profile": {

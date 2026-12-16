@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "And the Award Goes To\u2026 Celebrating the 2026 Gratavid Award Ceremony Winners!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gravyty.com/blog/gratavid-awards-2026-winners/"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://gravyty.com/blog/alumni-directory-to-alumni-community/"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-07",
-   "headline": "Why Prioritize DAFs? How to Make the Case to Your Team",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gravyty.com/blog/why-prioritize-dafs/"
   }
  ],
  "profile": {

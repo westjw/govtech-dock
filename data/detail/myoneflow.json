@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "WIOA in 2027: What Workforce Boards Should Watch This Year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myoneflow.com/blog/whats-happening-to-wioa"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -17,6 +26,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/medicaid-snap-work-requirements-workforce-boards"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Part 30 Apprenticeship Rule: 5 Changes for Sponsors by",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myoneflow.com/blog/part-30-apprenticeship-rule"
   },
   {
    "date": "2026-11-26",
@@ -40,7 +58,7 @@
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
-   "headline": "You Got the Grant. Now What? A Guide to Launching a Newly",
+   "headline": "How to launch a newly funded program",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/you-got-the-grant-now-what"
@@ -53,15 +71,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/government-case-management-software-security-requirements"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "Part 30 Apprenticeship Rule: 5 Changes for Sponsors by",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.myoneflow.com/blog/part-30-apprenticeship-rule"
   },
   {
    "date": "2026-10-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/naswa2026-workforce-outcomes-tracking"
-  },
-  {
-   "date": "2026-09-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "From Participation to Outcomes: Why Workforce Programs Need",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.myoneflow.com/blog/workforce-outcomes-tracking-measure-what-matters"
   }
  ],
  "profile": {

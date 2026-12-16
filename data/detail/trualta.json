@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Does Frontal Lobe Damage Change Personality and Behavior?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/does-frontal-lobe-damage-change-personality-and-behavior/"
+  },
+  {
    "date": "2026-12-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Chair Exercises For Seniors: A Caregiver\u2019s Guide",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "What Is the Rancho Los Amigos Scale?",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "How To Find Elder Care Services Near Me",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Top 10 Activities For Seniors With Dementia",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Bed Rails For Seniors: When They Help And When They Are Dangerous",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trualta.com/resources/blog/is-a-portable-wheelchair-ramp-safe-for-everyday-use/"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "time",
-   "first_seen": "2026-12-07",
-   "headline": "How Much Does a Hospital Bed Rental Cost?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/how-much-does-hospital-bed-rental-cost/"
   }
  ],
  "profile": {

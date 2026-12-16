@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "School Routing Software Bottlenecks in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/school-routing-software-bottlenecks-in-2026"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/best-parent-communication-apps-for-school-transportation"
-  },
-  {
-   "date": "2026-11-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-30",
-   "headline": "Reducing Parent Calls in School Transportation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/reducing-parent-calls-in-school-transportation"
   }
  ],
  "profile": {

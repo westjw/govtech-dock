@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "University of Hohenheim Advances Facility Management Digitalization with VertiGIS FM",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vertigis.com/news/university-of-hohenheim-advances-facility-management-digitalization-with-vertigis-fm/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vertigis.com/news/stadtwerke-baden-baden-future-proof-connectivity-with-vertigis-networks/"
-  },
-  {
-   "date": "2026-07-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Stadtwerke Baden-Baden \u2013 zukunftssicher vernetzt mit VertiGIS Networks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.vertigis.com/de/news/stadtwerke-baden-baden-zukunftssicher-vernetzt-mit-vertigis-networks/"
   }
  ],
  "profile": {

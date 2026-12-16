@@ -11,7 +11,7 @@
   },
   {
    "date": "2025-03-26",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Fast-Track Innovation: How Reselling AR Solutions Helps Financial Institutions Compete and Win",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2025-03-25",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "How Integrated Receivables Solutions Improve Cash Flow",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2025-03-04",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Revolutionize Your AR: How Integrated Receivables Solutions Help You Scale",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2024-12-18",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Payment Processing Solutions for Utility Providers",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2024-07-17",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "What Is a Virtual Point-of-Sale Terminal (VPOS)?",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2024-05-29",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Text to Pay Mobile Payment Solutions",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2024-05-20",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Understanding Cashless Payment Solutions",
    "kind": "press",

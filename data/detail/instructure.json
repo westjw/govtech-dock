@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-16",
+   "headline": "How Colleges Are Reaching Students With Personalized Learning Paths (and AI Simulations)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.instructure.com/resources/blog/how-colleges-are-reaching-students-personalized-learning-paths-and-ai-simulations"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "near-h1",
    "first_seen": "2026-12-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.instructure.com/resources/blog/making-more-room-teaching-great-courses-campus-and-canvas"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-10",
-   "headline": "LMS Accessibility Compliance: A Higher Ed Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.instructure.com/resources/blog/lms-accessibility-compliance-higher-ed-guide-0"
   }
  ],
  "profile": {

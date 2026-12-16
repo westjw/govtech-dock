@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-09-05",
+   "headline": "What\u2019s changing with Medicaid in 2026?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.propel.app/blog/whats-changing-medicaid/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-11-15",
+   "headline": "What changes should I report to Medicaid at renewal?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.propel.app/blog/what-to-report-to-medicaid-at-renewal/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "index-text",
    "first_seen": "2026-12-09",
@@ -64,8 +82,8 @@
    "url": "https://www.propel.app/blog/give-directly-cash-transfers/"
   },
   {
-   "date": "2026-11-18",
-   "date_source": "index-text",
+   "date": "2026-11-16",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "What\u2019s changing with Medicaid in Ohio?",
    "kind": "press",
@@ -74,16 +92,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "index-text",
-   "first_seen": "2026-11-14",
-   "headline": "What\u2019s changing with Medicaid in Colorado?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.propel.app/blog/what-is-changing-with-medicaid-in-colorado/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "What\u2019s changing with Medicaid in Louisiana?",
    "kind": "press",
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "What\u2019s changing with Medicaid in Illinois?",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.propel.app/blog/what-is-changing-with-medicaid-in-illinois/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "index-text",
-   "first_seen": "2026-11-17",
-   "headline": "What\u2019s changing with Medicaid in Arizona?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.propel.app/blog/what-is-changing-with-medicaid-in-arizona/"
   }
  ],
  "profile": {

@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Personal AI Agents Are Here: How to Serve Them at Scale",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.genesys.com/blog/post/personal-agents-are-knocking-heres-how-to-answer"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "2026 Genesys Orchestrators 100: Top Experience Innovators",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.genesys.com/blog/post/100-experience-innovators-worth-watching"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.genesys.com/blog/post/delivering-exceptional-customer-experiences-one-interaction-at-a-time"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-05",
-   "headline": "Engineering the Future of Customer Experience at DNB | Genesys",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.genesys.com/blog/post/engineering-the-future-of-customer-experience-at-dnb"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-05",
-   "headline": "Beyond the Cost of AI: When AI Succeeds, Value Has to Scale Too",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.genesys.com/blog/post/beyond-the-cost-of-ai-when-ai-succeeds-value-has-to-scale-too"
   }
  ],
  "profile": {

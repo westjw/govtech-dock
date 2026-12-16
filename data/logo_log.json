@@ -9975,5 +9975,30 @@
   "via": "manifest",
   "url": "https://hqesystems.com/icons/icon-192x192.png",
   "sha256": "cf0e6aa7b3299f75caf63f9953cdfb109555d763687d7726ef28101c7e2b758b"
+ },
+ "mprest": {
+  "ok": false,
+  "note": "redirects to mprest-landing.pages.dev - a different brand, not taken",
+  "site": "https://www.mprest.com/",
+  "on": "2026-12-16"
+ },
+ "navilens": {
+  "ok": true,
+  "note": "https://www.navilens.com/logo-navilens.png",
+  "site": "https://www.navilens.com/",
+  "on": "2026-12-16",
+  "via": "apple-touch-icon",
+  "url": "https://www.navilens.com/logo-navilens.png",
+  "sha256": "1583df617090da5a11221e18198b7dd82c51002d095af1430d34e5faac7ddeec"
+ },
+ "overgrad": {
+  "ok": true,
+  "note": "https://overgrad.com/images/og-default.png",
+  "site": "https://www.overgrad.com",
+  "on": "2026-12-16",
+  "via": "og-image",
+  "url": "https://overgrad.com/images/og-default.png",
+  "sha256": "d1e87a36b85fd12ad1f862f09309aafc6fffd4e9eec1df2a804b34d5433c691e",
+  "review": true
  }
 }

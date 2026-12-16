@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Post-quantum cryptography: Approach and guidance from Omnissa",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.omnissa.com/newsroom/blog/post-quantum-cryptography-omnissa-approach/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Shorter peak-season lines start with better frontline IT",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.omnissa.com/newsroom/blog/shorter-peak-season-lines-start-better-frontline-it/"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -28,8 +46,8 @@
    "url": "https://www.omnissa.com/newsroom/blog/workspace-one-assist-session-summaries-capture-every-fix/"
   },
   {
-   "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date": "2026-12-09",
+   "date_source": "card-date",
    "first_seen": "2026-12-09",
    "headline": "Omnissa CEO Amit Singh: Post-quantum is \"the Y2K moment\"",
    "kind": "press",
@@ -38,7 +56,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-09",
    "headline": "Imprivata EAM now supports Omnissa Horizon Cloud",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.omnissa.com/newsroom/blog/IT-outages-and-digital-resilience/"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "card-date",
-   "first_seen": "2026-11-21",
-   "headline": "Workspace ONE UEM 2610: What's new for your fleet",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/workspace-one-uem-2610-whats-new-your-fleet/"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "card-date",
-   "first_seen": "2026-11-19",
-   "headline": "9 Workspace ONE challenges and how Accelerator solves them",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/9-workspace-one-challenges-accelerator-solves/"
   }
  ],
  "profile": {

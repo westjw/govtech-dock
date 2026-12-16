@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Blog // December 15, 2026 What Is the Safe Drinking Water Act? Rules and Reporting Duties",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.locustec.com/blog/what-is-the-safe-drinking-water-act/"
+  },
+  {
    "date": "2026-12-01",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Blog // December 1, 2026 CSR vs. ESG: How Sustainability Reporting Shifted from Storytelling to Auditable Data",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Blog // November 23, 2026 PFAS Management in Municipal Biosolids Starts with Better Data",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-11",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Blog // November 11, 2026 PFAS and Evolving Drinking Water Rules: Building a Data Foundation for What Comes Next",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.locustec.com/blog/eu-us-refrigerant-compliance-software/"
-  },
-  {
-   "date": "2026-09-03",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Blog // September 3, 2026 Sustainability Talk Is Cheap. Where Is the Data?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.locustec.com/blog/sustainability-talk-verified-environmental-data/"
   }
  ],
  "profile": {

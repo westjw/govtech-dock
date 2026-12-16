@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "CrowdStrike Capabilities Aligned to the CISA Logging Reference Architecture",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-cisa-logging-reference-architecture/"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "index-text",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-leader-in-2026-frost-radar-endpoint-security/"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "near-h1",
-   "first_seen": "2026-12-03",
-   "headline": "Preparing for Post-Quantum Cryptography: What Enterprises Can Do Today",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/preparing-for-post-quantum-cryptography/"
   }
  ],
  "profile": {

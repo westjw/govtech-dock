@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "og:published",
    "first_seen": "2026-12-09",
    "headline": "Is Procurement Holding Up Your Outside Counsel RFP Process?",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "og:published",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Onit ELM Earns Nine G2 Winter 2027 Badges",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "og:published",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "How Should In-House Legal Teams Prepare for Rising Consumer Protection Litigation?",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-11-04",
-   "date_source": "og:published",
+   "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "The Hardest Part of Legal Tech Modernization Isn\u2019t the New System",
    "kind": "press",

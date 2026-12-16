@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Incode welcomes Jonathan Calkins as Vice President of Product Marketing",
+   "kind": "leadership",
+   "kind_rule": "as Vice President",
+   "url": "https://incode.com/newsroom/incode-welcomes-jonathan-calkins-as-vice-president-of-product-marketing/"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-15",
    "headline": "Incode Joins Anti-Scam Alliance Chapters in Mexico and Brazil",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-15",
    "headline": "Incode and Vyanams Strategies Publish Age Assurance Procurement Guide",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "Incode and Purdue Lab to Build Deepfake Detection Benchmark",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://incode.com/blog/incode-identity-verification-jira-service-management-help-desk-fraud/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "Incode wins 23 G2 badges, leading identity verification in Winter 2027",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://incode.com/newsroom/incode-g2-winter-2027-badges/"
   }
  ],
  "profile": {

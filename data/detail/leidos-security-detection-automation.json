@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Contained cyber breach or enterprise-wide compromise?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://leidos.com/insights/contained-cyber-breach-or-enterprise-wide-compromise"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Leidos to develop mobile long-range surveillance system for U.S. Army",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://leidos.com/insights/leidos-develop-mobile-long-range-surveillance-system-us-army"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://leidos.com/insights/leidos-continuing-support-nasa-flight-hardware-logistics"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Beyond service: Veterans shaping what comes next",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://leidos.com/insights/beyond-service-veterans-shaping-what-comes-next"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Leidos wins $672 million contract to modernize airport checkpoint security",
-   "kind": "contract",
-   "kind_rule": "wins $672 million contract",
-   "url": "https://leidos.com/insights/leidos-wins-672-million-contract-modernize-airport-checkpoint-security"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "news": [
   {
-   "date": "2026-12-08",
+   "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Easy Enough For Technicians, Powerful Enough For Managers: Why You Don't Have To Choose",
@@ -10,7 +10,7 @@
    "url": "https://limblecmms.com/blog/why-you-dont-have-to-choose"
   },
   {
-   "date": "2026-12-07",
+   "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "The CMMS Adoption Gap: Why Only 39% of Teams Use the System They Bought",
@@ -19,13 +19,22 @@
    "url": "https://limblecmms.com/blog/the-cmms-adoption-gap"
   },
   {
-   "date": "2026-12-02",
+   "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "The 90-Day Maintenance Program: How to Master a CMMS Rollout",
    "kind": "press",
    "kind_rule": null,
    "url": "https://limblecmms.com/blog/90-day-maintenance-program"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Capital Renewal Planning: How To Build A Forecast Leadership Will Fund",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://limblecmms.com/blog/capital-renewal-planning"
   },
   {
    "date": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://limblecmms.com/blog/2026-maintenance-hero-award-winners"
-  },
-  {
-   "date": "2026-10-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-07",
-   "headline": "Limble Report Finds Maintenance Teams Struggling to Get Ahead of Downtime",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://limblecmms.com/news/state-of-maintenance-report"
   }
  ],
  "profile": {

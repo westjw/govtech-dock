@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "The Advantage is in Your Contracts: What a US Open Championship Taught Us About Enterprise Agility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.agiloft.com/posts/what-a-us-open-championship-taught-us-about-enterprise-agility"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "near-h1",
    "first_seen": "2026-12-08",
@@ -12,15 +21,6 @@
   {
    "date": "2026-12-08",
    "date_source": "json-ld",
-   "first_seen": "2026-12-09",
-   "headline": "The Advantage is in Your Contracts: What a US Open Championship Taught Us About Enterprise Agility",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.agiloft.com/posts/what-a-us-open-championship-taught-us-about-enterprise-agility"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "You Negotiated the Contract Value. Who's Making Sure You Actually Get It?",
    "kind": "press",
@@ -44,6 +44,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://agiloft.com/blog/legal-executives-first-operating-decision"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-22",
+   "headline": "Before You Lead the Function, Lead Yourself: Why Purpose Is the Legal Executive\u2019s First Operating Decision",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.agiloft.com/posts/legal-executives-first-operating-decision"
   },
   {
    "date": "2026-11-17",
@@ -98,15 +107,6 @@
    "kind": "leadership",
    "kind_rule": "as Chief",
    "url": "https://agiloft.com/news/agiloft-appoints-jeff-romano-as-cco"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "near-h1",
-   "first_seen": "2026-10-27",
-   "headline": "Agiloft Announces 2026 Pacesetter Award Winners Unleashing Contract Data to Drive Enterprise Value",
-   "kind": "contract",
-   "kind_rule": "Award Winners Unleashing Contract",
-   "url": "https://agiloft.com/news/2026-pacesetter-award-winners"
   }
  ],
  "profile": {

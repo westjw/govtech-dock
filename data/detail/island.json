@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "card-date",
+   "first_seen": "2026-12-16",
+   "headline": "Beyond PyPI: Uncovering New Malware Behind a Fake Anthropic SDK",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.island.io/blog/beyond-pypi-uncovering-new-malware-behind-a-fake-anthropic-sdk"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "card-date",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.island.io/press/island-achieves-awardable-status-on-department-of-war-tradewinds-solutions-marketplace"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "card-date",
-   "first_seen": "2026-11-12",
-   "headline": "TypoPrompting: From AI Typos to Malware",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.island.io/blog/typoprompting-from-ai-typos-to-malware"
   }
  ],
  "profile": {

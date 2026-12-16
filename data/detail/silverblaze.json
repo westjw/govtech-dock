@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Best Customer Engagement Platforms for Utilities: 10 Questions to Ask Before You Buy in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.silverblaze.com/blog/best-customer-engagement-platforms-for-utilities-10-questions-to-ask-before-you-buy-in-2027/"
+  },
+  {
    "date": "2026-11-15",
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-06-05",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How an Outage Management System Improves Utility Response",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.silverblaze.com/blog/what-to-look-for-in-utility-management-solutions-cloud-integration-and-scalability/"
-  },
-  {
-   "date": "2026-05-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "\u201cHow AMI Utility Data Supports Better Decision Making\u201d post",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.silverblaze.com/blog/how-ami-utility-data-supports-better-decision-making/"
   }
  ],
  "profile": {

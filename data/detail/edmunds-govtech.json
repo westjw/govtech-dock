@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Edmunds GovTech Introduces Scout, a Secure AI-Powered Year-End Help Assistant for MCSJ Customers",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://www.edmundsgovtech.com/news/edmunds-govtech-scout-year-end-help-assistant/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Edmunds GovTech Launches Client Advisory Board to Put Local Government Voices at the Center of What Comes Next",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.edmundsgovtech.com/news/edmunds-govtech-client-advisory-board/"
+  },
+  {
    "date": "2026-10-22",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Edmunds GovTech Names John Kristel Chief Executive Officer as Bob Edmunds Sr. Transitions to Executive Chairman",
    "kind": "leadership",
@@ -55,8 +73,8 @@
    "url": "https://www.edmundsgovtech.com/news/egt-govtech-100-2026/"
   },
   {
-   "date": "2025-10-28",
-   "date_source": "index-text",
+   "date": "2025-10-09",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Edmunds GovTech to Host Onsite Career Fair on October 28th, 2025",
    "kind": "press",
@@ -89,15 +107,6 @@
    "kind": "funding",
    "kind_rule": "Acquires",
    "url": "https://www.edmundsgovtech.com/news/edmunds-govtech-inc-acquires-rostech-inc/"
-  },
-  {
-   "date": "2025-01-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Edmunds GovTech Recognized as a 2025 Top 100 GovTech Company",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.edmundsgovtech.com/news/egtgovtech2025/"
   }
  ],
  "profile": {

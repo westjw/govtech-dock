@@ -55,8 +55,8 @@
    "url": "https://exacom.com/articles/exacom-achieves-jitc-recertification-with-extended-approval-for-virtual-deployments-on-windows-server-2022/"
   },
   {
-   "date": "2025-06-12",
-   "date_source": "json-ld",
+   "date": "2025-08-15",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "HindSight Cloud Passes AWS FTR, Now on AWS Marketplace",
    "kind": "press",
@@ -64,8 +64,8 @@
    "url": "https://exacom.com/announcements/hindsight-cloud-native-recorder-receives-aws-ftr-validation-launches-on-aws-marketplace/"
   },
   {
-   "date": "2025-03-31",
-   "date_source": "json-ld",
+   "date": "2025-03-25",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Zetron and Exacom Expand Global Services Partnership Agreement",
    "kind": "press",

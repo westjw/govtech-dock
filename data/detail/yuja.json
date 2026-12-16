@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "og:published",
+   "first_seen": "2026-12-16",
+   "headline": "5 Effective Strategies to Prevent Academic Misconduct in Online Assessments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.yuja.com/blog/5-effective-strategies-to-prevent-academic-misconduct-in-online-assessments/"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "index-text",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.yuja.com/blog/news/northern-wyoming-community-college-district-yuja-panorama/"
-  },
-  {
-   "date": "2026-11-27",
-   "date_source": "index-text",
-   "first_seen": "2026-11-27",
-   "headline": "University of Southern Mississippi Adopts YuJa Panorama to Strengthen Accessibility Across Campuses and Online Programs November 27, 2026 | < 1 min read",
-   "kind": "contract",
-   "kind_rule": "Adopts",
-   "url": "https://www.yuja.com/blog/news/university-of-southern-mississippi-yuja-panorama/"
   }
  ],
  "profile": {

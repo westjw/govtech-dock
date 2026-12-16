@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-15",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "Why New Hire Paperwork Fails on a Phone and How to Fix Mobile Onboarding for Hourly Employees",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-15",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "Netchex vs. Compass Payroll Services: Which HR and Payroll Platform Is Right for Your Business in 2026?",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-15",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "5 Best Compass Payroll Services Alternatives for Northeast Ohio Small Businesses",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-14",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-14",
    "headline": "Multi-Entity Payroll: Paying Shared Employees Across Locations, Overtime and Journals",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-14",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-14",
    "headline": "Leaving a PEO: What You Need to Replace for Payroll, Benefits, 401(k) and HR Support",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-11",
    "headline": "5 Best B2E Solutions Alternatives for Wisconsin and Midwest Employers in 2026",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-11",
    "headline": "Netchex vs. B2E Solutions: Which HR and Payroll Platform Is Right for Your Business in 2026?",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-11",
    "headline": "5 Best Abacus Payroll Alternatives for South Jersey and Philadelphia-Area Businesses",
    "kind": "press",

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "What EHR Contracts Get Wrong \u2014 And How Juno Health Gets It Right",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.junohealth.com/blog/what-ehr-contracts-get-wrong"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-08-18",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Juno Health Earns Frost & Sullivan's 2026 North American Modular EHR Delivery Customer Value Leadership Recognition for Excellence in Cloud-Native EHR Innovation",
    "kind": "press",
@@ -37,8 +46,8 @@
    "url": "https://www.junohealth.com/blog/juno-health-earns-frost-sullivans-2026-north-american-modular-ehr-delivery-customer-value-leadership-recognition-for-excellence-in-cloud-native-ehr-innovation"
   },
   {
-   "date": "2026-08-18",
-   "date_source": "index-text",
+   "date": "2026-08-11",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Three With a SME: Unlocking the Revenue Cycle Potential of Your EHR with Carolina Salazar Torres, Applications Analyst at Juno Health",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.junohealth.com/blog/ehr-training-programs-that-work"
-  },
-  {
-   "date": "2025-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Winning Strategies for a Successful EHR Implementation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.junohealth.com/blog/winning-strategies-for-a-successful-ehr-implementation"
   }
  ],
  "profile": {

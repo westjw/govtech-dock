@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Best solar-powered air quality sensors for outdoor use",
    "kind": "press",

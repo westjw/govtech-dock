@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "og:published",
+   "first_seen": "2026-12-16",
+   "headline": "F9 Distribution and ConfidentialMind to Collaborate in the Distribution of Secure Artificial Intelligence Solutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://confidentialmind.com/blog/f9-distribution-confidentialmind-secure-ai"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "og:published",
    "first_seen": "2026-11-23",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://confidentialmind.com/blog/generative-ai-and-cloud-computing"
-  },
-  {
-   "date": "2024-12-10",
-   "date_source": "og:published",
-   "first_seen": "2026-10-21",
-   "headline": "Generative AI in Education & Research: Centria University of Applied Sciences",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://confidentialmind.com/blog/generative-ai-in-education-and-research"
   }
  ],
  "profile": {

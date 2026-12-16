@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Public Sector December 15, 2026 November Product Update Darshana Shetty December 15, 2026 Read more",
+   "kind": "product",
+   "kind_rule": "Update",
+   "url": "http://www.truv.com/blog/november-product-update"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "http://www.truv.com/blog/truv-dashboard-is-now-mobile"
-  },
-  {
-   "date": "2026-09-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Other September 11, 2026 Product Update: August 2026 Darshana Shetty September 11, 2026 Read more",
-   "kind": "product",
-   "kind_rule": "Update",
-   "url": "http://www.truv.com/blog/product-update-august-2026"
   }
  ]
 }

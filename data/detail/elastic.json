@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "Elastic Stack 9.5.8 released",
+   "kind": "product",
+   "kind_rule": "released",
+   "url": "https://www.elastic.co/blog/elastic-stack-9-5-8-released"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "released",
    "url": "https://www.elastic.co/blog/elastic-stack-8-19-26-released"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "index-text",
-   "first_seen": "2026-11-23",
-   "headline": "Elastic Stack 9.5.7 released",
-   "kind": "product",
-   "kind_rule": "released",
-   "url": "https://www.elastic.co/blog/elastic-stack-9-5-7-released"
   }
  ],
  "profile": {

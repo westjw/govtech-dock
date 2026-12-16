@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "GE Vernova doubles dividend and appoints CEO Scott Strazik chair of the board",
+   "kind": "leadership",
+   "kind_rule": "appoints",
+   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-doubles-dividend-appoints-ceo-scott-strazik-chair-board"
+  },
+  {
    "date": "2026-12-09",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "GE Vernova to modernize Shin Oita power station with advanced gas turbine technology in Japan",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "GE Vernova sets GUINNESS WORLD RECORDS\u2122 title for \u201cLongest Toy Circuit\u201d to Inspire the Next Generation of Innovators",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "GE Vernova secures contract to support reliable electricity supply for Newfoundland and Labrador",
    "kind": "contract",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gevernova.com/news/press-releases/ge-vernova-invest-345-million-shreveport-facility-expansion-meet-growing-grid"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "card-date",
-   "first_seen": "2026-11-10",
-   "headline": "GE Vernova Advances Hydrogen Capabilities for Aeroderivative Gas Turbines with New Milestones",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-advances-hydrogen-capabilities-aeroderivative-gas-turbines-new-milestones"
   }
  ]
 }

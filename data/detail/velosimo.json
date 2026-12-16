@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Hillsboro Speeds Up Document Signing with Velosimo Connect\u2122 Integration Between Docusign and Accela",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.velosimo.com/newsroom/hillsboro-speeds-up-document-signing-with-velosimo-connect-integration-between-docusign-and-accela"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.velosimo.com/newsroom/city-of-tampa-fl-brings-accela-and-cybersource-together-with-velosimo-connect"
-  },
-  {
-   "date": "2026-08-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Florida Governmental Utility Authority Selects Velosimo Connect\u2122 to Integrate Accela with Paymentus",
-   "kind": "contract",
-   "kind_rule": "Selects",
-   "url": "https://www.velosimo.com/newsroom/florida-governmental-utility-authority-selects-velosimo-connect-to-integrate-accela-with-paymentus"
   }
  ],
  "profile": {

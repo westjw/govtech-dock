@@ -10,6 +10,24 @@
    "url": "https://www.threatlocker.com/blog/2026-in-review-10-threats-that-shaped-the-cybersecurity-landscape"
   },
   {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "Cybersecurity news 2026 in review: 10 threats that shaped the cybersecurity landscape Dec 15, 2026 \u00b7 5 min read",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/blog/2026-in-review-10-threats-that-shaped-the-cybersecurity-landscape.html"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Cybersecurity news 2026 in review: 10 threats that shaped the cybersecurity landscape Dec 15, 2026 \u00b7 5 min read",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/resources/blog/2026-in-review-10-threats-that-shaped-the-cybersecurity-landscape.html"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "card-date",
    "first_seen": "2026-12-09",
@@ -37,76 +55,58 @@
    "url": "https://www.threatlocker.com/blog/application-security-and-ai-coding-agents-controlling-what-claude-code-codex-and-mcp-servers-can-run"
   },
   {
-   "date": "2026-12-09",
-   "date_source": "card-date",
-   "first_seen": "2026-12-09",
-   "headline": "ThreatLocker Threat Intelligence on NemesIIS zero-day: Proof of concept and how to protect yourself",
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-16",
+   "headline": "Cybersecurity news NemesIIS zero-day: Patch info and urgent security steps for unauthenticated RCE vulnerability on .NET Framework A zero-day in internet-facing IIS servers can give an attacker comple",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/threatlocker-threat-intelligence-on-nemesiis-zero-day-proof-of-concept-and-how-to-protect-yourself"
+   "url": "https://www.threatlocker.com/blog/nemesiis-zero-day-patch-info-and-urgent-security-steps-for-unauthenticated-rce-vulnerability-on-net-framework.html"
   },
   {
-   "date": "2026-12-09",
-   "date_source": "card-date",
-   "first_seen": "2026-12-09",
-   "headline": "How to securely deploy AI coding assistants",
+   "date": "2026-12-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "Cybersecurity news NemesIIS: When government websites go offline Dec 14, 2026 \u00b7 6 min read",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/how-to-securely-deploy-ai-coding-assistants"
+   "url": "https://www.threatlocker.com/blog/nemesiis-when-government-websites-go-offline.html"
   },
   {
-   "date": "2026-12-08",
-   "date_source": "card-date",
-   "first_seen": "2026-12-08",
-   "headline": "Open ports and opened files: How software vulnerabilities get exploited",
+   "date": "2026-12-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "AI Application security and AI coding agents: Controlling what Claude Code, Codex, and MCP servers can run Dec 14, 2026 \u00b7 6 min read",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/open-ports-and-opened-files-how-software-vulnerabilities-get-exploited"
+   "url": "https://www.threatlocker.com/blog/application-security-and-ai-coding-agents-controlling-what-claude-code-codex-and-mcp-servers-can-run.html"
   },
   {
-   "date": "2026-12-08",
-   "date_source": "card-date",
-   "first_seen": "2026-12-09",
-   "headline": "Patch Tuesday recap, December 8, 2026",
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-16",
+   "headline": "Research ThreatLocker Threat Intelligence on NemesIIS zero-day: Proof of concept and how to protect yourself ThreatLocker Threat Intelligence walks through a proof of concept for NemesIIS, the activit",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/patch-tuesday-recap-december-8-2026"
+   "url": "https://www.threatlocker.com/blog/threatlocker-threat-intelligence-on-nemesiis-zero-day-proof-of-concept-and-how-to-protect-yourself.html"
   },
   {
-   "date": "2026-12-07",
-   "date_source": "card-date",
-   "first_seen": "2026-12-07",
-   "headline": "4 steps to turn cybersecurity compliance requirements into enforceable controls",
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-16",
+   "headline": "from the front line of Zero Trust",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/4-steps-to-turn-cybersecurity-compliance-requirements-into-enforceable-controls"
+   "url": "https://www.threatlocker.com/resources/blogs"
   },
   {
-   "date": "2026-12-04",
-   "date_source": "card-date",
-   "first_seen": "2026-12-04",
-   "headline": "How to build a robust lights-out checklist",
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Cybersecurity news NemesIIS: When government websites go offline Dec 14, 2026 \u00b7 6 min read",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/how-to-build-a-robust-lights-out-checklist"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "card-date",
-   "first_seen": "2026-12-03",
-   "headline": "How to detect and stop a rogue AI agent",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/how-to-detect-and-stop-a-rogue-ai-agent"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "card-date",
-   "first_seen": "2026-12-02",
-   "headline": "ThreatLocker Threat Intelligence discovers unknown malware \"CookieMorpher\"",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/threatlocker-threat-intelligence-discovers-unknown-malware-cookiemorpher"
+   "url": "https://www.threatlocker.com/resources/blog/nemesiis-when-government-websites-go-offline.html"
   }
  ],
  "profile": {

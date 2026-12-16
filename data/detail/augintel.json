@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-16",
+   "headline": "How AI Helped Mass DCF Unlock 30 Million Child Welfare Case Records",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.augintel.us/blog/how-ai-helped-mass-dcf-unlock-30-million-child-welfare-case-records"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "near-h1",
    "first_seen": "2026-11-17",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.augintel.us/blog/flipping-the-script-on-ccwis-a-different-approach-to-ccwis-and-tech-modernization"
-  },
-  {
-   "date": "2024-08-30",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "Risk Stratification and Rate Negotiation Augmented by Clinical NLP by Dr. Kristine McCoy",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.augintel.us/posts/risk-stratification-and-rate-negotiation-augmented-by-clinical-nlp-by-dr-kristine-mccoy"
   }
  ],
  "profile": {

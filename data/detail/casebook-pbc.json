@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-11",
    "headline": "How to Solve Gaps in Service With Human Services Data",
    "kind": "press",

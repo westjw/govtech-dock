@@ -1,16 +1,7 @@
 {
  "news": [
   {
-   "date": "2026-11-25",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "Win or lose, Bloomington fills up on game day. AirDNA helps Visit Bloomington keep visitors coming the rest of the year",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.airdna.co/resources/case-study"
-  },
-  {
-   "date": "2026-11-10",
+   "date": "2026-12-11",
    "date_source": "near-h1",
    "first_seen": "2026-11-24",
    "headline": "US Monthly market review NEW",
@@ -19,13 +10,22 @@
    "url": "https://www.airdna.co/blog/us-short-term-rental-market-review"
   },
   {
-   "date": "2026-11-10",
+   "date": "2026-12-09",
    "date_source": "near-h1",
    "first_seen": "2026-11-24",
    "headline": "EU Monthly market review NEW",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airdna.co/blog/europe-short-term-rental-market-review"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "near-h1",
+   "first_seen": "2026-09-05",
+   "headline": "Win or lose, Bloomington fills up on game day. AirDNA helps Visit Bloomington keep visitors coming the rest of the year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.airdna.co/resources/case-study"
   },
   {
    "date": "2026-10-08",

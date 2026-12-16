@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-07",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "Operation Ghostbusters Is a Win. It Is Not the End of Ghost Students.",
    "kind": "press",
@@ -19,8 +19,35 @@
    "url": "https://amsa-highered.com/blog/the-hidden-cost-of-ghost-students-when-fraudulent-enrollment-takes-opportunities-away-from-real-students/"
   },
   {
+   "date": "2026-08-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Protecting Financial Aid: Using AI to Stop Synthetic Student Fraud at Scale",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amsa-highered.com/blog/protecting-financial-aid-using-ai-to-stop-synthetic-student-fraud-at-scale/"
+  },
+  {
+   "date": "2026-08-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "The Hidden Threat to Higher Ed: Understanding Ghost Students and Pell Runners",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amsa-highered.com/blog/the-hidden-threat-to-higher-ed-understanding-ghost-students-and-pell-runners/"
+  },
+  {
+   "date": "2026-08-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "5 Essential Steps to Automate Student Identity Verification in Enrollment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amsa-highered.com/blog/5-essential-steps-to-automate-student-identity-verification-in-enrollment/"
+  },
+  {
    "date": "2026-06-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How AI and Automation Are Powering College Application Fraud Detection",
    "kind": "press",
@@ -28,8 +55,26 @@
    "url": "https://amsa-highered.com/blog/how-ai-and-automation-are-powering-college-application-fraud-detection/"
   },
   {
-   "date": "2026-05-11",
-   "date_source": "index-text",
+   "date": "2026-06-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "The Rise of Ghost Students: Why Higher Education Needs Application Fraud Detection",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amsa-highered.com/blog/the-rise-of-ghost-students-why-higher-education-needs-application-fraud-detection/"
+  },
+  {
+   "date": "2026-06-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "5 Best Practices for Implementing College Application Fraud Detection",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amsa-highered.com/blog/5-best-practices-for-implementing-college-application-fraud-detection/"
+  },
+  {
+   "date": "2026-05-12",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Hidden Epidemic: How to Detect \u201cGhost Students\u201d Skewing Your Enrollment Data",
    "kind": "press",
@@ -37,8 +82,8 @@
    "url": "https://amsa-highered.com/blog/the-hidden-epidemic-how-to-detect-ghost-students-skewing-your-enrollment-data-3/"
   },
   {
-   "date": "2026-05-11",
-   "date_source": "index-text",
+   "date": "2026-05-12",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Breaking Down Data Silos: The ROI of Real-Time Integration for University Operations",
    "kind": "press",
@@ -46,8 +91,8 @@
    "url": "https://amsa-highered.com/blog/breaking-down-data-silos-the-roi-of-real-time-integration-for-university-operations-2/"
   },
   {
-   "date": "2026-05-11",
-   "date_source": "index-text",
+   "date": "2026-05-12",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The True Cost of Fraudulent Applications (Beyond Lost Tuition Revenue)",
    "kind": "press",

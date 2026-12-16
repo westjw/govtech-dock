@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "AI in public sector comms: your questions answered",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://orlo.tech/blog/ai-in-public-sector-comms-your-questions-answered/"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://orlo.tech/blog/media-monitoring-services-vs-software/"
-  },
-  {
-   "date": "2026-10-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-08",
-   "headline": "Best Media Monitoring Tools for Public Sector Organisations in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://orlo.tech/blog/best-media-monitoring-tools-for-public-sector-organisations/"
   }
  ],
  "profile": {

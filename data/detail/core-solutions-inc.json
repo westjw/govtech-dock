@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Inside Data Explorer: Ask Your Whole Organization a Question",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.coresolutionsinc.com/blog/inside-data-explorer-ask-your-whole-organization-a-question"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.coresolutionsinc.com/blog/how-to-improve-revenue-cycle-management-success-in-behavioral-health"
-  },
-  {
-   "date": "2026-09-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Native AI vs. Bolted-On AI in Behavioral Health EHR: What CFOs Need to Know",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.coresolutionsinc.com/blog/native-ai-vs-bolted-on-ai-in-behavioral-health-ehr-what-cfos-need-to-know"
   }
  ],
  "profile": {

@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Are your controls prepared to stop AI-assisted financial fraud?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sage.com/en-us/blog/ai-assisted-financial-fraud/"
+  },
+  {
    "date": "2026-12-11",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-12",
    "headline": "Comparing healthcare finance system quotes like for like",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "EHR to general ledger reconciliation for behavioral health",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sage.com/en-us/blog/choosing-financial-management-software-behavioral-health-evaluation-questions/"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "card-date",
-   "first_seen": "2026-11-23",
-   "headline": "2027 physician fee schedule: what changes in a primary care group\u2019s forecast",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sage.com/en-us/blog/2027-physician-fee-schedule-primary-care-revenue-forecast/"
   }
  ]
 }

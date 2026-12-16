@@ -1,265 +1,97 @@
 {
-  "date": "2026-12-15",
-  "previous": "2026-12-12",
+  "date": "2026-12-16",
+  "previous": "2026-12-15",
   "changes": [
     {
-      "company": "RedZone Robotics",
-      "id": "redzone-robotics",
+      "company": "Tyler Technologies",
+      "id": "tyler-technologies",
       "from": "Yes",
       "to": "Unknown",
-      "note": "page scan found no listings"
-    },
-    {
-      "company": "RecDesk",
-      "id": "recdesk",
-      "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Accounts Executive only"
-    },
-    {
-      "company": "Vermont Systems",
-      "id": "vermont-systems",
-      "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Accounts Executive only"
+      "note": "network error: HTTPSConnectionPool(host="
     },
     {
       "company": "Optibus",
       "id": "optibus",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "robots.txt on www.comeet.com answered HT"
-    },
-    {
-      "company": "Masabi",
-      "id": "masabi",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Zencity",
-      "id": "zencity",
       "from": "Unknown",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "Cellebrite",
-      "id": "cellebrite",
+      "company": "Cognyte",
+      "id": "cognyte",
       "from": "Unknown",
       "to": "Yes",
-      "note": "Account Executive, SLG (USA Remote)"
+      "note": "Account Manager (USA - Remote)"
     },
     {
-      "company": "Imagry",
-      "id": "imagry",
+      "company": "Penlink",
+      "id": "penlink",
       "from": "Unknown",
-      "to": "None found",
-      "note": ""
+      "to": "Sales (non-AE)",
+      "note": "Senior Salesforce Administrator only"
     },
     {
-      "company": "GovWorx",
-      "id": "govworx",
+      "company": "VirTra",
+      "id": "virtra",
       "from": "Unknown",
       "to": "Yes",
-      "note": "National Sales Director (Remote, Denver, CO)"
+      "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
-      "company": "Kodex",
-      "id": "kodex",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "The Mobility House",
-      "id": "the-mobility-house",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "page scan found no listings"
-    },
-    {
-      "company": "EarthDaily",
-      "id": "earthdaily",
-      "from": "Sales (non-AE)",
-      "to": "Yes",
-      "note": "Account Executive, MEA"
-    },
-    {
-      "company": "Integrated Biometrics",
-      "id": "integrated-biometrics",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Knightscope",
-      "id": "knightscope",
-      "from": "Unknown",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Edlio",
-      "id": "edlio",
-      "from": "Yes",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Bitfocus",
-      "id": "bitfocus",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "CaseWorthy",
-      "id": "caseworthy",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Qualifacts",
-      "id": "qualifacts",
-      "from": "Yes",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "IDEMIA",
-      "id": "idemia",
+      "company": "Bonterra",
+      "id": "bonterra",
       "from": "Yes",
       "to": "Sales (non-AE)",
-      "note": "Deal Desk Analyst I only"
+      "note": "Senior Enterprise Customer Success only"
     },
     {
-      "company": "UVeye",
-      "id": "uveye",
+      "company": "Bond Sports",
+      "id": "bond-sports",
       "from": "Unknown",
-      "to": "Yes",
-      "note": "Area Sales Manager (MN, ND, SD) (Minnesota, MN)"
+      "to": "Sales (non-AE)",
+      "note": "Sales Development Rep - Sports Tec only"
     },
     {
-      "company": "Overstory",
-      "id": "overstory",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Enterprise Account Executive, Cana (Canada)"
-    },
-    {
-      "company": "GL Solutions",
-      "id": "gl-solutions",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "page scan found no listings"
-    },
-    {
-      "company": "McNeilus",
-      "id": "mcneilus",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "page scan found no listings"
-    },
-    {
-      "company": "CyberNut",
-      "id": "cybernut",
+      "company": "Archistar",
+      "id": "archistar",
       "from": "Yes",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "Collabrios Health",
-      "id": "collabrios-health",
-      "from": "Yes",
+      "company": "SuperCom",
+      "id": "supercom",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "SysAid",
+      "id": "sysaid",
+      "from": "Unknown",
       "to": "Sales (non-AE)",
-      "note": "Client Success Manager only"
-    },
-    {
-      "company": "Modern Campus",
-      "id": "modern-campus",
-      "from": "None found",
-      "to": "Sales (non-AE)",
-      "note": "Director, Revenue Marketing only"
-    },
-    {
-      "company": "Argyle",
-      "id": "argyle",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Cloudflare",
-      "id": "cloudflare",
-      "from": "Unknown",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Cribl, Inc",
-      "id": "cribl-inc",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Regional Sales Manager, Ohio (Stra (US - Ohio)"
-    },
-    {
-      "company": "Zagaran Software",
-      "id": "zagaran-software",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "page scan found no listings"
-    },
-    {
-      "company": "Kaltura Inc",
-      "id": "kaltura-inc",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Account Executive, Media & Telco (Singapore)"
-    },
-    {
-      "company": "KEV Group",
-      "id": "kev-group",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Account Executive - Pacific Northw (Pacific Northwest)"
-    },
-    {
-      "company": "Playon",
-      "id": "playon",
-      "from": "None found",
-      "to": "Yes",
-      "note": "Strategic Account Manager (Alpharetta, GA)"
-    },
-    {
-      "company": "Claroty",
-      "id": "claroty",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Enterprise Account Executive, Cent (United States)"
-    },
-    {
-      "company": "4M Analytics",
-      "id": "4m-analytics",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
+      "note": "Business Development Representativ only"
     },
     {
       "company": "Nectir",
       "id": "nectir",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
+      "from": "None found",
+      "to": "Yes",
+      "note": "Account Executive (United States)"
     },
     {
-      "company": "Turnitin",
-      "id": "turnitin",
-      "from": "Sales (non-AE)",
+      "company": "Packback",
+      "id": "packback",
+      "from": "None found",
       "to": "Yes",
-      "note": "Account Manager - Bilingual - Engl (Dubai, Dubai)"
+      "note": "Account Executive"
+    },
+    {
+      "company": "Exodigo",
+      "id": "exodigo",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive (US)"
     }
   ]
 }

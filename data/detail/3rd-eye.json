@@ -1,10 +1,19 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Valley Vista Services adopts new approach to scale transactions and... View Article",
+   "kind": "contract",
+   "kind_rule": "adopts",
+   "url": "https://www.3rdeyecam.com/news/valley-vista-services-adopts-new-approach-to-scale-transactions-and-reporting/"
+  },
+  {
    "date": "2026-11-06",
    "date_source": "json-ld",
    "first_seen": "2026-11-07",
-   "headline": "Closing the Loop Between the Route and the Office View Article",
+   "headline": "Closing the Loop Between the Route and the Office",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.3rdeyecam.com/news/closing-the-loop-between-the-route-and-the-office/"
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.3rdeyecam.com/news/3rd-eye-fleet-technology-fdic-international/"
-  },
-  {
-   "date": "2026-04-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "3rd Eye Featured In Waste Advantage \u2013 AI In The Waste Industry",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.3rdeyecam.com/news/ai-in-the-waste-industry-waste-advantage/"
   }
  ],
  "profile": {

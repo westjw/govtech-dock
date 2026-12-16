@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "og:published",
+   "date_source": "card-date",
    "first_seen": "2026-11-25",
    "headline": "Tanium Converge 2026 Defined a New Era for IT and Security: Real-time Visibility. Agentic Defense.",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "og:published",
+   "date_source": "card-date",
    "first_seen": "2026-11-17",
    "headline": "Tanium Honors Top Global Partners for Growth and Innovation at Converge 2026",
    "kind": "press",

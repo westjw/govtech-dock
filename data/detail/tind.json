@@ -10,6 +10,15 @@
    "url": "https://blog.tind.io/press/utah-state-university-selects-tind-ir-and-tind-da"
   },
   {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "Utah State University selects TIND Institutional Repository and TIND Research Data Management",
+   "kind": "contract",
+   "kind_rule": "selects",
+   "url": "https://blog.tind.io/press/utah-state-university-selects-tind-ir-and-tind-rdm"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "index-text",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "selects",
    "url": "https://blog.tind.io/press/walla-walla-selects-tind-ir-and-da"
-  },
-  {
-   "date": "2026-05-22",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "University of Scranton selects TIND Digital Archive",
-   "kind": "contract",
-   "kind_rule": "selects",
-   "url": "https://blog.tind.io/press/scranton"
   }
  ],
  "profile": {

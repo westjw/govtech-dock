@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Ansible Network Automation for IPAM and DNS",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://efficientip.com/blog/ansible-network-automation-ipam-dns/"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://efficientip.com/blog/dns-ttl-strategy/"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "DNS for AI Governance : Your AI program Isn\u2019t Stuck on Technology",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://efficientip.com/blog/dns-for-ai-governance/"
   }
  ],
  "profile": {

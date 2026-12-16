@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Lesson 7: The Right Message for the Right Student",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.meadowfi.com/resources/lesson-7-the-right-message-for-the-right-student"
+  },
+  {
    "date": "2026-11-18",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Lesson 6: Trust, but Verify",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-18",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Net Price Calculator leads, now delivered straight to the CRM",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-03",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Lesson 5: You Don't Need the Perfect Prompt",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-09-22",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Getting Buy-In: How to Build the Case for AI in Your Office",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.meadowfi.com/resources/ai-for-data-analysis-in-student-accounts-where-to-start"
-  },
-  {
-   "date": "2026-05-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How to Talk to AI: A Prompting Guide for Student Accounts Professionals",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.meadowfi.com/resources/how-to-talk-to-ai-a-prompting-guide-for-student-accounts-professionals"
   }
  ],
  "profile": {

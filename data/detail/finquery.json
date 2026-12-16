@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "ASC 360-10: Accounting for Property, Plant, and Equipment, Impairments, and Disposals Explained",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://finquery.com/blog/asc-360-10-ppe-explained/"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://finquery.com/blog/debt-modification-vs-extinguishment-10-test-us-gaap/"
-  },
-  {
-   "date": "2026-07-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "FRS 102 Transition: VAT and Inflation Indices for Leases Explained",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://finquery.com/blog/frs-102-transition-vat-and-inflation-indices-for-leases-explained/"
   }
  ],
  "profile": {
