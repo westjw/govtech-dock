@@ -111392,14 +111392,17 @@ def check_page_reader_sees_a_board_a_script_loads() -> int:
                        f"until a visitor moves (data-rocket-src, data-lazy-src) or a frame given "
                        f"its address on a scroll (data-src) is where a board loads from")
     # page_reader.drawn_view and prepare keep them (http addresses only)
-    keep = render_fetch.fetch_page
+    # the browser is faked here, so this runs where playwright is not
+    # installed (the CI runner): can_draw is told yes, as the other checks do
+    keep = render_fetch.fetch_page, pr.can_draw
     try:
         render_fetch.fetch_page = lambda url, **kw: {
             "url": base, "text": "Careers", "links": [], "frames": [],
             "scripts": [newton, "javascript:void(0)"], "tags": ["job-listings"]}
+        pr.can_draw = lambda: True
         view = pr.drawn_view(base)
     finally:
-        render_fetch.fetch_page = keep
+        render_fetch.fetch_page, pr.can_draw = keep
     sent = pr.prepare(view)
     if sent.get("scripts") != [newton] or sent.get("tags") != ["job-listings"]:
         errors += fail(f"page_reader's drawn page holds scripts {sent.get('scripts')} and "
