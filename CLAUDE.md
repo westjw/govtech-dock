@@ -10100,6 +10100,49 @@ produced nothing", which the board counts as not read.
   `check_page_reader_a_link_to_the_page_itself_is_not_elsewhere`,
   `check_page_reader_passes_over_a_frame_that_cannot_be_a_board`,
   `check_page_reader_a_department_menu_is_not_a_title_line`.
+- **Grounding and drawing, the same diagnosis's second set (2026-12-16;
+  owner: "what do we do about the 105, how can I help?").** Six more, each in
+  the narrowed form the diagnosis's skeptics left: (C1a) a role's own "Read
+  More" / "Apply Now" / "DETAILS" link is its address when it is on a job
+  board's host (`refresh._ATS_HOSTS`) or its LAST path segment is the title's
+  words in a row with at most two other words (`_named_for`, `_SLUG_SPARE`; a
+  one-word title is the whole segment), never under /blog/ /news/ /stories/
+  /team/ /people/ /about/ /press/ /events/ /case-studies/ /customers/
+  /products/ /solutions/ (`_NOT_A_ROLES_PAGE`) - the "title anywhere in the
+  segment" rule took a blog post's and a staff profile's address; (C2) a unit
+  is also a piece with an arrow glyph off its ends (`_ARROWS`) and the rest of
+  a line after a hiring label ("the role", "position", "job title", "opening"
+  with a colon or dash; "hiring for", "now hiring", "we're hiring", "we are
+  hiring"; `_HIRING_LABEL`), never a bare "Role:" or "Title:" (a staff card's
+  label), and a "Location:" label's rest grounds a place only; (C3) in a DRAWN
+  view a table row's tabs become " | " (`_cells`), and judge() drops a title
+  shaped like a town and its state with no job word in it (`_PLACE_SHAPE`;
+  the job word is asked because 8 board titles have that shape and are
+  roles - the diagnosis's bare shape would drop them) or one that is another
+  kept row's place, not `_looks_like_location`; (C4) a title set over two
+  CONSECUTIVE lines of at most four words, neither ending in . ! ? :, is
+  grounded only when a link of the page is named for the join by the same
+  tight rule (`_split_title`); (S-none) "no jobs to show / to display /
+  found" says none, with those words right after the noun (`_SHOWN`), and a
+  `_SOME_OPEN` match in a clause starting when / whenever / once / if / as
+  soon as is about later (`_about_later`), every match asked; (U4) a drawn
+  page whose first read is under THIN or ends on a list heading
+  (`page_reader._unfinished`) is scrolled to the bottom in steps
+  (`render_fetch._SCROLL`) and read again - links, text, frames, script
+  addresses, menus out again, robots.txt and the caller's rule asked of where
+  it ended. On saved and fresh draws (no model), careful answers on eleven
+  careers pages that were refused now read as listed; the seventeen
+  invented-title probes stay refused except one a product page's own link
+  text already grounded before this change. Not built, the owner's to decide:
+  following one link to a board, a plain read first, a form button as a
+  role's link; `PAGE_READER_UNQUOTED` stays off. Six checks, each seen to fail
+  with its rule taken out:
+  `check_page_reader_takes_a_roles_own_link_named_after_it`,
+  `check_page_reader_grounds_a_title_behind_a_hiring_label_or_an_arrow`,
+  `check_page_reader_keeps_a_tables_cells_apart`,
+  `check_page_reader_joins_a_title_set_over_two_lines_only_when_its_link_names_it`,
+  `check_page_reader_hears_a_boards_empty_state_and_a_promise_about_later`,
+  `check_the_drawn_page_is_scrolled_when_its_list_may_not_be_drawn`.
 - **The page is untrusted data and stays out of the repository.** Its text
   goes in the user message only, inside a fence it cannot close; "ignore the
   above" on a page changes nothing because the checks do not read prompts.
