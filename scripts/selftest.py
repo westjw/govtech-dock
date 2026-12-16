@@ -113460,13 +113460,42 @@ def check_page_reader_holds_a_list_split_over_pages() -> int:
              "Open positions: 3\nField Technician\nRemote (U.S.)\nOpen positions: 1\n" + about, False),
             ("one card's 'Open positions: 3'", "Open positions\nGrants Analyst\nAustin, TX\n"
              "Open positions: 3\nField Technician\nRemote (U.S.)\n" + about, False),
-            ("one card's 'Total openings: 4'", "Open positions\nGrants Analyst\nAustin, TX\n"
-             "Field Technician\nRemote (U.S.)\nTotal openings: 4\n" + about, False),
+            # A CARD'S SEATS ARE THE CARD'S, ANY OTHER COUNT IS THE LIST'S (a
+            # seventh blind review, 2026-12-16): any count's kind under a role
+            # with another role after it, or on each card...
+            ("one card's '3 positions available'", "Open positions\nGrants Analyst\nAustin, TX\n"
+             "3 positions available\nField Technician\nRemote (U.S.)\n" + about, False),
+            ("one card's '3 openings'", "Open positions\nGrants Analyst\nAustin, TX\n3 openings\n"
+             "Field Technician\nRemote (U.S.)\n" + about, False),
+            ("one card's 'Open positions (3)'", "Open positions\nGrants Analyst\nAustin, TX\n"
+             "Open positions (3)\nField Technician\nRemote (U.S.)\n" + about, False),
+            ("each card's '3 openings'", "Open positions\nGrants Analyst\nAustin, TX\n3 openings\n"
+             "Field Technician\nRemote (U.S.)\n4 openings\n" + about, False),
+            ("one card's '3 openings', its title a table's cell",
+             "Open positions\nGrants Analyst | Austin, TX\n3 openings\n"
+             "Field Technician | Remote (U.S.)\n" + about, False),
+            # ...but a count alone below the last role reads as the list's total
+            # too ("Total jobs: 58"), and is held: the safe side
+            ("'Total openings: 4' below the last role", "Open positions\nGrants Analyst\nAustin, TX\n"
+             "Field Technician\nRemote (U.S.)\nTotal openings: 4\n" + about, True),
+            ("'Total jobs: 58' below the list", _PR_HOP_ROLES + "\nTotal jobs: 58", True),
+            ("'Search results: 58' below the list", _PR_HOP_ROLES + "\nSearch results: 58", True),
+            ("'58 open positions' below the list", _PR_HOP_ROLES + "\n58 open positions", True),
+            # ...and a role's title inside a hero's or a featured line is no
+            # role's line: the count under it heads the list
+            ("'Featured: Field Technician' over 'Open positions: 58'",
+             "Featured: Field Technician\nOpen positions: 58\n" + _PR_HOP_ROLES, True),
+            ("'Now hiring: Field Technician' over 'Open positions: 58'",
+             "Now hiring: Field Technician\nOpen positions: 58\n" + _PR_HOP_ROLES, True),
+            ("'Join our team as a Grants Analyst' over 'Open positions: 58'",
+             "Join our team as a Grants Analyst in Austin\nOpen positions: 58\n" + _PR_HOP_ROLES,
+             True),
             ("'Open Positions - 2026' above it", "Open Positions - 2026\n" + _PR_HOP_ROLES, False),
             ("'Current Openings \u2013 2026' above it", "Current Openings \u2013 2026\n" + _PR_HOP_ROLES,
              False),
             ("'Job openings: 2026' above it", "Job openings: 2026\n" + _PR_HOP_ROLES, False),
             ("'Open positions (2026)' above it", "Open positions (2026)\n" + _PR_HOP_ROLES, False),
+            ("'Open positions (1987)' above it", "Open positions (1987)\n" + _PR_HOP_ROLES, False),
             # ...and still held: a label's count above the first role
             ("'Open Positions: 12' above it", "Open Positions: 12\n" + _PR_HOP_ROLES, True),
             ("'Total openings: 4' above it", "Total openings: 4\n" + _PR_HOP_ROLES, True),
@@ -113512,6 +113541,49 @@ def check_page_reader_holds_a_list_split_over_pages() -> int:
         errors += fail(f"short_of_count over two cards each saying 'Open positions: N', titled "
                        f"'Crossing Guard' and 'Lifeguard', says {got!r}: a card's seats are no "
                        f"count of the list")
+    # A ROW THE ANSWER READ BUT SPELLED OTHERWISE WAS READ (a seventh blind
+    # review, 2026-12-16): under "Open Positions: 2", an answer that tidied one
+    # title ("Field Technician II") kept one role, and the list was held as
+    # split, the read on file replaced for a fortnight. A row judge() drops as
+    # not the page's spelling is counted as read; a row it drops as no role
+    # (a place's cell) is not, and the list stays held.
+    lst = _pr_view("Open Positions: 2\n" + _PR_HOP_ROLES, _PR_HOP_ROLE_LINKS, drawn=True, url=L)
+    page = pr.prepare(lst)
+    tidied = {"page_kind": "listings", "none_quote": "", "roles": [
+        _PR_HOP_ROLES_ANSWER["roles"][0], {"title": "Field Technician II", "location": "", "url": ""}]}
+    placed = {"page_kind": "listings", "none_quote": "", "roles": list(_PR_HOP_ROLES_ANSWER["roles"])
+              + [{"title": "Austin, TX", "location": "", "url": ""}]}
+    celled = {"page_kind": "listings", "none_quote": "", "roles": [
+        _PR_HOP_ROLES_ANSWER["roles"][0], {"title": "Field Technician", "location": "", "url": ""},
+        {"title": "Denver, CO", "location": "", "url": ""}]}
+    for label, answer, said, body, want in (
+            ("tidied one of two titles", tidied, "Open Positions: 2", _PR_HOP_ROLES, ""),
+            ("listed a place's line as a third role", placed, "Open Positions: 3", _PR_HOP_ROLES,
+             "held"),
+            ("listed a place's cell as a third role", celled, "Open Positions: 3",
+             "Grants Analyst\nAustin, TX\nField Technician | Denver, CO\n" + _PR_HOP_ABOUT, "held")):
+        pg = pr.prepare(_pr_view(said + "\n" + body, _PR_HOP_ROLE_LINKS, drawn=True, url=L))
+        res = pr.judge(answer, pg)
+        got = pr.short_of_count(pg, res)
+        if bool(got) != bool(want) or res.get("kind") != "listings":
+            errors += fail(f"a list under {said!r} whose answer {label}: judge kept "
+                           f"{len(res.get('roles') or [])} ({res.get('dropped')} dropped, "
+                           f"{res.get('unmatched')} not spelled as the page), short_of_count says "
+                           f"{got!r}; want {'held' if want else 'not held'}")
+    cache = {}
+    _pr_hop_night(_pr_hop_pages(hop=lst), answers, cache=cache, today="2026-12-16")
+    changed = _pr_view("Open Positions: 2\n" + _PR_HOP_ROLES + "\nUpdated this week.",
+                       _PR_HOP_ROLE_LINKS, drawn=True, url=L)
+    o, rd, asked, fetched = _pr_hop_night(_pr_hop_pages(hop=changed),
+                                          {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER, L: tidied},
+                                          cache=cache, today="2026-12-17")
+    e = cache.get(_PR_HOP_CO["id"]) or {}
+    if rd.held or (o.get("kind"), len(o.get("roles") or []), e.get("kind")) != ("listings", 1, "listings"):
+        errors += fail(f"a list of two under 'Open Positions: 2' on file, whose answer tonight "
+                       f"tidied one title: came out {o.get('kind')} with "
+                       f"{len(o.get('roles') or [])} role(s), on file {e.get('kind')}/"
+                       f"{e.get('why')!r}, held {sorted(rd.held)}. Want its one grounded role read, "
+                       f"not the list held as split")
     return errors
 
 
@@ -113944,6 +114016,21 @@ def check_page_reader_a_hop_on_file_ends_only_where_the_page_says_none_outright(
     time.", "Austin, TX: no open positions right now.", an "Internships"
     heading over "None at this time." - which says_none refuses: now it does
     not, and "None" counts only under a heading of the whole list.
+
+    A SEVENTH BLIND REVIEW (2026-12-16): a heading after a section label
+    ("Careers - Open Positions (0)", "Join Our Team — Job Openings (0)") and a
+    drawn table's row ("Current Openings | None", "All positions | Filled")
+    named no list, and a FIRST hop was taken off a page that says nothing is
+    open; the company's own name read as a department ("Job Openings at Euna
+    Solutions" over "None at this time.", "Careers at CobbleStone Software:
+    ...") and "None at this time." under "Opportunities" or "We're Hiring!"
+    was no longer heard. And the other way: a negator anywhere after a shut
+    status excused a line that says something IS open ("..., but we are
+    hiring drivers, no experience needed."), "except ..." after a sentence
+    says_none hears took nothing back, and a status said of one kind, season,
+    department, office or role ("All internship positions have been
+    filled.", "Our sales team is fully staffed.", "...for this position.",
+    "..., for engineering roles.") ended the hop.
     """
     import page_reader as pr
     errors = 0
@@ -113984,7 +114071,56 @@ def check_page_reader_a_hop_on_file_ends_only_where_the_page_says_none_outright(
               "Open positions\nNothing compares to our culture.",
               "We are not accepting applications via email.",
               "All positions have been filled, except the Field Technician role.",
-              "All positions have been filled but one.")
+              "All positions have been filled but one.",
+              # A SEVENTH BLIND REVIEW (2026-12-16). Something IS open after the
+              # status, a negator later in the sentence notwithstanding; a scope
+              # or a part in the first clause after its comma or dash
+              "All positions have been filled, but we are hiring Field Technicians - no degree "
+              "required.",
+              "We are fully staffed at the moment, but we are hiring bus drivers and no CDL is "
+              "needed.",
+              "All positions have been filled, but we're hiring drivers, no experience needed.",
+              "We are not accepting applications at this time, but apply now for driver roles if "
+              "you have no record.",
+              "We are not accepting applications at this time, for engineering roles.",
+              "We are not accepting applications at this time, for positions requiring a "
+              "security clearance.",
+              "We are not accepting applications for the summer positions.",
+              "Hiring is paused \u2014 internships only.",
+              # ...what says_none hears, taken back after it
+              "We are not currently hiring, except for seasonal positions.",
+              "We have no open positions at this time, except for our summer internships.",
+              "There are no open positions at this time other than the Field Technician role.",
+              "We are not hiring right now, but one role remains open: Field Technician.",
+              "We are not accepting applications at this time, unless you are a licensed "
+              "electrician.",
+              "We are not accepting applications at this time unless you are a licensed electrician.",
+              "All positions have been filled, other than our summer internships.",
+              "All positions have been filled other than our summer internships.",
+              "All positions have been filled but not our internships.",
+              "Internships (0)\nWe have no open positions at this time.",
+              "Paid Summer Internships for College Students (0)\nWe have no open positions at this "
+              "time.",
+              # ...a status said of one kind, season, department, office or role
+              "All internship positions have been filled.",
+              "Our internship positions have been filled for this year.",
+              "All engineering positions have been filled.", "Engineering roles have been filled.",
+              "Student positions have been filled.", "Volunteer roles have been filled for this year.",
+              "Seasonal recruiting is closed for the season.", "Summer internship hiring is paused.",
+              "Intern hiring is paused for now.", "Summer hiring is paused for now.",
+              "Holiday positions have been filled.", "Our sales team is fully staffed at this time.",
+              "The Engineering team is complete for now.",
+              "Our summer internship program is fully staffed for the season.",
+              "Our Austin office is not hiring right now.",
+              "We are not accepting applications for this position.",
+              "We are not accepting applications for summer at this time.",
+              "Field Technician (Seasonal)\nThis position has been filled.",
+              "This position has been filled.", "Grants Analyst\nThis role has been filled.",
+              # ...and a role card's own line, on each card: "Position filled",
+              # "No of openings : 1" (number of openings)
+              "Grants Analyst\nPosition filled\nPermit Clerk\nPosition filled",
+              "Grants Analyst\nLocation : Austin, TX. No of openings : 1\nPermit Clerk\n"
+              "Location : Denver, CO. No of openings : 1")
     outright = ("We have no open positions at this time.", "All positions have been filled.",
                 "Hiring is paused for now.", "We are not accepting applications at this time.",
                 "There are no current openings. See what roles we usually hire for below.",
@@ -114012,7 +114148,47 @@ def check_page_reader_a_hop_on_file_ends_only_where_the_page_says_none_outright(
                 # (a menu's last item right above it is no department's heading:
                 # one saved careers page says this under its menu's "Contact Us")
                 "Contact Us\nNo open job listings right now, check back later!",
-                "Products\nWe are not hiring right now.")
+                "Products\nWe are not hiring right now.",
+                # A SEVENTH BLIND REVIEW (2026-12-16): a list's heading after a
+                # section label, and a drawn table's row ("|", as _cells writes a
+                # tab), each named no list, so not even a FIRST hop was refused
+                "Careers - Open Positions (0)", "Careers \u2013 Current Openings\nNone",
+                "Careers - Open Positions\n0", "Join Our Team \u2014 Job Openings (0)",
+                "Careers \u2013 Open Positions: None", "Current Openings\u2014None",
+                "Come grow your career with us here \u2013 Current Openings: None",
+                "Come grow your career with us here \u2013 Current Openings (0)",
+                "Current Openings | None", "Position | Status\nAll positions | Filled",
+                "Open positions | 0", "Job Openings | None at this time",
+                # ...the company's own name is no department or kind of job
+                "Job Openings at Euna Solutions\nNone at this time.",
+                "Open Positions at Acme Data (0)", "Open Positions at Acme Partners: None",
+                "Careers at CobbleStone Software: there are no open positions at this time.",
+                "Careers at First Student\nWe are not accepting applications at this time.",
+                "Careers at Smith & Co\nWe are not accepting applications at this time.",
+                "Open Positions at Public Surplus (The Public Group)\nNone at this time.",
+                # ...and "None" said of now under a careers page's own heading
+                "Opportunities\nNone at this time.", "We're Hiring!\nNone at this time.",
+                "Join our team\nNone at this time.",
+                "Careers at CobbleStone Software: we have no vacancies at this time.",
+                "Careers at First Student: we do not have any openings at this time.",
+                # ...a cause after the status, a promise about later, a negator
+                # that governs the "open" in its own clause, a label too long to
+                # be one, a heading or a line above that is no part's
+                "Hiring is paused because of the merger.", "Hiring is paused pending the merger.",
+                "All positions have been filled, and when new positions are available we will "
+                "post them.",
+                "We are not accepting applications at this time, as no positions are available.",
+                "While we don't have any job openings available at the moment, we'd love to hear "
+                "from you.",
+                "We don't have any job openings available right now.",
+                "Thank you for your interest in our engineering and design teams - we are not "
+                "accepting applications at this time.",
+                "We hire full-time, part-time and seasonal staff across the state\nWe are not "
+                "accepting applications at this time.",
+                "Our internships are paid.\nWe are not hiring right now.",
+                "People: we are not accepting applications at this time.",
+                "All positions have been filled for the summer.",
+                "Field Technician\nPosition filled")
     for said in boiler:
         v = _pr_hop_careers(text=said)
         if not pr.says_nothing_open(pr.prepare(v)) or pick(v):
@@ -114032,6 +114208,67 @@ def check_page_reader_a_hop_on_file_ends_only_where_the_page_says_none_outright(
             errors += fail(f"a careers page that says {said!r} gives {pick(v, _PR_HOP_LIST)!r} to "
                            f"follow with its hop on file: a page that says outright that nothing "
                            f"is open is never hopped from")
+        if pick(v):
+            errors += fail(f"a careers page that says {said!r} gives {pick(v)!r} to follow with no "
+                           f"hop on file: the wide test refuses a FIRST hop off it")
+    # THE RECORD'S OWN NAME (a seventh blind review): "Springbrook Software:"
+    # before a status is the company's, not a department's - by the name on
+    # file (the follow_link `company`'s, Reader.names), and only by it
+    for said, co_name, unnamed in (
+            ("Springbrook Software: we are currently not accepting applications.",
+             "Springbrook Software, Inc.", _PR_HOP_LIST),
+            ("Springbrook Software - we have no open positions at this time.",
+             "Springbrook Software, Inc.", _PR_HOP_LIST),
+            ("Springbrook Software is not hiring right now.", "Springbrook Software, Inc.", ""),
+            ("First Student is not hiring right now.", "First Student", _PR_HOP_LIST),
+            ("First Student: we are not accepting applications at this time.", "First Student",
+             _PR_HOP_LIST)):
+        v = _pr_hop_careers(text=said)
+        named = pr.follow_link(pr.prepare(v), _PR_HOP_SITE, asked=_PR_HOP_CAREERS,
+                               company=dict(_PR_HOP_CO, name=co_name),
+                               index=index, on_file=_PR_HOP_LIST)
+        if named or pick(v, _PR_HOP_LIST) != unnamed:
+            errors += fail(f"a careers page of {co_name} that says {said!r}: with its name on file "
+                           f"follow_link gives {named!r} (want ''), without it "
+                           f"{pick(v, _PR_HOP_LIST)!r} (want {unnamed!r}). The company's own name "
+                           f"is no department")
+    answers = {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER, _PR_HOP_LIST: _PR_HOP_ROLES_ANSWER}
+    cache = {}
+    _pr_hop_night(_pr_hop_pages(), answers, cache=cache, today="2026-12-16")
+    o, rd, asked, fetched = _pr_hop_night(
+        _pr_hop_pages(careers=_pr_hop_careers(
+            text="Springbrook Software: we are currently not accepting applications.")),
+        answers, cache=cache, today="2026-12-17",
+        during=lambda rd, w: rd.names.update({cid: "Springbrook Software"}))
+    if o.get("roles") or (cache.get(cid) or {}).get("hop"):
+        errors += fail(f"a careers page whose roles were read one link away now says "
+                       f"'Springbrook Software: we are currently not accepting applications.', "
+                       f"the Reader knowing the company's name: came out {o}. Want its roles gone")
+    # ...and the nightly hands the Reader each company's name (read_boards)
+    cache = {}
+    _pr_hop_night(_pr_hop_pages(), answers, cache=cache, today="2026-12-16")
+    with _pr_world(_pr_hop_pages(careers=_pr_hop_careers(
+            text="Springbrook Software: we are currently not accepting applications.")),
+            lambda user: answers.get(_pr_address(user))) as w:
+        pr.save_cache(cache)
+        out = pr.read_boards([dict(_PR_HOP_CO, name="Springbrook Software")], today="2026-12-17",
+                             budget=pr.Budget(), workers=1, on_file=[_PR_HOP_CO, _PR_HOP_SUB])
+        e = json.loads((w.tmp / "page_reads.json").read_text()).get(cid) or {}
+    if (out.get(cid) or {}).get("roles") or e.get("roles") or e.get("hop"):
+        errors += fail(f"the nightly, over a careers page of Springbrook Software whose roles were "
+                       f"read one link away and which now says 'Springbrook Software: we are "
+                       f"currently not accepting applications.': came out {out.get(cid)}, on file "
+                       f"{e}. read_boards gives the Reader each company's name")
+    # ...and a FIRST hop, the Reader's own night: no list drawn off a careers
+    # page whose heading's count of none follows a section label, or whose
+    # table says so
+    for said in ("Careers - Open Positions (0)", "Current Openings | None"):
+        cache = {}
+        o, rd, asked, fetched = _pr_hop_night(_pr_hop_pages(careers=_pr_hop_careers(text=said)),
+                                              answers, cache=cache, today="2026-12-16")
+        if o.get("roles") or ("drawn", _PR_HOP_LIST) in fetched or (cache.get(cid) or {}).get("hop"):
+            errors += fail(f"a careers page that says {said!r} on its first night: came out {o}, "
+                           f"drew {fetched}. Want no hop taken and no roles")
     # ---- the Reader, over nights ----------------------------------------------
     answers = {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER, _PR_HOP_LIST: _PR_HOP_ROLES_ANSWER}
     first: dict = {}
@@ -114190,6 +114427,41 @@ def check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_r
              {_PR_HOME: {"plain": _pr_view(_PR_LISTING + "\nDon't see a role that fits? Send us a "
                                            "note.", _PR_LISTING_LINKS), "drawn": drawn}},
              [_PR_LISTING_ANSWER, unclear], entry(), ("listings", "plain", 1, ["plain"])),
+            # THE "NONE" A PERSON DOES NOT SEE (a seventh blind review,
+            # 2026-12-16): an empty board's message kept in the markup beside
+            # the real roles. The drawn page shows the roles and not it: the
+            # plain list stands, with no call for the drawn page...
+            ("its plain page lists roles beside a 'none' its drawn page does not show",
+             {_PR_HOME: {"plain": _pr_view(_PR_LISTING + "\nNo current job openings.",
+                                           _PR_LISTING_LINKS), "drawn": drawn}},
+             [_PR_LISTING_ANSWER, unclear], entry(), ("listings", "plain", 1, ["plain", "drawn"])),
+            # ...but not when the drawn page shows the "none" (the rows are what
+            # is hidden), or does not show the roles
+            ("its plain page lists roles beside a 'none' its drawn page shows",
+             {_PR_HOME: {"plain": _pr_view(_PR_LISTING + "\nNo current job openings.",
+                                           _PR_LISTING_LINKS),
+                         "drawn": _pr_view("Careers at Acme Gov\nNo current job openings.\n"
+                                           + _PR_LISTING.split("\n", 1)[1], drawn=True)}},
+             [_PR_LISTING_ANSWER, unclear], entry(), ("unclear", "drawn", 2, ["plain", "drawn"])),
+            ("its plain page lists roles beside a 'none', its drawn page shows them and its own "
+             "'All positions have been filled.'",
+             {_PR_HOME: {"plain": _pr_view(_PR_LISTING + "\nNo current job openings.",
+                                           _PR_LISTING_LINKS),
+                         "drawn": _pr_view(_PR_LISTING + "\nAll positions have been filled.",
+                                           drawn=True)}},
+             [_PR_LISTING_ANSWER, unclear], entry(), ("unclear", "drawn", 2, ["plain", "drawn"])),
+            ("its plain page lists roles beside a 'none' under 'We're Hiring!', its drawn page "
+             "shows that 'none' under 'Internships'",
+             {_PR_HOME: {"plain": _pr_view(_PR_LISTING + "\nWe're Hiring!\nNone at this time.",
+                                           _PR_LISTING_LINKS),
+                         "drawn": _pr_view(_PR_LISTING + "\nInternships\nNone at this time.",
+                                           drawn=True)}},
+             [_PR_LISTING_ANSWER, unclear], entry(), ("unclear", "drawn", 2, ["plain", "drawn"])),
+            ("its plain page lists roles beside a 'none', its drawn page shows neither",
+             {_PR_HOME: {"plain": _pr_view(_PR_LISTING + "\nNo current job openings.",
+                                           _PR_LISTING_LINKS),
+                         "drawn": _pr_view(_PR_MARKETING, drawn=True)}},
+             [_PR_LISTING_ANSWER, unclear], entry(), ("unclear", "drawn", 2, ["plain", "drawn"])),
             ("asked inside the fortnight", {_PR_HOME: {"plain": plain, "drawn": drawn}},
              [_PR_LISTING_ANSWER], entry(asked="2026-12-10"), ("rejected", "drawn", 0, [])),
             ("it listed roles, drawn", {_PR_HOME: {"plain": plain, "drawn": drawn}},
@@ -114203,9 +114475,57 @@ def check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_r
         if label.endswith("says nothing is open") and pr.PLAIN_SAYS_NONE not in rd.stats:
             errors += fail(f"a plain list beside words that say nothing is open ({label}) was "
                            f"not counted as sent to be drawn: {rd.stats}")
+        if ("does not show" in label) != (pr.PLAIN_NONE_HIDDEN in rd.stats):
+            errors += fail(f"a plain list beside a 'none' ({label}): counted {rd.stats}; a plain "
+                           f"list stands only over a 'none' the drawn page does not show")
         if "a job ad's" in label and pr.PLAIN_SAYS_NONE in rd.stats:
             errors += fail(f"a plain list beside a job ad's boilerplate ({label}) was counted as "
                            f"one beside words that say nothing is open: {rd.stats}")
+    # A LINE ABOUT ONE PART, ONE ROLE OR A ROLE CARD, OR ONE THAT SAYS SOMETHING
+    # IS OPEN, IS NO "NONE" BESIDE A PLAIN LIST (a seventh blind review,
+    # 2026-12-16): each threw away the plain list the owner's "Yes" paid for
+    for line in ("All positions have been filled, but we are hiring Field Technicians - no degree "
+                 "required.",
+                 "We are not accepting applications at this time, for engineering roles.",
+                 "Our 2026 summer internship positions have been filled for this year.",
+                 "Internship hiring is paused.", "Seasonal recruiting is closed for the season.",
+                 "We are not accepting applications for this position.",
+                 "Engineering roles have been filled.",
+                 "We are not currently hiring, except for seasonal positions.",
+                 "Location : Austin, TX. No of openings : 1\nLocation : Remote. No of openings : 2",
+                 "Permit Clerk\nPosition filled\nGIS Analyst\nPosition filled",
+                 # a bare "None" under a careers page's heading, which the wide
+                 # test does not hear either
+                 "Join our team\nNone"):
+        pages = {_PR_HOME: {"plain": _pr_view(_PR_LISTING + "\n" + line, _PR_LISTING_LINKS),
+                            "drawn": drawn}}
+        o, e_, asks, fetched, rd = night(pages, [_PR_LISTING_ANSWER, unclear], entry())
+        got = (o.get("kind"), e_.get("via"), asks, [h for h, _ in fetched])
+        if got != ("listings", "plain", 1, ["plain"]) or pr.PLAIN_SAYS_NONE in rd.stats:
+            errors += fail(f"a careers page on file off a drawn page, its plain page listing roles "
+                           f"beside {line!r}: came out {got}, counted {rd.stats}; want the plain "
+                           f"list kept with one call")
+    # ...and the company's own name is no department here either (Reader.names):
+    # its "Springbrook Software: we are currently not accepting applications."
+    # beside a plain list is a "none", drawn - and stands over the plain list
+    # only while the drawn page shows it
+    said = "Springbrook Software: we are currently not accepting applications."
+    for label, drawn_page, answers, want, hidden in (
+            ("its drawn page says so too", _pr_view(_PR_NONE, drawn=True),
+             [_PR_LISTING_ANSWER, _PR_NONE_ANSWER], ("none_posted", "drawn", 2, ["plain", "drawn"]),
+             False),
+            ("its drawn page shows the roles and not that", drawn, [_PR_LISTING_ANSWER, unclear],
+             ("listings", "plain", 1, ["plain", "drawn"]), True)):
+        pages = {_PR_HOME: {"plain": _pr_view(_PR_LISTING + "\n" + said, _PR_LISTING_LINKS),
+                            "drawn": drawn_page}}
+        o, e_, asks, fetched, rd = night(pages, answers, entry(),
+                                         names={co["id"]: "Springbrook Software, Inc."})
+        got = (o.get("kind"), e_.get("via"), asks, [h for h, _ in fetched])
+        if got != want or (pr.PLAIN_NONE_HIDDEN in rd.stats) != hidden \
+                or pr.PLAIN_SAYS_NONE not in rd.stats:
+            errors += fail(f"Springbrook Software's careers page off a drawn page, its plain page "
+                           f"listing roles beside {said!r}, {label}: came out {got}, counted "
+                           f"{rd.stats}; want {want}. The company's own name is no department")
     # A PLAIN ANSWER THAT DID NOT READ THE PAGE CHANGES NOTHING ON FILE, AND THE
     # PLAIN PAGE IS TAKEN ONCE A FORTNIGHT (a blind review, 2026-12-16). With no
     # browser turn left, it replaced the drawn verdict, and a plain page with

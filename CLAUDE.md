@@ -10324,7 +10324,10 @@ produced nothing", which the board counts as not read.
   also says outright that nothing is open (the narrow test since a sixth
   blind review: below) is not kept
   (`PLAIN_SAYS_NONE`: one careers page's markup carries two rows a stylesheet
-  hides under its visible "There are no open positions available."). A plain
+  hides under its visible "There are no open positions available.") - unless
+  the drawn page then shows every role it listed and none of the words heard
+  (`PLAIN_NONE_HIDDEN`, a seventh blind review: below), when it stands with no
+  call. A plain
   answer that did not read the page CHANGES NOTHING ON FILE (the drawn
   verdict stands, even with no draw tonight), and the plain page is taken
   ONCE A FORTNIGHT (`plain_first`: not again while its last turn, `tried`, is
@@ -10537,6 +10540,85 @@ produced nothing", which the board counts as not read.
   still reads as a department there, as before. Three checks extended, each
   failing on the reader before this round, and each new rule seen to fail a
   check with it taken out (35 mutations, all caught):
+  `check_page_reader_a_hop_on_file_ends_only_where_the_page_says_none_outright`,
+  `check_page_reader_holds_a_list_split_over_pages`,
+  `check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_read`.
+- **One link further and the plain page first, after a seventh blind review
+  (2026-12-16; thirteen findings, each reproduced on the code and narrowed;
+  where two asked opposite things the owner's conditions and the refusing
+  side won).** (1) A FIRST HOP OFF A PAGE THAT SAYS NOTHING IS OPEN: the wide
+  test parted a list's heading at its FIRST colon or dash only, so "Careers -
+  Open Positions (0)", "Join Our Team — Job Openings (0)", "Careers –
+  Current Openings" over "None" named no list, and a drawn table's row
+  ("Current Openings | None", "All positions | Filled", "Open positions | 0")
+  was heard by neither test - and the list one link away was published. Now
+  every colon, dash and cell is tried, the shortest heading from the line's
+  start and then after each leading label (`_a_list_heading`, `_HEAD_SEP`
+  with "|"), and a row is read with its pipes dropped (`_filled`). (2) THE
+  COMPANY'S OWN NAME IS NO DEPARTMENT: "Job Openings at Euna Solutions" over
+  "None at this time.", "Careers at CobbleStone Software: there are no open
+  positions...", "Careers at First Student" read as one department or kind
+  of job and kept the roles on file. The record's name (`Reader.names`, set
+  by `read_boards`; follow_link's `company["name"]`, legal ending aside) and
+  a proper name after "Careers at" (`_less_the_name`) are
+  taken out before a line is asked whether it names a part; with no name on
+  file "Springbrook Software: we are not accepting applications." still keeps
+  them (as before). "None at this time." right under a careers page's own
+  heading ("Opportunities", "We're Hiring!", "Join our team") is heard again
+  (`_careers_heading`; a bare "None" there is not, as the wide test does not
+  hear it). (3) A NEGATOR COUNTS ONLY IN ITS OWN CLAUSE: one
+  anywhere after the status excused a clause that says something IS open
+  ("All positions have been filled, but we're hiring drivers, no experience
+  needed."); now only a negator before the "open" in that clause does
+  (`_takes_back`; the status's own clause counts for the first, so "We don't
+  have any job openings available at the moment" stays a none), and what
+  says_none hears is asked what follows it too ("We are not currently
+  hiring, except for seasonal positions."). (4) A STATUS OF ONE PART: one
+  whose subject is a kind or season of job, a department's unit, a town's
+  office or one role ("All internship positions have been filled.", "Our
+  sales team is fully staffed.", "Our Austin office is not hiring.", "This
+  position has been filled.": `_subject_a_part`), whose clause is "for this
+  position" or "for summer" (`_ONE_ROLE`, `_SEASON_ROLES`, `_SEASON_WORD`;
+  "for the summer" is a time), or whose first clause after its comma or
+  dash names a scope or a part ("..., for engineering roles.", "—
+  internships only.": `_part_after`) ends no hop. (5) A CARD'S SEATS ARE THE
+  CARD'S, ANY OTHER COUNT THE LIST'S (`said_count`, `_title_rows`,
+  `_a_cards_count`; `_first_role_line` is gone): a title inside a hero's
+  line ("Featured: Field Technician") counted as the list's first row, so
+  "Open positions: 58" under it and "Total jobs: 58" below the list
+  published 2 of 58 rows; and a card's "3 openings" (`_ROW_COUNT`,
+  `_HEAD_COUNT`) held a whole list. Now a role's line is one of the answer's
+  titles whole or as a cell, and a count of any kind is a card's only between
+  two such lines or below the last when every card carries one; a lone
+  count below the last role is the list's total too, and held (the safe
+  side; the check's old "one card's 'Total openings: 4'" case is now held).
+  A row judge() dropped as not spelled as the page (a tidied title, an
+  address the page does not hold) is counted as read (`unmatched`), so
+  "Open Positions: 2" over an answer that tidied one title is not held as
+  split; a place's cell dropped is not. (6) THE PLAIN PAGE'S "NONE" MAY BE
+  WHAT IS HIDDEN: three saved careers pages keep an empty board's message in
+  their markup beside the real roles; the plain list now stands, with no
+  call, when the drawn page shows every role it listed and none of the
+  words heard and says no none of its own (`none_hidden`,
+  `PLAIN_NONE_HIDDEN`); "Position filled" said on more than one line is each
+  card's (`_filled`), and "No of openings : 1" is a number, not a negator
+  (`_NONE_STRICT`). Replayed with no model: 0 of 192 and 0 of 152 judged
+  answers moved; the 163 READ entries on file come out the same; on all 269
+  saved views `paged`, `said_count` and the wide test decide as before and
+  the narrow test hears 3 fewer (cardinality-ai's "No of openings : 1",
+  kynd's drawn and plain "POSITION FILLED" cards beside its one open role);
+  over the 28,552 saved lines and line pairs the wide test is unchanged and
+  the narrow moves only on cardinality-ai's cards; of 83 saved plain views
+  whose answer lists roles the narrow test hears 3 (was 5), and of those
+  collective-data and eta keep their plain lists by `none_hidden`, while
+  correctek-inc (its drawn page says the none and shows no role) is drawn as
+  before. Not built: a company name before a status with no "at" and no
+  record name ("Springbrook Software - we have no open positions") still
+  reads as a part; a town's line above a status ("Austin, TX" over "We are
+  not accepting applications at this time.") still does, by the sixth
+  review's rule; the trial (`--trial`) still keeps any plain list that READ.
+  Three checks extended, each failing on the reader before this round, and
+  each new rule seen to fail a check with it taken out (65 mutations, all caught):
   `check_page_reader_a_hop_on_file_ends_only_where_the_page_says_none_outright`,
   `check_page_reader_holds_a_list_split_over_pages`,
   `check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_read`.

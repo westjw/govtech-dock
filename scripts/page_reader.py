@@ -87,15 +87,19 @@ page leads there and that page may be read and is the company's (a third blind
 review: _hop, _led_elsewhere, _carry); when it leads to another page now, that
 page is followed the same night as a first hop (a fifth blind review), and an
 unchanged careers page is not asked again inside the fortnight. A list that
-states more rows than its answer read is held as split (short_of_count; a
-label's count only above the first role, never a year: a sixth blind review),
-the hold replacing any read on file so the list is not asked again nightly. A
+states more rows than its answer read is held as split (short_of_count; never
+a year: a sixth blind review; a role card's own seats only between two of
+the answer's titles or on each card, any other count the list's, and a row
+the answer read but spelled otherwise counted as read: a seventh), the hold
+replacing any read on file so the list is not asked again nightly. A
 careers page on
 file off a drawn page whose answer did not read it is taken plain first when
 its fortnight is out - "Yes", at one more request and up to one more call per
 page every two weeks, the request stamped whatever comes of it - its answer
 kept when it READ (unless the page says outright that nothing is open, by
-the narrow test: PLAIN_SAYS_NONE), and drawn as before otherwise, a plain
+the narrow test: PLAIN_SAYS_NONE - and then the plain read still stands,
+with no call, when the drawn page shows its roles and not that "none":
+PLAIN_NONE_HIDDEN, a seventh blind review), and drawn as before otherwise, a plain
 answer that did not read it changing nothing on file (Reader.read,
 plain_first). The trial reads
 each page the same way.
@@ -1277,12 +1281,14 @@ NONE_SHAPE = re.compile(
 #     with a word of availability in the sentence (open, available, currently,
 #     at this time, posted, hiring ...): "no role is too small" has none;
 #   - and no OTHER sentence of the quote may say that something IS open.
+# ("No of openings : 1" on each of a list's cards is "number of openings", and
+# no negator: a seventh blind review found it read as the page's none.)
 _NONE_GAP = (r"(?:\W+(?:open|current|currently|available|active|new|job|jobs|career|"
              r"employment|vacant|any|have|has|having|are|is|there|we|posted|listed|"
              r"listing|offering|advertising|immediate|at|this|the|time|moment|right|"
              r"now|presently|of|our)){0,6}?")
 _NONE_STRICT = re.compile(
-    r"\b(?:no|not|none|aren'?t|isn'?t|don'?t|doesn'?t|do not|does not|are not|is not|"
+    r"\b(?:no(?!\s+of\b)|not|none|aren'?t|isn'?t|don'?t|doesn'?t|do not|does not|are not|is not|"
     r"without|zero|0)\b" + _NONE_GAP +
     r"\W+(?P<noun>openings?|vacanc(?:y|ies)|positions?|jobs?|roles?|"
     r"opportunit(?:y|ies)|listings?|postings?)\b"
@@ -2370,7 +2376,9 @@ def judge(answer, page: dict) -> dict:
     for t, u in page["links"]:
         by_key.setdefault(_url_key(u), (u, []))[1].append(_norm(t))
     here = _url_key(page["url"])
-    kept, seen, dropped = [], set(), 0
+    # rows dropped as not spelled as the page spells them (a title, an
+    # address): rows the answer READ, which short_of_count counts as read
+    kept, seen, dropped, unmatched = [], set(), 0, 0
     for r in rows:
         if not isinstance(r, dict) or not isinstance(r.get("title"), str):
             dropped += 1
@@ -2387,6 +2395,9 @@ def judge(answer, page: dict) -> dict:
         if not (3 <= len(title) <= 120) or not re.search(r"[^\W\d_]", title) \
                 or len(title.split()) > 14 or not spelled or len(spelled) > 120:
             dropped += 1                          # not a line of the page
+            if not spelled and 3 <= len(title) <= 120 and len(title.split()) <= 14 \
+                    and re.search(r"[^\W\d_]", title):
+                unmatched += 1                    # a row read, spelled otherwise
             continue
         if contact_line(spelled):
             continue                              # the page's mailbox or telephone (CONTACT)
@@ -2404,6 +2415,7 @@ def judge(answer, page: dict) -> dict:
                 url = by_key[key][0]              # the page's own spelling
             else:
                 dropped += 1                      # an address the page does not hold
+                unmatched += 1
                 continue                          # for a job: any other link on it
         else:
             url = page["url"]                     # listed on the page itself
@@ -2449,7 +2461,10 @@ def judge(answer, page: dict) -> dict:
         return rejected("more than half the roles are not on the page", dropped)
     if not kept:
         return rejected("listings with no role that is on the page", dropped)
-    return {"kind": "listings", "roles": kept, "dropped": dropped, "why": ""}
+    out = {"kind": "listings", "roles": kept, "dropped": dropped, "why": ""}
+    if unmatched:
+        out["unmatched"] = unmatched
+    return out
 
 
 def own_place(title: str, place: str, page: dict, titles=()) -> bool:
@@ -2776,6 +2791,32 @@ _HEADING_ZERO = re.compile(r"^(?P<head>.+?)\s*\(\s*0\s*\)$")
 # now"), is no outright none; and "None" and its like count only under a
 # heading of the WHOLE list ("Current Openings", "Open positions:"; not
 # "Internship openings", "Engineering positions"), never on a line alone.
+#
+# BOTH WAYS AGAIN (a seventh blind review, 2026-12-16). The wide test missed
+# a list's heading after a section label ("Careers - Open Positions (0)",
+# "Join Our Team — Job Openings (0)") and a drawn table's row ("Current
+# Openings | None", "All positions | Filled"), so a FIRST hop was taken off
+# a page that says nothing is open: now every colon, dash and cell is tried
+# (_a_list_heading, _HEAD_SEP), and a row is read with its pipes dropped. The
+# company's own name read as a department ("Job Openings at Euna Solutions",
+# "Careers at CobbleStone Software:", "Careers at First Student"): it is
+# taken out first (_less_the_name - the record's name, and a proper name
+# after "Careers at"). And "None at this time." right under a careers page's
+# own heading ("Opportunities", "We're Hiring!", "Join our team") is heard
+# again (_careers_heading). The other way: a negator anywhere after the
+# status excused a clause that says something IS open ("..., but we're hiring
+# drivers, no experience needed."), so a negator counts only before the
+# "open" in its own clause (_takes_back); what says_none hears is asked what
+# follows it too ("..., except for seasonal positions."); a scope or a part
+# in the first clause after the comma or dash narrows it ("..., for
+# engineering roles.", "— internships only.": _part_after); and a status
+# said of one part - its subject a kind or season of job, a department's
+# unit, a town's office, one role ("All internship positions have been
+# filled.", "Our sales team is fully staffed.", "This position has been
+# filled.": _subject_a_part), or its clause "for this position" or "for
+# summer" (_ONE_ROLE, _SEASON_ROLES, _SEASON_WORD) - is none of the page's.
+# A "Position filled" said on more than one line is each card's (_filled),
+# and "No of openings : 1" is a number (_NONE_STRICT).
 _CLEARLY = re.compile(
     r"\b(?:(?:positions?|roles?|jobs?|openings?|vacanc(?:y|ies))\s+(?:have\s+(?:all\s+)?been\s+"
     r"|has\s+been\s+|are\s+(?:all\s+)?|is\s+)(?:currently\s+|now\s+)?filled"
@@ -2811,96 +2852,307 @@ _TAKES_BACK = re.compile(r"\b(?:except|excepting|excluding|other\s+than|apart\s+
                          r"|\bbut\s+(?:not|one|two|three|four|five|a\s+few|some)\b", re.I)
 _NONE_AFTER_HEADING = re.compile(r"^(?:(?:currently|presently)\s+)?(?:none|n/?a|tbd|tba|nothing|"
                                  r"coming\s+soon)\b(?!\s+of\b)", re.I)
-# what parts a list's heading from what follows it on its line
-_HEAD_SEP = re.compile(r"\s*(?::|\s[-\u2013\u2014]\s|[\u2013\u2014])\s*")
+# what parts a list's heading from what follows it on its line: a colon, a
+# dash, or a drawn table's cell (_cells writes " | "; a seventh blind review)
+_HEAD_SEP = re.compile(r"\s*(?::|\s[-\u2013\u2014|]\s|[\u2013\u2014])\s*")
 # a word that names one department (HEADING_WORDS less a careers page's own
 # words and the generic "it", "people", "talent", "department")
 _PART_WORDS = (HEADING_WORDS - _LABEL_WORDS) - frozenset(
     "it people talent department departments".split())
+# A STATUS SAID OF ONE PART, ONE SEASON OR ONE ROLE (a seventh blind review,
+# 2026-12-16): its subject - "All internship positions have been filled.",
+# "Our sales team is fully staffed.", "Intern hiring is paused.", "Our Austin
+# office is not hiring right now.", "This position has been filled." - or
+# its clause - "...for this position.", "...for summer positions." - or the
+# first clause after its comma or dash - "..., for engineering roles.",
+# "... - internships only." - says nothing of the rest.
+_SEASON_WORDS = frozenset("summer winter spring fall autumn holiday holidays season seasonal".split())
+_UNIT_NOUNS = frozenset("""
+    position positions role roles job jobs opening openings vacancy vacancies opportunity
+    opportunities hiring recruiting recruitment team teams department departments office offices
+    location locations branch branches division divisions program programs programme staff site
+    sites campus store stores plant facility region""".split())
+_PLACE_NOUNS = frozenset("office offices location locations branch branches campus site sites "
+                         "store stores plant facility region".split())
+_ONE_ROLE_NOUNS = frozenset("position role job opening vacancy opportunity posting requisition".split())
+_ONE_ROLE = re.compile(r"\b(?:this|that|the|each|one)\s+(?:[\w-]+\s+)?(?:position|role|job|opening|"
+                       r"vacancy|opportunity|posting|requisition)\b", re.I)
+_SEASON_ROLES = re.compile(r"\b(?:summer|winter|spring|fall|autumn|holiday|holidays|season|seasonal)\s+"
+                           r"(?:[\w-]+\s+)?(?:positions?|roles?|jobs?|openings?|hires?|staff|work|"
+                           r"employment|opportunit(?:y|ies)|vacanc(?:y|ies)|internships?|interns?)\b",
+                           re.I)
+# a season's word in a status's own clause is its time only after "the",
+# "this", "next" and the like ("for the summer", "for this season"); bare, it
+# names a season's jobs ("for summer at this time")
+_SEASON_WORD = re.compile(r"\b(?P<before>[^\W\d_]+\s+)?(?:summer|winter|spring|fall|autumn|holidays?|"
+                          r"season)\b", re.I)
+_SEASON_TIME = frozenset("the this that next our these coming".split())
+_COMMA_OR_DASH = re.compile(r"[,\u2013\u2014]|\s-\s")
+# THE COMPANY'S OWN NAME IS NO DEPARTMENT (a seventh blind review,
+# 2026-12-16): "Job Openings at Euna Solutions" over "None at this time.",
+# "Careers at CobbleStone Software: there are no open positions at this
+# time.", "Open Positions at Acme Data (0)", "Careers at First Student" over
+# "We are not accepting applications at this time." each read as a line
+# about one department or kind of job ("Solutions", "Software", "Data",
+# "Student"), and kept the roles read one link away. So the record's own
+# name (`name`), and a proper name after a careers word and "at" or "with",
+# are taken out of a heading or a label before it is asked whether it names
+# a part (a town there was never one: _PLACE_SHAPE asks a line's start).
+_AT_NAME = re.compile(r"(?P<keep>\b(?:careers?|jobs?|openings?|positions?|roles?|vacanc(?:y|ies)|"
+                      r"opportunit(?:y|ies)|employment|work(?:ing)?|hiring|us|team))\s+(?:at|with)\s+"
+                      r"(?P<name>\S.*?)\s*$", re.I)
+_LEGAL = re.compile(r"[\s,]+(?:inc|llc|l\.l\.c|corp|corporation|co|company|ltd|limited|plc|lp|llp)\.?$",
+                    re.I)
+_NAME_LINKS = frozenset("of the and for de la du del & at".split())
 
 
-def _names_a_part(text: str) -> bool:
-    """`text` names one department, one kind of job or one place
-    ("Engineering", "Internships", "Austin, TX")."""
+def _proper_name(s: str) -> bool:
+    """A company's name as a page writes it: each word capitalized, but for
+    "of", "the", "and" and the like ("Public Surplus (The Public Group)",
+    "Smith & Co")."""
+    s = (s or "").strip()
+    words = re.findall(r"[^\W\d_][\w'\u2019.-]*", s)
+    return bool(words) and all(
+        w[:1].isupper() or w.casefold() in _NAME_LINKS for w in words)
+
+
+def _less_the_name(text: str, name: str = "") -> str:
+    """`text` with the company's own name taken out: the record's `name` (its
+    legal ending aside), and a proper name after a careers word and "at" or
+    "with" ("Careers at First Student" -> "Careers")."""
     t = (text or "").strip()
+    key = (name or "").strip()
+    while _LEGAL.search(key):
+        key = _LEGAL.sub("", key).strip()
+    if len(key) >= 3:
+        t = re.sub(r"(?<!\w)" + re.escape(key) + r"(?:'s|\u2019s)?(?:[\s,]+(?:inc|llc|corp|corporation|"
+                   r"co|company|ltd|limited)\b\.?)?(?!\w)", " ", t, flags=re.I)
+        t = re.sub(r"\s{2,}", " ", t).strip()
+    m = _AT_NAME.search(t)
+    if m and _proper_name(m.group("name")):
+        t = (t[:m.start()] + m.group("keep")).strip()
+    return t
+
+
+def _names_a_part(text: str, name: str = "") -> bool:
+    """`text` names one department, one kind of job or one place
+    ("Engineering", "Internships", "Austin, TX") - the company's own name
+    aside (_less_the_name)."""
+    t = _less_the_name(text, name)
     words = set(re.findall(r"[^\W\d_]+", t.casefold()))
     return bool(words & _PART_WORDS or words & _KIND_WORDS or _PLACE_SHAPE.match(t))
 
 
-def _a_part_heading(ln: str) -> bool:
+def _a_part_heading(ln: str, name: str = "") -> bool:
     """A short line, no sentence, that names one kind of job or one town
-    ("Internships", "Internships (0)", "Austin, TX"). Not a department's word
+    ("Internships", "Internships (0)", "Austin, TX"), the company's own name
+    aside ("Careers at First Student" is none). Not a department's word
     alone: those are a site's menu too, and one saved careers page says "No
     open job listings right now, check back later!" under its menu's
     "Contact Us"."""
     t = re.sub(r"\s*[(\[]\s*\d{1,5}\s*[)\]]$", "", (ln or "").strip().rstrip(":").strip())
-    words = set(re.findall(r"[^\W\d_]+", t.casefold()))
+    words = set(re.findall(r"[^\W\d_]+", _less_the_name(t, name).casefold()))
     return 0 < len(t.split()) <= LIST_LABEL_WORDS and not re.search(r"[.!?]$", t) \
         and bool(words & _KIND_WORDS or _PLACE_SHAPE.match(t))
 
 
-def _about_a_part(ln: str, above: str) -> bool:
-    """The line opens with a short label naming a part before a colon or a
-    dash ("Internships: ...", "Engineering - ...", "Austin, TX: ..."), or sits
-    right under a heading of one kind of job or one town (_a_part_heading)."""
+def _about_a_part(ln: str, above: str, name: str = "") -> bool:
+    """The line opens with a short label naming a part before a colon, a
+    dash or a table's cell ("Internships: ...", "Engineering - ...",
+    "Austin, TX: ..."), or sits right under a heading of one kind of job or
+    one town (_a_part_heading)."""
     parts = _HEAD_SEP.split(ln or "", 1)
     if len(parts) > 1 and 0 < len(parts[0].split()) <= LIST_LABEL_WORDS \
-            and _names_a_part(parts[0]):
+            and _names_a_part(parts[0], name):
         return True
-    return _a_part_heading(above)
+    return _a_part_heading(above, name)
 
 
-def _clear_from(s: str, at: int) -> bool:
+def _subject_a_part(s: str, at: int, name: str = "") -> bool:
+    """The status at `at` of the sentence `s` is said of one part: the words
+    of its own clause before it (its subject), with the status's first word,
+    name a kind of job or a season's ("internship", "seasonal", "summer"), a
+    department's unit ("our sales team", "all engineering positions"), an
+    office of a town ("our Austin office"), or one role ("This position has
+    been filled") - the company's own name aside."""
+    head = s[:at]
+    cuts = list(_CLAUSE_END.finditer(head))
+    subject = _less_the_name(head[cuts[-1].end():] if cuts else head, name)
+    first = re.match(r"\s*([^\W\d_]+)", s[at:])
+    toks = re.findall(r"[^\W\d_]+", subject) + ([first.group(1)] if first else [])
+    low = [t.casefold() for t in toks]
+    for i, w in enumerate(low):
+        if w in _KIND_WORDS or w in _SEASON_WORDS:
+            return True
+        if w in _PART_WORDS and any(x in _UNIT_NOUNS for x in low[i + 1:i + 3]):
+            return True                 # "our sales team", "all engineering positions"
+        if w in _PLACE_NOUNS and i and toks[i - 1][:1].isupper() \
+                and low[i - 1] not in ("our", "the", "we", "this", "that", "all"):
+            return True                 # "our Austin office"
+    return bool(first) and first.group(1).casefold() in _ONE_ROLE_NOUNS
+
+
+def _part_after(text: str, name: str = "") -> bool:
+    """The first clause of `text` (what follows a status's comma or dash)
+    narrows it to a part: a scope whose words are not all of time or of the
+    whole company ("for engineering roles"), or three words at most that
+    name a part ("internships only")."""
+    cut = _CLAUSE_END.search(text)
+    clause = (text[:cut.start()] if cut else text).strip()
+    words = re.findall(r"[^\W\d_]+", clause.casefold())
+    if not words:
+        return False
+    scope = _SCOPE.match(clause)
+    if scope and any(w not in _CLEAR_TAIL for w in re.findall(r"[^\W\d_]+",
+                                                              scope.group("obj").casefold())):
+        return True
+    return len(words) <= 3 and _names_a_part(clause, name)
+
+
+def _takes_back(after: str, lead: str = "") -> bool:
+    """What follows a status takes part of it back ("except ...", "but one":
+    _TAKES_BACK), or says in a clause of its own that something IS open
+    (_SOME_OPEN, not about later) with no negator before it in that clause:
+    "..., but we are hiring drivers, no experience needed." is open, "...,
+    as no positions are available." is not (a seventh blind review: a
+    negator ANYWHERE after the status excused it). `lead` is the status's own
+    clause up to where `after` starts, so the first clause's negator counts
+    ("We don't have any job| openings available at the moment.")."""
+    if _TAKES_BACK.search(after or ""):
+        return True
+    for i, clause in enumerate(_CLAUSE_END.split(after or "")):
+        clause = (lead if i == 0 else "") + clause
+        for o in _SOME_OPEN.finditer(clause):
+            if not _NEGATED.search(clause[:o.start()]) and not _about_later(clause, o.start()):
+                return True
+    return False
+
+
+def _clear_from(s: str, at: int, name: str = "", own: bool = True) -> bool:
     """What follows a shut status ending at `at` of the sentence `s` leaves it
     whole: the rest of its own clause is words of time or of the whole company
-    (_CLEAR_TAIL), and after that clause nothing takes part of it back
-    (_TAKES_BACK) or says that something is open (as says_none asks it)."""
+    (_CLEAR_TAIL; not one role's, "for this position", nor a season's jobs,
+    "for summer positions", "for summer") - not asked when `own` is False (says_none asked
+    it) - the first clause after its comma or dash names no part
+    (_part_after), and nothing after it takes part of it back or says that
+    something is open (_takes_back)."""
     rest = s[at:]
     cut = _SHUT_CLAUSE_END.search(rest)
-    clause, after = (rest[:cut.start()], rest[cut.start():]) if cut else (rest, "")
-    if any(w not in _CLEAR_TAIL for w in re.findall(r"[^\W\d_]+", clause.casefold())):
+    clause = rest[:cut.start()] if cut else rest
+    if own and (any(w not in _CLEAR_TAIL for w in re.findall(r"[^\W\d_]+", clause.casefold()))
+                or _ONE_ROLE.search(clause) or _SEASON_ROLES.search(clause)
+                or any((m.group("before") or "").strip().casefold() not in _SEASON_TIME
+                       for m in _SEASON_WORD.finditer(clause))):
         return False
-    if _TAKES_BACK.search(after):
+    if cut and _COMMA_OR_DASH.match(cut.group(0)) and _part_after(rest[cut.end():], name):
         return False
-    return bool(_NEGATED.search(after)) or not any(not _about_later(after, o.start())
-                                                   for o in _SOME_OPEN.finditer(after))
+    starts = [m.end() for m in _CLAUSE_END.finditer(s[:at])]
+    return not _takes_back(rest, s[(starts[-1] if starts else 0):at])
 
 
-def _says_clearly(line: str) -> bool:
+def _clearly_in(s: str, name: str = "") -> bool:
+    """One sentence says nothing is open in so many words (see _says_clearly)."""
+    if says_none(s):
+        m = _NONE_STRICT.search(s)
+        if m and not _subject_a_part(s, m.start(), name) and _clear_from(s, m.end(), name, own=False):
+            return True
+    for m in _CLEARLY.finditer(s):
+        head = s[:m.start()]
+        if ":" in head and _names_a_part(head.rsplit(":", 1)[0], name):
+            continue                    # "Internships: no open positions at this time"
+        if not _subject_a_part(s, m.start(), name) and _clear_from(s, m.end(), name):
+            return True
+    return False
+
+
+def _says_clearly(line: str, name: str = "") -> bool:
     """A sentence of this line says nothing is open in so many words (see
     _CLEARLY): says_none hears it, or it has a shut status whose own clause
     says no more than when (_clear_from), with no label of one part before it
-    (as _only_part reads one). A question never does ("Don't see a role that
-    fits?")."""
+    (as _only_part reads one) and no subject of one part (_subject_a_part);
+    after a short label of the page's own ("Careers at CobbleStone Software:
+    we are not hiring right now.", the name aside) it is read as said. A
+    question never does ("Don't see a role that fits?")."""
     for s in re.split(r"(?<=[.!?;])\s+", line or ""):
         s = s.strip()
         if not s or s.endswith("?"):
             continue
         s = s.rstrip(".!;")
-        if says_none(s):
+        label, colon, said = s.partition(":")
+        forms = [s]
+        if colon and 0 < len(label.split()) <= LIST_LABEL_WORDS:
+            if _names_a_part(label, name):
+                continue                # "Engineering: we are not hiring right now"
+            forms.append(said.strip())
+        if any(_clearly_in(f, name) for f in forms):
             return True
-        for m in _CLEARLY.finditer(s):
-            head = s[:m.start()]
-            if ":" in head and _names_a_part(head.rsplit(":", 1)[0]):
-                continue                # "Internships: no open positions at this time"
-            if _clear_from(s, m.end()):
-                return True
     return False
 
 
-def _a_list_heading(ln: str) -> str:
-    """The part of a line that is a list's heading ("Current Openings",
-    "Open positions:", "Current openings - "), and what follows it on the
-    line (after a colon or a dash, _HEAD_SEP), or ("", "")."""
-    parts = _HEAD_SEP.split(ln, 1)
-    head, rest = parts[0].strip(), (parts[1] if len(parts) > 1 else "")
-    if head and (_a_list_label(head) or (len(head.split()) <= LIST_LABEL_WORDS
-                                         and LISTISH.search(head))):
-        return head, rest.strip()
+def _list_heading_words(head: str, name: str = "") -> bool:
+    """`head` is a list's heading: its name (_a_list_label) or a short line
+    that names a list (LISTISH), with the company's own name aside ("Open
+    Positions at Public Surplus (The Public Group)")."""
+    for h in {head, _less_the_name(head, name)}:
+        if h and (_a_list_label(h) or (len(h.split()) <= LIST_LABEL_WORDS and LISTISH.search(h))):
+            return True
+    return False
+
+
+def _a_list_heading(ln: str, name: str = "") -> str:
+    """The part of a line that is a list's heading, with any section label
+    before it ("Current Openings", "Open positions:", "Careers - Open
+    Positions", "Current openings | "), and what follows it on the line (after
+    a colon, a dash or a table's cell, _HEAD_SEP), or ("", ""). Every such
+    mark is tried (a seventh blind review: only the first was, so "Careers -
+    Open Positions (0)" named no list): the shortest heading from the line's
+    start, then from after each leading label."""
+    seps = list(_HEAD_SEP.finditer(ln))
+    ends = [(m.start(), m.end()) for m in seps] + [(len(ln), len(ln))]
+    for start in [0] + [m.end() for m in seps]:
+        for stop, after in ends:
+            if stop > start and _list_heading_words(ln[start:stop].strip(), name):
+                return ln[:stop].strip(), ln[after:].strip()
     return "", ""
 
 
-def says_nothing_open(page: dict, *, narrow: bool = False) -> bool:
+# a line of "None" said of now ("None at this time.", "none right now"), and
+# a careers page's own heading over it that is no list's
+_NONE_NOW = re.compile(r"^(?:(?:currently|presently)\s+)?none\b(?!\s+of\b)", re.I)
+# ...said of now, as the wide test hears it (_NOTHING_OPEN): a bare "None" is
+# no line of its own (a sixth blind review), and a hop's narrow test only
+# ever acts on what the wide one hears
+_NOW_WORDS = re.compile(r"\b(?:time|moment|now|currently|presently|present|yet|today)\b", re.I)
+
+
+def _careers_heading(ln: str, name: str = "") -> bool:
+    """A short line, no sentence, that names the careers page or its list
+    ("Opportunities", "We're Hiring!", "Join our team", "Open Positions at
+    Public Surplus (The Public Group)") and no part of it."""
+    t = (ln or "").strip().rstrip(":!").strip()
+    less = _less_the_name(t, name)
+    return 0 < len(less.split()) <= LIST_LABEL_WORDS and not re.search(r"[.?]$", t) \
+        and bool(LISTISH.search(less) or CAREERS_SHAPE.search(less) or _a_list_label(less)) \
+        and not _names_a_part(t, name)
+
+
+def _filled(ln: str, lines: list, narrow: bool) -> bool:
+    """A bare status line ("Positions filled", "All roles filled.", a table's
+    "All positions | Filled"). For the narrow test a SINGULAR one ("Position
+    filled") said on more than one line is each role card's own, not the
+    page's (a seventh blind review: three cards say it beside an open
+    role's)."""
+    for x in {ln, ln.replace(" | ", " ")}:
+        if _FILLED_LINE.match(x):
+            if narrow and re.match(r"(?i)(?:position|role|job|opening|vacancy)\b", x):
+                key = _squash(x).casefold().rstrip(".! ")
+                if sum(1 for y in lines if _squash(y).casefold().rstrip(".! ") == key) > 1:
+                    continue
+            return True
+    return False
+
+
+def says_nothing_open(page: dict, *, narrow: bool = False, name: str = "") -> bool:
     """A line of the page's WHOLE text (not only the part sent) says, in any
     words this net takes, that nothing is open: NONE_SHAPE, _NOTHING_OPEN, a
     bare "Positions filled" (_FILLED_LINE), or a list's heading with "None",
@@ -2908,42 +3160,96 @@ def says_nothing_open(page: dict, *, narrow: bool = False) -> bool:
     its line or on either of the next two lines (_LABEL_NO_ROLE) - or with a
     count of none: "Open Positions (0)", "Open positions: 0", or a line that
     is only "0" under it (a careers widget's count; a third blind review,
-    2026-12-16).
+    2026-12-16). A drawn table's row is read by its cells and with its pipes
+    dropped ("Current Openings | None", "All positions | Filled").
 
     `narrow` (what ends a hop ON FILE, a fifth blind review): only a line
     that says so in so many words (_says_clearly), a bare "Positions
     filled", and a heading of the whole list with a count of none or with
     "None", "N/A", "TBD" or "Coming soon" right after it (_NONE_AFTER_HEADING,
-    with no more than when after that), on its line or the next - and never
-    a line about one department, kind of job or place (a sixth blind review:
-    _about_a_part, _names_a_part)."""
+    with no more than when after that), on its line or the next, or "None at
+    this time" right under a careers page's own heading (_careers_heading) -
+    and never a line about one department, kind of job or place (a sixth
+    blind review: _about_a_part, _names_a_part). `name`: the company's own
+    name, which names no part of it (a seventh blind review)."""
+    return next(_nothing_open_lines(page, narrow, name), None) is not None
+
+
+def _nothing_open_lines(page: dict, narrow: bool, name: str = ""):
+    """says_nothing_open's test, line by line: for each line of the page's
+    whole text that it takes, the line that says so (the heading's own line,
+    or the "None" or "0" under it)."""
     lines = [ln.strip() for ln in (page.get("all_text") or page.get("text") or "").splitlines()]
     lines = [ln for ln in lines if ln]
     for i, ln in enumerate(lines):
+        above, below = (lines[i - 1] if i else ""), (lines[i + 1] if i + 1 < len(lines) else "")
         if narrow:
-            if _about_a_part(ln, lines[i - 1] if i else ""):
+            if _about_a_part(ln, above, name):
                 continue                # "Internships: ...", or under "Internships"
-            if _FILLED_LINE.match(ln) or _says_clearly(ln):
-                return True
-        elif _FILLED_LINE.match(ln) or NONE_SHAPE.search(ln) or _NOTHING_OPEN.search(ln):
-            return True
+            if _filled(ln, lines, True) or _says_clearly(ln, name):
+                yield ln
+                continue
+            n = _NONE_NOW.match(ln)
+            if n and _NOW_WORDS.search(ln) and _careers_heading(above, name) \
+                    and _clear_from(ln, n.end(), name):
+                yield ln                # "Opportunities" over "None at this time."
+                continue
+        elif _filled(ln, lines, False) or NONE_SHAPE.search(ln) or _NOTHING_OPEN.search(ln):
+            yield ln
+            continue
         m = _HEADING_ZERO.match(ln)
-        if m and _a_list_heading(m.group("head"))[0] \
-                and not (narrow and _names_a_part(m.group("head"))):
-            return True
-        head, rest = _a_list_heading(ln)
+        if m and _a_list_heading(m.group("head"), name)[0] \
+                and not (narrow and _names_a_part(m.group("head"), name)):
+            yield ln
+            continue
+        head, rest = _a_list_heading(ln, name)
         if head and narrow:
-            if _names_a_part(head):
+            if _names_a_part(head, name):
                 continue                # "Open positions in Engineering"
-            after = rest or (lines[i + 1] if i + 1 < len(lines) else "")
-            n = _NONE_AFTER_HEADING.match(after)
-            if n and _clear_from(after, n.end()):
-                return True
-        elif head and any(_LABEL_NO_ROLE.search(x) for x in [rest] + lines[i + 1:i + 3] if x):
-            return True
-        if head and (_ZERO.match(rest) if rest else i + 1 < len(lines) and _ZERO.match(lines[i + 1])):
-            return True
-    return False
+            n = _NONE_AFTER_HEADING.match(rest or below)
+            if n and _clear_from(rest or below, n.end(), name):
+                yield ln if rest else below
+                continue
+        elif head:
+            said = [x for x in [rest] + lines[i + 1:i + 3] if x and _LABEL_NO_ROLE.search(x)]
+            if said:
+                yield ln if rest and said[0] == rest else said[0]
+                continue
+        if head and (_ZERO.match(rest) if rest else _ZERO.match(below)):
+            yield ln if rest else below
+
+
+# THE "NONE" A PERSON DOES NOT SEE (a seventh blind review, 2026-12-16).
+# PLAIN_SAYS_NONE threw away a plain list beside words the narrow test hears,
+# as the markup can carry rows a stylesheet hides under a visible "none".
+# But on three saved careers pages it is the "none" that is hidden - an empty
+# board's message kept in the markup beside the real roles ("No current job
+# openings.", "No Openings Found") - and the plain read the owner's "Yes" paid
+# for was thrown away and the page drawn and asked again, every fortnight.
+# So when the page is then drawn, before it is asked: if no line the narrow
+# test heard on the plain page is on the drawn page (as a person sees it),
+# the drawn page says nothing is open in no words of its own, and every role
+# the plain read listed is on it, the plain read stands, with no call.
+PLAIN_NONE_HIDDEN = "a plain list whose 'none' the drawn page does not show, kept"
+
+
+def _seen_key(s: str) -> str:
+    return _squash(s or "").casefold().strip(" .!:;,|")
+
+
+def none_hidden(plain: dict, drawn: dict, res: dict, name: str = "") -> bool:
+    """The plain page's list (`res`) stands over the words the narrow test
+    heard beside it: none of them is on the drawn page (`drawn`, whole text),
+    which shows every role `res` listed and says nothing is open in no words
+    of its own."""
+    roles = res.get("roles") or []
+    if res.get("kind") != "listings" or not roles or says_nothing_open(drawn, narrow=True, name=name):
+        return False
+    seen = _seen_key(drawn.get("all_text") or drawn.get("text") or "")
+    heard = [_seen_key(x) for x in _nothing_open_lines(plain, True, name)]
+    if not heard or any(not x or x in seen for x in heard):
+        return False
+    return all(_seen_key(r.get("title")) and _seen_key(r.get("title")) in seen for r in roles)
 
 
 def _title_lines(page: dict) -> list:
@@ -2970,14 +3276,16 @@ def follow_link(page: dict, home: str | None, *, asked: str = "", company: dict 
     words (narrow=True; a fifth blind review, 2026-12-16: "Don't see a role
     that fits?" and "check back!" took the roles read off it at once) - a
     shut status with a clause after it is such words, a line about one
-    department, kind of job or place is not (a sixth blind review)."""
+    department, kind of job or place is not (a sixth blind review). The
+    company's own name (`company`'s "name") names no part of it (a seventh)."""
     if not page.get("drawn") or not home:
         return ""
-    wide = says_nothing_open(page)
+    name = str((company or {}).get("name") or "")
+    wide = says_nothing_open(page, name=name)
     if wide and not on_file:
         return ""
     to = _list_link(page, home, asked=asked, company=company, index=index)
-    if wide and (_hop_key(to) != _hop_key(on_file) or says_nothing_open(page, narrow=True)):
+    if wide and (_hop_key(to) != _hop_key(on_file) or says_nothing_open(page, narrow=True, name=name)):
         return ""
     return to
 
@@ -3303,53 +3611,67 @@ def paged(page: dict) -> str:
 # review, 2026-12-16). _LABEL_COUNT read a role card's seats ("Grants Analyst
 # / Austin, TX / Open positions: 3") and a year's heading ("Open Positions -
 # 2026", "Job openings: 2026") as the number of rows, and the whole list -
-# a read on file replaced at once - was held for a fortnight. Now such a
-# label counts only on a line ABOVE the first line of a role (the answer's
-# titles, or _title_lines' test with none given: a card's own lines are
-# below its title) or in a link's words; and no count is a year (19xx, 20xx).
+# a read on file replaced at once - was held for a fortnight. No count is a
+# year (19xx, 20xx).
+#
+# A CARD'S SEATS ARE THE CARD'S, AND ANY OTHER COUNT IS THE LIST'S (a seventh
+# blind review, 2026-12-16). A count was then read only ABOVE the first line
+# that CARRIED one of the answer's titles, so a hero's "Featured: Field
+# Technician" over "Open positions: 58" and a "Total jobs: 58" under the list
+# published 2 of 58 rows as the whole list - and a card's "3 positions
+# available" or "Open positions (3)" (_ROW_COUNT, _HEAD_COUNT, read on every
+# line) still held it. Now a line IS a role's when it is one of the answer's
+# titles, whole or as a segment of its line (_SEP), never inside a sentence;
+# and a count of any of the three kinds is a card's own, not the list's, only
+# between two such lines, or below the last of them when the card above each
+# of the others carries one too (each card's seats). Any other count - above
+# the list, in a link's words, or alone below the last role, which reads as
+# a list's total as well - is the list's: holding is the safe side.
 # (No other bound: "Total openings: 5000" over two rows is a part, and held.)
 def _a_count(n: int) -> bool:
     """A number that can be a count of a list's rows: not a year."""
     return n > 0 and not 1900 <= n <= 2099
 
 
-def _first_role_line(lines: list, titles=()) -> int:
-    """The index of the first line that carries one of `titles` (the answer's
-    roles), or with none given the first that reads as a job's title (as
-    _title_lines asks); len(lines) if none does."""
-    keys = [k for k in (_squash(t or "").casefold() for t in titles or ()) if k]
-    for i, ln in enumerate(lines):
-        if keys:
-            low = _squash(ln).casefold()
-            if any(re.search(r"(?<!\w)" + re.escape(k) + r"(?!\w)", low) for k in keys):
-                return i
-            continue
-        body = ln.rstrip(".!?:;, ")
-        if 6 <= len(body) <= 160 and len(body.split()) <= 16 and not furniture(body) \
-                and _title_word(body):
-            return i
-    return len(lines)
+def _title_rows(lines: list, titles=()) -> list:
+    """The indexes of the lines that ARE one of `titles` (the answer's roles):
+    the whole line, or a whole segment of it (_SEP) - never a title inside a
+    sentence ("Featured: Field Technician", "Join our team as a Grants
+    Analyst")."""
+    keys = {k for k in (_squash(t or "").strip(" .:;,").casefold() for t in titles or ()) if k}
+    return [i for i, ln in enumerate(lines) if keys and any(
+        _squash(seg).strip(" .:;,").casefold() in keys for seg in [ln] + _SEP.split(ln))]
+
+
+def _a_cards_count(i: int, rows: list, counts: list) -> bool:
+    """The count on line `i` is one role card's: it sits between two of the
+    title lines `rows`, or below the last of them while every card above
+    carries a count line too (`counts`: the lines that state one)."""
+    if not rows or i < rows[0]:
+        return False
+    if any(r > i for r in rows):
+        return True
+    cards = list(zip(rows, rows[1:]))
+    return bool(cards) and all(any(a < j < b for j in counts) for a, b in cards)
 
 
 def said_count(page: dict, titles=()) -> int:
     """The largest count of its rows the page states, on a short line or in a
     link's words ("See all 58 jobs", "58 open positions", "Open positions
     (58)", "Open positions: 58", "58 jobs found", "We have 58 openings"), or
-    0. A label's count ("Open positions: 58") is read on a line above the
-    first role's (`titles`: the answer's role titles) or in a link's words
-    only, and no count is a year (_a_count)."""
+    0 - never a role card's own (`titles`: the answer's role titles;
+    _a_cards_count), and never a year (_a_count)."""
     lines = [ln.strip() for ln in (page.get("all_text") or page.get("text") or "").splitlines()
              if ln.strip()]
     links = page.get("all_links") or page.get("links") or []
-    first = _first_role_line(lines, titles)
+    pats = (_ROW_COUNT, _HEAD_COUNT, _LABEL_COUNT)
+    counts = [i for i, ln in enumerate(lines) if len(ln) <= 80 and any(p.match(ln) for p in pats)]
+    rows = _title_rows(lines, titles)
     best = 0
     for i, said in enumerate(lines + [_squash(t or "").strip() for t, _ in links]):
         found = [m.group(1) for m in _SEE_ALL_N.finditer(said)]
-        if len(said) <= 80:
-            found += [m.group(1) for m in (_ROW_COUNT.match(said), _HEAD_COUNT.match(said)) if m]
-            m = _LABEL_COUNT.match(said)
-            if m and (i < first or i >= len(lines)):    # above the first role, or a link's words
-                found.append(m.group(1))
+        if len(said) <= 80 and not (i < len(lines) and _a_cards_count(i, rows, counts)):
+            found += [m.group(1) for m in (p.match(said) for p in pats) if m]
         best = max([best] + [int(n) for n in found if _a_count(int(n))])
     return best
 
@@ -3357,11 +3679,14 @@ def said_count(page: dict, titles=()) -> int:
 def short_of_count(page: dict, res: dict) -> str:
     """Why an answer that listed roles off the page one link away is only a
     part of its list - the page states more rows than the answer read, held
-    to the page (said_count, a label's count above the first of the answer's
-    roles) - or ""."""
+    to the page (said_count) - or "". A row the answer read that judge()
+    dropped as not spelled as the page spells it (`unmatched`: a title the
+    model tidied, an address it got wrong) was read: a list of two under
+    "Open Positions: 2" whose answer tidied one title is not split (a
+    seventh blind review)."""
     roles = res.get("roles") or []
     n = said_count(page, [r.get("title") or "" for r in roles])
-    got = len(roles)
+    got = len(roles) + int(res.get("unmatched") or 0)
     if res.get("kind") == "listings" and n > got:
         return f"it says there are {n} and its answer read {got}"
     return ""
@@ -3601,10 +3926,14 @@ class Reader:
 
     def __init__(self, cache: dict, *, today: str, budget: Budget,
                  draw_seconds: float = 600.0, model: str = MODEL,
-                 homes: dict | None = None, index: dict | None = None):
+                 homes: dict | None = None, index: dict | None = None,
+                 names: dict | None = None):
         self.cache, self.today, self.budget = cache, today, budget
         self.draw_seconds, self.model = float(draw_seconds), model
         self.homes = homes or {}
+        # each company's own name, which names no department or kind of job
+        # in its careers page's words (says_nothing_open's `name`)
+        self.names = names or {}
         # every website on file (site_index), for the one link a careers page
         # may be followed by: never into another record's part of a site
         self.index = index or {}
@@ -3813,7 +4142,13 @@ class Reader:
         this position." and "Don't see a role that fits?" on 19 of 89 saved
         careers pages that list roles in their markup, and the approved plain
         read was paid for, thrown away and drawn "unclear" again each
-        fortnight.
+        fortnight. AND THE "NONE" MAY BE WHAT IS HIDDEN (a seventh blind
+        review, 2026-12-16): an empty board's message kept in the markup
+        beside the real roles ("No current job openings.", "No Openings
+        Found"). So when the page is then drawn, the plain list stands with no
+        call if the drawn page carries none of the words heard, says nothing
+        is open in none of its own, and shows every role the plain read
+        listed (none_hidden, PLAIN_NONE_HIDDEN).
 
         A PLAIN ANSWER THAT DID NOT READ SUCH A PAGE CHANGES NOTHING ON FILE,
         AND THE PLAIN PAGE IS TAKEN ONCE A FORTNIGHT (a blind review,
@@ -3866,8 +4201,11 @@ class Reader:
         if res is None:
             self._count("not asked")
             return self._carry(cid, url)
-        if again and res["kind"] == "listings" and says_nothing_open(page, narrow=True):
+        hidden = None
+        if again and res["kind"] == "listings" \
+                and says_nothing_open(page, narrow=True, name=self.names.get(cid) or ""):
             self._count(PLAIN_SAYS_NONE)
+            hidden = (page, res, h)
             res = dict(res, kind="rejected", roles=[], why=PLAIN_SAYS_NONE)
         if res["kind"] in READ:
             if again:
@@ -3875,12 +4213,16 @@ class Reader:
             return self._record(cid, url, page, res, h)
         # (a plain answer that did not read a page whose drawn read did not
         # either is no fallback: the drawn verdict on file is)
-        return self._draw(cid, url, e, None if again else (page, res, h))
+        return self._draw(cid, url, e, None if again else (page, res, h), hidden)
 
-    def _draw(self, cid: str, url: str, e, fallback):
+    def _draw(self, cid: str, url: str, e, fallback, hidden=None):
         """The drawn page. `fallback` is what stands if no browser, no time,
         no room under the caps or no answer: the entry on file (a dict), or
-        the plain read just made ((page, res, hash)), or None.
+        the plain read just made ((page, res, hash)), or None. `hidden`: a
+        plain list put aside beside words that say nothing is open
+        (PLAIN_SAYS_NONE, (page, res, hash)), which stands, with no call, if
+        the drawn page shows none of those words and every role it listed
+        (none_hidden, PLAIN_NONE_HIDDEN).
 
         THE BROWSER'S TIME IS COUNTED HERE (self.drawing against
         draw_seconds), and a page that listed roles may take LISTINGS_SHARE of
@@ -3931,6 +4273,10 @@ class Reader:
         self.drawing += time.monotonic() - t0
         if page is None:
             return settle() if cid in self.cache or isinstance(fallback, tuple) else None
+        if hidden is not None and none_hidden(hidden[0], page, hidden[1],
+                                              name=self.names.get(cid) or ""):
+            self._count(PLAIN_NONE_HIDDEN)
+            return self._record(cid, url, *hidden)
         h = digest(page)
         unchanged = bool(e) and e.get("via") == "drawn" and e.get("hash") == h \
             and fresh(e.get("asked"), self.today)
@@ -3990,7 +4336,8 @@ class Reader:
         which only a page that says nothing is open in so many words stops
         leading to (follow_link's `on_file`)."""
         home = self.homes.get(cid) or url
-        return follow_link(page, home, asked=url, company={"id": cid, "website": home},
+        return follow_link(page, home, asked=url,
+                           company={"id": cid, "website": home, "name": self.names.get(cid) or ""},
                            index=self.index, on_file=str((e or {}).get("hop") or ""))
 
     def _hop(self, cid: str, url: str, e, origin: dict, h: str, res, settle):
@@ -4198,6 +4545,7 @@ def read_boards(companies: list, *, today: str | None = None,
             rd._count("not on the company's own site")
             continue
         rd.homes[c["id"]] = site
+        rd.names[c["id"]] = str(c.get("name") or "")
         todo.append(c)
     for c in todo:
         rd.entry(c["id"], c["ats"]["ref"])         # a moved board's old answer goes
