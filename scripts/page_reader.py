@@ -1089,6 +1089,55 @@ def board_on_page(page: dict) -> str:
     return ""
 
 
+# FRAMES THAT CANNOT BE A BOARD, BY HOST AND PATH (2026-12-16). Any frame
+# refused "no roles listed", and on 30 of the 32 pages refused for one, the
+# board finder found no board at all: the frames were a chat bubble, a consent
+# dialog, a video, a reCAPTCHA, a share menu, a marketing form or a tracker,
+# so a page that says in its own words that nothing is open was refused for
+# a chat bubble (a page diagnosis, 2026-12-15). A frame is passed over ONLY
+# when its host AND its path are one of these: none of them serves a list of
+# jobs. Every other frame is still a sign - a Google Doc, Sheet or Form, a
+# LinkedIn, ADP or Paylocity frame, any job board, any host not named here.
+_NOT_A_BOARD_FRAME = tuple((re.compile(h, re.I), re.compile(p, re.I)) for h, p in (
+    (r"(?:^|\.)google\.com$", r"^/(?:recaptcha/|maps(?:/|$))"),      # reCAPTCHA, a map
+    (r"(?:^|\.)recaptcha\.net$", r"^/recaptcha/"),
+    (r"(?:^|\.)youtube(?:-nocookie)?\.com$", r"^/embed/"),          # a video
+    (r"^player\.vimeo\.com$", r"^/video/"),
+    (r"(?:^|\.)wistia\.(?:com|net)$", r"^/embed/"),
+    (r"^play\.hubspotvideo\.com$", r"^/v/"),
+    (r"^app(?:-[a-z0-9]+)?\.hubspot\.com$",                         # HubSpot's chat, feedback
+     r"^/(?:conversations-visitor/|feedback-web-fetcher)"),
+    (r"^js(?:-[a-z0-9]+)?\.hsforms\.net$", r"^/ui-forms-embed-components-app/"),   # a form
+    (r"^consentcdn\.cookiebot\.com$", r"^/sdk/"),                   # a consent dialog
+    (r"^static\.addtoany\.com$", r"^/menu/"),                       # a share menu
+    (r"^platform\.twitter\.com$", r"^/widgets/"),
+    (r"^ct\.pinterest\.com$", r"^/ct\.html$"),                      # trackers
+    (r"^s\.company-target\.com$", r"^/s/sync"),
+    (r"(?:^|\.)googletagmanager\.com$", r"^/ns\.html$"),
+    (r"\.marketingautomation\.services$", r"^/prospector/form(?:/|$)"),   # a form
+    (r"(?:^|\.)avochato\.com$", r"^/text_us/"),                     # a text-us chat
+    # Marketo's cross-domain helper, served from the company's own Marketo
+    # host under its munchkin id ("/rs/503-ABC-074/images/marketo-xdframe...")
+    (r"", r"^/rs/\d{3}-[a-z]{3}-\d{3}/images/marketo-xdframe[\w.-]*\.html$"),
+))
+
+
+def _not_a_board(u: str) -> bool:
+    """A frame on the closed list of frames that cannot be a board."""
+    try:
+        p = urllib.parse.urlsplit(u or "")
+    except ValueError:
+        return False
+    host, path = (p.hostname or "").lower(), p.path or "/"
+    return any(h.search(host) and pth.search(path) for h, pth in _NOT_A_BOARD_FRAME)
+
+
+def board_frames(page: dict) -> list:
+    """The page's frames that may be a board: all of them but a chat, a
+    consent dialog, a video, a form or a tracker (_NOT_A_BOARD_FRAME)."""
+    return [f for f in page["frames"] if not _not_a_board(f)]
+
+
 def _title_word(ln: str) -> bool:
     if ROLE_LINE.search(ln):
         return True
@@ -1126,13 +1175,24 @@ def _is_job_address(title: str, address: str, texts: list) -> bool:
     return any(title in t for t in texts) or _job_href(address)
 
 
-def job_links(page: dict) -> int:
-    """Links the two structural readers would have taken for jobs."""
+def _job_shaped(t: str, u: str) -> bool:
+    """A link the two structural readers would have taken for a job."""
     title_ok = render_fetch.TITLEISH.search if render_fetch is not None \
         else ats._TITLEISH.search                  # pragma: no cover
-    return sum(1 for t, u in page["links"]
-               if 6 <= len(t) <= 160 and not furniture(t)
-               and _job_href(u) and title_ok(t))
+    return bool(6 <= len(t) <= 160 and not furniture(t) and _job_href(u) and title_ok(t))
+
+
+def job_links(page: dict) -> int:
+    """Links the two structural readers would have taken for jobs, other
+    than links to the page itself.
+
+    A LINK TO THE PAGE ITSELF IS NOT A JOB'S (2026-12-16): a header link
+    "SUPPORT" whose address is this /careers/ page counted as one listed role
+    and refused a page that says nothing is open. What it points at is the
+    page that was drawn whole; a role listed there is still a line of it
+    (role_lines)."""
+    here = _url_key(page["url"])
+    return sum(1 for t, u in page["links"] if _url_key(u) != here and _job_shaped(t, u))
 
 
 def _whole(quote: str, text: str) -> bool:
@@ -1171,16 +1231,25 @@ def _jobs_element(tag: str) -> bool:
 def hidden_list(page: dict) -> str:
     """Why this page may have a list we cannot see, or "". The page's own
     sentence that nothing is open does not outweigh any of these, because
-    each one is the page saying "the openings are over there"."""
-    if page["frames"]:
-        return "the page has a frame, which is where a board is embedded"
+    each one is the page saying "the openings are over there".
+
+    A LINK TO THE PAGE ITSELF IS NOT "SOMEWHERE ELSE" (2026-12-16): an in-page
+    anchor ("View openings" -> careers#current-openings) points at the page
+    that was drawn whole and not cut, and refused two pages whose own
+    sentence says no role is open. A frame on the closed list of chats,
+    videos, forms and trackers is not one that may hold a board
+    (board_frames)."""
+    if board_frames(page):
+        return FRAMED
     if board_on_page(page):
         return "a job board is linked on the page"
     here = _url_key(page["url"])
     for t, u in page["links"]:
         if DOC_LINK.search(urllib.parse.urlsplit(u).path):
             return "a link leads to a document"
-        if LISTISH.search(t) or (JOBWORD.search(t) and _url_key(u) != here):
+        if _url_key(u) == here:
+            continue                    # the page itself, or an anchor on it
+        if LISTISH.search(t) or JOBWORD.search(t):
             return "a link is about jobs and leads somewhere else"
     if any(_jobs_element(t) for t in page.get("tags") or []):
         return JOBS_ELEMENT
@@ -1200,6 +1269,10 @@ CUT = ("the page is longer than what was read (its text or its links were cut), 
 # why the unquoted arm did not read a page that passed all its tests
 UNQUOTED_OFF = ("no sentence says nothing is open, and reading a page as empty without one "
                 "is off (PAGE_READER_UNQUOTED=1 turns it on)")
+# why the unquoted arm does not read a page whose link to ITSELF names a list
+# or a job (hidden_list and job_links pass those over for the quoted arm)
+SELF_LINKED = ("a link to the page itself names a list or a job, and only the page's own "
+               "sentence reads such a page")
 
 
 def unquoted_allowed() -> bool:
@@ -1225,6 +1298,15 @@ def _unquoted(page: dict) -> str:
         return "not recognisably a careers page"
     if any(LISTISH.search(ln) for ln in text.splitlines()):
         return "a line of the page names a list or a control for one"
+    # THE UNQUOTED ARM KEEPS ITS OLD STRICTNESS ABOUT SELF-LINKS (2026-12-16):
+    # hidden_list and job_links now pass over a link to the page itself,
+    # because the page's own sentence then says what the anchor points at.
+    # With no sentence, "Show all positions" -> #all is still a list we may
+    # not be seeing (a section a failed script left empty).
+    here = _url_key(page["url"])
+    if any(_url_key(u) == here and (LISTISH.search(t) or _job_shaped(t, u))
+           for t, u in page["links"]):
+        return SELF_LINKED
     return ""
 
 
@@ -1687,7 +1769,9 @@ class Reader:
         self.drawing = 0.0
         self.stats: dict = {}
         # companies whose page holds a frame, where a board may be embedded
-        # (or a video, or a map). The reader never reads one (hidden_list) and never wires one (that is the
+        # (not one on the closed list of chats, videos, maps, forms and
+        # trackers: board_frames, 2026-12-16). The reader never reads one
+        # (hidden_list) and never wires one (that is the
         # Boards-we-found door's, under the owner's two checks); the run names
         # them so a person can hand them to find_site_boards.py --only
         self.framed: set = set()
@@ -1815,7 +1899,7 @@ class Reader:
             if isinstance(given, BaseException):
                 raise given
             page = prepare(landed(fn(url, home) if given is None else given, home))
-            if page["frames"]:
+            if board_frames(page):      # not a chat, a video, a form or a tracker
                 self.framed.add(cid)
             return page
         except OffSite:

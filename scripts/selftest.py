@@ -107181,8 +107181,11 @@ def check_page_reader_none_posted_is_what_the_page_says() -> int:
               ("View open positions", "another page", _PR_HOME + "/openings"),
               ("Job Openings", "another page", "https://acmegov.example.invalid/job-openings"),
               ("Employment Opportunities", "another page", "https://acmegov.example.invalid/employment"),
-              ("Apply online", "a host no list knows", ats_),
-              ("Show all positions", "this page itself", _PR_HOME + "#all"))],
+              ("Apply online", "a host no list knows", ats_))],
+        # (a link to the page itself is passed over when the page's own sentence
+        # says nothing is open, 2026-12-16; with NO sentence it still refuses)
+        ("no sentence, and a link reading 'Show all positions' to this page itself", silent,
+         dr(base, (("Show all positions", _PR_HOME + "#all"),)), rej(pr.SELF_LINKED)),
         *[(f"no sentence, and a line reading {line!r}", silent, dr(base + "\n" + line), rej(LISTED))
           for line in ("Open positions", "Current openings", "View open positions",
                        "Show all positions", "Load more jobs", "Scroll to see more openings")],
@@ -111342,6 +111345,143 @@ def check_page_reader_sends_a_link_without_its_tracking_tokens() -> int:
     return errors
 
 
+def check_page_reader_a_link_to_the_page_itself_is_not_elsewhere() -> int:
+    """A link to the page itself is not "a list somewhere else", and not a
+    job's own link (2026-12-16).
+
+    hidden_list refused a page when a link's words named a list, even when
+    the link pointed back at the page: "View openings" -> careers#current-
+    openings, "See open roles" -> careers/#open-roles. job_links counted a
+    header link "SUPPORT" whose address is the /careers/ page itself as a
+    role listed. Both refused careers pages that say in their own whole
+    sentence that no role is open (a page diagnosis, 2026-12-15). What such a
+    link points at is the page that was drawn whole and not cut, so both now
+    pass over a link whose address (without its #anchor or a closing slash)
+    is the page's own. A role listed on the page is still a title line
+    (role_lines). With NO sentence (the unquoted arm, the owner's switch)
+    such a link still refuses the page, as it always did.
+    """
+    import page_reader as pr
+    errors = 0
+    said = dict(_PR_NONE_ANSWER)
+    silent = {"page_kind": "none_posted", "roles": [], "none_quote": ""}
+    HOME = _PR_HOME
+    LINK = "a link is about jobs and leads somewhere else"
+
+    def verdict(answer, text, links):
+        got = pr.judge(answer, pr.prepare(_pr_view(text, links, drawn=True)))
+        return got.get("kind"), got.get("why")
+
+    for what, text, links, want in (
+            ("'View openings' to an anchor on the page", _PR_NONE,
+             [("View openings", HOME + "#current-openings")], "quoted"),
+            ("'See open roles' to the page with a closing slash and an anchor", _PR_NONE,
+             [("See open roles", HOME + "/#open-roles")], "quoted"),
+            ("'SUPPORT' to the page itself, with its closing slash", _PR_NONE,
+             [("SUPPORT", HOME + "/")], "quoted"),
+            ("'View openings' to another page", _PR_NONE,
+             [("View openings", HOME + "/openings")], LINK),
+            ("'View openings' to the page with another query", _PR_NONE,
+             [("View openings", HOME + "?dept=engineering")], LINK),
+            ("'Field Engineer' to another page that is a job's", _PR_NONE,
+             [("Field Engineer", HOME + "/jobs/12")], "the page has a job-shaped link"),
+            ("an anchor to a role the page lists as a line", _PR_NONE + "\nAccount Executive",
+             [("Account Executive", HOME + "#ae")], "the page has lines that read as job titles")):
+        got = verdict(said, text, links)
+        if got[1] != want:
+            errors += fail(f"a page saying no role is open, with {what}: read as {got}, want {want}")
+    page = pr.prepare(_pr_view(_PR_NONE, [("Field Engineer", HOME + "/"),
+                                          ("Field Engineer", HOME + "/jobs/12")], drawn=True))
+    if pr.job_links(page) != 1:
+        errors += fail(f"job_links counted {pr.job_links(page)} of a link to the page itself and a "
+                       f"link to a job's own page: the page itself is not a role's link")
+    with _pr_unquoted(True):
+        for links in ([("Show all positions", HOME + "#all")], [("Field Engineer", HOME + "/")]):
+            got = verdict(silent, _PR_MARKETING, links)
+            if got != ("rejected", pr.SELF_LINKED):
+                errors += fail(f"with no sentence (the unquoted arm on) and {links}: read as {got}: "
+                               f"without the page's own sentence a link to itself that names a list "
+                               f"or a job still refuses it")
+    return errors
+
+
+def check_page_reader_passes_over_a_frame_that_cannot_be_a_board() -> int:
+    """A frame that is a chat, a consent dialog, a video, a map, a form or a
+    tracker - by its host AND its path - is not where a board is (2026-12-16).
+
+    hidden_list refused every page with any frame. On 30 of the 32 careers
+    pages refused for one, the board finder found no board at all: the
+    frames were HubSpot's chat and feedback, AddToAny's share menu,
+    Cookiebot's consent, reCAPTCHA, YouTube, a HubSpot or SharpSpring form,
+    a text-us chat (a page diagnosis, 2026-12-15). So a page that says in its
+    own words that nothing is open was refused for a chat bubble. A frame on
+    the closed list (_NOT_A_BOARD_FRAME) is passed over, in hidden_list and
+    in the run's list of framed pages; every other frame is still a sign -
+    a Google Doc, Sheet or Form, LinkedIn, ADP, Paylocity, any job board,
+    any host not on the list, a listed host at another path, a listed path
+    on another host.
+    """
+    import page_reader as pr
+    errors = 0
+    said = dict(_PR_NONE_ANSWER)
+    FRAMED = pr.FRAMED
+
+    def verdict(frames):
+        got = pr.judge(said, pr.prepare(_pr_view(_PR_NONE, drawn=True, frames=frames)))
+        return got.get("kind"), got.get("why")
+
+    passed = (
+        "https://www.google.com/recaptcha/api2/anchor?ar=1&k=x",
+        "https://www.google.com/recaptcha/enterprise/anchor?k=x",
+        "https://www.recaptcha.net/recaptcha/api2/bframe?k=x",
+        "https://www.google.com/maps/embed?pb=x", "https://maps.google.com/maps?q=x&output=embed",
+        "https://www.youtube.com/embed/abc123", "https://www.youtube-nocookie.com/embed/abc123",
+        "https://player.vimeo.com/video/716500120", "https://fast.wistia.net/embed/iframe/abc",
+        "https://play.hubspotvideo.com/v/9362388/x", "https://app.hubspot.com/feedback-web-fetcher",
+        "https://app.hubspot.com/conversations-visitor/5002046/threads/utk/x",
+        "https://app-na3.hubspot.com/conversations-visitor/343112672/threads/utk/x",
+        "https://js-na2.hsforms.net/ui-forms-embed-components-app/frame.html",
+        "https://consentcdn.cookiebot.com/sdk/bc-v5.min.html",
+        "https://static.addtoany.com/menu/sm.25.html#type=core",
+        "https://platform.twitter.com/widgets/widget_iframe.x.html",
+        "https://ct.pinterest.com/ct.html", "https://s.company-target.com/s/sync?exc=lr",
+        "https://www.googletagmanager.com/ns.html?id=GTM-X",
+        "https://app-3qnmcyu5he.marketingautomation.services/prospector/form/abc/def",
+        "https://www.avochato.com/text_us/abc123?iframe_domain=x",
+        "https://go.acmegov.example.invalid/rs/503-ABC-074/images/marketo-xdframe-relative.html")
+    signs = (
+        "https://docs.google.com/spreadsheets/d/abc/pubhtml",
+        "https://docs.google.com/forms/d/e/abc/viewform", "https://www.google.com/forms/about/",
+        "https://docs.google.com/document/d/abc/pub",
+        "https://www.linkedin.com/jobs/embed", "https://workforcenow.adp.com/mascsr/default/x",
+        "https://recruiting.paylocity.com/recruiting/jobs/All/x",
+        "https://boards.greenhouse.io/embed/job_board?for=acmegov",
+        "https://acmegov.example.invalid/embed/jobs", "https://widgets.example.invalid/board",
+        "https://www.youtube.com/watch?v=abc", "https://app.hubspot.com/meetings/acme",
+        "https://jobs.example.invalid/embed/list", "https://jobs.example.invalid/recaptcha/x",
+        "https://jobs.example.invalid/maps/x", "https://vimeo.com/showcase/1",
+        "https://www.avochato.com/jobs", "https://go.acmegov.example.invalid/rs/503-ABC-074/careers.html")
+    for u in passed:
+        if verdict([u]) != ("none_posted", "quoted"):
+            errors += fail(f"a page saying no role is open, with only the frame {u}: read as "
+                           f"{verdict([u])}: that frame is a chat, a consent dialog, a video, a "
+                           f"map, a form or a tracker, never a board")
+    for u in signs:
+        if verdict([u])[1] != FRAMED or verdict(list(passed) + [u])[1] != FRAMED:
+            errors += fail(f"a page saying no role is open, with the frame {u}: read as "
+                           f"{verdict([u])}: a frame not on the closed list (host AND path) "
+                           f"may be where a board is")
+    # the run names only the pages whose frame may be a board
+    rd = pr.Reader({}, today="2026-12-16", budget=pr.Budget())
+    for cid, frames in (("selftest-pr-video", [passed[5]]), ("selftest-pr-sheet", [signs[0]]),
+                        ("selftest-pr-both", [passed[5], signs[1]])):
+        rd._view(cid, None, _PR_HOME, given=_pr_view(_PR_NONE, drawn=True, frames=frames))
+    if sorted(rd.framed) != ["selftest-pr-both", "selftest-pr-sheet"]:
+        errors += fail(f"the run names {sorted(rd.framed)} as pages that hold a frame: only a "
+                       f"frame that may be a board is handed to the board door")
+    return errors
+
+
 def main() -> int:
     errors = 0
     # THE SUITE MUST NOT WRITE TO WHAT IT CHECKS. Two checks stub write_atomic
@@ -111979,6 +112119,8 @@ def main() -> int:
     errors += check_the_drawn_page_leaves_out_a_menus_choices()
     errors += check_page_reader_sees_a_board_a_script_loads()
     errors += check_page_reader_sends_a_link_without_its_tracking_tokens()
+    errors += check_page_reader_a_link_to_the_page_itself_is_not_elsewhere()
+    errors += check_page_reader_passes_over_a_frame_that_cannot_be_a_board()
     errors += check_a_long_location_is_published_short()
     errors += check_hirebridge_and_applicantpro_read_what_their_boards_publish()
     errors += check_teamtailor_is_read_and_found_as_its_sites_are()
