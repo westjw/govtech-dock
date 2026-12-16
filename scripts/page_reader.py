@@ -662,6 +662,32 @@ def _http(u: str) -> bool:
         return False
 
 
+# A VISIT'S TRACKING TOKENS ARE NOT PART OF A LINK'S ADDRESS (2026-12-16).
+# Google's cross-site token (_gl), campaign tags (utm_*), ad click ids (gclid,
+# fbclid) and HubSpot's visit cookies (__hstc, __hssc, __hsfp) are written
+# onto a page's links by its scripts for each visit. One page's two job-board
+# links measured 422 characters with _gl and 72 without: over the 400 a link
+# may be, they were never sent and the page was marked cut (a page diagnosis,
+# 2026-12-15). Each parameter is dropped whole and the rest of the address is
+# kept as the page spells it; digest() already ignores query strings.
+_TRACKING = re.compile(r"^(?:_gl|utm_[a-z0-9_]*|gclid|fbclid|__hs[a-z0-9_]*)$", re.I)
+
+
+def _untracked(href: str) -> str:
+    """`href` without its tracking parameters (_TRACKING), otherwise as it is."""
+    try:
+        p = urllib.parse.urlsplit(href)
+    except ValueError:
+        return href
+    if not p.query:
+        return href
+    kept = [x for x in p.query.split("&")
+            if not _TRACKING.match(urllib.parse.unquote_plus(x.split("=", 1)[0]))]
+    if len(kept) == len(p.query.split("&")):
+        return href
+    return urllib.parse.urlunsplit(p._replace(query="&".join(kept)))
+
+
 def prepare(view: dict) -> dict:
     """What is SENT for a page, and what the answer is judged against: the
     same two things, so nothing the model saw escapes the check and nothing
@@ -686,7 +712,7 @@ def prepare(view: dict) -> dict:
     links, seen, room = [], set(), LINKS_CHARS_CAP
     for label, href in view.get("links") or []:
         label = _squash(label or "").strip()[:LINK_TEXT_CAP]
-        href = (href or "").strip()
+        href = _untracked((href or "").strip())
         if not _http(href) or (label, href) in seen:
             continue
         cost = len(label) + len(href) + 4

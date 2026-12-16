@@ -111292,6 +111292,56 @@ def check_page_reader_sees_a_board_a_script_loads() -> int:
     return errors
 
 
+def check_page_reader_sends_a_link_without_its_tracking_tokens() -> int:
+    """A visit's tracking tokens are not part of a link's address (2026-12-16).
+
+    A page's scripts write Google's cross-site token (_gl), campaign tags
+    (utm_*), ad click ids (gclid, fbclid) and HubSpot's visit cookies (__hs*)
+    onto its links for each visit. One careers page's two job-board links
+    measured 422 characters with _gl and 72 without: over the 400 a link may
+    be, they were never sent and the page was marked cut (a page diagnosis,
+    2026-12-15). prepare() drops those parameters, whole and only those,
+    before the length test, and keeps the rest of the address as the page
+    spells it. A link long for any other reason is still not sent, and the
+    page is still cut.
+    """
+    import page_reader as pr
+    errors = 0
+    board = "https://jobs.example.invalid/cmp/acmegov/jobs"
+
+    def sent(href, text=_PR_NONE):
+        page = pr.prepare(_pr_view(text, (("Our jobs", href),), drawn=True))
+        return page, [u for _, u in page["links"]]
+
+    page, got = sent(board + "?q=1&_gl=1*" + "x" * 400 + "*_ga*abc")
+    if page["cut"] or got != [board + "?q=1"]:
+        errors += fail(f"a link made 400 characters long by its _gl token was sent as {got} "
+                       f"(cut={page['cut']}): the token is dropped, the address kept")
+    for href, want in (
+            (board + "?utm_source=li&utm_medium=social&UTM_Campaign=x&gclid=1&fbclid=2"
+                     "&__hstc=3&__hssc=4&__hsfp=5&id=7#top", board + "?id=7#top"),
+            (board + "?utm_source=li", board),
+            (board + "?a=b%20c&_gl=1&d=e+f", board + "?a=b%20c&d=e+f"),
+            (board + "?gl=1&utm=2&source=3&hs=4&_ga=5", board + "?gl=1&utm=2&source=3&hs=4&_ga=5"),
+            (board + "?id=7", board + "?id=7")):
+        _, got = sent(href)
+        if got != [want]:
+            errors += fail(f"{href} was sent as {got}, want {want}: only _gl, utm_*, gclid, fbclid "
+                           f"and __hs* are dropped, each whole, and the rest is as the page spells it")
+    page, got = sent(board + "?" + "u=" * 250)
+    if not page["cut"] or got:
+        errors += fail(f"a link long with its own parameters was sent ({len(got)}) or the page not "
+                       f"cut ({page['cut']}): only tracking tokens are dropped")
+    # the page is no longer cut, and its own link is what is asked about
+    said = dict(_PR_NONE_ANSWER)
+    got = pr.judge(said, pr.prepare(_pr_view(_PR_NONE, (("Jobs", board + "?_gl=" + "x" * 420),),
+                                             drawn=True)))
+    if got.get("why") != "a link is about jobs and leads somewhere else":
+        errors += fail(f"a page whose jobs link is long only with its _gl token was read as {got}: "
+                       f"it is not cut, and the link itself is what refuses it")
+    return errors
+
+
 def main() -> int:
     errors = 0
     # THE SUITE MUST NOT WRITE TO WHAT IT CHECKS. Two checks stub write_atomic
@@ -111928,6 +111978,7 @@ def main() -> int:
     errors += check_a_failed_night_keeps_what_the_page_reader_read()
     errors += check_the_drawn_page_leaves_out_a_menus_choices()
     errors += check_page_reader_sees_a_board_a_script_loads()
+    errors += check_page_reader_sends_a_link_without_its_tracking_tokens()
     errors += check_a_long_location_is_published_short()
     errors += check_hirebridge_and_applicantpro_read_what_their_boards_publish()
     errors += check_teamtailor_is_read_and_found_as_its_sites_are()
