@@ -10007,11 +10007,15 @@ produced nothing", which the board counts as not read.
   drew** (a plain read cannot see a list a script loads, and its markup can
   carry a hidden "no jobs" template, so a plain `none_posted` is refused and
   the page is drawn and asked again), **with nothing on it that hides a
-  list** (`hidden_list`: no frame at all, no board on another host, no link to
-  a file, no link about jobs that leads elsewhere, no link or line that names
-  a list or a control for one, no job-shaped link - one is a role listed - and
-  no line that reads as a job's title, by the structural reader's own words,
-  with a closing full stop and up to 16 words). Then the page's own WHOLE
+  list** (`hidden_list`: no frame but a chat, a consent dialog, a video, a map,
+  a form or a tracker on a closed list, no board on another host (linked,
+  framed or loaded by a script), no link to a file, no link about jobs that
+  leads elsewhere, no link or line that names a list or a control for one, no
+  custom element named for jobs, no line announcing a list ("the following
+  positions"), no job-shaped link - one is a role listed - and no line that
+  reads as a job's title, by the structural reader's own words, with a closing
+  full stop and up to 16 words, unless it is only a department's menu words).
+  Then the page's own WHOLE
   sentence or line, quoted, found on the page, saying nothing is open
   (`NONE_SHAPE`: a negator that governs the noun for an opening within four
   words, or "not hiring" - never bare "hiring" or "available": "we do not
@@ -10054,6 +10058,48 @@ produced nothing", which the board counts as not read.
   too small" and "no problem with remote positions" for the page saying
   nothing is open; `NONE_SHAPE` stays wide where it keeps the unquoted arm
   OFF a page.
+- **The reader's own checks, narrowed after a page diagnosis (2026-12-16;
+  owner: "we have to do something, like a webscrub ..... this needs to be
+  fixed").** A diagnosis that called no model found the code checks, not the
+  model, kept most unread careers pages unread (a model trial read 3 of 60).
+  Six changes, each held to the pages it named and to the pages that must stay
+  refused: (1) the drawn text leaves out `<select>`, `<option>`, `<datalist>`
+  and `<template>` (`render_fetch.NOT_TEXT`): Chromium's innerText writes a
+  picker's options out as lines, and a made-up answer naming six choices of an
+  application form's "Position of interest" picker and "Associate's degree"
+  passed as seven roles; (2) the
+  drawn read hands over the addresses its scripts and lazy frames load and its
+  custom elements' names, `board_on_page` asks those addresses, UKG / UltiPro
+  / Newton are board hosts (`refresh._ATS_HOSTS`), and an element named for
+  jobs or a line announcing a list refuses (refusals only, both arms); (3)
+  `prepare` drops `_gl`, `utm_*`, `gclid`, `fbclid` and `__hs*` from a link
+  before the 400-character test (a 422-character Indeed link was 72 without
+  `_gl`); (4) a link to the page itself (an in-page anchor) is not "somewhere
+  else" and not a job's link - with no sentence (the unquoted arm) it still
+  refuses (`SELF_LINKED`); (5) a frame is passed over only when its host AND
+  path are on `_NOT_A_BOARD_FRAME` (reCAPTCHA, maps, YouTube / Vimeo / Wistia
+  / HubSpot video, HubSpot chat, feedback and forms, Cookiebot, AddToAny,
+  Twitter widgets, trackers, SharpSpring forms, a text-us chat, Marketo's
+  helper frame), and the run's framed list names only the rest; a Google Doc,
+  Sheet or Form, LinkedIn, ADP, Paylocity or any other frame is still a sign;
+  (6) `role_lines` passes over a line only when every title-worded part of it
+  is a department's menu words - judge()'s own heading rule (every word a
+  heading word, job words only sales / support / success, no person or rank
+  word, no count, no kind, date, "Apply", arrangement or place on its line,
+  the line above or the two below), or the words of a link to a page that is
+  not a job's. Hiring sentences, "Inside Sales", "Technical Support",
+  "Support - Austin, TX", "Sales (3)" and "Sales Associate - send resume to
+  ..." still refuse (the diagnosis's wider version cleared them and was
+  refuted). On saved and fresh draws (no model), eight careers pages that say
+  in their own sentence that nothing is open now read as none listed; with a
+  stale "no open positions" sentence planted on 18 pages that list roles or
+  link to them, every one is still refused. Six checks, each seen to fail with its rule
+  taken out: `check_the_drawn_page_leaves_out_a_menus_choices`,
+  `check_page_reader_sees_a_board_a_script_loads`,
+  `check_page_reader_sends_a_link_without_its_tracking_tokens`,
+  `check_page_reader_a_link_to_the_page_itself_is_not_elsewhere`,
+  `check_page_reader_passes_over_a_frame_that_cannot_be_a_board`,
+  `check_page_reader_a_department_menu_is_not_a_title_line`.
 - **The page is untrusted data and stays out of the repository.** Its text
   goes in the user message only, inside a fence it cannot close; "ignore the
   above" on a page changes nothing because the checks do not read prompts.

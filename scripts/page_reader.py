@@ -41,9 +41,12 @@ checked here, in code, against the page it was sent (judge()):
   - "none_posted" is settled only off a page a BROWSER drew (a plain read
     cannot see a list a script loads, and a hidden "no jobs" template is in
     its text), sent WHOLE (a page cut at TEXT_CAP or LINKS_CAP may list its
-    roles after the cut), with nothing on it that hides a list: no frame, no
-    board, no job-shaped link or line, no link about jobs that leads
-    elsewhere. Then the page's own whole sentence saying nothing is open
+    roles after the cut), with nothing on it that hides a list: no frame
+    that may be a board (a chat, a video or a form on a closed list is not),
+    no board linked, framed or loaded by a script, no job-shaped link or
+    line (a department's menu words are not one), no link about jobs that
+    leads elsewhere (a link to the page itself is not elsewhere). Then the
+    page's own whole sentence saying nothing is open
     (says_none: one sentence, an allow-list of words), quoted and found on
     the page - or, with no sentence and only when the owner has turned
     that arm on (PAGE_READER_UNQUOTED=1), a page of real length that is about
