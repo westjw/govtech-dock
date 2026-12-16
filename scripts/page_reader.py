@@ -454,7 +454,9 @@ def drawn_view(url: str, home: str | None = None) -> dict:
     v = render_fetch.fetch_page(url, may=_stay(home))
     return landed({"url": v["url"], "text": v.get("text") or "",
                    "links": list(v.get("links") or []),
-                   "frames": list(v.get("frames") or []), "drawn": True}, home)
+                   "frames": list(v.get("frames") or []),
+                   "scripts": list(v.get("scripts") or []),
+                   "tags": list(v.get("tags") or []), "drawn": True}, home)
 
 
 def can_draw() -> bool:
@@ -665,7 +667,10 @@ def prepare(view: dict) -> dict:
     same two things, so nothing the model saw escapes the check and nothing
     it did not see can ground an answer.
 
-    {url, text (capped), links [(text, url)] (capped), frames, drawn, cut}.
+    {url, text (capped), links [(text, url)] (capped), frames, scripts, tags,
+    drawn, cut}. `scripts` and `tags` (a drawn page's script and lazy-frame
+    addresses and its custom elements' names, render_fetch.fetch_page) are
+    never sent: they only ever refuse "no roles listed" (hidden_list).
 
     `cut`: the page had more text or more links than were sent (TEXT_CAP,
     LINKS_CAP, LINKS_CHARS_CAP, a link too long to send). WHAT WAS CUT WAS
@@ -695,6 +700,8 @@ def prepare(view: dict) -> dict:
         room -= cost
     return {"url": view.get("url") or "", "text": text, "links": links,
             "frames": [f for f in view.get("frames") or [] if _http(f)],
+            "scripts": [s for s in view.get("scripts") or [] if _http(s)],
+            "tags": [t for t in view.get("tags") or [] if isinstance(t, str) and t],
             "drawn": bool(view.get("drawn")), "cut": cut}
 
 
@@ -1040,12 +1047,16 @@ def _on_host(u: str, hosts) -> bool:
 
 
 def board_on_page(page: dict) -> str:
-    """The address of a job board this page links or frames, on a host that
-    is not the page's own; or "". A page with one is not ours to call empty:
-    the board goes to the owner's Boards-we-found queue."""
+    """The address of a job board this page links, frames or loads a script
+    from, on a host that is not the page's own; or "". A page with one is not
+    ours to call empty: the board goes to the owner's Boards-we-found queue.
+
+    A SCRIPT'S ADDRESS COUNTS (2026-12-16): a board a script draws, or a
+    script held back until a visitor moves the mouse (data-rocket-src), leaves
+    no link and no frame on a page drawn without one (render_fetch._EMBEDS)."""
     home = (urllib.parse.urlsplit(page["url"]).hostname or "").lower()
     hosts = _board_hosts()
-    for u in [u for _, u in page["links"]] + list(page["frames"]):
+    for u in [u for _, u in page["links"]] + list(page["frames"]) + list(page.get("scripts") or []):
         h = (urllib.parse.urlsplit(u).hostname or "").lower()
         if h and h != home and _on_host(u, hosts):
             return u
@@ -1111,6 +1122,26 @@ def _whole(quote: str, text: str) -> bool:
     return False
 
 
+# A LINE THAT ANNOUNCES A LIST (2026-12-16): "We are recruiting for the
+# following positions." or "See the openings below." says a list follows it.
+# When no line of the drawn page reads as that list, a script may not have
+# drawn it: one page measured carried such a line over a board whose script
+# waits until a visitor moves the mouse. Asked in both arms; it only refuses.
+FOLLOWING = re.compile(
+    r"\b(?:the\s+)?following\s+(?:open\s+|current\s+|available\s+|new\s+)?(?:" + _OPENING + r")\b"
+    r"|\b(?:" + _OPENING + r")\s+(?:listed\s+|posted\s+|shown\s+)?below\b", re.I)
+# The reasons hidden_list gives, in the order it asks
+FRAMED = "the page has a frame, which is where a board is embedded"
+JOBS_ELEMENT = "an element of the page is named for jobs (a script draws a list into it)"
+ANNOUNCED = "a line of the page announces a list that follows it"
+
+
+def _jobs_element(tag: str) -> bool:
+    """A custom element whose name is about jobs (<recruitment-current-openings>)."""
+    words = re.sub(r"[-_.:]+", " ", tag or "")
+    return "-" in (tag or "") and bool(JOBWORD.search(words) or LISTISH.search(words))
+
+
 def hidden_list(page: dict) -> str:
     """Why this page may have a list we cannot see, or "". The page's own
     sentence that nothing is open does not outweigh any of these, because
@@ -1125,6 +1156,10 @@ def hidden_list(page: dict) -> str:
             return "a link leads to a document"
         if LISTISH.search(t) or (JOBWORD.search(t) and _url_key(u) != here):
             return "a link is about jobs and leads somewhere else"
+    if any(_jobs_element(t) for t in page.get("tags") or []):
+        return JOBS_ELEMENT
+    if any(FOLLOWING.search(ln) for ln in page["text"].splitlines()):
+        return ANNOUNCED
     if role_lines(page):
         return "the page has lines that read as job titles"
     return ""

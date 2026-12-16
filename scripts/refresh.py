@@ -81,6 +81,10 @@ _ATS_HOSTS = (
     # (Eightfold's shared host, app.eightfold.ai, serves every tenant's career
     # site by ?domain=, and Eightfold AI is a company on file: 2026-11-27)
     "eightfold.ai",
+    # (UKG Pro's boards, once UltiPro, and Newton's: a careers page links or
+    # loads them, and the page reader refused only the boards it knew, so a
+    # page linking recruiting.ultipro.ca read as having no board: 2026-12-16)
+    "ukg.net", "ultipro.com", "ultipro.ca", "newtonsoftware.com",
 )
 
 

@@ -138,6 +138,41 @@ def split_location(text: str) -> tuple[str, str]:
     return text.strip(), ""
 
 
+# A MENU'S CHOICES ARE NOT LINES OF THE PAGE (2026-12-16). Chromium's innerText
+# writes out every <option> of a <select> as a line of its own, so an
+# application form's "Position of interest" picker put fourteen titles - and
+# its education picker's "Associate's degree" - into the drawn text, and a
+# made-up answer naming six of them and the degree passed every check as seven
+# roles nobody had opened (a page diagnosis, 2026-12-15). The plain reader drops these elements on
+# purpose (page_reader._NOT_SHOWN); the drawn read now does too, by taking them
+# out of the page before innerText is read. The browser is closed right after,
+# so nothing is changed but the copy being read.
+NOT_TEXT = ("select", "datalist", "template", "option")
+_DROP_NOT_TEXT = ("tags => { for (const e of document.querySelectorAll(tags.join(','))) "
+                  "e.remove(); }")
+# WHAT A SCRIPT WILL LOAD, AND THE ELEMENTS A SCRIPT DRAWS INTO (2026-12-16).
+# A board a script puts on the page leaves no link and no frame when its
+# script has not run: a script delayed until a visitor moves the mouse
+# (data-rocket-src, data-lazy-src), a frame given its address only on a scroll
+# (data-src), or a web component that fetches its list itself
+# (<recruitment-current-openings>, an ADP board). Measured on two pages that
+# would otherwise be read as listing nothing once the menu-word rule landed.
+# Their addresses and the custom elements' names are handed to the page
+# reader, which only ever REFUSES on them (page_reader.board_on_page,
+# hidden_list); nothing is loaded or opened here.
+SCRIPT_ADDRESS_ATTRS = ("src", "data-src", "data-rocket-src", "data-lazy-src")
+MAX_TAGS = 200
+_EMBEDS = ("([attrs, most]) => { const out = [], tags = new Set();"
+           " for (const e of document.querySelectorAll('script, iframe')) {"
+           "  for (const a of attrs) {"
+           "   if (a === 'src' && e.localName === 'iframe') continue;"
+           "   const v = e.getAttribute(a); if (v) out.push(v); } }"
+           " for (const e of document.querySelectorAll('*')) {"
+           "  if (e.localName.includes('-')) tags.add(e.localName);"
+           "  if (tags.size >= most) break; }"
+           " return {scripts: out, tags: Array.from(tags)}; }")
+
+
 class RenderUnavailable(RuntimeError):
     """Playwright is not installed. Callers fall back to the requests path."""
 
@@ -151,12 +186,13 @@ def available() -> bool:
 
 
 def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
-           want_text: bool = False, may=None) -> tuple[str, str, list, str, list, int]:
+           want_text: bool = False, may=None) -> tuple[str, str, list, str, list, int, dict]:
     """Open `url` in the browser and hand back (the address its redirects
     end on, the address the drawn page says it is, its links as [href, text]
     pairs, and - only when asked - its visible text and the addresses of
-    its frames, and the HTTP status the page answered, 0 when the browser
-    gave none).
+    its frames, the HTTP status the page answered, 0 when the browser
+    gave none, and - only when asked - {"scripts": addresses its scripts and
+    lazy frames load, "tags": its custom elements' names}).
 
     THE ONE PLACE A PAGE IS DRAWN HERE. fetch_rendered and fetch_page both
     come through it, so the three robots.txt layers below hold for both and
@@ -194,7 +230,7 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
         else:
             route.continue_()
 
-    text, frames, status = "", [], 0
+    text, frames, status, embeds = "", [], 0, {}
     with sync_playwright() as p:
         browser = p.chromium.launch(env=browser_env())    # no secret in its environment
         ctx = browser.new_context(user_agent=UA,
@@ -217,6 +253,13 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
                 "els => els.map(e => [e.getAttribute('href') || '', "
                 "(e.innerText || '').trim()])")
             if want_text:
+                # what scripts and lazy frames will load, and the custom
+                # elements a script draws into (_EMBEDS), read off the page
+                # as drawn, before anything is taken out of it
+                embeds = page.evaluate(_EMBEDS, [list(SCRIPT_ADDRESS_ATTRS), MAX_TAGS]) or {}
+                # a menu's choices are not lines of the page (NOT_TEXT): out
+                # of the copy being read, BEFORE innerText reads it
+                page.evaluate(_DROP_NOT_TEXT, list(NOT_TEXT))
                 # what a person sees: innerText leaves out scripts, styles
                 # and anything the page hides
                 text = page.evaluate(
@@ -228,7 +271,7 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
             landed = page.url
         finally:
             browser.close()
-    return url, landed, links, text, frames, status
+    return url, landed, links, text, frames, status, embeds
 
 
 def _join(base: str, ref: str) -> str:
@@ -243,10 +286,13 @@ def _join(base: str, ref: str) -> str:
 
 def fetch_page(url: str, *, timeout_ms: int = 25000,
                settle_ms: int = 2200, may=None) -> dict:
-    """{url, text, links, frames}: the drawn page's own address, its visible
-    text, its links as (text, absolute address) pairs and its frames'
-    addresses. For scripts/page_reader.py, which reads a page that lists its
-    roles as plain text; nothing here decides what is a job.
+    """{url, text, links, frames, scripts, tags}: the drawn page's own
+    address, its visible text (a menu's choices left out: NOT_TEXT), its
+    links as (text, absolute address) pairs, its frames' addresses, the
+    absolute addresses its scripts and lazy frames load (SCRIPT_ADDRESS_ATTRS)
+    and its custom elements' names. For scripts/page_reader.py, which reads a
+    page that lists its roles as plain text; nothing here decides what is a
+    job.
 
     A PAGE THAT ANSWERED AN ERROR IS NOT A PAGE (HTTP 400 and up: a bot wall's
     403, a 404, a 503). It raises, so the reader never sends it to a model and
@@ -255,15 +301,20 @@ def fetch_page(url: str, *, timeout_ms: int = 25000,
 
     `may(u)` raises to refuse an address: asked of every redirect hop and of
     the address the drawn page ends on (_drawn)."""
-    _, landed, links, text, frames, status = _drawn(
+    _, landed, links, text, frames, status, embeds = _drawn(
         url, timeout_ms=timeout_ms, settle_ms=settle_ms, want_text=True, may=may)
     if status >= 400:
         raise ValueError(f"the page answered HTTP {status}")
     pairs = [(re.sub(r"\s+", " ", raw or "").strip(), _join(landed, href))
              for href, raw in links if href]
+    embeds = embeds if isinstance(embeds, dict) else {}
     return {"url": landed, "text": text,
             "frames": [u for u in (_join(landed, f) for f in frames if f) if u],
-            "links": [(t, u) for t, u in pairs if u]}
+            "links": [(t, u) for t, u in pairs if u],
+            "scripts": [u for u in (_join(landed, s) for s in embeds.get("scripts") or []
+                                    if isinstance(s, str) and s) if u],
+            "tags": [t.lower() for t in embeds.get("tags") or []
+                     if isinstance(t, str) and "-" in t][:MAX_TAGS]}
 
 
 def fetch_rendered(url: str, *, timeout_ms: int = 25000,
@@ -271,7 +322,7 @@ def fetch_rendered(url: str, *, timeout_ms: int = 25000,
     """Return [{title, location, url}] from a rendered careers page."""
     # relative links are joined to where the redirects ended, as they
     # always were here
-    url, _, links, _, _, _ = _drawn(url, timeout_ms=timeout_ms, settle_ms=settle_ms)
+    url, _, links, _, _, _, _ = _drawn(url, timeout_ms=timeout_ms, settle_ms=settle_ms)
     out, seen = [], set()
 
     # THE COUNT RULE LIVES IN ats.py AND IS IMPORTED, NOT COPIED. This

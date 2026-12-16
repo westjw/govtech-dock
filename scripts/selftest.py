@@ -109653,10 +109653,17 @@ class _SyncPage:
     """The part of Playwright's SYNC page that render_fetch._drawn uses, over
     one canned page (`spec`). innerText and textContent answer differently
     on purpose: a drawn view that asks for the wrong one reads text a person
-    cannot see."""
+    cannot see.
+
+    spec["menus"] ({tag: [lines]}) is what innerText adds for the page's
+    elements of that tag - Chromium writes every <option> of a <select> out
+    as a line - until a script handed a list of tags removes them
+    (render_fetch._DROP_NOT_TEXT). spec["embeds"] is what the script that
+    reads the page's script addresses and custom elements gets
+    (render_fetch._EMBEDS); what it was handed is logged."""
 
     def __init__(self, spec, log):
-        self.spec, self.log = spec, log
+        self.spec, self.log, self.removed = spec, log, set()
 
     @property
     def url(self):
@@ -109680,8 +109687,20 @@ class _SyncPage:
     def eval_on_selector_all(self, selector, script):
         return self.spec["links"] if selector == "a[href]" else self.spec["frames"]
 
-    def evaluate(self, script):
-        return self.spec["text"] if "innerText" in script else self.spec["text_content"]
+    def evaluate(self, script, arg=None):
+        if ".remove()" in script:
+            self.log.append(("removed", list(arg or ())))
+            self.removed |= set(arg or ())
+            return None
+        if "localName" in script:
+            self.log.append(("embeds", arg))
+            return self.spec.get("embeds") or {}
+        if "innerText" in script:
+            self.log.append(("innerText", None))
+            menus = [ln for tag, lines in (self.spec.get("menus") or {}).items()
+                     if tag not in self.removed for ln in lines]
+            return self.spec["text"] + "".join(ln + "\n" for ln in menus)
+        return self.spec["text_content"]
 
 
 @contextlib.contextmanager
@@ -111096,6 +111115,183 @@ def check_a_failed_night_keeps_what_the_page_reader_read() -> int:
     return errors
 
 
+# --- the page reader's own checks, after a page diagnosis (2026-12-16) -------
+#
+# The owner: "we have to do something, like a webscrub ..... this needs to be
+# fixed". A diagnosis that called no model found that the reader's own
+# checks, not the model, kept most of the unread careers pages unread: a chat
+# bubble's frame, a menu's "Support", an in-page anchor, a tracking token. Each
+# rule below was narrowed until the pages that must stay refused stayed
+# refused. Synthetic pages only, as above.
+
+
+def check_the_drawn_page_leaves_out_a_menus_choices() -> int:
+    """A menu's choices are not lines of the drawn page (2026-12-16).
+
+    Chromium's innerText writes every <option> of a <select> out as a line of
+    its own. An application form's "Position of interest" picker put fourteen
+    titles into a careers page's drawn text, and its education picker
+    "Associate's degree": a made-up answer naming six of them and the degree
+    passed every check as seven roles nobody had opened (a page diagnosis,
+    2026-12-15). The
+    plain reader drops these elements on purpose (page_reader._NOT_SHOWN), so
+    render_fetch._drawn now takes <select>, <option>, <datalist> and
+    <template> out of the page it reads BEFORE innerText reads it. Driven over
+    the stub browser, whose innerText shows each kind of element until the
+    page's elements of that kind are removed: dropping a tag from
+    render_fetch.NOT_TEXT, dropping the removal, or reading innerText first
+    fails this check.
+    """
+    import page_reader as pr
+    import render_fetch
+    errors = 0
+    base = "https://acmegov.example.invalid/careers/"
+    menus = {"select": ["Field Technician"], "option": ["Grants Analyst"],
+             "datalist": ["Regional Director"], "template": ["Associate's degree"]}
+    spec = {"landed": base, "status": 200, "text": "Careers\nApply with the form below.\n",
+            "text_content": "", "links": [], "frames": [], "menus": menus}
+    log = []
+    with _fake_sync_playwright(spec, log):
+        got = render_fetch.fetch_page("https://acmegov.example.invalid/open")
+    lines = (got.get("text") or "").splitlines()
+    shown = [ln for v in menus.values() for ln in v if ln in lines]
+    if shown or "Careers" not in lines:
+        errors += fail(f"the drawn page's text holds {shown} from a <select>, <option>, <datalist> "
+                       f"or <template>: a menu's choices are not lines of the page, and a title "
+                       f"read off them is a role nobody opened")
+    order = [k for k, _ in log if k in ("removed", "innerText")]
+    if order != ["removed", "innerText"]:
+        errors += fail(f"the drawn read asked the page {order}: the menus are taken out once, "
+                       f"before innerText is read")
+    # ...and what that closes: a made-up answer that lists the menu's choices
+    answer = {"page_kind": "listings", "none_quote": "", "roles": [
+        {"title": t, "location": "", "url": ""}
+        for t in ("Field Technician", "Grants Analyst", "Associate's degree")]}
+    with_menus = spec["text"] + "".join(ln + "\n" for v in menus.values() for ln in v)
+    before = pr.judge(answer, pr.prepare(_pr_view(with_menus, drawn=True, url=base)))
+    with _fake_sync_playwright(spec, []):
+        after = pr.judge(answer, pr.prepare(pr.drawn_view(base)))
+    if before.get("kind") != "listings" or after.get("kind") != "rejected":
+        errors += fail(f"an answer listing a form's menu choices was read as {after} off the drawn "
+                       f"page (and as {before.get('kind')} off a text that holds them): no choice "
+                       f"of a menu is a role the page lists")
+    return errors
+
+
+def check_page_reader_sees_a_board_a_script_loads() -> int:
+    """A board a script loads, an element a script draws a list into, and a
+    line that announces a list each refuse "no roles listed" (2026-12-16).
+
+    Before the unquoted arm is ever turned on, the reader has to see what a
+    page loads and not only what it shows. Two careers pages measured on
+    2026-12-15 were held only because that arm is off: one carries an ADP
+    board as a web component (an element named for current openings, its
+    script from adp.com), the other a Newton board behind a script held back
+    until a visitor moves the mouse (data-rocket-src) under the line
+    "recruiting for the following positions." A third links a UKG (UltiPro)
+    board, a host no list knew. So render_fetch hands the reader the
+    addresses the page's scripts and lazy frames load and its custom
+    elements' names; board_on_page asks those addresses; UKG, UltiPro and
+    Newton are job-board hosts (refresh._ATS_HOSTS); and hidden_list refuses
+    a custom element named for jobs and a line announcing a list, in both
+    arms. Each only refuses.
+    """
+    import page_reader as pr
+    import refresh
+    import render_fetch
+    errors = 0
+    base = "https://acmegov.example.invalid/careers/"
+    newton = "https://acmegov.newtonsoftware.com/career/CareerHome.action"
+    spec = {"landed": base, "status": 200, "text": "Careers\n", "text_content": "",
+            "links": [], "frames": [],
+            "embeds": {"scripts": ["/wp-content/app.js", newton, "", 7],
+                       "tags": ["Recruitment-Current-Openings", "my-widget", "notcustom", 3]}}
+    log = []
+    with _fake_sync_playwright(spec, log):
+        got = render_fetch.fetch_page("https://acmegov.example.invalid/open")
+    asked = next((a for k, a in log if k == "embeds"), None)
+    if got.get("scripts") != ["https://acmegov.example.invalid/wp-content/app.js", newton] \
+            or got.get("tags") != ["recruitment-current-openings", "my-widget"]:
+        errors += fail(f"the drawn page hands over scripts {got.get('scripts')} and elements "
+                       f"{got.get('tags')}: each address joined to where the page ended, and only "
+                       f"custom elements' names (they have a hyphen)")
+    if not (isinstance(asked, list) and set(asked[0]) >= {"src", "data-src", "data-rocket-src",
+                                                          "data-lazy-src"}):
+        errors += fail(f"the drawn read asked for the addresses in {asked}: a script held back "
+                       f"until a visitor moves (data-rocket-src, data-lazy-src) or a frame given "
+                       f"its address on a scroll (data-src) is where a board loads from")
+    # page_reader.drawn_view and prepare keep them (http addresses only)
+    keep = render_fetch.fetch_page
+    try:
+        render_fetch.fetch_page = lambda url, **kw: {
+            "url": base, "text": "Careers", "links": [], "frames": [],
+            "scripts": [newton, "javascript:void(0)"], "tags": ["job-listings"]}
+        view = pr.drawn_view(base)
+    finally:
+        render_fetch.fetch_page = keep
+    sent = pr.prepare(view)
+    if sent.get("scripts") != [newton] or sent.get("tags") != ["job-listings"]:
+        errors += fail(f"page_reader's drawn page holds scripts {sent.get('scripts')} and "
+                       f"elements {sent.get('tags')}: what the drawn read found is what the "
+                       f"hidden-list tests ask")
+    said = dict(_PR_NONE_ANSWER)
+    silent = {"page_kind": "none_posted", "roles": [], "none_quote": ""}
+    BOARD = "a job board is linked on the page"
+
+    def verdict(answer, text=_PR_NONE, links=(), scripts=(), tags=()):
+        view = dict(_pr_view(text, links, drawn=True), scripts=list(scripts), tags=list(tags))
+        got = pr.judge(answer, pr.prepare(view))
+        return got.get("kind"), got.get("why")
+
+    if verdict(said) != ("none_posted", "quoted"):
+        errors += fail(f"the fixture this check stands on is read as {verdict(said)}")
+    cases = [
+        ("a script from a Newton board", dict(scripts=[newton]), BOARD),
+        ("a script from a UKG board", dict(scripts=["https://acme.ukg.net/careers/widget.js"]), BOARD),
+        ("a link to an UltiPro board (.ca)",
+         dict(links=[("Apply Today!", "https://recruiting.ultipro.ca/ACM5000/JobBoard/abc/")]), BOARD),
+        ("a frame's lazy address on an UltiPro board (.com)",
+         dict(scripts=["https://recruiting2.ultipro.com/ACM1000/JobBoard/abc/"]), BOARD),
+        ("a script from adp.com", dict(scripts=["https://synerg.adp.com/config/x.js"]), BOARD),
+        ("an element named for current openings", dict(tags=["recruitment-current-openings"]),
+         pr.JOBS_ELEMENT),
+        ("an element named for a job list", dict(tags=["acme-job-listings"]), pr.JOBS_ELEMENT),
+        ("a line announcing the following positions",
+         dict(text=_PR_NONE + "\nCurrently we're recruiting for the following positions."), pr.ANNOUNCED),
+        ("a line pointing at the openings below",
+         dict(text=_PR_NONE + "\nExplore our open positions below and apply."), pr.ANNOUNCED),
+        ("a line pointing at the roles listed below",
+         dict(text=_PR_NONE + "\nSee the roles listed below."), pr.ANNOUNCED),
+        # ...and what is no sign
+        ("a script from a host that runs no board",
+         dict(scripts=["https://cdn.example.invalid/app.js"]), "quoted"),
+        ("a script from the page's own host",
+         dict(scripts=["https://acmegov.example.invalid/wp-content/app.js"]), "quoted"),
+        ("custom elements named for nothing about jobs",
+         dict(tags=["my-widget", "next-route-announcer", "wistia-tag-manager"]), "quoted"),
+        ("a line that follows nothing about jobs",
+         dict(text=_PR_NONE + "\nWe follow the following principles in all we do."), "quoted"),
+    ]
+    for what, kw, want in cases:
+        got = verdict(said, **kw)
+        if got[1] != want:
+            errors += fail(f"a page saying no role is open, with {what}: read as {got}, want {want}")
+    with _pr_unquoted(True):
+        got = verdict(silent, text=_PR_MARKETING + "\nWe are hiring for the following roles:")
+        ctrl = verdict(silent, text=_PR_MARKETING)
+    if ctrl != ("none_posted", "unquoted") or got != ("rejected", pr.ANNOUNCED):
+        errors += fail(f"with the unquoted arm on, a careers page whose line announces a list was "
+                       f"read as {got} (the page without it: {ctrl}): the line refuses in both arms")
+    for host in ("ukg.net", "ultipro.com", "ultipro.ca", "newtonsoftware.com"):
+        if host not in refresh._ATS_HOSTS:
+            errors += fail(f"refresh._ATS_HOSTS lacks {host}: a board there reads as no board at all "
+                           f"to the page reader, and as another company's site to refresh")
+    if refresh._someone_elses_site("https://www.acmegov.example.invalid",
+                                   "https://recruiting.ultipro.ca/ACM5000/JobBoard/abc/"):
+        errors += fail("an UltiPro board read as another company's site: it is the filing cabinet")
+    return errors
+
+
 def main() -> int:
     errors = 0
     # THE SUITE MUST NOT WRITE TO WHAT IT CHECKS. Two checks stub write_atomic
@@ -111730,6 +111926,8 @@ def main() -> int:
     errors += check_page_reader_confirms_a_drawn_listing_with_no_call()
     errors += check_page_reader_keeps_a_place_the_page_still_shows()
     errors += check_a_failed_night_keeps_what_the_page_reader_read()
+    errors += check_the_drawn_page_leaves_out_a_menus_choices()
+    errors += check_page_reader_sees_a_board_a_script_loads()
     errors += check_a_long_location_is_published_short()
     errors += check_hirebridge_and_applicantpro_read_what_their_boards_publish()
     errors += check_teamtailor_is_read_and_found_as_its_sites_are()
