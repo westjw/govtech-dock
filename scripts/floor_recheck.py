@@ -59,7 +59,11 @@ WHAT A CHECK DOES, AND WHAT IT WILL NOT SAY.
 
 Rows whose floor is a browser's to read (fetchability js-walled, image, picture,
 pdf) AND already carry an address are not fetched: a fetch of them learns
-nothing. Inside 90 days they are listed for a browser or a reader to open.
+nothing. Inside 90 days they are listed for a browser or a reader to open;
+further out they are counted and listed apart (`browser_later`), each with the
+day it joins that list. They were dropped from the plan without a word (on
+2026-12-16, 23 of the catalogue's 179 rows were in no count and no list), so
+every row now lands in exactly one of plan()'s lists.
 """
 from __future__ import annotations
 
@@ -143,6 +147,8 @@ def plan(conferences: list, today: dt.date) -> dict:
     due        floors to ask about now, nearest event first
     waiting    asked recently enough; each with the day it falls due
     browser    has an address, but a browser or a reader must open it (<= 90 days)
+    browser_later   the same, more than 90 days out: not opened yet; each row's
+               `next_due` is the day it joins `browser`
     held_done  an edition already held whose floor is staged with names: captured
     held_old   held more than 180 days ago: the dates engine's
     undated    no date we can read - the dates engine's
@@ -152,8 +158,8 @@ def plan(conferences: list, today: dt.date) -> dict:
     held within the last 180 days is asked every 30 days until its floor is
     staged, and the list is ordered by distance from today on either side.
     """
-    out = {"due": [], "waiting": [], "browser": [], "held_done": [], "held_old": [],
-           "undated": [], "never": []}
+    out = {"due": [], "waiting": [], "browser": [], "browser_later": [], "held_done": [],
+           "held_old": [], "undated": [], "never": []}
     for c in conferences:
         if sweep.never_swept(c):
             out["never"].append(c)
@@ -179,6 +185,9 @@ def plan(conferences: list, today: dt.date) -> dict:
         if c.get("exhibitor_url") and c.get("fetchability") in BROWSER_ONLY:
             if days_out <= CADENCE[0][0]:
                 out["browser"].append(row)
+            else:
+                row["next_due"] = start - dt.timedelta(days=CADENCE[0][0])
+                out["browser_later"].append(row)
             continue
         if last is None or (today - last).days >= gap:
             out["due"].append(row)
@@ -187,6 +196,7 @@ def plan(conferences: list, today: dt.date) -> dict:
     out["due"].sort(key=lambda r: (abs(r["days_out"]), key(r["conf"])))
     out["waiting"].sort(key=lambda r: r["next_due"])
     out["browser"].sort(key=lambda r: abs(r["days_out"]))
+    out["browser_later"].sort(key=lambda r: (r["days_out"], key(r["conf"])))
     return out
 
 
@@ -403,7 +413,8 @@ def _show(p: dict, today: dt.date, limit: int) -> None:
         return (f"  {r['days_out']:4}d  every {r['every']:2}d  last {last:10}  "
                 f"{key(c)[:30]:30} {'url' if c.get('exhibitor_url') else 'NO URL'}")
     print(f"floor recheck, {today.isoformat()}: {len(p['due'])} due, {len(p['waiting'])} not yet, "
-          f"{len(p['browser'])} for a browser, {len(p['held_done'])} past editions already captured, "
+          f"{len(p['browser'])} for a browser, {len(p['browser_later'])} for a browser later "
+          f"(more than {CADENCE[0][0]} days out), {len(p['held_done'])} past editions already captured, "
           f"{len(p['held_old'])} held over {HELD_WINDOW} days ago and {len(p['undated'])} undated "
           f"(dates engine), {len(p['never'])} never swept")
     if p["due"]:
@@ -414,6 +425,12 @@ def _show(p: dict, today: dt.date, limit: int) -> None:
         print("\nNEEDS A BROWSER OR READER (address on file, the list is not in the page's text):")
         for r in p["browser"]:
             print(f"  {r['days_out']:4}d  {key(r['conf'])[:30]:30} {r['conf'].get('exhibitor_url')}")
+    if p["browser_later"]:
+        print(f"\nFOR A BROWSER LATER (the same, more than {CADENCE[0][0]} days out; "
+              f"each joins the list above on the day shown):")
+        for r in p["browser_later"]:
+            print(f"  {r['days_out']:4}d  from {r['next_due'].isoformat()}  {key(r['conf'])[:30]:30} "
+                  f"{r['conf'].get('exhibitor_url')}")
 
 
 def main() -> int:
@@ -472,6 +489,9 @@ def main() -> int:
                     for r in p["due"]],
             "browser": [{"event_tag": key(r["conf"]), "url": r["conf"].get("exhibitor_url"),
                          "days_out": r["days_out"]} for r in p["browser"]],
+            "browser_later": [{"event_tag": key(r["conf"]), "url": r["conf"].get("exhibitor_url"),
+                               "days_out": r["days_out"], "from": r["next_due"].isoformat()}
+                              for r in p["browser_later"]],
             "outcomes": {k: {"kind": o["kind"], "note": o["note"],
                              "exhibitor_url": o.get("exhibitor_url")} for k, o in outcomes.items()},
         }, indent=1) + "\n")

@@ -3488,7 +3488,10 @@ same test the sweep and the intake use.
 - **What it will not do:** write to the board's companies, name a company
   govtech, or fetch a floor drawn by a script, an image or a PDF (rows with
   `fetchability` js-walled / image / picture / pdf and an address are listed
-  for a browser or reader inside 90 days). A staged floor goes on through
+  for a browser or reader inside 90 days; further out they are counted and
+  listed apart, `browser_later`, each with the day it joins that list - until
+  2026-12-16 they were in no count, no list and no `--json`, 23 of 179 rows).
+  Every row lands in exactly one of `plan()`'s lists. A staged floor goes on through
   `read_floor.py` and `conference_intake.py` exactly as before.
 - **Not covered:** the staged chapter registries (state_events.json,
   national_events.json) - `find_event_directories.py` owns those.

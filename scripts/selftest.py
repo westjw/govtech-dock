@@ -61111,6 +61111,8 @@ def check_floor_recheck_follows_the_date_and_never_calls_absence_final() -> int:
         row("Never-sled", "February 3, 2027", sled=False),
         row("Walled-near", "February 4, 2027", exhibitor_url="https://w.test/x", fetchability="js-walled"),
         row("Walled-far", "August 4, 2027", exhibitor_url="https://w.test/y", fetchability="js-walled"),
+        row("Walled-90", "April 1, 2027", exhibitor_url="https://w.test/z", fetchability="image"),
+        row("Walled-91", "April 2, 2027", exhibitor_url="https://w.test/v.pdf", fetchability="pdf"),
     ]
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-plan-"))
     saved_plan_data = sw.DATA
@@ -61124,7 +61126,8 @@ def check_floor_recheck_follows_the_date_and_never_calls_absence_final() -> int:
         shutil.rmtree(tmp, ignore_errors=True)
     got = {k: [fr.key(r["conf"] if isinstance(r, dict) and "conf" in r else r) for r in v] for k, v in p.items()}
     want = {"due": ["Near-new", "Near-stale", "Past", "Mid-stale", "Far-stale"],
-            "waiting": None, "browser": ["Walled-near"], "held_done": ["Past-captured"],
+            "waiting": None, "browser": ["Walled-near", "Walled-90"],
+            "browser_later": ["Walled-91", "Walled-far"], "held_done": ["Past-captured"],
             "held_old": ["Past-old"],
             "undated": ["Undated"], "never": ["Never-harvest", "Never-sled"]}
     for k, w in want.items():
@@ -61132,10 +61135,41 @@ def check_floor_recheck_follows_the_date_and_never_calls_absence_final() -> int:
             errors += fail(f"floor_recheck.plan: {k} = {got[k]}, expected {w}")
     if sorted(got["waiting"]) != ["Far-fresh", "Mid-fresh", "Near-fresh"]:
         errors += fail(f"floor_recheck.plan: waiting = {got['waiting']}")
-    if "Walled-far" in got["due"] + got["waiting"] + got["browser"]:
+    if {"Walled-91", "Walled-far"} & set(got["due"] + got["waiting"] + got["browser"]):
         errors += fail("a browser-only floor more than 90 days out is listed for a browser")
-    if sum(len(v) for v in got.values()) != len(rows) - 1:           # Walled-far is in no list
-        errors += fail("floor_recheck.plan lost or doubled a conference")
+    # EVERY ROW IN EXACTLY ONE LIST (2026-12-16): a browser-only floor more
+    # than 90 days out was dropped from the plan without a word - 23 of the
+    # catalogue's 179 rows were in no count, no list and no --json - so it is
+    # counted apart (browser_later), with the day it joins the browser list
+    placed = sorted(t for v in got.values() for t in v)
+    if placed != sorted(fr.key(r) for r in rows):
+        errors += fail(f"floor_recheck.plan lost or doubled a conference: {len(placed)} placed of {len(rows)}")
+    joins = {fr.key(r["conf"]): r["next_due"] for r in p.get("browser_later", [])}
+    for tag, day in (("Walled-91", D(2027, 1, 2)), ("Walled-far", D(2027, 5, 6))):
+        if joins.get(tag) != day:
+            errors += fail(f"floor_recheck.plan: {tag} joins the browser list on {joins.get(tag)}, expected {day}")
+    shown = io.StringIO()
+    with contextlib.redirect_stdout(shown):
+        fr._show(p, today, fr.DEFAULT_LIMIT)
+    shown = shown.getvalue()
+    if "2 for a browser later" not in shown or "from 2027-05-06  Walled-far" not in shown:
+        errors += fail("floor_recheck's report does not count and list the browser-only floors more than "
+                       "90 days out")
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-plan-json-"))
+    saved = (fr.DATA, sw.DATA, sys.argv)
+    try:
+        fr.DATA = sw.DATA = tmp
+        (tmp / "conferences.json").write_text(json.dumps({"conferences": rows}))
+        sys.argv = ["floor_recheck.py", "--today", today.isoformat(), "--json", str(tmp / "plan.json")]
+        with contextlib.redirect_stdout(io.StringIO()):
+            fr.main()
+        later = json.loads((tmp / "plan.json").read_text()).get("browser_later")
+    finally:
+        fr.DATA, sw.DATA, sys.argv = saved
+        shutil.rmtree(tmp, ignore_errors=True)
+    if later != [{"event_tag": "Walled-91", "url": "https://w.test/v.pdf", "days_out": 91, "from": "2027-01-02"},
+                 {"event_tag": "Walled-far", "url": "https://w.test/y", "days_out": 215, "from": "2027-05-06"}]:
+        errors += fail(f"floor_recheck --json: browser_later = {later}")
 
     # ---- a check, against pages that are not real
     names = ["Alder Systems Inc", "Birch Water Technologies LLC", "Cedar Fleet Solutions Inc",
