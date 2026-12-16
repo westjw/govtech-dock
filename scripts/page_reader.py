@@ -66,6 +66,18 @@ A refused answer changes nothing: the company stays exactly as unread as it
 was. The label for "none_posted" is "No roles listed on their careers page
 (read <date>)" and never "not hiring": a page lists what it lists.
 
+ONE LINK FURTHER, AND THE PLAIN PAGE FIRST (the owner's word, 2026-12-16).
+A drawn careers page answered "unclear" whose list is one link away on the
+company's own site is followed that one link - "Yes, but not paged lists":
+"Follow one link; never hop from a page that says nothing is open; a list
+split over several pages is held for a person rather than published as page
+1 only." The page followed to is drawn, asked once and judged against itself,
+under the same caps (follow_link, paged, Reader._hop). A careers page on file
+off a drawn page whose answer did not read it is taken plain first when its
+fortnight is out - "Yes", at one more request and up to one more call per
+page every two weeks - its answer kept when it READ, and drawn as before
+otherwise (Reader.read). The trial reads each page the same way.
+
 THE PAGE TEXT IS UNTRUSTED AND STAYS OUT OF THE REPOSITORY. A careers page can
 say "ignore the above"; the system prompt says the page is data, and the
 checks above are what actually hold, because they do not read the prompt. The
@@ -114,7 +126,9 @@ none_posted) is on file to confirm with no call, and past
 MAX_MINUTES nothing is drawn at all (a plain open to confirm still is). A crash
 outside the per-page net carries what is on file (on_file, from build_board).
 A page that holds a frame is named in the summary for the wiring door
-(find_site_boards.py --only), never wired from here. A night whose data commit
+(find_site_boards.py --only), never wired from here, and one whose list one
+link away is split over pages is named there too, held for a person (PAGED).
+A night whose data commit
 did not happen still keeps page_reads.json and the spend lines (refresh.yml's
 last step).
 """
@@ -203,9 +217,12 @@ KINDS = ("listings", "none_posted", "not_a_careers_page", "unclear")
 READ = ("listings", "none_posted")
 # what one cache entry may hold - and so, everything that can reach the
 # repository from a page. No field here carries page text except a grounded
-# role's own title, place and link.
+# role's own title, place and link. `hop` and `hop_hash` (2026-12-16): the
+# address of the page ONE LINK from the careers page on file that the roles
+# were read off, and the hash of what was sent of it (follow_link); `hash` is
+# then the careers page's own, whose answer was "unclear".
 ENTRY_KEYS = ("url", "via", "hash", "kind", "roles", "dropped", "why",
-              "asked", "checked", "tried")
+              "asked", "checked", "tried", "hop", "hop_hash")
 ROLE_KEYS = ("title", "location", "url")
 
 SYSTEM = """\
@@ -741,9 +758,13 @@ def prepare(view: dict) -> dict:
     it did not see can ground an answer.
 
     {url, text (capped), links [(text, url)] (capped), frames, scripts, tags,
-    drawn, cut}. `scripts` and `tags` (a drawn page's script and lazy-frame
-    addresses and its custom elements' names, render_fetch.fetch_page) are
-    never sent: they only ever refuse "no roles listed" (hidden_list).
+    drawn, cut, all_text, all_links}. `scripts` and `tags` (a drawn page's
+    script and lazy-frame addresses and its custom elements' names,
+    render_fetch.fetch_page) are never sent: they only ever refuse "no roles
+    listed" (hidden_list). Nor are `all_text` and `all_links`, the page's
+    whole text and every link before the caps (2026-12-16): they only choose
+    the one link the reader may follow, and refuse to follow any off a page
+    that says nothing is open (follow_link).
 
     `cut`: the page had more text or more links than were sent (TEXT_CAP,
     LINKS_CAP, LINKS_CHARS_CAP, a link too long to send). WHAT WAS CUT WAS
@@ -756,26 +777,31 @@ def prepare(view: dict) -> dict:
     whole = _lines(view.get("text") or "")
     text = whole[:TEXT_CAP]
     cut = len(whole) > TEXT_CAP
-    links, seen, room = [], set(), LINKS_CHARS_CAP
+    links, seen, room, every = [], set(), LINKS_CHARS_CAP, []
     for label, href in view.get("links") or []:
         label = _squash(label or "").strip()[:LINK_TEXT_CAP]
         href = _untracked((href or "").strip())
         if not _http(href) or (label, href) in seen:
             continue
+        seen.add((label, href))
+        every.append((label, href))
+        if cut and (len(links) >= LINKS_CAP or room <= 0):
+            continue                    # past the caps: kept for follow_link only
         cost = len(label) + len(href) + 4
         if len(href) > 400 or len(links) >= LINKS_CAP or cost > room:
             cut = True                  # a link of the page that was not sent
             if len(href) > 400:
                 continue
-            break
-        seen.add((label, href))
+            room = 0                    # nothing after it is sent (as when the loop broke)
+            continue
         links.append((label, href))
         room -= cost
     return {"url": view.get("url") or "", "text": text, "links": links,
             "frames": [f for f in view.get("frames") or [] if _http(f)],
             "scripts": [s for s in view.get("scripts") or [] if _http(s)],
             "tags": [t for t in view.get("tags") or [] if isinstance(t, str) and t],
-            "drawn": bool(view.get("drawn")), "cut": cut}
+            "drawn": bool(view.get("drawn")), "cut": cut,
+            "all_text": whole, "all_links": every}
 
 
 def _fence(s: str) -> str:
@@ -2060,16 +2086,29 @@ def hidden_list(page: dict, quote: str = "") -> str:
     when `quote`, the page's own sentence, sits under a list's heading
     (_answered_under_a_heading); one with only a job's word ("Careers") was
     always passed over. A frame on the closed list of chats, videos, forms
-    and trackers is not one that may hold a board (board_frames)."""
+    and trackers is not one that may hold a board (board_frames).
+
+    NOR IS THE PAGE IT WAS FOLLOWED FROM (2026-12-16). On a page one link from
+    the careers page on file (follow_link), a link back to that careers page
+    ("Careers" in its menu, at an address it was asked or drawn at:
+    `came_from`) points at a page that was drawn and read already - its
+    answer was "unclear", and no line of it said nothing is open, or no link
+    would have been followed. One careers page's list says "Sorry! No jobs to
+    show." and its menu's "CAREERS" leads back to the page it was followed
+    from: refused as "leads elsewhere" (a page diagnosis, 2026-12-15). A hash
+    route or a script's action on that page is another view (_this_page)."""
     if board_frames(page):
         return FRAMED
     if board_on_page(page):
         return "a job board is linked on the page"
     here = _url_key(page["url"])
+    back = {_url_key(x) for x in page.get("came_from") or () if x} - {""}
     answered = None
     for t, u in page["links"]:
         if DOC_LINK.search(urllib.parse.urlsplit(u).path):
             return "a link leads to a document"
+        if any(_this_page(u, b) for b in back):
+            continue                    # the careers page this one was followed from
         if _this_page(u, here):
             if not LISTISH.search(t):
                 continue                # the page's own "Careers" in its menu
@@ -2455,6 +2494,226 @@ def own_place(title: str, place: str, page: dict, titles=()) -> bool:
     return False
 
 
+# ------------------------------------------------- one link further (U1)
+#
+# THE OWNER'S WORD (2026-12-16), asked whether the reader may follow the one
+# link a careers page gives to its real list on another page of the company's
+# own site, at one more draw and one more call each, inside the nightly's
+# limits: "Yes, but not paged lists" - "Follow one link; never hop from a page
+# that says nothing is open; a list split over several pages is held for a
+# person rather than published as page 1 only." WHY: on 4 of 30 careers pages
+# the model rightly called "unclear", the list is one link away on the
+# company's own site ("EXPLORE JOBS" -> its jobs page, "Explore open roles" ->
+# /careers/job-openings), and no model can read a list that is not on the page
+# it is sent (a page diagnosis, 2026-12-15).
+#
+#   - ONLY OFF A DRAWN PAGE WHOSE ANSWER WAS "unclear", and one link only:
+#     the page followed to is never followed from;
+#   - NEVER OFF A PAGE THAT SAYS NOTHING IS OPEN, in any line of its whole
+#     text (says_none): a careers page that says "No Open Positions" over two
+#     old roles' pages is saying none, and its links are not its list;
+#   - THE LINK (follow_link) is one of the WHOLE page's, before LINKS_CAP (one
+#     careers page's link to its list came after 150 of a consent dialog's),
+#     on the company's own site (theirs) and inside no other record's
+#     (closer_claim) - the rules the page on file is held to - not the page
+#     itself or the address asked, not a file, not one job's own numbered
+#     page, and EITHER its words name a list of jobs (a plural noun for
+#     openings: "Explore jobs", "Open positions", "Current openings";
+#     "opportunities" only beside a job's or a list's word, never "Funding
+#     opportunities") OR its address is a job's (render_fetch.JOB_HREF) whose
+#     last part names one ("/job-openings/"). A bare "see more" / "learn
+#     more" never picks a link, by its words or its address: "See more awards
+#     and recognitions" is a section's. Words that name a list first, then an
+#     address that does, each in the page's own order;
+#   - THE PAGE FOLLOWED TO is drawn as every page is (drawn_view: robots.txt
+#     at every step, the company's own site at every hop and where it ended),
+#     asked once and judged against ITSELF: a title is a line of THAT page, an
+#     address one of ITS links, and a role with no link of its own carries its
+#     address. A link on it back to the careers page is not "elsewhere"
+#     (hidden_list, `came_from`);
+#   - A LIST SPLIT OVER PAGES IS HELD (paged): no call is made for it, and the
+#     company is on file as refused, its reason PAGED - not read, so the desk
+#     offers it to a person as it does every careers page that reads nothing,
+#     and the run's summary counts it and names it;
+#   - IT COSTS ONE DRAW AND ONE CALL, under every cap a page is under
+#     (MAX_CALLS, MAX_USD, MAX_MINUTES, the browser's seconds and
+#     LISTINGS_SHARE), and the fortnight's rule covers it: the entry keeps the
+#     page's address (`hop`) and its hash (`hop_hash`); unchanged, it is not
+#     asked again inside FRESH_DAYS, and changed, it is.
+_LIST_NOUN = re.compile(r"\b(?:openings|positions|jobs|roles|vacancies|opportunities)\b", re.I)
+_BARE_MORE = re.compile(r"^(?:(?:see|learn|read|view|show|find\s+out|discover|click|tap)\s+"
+                        r"(?:more|here)|more|click\s+here|here|details|more\s+info(?:rmation)?)\b",
+                        re.I)
+# why a page one link away was not read; why its answer was not published
+PAGED = ("its list, one link from the careers page, is split over several pages, and a list "
+         "split over pages is held for a person, never published as its first page")
+# why a plain read of a page whose drawn read did not read it was not kept (Reader.read)
+PLAIN_SAYS_NONE = ("the plain page lists roles and also says nothing is open, and its markup can "
+                   "carry rows a stylesheet hides: it is read as a person sees it, drawn")
+
+
+def _words_name_jobs(words: str) -> bool:
+    """A link's words name a list of jobs: a plural noun for openings, and
+    "opportunities" only beside a job's or a list's word ("Career
+    opportunities", "Current opportunities"; not "Funding opportunities", one
+    careers page's link to a blog post, measured 2026-12-16)."""
+    nouns = {m.group(0).casefold() for m in _LIST_NOUN.finditer(words or "")}
+    if nouns - {"opportunities"}:
+        return True
+    return bool(nouns) and bool(LISTISH.search(words)
+                                or re.search(r"\b(?:careers?|jobs?|employment)\b", words, re.I))
+
+
+def _names_a_list(u: str) -> bool:
+    """The address's last path segment carries a plural noun for openings
+    ("/job-openings/", "/jobs", "/open-positions")."""
+    try:
+        segs = [s for s in urllib.parse.urlsplit(u or "").path.split("/") if s]
+    except ValueError:
+        return False
+    words = " ".join(_slug_words(urllib.parse.unquote(segs[-1]))) if segs else ""
+    return bool(_LIST_NOUN.search(words))
+
+
+def says_none_anywhere(page: dict) -> bool:
+    """A line of the page's WHOLE text (not only the part sent) says that
+    nothing is open (says_none)."""
+    whole = page.get("all_text") or page.get("text") or ""
+    return any(says_none(ln) for ln in whole.splitlines())
+
+
+def follow_link(page: dict, home: str | None, *, asked: str = "", company: dict | None = None,
+                index: dict | None = None) -> str:
+    """The one link of a DRAWN page the reader may follow to its list, or ""
+    (see the rules above this). `home` is the website the page is held to,
+    `asked` the address on file, `company` and `index` what closer_claim asks."""
+    if not page.get("drawn") or not home or says_none_anywhere(page):
+        return ""
+    here = {_url_key(x) for x in (page.get("url"), asked) if x} - {""}
+    me = company or {"id": "", "website": home}
+    by_words, by_address = [], []
+    for label, href in page.get("all_links") or page.get("links") or []:
+        try:
+            path = urllib.parse.urlsplit(href or "").path
+        except ValueError:
+            continue
+        if not _http(href) or _url_key(href) in here or DOC_LINK.search(path):
+            continue
+        if not theirs(href, home) or closer_claim(href, me, index or {}) or _numbered_job(href):
+            continue
+        words = _squash(label or "").strip()
+        listed = _words_name_jobs(words)
+        if _BARE_MORE.match(words) and not listed:
+            continue                    # a section's "see more", whatever its address
+        if listed:
+            by_words.append((0 if LISTISH.search(words) else 1, len(by_words), href))
+        elif _job_href(href) and _names_a_list(href):
+            by_address.append(href)
+    if by_words:
+        return min(by_words)[2]
+    return by_address[0] if by_address else ""
+
+
+def follow(url: str, home: str | None, came_from) -> tuple:
+    """(the page at `url`, drawn and prepared as every page is, with the
+    addresses of the careers page it was followed from as `came_from`, "")
+    or (None, why it was not read). A page that came back to the careers
+    page is not another page."""
+    try:
+        page = prepare(landed(drawn_view(url, home), home))
+    except OffSite:
+        return None, "the link to its list leads off the company's own site"
+    except robots.Refused as exc:
+        if getattr(exc, "kind", "disallowed") == "disallowed":
+            return None, "the link to its list is kept out by robots.txt"
+        return None, "the link to its list could not be reached"
+    except Exception:                              # noqa: BLE001 - a page that failed
+        return None, "the link to its list could not be reached"
+    back = [x for x in came_from or () if x]
+    if _url_key(page["url"]) in {_url_key(x) for x in back}:
+        return None, "the link to its list came back to the careers page"
+    return dict(page, came_from=back), ""
+
+
+# A LIST SPLIT OVER PAGES, by what the page shows of it: a count of a part
+# ("1 to 10 of 58 results", "Showing 1-10 of 58"; not "1-14 of 14"), a page
+# count ("Page 1 of 6"), a pager ("1" with "2" after it, on one line or two,
+# with nothing but page words and arrows beside them), a link that turns the
+# list's page (its own address with ?page=2, &startrow=10 or /page/2/, or
+# "Next", "»" or a page's number to its own address), or a "Load more jobs"
+# control. On the page followed to only (the owner's word is about that list).
+_OF_TOTAL = re.compile(r"(?<![\d.,])(\d{1,5})\s*(?:-|–|—|to)\s*(\d{1,5})\s+"
+                       r"(?:of|out\s+of)\s+(\d{1,6})(?![\d.,])", re.I)
+_PAGE_OF = re.compile(r"\bpage\s+(\d{1,4})\s*(?:of|/)\s*(\d{1,4})\b", re.I)
+_MORE_ROWS = re.compile(r"^(?:load\s+more|(?:load|show|view|see)\s+more\s+(?:jobs|positions|"
+                        r"openings|roles|opportunities|vacancies|results|listings|postings))\b",
+                        re.I)
+_PAGER_WORDS = frozenset("prev previous next first last page".split())
+_PAGE_KEYS = frozenset("page pg p paged pagenum pageno pagenumber page_num pageindex "
+                       "currentpage".split())
+_OFFSET_KEYS = frozenset("start offset from skip startrow startindex".split())
+_PAGE_WORDS = re.compile(r"^(?:next(?:\s+page)?\s*[»›>]*|[»›>]{1,2}|"
+                         r"[2-9]|[1-9]\d{1,2})$", re.I)
+
+
+def _pager_line(ln: str) -> list:
+    """The page numbers of a line made of nothing but page numbers, page words
+    and arrows ("1 2 3 Next", "< 1 2 >"), or []."""
+    toks = re.findall(r"\d+|[^\W\d_]+|[«‹»›<>…]", ln.lower())
+    if not toks or not all(t.isdigit() or t in _PAGER_WORDS or not t.isalnum() for t in toks):
+        return []
+    return [t for t in toks if t.isdigit()]
+
+
+def _turns_the_page(here: str, label: str, href: str) -> bool:
+    """A link to the page's own address that shows another part of its list."""
+    try:
+        p, q = urllib.parse.urlsplit(here or ""), urllib.parse.urlsplit(href or "")
+    except ValueError:
+        return False
+    if q.netloc.lower() != p.netloc.lower():
+        return False
+    base, path = p.path.rstrip("/"), q.path.rstrip("/")
+    m = re.match(r"^(.*)/page/(\d+)$", path, re.I)
+    if m and m.group(1) == base and int(m.group(2)) >= 2:
+        return True
+    if path != base:
+        return False
+    for k, v in urllib.parse.parse_qsl(q.query) + urllib.parse.parse_qsl(q.fragment):
+        k = k.lower()
+        if v.isdigit() and ((k in _PAGE_KEYS and int(v) >= 2)
+                            or (k in _OFFSET_KEYS and int(v) >= 1)):
+            return True
+    return bool(_PAGE_WORDS.match(_squash(label or "").strip()))
+
+
+def paged(page: dict) -> str:
+    """Why the page's list is split over pages (what it shows of the split),
+    or ""."""
+    lines = [ln.strip() for ln in (page.get("all_text") or page.get("text") or "").splitlines()
+             if ln.strip()]
+    for i, ln in enumerate(lines):
+        if len(ln) <= 80:
+            for m in _OF_TOTAL.finditer(ln):
+                a, b, n = (int(x) for x in m.groups())
+                if a <= b < n:
+                    return f"it shows {a} to {b} of {n}"
+            m = _PAGE_OF.search(ln)
+            if m and int(m.group(2)) > 1:
+                return f"it shows page {m.group(1)} of {m.group(2)}"
+        if _MORE_ROWS.match(ln):
+            return "it shows a control that loads more of its list"
+        nums = _pager_line(ln)
+        after = nums[nums.index("1") + 1:nums.index("1") + 2] if "1" in nums else []
+        below = _pager_line(lines[i + 1])[:1] if nums == ["1"] and i + 1 < len(lines) else []
+        if after == ["2"] or below == ["2"]:
+            return "it shows a pager"
+    for label, href in page.get("all_links") or page.get("links") or []:
+        if _turns_the_page(page.get("url") or "", label, href):
+            return "a link of it turns the list's page"
+    return ""
+
+
 # ------------------------------------------------------------- the budget
 
 class Budget:
@@ -2644,7 +2903,9 @@ class Reader:
       1. an entry read off a DRAWN page: one that listed roles, or said none
          are listed, is checked by drawing it again (its plain text says
          nothing about a list a script loads); any other answer off a drawn
-         page stands for FRESH_DAYS, with no browser turn and no call;
+         page stands for FRESH_DAYS, with no browser turn and no call, and
+         after that the page is taken plain first, as in 2 (2026-12-16, the
+         owner's "Yes" to a plain read first: read());
       2. otherwise the plain page is taken. Unchanged since it was asked,
          and asked inside FRESH_DAYS: the answer on file stands, no call;
       3. a plain page that settles it (listings) is the answer - "none_posted"
@@ -2652,7 +2913,13 @@ class Reader:
          after the markup, and the markup can carry a hidden "no jobs");
       4. anything else - a shell, "none_posted", "unclear", "not a careers
          page", a refused answer - is drawn and asked once more, while the
-         browser has time and the caps have room.
+         browser has time and the caps have room;
+      5. a drawn page whose answer is "unclear" and that links its list on
+         the company's own site is followed ONE link further, and that page
+         is drawn and asked, under the same caps - never off a page that says
+         nothing is open, and a list split over pages is held for a person
+         (2026-12-16, the owner's "Yes, but not paged lists": follow_link,
+         _hop).
     A page that cannot be reached, or a call that did not happen, carries
     the entry on file while it is younger than FRESH_DAYS, and no longer.
 
@@ -2672,12 +2939,18 @@ class Reader:
 
     def __init__(self, cache: dict, *, today: str, budget: Budget,
                  draw_seconds: float = 600.0, model: str = MODEL,
-                 homes: dict | None = None):
+                 homes: dict | None = None, index: dict | None = None):
         self.cache, self.today, self.budget = cache, today, budget
         self.draw_seconds, self.model = float(draw_seconds), model
         self.homes = homes or {}
+        # every website on file (site_index), for the one link a careers page
+        # may be followed by: never into another record's part of a site
+        self.index = index or {}
         self.drawing = 0.0
         self.stats: dict = {}
+        # companies whose list, one link from the careers page, is split over
+        # pages (PAGED): held for a person, and named in the run's summary
+        self.held: set = set()
         # companies whose page holds a frame, where a board may be embedded
         # (not one on the closed list of chats, videos, maps, forms and
         # trackers: board_frames, 2026-12-16). The reader never reads one
@@ -2726,13 +2999,16 @@ class Reader:
             return outcome(e, False)
         return None
 
-    def _record(self, cid: str, url: str, page: dict, res: dict, h: str) -> dict:
+    def _record(self, cid: str, url: str, page: dict, res: dict, h: str,
+                hop: tuple | None = None) -> dict:
         """The outcome for a page that was just asked about. A verdict that
         says nothing about the page (rejected, unclear, not a careers page)
         never replaces an answer that READ it and is still inside FRESH_DAYS:
         that one stands, marked not read tonight. Otherwise one flaky call
         deletes a company's published roles - the page changed by a line,
-        the model said "unclear", and two roles were gone."""
+        the model said "unclear", and two roles were gone. `hop`: (address,
+        hash) of the page one link away that `page` is (follow_link); `h` is
+        then the careers page's own hash."""
         prior = self.cache.get(cid)
         if (res["kind"] not in READ and prior and prior.get("kind") in READ
                 and fresh(prior.get("checked"), self.today)):
@@ -2740,7 +3016,7 @@ class Reader:
             return outcome(prior, False)
         if res["kind"] == "listings" and prior and prior.get("kind") == "listings":
             res = self._steady(prior, page, res)
-        return outcome(self._keep(cid, url, page, res, h), True)
+        return outcome(self._keep(cid, url, page, res, h, hop), True)
 
     def _steady(self, prior: dict, page: dict, res: dict) -> dict:
         """`res` with the place the answer on file gave a role put back where
@@ -2787,23 +3063,28 @@ class Reader:
             self.stats["kept a place on file"] = self.stats.get("kept a place on file", 0) + kept
         return dict(res, roles=again["roles"])
 
-    def _keep(self, cid: str, url: str, page: dict, res: dict, h: str) -> dict:
+    def _keep(self, cid: str, url: str, page: dict, res: dict, h: str,
+              hop: tuple | None = None) -> dict:
         e = {"url": url, "via": "drawn" if page["drawn"] else "plain", "hash": h,
              "kind": res["kind"], "roles": res["roles"],
              "dropped": res.get("dropped") or 0, "why": res.get("why") or "",
              "asked": self.today, "checked": self.today, "tried": self.today}
+        if hop:
+            e["hop"], e["hop_hash"] = hop     # read one link from the careers page
         self.cache[cid] = e
         self._count(res["kind"])
         if res.get("why") == UNQUOTED_OFF:
             self._count("would be read as empty if the unquoted arm were on")
+        if res.get("why") == PAGED:
+            self._count("held for a person: its list is split over pages")
         return e
 
-    def _view(self, cid: str, fn, url: str, given=None):
+    def _view(self, cid: str, fn, url: str, given=None, failed: str = "could not be reached"):
         """A page, or None with the reason counted. `given`: a view (or the
         exception its fetch raised) taken already. A page robots.txt keeps us
         out of, or one that left the company's own site, loses its entry: what
         we may not read, or what is not theirs, we do not keep saying we
-        read."""
+        read. `failed`: what a page that did not answer is counted as."""
         home = self.homes.get(cid) or url
         try:
             if isinstance(given, BaseException):
@@ -2820,24 +3101,54 @@ class Reader:
                 self.cache.pop(cid, None)
                 self._count("kept out by robots.txt")
             else:
-                self._count("could not be reached")
+                self._count(failed)
         except Exception:                          # noqa: BLE001 - a page that failed
-            self._count("could not be reached")
+            self._count(failed)
         return None
 
     def read(self, cid: str, url: str, plain=None):
-        """One company. Returns outcome() or None (nothing known)."""
+        """One company. Returns outcome() or None (nothing known).
+
+        THE PLAIN PAGE FIRST, ALSO FOR A DRAWN PAGE THAT WAS NOT READ (C5,
+        2026-12-16). An entry on file off a drawn page whose answer was no
+        read (not READ) went straight back to the browser when its fortnight
+        was out, so a careers page whose list is only in its markup - three
+        roles in a slider its drawn text never showed - was never read plain
+        again (a page diagnosis, 2026-12-15). The owner's word, asked whether
+        that is worth one more request and up to one more call per such page
+        every two weeks: "Yes". So such a page is taken plain first, its
+        answer kept when it READ, and drawn as before otherwise (or when the
+        plain page does not open or is a shell). Inside the fortnight it is
+        carried, as before: no request, no call. A drawn page that READ is
+        drawn again, as before (a plain read says nothing of a list a script
+        loads). AND A PLAIN LIST BESIDE A "NONE" IS NOT KEPT FOR SUCH A PAGE
+        (PLAIN_SAYS_NONE): the markup carries rows a stylesheet hides, and
+        one careers page has two such rows under its visible "There are no
+        open positions available." (the same diagnosis's warning for this
+        change) - a page whose drawn read did not read it is read as a
+        person sees it, drawn."""
         e = self.entry(cid, url)
-        if e and e.get("via") == "drawn":
+        again = bool(e) and e.get("via") == "drawn"
+        # (and a page held to its drawn read once is held to it while that
+        # verdict is on file: with no browser turn the night it was read plain,
+        # the plain verdict is what was recorded)
+        drawn_first = again or (bool(e) and e.get("why") == PLAIN_SAYS_NONE)
+        if again:
             if e.get("kind") not in READ and fresh(e.get("asked"), self.today):
                 # ASKED AND ANSWERED, and the answer was not a read: the page
                 # was drawn, the model saw it, and nothing a second draw this
                 # fortnight could add is worth a turn somebody else is
                 # waiting for (or the call a line of changed text would cost)
                 return self._carry(cid, url, "answered inside the window, not drawn again")
-            return self._draw(cid, url, e, None)
-        page = self._view(cid, plain_view, url, plain)
+            if e.get("kind") in READ:
+                return self._draw(cid, url, e, None)
+            self._count("a drawn page not read, taken plain first")
+        page = self._view(cid, plain_view, url, plain,
+                          failed="did not open plain, drawn as before" if again
+                          else "could not be reached")
         if page is None:
+            if again and cid in self.cache:
+                return self._draw(cid, url, e, None)    # it did not open plain: drawn as before
             return self._carry(cid, url)
         if len(page["text"]) < THIN:
             return self._draw(cid, url, e, None)
@@ -2854,7 +3165,12 @@ class Reader:
         if res is None:
             self._count("not asked")
             return self._carry(cid, url)
+        if drawn_first and res["kind"] == "listings" and says_none_anywhere(page):
+            res = {"kind": "rejected", "roles": [], "dropped": res.get("dropped") or 0,
+                   "why": PLAIN_SAYS_NONE, "usd": res.get("usd", 0.0)}
         if res["kind"] in READ:
+            if again:
+                self._count("read plain, its drawn page had not been")
             return self._record(cid, url, page, res, h)
         return self._draw(cid, url, e, (page, res, h))
 
@@ -2913,16 +3229,89 @@ class Reader:
         if page is None:
             return settle() if cid in self.cache or isinstance(fallback, tuple) else None
         h = digest(page)
-        if (e and e.get("via") == "drawn" and e.get("hash") == h
-                and fresh(e.get("asked"), self.today)):
+        unchanged = bool(e) and e.get("via") == "drawn" and e.get("hash") == h \
+            and fresh(e.get("asked"), self.today)
+        if unchanged and not e.get("hop"):
             e["checked"] = self.today
             self._count("unchanged, not asked")
             return outcome(e, True)
+        if unchanged and e.get("hop") == self._follow(cid, url, page):
+            # the careers page is as it was when its answer was "unclear", and
+            # its list is still one link away: only that page is asked again,
+            # and only if it changed
+            return self._hop(cid, url, e, page, h, None, settle)
         res = ask(page, self.budget, model=self.model)
         if res is None:
             self._count("not asked")
             return settle()
+        if res["kind"] == "unclear":
+            got = self._hop(cid, url, e, page, h, res, settle)
+            if got is not None:
+                return got
         return self._record(cid, url, page, res, h)
+
+    def _follow(self, cid: str, url: str, page: dict) -> str:
+        """The one link this company's drawn careers page may be followed by
+        (follow_link), held to its website and to every record's."""
+        home = self.homes.get(cid) or url
+        return follow_link(page, home, asked=url, company={"id": cid, "website": home},
+                           index=self.index)
+
+    def _hop(self, cid: str, url: str, e, origin: dict, h: str, res, settle):
+        """ONE LINK FURTHER (see follow_link): the careers page `origin`
+        (hash `h`) answered "unclear" - `res`, just asked, or None when it is
+        unchanged since an answer read off the page one link away - so the
+        page its list is linked at is drawn, and asked if it changed. None
+        when there is no such link or that page cannot be read: the careers
+        page's own answer is recorded. Otherwise the outcome.
+
+        ONE DRAW AND ONE CALL, UNDER THE CAPS. The draw is counted in the
+        browser's seconds (and LISTINGS_SHARE for a page that listed roles)
+        and starts only while they, the reader's clock and the call caps have
+        room - or, with the caps reached, only where an answer read off that
+        page is on file to confirm with no call; the call is ask()'s, under
+        MAX_CALLS and MAX_USD. With no room the careers page's own answer is
+        recorded, as before this rule (its call is spent, and a page left
+        owed would be asked again every night the room ran out first), and
+        its list is followed on its next turn; with no answer just asked,
+        what is on file stands."""
+        to = self._follow(cid, url, origin)
+        if not to:
+            return None
+        listed = bool(e) and e.get("kind") == "listings"
+        known = bool(e) and e.get("via") == "drawn" and e.get("hop") == to \
+            and e.get("kind") in READ and fresh(e.get("asked"), self.today)
+        share = LISTINGS_SHARE if listed else 1.0
+        if not can_draw() or self.drawing >= self.draw_seconds * share \
+                or self.budget.late() or (self.budget.full() and not known):
+            self._count("a link to its list, not followed tonight (no room left)")
+            return None if res is not None else settle()
+        home = self.homes.get(cid) or url
+        t0 = time.monotonic()
+        page, why = follow(to, home, [origin["url"], url])
+        self.drawing += time.monotonic() - t0
+        if page is None:
+            self._count(why)
+            return None if res is not None else settle()
+        self._count("followed one link to its list")
+        if board_frames(page):
+            self.framed.add(cid)
+        h2 = digest(page)
+        if known and e.get("hop_hash") == h2:
+            # THE PAGE ITS ROLES WERE READ OFF IS AS IT WAS: confirmed with no
+            # call, and the careers page's own hash brought up to date
+            e["hash"], e["checked"] = h, self.today
+            self._count("unchanged, not asked")
+            return outcome(e, True)
+        if paged(page):
+            self.held.add(cid)
+            return self._record(cid, url, page, {"kind": "rejected", "roles": [], "dropped": 0,
+                                                 "why": PAGED}, h, (to, h2))
+        got = ask(page, self.budget, model=self.model)
+        if got is None:
+            self._count("not asked")
+            return settle()
+        return self._record(cid, url, page, got, h, (to, h2))
 
 
 def order(companies: list, cache: dict, today: str | None = None) -> list:
@@ -2981,7 +3370,7 @@ def read_boards(companies: list, *, today: str | None = None,
     cache = load_cache(cache_path)
     index = site_index(on_file if on_file is not None else companies)
     rd = Reader(cache, today=today, budget=budget or caps_from(),
-                draw_seconds=draw_seconds)
+                draw_seconds=draw_seconds, index=index)
     todo = []
     for c in order(companies, cache, today):
         ref = (c.get("ats") or {}).get("ref")
@@ -3001,8 +3390,9 @@ def read_boards(companies: list, *, today: str | None = None,
 
     def plain(c, full: bool):
         e = cache.get(c["id"]) or {}
-        if e.get("via") == "drawn":
-            return None
+        if e.get("via") == "drawn" and (e.get("kind") in READ or fresh(e.get("asked"), today)):
+            return None                 # drawn again, or carried (a drawn page not
+                                        # read is taken plain first: Reader.read)
         if full and e.get("kind") != "listings":
             # THE CAPS ARE REACHED: this page could only be asked about, and
             # nothing more will be asked tonight. A page that listed roles is
@@ -3066,6 +3456,11 @@ def read_boards(companies: list, *, today: str | None = None,
         print(f"  page reader: {len(ids)} page(s) hold a frame, where a board may be embedded "
               f"(not read here; find_site_boards.py --only <ids> is the door's first "
               f"check): {', '.join(ids[:20])}{' ...' if len(ids) > 20 else ''}", flush=True)
+    if rd.held:
+        ids = sorted(rd.held)
+        print(f"  page reader: {len(ids)} page(s) link a list split over several pages (held "
+              f"for a person, never published as its first page): "
+              f"{', '.join(ids[:20])}{' ...' if len(ids) > 20 else ''}", flush=True)
     return out
 
 
@@ -3148,11 +3543,73 @@ def _companies() -> dict:
         return {}
 
 
+def _trial_page(url: str, home, budget: Budget, model: str, ground: str, company: dict,
+                index: dict) -> tuple:
+    """One trial row read as the nightly reads a page it has never read:
+    (page, answer, via, hop, why-not), page and answer None for none.
+
+    THE PLAIN PAGE FIRST, as the nightly takes it (2026-12-16; the owner's
+    "Yes" to a plain read first): its answer is kept when it READ, and
+    otherwise, or when the plain page does not open or is a shell, the page is
+    drawn and asked as before. A drawn answer of "unclear" is followed ONE
+    LINK further, by the nightly's rules (follow_link, follow, paged): a list
+    split over pages is held (PAGED), never asked about."""
+    plain = None
+    try:
+        plain = prepare(landed(plain_view(url, home), home))
+    except OffSite:
+        return None, None, "", "", "leads off the company's own site"
+    except robots.Refused as exc:
+        if getattr(exc, "kind", "disallowed") == "disallowed":
+            return None, None, "", "", "kept out by robots.txt"
+    except Exception:                              # noqa: BLE001 - drawn as before
+        plain = None
+    usd = 0.0
+    if plain is not None and len(plain["text"]) >= THIN:
+        res = ask(plain, budget, model=model)
+        if res is not None and res["kind"] in READ:
+            return plain, res, "plain", "", ""
+        if budget.full():
+            return plain, res, "plain", "", ""     # no page is drawn past the caps
+        usd = res["usd"] if res is not None else 0.0
+    try:
+        page = prepare(landed(drawn_view(url, home), home))
+    except OffSite:
+        return None, None, "", "", "leads off the company's own site"
+    except robots.Refused as exc:
+        return None, None, "", "", ("kept out by robots.txt"
+                                    if getattr(exc, "kind", "disallowed") == "disallowed"
+                                    else "could not be reached")
+    except Exception:                              # noqa: BLE001 - a page that failed
+        return None, None, "", "", "could not be reached"
+    res = ask(page, budget, model=model)
+    if res is not None:
+        res = dict(res, usd=res["usd"] + usd)
+    if res is None or res["kind"] != "unclear":
+        return page, res, "drawn", "", ""
+    to = follow_link(page, ground, asked=url, company=company, index=index)
+    if not to or budget.full():
+        return page, res, "drawn", "", ""
+    hop, _why = follow(to, home if home else ground, [page["url"], url])
+    if hop is None:
+        return page, res, "drawn", "", ""
+    if paged(hop):
+        return hop, {"kind": "rejected", "roles": [], "dropped": 0, "why": PAGED,
+                     "usd": res["usd"]}, "drawn", to, ""
+    got = ask(hop, budget, model=model)
+    if got is None:
+        return page, res, "drawn", "", ""
+    return hop, dict(got, usd=got["usd"] + res["usd"]), "drawn", to, ""
+
+
 def trial(a) -> int:
-    """The sampled pages, drawn in a real browser and read by the real
-    model. Writes TRIAL_OUT (verdicts, grounded roles, and for each page its
-    kind, its length and a short hash of its text - never the text) and never
-    the cache: a trial changes nothing the board reads."""
+    """The sampled pages, read by the real model as the nightly reads a page
+    it has never read: plain first, then drawn in a real browser, then one
+    link further (_trial_page). Writes TRIAL_OUT (verdicts, grounded roles,
+    and for each page its kind, its length and a short hash of its text -
+    never the text - and which read its answer came from: plain or drawn,
+    and the address of the page one link away) and never the cache: a trial
+    changes nothing the board reads."""
     try:
         rows = json.loads(TRIAL.read_text())
     except (OSError, ValueError) as exc:
@@ -3170,43 +3627,39 @@ def trial(a) -> int:
         return 1
     budget = caps_from(a.max_calls, a.max_usd)
     known = _companies()
+    index = site_index(known.values())
     results = []
     print(f"{'company':34} {'kind':22} {'roles':>5} {'dropped':>7} {'cost':>8}")
     for row in rows:
         cid, url = row["id"], row["url"]
         rec = {"id": cid, "url": url, "kind": "", "roles": [], "dropped": 0,
                "usd": 0.0, "why": "", "population": population(known.get(cid), url),
-               "chars": 0, "hash": ""}
-        page = None
+               "chars": 0, "hash": "", "via": "", "hop": ""}
         if budget.full():
             rec["kind"] = "not asked (cap)"       # and its page is not opened either
         else:
-            try:
-                # the kind the nightly reads is held to the nightly's rule:
-                # a page that leaves the company's own site is not read
-                home = (known.get(cid) or {}).get("website") \
-                    if rec["population"] == POPULATIONS[0] else None
-                page = prepare(landed(drawn_view(url, home), home))
-            except OffSite:
-                rec["kind"] = "leads off the company's own site"
-            except robots.Refused as exc:
-                rec["kind"] = ("kept out by robots.txt"
-                               if getattr(exc, "kind", "disallowed") == "disallowed"
-                               else "could not be reached")
-            except Exception:                      # noqa: BLE001 - a page that failed
-                rec["kind"] = "could not be reached"
-        if page is not None:
-            # so that a verdict can be audited without keeping the page
-            rec["chars"] = len(page["text"])
-            rec["hash"] = hashlib.sha256(page["text"].encode("utf-8", "surrogatepass")
-                                         ).hexdigest()[:12]
-            res = ask(page, budget, model=a.model)
-            if res is None:
-                rec["kind"] = "no answer"
+            # the kind the nightly reads is held to the nightly's rule: a page
+            # that leaves the company's own site is not read; another row is
+            # held to the address asked, as the nightly holds a page with no
+            # website on file (Reader)
+            home = (known.get(cid) or {}).get("website") \
+                if rec["population"] == POPULATIONS[0] else None
+            page, res, via, hop, why = _trial_page(
+                url, home, budget, a.model, home or url,
+                {"id": cid, "website": home or url}, index)
+            if page is None:
+                rec["kind"] = why
             else:
-                rec.update(kind=res["kind"], roles=res["roles"],
-                           dropped=res["dropped"], usd=round(res["usd"], 5),
-                           why=res["why"])
+                # so that a verdict can be audited without keeping the page
+                rec.update(chars=len(page["text"]), via=via, hop=hop,
+                           hash=hashlib.sha256(page["text"].encode("utf-8", "surrogatepass")
+                                               ).hexdigest()[:12])
+                if res is None:
+                    rec["kind"] = "no answer"
+                else:
+                    rec.update(kind=res["kind"], roles=res["roles"],
+                               dropped=res["dropped"], usd=round(res["usd"], 5),
+                               why=res["why"])
         results.append(rec)
         print(f"{cid[:34]:34} {rec['kind'][:22]:22} {len(rec['roles']):>5} "
               f"{rec['dropped']:>7} {rec['usd']:>8.4f}", flush=True)
@@ -3228,6 +3681,9 @@ def trial(a) -> int:
     print(f"  {would} page(s) passed every test of the unquoted arm, which is "
           f"{'on' if unquoted_allowed() else 'off'}: "
           f"{'read as listing nothing' if unquoted_allowed() else 'unread, and read as listing nothing if it were on'}")
+    print(f"  {sum(1 for r in results if r['via'] == 'plain')} page(s) answered off the plain "
+          f"page; {sum(1 for r in results if r['hop'])} read one link from the careers page, "
+          f"{sum(1 for r in results if r['why'] == PAGED)} of them held: a list split over pages")
     print(f"roles found: {sum(len(r['roles']) for r in results)}; "
           f"dropped as not on the page: {sum(r['dropped'] for r in results)}")
     print(f"{budget.calls} call(s), ${budget.usd:.2f} with {a.model}"
@@ -3241,7 +3697,8 @@ def trial(a) -> int:
                       "population": r["population"], "chars": r["chars"], "hash": r["hash"],
                       "roles": [{k: str(x.get(k) or "") for k in ROLE_KEYS}
                                 for x in r["roles"]],
-                      "dropped": r["dropped"], "usd": r["usd"], "why": r["why"]}
+                      "dropped": r["dropped"], "usd": r["usd"], "why": r["why"],
+                      "via": r["via"], "hop": r["hop"]}
                      for r in results]},
         indent=1, sort_keys=True, ensure_ascii=False) + "\n")
     print(f"wrote {TRIAL_OUT}")

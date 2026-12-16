@@ -10215,10 +10215,9 @@ produced nothing", which the board counts as not read.
   (1) above). On saved and fresh draws (no model), careful answers on eleven
   careers pages that were refused now read as listed; the seventeen
   invented-title probes stay refused except one a product page's own link
-  text already grounded before this change. Not built, the owner's to decide:
-  following one link to a board, a plain read first, a form button as a
-  role's link; `PAGE_READER_UNQUOTED` stays off. Six checks, each seen to fail
-  with its rule taken out:
+  text already grounded before this change. (Following one link and a plain
+  read first were then the owner's to decide: see the next item.) Six checks,
+  each seen to fail with its rule taken out:
   `check_page_reader_takes_a_roles_own_link_named_after_it`,
   `check_page_reader_grounds_a_title_behind_a_hiring_label_or_an_arrow`,
   `check_page_reader_keeps_a_tables_cells_apart`,
@@ -10267,6 +10266,57 @@ produced nothing", which the board counts as not read.
   passed over still passes, and a stale none sentence planted at 29,472
   spots on the 101 drawn pages that list roles reads as listing nothing
   nowhere. Every new guard was seen to fail its check when taken out.
+- **One link further, and the plain page first (2026-12-16; the owner's
+  answers).** (U1) Asked whether the reader may follow the one link a careers
+  page gives to its list, he said "Yes, but not paged lists": "Follow one
+  link; never hop from a page that says nothing is open; a list split over
+  several pages is held for a person rather than published as page 1 only."
+  So a DRAWN careers page whose answer is "unclear" (only then) is followed
+  one link (`page_reader.follow_link`): one of the WHOLE drawn page's links
+  (`prepare`'s `all_links`, past LINKS_CAP - one careers page's came after a
+  consent dialog's 150), on the company's own site (`theirs`) and in no other
+  record's part of it (`closer_claim`), not the page itself or the address
+  asked, not a file, not one job's numbered page, and either its words name a
+  list ("Open positions", "Explore jobs"; "opportunities" only beside a job's
+  or a list's word, never "Funding opportunities") or its address is a job's
+  whose last part does ("/job-openings/"); a bare "see more" / "learn more"
+  never picks one. NEVER off a page any line of whose whole text (`all_text`,
+  past TEXT_CAP) says nothing is open (`says_none_anywhere`). The page
+  followed to is drawn as every page is (`follow`: robots.txt at every hop,
+  the company's own site where it ends, not the careers page again), asked
+  once and judged against ITSELF; a link on it back to the careers page is
+  not "elsewhere" (`hidden_list`, `came_from`). A list split over pages
+  (`paged`: "1 to 10 of 58", "Page 1 of 6", a pager, "Load more jobs", a link
+  that turns the list's own page) is HELD: no call, on file as refused with
+  the reason `PAGED` - not read, so the desk's Boards worklist offers it to a
+  person as every careers page that reads nothing - and named in the run's
+  summary. The hop is one draw and one call under every cap (MAX_CALLS,
+  MAX_USD, MAX_MINUTES, the browser's seconds and LISTINGS_SHARE; with no room
+  the careers page's own answer is recorded), and the entry keeps its address
+  and hash (`hop`, `hop_hash`, in ENTRY_KEYS): unchanged inside FRESH_DAYS it
+  is confirmed with no call, changed it is asked. (C5) Asked whether a careers
+  page on file off a drawn page whose answer did not read it should be read
+  plain first, at one more request and up to one more call per page every two
+  weeks, he said "Yes": once its fortnight is out it is taken plain first
+  (`Reader.read`), its answer kept when it READ, and drawn as before
+  otherwise or when the plain page does not open; a plain list on a page that
+  also says nothing is open is not kept (`PLAIN_SAYS_NONE`: one careers
+  page's markup carries two rows a stylesheet hides under its visible "There
+  are no open positions available."). `--trial` reads each page the same way
+  (plain, drawn, one link) and writes `via` and `hop` per row. On saved and
+  fresh pages (no model, hand-made answers): one careers page's 14 roles and
+  another's 78 are read one link away, one whose list shows "1 to 10 of 58"
+  is held, one whose list says "Sorry! No jobs to show." under a menu leading
+  back reads as none listed, one whose own page says "No Open Positions" over
+  two old roles' pages is not followed, and one whose drawn page showed
+  nothing reads its 3 roles plain. Not built, on his word: a form button as a
+  role's link ("No, keep refusing"); not asked: the unquoted arm, so
+  `PAGE_READER_UNQUOTED` stays off. Four checks, each seen to fail with its
+  rule taken out (49 mutations):
+  `check_page_reader_follows_one_link_to_its_list`,
+  `check_page_reader_holds_a_list_split_over_pages`,
+  `check_page_reader_counts_a_hop_in_its_caps`,
+  `check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_read`.
 - **The page is untrusted data and stays out of the repository.** Its text
   goes in the user message only, inside a fence it cannot close; "ignore the
   above" on a page changes nothing because the checks do not read prompts.
@@ -10587,10 +10637,12 @@ produced nothing", which the board counts as not read.
   row and carry `read_by: "page-reader"`, which the role review can read.
 - **The trial**: `python3 scripts/page_reader.py --trial` reads
   `data/page_read_trial.json` (the 120 sampled companies: id and address,
-  nothing else) with a real browser and the real model, prints one row per
-  company (kind, grounded roles, dropped, cost) and writes
-  `trial-results.json` (gitignored; no page text, but each opened page's
-  length and a 12-character hash, so a verdict can be audited). **It counts
+  nothing else) with a real browser and the real model - as the nightly reads
+  a page it has never read: plain first, then drawn, then one link further
+  (2026-12-16) - prints one row per company (kind, grounded roles, dropped,
+  cost) and writes `trial-results.json` (gitignored; no page text, but each
+  opened page's length and a 12-character hash, so a verdict can be audited,
+  and `via` plain or drawn and the `hop` address). **It counts
   three kinds of page apart and never one blended rate** (`POPULATIONS`): 72
   of the 120 are html boards and 48 are the home page of a company with NO
   board on file (a page the nightly never reads); of the 72, 12 are not on the
