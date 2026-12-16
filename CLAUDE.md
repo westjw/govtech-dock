@@ -10276,14 +10276,29 @@ produced nothing", which the board counts as not read.
   (`prepare`'s `all_links`, past LINKS_CAP - one careers page's came after a
   consent dialog's 150), on the company's own site (`theirs`) and in no other
   record's part of it (`closer_claim`), not the page itself or the address
-  asked, not a file, not one job's numbered page, and either its words name a
-  list ("Open positions", "Explore jobs"; "opportunities" only beside a job's
-  or a list's word, never "Funding opportunities") or its address is a job's
-  whose last part does ("/job-openings/"); a bare "see more" / "learn more"
-  never picks one. NEVER off a page any line of whose whole text (`all_text`,
-  past TEXT_CAP) says nothing is open (`says_none_anywhere`). The page
-  followed to is drawn as every page is (`follow`: robots.txt at every hop,
-  the company's own site where it ends, not the careers page again), asked
+  asked, not a file, not a link too long to send, not one job's own page (a
+  number in its path or in a job's query key - a per-visit "?sid=AAA111" is
+  no job's number - or named after a line of the page, `_named_for`), not a
+  story's, person's, product's, leadership or contact page
+  (`_NOT_A_ROLES_PAGE`, `_NOT_A_LIST`), and either its words are a list's
+  NAME (`_LIST_LABEL`: a short label whose head is a plural noun for
+  openings - "Open positions", "Explore jobs", "View all roles";
+  "opportunities" only after a job's, career's or employment's word, never
+  "Funding opportunities") or its address is a job's whose last part names a
+  list ("/job-openings/"); a bare "see more" / "learn more" never picks one.
+  NEVER off a page any line of whose whole text (`all_text`, past TEXT_CAP)
+  says nothing is open, by a WIDE test (`says_nothing_open`: NONE_SHAPE,
+  "none at this time", "all positions have been filled", "not accepting
+  applications", "hiring is paused", "check back", "no results", a list's
+  heading over "None" or "Coming soon" - not the narrow `says_none`, which
+  decides a page READS as listing nothing; here a false match only leaves a
+  page unread). NEVER IN PLACE OF A READ ON FILE: a careers page whose answer
+  on file READ it (inside FRESH_DAYS) is not followed on a flaky "unclear",
+  unless its roles were read off the very page the link leads to - the read
+  on file stands (`Reader._hop`, `_record`). The page followed to is drawn as
+  every page is (`follow`: robots.txt at every hop, the company's own site
+  and no other record's part of it (`closer_claim`) where it ends, not the
+  careers page again), asked
   once and judged against ITSELF; a link on it back to the careers page is
   not "elsewhere" (`hidden_list`, `came_from`). A list split over pages
   (`paged`: "1 to 10 of 58", "Page 1 of 6", a pager, "Load more jobs", a link
@@ -10293,27 +10308,49 @@ produced nothing", which the board counts as not read.
   summary. The hop is one draw and one call under every cap (MAX_CALLS,
   MAX_USD, MAX_MINUTES, the browser's seconds and LISTINGS_SHARE; with no room
   the careers page's own answer is recorded), and the entry keeps its address
-  and hash (`hop`, `hop_hash`, in ENTRY_KEYS): unchanged inside FRESH_DAYS it
-  is confirmed with no call, changed it is asked. (C5) Asked whether a careers
+  WITHOUT ITS QUERY (`_hop_key`, as `digest` reads a link: a per-visit token
+  is neither kept in the public file nor makes the page new every night) and
+  its hash (`hop`, `hop_hash`, in ENTRY_KEYS): unchanged inside FRESH_DAYS it
+  is confirmed with no call, changed it is asked. A hold is named in the
+  run's summary only when it is what is on file. (C5) Asked whether a careers
   page on file off a drawn page whose answer did not read it should be read
   plain first, at one more request and up to one more call per page every two
   weeks, he said "Yes": once its fortnight is out it is taken plain first
   (`Reader.read`), its answer kept when it READ, and drawn as before
   otherwise or when the plain page does not open; a plain list on a page that
-  also says nothing is open is not kept (`PLAIN_SAYS_NONE`: one careers
-  page's markup carries two rows a stylesheet hides under its visible "There
-  are no open positions available."). `--trial` reads each page the same way
+  also says nothing is open (the same wide test) is not kept
+  (`PLAIN_SAYS_NONE`: one careers page's markup carries two rows a stylesheet
+  hides under its visible "There are no open positions available."). A plain
+  answer that did not read the page CHANGES NOTHING ON FILE (the drawn
+  verdict stands, even with no draw tonight), and the plain page is taken
+  ONCE A FORTNIGHT (`plain_first`: not again while its last turn, `tried`, is
+  after `asked` and inside FRESH_DAYS) - nor opened by the nightly with the
+  caps reached. `--trial` reads each page the same way
   (plain, drawn, one link) and writes `via` and `hop` per row. On saved and
   fresh pages (no model, hand-made answers): one careers page's 14 roles and
   another's 78 are read one link away, one whose list shows "1 to 10 of 58"
   is held, one whose list says "Sorry! No jobs to show." under a menu leading
   back reads as none listed, one whose own page says "No Open Positions" over
   two old roles' pages is not followed, and one whose drawn page showed
-  nothing reads its 3 roles plain. Not built, on his word: a form button as a
+  nothing reads its 3 roles plain. A BLIND REVIEW of this (2026-12-16, nine
+  findings) found a flaky "unclear" re-sourcing a page that lists its own
+  roles, hops off seven ways of saying none, links to a leadership page, a
+  contact page, a news post and one role's page taken for lists, nine shapes
+  of a split list missed, a list link landing in another record's part of
+  the site, a per-visit token making both pages new every night, and a plain
+  answer replacing the drawn verdict with a call a night; each is narrowed as
+  above. Replayed on saved pages (no model): every READ entry on file (95)
+  comes out the same on an ordinary night and none is followed anywhere on a
+  flaky "unclear" (one was before, to a news post), `follow_link` no longer
+  picks the 4 links of the 10 it took that lead to no list, and the six pages
+  above behave as before. Not built: the desk row of a held
+  company still reads "careers page reads nothing" (the run's summary names
+  it). Not built, on his word: a form button as a
   role's link ("No, keep refusing"); not asked: the unquoted arm, so
-  `PAGE_READER_UNQUOTED` stays off. Four checks, each seen to fail with its
-  rule taken out (49 mutations):
+  `PAGE_READER_UNQUOTED` stays off. Five checks, each seen to fail with its
+  rule taken out (64 mutations):
   `check_page_reader_follows_one_link_to_its_list`,
+  `check_page_reader_keeps_a_read_on_file_over_a_link_followed`,
   `check_page_reader_holds_a_list_split_over_pages`,
   `check_page_reader_counts_a_hop_in_its_caps`,
   `check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_read`.

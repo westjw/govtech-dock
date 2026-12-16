@@ -72,11 +72,16 @@ company's own site is followed that one link - "Yes, but not paged lists":
 "Follow one link; never hop from a page that says nothing is open; a list
 split over several pages is held for a person rather than published as page
 1 only." The page followed to is drawn, asked once and judged against itself,
-under the same caps (follow_link, paged, Reader._hop). A careers page on file
-off a drawn page whose answer did not read it is taken plain first when its
-fortnight is out - "Yes", at one more request and up to one more call per
-page every two weeks - its answer kept when it READ, and drawn as before
-otherwise (Reader.read). The trial reads each page the same way.
+under the same caps (follow_link, paged, Reader._hop) - and never in place of
+a read on file: a careers page whose own answer READ it is not followed on a
+flaky "unclear" (a blind review, 2026-12-16). "Says nothing is open" is a wide
+test there (says_nothing_open), since a false one only leaves a page unread. A
+careers page on file off a drawn page whose answer did not read it is taken
+plain first when its fortnight is out - "Yes", at one more request and up to
+one more call per page every two weeks - its answer kept when it READ, and
+drawn as before otherwise, a plain answer that did not read it changing
+nothing on file (Reader.read, plain_first). The trial reads each page the
+same way.
 
 THE PAGE TEXT IS UNTRUSTED AND STAYS OUT OF THE REPOSITORY. A careers page can
 say "ignore the above"; the system prompt says the page is data, and the
@@ -219,8 +224,10 @@ READ = ("listings", "none_posted")
 # repository from a page. No field here carries page text except a grounded
 # role's own title, place and link. `hop` and `hop_hash` (2026-12-16): the
 # address of the page ONE LINK from the careers page on file that the roles
-# were read off, and the hash of what was sent of it (follow_link); `hash` is
-# then the careers page's own, whose answer was "unclear".
+# were read off, without its query or fragment (_hop_key: a per-visit token is
+# not kept in a public file, nor compared), and the hash of what was sent of
+# it (follow_link); `hash` is then the careers page's own, whose answer was
+# "unclear".
 ENTRY_KEYS = ("url", "via", "hash", "kind", "roles", "dropped", "why",
               "asked", "checked", "tried", "hop", "hop_hash")
 ROLE_KEYS = ("title", "location", "url")
@@ -2509,24 +2516,51 @@ def own_place(title: str, place: str, page: dict, titles=()) -> bool:
 #
 #   - ONLY OFF A DRAWN PAGE WHOSE ANSWER WAS "unclear", and one link only:
 #     the page followed to is never followed from;
+#   - NEVER IN PLACE OF A READ ON FILE (a blind review, 2026-12-16): a careers
+#     page whose answer on file READ it (listings or none_posted, confirmed
+#     inside FRESH_DAYS) is not followed on a flaky "unclear" - that answer
+#     stands (Reader._record), as it did before this rule - unless the roles
+#     on file were read off the very page the link leads to (`hop`). The
+#     review's replay: of the careers pages on file that list their own roles,
+#     5 have a link this rule would take, and 3 of those lead to no list (a
+#     leadership page, one role's own page, a news post), each of which would
+#     have replaced the roles on the board (Reader._hop);
 #   - NEVER OFF A PAGE THAT SAYS NOTHING IS OPEN, in any line of its whole
-#     text (says_none): a careers page that says "No Open Positions" over two
+#     text, by a WIDE test (says_nothing_open): NONE_SHAPE, "none at this
+#     time", "all positions have been filled", "not accepting applications",
+#     "hiring is paused", "check back", "no results", or a list's heading with
+#     "None", "N/A" or "Coming soon" under it. NOT says_none, which is narrow
+#     on purpose - it decides that a page is READ as listing nothing - while
+#     here a false "says nothing" only leaves the page as it was: seven ways a
+#     careers page says none passed says_none, and the reader hopped off them
+#     (the same review). A careers page that says "No Open Positions" over two
 #     old roles' pages is saying none, and its links are not its list;
 #   - THE LINK (follow_link) is one of the WHOLE page's, before LINKS_CAP (one
 #     careers page's link to its list came after 150 of a consent dialog's),
 #     on the company's own site (theirs) and inside no other record's
 #     (closer_claim) - the rules the page on file is held to - not the page
-#     itself or the address asked, not a file, not one job's own numbered
-#     page, and EITHER its words name a list of jobs (a plural noun for
-#     openings: "Explore jobs", "Open positions", "Current openings";
-#     "opportunities" only beside a job's or a list's word, never "Funding
-#     opportunities") OR its address is a job's (render_fetch.JOB_HREF) whose
-#     last part names one ("/job-openings/"). A bare "see more" / "learn
-#     more" never picks a link, by its words or its address: "See more awards
-#     and recognitions" is a section's. Words that name a list first, then an
-#     address that does, each in the page's own order;
+#     itself or the address asked, not a file, not a link too long to send
+#     (as prepare), not one job's own page (a number in its PATH, or in a
+#     query key that names a job: a per-visit token's digits are no job's
+#     number; nor one NAMED after a line of the page, _named_for), and not a
+#     story's, a person's, a product's, a leadership page's or a contact page
+#     (_NOT_A_ROLES_PAGE, _NOT_A_LIST: "OPENINGS" led to a leadership team's
+#     page and "Explore Open Roles" to a contact page on two careers pages on
+#     file). And EITHER its words are a list's NAME (_LIST_LABEL: at most
+#     LIST_LABEL_WORDS words whose head is a plural noun for openings -
+#     "Explore jobs", "Open positions", "Current openings", "View all roles";
+#     "opportunities" only after a job's, a career's or employment's word - so
+#     not "Explore funding opportunities", "Roles & Permissions", "Our
+#     positions on data privacy" or a news post's "... vacancy Jobs") OR its
+#     address is a job's (render_fetch.JOB_HREF) whose last part names a list
+#     ("/job-openings/"). A bare "see more" / "learn more" never picks a link
+#     by its address: "See more awards and recognitions" is a section's.
+#     Words that name a list first, then an address that does, each in the
+#     page's own order;
 #   - THE PAGE FOLLOWED TO is drawn as every page is (drawn_view: robots.txt
-#     at every step, the company's own site at every hop and where it ended),
+#     at every step, the company's own site at every hop and where it ended)
+#     and WHERE IT ENDS is held to closer_claim too (follow): a list link that
+#     lands in another record's part of the site is that record's list. It is
 #     asked once and judged against ITSELF: a title is a line of THAT page, an
 #     address one of ITS links, and a role with no link of its own carries its
 #     address. A link on it back to the careers page is not "elsewhere"
@@ -2538,30 +2572,49 @@ def own_place(title: str, place: str, page: dict, titles=()) -> bool:
 #   - IT COSTS ONE DRAW AND ONE CALL, under every cap a page is under
 #     (MAX_CALLS, MAX_USD, MAX_MINUTES, the browser's seconds and
 #     LISTINGS_SHARE), and the fortnight's rule covers it: the entry keeps the
-#     page's address (`hop`) and its hash (`hop_hash`); unchanged, it is not
-#     asked again inside FRESH_DAYS, and changed, it is.
+#     page's address WITHOUT ITS QUERY (`hop`: a list's link can carry a
+#     per-visit token, and digest() leaves queries out for that reason; whole,
+#     both pages were asked every night) and its hash (`hop_hash`); unchanged,
+#     it is not asked again inside FRESH_DAYS, and changed, it is.
 _LIST_NOUN = re.compile(r"\b(?:openings|positions|jobs|roles|vacancies|opportunities)\b", re.I)
 _BARE_MORE = re.compile(r"^(?:(?:see|learn|read|view|show|find\s+out|discover|click|tap)\s+"
                         r"(?:more|here)|more|click\s+here|here|details|more\s+info(?:rmation)?)\b",
                         re.I)
+LIST_LABEL_WORDS = 6
+# A LIST'S NAME: a verb to open it or none, at most three of a list's own
+# words, and a plural noun for openings at its HEAD (after it only "here",
+# "now", "at <company>" or a count)
+_LIST_LABEL = re.compile(
+    r"^(?:(?:view|see|browse|explore|search|find|show|discover|check\s+out|go\s+to)\s+)?"
+    r"(?:(?:all|our|the|any|current|open|available|latest|new|existing|active|job|career|"
+    r"employment)\s+){0,3}"
+    r"(?:openings|positions|jobs|roles|vacancies|(?:job|career|employment)\s+opportunities)"
+    r"(?:\s+(?:here|now|today|available))?(?:\s+at\s+[\w&.'-]+(?:\s+[\w&.'-]+)?)?"
+    r"(?:\s*\(\d{1,4}\))?$", re.I)
+# an address no list of jobs is filed under, besides _NOT_A_ROLES_PAGE's: a
+# leadership team's, a contact page's, a people page's, an investor's
+_NOT_A_LIST = re.compile(r"/[\w.-]*(?:leadership|contact|people|executive|investor|newsroom)"
+                         r"[\w.-]*(?:/|$)", re.I)
+# a query key that names one job ("?gh_jid=4411", "?jobId=88"): its digits are
+# a job's number; any other key's are not (a per-visit "?sid=AAA111")
+_JOB_ID_KEYS = frozenset("id jid jobid job_id job gh_jid req reqid req_id requisition "
+                         "requisitionid posting postingid vacancy vacancyid position "
+                         "positionid opening openingid".split())
 # why a page one link away was not read; why its answer was not published
 PAGED = ("its list, one link from the careers page, is split over several pages, and a list "
          "split over pages is held for a person, never published as its first page")
-# why a plain read of a page whose drawn read did not read it was not kept (Reader.read)
-PLAIN_SAYS_NONE = ("the plain page lists roles and also says nothing is open, and its markup can "
-                   "carry rows a stylesheet hides: it is read as a person sees it, drawn")
+# why a plain read of a page whose drawn read did not read it was not kept
+# (Reader.read: its markup can carry rows a stylesheet hides, so it is read as
+# a person sees it, drawn). Counted in the run's summary; nothing is recorded.
+PLAIN_SAYS_NONE = "a plain list beside words that say nothing is open, drawn instead"
 
 
-def _words_name_jobs(words: str) -> bool:
-    """A link's words name a list of jobs: a plural noun for openings, and
-    "opportunities" only beside a job's or a list's word ("Career
-    opportunities", "Current opportunities"; not "Funding opportunities", one
-    careers page's link to a blog post, measured 2026-12-16)."""
-    nouns = {m.group(0).casefold() for m in _LIST_NOUN.finditer(words or "")}
-    if nouns - {"opportunities"}:
-        return True
-    return bool(nouns) and bool(LISTISH.search(words)
-                                or re.search(r"\b(?:careers?|jobs?|employment)\b", words, re.I))
+def _a_list_label(words: str) -> bool:
+    """A link's words are a list's name (_LIST_LABEL), said once or twice (a
+    screen reader's copy: "See open jobs See open jobs")."""
+    w = _squash(words or "").strip(" .:;,!|-•" + _ARROWS)
+    w = re.sub(r"^(.+?)\s+\1$", r"\1", w, flags=re.I)
+    return 0 < len(w.split()) <= LIST_LABEL_WORDS and bool(_LIST_LABEL.match(w))
 
 
 def _names_a_list(u: str) -> bool:
@@ -2575,11 +2628,82 @@ def _names_a_list(u: str) -> bool:
     return bool(_LIST_NOUN.search(words))
 
 
-def says_none_anywhere(page: dict) -> bool:
-    """A line of the page's WHOLE text (not only the part sent) says that
-    nothing is open (says_none)."""
-    whole = page.get("all_text") or page.get("text") or ""
-    return any(says_none(ln) for ln in whole.splitlines())
+def _one_jobs_page(u: str) -> bool:
+    """A link to one job's own page: its address looks like a job's AND
+    carries a number in its path, or in a query key that names a job
+    (_JOB_ID_KEYS). Not _numbered_job, which reads any digit of the query:
+    a list's link with a per-visit token ("?sid=AAA111") was never followed."""
+    try:
+        p = urllib.parse.urlsplit(u or "")
+    except ValueError:
+        return True
+    if not _job_href(u):
+        return False
+    return bool(re.search(r"\d", p.path)) or any(
+        k.strip().lower() in _JOB_ID_KEYS and re.search(r"\d", v)
+        for k, v in urllib.parse.parse_qsl(p.query, keep_blank_values=True))
+
+
+def _not_a_list(path: str) -> bool:
+    """The address is a story's, a person's, a product's, a leadership
+    team's or a contact page."""
+    return bool(_NOT_A_ROLES_PAGE.search(path + "/") or _NOT_A_LIST.search(path))
+
+
+# A PAGE SAYS NOTHING IS OPEN, in words says_none does not take (a blind
+# review, 2026-12-16). A wide net, for refusing only: a false match leaves a
+# page as it was.
+_NOTHING_OPEN = re.compile(
+    r"\bnone\b[^.!?\n]{0,30}?\b(?:at\s+(?:this|the\s+(?:moment|present))|right\s+now|currently"
+    r"|for\s+now|yet|available|posted|listed|open)\b"
+    r"|\b(?:currently|presently)\s+none\b"
+    r"|\b(?:positions?|roles?|jobs?|openings?|vacanc(?:y|ies)|posts?)\s+(?:have\s+(?:all\s+)?been\s+"
+    r"|has\s+been\s+|are\s+(?:all\s+)?|is\s+)(?:currently\s+|now\s+)?filled\b"
+    r"|\bnot\s+(?:currently\s+|actively\s+|presently\s+)?(?:accepting|taking|reviewing)\s+"
+    r"(?:any\s+)?(?:new\s+)?(?:applications|applicants|resumes|résumés|cvs?)\b"
+    r"|\bhiring\s+(?:is\s+)?(?:currently\s+)?(?:paused|on\s+hold|frozen|closed)\b"
+    r"|\bcheck\s+back\b"
+    r"|\bno\s+(?:current\s+|open\s+|active\s+|matching\s+)?(?:results|postings|matches)\b", re.I)
+
+
+def _a_list_heading(ln: str) -> str:
+    """The part of a line that is a list's heading ("Current Openings",
+    "Open positions:"), and what follows it on the line, or ("", "")."""
+    head, _, rest = ln.partition(":")
+    head = head.strip()
+    if head and (_a_list_label(head) or (len(head.split()) <= LIST_LABEL_WORDS
+                                         and LISTISH.search(head))):
+        return head, rest.strip()
+    return "", ""
+
+
+def says_nothing_open(page: dict) -> bool:
+    """A line of the page's WHOLE text (not only the part sent) says, in any
+    words this net takes, that nothing is open: NONE_SHAPE, _NOTHING_OPEN, or
+    a list's heading with "None", "N/A", "TBD", "Coming soon", "check back"
+    or a talent network after it on its line or on either of the next two
+    lines (_LABEL_NO_ROLE)."""
+    lines = [ln.strip() for ln in (page.get("all_text") or page.get("text") or "").splitlines()]
+    lines = [ln for ln in lines if ln]
+    for i, ln in enumerate(lines):
+        if NONE_SHAPE.search(ln) or _NOTHING_OPEN.search(ln):
+            return True
+        head, rest = _a_list_heading(ln)
+        if head and any(_LABEL_NO_ROLE.search(x) for x in [rest] + lines[i + 1:i + 3] if x):
+            return True
+    return False
+
+
+def _title_lines(page: dict) -> list:
+    """The lines of the page's whole text that read as a job's title (as
+    role_lines asks: short, a job's word, not furniture)."""
+    out = []
+    for ln in (page.get("all_text") or page.get("text") or "").splitlines():
+        body = ln.strip().rstrip(".!?:;, ")
+        if 6 <= len(body) <= 160 and len(body.split()) <= 16 and not furniture(body) \
+                and _title_word(body):
+            out.append(body)
+    return out
 
 
 def follow_link(page: dict, home: str | None, *, asked: str = "", company: dict | None = None,
@@ -2587,38 +2711,53 @@ def follow_link(page: dict, home: str | None, *, asked: str = "", company: dict 
     """The one link of a DRAWN page the reader may follow to its list, or ""
     (see the rules above this). `home` is the website the page is held to,
     `asked` the address on file, `company` and `index` what closer_claim asks."""
-    if not page.get("drawn") or not home or says_none_anywhere(page):
+    if not page.get("drawn") or not home or says_nothing_open(page):
         return ""
     here = {_url_key(x) for x in (page.get("url"), asked) if x} - {""}
     me = company or {"id": "", "website": home}
+    titles = None
     by_words, by_address = [], []
     for label, href in page.get("all_links") or page.get("links") or []:
+        if not _http(href) or len(href) > 400:
+            continue                    # (a link too long to send: prepare)
         try:
-            path = urllib.parse.urlsplit(href or "").path
+            path = urllib.parse.urlsplit(href).path
         except ValueError:
             continue
-        if not _http(href) or _url_key(href) in here or DOC_LINK.search(path):
+        if _url_key(href) in here or DOC_LINK.search(path) or _not_a_list(path):
             continue
-        if not theirs(href, home) or closer_claim(href, me, index or {}) or _numbered_job(href):
+        if not theirs(href, home) or closer_claim(href, me, index or {}) or _one_jobs_page(href):
             continue
         words = _squash(label or "").strip()
-        listed = _words_name_jobs(words)
-        if _BARE_MORE.match(words) and not listed:
-            continue                    # a section's "see more", whatever its address
-        if listed:
+        named = _a_list_label(words)
+        if not named and (_BARE_MORE.match(words) or not (_job_href(href) and _names_a_list(href))):
+            continue
+        if titles is None:
+            titles = _title_lines(page)
+        if any(_named_for(t, href) for t in titles):
+            continue                    # one role's own page, named after its line
+        if named:
             by_words.append((0 if LISTISH.search(words) else 1, len(by_words), href))
-        elif _job_href(href) and _names_a_list(href):
+        else:
             by_address.append(href)
     if by_words:
         return min(by_words)[2]
     return by_address[0] if by_address else ""
 
 
-def follow(url: str, home: str | None, came_from) -> tuple:
+def _hop_key(u: str | None) -> str:
+    """An address as `hop` is kept and compared: as digest() reads a link,
+    without its query (a per-visit token) or its fragment."""
+    return _url_key(_no_query(u or "")) if u else ""
+
+
+def follow(url: str, home: str | None, came_from, *, company: dict | None = None,
+           index: dict | None = None) -> tuple:
     """(the page at `url`, drawn and prepared as every page is, with the
     addresses of the careers page it was followed from as `came_from`, "")
     or (None, why it was not read). A page that came back to the careers
-    page is not another page."""
+    page is not another page, and one that ENDED inside another record's part
+    of the site (closer_claim of where it landed, as of the link) is theirs."""
     try:
         page = prepare(landed(drawn_view(url, home), home))
     except OffSite:
@@ -2632,34 +2771,51 @@ def follow(url: str, home: str | None, came_from) -> tuple:
     back = [x for x in came_from or () if x]
     if _url_key(page["url"]) in {_url_key(x) for x in back}:
         return None, "the link to its list came back to the careers page"
+    if company is not None and closer_claim(page["url"], company, index or {}):
+        return None, "the link to its list ends in another record's part of the site"
     return dict(page, came_from=back), ""
 
 
-# A LIST SPLIT OVER PAGES, by what the page shows of it: a count of a part
-# ("1 to 10 of 58 results", "Showing 1-10 of 58"; not "1-14 of 14"), a page
-# count ("Page 1 of 6"), a pager ("1" with "2" after it, on one line or two,
-# with nothing but page words and arrows beside them), a link that turns the
-# list's page (its own address with ?page=2, &startrow=10 or /page/2/, or
-# "Next", "»" or a page's number to its own address), or a "Load more jobs"
-# control. On the page followed to only (the owner's word is about that list).
+# A LIST SPLIT OVER PAGES, by what the page shows of it - a wide net, for
+# holding only (a false "split" leaves the page unread; a missed one publishes
+# page 1 as the whole list): a count of a part ("1 to 10 of 58 results",
+# "Showing 10 of 58 jobs"; not "1-14 of 14"), a page count ("Page 1 of 6",
+# "1 / 6"), a pager ("1" with "2" after it, on one line or two, with nothing
+# but page words and arrows beside them), a line that is only a control
+# ("Load more", "Show more", "More jobs", "Next", "Next page", "Previous"), a
+# link that turns the list's page (its own address with ?page=2, &startrow=10,
+# /page/2/, or "Next", an arrow or a page's number to its own address or to
+# /2 or /p2 under it), "See all 58 jobs" over fewer rows, or a "Load more
+# jobs" control. On the page followed to only (the owner's word is about that
+# list). WIDENED after a blind review (2026-12-16): nine of those passed.
 _OF_TOTAL = re.compile(r"(?<![\d.,])(\d{1,5})\s*(?:-|–|—|to)\s*(\d{1,5})\s+"
                        r"(?:of|out\s+of)\s+(\d{1,6})(?![\d.,])", re.I)
+_OF_ROWS = re.compile(r"(?<![\d.,])(\d{1,5})\s+(?:of|out\s+of)\s+(\d{1,6})\s+(?:open\s+|current\s+)?"
+                      r"(?:jobs?|results?|positions?|openings?|roles?|listings?|postings?|"
+                      r"vacanc(?:y|ies)|opportunit(?:y|ies)|matches)\b", re.I)
 _PAGE_OF = re.compile(r"\bpage\s+(\d{1,4})\s*(?:of|/)\s*(\d{1,4})\b", re.I)
+_ONE_OF = re.compile(r"^1\s*/\s*(\d{1,4})$")
 _MORE_ROWS = re.compile(r"^(?:load\s+more|(?:load|show|view|see)\s+more\s+(?:jobs|positions|"
                         r"openings|roles|opportunities|vacancies|results|listings|postings))\b",
                         re.I)
+_ROWS_WORDS = r"(?:jobs|positions|openings|roles|opportunities|vacancies|results|listings|postings)"
+_CONTROL_ONLY = re.compile(r"^(?:(?:load|show|view|see)\s+more(?:\s+" + _ROWS_WORDS + r")?"
+                           r"|more\s+" + _ROWS_WORDS + r"|next(?:\s+page)?|prev(?:ious)?(?:\s+page)?)$",
+                           re.I)
+_SEE_ALL_N = re.compile(r"\b(?:see|view|show|browse)\s+all\s+(\d{1,5})\s+(?:open\s+|current\s+)?"
+                        + _ROWS_WORDS + r"\b", re.I)
 _PAGER_WORDS = frozenset("prev previous next first last page".split())
-_PAGE_KEYS = frozenset("page pg p paged pagenum pageno pagenumber page_num pageindex "
-                       "currentpage".split())
+_PAGE_KEYS = frozenset("page pg p paged pagenum pageno pagenumber page_num page_number pn "
+                       "pageindex currentpage".split())
 _OFFSET_KEYS = frozenset("start offset from skip startrow startindex".split())
-_PAGE_WORDS = re.compile(r"^(?:next(?:\s+page)?\s*[»›>]*|[»›>]{1,2}|"
+_PAGE_WORDS = re.compile(r"^(?:next(?:\s+page)?\s*[" + _ARROWS + r"]*|[" + _ARROWS + r"]{1,2}|"
                          r"[2-9]|[1-9]\d{1,2})$", re.I)
 
 
 def _pager_line(ln: str) -> list:
     """The page numbers of a line made of nothing but page numbers, page words
     and arrows ("1 2 3 Next", "< 1 2 >"), or []."""
-    toks = re.findall(r"\d+|[^\W\d_]+|[«‹»›<>…]", ln.lower())
+    toks = re.findall(r"\d+|[^\W\d_]+|[«‹»›<>…" + _ARROWS + r"]", ln.lower())
     if not toks or not all(t.isdigit() or t in _PAGER_WORDS or not t.isalnum() for t in toks):
         return []
     return [t for t in toks if t.isdigit()]
@@ -2677,6 +2833,10 @@ def _turns_the_page(here: str, label: str, href: str) -> bool:
     m = re.match(r"^(.*)/page/(\d+)$", path, re.I)
     if m and m.group(1) == base and int(m.group(2)) >= 2:
         return True
+    pager = bool(_PAGE_WORDS.match(_squash(label or "").strip()))
+    m = re.match(r"^(.*)/p?(\d{1,3})$", path, re.I)
+    if pager and m and m.group(1) == base and int(m.group(2)) >= 2:
+        return True                     # "Next" to <list>/2 or <list>/p2
     if path != base:
         return False
     for k, v in urllib.parse.parse_qsl(q.query) + urllib.parse.parse_qsl(q.fragment):
@@ -2684,7 +2844,7 @@ def _turns_the_page(here: str, label: str, href: str) -> bool:
         if v.isdigit() and ((k in _PAGE_KEYS and int(v) >= 2)
                             or (k in _OFFSET_KEYS and int(v) >= 1)):
             return True
-    return bool(_PAGE_WORDS.match(_squash(label or "").strip()))
+    return pager
 
 
 def paged(page: dict) -> str:
@@ -2692,25 +2852,41 @@ def paged(page: dict) -> str:
     or ""."""
     lines = [ln.strip() for ln in (page.get("all_text") or page.get("text") or "").splitlines()
              if ln.strip()]
+    links = page.get("all_links") or page.get("links") or []
+    shown = None
     for i, ln in enumerate(lines):
         if len(ln) <= 80:
             for m in _OF_TOTAL.finditer(ln):
                 a, b, n = (int(x) for x in m.groups())
                 if a <= b < n:
                     return f"it shows {a} to {b} of {n}"
+            for m in _OF_ROWS.finditer(ln):
+                a, n = (int(x) for x in m.groups())
+                if 0 < a < n:
+                    return f"it shows {a} of {n}"
             m = _PAGE_OF.search(ln)
             if m and int(m.group(2)) > 1:
                 return f"it shows page {m.group(1)} of {m.group(2)}"
-        if _MORE_ROWS.match(ln):
-            return "it shows a control that loads more of its list"
+            m = _ONE_OF.match(ln)
+            if m and int(m.group(1)) > 1:
+                return f"it shows page 1 of {m.group(1)}"
+        if _MORE_ROWS.match(ln) or _CONTROL_ONLY.match(ln.strip(" …." + _ARROWS + "«‹<")):
+            return "it shows a control that turns or loads more of its list"
         nums = _pager_line(ln)
         after = nums[nums.index("1") + 1:nums.index("1") + 2] if "1" in nums else []
         below = _pager_line(lines[i + 1])[:1] if nums == ["1"] and i + 1 < len(lines) else []
         if after == ["2"] or below == ["2"]:
             return "it shows a pager"
-    for label, href in page.get("all_links") or page.get("links") or []:
+    for label, href in links:
         if _turns_the_page(page.get("url") or "", label, href):
             return "a link of it turns the list's page"
+    for said in lines + [_squash(t or "") for t, _ in links]:
+        m = _SEE_ALL_N.search(said or "")
+        if m:
+            if shown is None:
+                shown = max(len(role_lines(page)), job_links(page))
+            if int(m.group(1)) > shown:
+                return f"it says there are {m.group(1)} and shows fewer"
     return ""
 
 
@@ -2888,6 +3064,15 @@ def fresh(day: str | None, today: str) -> bool:
     return bool(day) and 0 <= _days(day, today) < FRESH_DAYS
 
 
+def plain_first(e: dict, today: str) -> bool:
+    """A drawn page whose answer did not read it, its fortnight out, may be
+    taken plain first (Reader.read) unless its plain page was taken since it
+    was drawn and asked: its last turn (`tried`) came after `asked`, inside
+    FRESH_DAYS. Once a fortnight, as the owner's "Yes" was asked."""
+    tried = str(e.get("tried") or "")
+    return not (tried and tried > str(e.get("asked") or "") and fresh(tried, today))
+
+
 def outcome(entry: dict, fetched: bool) -> dict:
     """What build_board is handed for a company. `fetched`: its page was
     opened on this run (a carried answer was not, and is not a board read
@@ -2917,9 +3102,9 @@ class Reader:
       5. a drawn page whose answer is "unclear" and that links its list on
          the company's own site is followed ONE link further, and that page
          is drawn and asked, under the same caps - never off a page that says
-         nothing is open, and a list split over pages is held for a person
-         (2026-12-16, the owner's "Yes, but not paged lists": follow_link,
-         _hop).
+         nothing is open, never in place of a read of the careers page on
+         file, and a list split over pages is held for a person (2026-12-16,
+         the owner's "Yes, but not paged lists": follow_link, _hop).
     A page that cannot be reached, or a call that did not happen, carries
     the entry on file while it is younger than FRESH_DAYS, and no longer.
 
@@ -3090,6 +3275,12 @@ class Reader:
             if isinstance(given, BaseException):
                 raise given
             page = prepare(landed(fn(url, home) if given is None else given, home))
+            if self.index and closer_claim(page["url"], {"id": cid, "website": home}, self.index):
+                # WHERE IT ENDED is held to every record's website too, as the
+                # address asked is (read_boards) and a link followed is (follow)
+                self.cache.pop(cid, None)
+                self._count("ends in another record's part of the site")
+                return None
             if board_frames(page):      # not a chat, a video, a form or a tracker
                 self.framed.add(cid)
             return page
@@ -3126,13 +3317,21 @@ class Reader:
         one careers page has two such rows under its visible "There are no
         open positions available." (the same diagnosis's warning for this
         change) - a page whose drawn read did not read it is read as a
-        person sees it, drawn."""
+        person sees it, drawn; "says nothing is open" is the wide test
+        (says_nothing_open), as a false one only sends the page to be drawn.
+
+        A PLAIN ANSWER THAT DID NOT READ SUCH A PAGE CHANGES NOTHING ON FILE,
+        AND THE PLAIN PAGE IS TAKEN ONCE A FORTNIGHT (a blind review,
+        2026-12-16). Recorded, it replaced the drawn verdict whenever no draw
+        followed (no browser turn left, the caps reached), and the next night
+        a plain page with a date on it was asked again: a call a night for a
+        page that waits for a browser, where it had cost nothing. So such an
+        answer is dropped - the drawn verdict stands, and the page is drawn as
+        before - and a page whose plain read was taken since it was drawn and
+        asked (its turn, `tried`, after `asked`, inside FRESH_DAYS:
+        plain_first) goes straight to its draw, as before this rule."""
         e = self.entry(cid, url)
         again = bool(e) and e.get("via") == "drawn"
-        # (and a page held to its drawn read once is held to it while that
-        # verdict is on file: with no browser turn the night it was read plain,
-        # the plain verdict is what was recorded)
-        drawn_first = again or (bool(e) and e.get("why") == PLAIN_SAYS_NONE)
         if again:
             if e.get("kind") not in READ and fresh(e.get("asked"), self.today):
                 # ASKED AND ANSWERED, and the answer was not a read: the page
@@ -3140,7 +3339,7 @@ class Reader:
                 # fortnight could add is worth a turn somebody else is
                 # waiting for (or the call a line of changed text would cost)
                 return self._carry(cid, url, "answered inside the window, not drawn again")
-            if e.get("kind") in READ:
+            if e.get("kind") in READ or not plain_first(e, self.today):
                 return self._draw(cid, url, e, None)
             self._count("a drawn page not read, taken plain first")
         page = self._view(cid, plain_view, url, plain,
@@ -3165,14 +3364,16 @@ class Reader:
         if res is None:
             self._count("not asked")
             return self._carry(cid, url)
-        if drawn_first and res["kind"] == "listings" and says_none_anywhere(page):
-            res = {"kind": "rejected", "roles": [], "dropped": res.get("dropped") or 0,
-                   "why": PLAIN_SAYS_NONE, "usd": res.get("usd", 0.0)}
+        if again and res["kind"] == "listings" and says_nothing_open(page):
+            self._count(PLAIN_SAYS_NONE)
+            res = dict(res, kind="rejected", roles=[], why=PLAIN_SAYS_NONE)
         if res["kind"] in READ:
             if again:
                 self._count("read plain, its drawn page had not been")
             return self._record(cid, url, page, res, h)
-        return self._draw(cid, url, e, (page, res, h))
+        # (a plain answer that did not read a page whose drawn read did not
+        # either is no fallback: the drawn verdict on file is)
+        return self._draw(cid, url, e, None if again else (page, res, h))
 
     def _draw(self, cid: str, url: str, e, fallback):
         """The drawn page. `fallback` is what stands if no browser, no time,
@@ -3235,7 +3436,7 @@ class Reader:
             e["checked"] = self.today
             self._count("unchanged, not asked")
             return outcome(e, True)
-        if unchanged and e.get("hop") == self._follow(cid, url, page):
+        if unchanged and _hop_key(e.get("hop")) == _hop_key(self._follow(cid, url, page)):
             # the careers page is as it was when its answer was "unclear", and
             # its list is still one link away: only that page is asked again,
             # and only if it changed
@@ -3265,6 +3466,15 @@ class Reader:
         when there is no such link or that page cannot be read: the careers
         page's own answer is recorded. Otherwise the outcome.
 
+        NOT IN PLACE OF A READ ON FILE (a blind review, 2026-12-16): with an
+        answer that READ the careers page on file, confirmed inside
+        FRESH_DAYS, and read off any page but the one this link leads to, no
+        link is followed and the careers page's "unclear" is recorded - which
+        keeps that read (_record). A flaky "unclear" on a page that lists its
+        own roles had replaced them with a news post's, a stale page's "none"
+        or a leadership page's titles. A page held as split (PAGED) is named
+        in the run's summary only when the hold is what is on file.
+
         ONE DRAW AND ONE CALL, UNDER THE CAPS. The draw is counted in the
         browser's seconds (and LISTINGS_SHARE for a page that listed roles)
         and starts only while they, the reader's clock and the call caps have
@@ -3278,9 +3488,17 @@ class Reader:
         to = self._follow(cid, url, origin)
         if not to:
             return None
+        same = bool(e) and bool(e.get("hop")) and _hop_key(e.get("hop")) == _hop_key(to)
+        if bool(e) and e.get("kind") in READ and fresh(e.get("checked"), self.today) and not same:
+            # A READ ON FILE IS NOT REPLACED OFF ANOTHER PAGE ON A FLAKY
+            # "unclear" (a blind review, 2026-12-16): its roles were read off
+            # the careers page itself (or off another page than this link's),
+            # and they stand (_record), as before this rule
+            self._count("a link to its list, not followed: a read of the careers page is on file")
+            return None if res is not None else settle()
         listed = bool(e) and e.get("kind") == "listings"
-        known = bool(e) and e.get("via") == "drawn" and e.get("hop") == to \
-            and e.get("kind") in READ and fresh(e.get("asked"), self.today)
+        known = same and e.get("via") == "drawn" and e.get("kind") in READ \
+            and fresh(e.get("asked"), self.today)
         share = LISTINGS_SHARE if listed else 1.0
         if not can_draw() or self.drawing >= self.draw_seconds * share \
                 or self.budget.late() or (self.budget.full() and not known):
@@ -3288,7 +3506,8 @@ class Reader:
             return None if res is not None else settle()
         home = self.homes.get(cid) or url
         t0 = time.monotonic()
-        page, why = follow(to, home, [origin["url"], url])
+        page, why = follow(to, home, [origin["url"], url],
+                          company={"id": cid, "website": home}, index=self.index)
         self.drawing += time.monotonic() - t0
         if page is None:
             self._count(why)
@@ -3304,14 +3523,16 @@ class Reader:
             self._count("unchanged, not asked")
             return outcome(e, True)
         if paged(page):
-            self.held.add(cid)
-            return self._record(cid, url, page, {"kind": "rejected", "roles": [], "dropped": 0,
-                                                 "why": PAGED}, h, (to, h2))
+            got = self._record(cid, url, page, {"kind": "rejected", "roles": [], "dropped": 0,
+                                                "why": PAGED}, h, (_hop_key(to), h2))
+            if (self.cache.get(cid) or {}).get("why") == PAGED:
+                self.held.add(cid)      # (not when a read on file was kept: _record)
+            return got
         got = ask(page, self.budget, model=self.model)
         if got is None:
             self._count("not asked")
             return settle()
-        return self._record(cid, url, page, got, h, (to, h2))
+        return self._record(cid, url, page, got, h, (_hop_key(to), h2))
 
 
 def order(companies: list, cache: dict, today: str | None = None) -> list:
@@ -3390,9 +3611,11 @@ def read_boards(companies: list, *, today: str | None = None,
 
     def plain(c, full: bool):
         e = cache.get(c["id"]) or {}
-        if e.get("via") == "drawn" and (e.get("kind") in READ or fresh(e.get("asked"), today)):
+        if e.get("via") == "drawn" and (e.get("kind") in READ or fresh(e.get("asked"), today)
+                                        or not plain_first(e, today)):
             return None                 # drawn again, or carried (a drawn page not
-                                        # read is taken plain first: Reader.read)
+                                        # read is taken plain first, once a
+                                        # fortnight: Reader.read, plain_first)
         if full and e.get("kind") != "listings":
             # THE CAPS ARE REACHED: this page could only be asked about, and
             # nothing more will be asked tonight. A page that listed roles is
@@ -3590,16 +3813,17 @@ def _trial_page(url: str, home, budget: Budget, model: str, ground: str, company
     to = follow_link(page, ground, asked=url, company=company, index=index)
     if not to or budget.full():
         return page, res, "drawn", "", ""
-    hop, _why = follow(to, home if home else ground, [page["url"], url])
+    hop, _why = follow(to, home if home else ground, [page["url"], url],
+                       company=company, index=index)
     if hop is None:
         return page, res, "drawn", "", ""
     if paged(hop):
         return hop, {"kind": "rejected", "roles": [], "dropped": 0, "why": PAGED,
-                     "usd": res["usd"]}, "drawn", to, ""
+                     "usd": res["usd"]}, "drawn", _hop_key(to), ""
     got = ask(hop, budget, model=model)
     if got is None:
         return page, res, "drawn", "", ""
-    return hop, dict(got, usd=got["usd"] + res["usd"]), "drawn", to, ""
+    return hop, dict(got, usd=got["usd"] + res["usd"]), "drawn", _hop_key(to), ""
 
 
 def trial(a) -> int:
