@@ -114651,6 +114651,23 @@ def check_page_reader_the_wide_test_hears_how_careers_pages_say_nothing_is_open(
     if heard(nil_role) or pick(nil_role) != _PR_HOP_LIST:
         errors += fail("a careers page listing 'NIL Coordinator' under 'Open Positions' is taken for saying "
                        "nothing is open")
+    # A LIST'S HEADING IS LOOKED FOR WHERE ONE CAN BE, IN TIME (a thirteenth
+    # check, 2026-12-16): every start and end of every mark was tried, and a
+    # line of 400 " - " took eight seconds (800: two minutes); a 200,000-letter
+    # line took seconds in _a_list_label's said-twice pattern. Still heard: a
+    # heading after eleven labels, and one with the company's name in it.
+    for said in ("Home | About | Products | Solutions | Partners | News | Events | Blog | Support | Contact | "
+                 "Careers | Open Positions: None",
+                 "Careers at Euna Solutions - Current Openings (0)"):
+        if not heard(said):
+            errors += fail(f"the wide test does not hear {said!r}: a careers page that says so would be hopped from")
+    for what, run in (("a line of 400 ' - ' marks", lambda: pr._a_list_heading(" - ".join(["x"] * 400))),
+                      ("a line of 200,000 letters", lambda: pr._a_list_label("x, " * 66_000))):
+        began = time.monotonic()
+        run()
+        took = time.monotonic() - began
+        if took > 2.0:
+            errors += fail(f"the wide test took {took:.1f}s over {what}: a page's long line stalls the night")
     return errors
 
 

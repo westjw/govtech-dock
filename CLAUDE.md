@@ -10485,7 +10485,12 @@ produced nothing", which the board counts as not read.
   the next two (`_LABEL_NO_ROLE`), or with a count of none ("Open Positions
   (0)", "Open positions: 0", a "0" under it). A heading is found after any section label
   and at every colon, dash or table cell (`_a_list_heading`, `_HEAD_SEP`:
-  "Careers - Open Positions (0)", "Current Openings | None"), the company's
+  "Careers - Open Positions (0)", "Current Openings | None") - ending within
+  the line's first `HEAD_CHARS` (240) characters at one of its first
+  `HEAD_MARKS` (12) marks or the line's end, since trying every mark of a
+  line of 800 " - " took two minutes, and `_a_list_label` refuses more than
+  twice `LIST_LABEL_WORDS` words before its said-twice pattern (quadratic on
+  a long line) - the company's
   own name taken out first (`_less_the_name`: the record's name -
   `Reader.names`, which `read_boards` fills, or follow_link's
   `company["name"]` - its legal ending aside, and a proper name after "Careers

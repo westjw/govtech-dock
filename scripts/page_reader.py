@@ -2667,6 +2667,12 @@ def _a_list_label(words: str) -> bool:
     """A link's words are a list's name (_LIST_LABEL), said once or twice (a
     screen reader's copy: "See open jobs See open jobs")."""
     w = _squash(words or "").strip(" .:;,!|-•" + _ARROWS)
+    if len(w.split()) > 2 * LIST_LABEL_WORDS:
+        # a name said twice is at most twice LIST_LABEL_WORDS words; asked
+        # first, since the said-twice pattern below is quadratic on a long
+        # line (a thirteenth check, 2026-12-16: a line of 800 separators took
+        # two minutes in _a_list_heading)
+        return False
     w = re.sub(r"^(.+?)\s+\1$", r"\1", w, flags=re.I)
     return 0 < len(w.split()) <= LIST_LABEL_WORDS and bool(_LIST_LABEL.match(w))
 
@@ -2961,6 +2967,16 @@ def _list_heading_words(head: str, name: str = "") -> bool:
     return False
 
 
+# A LIST'S HEADING ENDS WITHIN A LINE'S FIRST HEAD_CHARS CHARACTERS, AT ONE OF
+# ITS FIRST HEAD_MARKS marks (_HEAD_SEP) or at the line's end: "Careers at Euna
+# Solutions - Current Openings (0)" is 44. Every start and end of every mark was
+# tried, so a line of 800 " - " took two minutes and a 200,000-character line
+# four seconds, the time growing with the cube of the marks (a thirteenth
+# check, 2026-12-16); no saved page and no cached page hears a line otherwise.
+HEAD_CHARS = 240
+HEAD_MARKS = 12
+
+
 def _a_list_heading(ln: str, name: str = "") -> str:
     """The part of a line that is a list's heading, with any section label
     before it ("Current Openings", "Open positions:", "Careers - Open
@@ -2969,8 +2985,12 @@ def _a_list_heading(ln: str, name: str = "") -> str:
     mark is tried (a seventh blind review: only the first was, so "Careers -
     Open Positions (0)" named no list): the shortest heading from the line's
     start, then from after each leading label."""
-    seps = list(_HEAD_SEP.finditer(ln))
-    ends = [(m.start(), m.end()) for m in seps] + [(len(ln), len(ln))]
+    seps = []
+    for m in _HEAD_SEP.finditer(ln):
+        if m.start() >= HEAD_CHARS or len(seps) >= HEAD_MARKS:
+            break
+        seps.append(m)
+    ends = [(m.start(), m.end()) for m in seps] + ([(len(ln), len(ln))] if len(ln) <= HEAD_CHARS else [])
     for start in [0] + [m.end() for m in seps]:
         for stop, after in ends:
             if stop > start and _list_heading_words(ln[start:stop].strip(), name):
