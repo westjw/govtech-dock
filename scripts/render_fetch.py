@@ -146,8 +146,15 @@ def split_location(text: str) -> tuple[str, str]:
 # roles nobody had opened (a page diagnosis, 2026-12-15). The plain reader drops these elements on
 # purpose (page_reader._NOT_SHOWN); the drawn read now does too, by hiding
 # them, reading innerText and putting back each one's own style attribute, in
-# ONE script (_READ_WITHOUT_MENUS): no script of the page runs between the
-# three steps, so the page is never left changed.
+# ONE script (_READ_WITHOUT_MENUS). WHAT IS PUT BACK, AND WHAT IS NOT (2026-12-16,
+# after a second blind review ran it in a real Chromium): every element's
+# style attribute, and so the page's HTML and its computed styles, come back
+# exactly as they were (absent stays absent, "" stays "", a value that
+# value; check_the_drawn_page_puts_back_each_menus_style runs this script).
+# The page does see the hide: its MutationObservers get the attribute
+# changes, a customized built-in <option>'s attributeChangedCallback runs
+# inside this script, a CSS animation on a hidden menu restarts and a running
+# transition on one is cancelled. None of that draws or hides a list.
 # NOT REMOVED (2026-12-16, after a blind review): the first version took them
 # out of the page before the first read, and a page that is then scrolled
 # (_SCROLL) runs its own scripts for seconds without them - a list that clones
