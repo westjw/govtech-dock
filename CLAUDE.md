@@ -10072,7 +10072,11 @@ produced nothing", which the board counts as not read.
   after the first read runs its own scripts, and with them removed a list that
   clones a `<template>` row or reads a `<select>` filter failed to draw, so the
   page's "No jobs to show." read as an empty board (a blind review, reproduced
-  in a browser on a page served on this machine); (2) the
+  in a browser on a page served on this machine). Each menu's style attribute
+  comes back exactly (absent, "", or its value: run under node over a DOM with
+  Chromium's lazy style write-back, `check_the_drawn_page_puts_back_each_menus_style`,
+  since the stub browser never ran the script); the page's observers,
+  custom-element callbacks and CSS animations do see the hide; (2) the
   drawn read hands over the addresses its scripts and lazy frames load and its
   custom elements' names, `board_on_page` asks those addresses, UKG / UltiPro
   / Newton are board hosts (`refresh._ATS_HOSTS`), and an element named for a
@@ -10097,7 +10101,11 @@ produced nothing", which the board counts as not read.
   never drew, a "VIEW POSTING" popup); the two careers pages this was for
   have their sentence 3 and 4 lines under "OPEN ROLES". With no sentence a
   list's anchor refuses as a link and a job's link to the page itself as
-  `SELF_LINKED`; (5) a frame is passed over only when its host AND
+  `SELF_LINKED`. A job's link to the page itself WITH an anchor still counts in
+  `job_links` (a second blind review: "Field Technician" ->
+  `careers/#field-technician`, a role named only inside a sentence, read as
+  none beside a stale sentence); every self link the diagnosis passed over has
+  none; (5) a frame is passed over only when its host AND
   path are on `_NOT_A_BOARD_FRAME` (reCAPTCHA, maps, YouTube / Vimeo / Wistia
   / HubSpot video, HubSpot chat, feedback and forms, Cookiebot, AddToAny,
   Twitter widgets, trackers, SharpSpring forms, a text-us chat, Marketo's
@@ -10107,7 +10115,10 @@ produced nothing", which the board counts as not read.
   (6) `role_lines` passes over a line only when every title-worded part of it
   is a department's menu words - judge()'s own heading rule (every word a
   heading word, job words only sales / support / success, no person or rank
-  word, no count), or the words of a link to a page that is not a job's - AND,
+  word, no count) AND the words of a link of the page, or the words of a link
+  to a page that is not a job's; for both, no link with those words may be an
+  anchor named after them (`_anchor_named_after`: `#customer-success` is the
+  role's own part of the page) - AND,
   for both, nothing of a job's beside it (`_beside_a_job`: no kind, date or
   "Apply", no arrangement or place - with or without a comma - on its line, the
   line above or the two below, no "Location:" line there, no other part of
@@ -10117,9 +10128,11 @@ produced nothing", which the board counts as not read.
   EMEA", "Sales (3)" and "Sales Associate - send resume to ..." still refuse
   (the diagnosis's wider version cleared them and was refuted; a blind review
   found the first build's link rule asked nothing of what sits beside the
-  line). Still unseen: a bare town on a line of its own under a
-  department-only title, which no rule here tells from a menu's next word
-  without a list of towns. On saved and fresh draws (no model), eight careers pages that say
+  line). A second blind review found the heading rule alone passed over a
+  role set out as a plain line (a title over a blurb, a "View details" or
+  "Learn more" button, "Send your resume to us.", a bare town), so a plain
+  line of department words is a title line again: every line the diagnosis
+  wrote the rule for is a menu link's words. On saved and fresh draws (no model), eight careers pages that say
   in their own sentence that nothing is open now read as none listed; with a
   stale "no open positions" sentence planted on 18 pages that list roles or
   link to them, every one is still refused. Six checks, each seen to fail with its rule
@@ -10139,22 +10152,33 @@ produced nothing", which the board counts as not read.
   /team/ /people/ /about/ /press/ /events/ /case-studies/ /customers/
   /products/ /solutions/ or a person's page (/our-team/ /crew/ /staff/
   /leadership/ /meet-.../ /profiles/ /bios/ /employees/ /testimonials/;
-  `_NOT_A_ROLES_PAGE`) - the "title anywhere in the segment" rule took a blog
+  `_NOT_A_ROLES_PAGE`; also /services/ /courses/ /training/ /platform/
+  /features/ /industries/ /use-cases/ /what-we-do/, a second blind review) -
+  the "title anywhere in the segment" rule took a blog
   post's and a staff profile's address - and a board's FRONT page (one path
   segment, no query) is no one role's (`_a_boards_page`); (C2) a unit
   is also a piece with an arrow glyph off its ends (`_ARROWS`) and the rest of
-  a line after a hiring label ("the role", "position", "job title", "opening"
-  with a colon or dash; "hiring for", "now hiring", "we're hiring", "we are
-  hiring"; `_HIRING_LABEL`), never a bare "Role:" or "Title:" (a staff card's
-  label) nor a rest that says none or shut ("none at this time", "... -
-  CLOSED"; `_label_rest_is_a_role`), and a "Location:" label's rest grounds a
-  place only; (C3) in a DRAWN
+  a line after a hiring label ("the role", "opening" with a colon or dash;
+  "hiring for", "now hiring", "we're hiring", "we are hiring";
+  `_HIRING_LABEL`), never a bare "Role:" or "Title:", nor "Position:" or "Job
+  Title:" (a staff card's labels: a second blind review grounded "Jane Roe"
+  over "Position: Account Executive"), nor a rest with a shut word anywhere
+  in it (closed, filled, no longer, paused, on hold, expired: `_SHUT`) or
+  that says none or later ("none", "nothing", "coming soon", "stay tuned", a
+  talent network; `_label_rest_is_a_role`); the rest's first segment is a
+  unit only when its other segments are a job's furniture (kind, date,
+  arrangement, place: `_job_furniture`), and a row with a segment that says
+  its role is shut ("Account Executive | Filled", a table's status column)
+  grounds none of its segments (`_shut_row`); a "Location:" label's rest
+  grounds a place only; (C3) in a DRAWN
   view a table row's tabs become " | " (`_cells`), and judge() drops a title
   shaped like a town and its state with no job word in it (`_PLACE_SHAPE`,
   dotted, hyphened, "Mc" and particle names, a state's whole name, "D.C.", a
   ZIP; the job word is asked because 31 of the 12,022 titles on file have
-  that shape and are roles - the diagnosis's bare shape would drop them) or
-  one that is another kept row's place, not `_looks_like_location`; (C4) a
+  that shape and are roles - the diagnosis's bare shape would drop them),
+  unless the page writes it as a whole line ("Field Inspector, TX" and
+  "Dispatcher, FL" are trade titles; a second blind review), or one that is
+  another kept row's place, not `_looks_like_location`; (C4) a
   title set over two CONSECUTIVE lines of at most four words, neither ending
   in . ! ? :, with a job's word in the join, is grounded only when a link of
   the page is named for the join by the same tight rule (`_split_title`);
@@ -10185,6 +10209,32 @@ produced nothing", which the board counts as not read.
   `check_page_reader_joins_a_title_set_over_two_lines_only_when_its_link_names_it`,
   `check_page_reader_hears_a_boards_empty_state_and_a_promise_about_later`,
   `check_the_drawn_page_is_scrolled_when_its_list_may_not_be_drawn`.
+- **A second blind review of those twelve (2026-12-16).** Its should-fix
+  findings are narrowed above: the heading rule needs a menu link's words, a
+  job's self link with an anchor counts, a hiring label's rest is held to
+  every shut and none spelling (and "Position:" / "Job Title:" are a staff
+  card's), the drawn read's restore runs under node. Two older holes it showed
+  bite harder now are closed too. `says_none` hears no sentence that speaks of
+  part (`_only_part`): "no other / further open positions", "not hiring
+  interns" ("not hiring" must end its clause: time words and "for any
+  positions" may follow), an "in" or "for" after the noun that names more
+  than time or the whole company ("in Engineering", "in Austin", "for
+  interns"), or a label naming a department, a kind or a town before the
+  sentence ("Engineering: there are no open positions"); and a link to a page
+  under the careers page's own address, on its own site, whose address below
+  the page is a job's or is named after a line of the page refuses "no roles
+  listed" (`SUBPAGE`: one careers page's only role is "Learn More" ->
+  /about-us/careers/<the-title>/, and the base code read it as empty under a
+  stale sentence). Replayed with no model: the 184 regression views and the
+  85 diagnosed answers judge as before this round, every stored role kept;
+  a stale none sentence planted at 20,660 spots on the drawn pages on file
+  that list roles reads as listing nothing nowhere (the base code: 267; the
+  first build: 200, all on that page). Not changed: a drawn staff table
+  ("Jane Roe | Account Executive") and a pay-band table ground a cell as the
+  base code grounds a " | " row. Three new checks, each seen to fail with its
+  rule taken out: `check_the_drawn_page_puts_back_each_menus_style`,
+  `check_page_reader_a_sentence_about_part_is_not_none`,
+  `check_page_reader_a_link_under_the_careers_page_may_be_a_role`.
 - **The page is untrusted data and stays out of the repository.** Its text
   goes in the user message only, inside a fence it cannot close; "ignore the
   above" on a page changes nothing because the checks do not read prompts.
