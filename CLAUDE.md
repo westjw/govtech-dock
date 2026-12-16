@@ -10067,30 +10067,59 @@ produced nothing", which the board counts as not read.
   and `<template>` (`render_fetch.NOT_TEXT`): Chromium's innerText writes a
   picker's options out as lines, and a made-up answer naming six choices of an
   application form's "Position of interest" picker and "Associate's degree"
-  passed as seven roles; (2) the
+  passed as seven roles. They are HIDDEN for the read and their style put back
+  in the same script (`_READ_WITHOUT_MENUS`), never removed: a page scrolled
+  after the first read runs its own scripts, and with them removed a list that
+  clones a `<template>` row or reads a `<select>` filter failed to draw, so the
+  page's "No jobs to show." read as an empty board (a blind review, reproduced
+  in a browser on a page served on this machine); (2) the
   drawn read hands over the addresses its scripts and lazy frames load and its
   custom elements' names, `board_on_page` asks those addresses, UKG / UltiPro
-  / Newton are board hosts (`refresh._ATS_HOSTS`), and an element named for
-  jobs or a line announcing a list refuses (refusals only, both arms); (3)
+  / Newton are board hosts (`refresh._ATS_HOSTS`), and an element named for a
+  list of jobs (`_JOBS_TAG`: a list's noun or "job" with a list's word, never a
+  control's "scroll", "more", "apply", "role" or "position") or a line
+  announcing a list refuses (refusals only, both arms) - unless the line, or
+  one of the next two, is the page's own "nothing is open" sentence
+  (`_announced`): that is an empty board's template, and two of the six pages
+  on file as listing nothing are one; (3)
   `prepare` drops `_gl`, `utm_*`, `gclid`, `fbclid` and `__hs*` from a link
   before the 400-character test (a 422-character Indeed link was 72 without
-  `_gl`); (4) a link to the page itself (an in-page anchor) is not "somewhere
-  else" and not a job's link - with no sentence (the unquoted arm) it still
-  refuses (`SELF_LINKED`); (5) a frame is passed over only when its host AND
+  `_gl`); (4) a link to the page itself (a plain in-page anchor, an element's
+  id) is not "somewhere else" and not a job's link - a hash route
+  (`#/positions`, `#!/jobs`) or a script's action (`#elementor-action...`,
+  a popup) is a view of its own and still is (`_this_page`) - but one whose
+  words name a list ("View openings" -> `#current-openings`) is passed over
+  only when the page's own quoted sentence sits at most five lines under a
+  line of the page that names a list and is not a link's words
+  (`_answered_under_a_heading`): with a stale "There are no open positions at
+  this time." planted on the drawn pages on file that list roles, the first
+  build read two the base refused as empty (a "#jobopenings" section a script
+  never drew, a "VIEW POSTING" popup); the two careers pages this was for
+  have their sentence 3 and 4 lines under "OPEN ROLES". With no sentence a
+  list's anchor refuses as a link and a job's link to the page itself as
+  `SELF_LINKED`; (5) a frame is passed over only when its host AND
   path are on `_NOT_A_BOARD_FRAME` (reCAPTCHA, maps, YouTube / Vimeo / Wistia
   / HubSpot video, HubSpot chat, feedback and forms, Cookiebot, AddToAny,
   Twitter widgets, trackers, SharpSpring forms, a text-us chat, Marketo's
   helper frame), and the run's framed list names only the rest; a Google Doc,
-  Sheet or Form, LinkedIn, ADP, Paylocity or any other frame is still a sign;
+  Sheet or Form, LinkedIn, ADP, Paylocity or any other frame, and a listed
+  path that climbs out with `../`, is still a sign;
   (6) `role_lines` passes over a line only when every title-worded part of it
   is a department's menu words - judge()'s own heading rule (every word a
   heading word, job words only sales / support / success, no person or rank
-  word, no count, no kind, date, "Apply", arrangement or place on its line,
-  the line above or the two below), or the words of a link to a page that is
-  not a job's. Hiring sentences, "Inside Sales", "Technical Support",
-  "Support - Austin, TX", "Sales (3)" and "Sales Associate - send resume to
-  ..." still refuse (the diagnosis's wider version cleared them and was
-  refuted). On saved and fresh draws (no model), eight careers pages that say
+  word, no count), or the words of a link to a page that is not a job's - AND,
+  for both, nothing of a job's beside it (`_beside_a_job`: no kind, date or
+  "Apply", no arrangement or place - with or without a comma - on its line, the
+  line above or the two below, no "Location:" line there, no other part of
+  its row beyond menu words or furniture). Hiring sentences, "Inside Sales",
+  "Technical Support", "Support - Austin, TX" (also beside a header link
+  "Support" to a support portal), "Support - Denver", "Customer Success |
+  EMEA", "Sales (3)" and "Sales Associate - send resume to ..." still refuse
+  (the diagnosis's wider version cleared them and was refuted; a blind review
+  found the first build's link rule asked nothing of what sits beside the
+  line). Still unseen: a bare town on a line of its own under a
+  department-only title, which no rule here tells from a menu's next word
+  without a list of towns. On saved and fresh draws (no model), eight careers pages that say
   in their own sentence that nothing is open now read as none listed; with a
   stale "no open positions" sentence planted on 18 pages that list roles or
   link to them, every one is still refused. Six checks, each seen to fail with its rule
@@ -10108,29 +10137,42 @@ produced nothing", which the board counts as not read.
   words in a row with at most two other words (`_named_for`, `_SLUG_SPARE`; a
   one-word title is the whole segment), never under /blog/ /news/ /stories/
   /team/ /people/ /about/ /press/ /events/ /case-studies/ /customers/
-  /products/ /solutions/ (`_NOT_A_ROLES_PAGE`) - the "title anywhere in the
-  segment" rule took a blog post's and a staff profile's address; (C2) a unit
+  /products/ /solutions/ or a person's page (/our-team/ /crew/ /staff/
+  /leadership/ /meet-.../ /profiles/ /bios/ /employees/ /testimonials/;
+  `_NOT_A_ROLES_PAGE`) - the "title anywhere in the segment" rule took a blog
+  post's and a staff profile's address - and a board's FRONT page (one path
+  segment, no query) is no one role's (`_a_boards_page`); (C2) a unit
   is also a piece with an arrow glyph off its ends (`_ARROWS`) and the rest of
   a line after a hiring label ("the role", "position", "job title", "opening"
   with a colon or dash; "hiring for", "now hiring", "we're hiring", "we are
   hiring"; `_HIRING_LABEL`), never a bare "Role:" or "Title:" (a staff card's
-  label), and a "Location:" label's rest grounds a place only; (C3) in a DRAWN
+  label) nor a rest that says none or shut ("none at this time", "... -
+  CLOSED"; `_label_rest_is_a_role`), and a "Location:" label's rest grounds a
+  place only; (C3) in a DRAWN
   view a table row's tabs become " | " (`_cells`), and judge() drops a title
-  shaped like a town and its state with no job word in it (`_PLACE_SHAPE`;
-  the job word is asked because 8 board titles have that shape and are
-  roles - the diagnosis's bare shape would drop them) or one that is another
-  kept row's place, not `_looks_like_location`; (C4) a title set over two
-  CONSECUTIVE lines of at most four words, neither ending in . ! ? :, is
-  grounded only when a link of the page is named for the join by the same
-  tight rule (`_split_title`); (S-none) "no jobs to show / to display /
-  found" says none, with those words right after the noun (`_SHOWN`), and a
-  `_SOME_OPEN` match in a clause starting when / whenever / once / if / as
-  soon as is about later (`_about_later`), every match asked; (U4) a drawn
+  shaped like a town and its state with no job word in it (`_PLACE_SHAPE`,
+  dotted, hyphened, "Mc" and particle names, a state's whole name, "D.C.", a
+  ZIP; the job word is asked because 31 of the 12,022 titles on file have
+  that shape and are roles - the diagnosis's bare shape would drop them) or
+  one that is another kept row's place, not `_looks_like_location`; (C4) a
+  title set over two CONSECUTIVE lines of at most four words, neither ending
+  in . ! ? :, with a job's word in the join, is grounded only when a link of
+  the page is named for the join by the same tight rule (`_split_title`);
+  (S-none) "no jobs to show / to display" says none, with those words right
+  after the noun AND ending the sentence (a time word may follow; not "No
+  positions to display in this category.", not a question; "found" not at
+  all - "No jobs found." / "0 jobs found" are a search's results as often;
+  `_SHOWN`), and a
+  `_SOME_OPEN` match that is the subject of a clause opening when / whenever /
+  once / if / as soon as is about later (`_about_later`: at most two of a
+  noun's words between, so "once again we are hiring" and "if you love GIS
+  we are hiring" are now), every match asked; (U4) a drawn
   page whose first read is under THIN or ends on a list heading
   (`page_reader._unfinished`) is scrolled to the bottom in steps
   (`render_fetch._SCROLL`) and read again - links, text, frames, script
-  addresses, menus out again, robots.txt and the caller's rule asked of where
-  it ended. On saved and fresh draws (no model), careful answers on eleven
+  addresses, menus hidden again, robots.txt and the caller's rule asked of
+  where it ended; nothing is taken out of the page before the scroll (see
+  (1) above). On saved and fresh draws (no model), careful answers on eleven
   careers pages that were refused now read as listed; the seventeen
   invented-title probes stay refused except one a product page's own link
   text already grounded before this change. Not built, the owner's to decide:
