@@ -127,7 +127,10 @@
    "dates_confidence": "unreachable",
    "dates_note": "read 2026-12-15: no next edition announced on the organisation's site - Home, member-resources and membership pages read fine; news and advocacy only, no conference or meeting dates for any year.",
    "dates_checked_on": "2026-12-15",
-   "discovery_notes": "directory read 2026-10-14: not_found - natat.org has no conference or exhibitor pages: nav is Member Resources, Federal Advocacy, Membership, History, Weekly Updates, Contact. Only event trace is a 2 | directory read 2026-10-16: not_found - natat.org home and Member Resources read: the only event is a Town Hall and Legislative Fly-In (last trace a 2023 schedule PDF, 2022 packet). No conference, exh"
+   "discovery_notes": "directory read 2026-10-14: not_found - natat.org has no conference or exhibitor pages: nav is Member Resources, Federal Advocacy, Membership, History, Weekly Updates, Contact. Only event trace is a 2 | directory read 2026-10-16: not_found - natat.org home and Member Resources read: the only event is a Town Hall and Legislative Fly-In (last trace a 2023 schedule PDF, 2022 packet). No conference, exh",
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "read 2026-12-16: NATaT holds no exhibitor conference (a DC Town Hall and Legislative Fly-In); nothing posted for 2026."
   },
   {
    "block": "Executive / administration",
@@ -785,11 +788,14 @@
    },
    "url": "https://www.nascio.org/events/",
    "dates": "October 3-6, 2027",
-   "city": "San Diego, CA",
+   "city": "Indianapolis, IN",
    "next_edition": "2026",
    "dates_source": "https://www.nascio.org/events/conferences/",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-10-10"
+   "dates_checked_on": "2026-12-16",
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "not_a_floor",
+   "floor_check_note": "read 2026-12-16: 2026 sponsors taken down; the sponsors page now says 2027 details come in late spring 2027 (76 sponsors were captured 2026-08-23). NASCIO has no exhibit floor."
   },
   {
    "block": "Finance, procurement, HR, IT",
@@ -1076,7 +1082,10 @@
    "next_edition": "2027",
    "dates_source": "https://www.nafainstitute.org/",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-10-15"
+   "dates_checked_on": "2026-10-15",
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "not_a_floor",
+   "floor_check_note": "read 2026-12-16: 2026 list gone: nafa26 MapYourShow forwards to the home page and the exhibitors-sponsors page now reads 'Thank You 2027 I&E Sponsors'."
   },
   {
    "block": "Public works and infrastructure",
@@ -1853,7 +1862,10 @@
    "dates_confidence": "unannounced",
    "dates_note": "read 2026-12-15: no next edition announced on the organisation's site - Upcoming-events lists only webinars and opportunities to Jan 2027; no Annual Meeting or Policy Summit dates. Past-events and Education pages name none either.",
    "dates_checked_on": "2026-12-15",
-   "discovery_notes": "directory read 2026-10-14: not_found - No Annual Meeting page on astho.org; upcoming and past event pages list only webinars. Only vendor page is the virtual Performance Management Solutions Showcase | directory read 2026-10-16: not_found - Upcoming events page names an Annual Meeting and Policy Summit but links none; only webinars and the virtual Performance Management Solutions Showcase. Past eve"
+   "discovery_notes": "directory read 2026-10-14: not_found - No Annual Meeting page on astho.org; upcoming and past event pages list only webinars. Only vendor page is the virtual Performance Management Solutions Showcase | directory read 2026-10-16: not_found - Upcoming events page names an Annual Meeting and Policy Summit but links none; only webinars and the virtual Performance Management Solutions Showcase. Past eve",
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "read 2026-12-16: no 2026 Annual Meeting / Policy Summit page; the 2026 Futures Forum / TechXpo sponsor pages forward to a sign-in page (not signed in)."
   },
   {
    "block": "Health and human services",
@@ -2019,7 +2031,10 @@
    "next_edition": "2027",
    "dates_source": "https://www.usaging.org/majorevents",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-10-15"
+   "dates_checked_on": "2026-10-15",
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "not_a_floor",
+   "floor_check_note": "read 2026-12-16: 2026 supporters page taken down ('you don't have permission to view this'); the site has moved to the 2027 Savannah meeting, no 2027 list yet."
   },
   {
    "block": "Health and human services",
@@ -2378,7 +2393,10 @@
    "dates_confidence": "high",
    "sweep_blocked": "smithbucklin.expocad.com draws the floor in ExpoCAD's canvas and never renders a text exhibitor list - 'Loading Floorplan' is all the DOM holds. Clicking 'Exhibitor List' changes nothing readable. One for a person.",
    "sweep_blocked_on": "2026-09-10",
-   "dates_checked_on": "2026-10-15"
+   "dates_checked_on": "2026-10-15",
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "needs_person",
+   "floor_check_note": "read 2026-12-16: the 2026 floor is still up at smithbucklin.expocad.com/Events/26aasa/ but drawn by EXPOCAD FX; needs a browser read (the renderer saw 19 menu names)."
   },
   {
    "block": "K-12 education",
@@ -3039,7 +3057,10 @@
     "parent_national": "NLC"
    },
    "dates_checked_on": "2026-12-03",
-   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - Home, the 2026 event page and the events calendar (to Feb 2027) read fine; no 2027 Conference & Expo listed."
+   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - Home, the 2026 event page and the events calendar (to Feb 2027) read fine; no 2027 Conference & Expo listed.",
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "not_a_floor",
+   "floor_check_note": "read 2026-12-16: the 2026 event page names no exhibitors; the names once staged were KLC's own member-services menu. KLC's past-exhibitor PDFs are under /userfiles/, which robots.txt blocks."
   },
   {
    "block": "Executive / administration",
@@ -3930,7 +3951,10 @@
    },
    "dates_checked_on": "2026-12-03",
    "next_edition": "2026",
-   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - Events page lists a Region 5 half-day winter conference Jan 29, 2027 (sibling, not taken); no joint conference 2027."
+   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - Events page lists a Region 5 half-day winter conference Jan 29, 2027 (sibling, not taken); no joint conference 2027.",
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "read 2026-12-16: the 2026 joint APA/ASLA Kentucky conference has no surviving page (a bare past-events line); the ASLA Kentucky site did not answer."
   },
   {
    "block": "Community development",
@@ -4032,7 +4056,10 @@
    },
    "dates_checked_on": "2026-10-28",
    "next_edition": "2026",
-   "dates_note": "read 2026-12-03: could not read a next-edition date - APA-NE page is stale (still 2026); linked co-host npza.org returned HTTP 502 on 3 tries, so next edition unknown."
+   "dates_note": "read 2026-12-03: could not read a next-edition date - APA-NE page is stale (still 2026); linked co-host npza.org returned HTTP 502 on 3 tries, so next edition unknown.",
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "unreadable",
+   "floor_check_note": "read 2026-12-16: co-host NPZA's conference page (npza.org/conference/) answered HTTP 502 for several minutes; robots.txt allows it - retry later."
   },
   {
    "block": "Community development",

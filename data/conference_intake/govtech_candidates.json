@@ -49,13 +49,6 @@
   "source_event": "NACUBO 2026"
  },
  {
-  "name": "OneStream Software LLC",
-  "website": "https://www.onestream.com",
-  "vertical": "Financial consolidation and planning software",
-  "description": null,
-  "source_event": "NACUBO 2026"
- },
- {
   "name": "SAP America",
   "website": "https://www.sap.com",
   "vertical": "Enterprise ERP software",
@@ -185,13 +178,6 @@
   "name": "FirsTech",
   "website": "https://firstechpayments.com/",
   "vertical": "Bill payment processing platform",
-  "description": null,
-  "source_event": "GFOA 2026"
- },
- {
-  "name": "Fluxx Labs",
-  "website": "https://www.fluxx.io/",
-  "vertical": "Grants management software",
   "description": null,
   "source_event": "GFOA 2026"
  },
@@ -2352,13 +2338,6 @@
   "source_event": "NAHRO 2026"
  },
  {
-  "name": "Health Management Systems, Inc. (HMS)",
-  "website": "https://www.gainwelltechnologies.com",
-  "vertical": null,
-  "description": null,
-  "source_event": "NAMPI 2026"
- },
- {
   "name": "Multistate Data Collaborative",
   "website": null,
   "vertical": null,
@@ -4048,21 +4027,7 @@
   "source_event": "Healthcare IT Connect 2026"
  },
  {
-  "name": "aws",
-  "website": "https://aws.amazon.com/stateandlocal/health-and-human-services/cloud-resources/#medicaid",
-  "vertical": null,
-  "description": null,
-  "source_event": "Healthcare IT Connect 2026"
- },
- {
   "name": "BeWith - Community Calendar",
-  "website": null,
-  "vertical": null,
-  "description": null,
-  "source_event": "ICMA 2026"
- },
- {
-  "name": "Blitz AI",
   "website": null,
   "vertical": null,
   "description": null,
@@ -4087,7 +4052,7 @@
   "website": null,
   "vertical": null,
   "description": null,
-  "source_event": "Kentucky League of Cities 2026"
+  "source_event": null
  },
  {
   "name": "Harmony Healthcare IT",
@@ -4102,13 +4067,6 @@
   "vertical": null,
   "description": null,
   "source_event": "NACCHO 360 2026"
- },
- {
-  "name": "Alivia Analyics",
-  "website": null,
-  "vertical": null,
-  "description": null,
-  "source_event": "NAMPI 2026"
  },
  {
   "name": "Education Logistics (Edulog)",
@@ -7385,5 +7343,166 @@
   "vertical": null,
   "description": null,
   "source_event": "NLC City Summit 2026"
+ },
+ {
+  "name": "Airspace Link",
+  "website": null,
+  "vertical": null,
+  "description": null,
+  "source_event": "APA Planning 2026"
+ },
+ {
+  "name": "Canopy Mapping Co.",
+  "website": null,
+  "vertical": null,
+  "description": null,
+  "source_event": "APA Planning 2026"
+ },
+ {
+  "name": "EcoInteractive by SOVRA",
+  "website": null,
+  "vertical": null,
+  "description": null,
+  "source_event": "APA Planning 2026"
+ },
+ {
+  "name": "EuclidHL",
+  "website": null,
+  "vertical": null,
+  "description": null,
+  "source_event": "APA Planning 2026"
+ },
+ {
+  "name": "GEO Jobe",
+  "website": null,
+  "vertical": null,
+  "description": null,
+  "source_event": "APA Planning 2026"
+ },
+ {
+  "name": "PermitSight",
+  "website": null,
+  "vertical": null,
+  "description": null,
+  "source_event": "APA Planning 2026"
+ },
+ {
+  "name": "CIMS Cemetery",
+  "website": null,
+  "vertical": null,
+  "description": null,
+  "source_event": "IIMC 2026"
+ },
+ {
+  "name": "MCCi Innovations",
+  "website": null,
+  "vertical": null,
+  "description": null,
+  "source_event": "IIMC 2026"
+ },
+ {
+  "name": "Televic",
+  "website": null,
+  "vertical": null,
+  "description": null,
+  "source_event": "IIMC 2026"
+ },
+ {
+  "name": "Advan Research",
+  "website": "https://www.advanresearch.com/",
+  "vertical": null,
+  "description": null,
+  "source_event": "FTA 2026"
+ },
+ {
+  "name": "Avalara",
+  "website": "https://www.avalara.com/us/en/products/industry-solutions/governments-and-public-sector.html",
+  "vertical": null,
+  "description": null,
+  "source_event": "FTA 2026"
+ },
+ {
+  "name": "IVIX",
+  "website": "https://ivix.ai",
+  "vertical": null,
+  "description": null,
+  "source_event": "FTA 2026"
+ },
+ {
+  "name": "SitusHawk",
+  "website": "https://situshawk.com",
+  "vertical": null,
+  "description": null,
+  "source_event": "FTA 2026"
+ },
+ {
+  "name": "Specialized Tax Recovery",
+  "website": "https://specializedtaxrecovery.com",
+  "vertical": null,
+  "description": null,
+  "source_event": "FTA 2026"
+ },
+ {
+  "name": "Truetax by Govra",
+  "website": "https://www.govra.com",
+  "vertical": null,
+  "description": null,
+  "source_event": "FTA 2026"
+ },
+ {
+  "name": "AI-Media",
+  "website": "https://www.ai-media.tv/",
+  "vertical": null,
+  "description": null,
+  "source_event": "NATOA 2026"
+ },
+ {
+  "name": "ENCO",
+  "website": "https://enco.com/",
+  "vertical": null,
+  "description": null,
+  "source_event": "NATOA 2026"
+ },
+ {
+  "name": "Epiphan Video",
+  "website": "https://www.epiphan.com",
+  "vertical": null,
+  "description": null,
+  "source_event": "NATOA 2026"
+ },
+ {
+  "name": "Link Electronics",
+  "website": null,
+  "vertical": null,
+  "description": null,
+  "source_event": "NATOA 2026"
+ },
+ {
+  "name": "Ooma/2600Hz",
+  "website": "https://www.ooma.com/",
+  "vertical": null,
+  "description": null,
+  "source_event": "NATOA 2026"
+ },
+ {
+  "name": "TelVue Corporation",
+  "website": "https://www.telvue.com/",
+  "vertical": null,
+  "description": null,
+  "source_event": "NATOA 2026"
+ },
+ {
+  "name": "Bright Harbor",
+  "website": null,
+  "vertical": null,
+  "description": null,
+  "source_event": "IAEM 2026"
+ },
+ {
+  "name": "Futurity IT, Inc",
+  "website": null,
+  "vertical": null,
+  "description": null,
+  "source_event": "IAEM 2026"
  }
 ]

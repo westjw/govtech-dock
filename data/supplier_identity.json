@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T18:56:52-05:00",
+ "generated": "2026-12-16T09:26:17-05:00",
  "verdicts": {
   "theirs": "the website on file names them",
   "unconfirmed": "the website on file answers but does not state their full name - usually an acronym, brand or parent; likely theirs, not confirmed",
@@ -92586,6 +92586,439 @@
    "tried": 27,
    "why": "no guessed domain named them",
    "checked_on": "2026-12-15",
+   "website_was": null
+  },
+  "comcast-cable": {
+   "verdict": "related",
+   "duplicate_of": "comcast",
+   "on_board": false,
+   "why": "same website (comcast.com) and one name contains the other",
+   "checked_on": "2026-12-16",
+   "website_was": "https://corporate.comcast.com/"
+  },
+  "routledge": {
+   "url": "https://www.routledge.com",
+   "says": "Routledge - Publisher of Professional & Academic Books Routledge is a leading book publisher that fosters human progress",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "navfac": {
+   "verdict": "not_found",
+   "tried": 11,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "arizona-state-university": {
+   "url": "https://www.asu.edu",
+   "says": "ASU Homepage | Arizona State University Congratulations,  graduates    Find out more",
+   "tried": 11,
+   "verdict": "found",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "bct-design-group": {
+   "verdict": "not_found",
+   "tried": 19,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "university-of-florida-department-of-urban-and-regional-planning": {
+   "verdict": "not_found",
+   "tried": 10,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "fahey-schultz-burzych-rhodes": {
+   "verdict": "not_found",
+   "tried": 25,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "minutes-solutions": {
+   "url": "https://minutessolutions.com",
+   "says": "Minute Taking Services | Minutes Solutions \"Discover professional minute taking services for board, corporate, and commi",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "iimc-foundation": {
+   "url": "https://iimcfoundation.com",
+   "says": "IIMC Foundation | IIMC - Official Website Arrow Left Arrow Right Visit the foundation page for the IIMC.",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "international-sign-association": {
+   "verdict": "not_found",
+   "tried": 24,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "yuasa-international": {
+   "verdict": "not_found",
+   "tried": 21,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "ready-for-tuesday": {
+   "url": "https://readyfortuesday.com",
+   "says": "Ready for Tuesday Ready for Tuesday is a nonpartisan organization that helps election offices prepare, with free readine",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "toyota-mobility-foundation": {
+   "verdict": "not_found",
+   "tried": 24,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "nagara": {
+   "verdict": "not_found",
+   "tried": 10,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "eversheds-sutherland": {
+   "url": "https://www.stateandlocaltax.com/",
+   "final": "https://www.stateandlocaltax.com",
+   "says": "Salt Shaker | Eversheds Sutherland | State & Local Tax LexBlog Logo Eversheds Sutherland SALT represents the world\u2019s lar",
+   "present": [
+    "eversheds",
+    "sutherland"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.stateandlocaltax.com/"
+  },
+  "h-r-block": {
+   "verdict": "unreadable",
+   "url": "https://hrblock.com",
+   "why": "AtsError: HTTP 403 for https://www.hrblock.com/",
+   "checked_on": "2026-12-16",
+   "website_was": "https://hrblock.com"
+  },
+  "intuit": {
+   "url": "https://intuit.com",
+   "final": "https://www.intuit.com",
+   "says": "Intuit\u00ae: Outdo your financial goals\u2014all in one place The Intuit platform puts a team of AI agents and trusted experts by",
+   "present": [
+    "intuit"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://intuit.com"
+  },
+  "american-tower": {
+   "verdict": "unreadable",
+   "url": "https://www.americantower.com/",
+   "why": "AtsError: HTTP 403 for https://www.americantower.com/",
+   "home_tried": true,
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.americantower.com/"
+  },
+  "b-h-photo-video": {
+   "verdict": "unreadable",
+   "url": "https://www.bandh.com/govmediasource",
+   "why": "AtsError: HTTP 403 for https://www.bhphotovideo.com/govmediasource",
+   "home_tried": true,
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.bandh.com/govmediasource"
+  },
+  "perdue-brandon": {
+   "verdict": "not_found",
+   "tried": 21,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "columbia-so-university": {
+   "verdict": "not_found",
+   "tried": 24,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "bloom-sluggett": {
+   "verdict": "unreadable",
+   "url": "https://bloomsluggett.com/michigan-attorneys/mike-watza/",
+   "why": "AtsError: network error: robots.txt on bloomsluggett.com did not answer (ConnectionError)",
+   "home_tried": true,
+   "checked_on": "2026-12-16",
+   "website_was": "https://bloomsluggett.com/michigan-attorneys/mike-watza/"
+  },
+  "bradley-werner": {
+   "url": "https://bradleywerner.com",
+   "final": "https://bradleywerner.com",
+   "says": "Bradley Werner, LLC - Attorneys at Law Bradley Werner, LLC is a law firm with an office in Woodbury, MN and a virtual of",
+   "present": [
+    "bradley",
+    "werner"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://bradleywerner.com"
+  },
+  "best-best-krieger-llp": {
+   "url": "http://www.bbklaw.com",
+   "final": "https://www.bbklaw.com",
+   "says": "Best Best & Krieger LLP Best Best & Krieger LLP Trusted partners & strategists providing innovative legal solutions nati",
+   "present": [
+    "best",
+    "best",
+    "krieger",
+    "llp"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "http://www.bbklaw.com"
+  },
+  "mit-election-data-science": {
+   "verdict": "not_found",
+   "tried": 30,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "ctc-technology-energy": {
+   "url": "https://ctcnet.us/",
+   "final": "https://ctcnet.us",
+   "says": "- ctc technology & energy - ctc technology & energy ctc technology & energy Closing the digital divide",
+   "present": [
+    "ctc",
+    "energy"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://ctcnet.us/"
+  },
+  "keller-and-heckman": {
+   "url": "https://www.khlaw.com",
+   "final": "https://www.khlaw.com",
+   "says": "Home | Keller and Heckman Keller and Heckman is an international law firm with practice in the areas of food and food ad",
+   "present": [
+    "keller",
+    "heckman"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.khlaw.com"
+  },
+  "mathtech-inc": {
+   "url": "https://mathtechinc.com",
+   "final": "https://mathtechinc.com",
+   "says": "Mathtech, Inc. Mathtech helps agencies achieve their mission by delivering tailored system modernization solutions that ",
+   "present": [
+    "mathtech"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://mathtechinc.com"
+  },
+  "key-code-media": {
+   "url": "https://www.keycodemedia.com/",
+   "final": "https://www.keycodemedia.com",
+   "says": "Key Code Media | Audio Visual Systems Integrator and Reseller Key Code Media is a trusted system integration and reselle",
+   "present": [
+    "key",
+    "code",
+    "media"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.keycodemedia.com/"
+  },
+  "municipal-captioning-inc": {
+   "url": "https://municipalcaptioning.com/",
+   "final": "https://municipalcaptioning.com",
+   "says": "Municipal Captioning Inc. | Accessibility Tech for Broadcast and Streaming Municipal Captioning provides accessibility t",
+   "present": [
+    "municipal",
+    "captioning"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://municipalcaptioning.com/"
+  },
+  "gfiber": {
+   "url": "https://www.gfiber.com",
+   "final": "https://gfiber.com:443",
+   "says": "Google Fiber | Fiber Internet for Home Google Fiber | Fiber Internet for Home Connect your home with Google Fiber. Gigab",
+   "present": [
+    "gfiber"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.gfiber.com"
+  },
+  "utah-scientific": {
+   "url": "https://utahscientific.com/",
+   "final": "https://utahscientific.com",
+   "says": "Utah Scientific | SDI Infrastructure & Hybrid SDI/IP Routing Switchers Utah Scientific | SDI Infrastructure & Hybrid SDI",
+   "present": [
+    "utah",
+    "scientific"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://utahscientific.com/"
+  },
+  "linebarger-goggan-blair-sampson": {
+   "url": "https://www.lgbs.com/",
+   "final": "https://www.lgbs.com",
+   "says": "Linebarger Goggan Blair & Sampson, LLP \u2014 National Leader in Collections Law National leader in collections law. 50 years",
+   "present": [
+    "linebarger",
+    "goggan",
+    "blair",
+    "sampson"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.lgbs.com/"
+  },
+  "wilson-williams-fellman-dittman": {
+   "url": "https://wwfdlaw.com/",
+   "final": "https://wwfdlaw.com",
+   "says": "Home - Wilson Williams Fellman Dittman Wilson Williams Fellman Dittman - Colorado Municipal and Local Government Law Fir",
+   "present": [
+    "wilson",
+    "williams",
+    "fellman",
+    "dittman"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://wwfdlaw.com/"
+  },
+  "houseal-lavigne-associates": {
+   "verdict": "not_found",
+   "tried": 27,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "downstream-strategies": {
+   "url": "https://downstreamstrategies.com",
+   "says": "Home - Downstream Strategies Home - Downstream Strategies Downstream Strategies Consulting with a conscience.",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "wireless-infrastructure-association": {
+   "url": "https://wia.org",
+   "final": "https://wia.org",
+   "says": "Wireless Infrastructure Association (WIA) | Wireless Trade Association WIA represents companies that make up the Wireles",
+   "present": [
+    "wireless",
+    "infrastructure",
+    "association"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://wia.org"
+  },
+  "the-thrasher-group": {
+   "url": "https://thethrashergroup.com/",
+   "final": "https://thethrashergroup.com",
+   "says": "Thrasher | Architecture, Engineering, & Field Services Previous Next Thrasher\u2019s success is based on over 40 years of exp",
+   "present": [
+    "thrasher",
+    "group"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://thethrashergroup.com/"
+  },
+  "west-virginia-municipal-league": {
+   "url": "https://www.wvml.org/",
+   "final": "https://www.wvml.org",
+   "says": "Home - West Virginia Municipal League A statewide, nonprofit, nonpartisan association of  West Virginia cities, towns an",
+   "present": [
+    "west",
+    "virginia",
+    "municipal",
+    "league"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.wvml.org/"
+  },
+  "state-justice-institute": {
+   "verdict": "unreadable",
+   "url": "https://www.sji.gov",
+   "why": "AtsError: network error: robots.txt on www.sji.gov did not answer (SSLError)",
+   "home_tried": true,
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.sji.gov"
+  },
+  "michigan-economic-development-corporation": {
+   "verdict": "not_found",
+   "tried": 25,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "reconnecting-communities-institute-rci": {
+   "url": "https://www.rci.com/pre-rci/us/en",
+   "says": "RCI - Reshaping The World of Travel With An All-New Travel Network | RCI.com RCI offers points and weeks\u2019 timeshare owne",
+   "tried": 12,
+   "verdict": "found_review",
+   "matched_on": "RCI",
+   "why": "the page names part of their listed name",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "spicer-group-inc": {
+   "url": "https://www.spicergroup.com",
+   "says": "Spicer Group Spicer Group Spicer Group  420   16   82",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "innes-land-strategies-group": {
+   "verdict": "not_found",
+   "tried": 27,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "national-trust-for-historic-preservation": {
+   "verdict": "not_found",
+   "tried": 22,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
    "website_was": null
   }
  }

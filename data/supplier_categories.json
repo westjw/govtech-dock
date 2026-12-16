@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "note": "Suppliers in the govtech sectors and categories (data/schema.json). Every assignment quotes its source; status follows the owner's rule that nothing is published without a confirmed website.",
  "sectors": [
   {
@@ -55145,6 +55145,277 @@
    "website": "https://www.zipline.com"
   },
   {
+   "supplier_id": "arizona-state-university",
+   "name": "Arizona State University",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "bct-design-group",
+   "name": "BCT Design Group",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "fahey-schultz-burzych-rhodes",
+   "name": "Fahey Schultz Burzych Rhodes",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "houseal-lavigne-associates",
+   "name": "Houseal Lavigne Associates",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "innes-land-strategies-group",
+   "name": "Innes Land Strategies Group",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "international-sign-association",
+   "name": "International Sign Association",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "michigan-economic-development-corporation",
+   "name": "Michigan Economic Development Corporation",
+   "status": "not_a_company"
+  },
+  {
+   "supplier_id": "national-trust-for-historic-preservation",
+   "name": "National Trust for Historic Preservation",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "navfac",
+   "name": "NAVFAC",
+   "status": "not_a_company"
+  },
+  {
+   "supplier_id": "reconnecting-communities-institute-rci",
+   "name": "Reconnecting Communities Institute (RCI)",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "routledge",
+   "name": "Routledge",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "spicer-group-inc",
+   "name": "Spicer Group, Inc.",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "toyota-mobility-foundation",
+   "name": "Toyota Mobility Foundation",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "university-of-florida-department-of-urban-and-regional-planning",
+   "name": "University of Florida, Department of Urban and Regional Planning",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "yuasa-international",
+   "name": "YUASA INTERNATIONAL",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "columbia-so-university",
+   "name": "Columbia So. University",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "iimc-foundation",
+   "name": "IIMC Foundation",
+   "status": "publish",
+   "website": "https://iimcfoundation.com"
+  },
+  {
+   "supplier_id": "minutes-solutions",
+   "name": "Minutes Solutions",
+   "status": "publish",
+   "website": "https://minutessolutions.com"
+  },
+  {
+   "supplier_id": "mit-election-data-science",
+   "name": "MIT Election Data/Science",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "nagara",
+   "name": "NAGARA",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "perdue-brandon",
+   "name": "Perdue Brandon",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "ready-for-tuesday",
+   "name": "Ready For Tuesday",
+   "status": "publish",
+   "website": "https://readyfortuesday.com"
+  },
+  {
+   "supplier_id": "eversheds-sutherland",
+   "name": "Eversheds Sutherland",
+   "status": "publish",
+   "website": "https://www.stateandlocaltax.com/"
+  },
+  {
+   "supplier_id": "h-r-block",
+   "name": "H&R Block",
+   "status": "held",
+   "held": "website unread (not read)"
+  },
+  {
+   "supplier_id": "intuit",
+   "name": "Intuit",
+   "status": "publish",
+   "website": "https://intuit.com"
+  },
+  {
+   "supplier_id": "mathtech-inc",
+   "name": "Mathtech, Inc.",
+   "status": "publish",
+   "website": "https://mathtechinc.com"
+  },
+  {
+   "supplier_id": "american-tower",
+   "name": "American Tower",
+   "status": "held",
+   "held": "website unread (not read)"
+  },
+  {
+   "supplier_id": "b-h-photo-video",
+   "name": "B&H Photo Video",
+   "status": "held",
+   "held": "website unread (not read)"
+  },
+  {
+   "supplier_id": "best-best-krieger-llp",
+   "name": "Best Best & Krieger LLP",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "bloom-sluggett",
+   "name": "Bloom Sluggett",
+   "status": "held",
+   "held": "website unread (not read)"
+  },
+  {
+   "supplier_id": "bradley-werner",
+   "name": "Bradley Werner",
+   "status": "publish",
+   "website": "https://bradleywerner.com"
+  },
+  {
+   "supplier_id": "comcast-cable",
+   "name": "Comcast Cable",
+   "status": {
+    "merged_into": {
+     "kind": "supplier",
+     "id": "comcast"
+    }
+   }
+  },
+  {
+   "supplier_id": "ctc-technology-energy",
+   "name": "CTC Technology & Energy",
+   "status": "publish",
+   "website": "https://ctcnet.us/"
+  },
+  {
+   "supplier_id": "gfiber",
+   "name": "GFiber",
+   "status": "publish",
+   "website": "https://www.gfiber.com"
+  },
+  {
+   "supplier_id": "keller-and-heckman",
+   "name": "Keller and Heckman",
+   "status": "publish",
+   "website": "https://www.khlaw.com"
+  },
+  {
+   "supplier_id": "key-code-media",
+   "name": "Key Code Media",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "municipal-captioning-inc",
+   "name": "Municipal Captioning Inc.",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "utah-scientific",
+   "name": "Utah Scientific",
+   "status": "publish",
+   "website": "https://utahscientific.com/"
+  },
+  {
+   "supplier_id": "wilson-williams-fellman-dittman",
+   "name": "Wilson Williams Fellman Dittman",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "wireless-infrastructure-association",
+   "name": "Wireless Infrastructure Association",
+   "status": "publish",
+   "website": "https://wia.org"
+  },
+  {
+   "supplier_id": "linebarger-goggan-blair-sampson",
+   "name": "Linebarger Goggan Blair & Sampson",
+   "status": "publish",
+   "website": "https://www.lgbs.com/"
+  },
+  {
+   "supplier_id": "state-justice-institute",
+   "name": "State Justice Institute",
+   "status": "not_a_company"
+  },
+  {
+   "supplier_id": "downstream-strategies",
+   "name": "Downstream Strategies",
+   "status": "publish",
+   "website": "https://downstreamstrategies.com"
+  },
+  {
+   "supplier_id": "the-thrasher-group",
+   "name": "The Thrasher Group",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "west-virginia-municipal-league",
+   "name": "West Virginia Municipal League",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
    "supplier_id": "telephone-town-hall-meeting",
    "name": "Telephone Town Hall Meeting",
    "status": {
@@ -57024,6 +57295,15 @@
    "basis": "conference",
    "source": {
     "url": "https://icma2026.smallworldlabs.com/exhibitors",
+    "quote": "Airbnb"
+   }
+  },
+  {
+   "supplier_id": "airbnb",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
     "quote": "Airbnb"
    }
   },
@@ -69394,6 +69674,15 @@
    }
   },
   {
+   "supplier_id": "metro-forecasting-models",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
+    "quote": "Metro Forecasting Models"
+   }
+  },
+  {
    "supplier_id": "metrohm",
    "industry": "public-safety/police",
    "basis": "conference",
@@ -78372,6 +78661,15 @@
    "basis": "conference",
    "source": {
     "url": "https://icma2026.smallworldlabs.com/exhibitors",
+    "quote": "TischlerBise, Inc."
+   }
+  },
+  {
+   "supplier_id": "tischlerbise-inc",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
     "quote": "TischlerBise, Inc."
    }
   },
@@ -87448,6 +87746,15 @@
    }
   },
   {
+   "supplier_id": "lincoln-institute-of-land-policy",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
+    "quote": "Lincoln Institute of Land Policy"
+   }
+  },
+  {
    "supplier_id": "lsl",
    "industry": "general-gov/finance-and-erp",
    "basis": "own_site",
@@ -93893,6 +94200,15 @@
   },
   {
    "supplier_id": "ey",
+   "industry": "general-gov/finance-and-erp",
+   "basis": "own_site",
+   "source": {
+    "url": "https://www.ey.com/en_us/industries/government-public-sector/state-and-local-government-consulting",
+    "quote": "Financial Accounting Advisory"
+   }
+  },
+  {
+   "supplier_id": "ey",
    "industry": "health-human-services/workforce-and-labor",
    "basis": "conference",
    "source": {
@@ -97555,6 +97871,15 @@
    }
   },
   {
+   "supplier_id": "johns-hopkins-university-bloomberg-american-health-initiative",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
+    "quote": "Johns Hopkins University, Bloomberg American Health Initiative"
+   }
+  },
+  {
    "supplier_id": "junior-library-guild",
    "industry": "general-gov/libraries",
    "basis": "own_site",
@@ -98065,6 +98390,15 @@
    "source": {
     "url": "http://www.press.princeton.edu",
     "quote": "A Washington Irving Sketch Book"
+   }
+  },
+  {
+   "supplier_id": "princeton-university-press",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
+    "quote": "Princeton University Press"
    }
   },
   {
@@ -100152,6 +100486,15 @@
    "basis": "conference",
    "source": {
     "url": "https://www.globenewswire.com/news-release/2026/08/13/3344826/0/en/carahsoft-partner-pavilion-showcases-federal-healthcare-innovations-at-medicaid-enterprise-systems-conference-2026-in-portland-ore-august-17-20.html",
+    "quote": "TransUnion"
+   }
+  },
+  {
+   "supplier_id": "transunion",
+   "industry": "general-gov/finance-and-erp",
+   "basis": "conference",
+   "source": {
+    "url": "https://hub.taxadmin.org/api/event-site/annual-meeting-2026",
     "quote": "TransUnion"
    }
   },
@@ -110205,6 +110548,15 @@
    "basis": "conference",
    "source": {
     "url": "https://weftec26.mapyourshow.com/8_0/explore/exhibitor-alphalist.cfm",
+    "quote": "Vertex Group"
+   }
+  },
+  {
+   "supplier_id": "vertex-group",
+   "industry": "general-gov/finance-and-erp",
+   "basis": "conference",
+   "source": {
+    "url": "https://hub.taxadmin.org/api/event-site/annual-meeting-2026",
     "quote": "Vertex Group"
    }
   },
@@ -139420,6 +139772,375 @@
    "source": {
     "url": "https://www.zipline.com",
     "quote": "What's happening at Zipline"
+   }
+  },
+  {
+   "supplier_id": "arizona-state-university",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
+    "quote": "Arizona State University"
+   }
+  },
+  {
+   "supplier_id": "bct-design-group",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
+    "quote": "BCT Design Group"
+   }
+  },
+  {
+   "supplier_id": "fahey-schultz-burzych-rhodes",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
+    "quote": "Fahey Schultz Burzych Rhodes"
+   }
+  },
+  {
+   "supplier_id": "houseal-lavigne-associates",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
+    "quote": "Houseal Lavigne Associates"
+   }
+  },
+  {
+   "supplier_id": "innes-land-strategies-group",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
+    "quote": "Innes Land Strategies Group"
+   }
+  },
+  {
+   "supplier_id": "international-sign-association",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
+    "quote": "International Sign Association"
+   }
+  },
+  {
+   "supplier_id": "national-trust-for-historic-preservation",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
+    "quote": "National Trust for Historic Preservation"
+   }
+  },
+  {
+   "supplier_id": "reconnecting-communities-institute-rci",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
+    "quote": "Reconnecting Communities Institute (RCI)"
+   }
+  },
+  {
+   "supplier_id": "routledge",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
+    "quote": "Routledge"
+   }
+  },
+  {
+   "supplier_id": "spicer-group-inc",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
+    "quote": "Spicer Group, Inc."
+   }
+  },
+  {
+   "supplier_id": "toyota-mobility-foundation",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
+    "quote": "Toyota Mobility Foundation"
+   }
+  },
+  {
+   "supplier_id": "university-of-florida-department-of-urban-and-regional-planning",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
+    "quote": "University of Florida, Department of Urban and Regional Planning"
+   }
+  },
+  {
+   "supplier_id": "yuasa-international",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
+    "quote": "YUASA INTERNATIONAL"
+   }
+  },
+  {
+   "supplier_id": "columbia-so-university",
+   "industry": "general-gov/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://www.iimc.com/DocumentCenter/View/9952/Reno-Program-2026",
+    "quote": "Columbia So. University"
+   }
+  },
+  {
+   "supplier_id": "iimc-foundation",
+   "industry": "general-gov/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://www.iimc.com/DocumentCenter/View/9952/Reno-Program-2026",
+    "quote": "IIMC Foundation"
+   }
+  },
+  {
+   "supplier_id": "minutes-solutions",
+   "industry": "general-gov/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://www.iimc.com/DocumentCenter/View/9952/Reno-Program-2026",
+    "quote": "Minutes Solutions"
+   }
+  },
+  {
+   "supplier_id": "mit-election-data-science",
+   "industry": "general-gov/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://www.iimc.com/DocumentCenter/View/9952/Reno-Program-2026",
+    "quote": "MIT Election Data/Science"
+   }
+  },
+  {
+   "supplier_id": "nagara",
+   "industry": "general-gov/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://www.iimc.com/DocumentCenter/View/9952/Reno-Program-2026",
+    "quote": "NAGARA"
+   }
+  },
+  {
+   "supplier_id": "perdue-brandon",
+   "industry": "general-gov/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://www.iimc.com/DocumentCenter/View/9952/Reno-Program-2026",
+    "quote": "Perdue Brandon"
+   }
+  },
+  {
+   "supplier_id": "ready-for-tuesday",
+   "industry": "general-gov/elections",
+   "basis": "own_site",
+   "source": {
+    "url": "https://readyfortuesday.com",
+    "quote": "Ready for Provisional Ballots"
+   }
+  },
+  {
+   "supplier_id": "eversheds-sutherland",
+   "industry": "general-gov/finance-and-erp",
+   "basis": "own_site",
+   "source": {
+    "url": "https://www.stateandlocaltax.com/",
+    "quote": "Sessions will address emerging state tax trends, California tax developments, legislative priorities, recent litigation and practical considerations for navigating state tax audits and disputes:"
+   }
+  },
+  {
+   "supplier_id": "h-r-block",
+   "industry": "general-gov/finance-and-erp",
+   "basis": "conference",
+   "source": {
+    "url": "https://hub.taxadmin.org/api/event-site/annual-meeting-2026",
+    "quote": "H&R Block"
+   }
+  },
+  {
+   "supplier_id": "intuit",
+   "industry": "general-gov/finance-and-erp",
+   "basis": "own_site",
+   "source": {
+    "url": "https://www.intuit.com/products/",
+    "quote": "Scale your way with Intuit Enterprise Suite, the AI-native ERP."
+   }
+  },
+  {
+   "supplier_id": "mathtech-inc",
+   "industry": "general-gov/finance-and-erp",
+   "basis": "own_site",
+   "source": {
+    "url": "https://mathtechinc.com",
+    "quote": "Drawing on expertise in economics, accounting, market research, and quantitative analysis, The Fontana Group offers practical solutions to complex business challenges."
+   }
+  },
+  {
+   "supplier_id": "american-tower",
+   "industry": "utilities-energy/broadband-and-connectivity",
+   "basis": "conference",
+   "source": {
+    "url": "https://www.natoa.org/2026-conference-exhibitors",
+    "quote": "American Tower"
+   }
+  },
+  {
+   "supplier_id": "b-h-photo-video",
+   "industry": "utilities-energy/broadband-and-connectivity",
+   "basis": "conference",
+   "source": {
+    "url": "https://www.natoa.org/2026-conference-exhibitors",
+    "quote": "B&H Photo Video"
+   }
+  },
+  {
+   "supplier_id": "best-best-krieger-llp",
+   "industry": "utilities-energy/broadband-and-connectivity",
+   "basis": "conference",
+   "source": {
+    "url": "https://www.natoa.org/2026-conference-exhibitors",
+    "quote": "Best Best & Krieger LLP"
+   }
+  },
+  {
+   "supplier_id": "bloom-sluggett",
+   "industry": "utilities-energy/broadband-and-connectivity",
+   "basis": "conference",
+   "source": {
+    "url": "https://www.natoa.org/2026-conference-exhibitors",
+    "quote": "Bloom Sluggett"
+   }
+  },
+  {
+   "supplier_id": "bradley-werner",
+   "industry": "utilities-energy/broadband-and-connectivity",
+   "basis": "own_site",
+   "source": {
+    "url": "https://bradleywerner.com",
+    "quote": "Our firm is dedicated to representing local governments on broadband, cable, telecommunications, utilities, and right-of-way management issues."
+   }
+  },
+  {
+   "supplier_id": "ctc-technology-energy",
+   "industry": "utilities-energy/broadband-and-connectivity",
+   "basis": "own_site",
+   "source": {
+    "url": "https://ctcnet.us/",
+    "quote": "CTC partners with governments, communities, and organizations to drive broadband expansion and improve access to the digital skills and services that power our economy, society, and democracy."
+   }
+  },
+  {
+   "supplier_id": "gfiber",
+   "industry": "utilities-energy/broadband-and-connectivity",
+   "basis": "own_site",
+   "source": {
+    "url": "https://www.gfiber.com",
+    "quote": "Reliable fiber optic internet,"
+   }
+  },
+  {
+   "supplier_id": "keller-and-heckman",
+   "industry": "utilities-energy/broadband-and-connectivity",
+   "basis": "own_site",
+   "source": {
+    "url": "https://www.khlaw.com",
+    "quote": "KH Broadband Digest: December 14, 2026"
+   }
+  },
+  {
+   "supplier_id": "key-code-media",
+   "industry": "utilities-energy/broadband-and-connectivity",
+   "basis": "conference",
+   "source": {
+    "url": "https://www.natoa.org/2026-conference-exhibitors",
+    "quote": "Key Code Media"
+   }
+  },
+  {
+   "supplier_id": "municipal-captioning-inc",
+   "industry": "utilities-energy/broadband-and-connectivity",
+   "basis": "conference",
+   "source": {
+    "url": "https://www.natoa.org/2026-conference-exhibitors",
+    "quote": "Municipal Captioning Inc."
+   }
+  },
+  {
+   "supplier_id": "utah-scientific",
+   "industry": "utilities-energy/broadband-and-connectivity",
+   "basis": "own_site",
+   "source": {
+    "url": "https://utahscientific.com/products/",
+    "quote": "The UTAH-400 Series 2 hybrid enterprise router scales from 72x72 to 1056x1056, supporting SDI, IP, fiber, analog, and 4K UHD on a single platform."
+   }
+  },
+  {
+   "supplier_id": "wilson-williams-fellman-dittman",
+   "industry": "utilities-energy/broadband-and-connectivity",
+   "basis": "conference",
+   "source": {
+    "url": "https://www.natoa.org/2026-conference-exhibitors",
+    "quote": "Wilson Williams Fellman Dittman"
+   }
+  },
+  {
+   "supplier_id": "wireless-infrastructure-association",
+   "industry": "utilities-energy/broadband-and-connectivity",
+   "basis": "own_site",
+   "source": {
+    "url": "https://wia.org",
+    "quote": "Telecommunications Avian Leadership Network"
+   }
+  },
+  {
+   "supplier_id": "linebarger-goggan-blair-sampson",
+   "industry": "courts-justice/prosecution-and-defense",
+   "basis": "own_site",
+   "source": {
+    "url": "https://www.lgbs.com/",
+    "quote": "Not all persons pictured are attorneys."
+   }
+  },
+  {
+   "supplier_id": "downstream-strategies",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "own_site",
+   "source": {
+    "url": "https://downstreamstrategies.com",
+    "quote": "Downstream Strategies is an environmental and economic development consulting firm that strengthens economies, sustains healthy environments, and builds resilient communities."
+   }
+  },
+  {
+   "supplier_id": "the-thrasher-group",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://www.wvlsc.org/sponsors-2026",
+    "quote": "The Thrasher Group"
+   }
+  },
+  {
+   "supplier_id": "west-virginia-municipal-league",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://www.wvlsc.org/sponsors-2026",
+    "quote": "West Virginia Municipal League"
    }
   }
  ]

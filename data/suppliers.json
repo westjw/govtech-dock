@@ -2504,7 +2504,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Short-term rental marketplace platform - exhibited at ICMA 2025, NACo 2026, NLC City Summit 2026, ICMA 2026",
+  "description": "Short-term rental marketplace platform - exhibited at ICMA 2025, NACo 2026, NLC City Summit 2026, ICMA 2026, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -2517,7 +2517,7 @@
   },
   "govtech": false,
   "vendor_type": "Services (non-tech)",
-  "source": "ICMA 2025; NACo 2026; ICMA 2026; NLC City Summit 2026",
+  "source": "ICMA 2025; NACo 2026; ICMA 2026; NLC City Summit 2026; APA Planning 2026",
   "researched": false
  },
  {
@@ -6587,7 +6587,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Engineering / Consulting - exhibited at ICMA 2025, NRPA 2026, PWX 2026, NASCIO 2026, EDUCAUSE 2026, NAMPI 2026, APCO 2026, ICMA 2026, APA Texas Chapter 2026",
+  "description": "Engineering / Consulting - exhibited at ICMA 2025, NRPA 2026, PWX 2026, NASCIO 2026, EDUCAUSE 2026, NAMPI 2026, APCO 2026, ICMA 2026, APA Texas Chapter 2026, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -6600,7 +6600,7 @@
   },
   "govtech": false,
   "vendor_type": "Engineering / Consulting",
-  "source": "ICMA 2025; NRPA 2026; PWX 2026; APCO 2026; EDUCAUSE 2026; NAMPI 2026; ICMA 2026; APA Texas Chapter 2026",
+  "source": "ICMA 2025; NRPA 2026; PWX 2026; APCO 2026; EDUCAUSE 2026; NAMPI 2026; ICMA 2026; APA Texas Chapter 2026; APA Planning 2026",
   "researched": false
  },
  {
@@ -32788,7 +32788,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Demographic and population forecasting for local government - exhibited at ICMA 2025",
+  "description": "Demographic and population forecasting for local government - exhibited at ICMA 2025, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -32801,7 +32801,7 @@
   },
   "govtech": false,
   "vendor_type": "Engineering / Consulting",
-  "source": "ICMA 2025",
+  "source": "ICMA 2025; APA Planning 2026",
   "researched": false
  },
  {
@@ -41885,7 +41885,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Association / Gov / Media - exhibited at NACo 2026",
+  "description": "Association / Gov / Media - exhibited at NACo 2026, IIMC 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -41898,7 +41898,7 @@
   },
   "govtech": false,
   "vendor_type": "Association / Gov / Media",
-  "source": "NACo 2026",
+  "source": "NACo 2026; IIMC 2026",
   "researched": false
  },
  {
@@ -54464,7 +54464,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Impact fee and fiscal impact analysis consulting - exhibited at ICMA 2025",
+  "description": "Impact fee and fiscal impact analysis consulting - exhibited at ICMA 2025, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -54477,7 +54477,7 @@
   },
   "govtech": false,
   "vendor_type": "Engineering / Consulting",
-  "source": "ICMA 2025",
+  "source": "ICMA 2025; APA Planning 2026",
   "researched": false
  },
  {
@@ -55737,7 +55737,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Association / Gov / Media - exhibited at NACo 2026, NLC City Summit 2026, PLA 2026, NACCHO 360 2026, NCSL Legislative Summit 2026",
+  "description": "Association / Gov / Media - exhibited at NACo 2026, NLC City Summit 2026, PLA 2026, NACCHO 360 2026, NCSL Legislative Summit 2026, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -55750,7 +55750,7 @@
   },
   "govtech": false,
   "vendor_type": "Association / Gov / Media",
-  "source": "NACo 2026; ICMA 2026; NACCHO 360 2026; NLC City Summit 2026; NCSL Legislative Summit 2026",
+  "source": "NACo 2026; ICMA 2026; NACCHO 360 2026; NLC City Summit 2026; NCSL Legislative Summit 2026; APA Planning 2026",
   "researched": false,
   "not_a_supplier": "The Census Bureau is a federal agency whose data are free; at NACo and NLC it is a partner, not a seller. (floor reader and skeptic agreed, 2026-10-28 sweep of every floor)"
  },
@@ -58569,7 +58569,7 @@
   "year_founded": null,
   "sector": "Transit & Parking",
   "category": "Suppliers & Services",
-  "description": "Engineering / Consulting - exhibited at APTA 2026, APPA Public Power 2026, WEFTEC 2026, SWANA WASTECON 2025, AAAE 2027, DISTRIBUTECH 2026, DISTRIBUTECH 2027, APA Louisiana Chapter 2026, APA Quad State Conference 2026, Pennsylvania Chapter of the APA 2026",
+  "description": "Engineering / Consulting - exhibited at APTA 2026, APPA Public Power 2026, WEFTEC 2026, SWANA WASTECON 2025, AAAE 2027, DISTRIBUTECH 2026, DISTRIBUTECH 2027, APA Louisiana Chapter 2026, APA Quad State Conference 2026, Pennsylvania Chapter of the APA 2026, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -58582,7 +58582,7 @@
   },
   "govtech": false,
   "vendor_type": "Engineering / Consulting",
-  "source": "APTA 2026; AAAE 2026; WEFTEC 2026; SWANA WASTECON 2025; AAAE 2027; DISTRIBUTECH 2026; DISTRIBUTECH 2027; APA Louisiana Chapter 2026; APA Quad State Conference 2026; Pennsylvania Chapter of the APA 2026",
+  "source": "APTA 2026; AAAE 2026; WEFTEC 2026; SWANA WASTECON 2025; AAAE 2027; DISTRIBUTECH 2026; DISTRIBUTECH 2027; APA Louisiana Chapter 2026; APA Quad State Conference 2026; Pennsylvania Chapter of the APA 2026; APA Planning 2026",
   "researched": false
  },
  {
@@ -61355,7 +61355,7 @@
   "year_founded": 1931,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Accounting, tax, and public-sector advisory services - exhibited at ICMA 2026, GFOA 2026, NLC City Summit 2026, PSHRA 2026, APPA Public Power 2026, NAHRO 2026, NatCon 2026",
+  "description": "Accounting, tax, and public-sector advisory services - exhibited at ICMA 2026, GFOA 2026, NLC City Summit 2026, PSHRA 2026, APPA Public Power 2026, NAHRO 2026, NatCon 2026, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -61369,7 +61369,7 @@
   "govtech": false,
   "researched": false,
   "vendor_type": "Engineering / Consulting",
-  "source": "ICMA 2026; GFOA 2026; NAHRO 2026; NLC City Summit 2026; NatCon 2026; PSHRA 2026"
+  "source": "ICMA 2026; GFOA 2026; NAHRO 2026; NLC City Summit 2026; NatCon 2026; PSHRA 2026; APA Planning 2026"
  },
  {
   "id": "bureau-veritas-north-america",
@@ -62431,7 +62431,7 @@
   "year_founded": null,
   "sector": "Airports & Aviation",
   "category": "Suppliers & Services",
-  "description": "Global aviation planning, design and program management firm - exhibited at AAAE 2026, AWWA ACE 2026, WEFTEC 2026, APA Colorado Chapter 2026",
+  "description": "Global aviation planning, design and program management firm - exhibited at AAAE 2026, AWWA ACE 2026, WEFTEC 2026, APA Colorado Chapter 2026, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -62445,7 +62445,7 @@
   "govtech": false,
   "researched": false,
   "vendor_type": "Engineering / Consulting",
-  "source": "AAAE 2026; WEFTEC 2026; AWWA ACE 2026; APA Colorado Chapter 2026"
+  "source": "AAAE 2026; WEFTEC 2026; AWWA ACE 2026; APA Colorado Chapter 2026; APA Planning 2026"
  },
  {
   "id": "aem",
@@ -75241,7 +75241,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Land policy research institute - exhibited at GFOA 2026",
+  "description": "Land policy research institute - exhibited at GFOA 2026, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -75252,7 +75252,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: GFOA 2026"
+  "source": "conference sweep: GFOA 2026; APA Planning 2026"
  },
  {
   "id": "lsl",
@@ -89801,7 +89801,7 @@
   "year_founded": null,
   "sector": "Health & Human Services",
   "category": "Suppliers & Services",
-  "description": "Consulting and advisory services - exhibited at NASWA 2025, NASCIO 2026, APHSA 2026, Healthcare IT Connect 2026",
+  "description": "Consulting and advisory services - exhibited at NASWA 2025, NASCIO 2026, APHSA 2026, Healthcare IT Connect 2026, FTA 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -89812,7 +89812,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: Healthcare IT Connect 2026"
+  "source": "conference sweep: Healthcare IT Connect 2026; FTA 2026"
  },
  {
   "id": "govwebworks",
@@ -90428,7 +90428,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Government video production and AV services - exhibited at 3CMA 2026",
+  "description": "Government video production and AV services - exhibited at 3CMA 2026, IIMC 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -90439,7 +90439,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: 3CMA 2026"
+  "source": "conference sweep: 3CMA 2026; IIMC 2026"
  },
  {
   "id": "q1media",
@@ -91514,7 +91514,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: APCO 2026; Illinois Chapter of APCO 2026"
+  "source": "conference sweep: APCO 2026; Illinois Chapter of APCO 2026; NACM 2026"
  },
  {
   "id": "courtland-consulting",
@@ -97937,7 +97937,7 @@
   "year_founded": null,
   "sector": "Higher Education",
   "category": "Suppliers & Services",
-  "description": "University public health initiative - exhibited at PLA 2026",
+  "description": "University public health initiative - exhibited at PLA 2026, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -97947,7 +97947,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "junior-library-guild",
@@ -99124,7 +99125,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "University press publisher - exhibited at PLA 2026",
+  "description": "University press publisher - exhibited at PLA 2026, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -99134,7 +99135,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "publisher-spotlight",
@@ -103138,7 +103140,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "exhibited at CoSN 2026, NACCHO 360 2026, NASS Winter/Summer 2026, Animal Care Expo 2026, DISTRIBUTECH 2026",
+  "description": "exhibited at CoSN 2026, NACCHO 360 2026, NASS Winter/Summer 2026, Animal Care Expo 2026, DISTRIBUTECH 2026, FTA 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -103149,7 +103151,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: NACCHO 360 2026; CoSN 2026; NASS Winter/Summer 2026; Animal Care Expo 2026; DISTRIBUTECH 2026"
+  "source": "conference sweep: NACCHO 360 2026; CoSN 2026; NASS Winter/Summer 2026; Animal Care Expo 2026; DISTRIBUTECH 2026; FTA 2026"
  },
  {
   "id": "1kosmos-inc",
@@ -103771,7 +103773,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "exhibited at MESC 2026",
+  "description": "exhibited at MESC 2026, FTA 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -103782,7 +103784,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: MESC 2026"
+  "source": "conference sweep: MESC 2026; FTA 2026"
  },
  {
   "id": "asuene-usa-inc",
@@ -128959,7 +128961,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "exhibited at WEFTEC 2026",
+  "description": "exhibited at WEFTEC 2026, FTA 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -128970,7 +128972,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: WEFTEC 2026"
+  "source": "conference sweep: WEFTEC 2026; FTA 2026"
  },
  {
   "id": "vidar",
@@ -131426,7 +131428,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "exhibited at IAFC FRI 2026",
+  "description": "exhibited at IAFC FRI 2026, IAEM 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -131437,7 +131439,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: IAFC FRI 2026"
+  "source": "conference sweep: IAFC FRI 2026; IAEM 2026"
  },
  {
   "id": "fts-fire-training-structures",
@@ -152645,7 +152647,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "exhibited at NASS Winter/Summer 2026",
+  "description": "exhibited at NASS Winter/Summer 2026, IIMC 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -152655,7 +152657,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: IIMC 2026"
  },
  {
   "id": "marketforce",
@@ -159553,7 +159556,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "exhibited at NCSL Legislative Summit 2026",
+  "description": "exhibited at NCSL Legislative Summit 2026, NATOA 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -159564,7 +159567,8 @@
    "roles": [],
    "checked": null
   },
-  "not_a_supplier": "A federal regulator. (floor reader and skeptic agreed, 2026-10-28 sweep of every floor)"
+  "not_a_supplier": "A federal regulator. (floor reader and skeptic agreed, 2026-10-28 sweep of every floor)",
+  "source": "conference sweep: NATOA 2026"
  },
  {
   "id": "ffrf-action-fund",
@@ -189899,7 +189903,7 @@
   "year_founded": null,
   "sector": "Housing & Community Dev",
   "category": "Suppliers & Services",
-  "description": "exhibited at APA - Illinois Chapter 2026, APA Quad State Conference 2026, APA Wisconsin Chapter 2026",
+  "description": "exhibited at APA - Illinois Chapter 2026, APA Quad State Conference 2026, APA Wisconsin Chapter 2026, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -189910,7 +189914,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: APA Quad State Conference 2026; APA Wisconsin Chapter 2026"
+  "source": "conference sweep: APA Quad State Conference 2026; APA Wisconsin Chapter 2026; APA Planning 2026"
  },
  {
   "id": "muse-community-design",
@@ -191097,7 +191101,7 @@
   "year_founded": null,
   "sector": "Housing & Community Dev",
   "category": "Suppliers & Services",
-  "description": "exhibited at APA North Carolina Chapter 2026",
+  "description": "exhibited at APA North Carolina Chapter 2026, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -191107,7 +191111,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "mcadams",
@@ -191868,7 +191873,7 @@
   "year_founded": null,
   "sector": "Housing & Community Dev",
   "category": "Suppliers & Services",
-  "description": "exhibited at APA Quad State Conference 2026",
+  "description": "exhibited at APA Quad State Conference 2026, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -191878,7 +191883,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "gba",
@@ -193274,7 +193280,7 @@
   "year_founded": null,
   "sector": "Housing & Community Dev",
   "category": "Suppliers & Services",
-  "description": "exhibited at APA Wisconsin Chapter 2026, American Planning Association Ohio Chapter 2026, Michigan Association of Planning 2026",
+  "description": "exhibited at APA Wisconsin Chapter 2026, American Planning Association Ohio Chapter 2026, Michigan Association of Planning 2026, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -193285,7 +193291,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: American Planning Association Ohio Chapter 2026; Michigan Association of Planning 2026"
+  "source": "conference sweep: American Planning Association Ohio Chapter 2026; Michigan Association of Planning 2026; APA Planning 2026"
  },
  {
   "id": "mdroffers-consulting",
@@ -193415,7 +193421,7 @@
   "year_founded": null,
   "sector": "Housing & Community Dev",
   "category": "Suppliers & Services",
-  "description": "exhibited at APA Wisconsin Chapter 2026, American Planning Association Ohio Chapter 2026",
+  "description": "exhibited at APA Wisconsin Chapter 2026, American Planning Association Ohio Chapter 2026, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -193426,7 +193432,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: American Planning Association Ohio Chapter 2026"
+  "source": "conference sweep: American Planning Association Ohio Chapter 2026; APA Planning 2026"
  },
  {
   "id": "4ward-planning-inc",
@@ -193698,7 +193704,7 @@
   "year_founded": null,
   "sector": "Housing & Community Dev",
   "category": "Suppliers & Services",
-  "description": "exhibited at American Planning Association Ohio Chapter 2026",
+  "description": "exhibited at American Planning Association Ohio Chapter 2026, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -193708,7 +193714,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "mvrpc",
@@ -194543,7 +194550,7 @@
   "year_founded": null,
   "sector": "Housing & Community Dev",
   "category": "Suppliers & Services",
-  "description": "exhibited at Michigan Association of Planning 2026",
+  "description": "exhibited at Michigan Association of Planning 2026, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -194553,7 +194560,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "michigan-state-university-extension",
@@ -195329,7 +195337,7 @@
   "year_founded": null,
   "sector": "Housing & Community Dev",
   "category": "Suppliers & Services",
-  "description": "exhibited at Pennsylvania Chapter of the APA 2026",
+  "description": "exhibited at Pennsylvania Chapter of the APA 2026, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -195339,7 +195347,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "pa-department-of-community-economic-development",
@@ -197628,7 +197637,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "exhibited at NLC City Summit 2026",
+  "description": "exhibited at NLC City Summit 2026, APA Planning 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -197639,7 +197648,8 @@
    "roles": [],
    "checked": null
   },
-  "not_a_supplier": "reader: the NLC list's 'Visit Houston' (booth 716, visithouston.com, which is Houston First Corporation's site); Houston First's own about page: 'a local government corporation' the City of Houston established in 2011 to run city convention and arts facilities and promote the city: a public body"
+  "not_a_supplier": "reader: the NLC list's 'Visit Houston' (booth 716, visithouston.com, which is Houston First Corporation's site); Houston First's own about page: 'a local government corporation' the City of Houston established in 2011 to run city convention and arts facilities and promote the city: a public body",
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "johns-hopkins-sais",
@@ -197750,6 +197760,909 @@
   "sector": "General Gov",
   "category": "Suppliers & Services",
   "description": "exhibited at NLC City Summit 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "arizona-state-university",
+  "name": "Arizona State University",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "Housing & Community Dev",
+  "category": "Suppliers & Services",
+  "description": "exhibited at APA Planning 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "bct-design-group",
+  "name": "BCT Design Group",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "Housing & Community Dev",
+  "category": "Suppliers & Services",
+  "description": "exhibited at APA Planning 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "fahey-schultz-burzych-rhodes",
+  "name": "Fahey Schultz Burzych Rhodes",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "Housing & Community Dev",
+  "category": "Suppliers & Services",
+  "description": "exhibited at APA Planning 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "houseal-lavigne-associates",
+  "name": "Houseal Lavigne Associates",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "Housing & Community Dev",
+  "category": "Suppliers & Services",
+  "description": "exhibited at APA Planning 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "innes-land-strategies-group",
+  "name": "Innes Land Strategies Group",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "Housing & Community Dev",
+  "category": "Suppliers & Services",
+  "description": "exhibited at APA Planning 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "international-sign-association",
+  "name": "International Sign Association",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "Housing & Community Dev",
+  "category": "Suppliers & Services",
+  "description": "exhibited at APA Planning 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "michigan-economic-development-corporation",
+  "name": "Michigan Economic Development Corporation",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "Housing & Community Dev",
+  "category": "Suppliers & Services",
+  "description": "exhibited at APA Planning 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  },
+  "not_a_supplier": "reader: Michigan's state economic development body (runs Redevelopment Ready Communities and grants); a public body that does not sell (booth 903)."
+ },
+ {
+  "id": "national-trust-for-historic-preservation",
+  "name": "National Trust for Historic Preservation",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "Housing & Community Dev",
+  "category": "Suppliers & Services",
+  "description": "exhibited at APA Planning 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "navfac",
+  "name": "NAVFAC",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "Housing & Community Dev",
+  "category": "Suppliers & Services",
+  "description": "exhibited at APA Planning 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  },
+  "not_a_supplier": "reader: Naval Facilities Engineering Systems Command, a US Navy (federal) command that buys; booth 422."
+ },
+ {
+  "id": "reconnecting-communities-institute-rci",
+  "name": "Reconnecting Communities Institute (RCI)",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "Housing & Community Dev",
+  "category": "Suppliers & Services",
+  "description": "exhibited at APA Planning 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "routledge",
+  "name": "Routledge",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "Housing & Community Dev",
+  "category": "Suppliers & Services",
+  "description": "exhibited at APA Planning 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "spicer-group-inc",
+  "name": "Spicer Group, Inc.",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "Housing & Community Dev",
+  "category": "Suppliers & Services",
+  "description": "exhibited at APA Planning 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "toyota-mobility-foundation",
+  "name": "Toyota Mobility Foundation",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "Housing & Community Dev",
+  "category": "Suppliers & Services",
+  "description": "exhibited at APA Planning 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "university-of-florida-department-of-urban-and-regional-planning",
+  "name": "University of Florida, Department of Urban and Regional Planning",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "Housing & Community Dev",
+  "category": "Suppliers & Services",
+  "description": "exhibited at APA Planning 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "yuasa-international",
+  "name": "YUASA INTERNATIONAL",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "Housing & Community Dev",
+  "category": "Suppliers & Services",
+  "description": "exhibited at APA Planning 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "columbia-so-university",
+  "name": "Columbia So. University",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IIMC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "iimc-foundation",
+  "name": "IIMC Foundation",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IIMC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "minutes-solutions",
+  "name": "Minutes Solutions",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IIMC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "mit-election-data-science",
+  "name": "MIT Election Data/Science",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IIMC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "nagara",
+  "name": "NAGARA",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IIMC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "perdue-brandon",
+  "name": "Perdue Brandon",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IIMC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "ready-for-tuesday",
+  "name": "Ready For Tuesday",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IIMC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "eversheds-sutherland",
+  "name": "Eversheds Sutherland",
+  "website": "https://www.stateandlocaltax.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at FTA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "h-r-block",
+  "name": "H&R Block",
+  "website": "https://hrblock.com",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at FTA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "intuit",
+  "name": "Intuit",
+  "website": "https://intuit.com",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at FTA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "mathtech-inc",
+  "name": "Mathtech, Inc.",
+  "website": "https://mathtechinc.com",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at FTA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "american-tower",
+  "name": "American Tower",
+  "website": "https://www.americantower.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "Public Works",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NATOA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "b-h-photo-video",
+  "name": "B&H Photo Video",
+  "website": "https://www.bandh.com/govmediasource",
+  "location": null,
+  "year_founded": null,
+  "sector": "Public Works",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NATOA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "best-best-krieger-llp",
+  "name": "Best Best & Krieger LLP",
+  "website": "http://www.bbklaw.com",
+  "location": null,
+  "year_founded": null,
+  "sector": "Public Works",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NATOA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "bloom-sluggett",
+  "name": "Bloom Sluggett",
+  "website": "https://bloomsluggett.com/michigan-attorneys/mike-watza/",
+  "location": null,
+  "year_founded": null,
+  "sector": "Public Works",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NATOA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "bradley-werner",
+  "name": "Bradley Werner",
+  "website": "https://bradleywerner.com",
+  "location": null,
+  "year_founded": null,
+  "sector": "Public Works",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NATOA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "comcast-cable",
+  "name": "Comcast Cable",
+  "website": "https://corporate.comcast.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "Public Works",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NATOA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "ctc-technology-energy",
+  "name": "CTC Technology & Energy",
+  "website": "https://ctcnet.us/",
+  "location": null,
+  "year_founded": null,
+  "sector": "Public Works",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NATOA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "gfiber",
+  "name": "GFiber",
+  "website": "https://www.gfiber.com",
+  "location": null,
+  "year_founded": null,
+  "sector": "Public Works",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NATOA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "keller-and-heckman",
+  "name": "Keller and Heckman",
+  "website": "https://www.khlaw.com",
+  "location": null,
+  "year_founded": null,
+  "sector": "Public Works",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NATOA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "key-code-media",
+  "name": "Key Code Media",
+  "website": "https://www.keycodemedia.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "Public Works",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NATOA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "municipal-captioning-inc",
+  "name": "Municipal Captioning Inc.",
+  "website": "https://municipalcaptioning.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "Public Works",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NATOA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "utah-scientific",
+  "name": "Utah Scientific",
+  "website": "https://utahscientific.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "Public Works",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NATOA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "wilson-williams-fellman-dittman",
+  "name": "Wilson Williams Fellman Dittman",
+  "website": "https://wwfdlaw.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "Public Works",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NATOA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "wireless-infrastructure-association",
+  "name": "Wireless Infrastructure Association",
+  "website": "https://wia.org",
+  "location": null,
+  "year_founded": null,
+  "sector": "Public Works",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NATOA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "linebarger-goggan-blair-sampson",
+  "name": "Linebarger Goggan Blair & Sampson",
+  "website": "https://www.lgbs.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "Courts & Justice",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NACM 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "state-justice-institute",
+  "name": "State Justice Institute",
+  "website": "https://www.sji.gov",
+  "location": null,
+  "year_founded": null,
+  "sector": "Courts & Justice",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NACM 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  },
+  "not_a_supplier": "reader: Federal grant agency funding state courts (sji.gov); NACM sponsor logo"
+ },
+ {
+  "id": "downstream-strategies",
+  "name": "Downstream Strategies",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "Housing & Community Dev",
+  "category": "Suppliers & Services",
+  "description": "exhibited at APA West Virginia Chapter 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "the-thrasher-group",
+  "name": "The Thrasher Group",
+  "website": "https://thethrashergroup.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "Housing & Community Dev",
+  "category": "Suppliers & Services",
+  "description": "exhibited at APA West Virginia Chapter 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "west-virginia-municipal-league",
+  "name": "West Virginia Municipal League",
+  "website": "https://www.wvml.org/",
+  "location": null,
+  "year_founded": null,
+  "sector": "Housing & Community Dev",
+  "category": "Suppliers & Services",
+  "description": "exhibited at APA West Virginia Chapter 2026",
   "ats": {
    "type": "unknown",
    "ref": null

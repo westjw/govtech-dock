@@ -616,5 +616,37 @@
     "filed_by": "agent:session-2026-12-15",
     "filed_on": "2026-12-15",
     "status": "open"
+  },
+  {
+    "id": "reader-rejected-keeps-read-rebills",
+    "area": "companies",
+    "topic": "boards",
+    "kind": "one",
+    "subject": "A careers page answered 'rejected' keeps its old read on file and is asked again, and billed, every night for up to two weeks",
+    "says": "Found by the sixth blind review of the page reader (2026-12-16) and already so on main: when tonight's answer is 'rejected' (for example none_posted quoting 'All positions have been filled.', which the none rule refuses because it needs a negator), Reader._record keeps the READ on file without moving the page's hash or checked date. A page that changed is then asked again, a paid call, every night until the read is FRESH_DAYS old, and its old roles stay published while the page says all positions are filled. Only the 'unclear' answer keeps its hash current.",
+    "next": "Decide which way it should fail: (a) move the hash and date on a rejected answer too, so the page is not re-billed nightly but its old roles stay up until the fortnight ends; or (b) take the old roles down on a rejected answer that quotes a filled or closed line. Then fix Reader._record with a check that pins it.",
+    "evidence": [
+      "scripts/page_reader.py",
+      "data/page_reads.json"
+    ],
+    "filed_by": "agent:session-2026-12-16",
+    "filed_on": "2026-12-16",
+    "status": "open"
+  },
+  {
+    "id": "card-reach-alert-klc-tag",
+    "area": "conferences",
+    "topic": "floors",
+    "kind": "one",
+    "subject": "Reach Alert's pending card says it was seen at Kentucky League of Cities 2026, but that floor was KLC's own site menu",
+    "says": "The 2026-12-16 old-edition scrub found that the 47 names filed for Kentucky League of Cities 2026 were the KLC website's own text, not exhibitors; a reader and a second reader agreed, and the floor is now filed as not found. Reach Alert (an emergency alert and notification tool) came off that list. Its card in data/agent_proposals.json ('card:reach alert') still carries saw.source_event 'Kentucky League of Cities 2026', so landing the card as it stands would put a false 'exhibited at KLC 2026' on its page. Its research-queue row's event was cleared the same day.",
+    "next": "If the card lands, land it without the KLC 2026 event (clear saw.source_event first); its sector and description stand on its own site.",
+    "evidence": [
+      "data/agent_proposals.json",
+      "data/exhibitors_Kentucky_League_of_Cities_2026.json"
+    ],
+    "filed_by": "agent:session-2026-12-16",
+    "filed_on": "2026-12-16",
+    "status": "open"
   }
 ]

@@ -1,9 +1,371 @@
 {
  "event_tag": "IIMC 2026",
  "conference": "IIMC Annual",
- "found": false,
+ "found": true,
  "source_url": "https://www.iimc.com/DocumentCenter/View/9952/Reno-Program-2026",
- "source_note": "4769KB read, 0 candidate name(s) after filtering. Not staged as exhibitors: only 0 name(s) survived the filter, which is a page about an event rather than a list of who is standing at it",
- "exhibitors": [],
- "why": "only 0 name(s) survived the filter, which is a page about an event rather than a list of who is standing at it"
+ "source_note": "Read on 2026-12-16 by Claude from the 80th IIMC Annual Conference program PDF (Reno, May 17-21, 2026), the plain-text list headed '2026 exhibitors' on PDF page 22 (printed page 20); names as printed, the 'Sponsor' marks dropped. 43 name(s), 0 with a website the page linked. Names only.",
+ "exhibitors": [
+  {
+   "name": "American Legal Publishing",
+   "website": null
+  },
+  {
+   "name": "Caselle",
+   "website": null
+  },
+  {
+   "name": "CIMS Cemetery",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: CIMS Cemetery Software: cemetery records/mapping software, already on the board (IIMC program exhibitor list)",
+   "read": {
+    "verdict": "vendor",
+    "why": "CIMS Cemetery Software: cemetery records/mapping software, already on the board (IIMC program exhibitor list)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Cities Digital",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "split: reader vendor (Cities Digital (citiesdigital.com now cdi.support): Laserfiche document-management sales and support for government); skeptic unsure (cdi.support is a Laserfiche reseller with IT, Fortinet and scanning services; no product of its own seen, reseller vs vendor is a call for a person)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "CivicPlus",
+   "website": null
+  },
+  {
+   "name": "ClerkBase",
+   "website": null
+  },
+  {
+   "name": "Cloud IT/Civic Assist",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "split: reader vendor (CivicAssist (civicassist.ai, titled 'AI for Municipalities & Civic Organizations'); page is script-only, Cloud IT link unconfirmed); skeptic unsure (civicassist.ai gives only a title, no text or links; clouditsolutions.com is empty; product and the Cloud IT link unconfirmed)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "Columbia So. University",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Columbia Southern University, a university (IIMC program exhibitor list)",
+   "read": {
+    "verdict": "supplier",
+    "why": "Columbia Southern University, a university (IIMC program exhibitor list)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Comon Sense AI",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: Misspelling of Common Sense AI, on the board: AI agents for records/FOIA and meeting work (IIMC exhibitor list)",
+   "read": {
+    "verdict": "vendor",
+    "why": "Misspelling of Common Sense AI, on the board: AI agents for records/FOIA and meeting work (IIMC exhibitor list)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Deluxe",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "Bare name on IIMC program; likely Deluxe Corp (checks, payments) but deluxe.com did not answer, gov product unconfirmed",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "Dominion Voting Systems",
+   "website": null
+  },
+  {
+   "name": "Election Security Exchange",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Ready for Tuesday's election-security training and resources programme (readyfortuesday.com Programs; prior NASS read)",
+   "read": {
+    "verdict": "supplier",
+    "why": "Ready for Tuesday's election-security training and resources programme (readyfortuesday.com Programs; prior NASS read)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Election Systems & Software",
+   "website": null
+  },
+  {
+   "name": "Encode Plus",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: enCodePlus: online code management, codification and zoning GIS software for cities (encodeplus.com; IIMC sponsor)",
+   "read": {
+    "verdict": "vendor",
+    "why": "enCodePlus: online code management, codification and zoning GIS software for cities (encodeplus.com; IIMC sponsor)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "eScribe Software, Ltd.",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: Meeting and agenda management software for local government (IIMC Premier Diamond sponsor)",
+   "read": {
+    "verdict": "vendor",
+    "why": "Meeting and agenda management software for local government (IIMC Premier Diamond sponsor)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Everlaw",
+   "website": null
+  },
+  {
+   "name": "GoGov",
+   "website": null
+  },
+  {
+   "name": "Govinity",
+   "website": null
+  },
+  {
+   "name": "GovPilot",
+   "website": null
+  },
+  {
+   "name": "Granicus",
+   "website": null
+  },
+  {
+   "name": "ICC Innovation",
+   "website": null
+  },
+  {
+   "name": "IIMC Foundation",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: IIMC's own charitable foundation, listed as a sponsor on the program; a foundation, not a product",
+   "read": {
+    "verdict": "supplier",
+    "why": "IIMC's own charitable foundation, listed as a sponsor on the program; a foundation, not a product",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "JCG",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "Bare acronym on IIMC program; jcgtech.com is a Florida software-consulting/staffing firm, match unconfirmed",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "JustFOIA",
+   "website": null
+  },
+  {
+   "name": "Kofile",
+   "website": null
+  },
+  {
+   "name": "Laserfiche",
+   "website": null
+  },
+  {
+   "name": "Liberty Vote",
+   "website": null
+  },
+  {
+   "name": "Madison AI",
+   "website": null
+  },
+  {
+   "name": "MCCi Innovations",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: MCCi: document management and process automation for government, on the board (IIMC co-sponsor)",
+   "read": {
+    "verdict": "vendor",
+    "why": "MCCi: document management and process automation for government, on the board (IIMC co-sponsor)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Minutes Solutions",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Professional minute-taking service (minutessolutions.com), a service not a product",
+   "read": {
+    "verdict": "supplier",
+    "why": "Professional minute-taking service (minutessolutions.com), a service not a product",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "MIT Election Data/Science",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: MIT Election Data and Science Lab, a university research programme",
+   "read": {
+    "verdict": "supplier",
+    "why": "MIT Election Data and Science Lab, a university research programme",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "NAGARA",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: National Association of Government Archives and Records Administrators, an association",
+   "read": {
+    "verdict": "supplier",
+    "why": "National Association of Government Archives and Records Administrators, an association",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Netfile",
+   "website": null
+  },
+  {
+   "name": "Open Gov",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: OpenGov: budgeting, permitting, procurement cloud software for local gov, on the board (IIMC co-sponsor)",
+   "read": {
+    "verdict": "vendor",
+    "why": "OpenGov: budgeting, permitting, procurement cloud software for local gov, on the board (IIMC co-sponsor)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Open Meetings Tech",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "No website on IIMC program; openmeetingstech.com and variants did not answer; product vs service unknown",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "Perdue Brandon",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Perdue Brandon Fielder Collins & Mott, a law firm (delinquent tax collection)",
+   "read": {
+    "verdict": "supplier",
+    "why": "Perdue Brandon Fielder Collins & Mott, a law firm (delinquent tax collection)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "PolyMorphic",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: Likely Polimorphic (polimorphic.com): AI voice/chat and CRM for local gov incl. clerks, on the board; program spells it PolyMorphic",
+   "read": {
+    "verdict": "vendor",
+    "why": "Likely Polimorphic (polimorphic.com): AI voice/chat and CRM for local gov incl. clerks, on the board; program spells it PolyMorphic",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Professional Development Academy",
+   "website": null
+  },
+  {
+   "name": "Public Input",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: PublicInput: community engagement and public-comment platform, on the board (IIMC exhibitor list)",
+   "read": {
+    "verdict": "vendor",
+    "why": "PublicInput: community engagement and public-comment platform, on the board (IIMC exhibitor list)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Ready For Tuesday",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Election-readiness guides, training and assessments for election offices (readyfortuesday.com; .org refused by robots)",
+   "read": {
+    "verdict": "supplier",
+    "why": "Election-readiness guides, training and assessments for election offices (readyfortuesday.com; .org refused by robots)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "SoSu.TV",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Full-service video production/livestreaming company in Reno (sosu.tv); prior 3CMA read: supplier",
+   "read": {
+    "verdict": "supplier",
+    "why": "Full-service video production/livestreaming company in Reno (sosu.tv); prior 3CMA read: supplier",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Televic",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: Council-chamber conference and voting systems with software (IIMC Premier Diamond sponsor; prior NSBA read vendor)",
+   "read": {
+    "verdict": "vendor",
+    "why": "Council-chamber conference and voting systems with software (IIMC Premier Diamond sponsor; prior NSBA read vendor)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Voting Works",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: VotingWorks: open-source voting systems and audit tools for election offices, on the board",
+   "read": {
+    "verdict": "vendor",
+    "why": "VotingWorks: open-source voting systems and audit tools for election offices, on the board",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  }
+ ],
+ "why": null,
+ "quality": "read",
+ "quality_was": "mixed"
 }

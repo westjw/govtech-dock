@@ -1390,5 +1390,86 @@
   "why": "inflatable shelter hardware",
   "by": "agent:reader",
   "on": "2026-10-20"
+ },
+ {
+  "file": "exhibitors_IAEM_2026.json",
+  "event": "IAEM 2026",
+  "name": "Attendance Certificate",
+  "verdict": "not_a_company",
+  "why": "IAEM conference-app link (attendance certificate), not an exhibitor",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IAEM_2026.json",
+  "event": "IAEM 2026",
+  "name": "Bright Harbor",
+  "verdict": "vendor",
+  "why": "Disaster-recovery platform plus expertise for states and counties (brightharbor.com)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IAEM_2026.json",
+  "event": "IAEM 2026",
+  "name": "Exhibitor Lounge",
+  "verdict": "not_a_company",
+  "why": "A venue area on the IAEM expo list, not a company",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IAEM_2026.json",
+  "event": "IAEM 2026",
+  "name": "Forerunner Industries",
+  "verdict": "vendor",
+  "why": "Forerunner Industries, Inc. is Forerunner (withforerunner.com terms page): floodplain and emergency-management software for local gov",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IAEM_2026.json",
+  "event": "IAEM 2026",
+  "name": "FoxFury",
+  "verdict": "supplier",
+  "why": "Portable LED lighting hardware maker (prior IAFC and FDIC reads: lighting)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IAEM_2026.json",
+  "event": "IAEM 2026",
+  "name": "Futurity IT, Inc",
+  "verdict": "vendor",
+  "why": "Disaster-recovery software for emergency management, used by agencies in 32 states (futurityit.com)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IAEM_2026.json",
+  "event": "IAEM 2026",
+  "name": "Health Spree",
+  "verdict": "unsure",
+  "why": "healthspree.com returned no text and other domains did not answer; IAEM page refused (HTTP 403)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IAEM_2026.json",
+  "event": "IAEM 2026",
+  "name": "Presales ~ The Broadmoor in Colorado Springs",
+  "verdict": "not_a_company",
+  "why": "Booth item selling rooms/registration for a future IAEM at The Broadmoor, a programme item not a company",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IAEM_2026.json",
+  "event": "IAEM 2026",
+  "name": "Survey Evaluation",
+  "verdict": "not_a_company",
+  "why": "IAEM conference-app link (survey), not an exhibitor",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
  }
 ]

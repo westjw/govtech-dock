@@ -10985,7 +10985,7 @@
     "year_founded": 1969,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "ArcGIS - the mapping and asset data backbone of most public works departments - exhibited at NLC City Summit 2026, AWWA ACE 2026, IAAO 2026, NASCIO 2026, WEFTEC 2026, IAFC FRI 2026, APCO 2026, APTA 2026, NRPA 2026, IAEM 2026, NCSL Legislative Summit 2026, URISA GIS-Pro 2026, NSGIC 2026, DISTRIBUTECH 2026, FDIC International 2026, FDIC International 2027, TRB 2027, DISTRIBUTECH 2027, APA Texas Chapter 2026, IEDC 2026",
+    "description": "ArcGIS - the mapping and asset data backbone of most public works departments - exhibited at NLC City Summit 2026, AWWA ACE 2026, IAAO 2026, NASCIO 2026, WEFTEC 2026, IAFC FRI 2026, APCO 2026, APTA 2026, NRPA 2026, IAEM 2026, NCSL Legislative Summit 2026, URISA GIS-Pro 2026, NSGIC 2026, DISTRIBUTECH 2026, FDIC International 2026, FDIC International 2027, TRB 2027, DISTRIBUTECH 2027, APA Texas Chapter 2026, IEDC 2026, APA Planning 2026",
     "ats": {
       "type": "greenhouse",
       "ref": "esri"
@@ -11329,7 +11329,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "APTA 2026; IACP 2026; ICMA 2025; NACo 2026; NRPA 2026; PWX 2026; ICMA 2026; AAAE 2026; NLC City Summit 2026; AWWA ACE 2026; IAAO 2026; NASCIO 2026; WEFTEC 2026; IAFC FRI 2026; APCO 2026; IAEM 2026; NCSL Legislative Summit 2026; URISA GIS-Pro 2026; NSGIC 2026; DISTRIBUTECH 2026; FDIC International 2026; FDIC International 2027; TRB 2027; DISTRIBUTECH 2027; APA Texas Chapter 2026; IEDC 2026",
+    "source": "APTA 2026; IACP 2026; ICMA 2025; NACo 2026; NRPA 2026; PWX 2026; ICMA 2026; AAAE 2026; NLC City Summit 2026; AWWA ACE 2026; IAAO 2026; NASCIO 2026; WEFTEC 2026; IAFC FRI 2026; APCO 2026; IAEM 2026; NCSL Legislative Summit 2026; URISA GIS-Pro 2026; NSGIC 2026; DISTRIBUTECH 2026; FDIC International 2026; FDIC International 2027; TRB 2027; DISTRIBUTECH 2027; APA Texas Chapter 2026; IEDC 2026; APA Planning 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -12169,7 +12169,7 @@
     "year_founded": 1999,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Resident communications (govDelivery), meeting and agenda management, digital services; destination marketing as Simpleview, now Granicus Destinations - exhibited at 3CMA 2026, GMIS International 2026, APHSA 2026, ICC 2026, NLC City Summit 2026",
+    "description": "Resident communications (govDelivery), meeting and agenda management, digital services; destination marketing as Simpleview, now Granicus Destinations - exhibited at 3CMA 2026, GMIS International 2026, APHSA 2026, ICC 2026, NLC City Summit 2026, APA Planning 2026, IIMC 2026",
     "ats": {
       "type": "icims",
       "ref": "careers-granicus"
@@ -12313,7 +12313,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; NACo 2026; NSA 2026; 3CMA 2026; GMIS International 2026; APHSA 2026; ICC 2026; NLC City Summit 2026",
+    "source": "ICMA 2025; NACo 2026; NSA 2026; 3CMA 2026; GMIS International 2026; APHSA 2026; ICC 2026; NLC City Summit 2026; APA Planning 2026; IIMC 2026",
     "researched": true,
     "also": [
       {
@@ -12532,7 +12532,7 @@
     "year_founded": 1994,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Municipal websites, 311/CRM, mass notification, and agenda software - exhibited at NLC City Summit 2026, AWWA ACE 2026, 3CMA 2026, WEFTEC 2026, StormCon 2026, APTA 2026, NIGP 2026, NRPA 2026, ICC 2026, Washington Recreation and Park Association 2026",
+    "description": "Municipal websites, 311/CRM, mass notification, and agenda software - exhibited at NLC City Summit 2026, AWWA ACE 2026, 3CMA 2026, WEFTEC 2026, StormCon 2026, APTA 2026, NIGP 2026, NRPA 2026, ICC 2026, Washington Recreation and Park Association 2026, IIMC 2026",
     "ats": {
       "type": "greenhouse",
       "ref": "civicplus"
@@ -12551,7 +12551,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "APTA 2026; ICMA 2025; NACo 2026; NIGP 2026; NRPA 2026; PWX 2026; ICMA 2026; NLC City Summit 2026; AWWA ACE 2026; 3CMA 2026; WEFTEC 2026; StormCon 2026; ICC 2026; Washington Recreation and Park Association 2026",
+    "source": "APTA 2026; ICMA 2025; NACo 2026; NIGP 2026; NRPA 2026; PWX 2026; ICMA 2026; NLC City Summit 2026; AWWA ACE 2026; 3CMA 2026; WEFTEC 2026; StormCon 2026; ICC 2026; Washington Recreation and Park Association 2026; IIMC 2026",
     "researched": true,
     "buyer": "General government (clerks, communications, IT), with public works, parks/recreation, utilities and special districts as department buyers; public sector only. No stormwater-specific product found \u2014 Public Works page offers 311 CRM and general asset management.",
     "buyer_source": "StormCon Expo run 2026-09-10",
@@ -12607,7 +12607,7 @@
     "year_founded": 2021,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "AI voice and chat agents plus constituent CRM for local governments - exhibited at NLC City Summit 2026, 3CMA 2026, GMIS International 2026, APHSA 2026",
+    "description": "AI voice and chat agents plus constituent CRM for local governments - exhibited at NLC City Summit 2026, 3CMA 2026, GMIS International 2026, APHSA 2026, IIMC 2026",
     "ats": {
       "type": "html",
       "ref": "https://app.trinethire.com/companies/381666-polimorphic/jobs"
@@ -12620,7 +12620,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; NACo 2026; ICMA 2026; NLC City Summit 2026; 3CMA 2026; GMIS International 2026; APHSA 2026",
+    "source": "ICMA 2025; NACo 2026; ICMA 2026; NLC City Summit 2026; 3CMA 2026; GMIS International 2026; APHSA 2026; IIMC 2026",
     "researched": true,
     "buyer": "General government (city and county administration / clerk and resident-services offices), sometimes individual departments such as a county surrogate; public sector only as far as the site shows.",
     "buyer_source": "Gov IT & Cyber run 2026-09-11",
@@ -12915,7 +12915,7 @@
     "year_founded": 1999,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "Permitting, licensing, and code enforcement platform for state and local government - exhibited at NLC City Summit 2026, ICMA 2026, NRPA 2026, ICC 2026, APA California Chapter 2026, APA - Illinois Chapter 2026, APA Virginia Chapter 2026",
+    "description": "Permitting, licensing, and code enforcement platform for state and local government - exhibited at NLC City Summit 2026, ICMA 2026, NRPA 2026, ICC 2026, APA California Chapter 2026, APA - Illinois Chapter 2026, APA Virginia Chapter 2026, APA Planning 2026",
     "ats": {
       "type": "greenhouse",
       "ref": "accela"
@@ -12928,7 +12928,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; NRPA 2026; ICMA 2026; NLC City Summit 2026; ICC 2026; APA California Chapter 2026; APA - Illinois Chapter 2026; APA Virginia Chapter 2026",
+    "source": "ICMA 2025; NRPA 2026; ICMA 2026; NLC City Summit 2026; ICC 2026; APA California Chapter 2026; APA - Illinois Chapter 2026; APA Virginia Chapter 2026; APA Planning 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -13081,7 +13081,7 @@
     "year_founded": 2012,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "Permitting, budgeting, procurement, and asset management cloud suite (Cox-owned) - exhibited at GFOA 2026, NLC City Summit 2026, NACE 2026, AWWA ACE 2026, GMIS International 2026, Maryland Municipal League 2026, WEFTEC 2026, NRPA 2026, ICC 2026, ASBO School Business 2026, APA Texas Chapter 2026",
+    "description": "Permitting, budgeting, procurement, and asset management cloud suite (Cox-owned) - exhibited at GFOA 2026, NLC City Summit 2026, NACE 2026, AWWA ACE 2026, GMIS International 2026, Maryland Municipal League 2026, WEFTEC 2026, NRPA 2026, ICC 2026, ASBO School Business 2026, APA Texas Chapter 2026, APA Planning 2026, IIMC 2026",
     "ats": {
       "type": "ashby",
       "ref": "opengov"
@@ -13155,7 +13155,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; NIGP 2026; NRPA 2026; PWX 2026; ICMA 2026; GFOA 2026; NLC City Summit 2026; NACE 2026; AWWA ACE 2026; GMIS International 2026; Maryland Municipal League 2026; WEFTEC 2026; ICC 2026; ASBO School Business 2026; APA Texas Chapter 2026",
+    "source": "ICMA 2025; NIGP 2026; NRPA 2026; PWX 2026; ICMA 2026; GFOA 2026; NLC City Summit 2026; NACE 2026; AWWA ACE 2026; GMIS International 2026; Maryland Municipal League 2026; WEFTEC 2026; ICC 2026; ASBO School Business 2026; APA Texas Chapter 2026; APA Planning 2026; IIMC 2026",
     "researched": true,
     "buyer": "General government, led by finance (ERP, budgeting, procurement); also public works (asset management), community development (permitting), utilities (utility billing), and some school districts and transit agencies. Public sector only.",
     "sells_to_gov": "yes",
@@ -13304,7 +13304,7 @@
     "year_founded": 2008,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "Community development permitting and licensing software (founded as BasicGov) - exhibited at ICC 2026, NLC City Summit 2026",
+    "description": "Community development permitting and licensing software (founded as BasicGov) - exhibited at ICC 2026, NLC City Summit 2026, APA Planning 2026",
     "ats": {
       "type": "greenhouse",
       "ref": "clariticloudinc"
@@ -13323,7 +13323,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "direct add; ICC 2026; NLC City Summit 2026",
+    "source": "direct add; ICC 2026; NLC City Summit 2026; APA Planning 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -13500,7 +13500,7 @@
     "year_founded": 2023,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "AI permitting and licensing platform: 24/7 resident assistant, AI code-compliance review - exhibited at NLC City Summit 2026, Maryland Municipal League 2026, ICC 2026, APA Colorado Chapter 2026, APA Minnesota Chapter 2026, APA Texas Chapter 2026, APA Virginia Chapter 2026, APA Washington Chapter 2026, APA Wisconsin Chapter 2026, American Planning Association Ohio Chapter 2026, Georgia Planning Association 2026, Joint Montana & Idaho Chapter Conference 2026, NY Upstate Chapter of the APA 2026, Pennsylvania Chapter of the APA 2026",
+    "description": "AI permitting and licensing platform: 24/7 resident assistant, AI code-compliance review - exhibited at NLC City Summit 2026, Maryland Municipal League 2026, ICC 2026, APA Colorado Chapter 2026, APA Minnesota Chapter 2026, APA Texas Chapter 2026, APA Virginia Chapter 2026, APA Washington Chapter 2026, APA Wisconsin Chapter 2026, American Planning Association Ohio Chapter 2026, Georgia Planning Association 2026, Joint Montana & Idaho Chapter Conference 2026, NY Upstate Chapter of the APA 2026, Pennsylvania Chapter of the APA 2026, APA Planning 2026",
     "ats": {
       "type": "ashby",
       "ref": "govwell"
@@ -13524,7 +13524,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; NACo 2026; ICMA 2026; NLC City Summit 2026; Maryland Municipal League 2026; ICC 2026; APA Colorado Chapter 2026; APA Minnesota Chapter 2026; APA Texas Chapter 2026; APA Virginia Chapter 2026; APA Washington Chapter 2026; APA Wisconsin Chapter 2026; American Planning Association Ohio Chapter 2026; Georgia Planning Association 2026; Joint Montana & Idaho Chapter Conference 2026; NY Upstate Chapter of the APA 2026; Pennsylvania Chapter of the APA 2026",
+    "source": "ICMA 2025; NACo 2026; ICMA 2026; NLC City Summit 2026; Maryland Municipal League 2026; ICC 2026; APA Colorado Chapter 2026; APA Minnesota Chapter 2026; APA Texas Chapter 2026; APA Virginia Chapter 2026; APA Washington Chapter 2026; APA Wisconsin Chapter 2026; American Planning Association Ohio Chapter 2026; Georgia Planning Association 2026; Joint Montana & Idaho Chapter Conference 2026; NY Upstate Chapter of the APA 2026; Pennsylvania Chapter of the APA 2026; APA Planning 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -13823,7 +13823,7 @@
     "year_founded": 1966,
     "sector": "General Gov",
     "category": "Finance & ERP",
-    "description": "The govtech giant: ERP, courts, public safety, permitting, and payments - exhibited at GFOA 2026, NLC City Summit 2026, PSHRA 2026, AWWA ACE 2026, IAAO 2026, NASCIO 2026, GMIS International 2026, NACM 2026, APPA Probation 2026, Iowa State Association of Counties 2026, Maryland Municipal League 2026, IAFC FRI 2026, APCO 2026, NAPT Summit 2026, Connecticut Conference of Municipalities 2026, Illinois Chapter of APCO 2026, ICC 2026, ASBO School Business 2026, NACVSO 2026, ACA Congress 2026, FDIC International 2026, APA Colorado Chapter 2026, APA - Illinois Chapter 2026, APA Minnesota Chapter 2026, APA Texas Chapter 2026, APA Virginia Chapter 2026, APA Wisconsin Chapter 2026, American Planning Association Ohio Chapter 2026, Georgia Planning Association 2026, Michigan Association of Planning 2026, FDIC International 2027",
+    "description": "The govtech giant: ERP, courts, public safety, permitting, and payments - exhibited at GFOA 2026, NLC City Summit 2026, PSHRA 2026, AWWA ACE 2026, IAAO 2026, NASCIO 2026, GMIS International 2026, NACM 2026, APPA Probation 2026, Iowa State Association of Counties 2026, Maryland Municipal League 2026, IAFC FRI 2026, APCO 2026, NAPT Summit 2026, Connecticut Conference of Municipalities 2026, Illinois Chapter of APCO 2026, ICC 2026, ASBO School Business 2026, NACVSO 2026, ACA Congress 2026, FDIC International 2026, APA Colorado Chapter 2026, APA - Illinois Chapter 2026, APA Minnesota Chapter 2026, APA Texas Chapter 2026, APA Virginia Chapter 2026, APA Wisconsin Chapter 2026, American Planning Association Ohio Chapter 2026, Georgia Planning Association 2026, Michigan Association of Planning 2026, FDIC International 2027, APA Planning 2026",
     "ats": {
       "type": "jobvitefeed",
       "ref": "q6NaVfwI"
@@ -13917,7 +13917,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "IACP 2026; ICMA 2025; NACo 2026; NIGP 2026; NSA 2026; ICMA 2026; GFOA 2026; NLC City Summit 2026; PSHRA 2026; AWWA ACE 2026; IAAO 2026; NASCIO 2026; GMIS International 2026; NACM 2026; APPA Probation 2026; Iowa State Association of Counties 2026; Maryland Municipal League 2026; IAFC FRI 2026; APCO 2026; NAPT Summit 2026; Connecticut Conference of Municipalities 2026; Illinois Chapter of APCO 2026; ICC 2026; ASBO School Business 2026; NACVSO 2026; ACA Congress 2026; FDIC International 2026; APA Colorado Chapter 2026; APA - Illinois Chapter 2026; APA Minnesota Chapter 2026; APA Texas Chapter 2026; APA Virginia Chapter 2026; APA Wisconsin Chapter 2026; American Planning Association Ohio Chapter 2026; Georgia Planning Association 2026; Michigan Association of Planning 2026; FDIC International 2027",
+    "source": "IACP 2026; ICMA 2025; NACo 2026; NIGP 2026; NSA 2026; ICMA 2026; GFOA 2026; NLC City Summit 2026; PSHRA 2026; AWWA ACE 2026; IAAO 2026; NASCIO 2026; GMIS International 2026; NACM 2026; APPA Probation 2026; Iowa State Association of Counties 2026; Maryland Municipal League 2026; IAFC FRI 2026; APCO 2026; NAPT Summit 2026; Connecticut Conference of Municipalities 2026; Illinois Chapter of APCO 2026; ICC 2026; ASBO School Business 2026; NACVSO 2026; ACA Congress 2026; FDIC International 2026; APA Colorado Chapter 2026; APA - Illinois Chapter 2026; APA Minnesota Chapter 2026; APA Texas Chapter 2026; APA Virginia Chapter 2026; APA Wisconsin Chapter 2026; American Planning Association Ohio Chapter 2026; Georgia Planning Association 2026; Michigan Association of Planning 2026; FDIC International 2027; APA Planning 2026",
     "researched": true,
     "also": [
       {
@@ -23894,7 +23894,7 @@
     "year_founded": 1999,
     "sector": "Parks & Rec",
     "category": "Park Assets, Forestry & Visitor Data",
-    "description": "Pedestrian, bike, and trail counters with Eco-Visio analytics for parks, cities, and DOTs - exhibited at NRPA 2026, TRB 2027",
+    "description": "Pedestrian, bike, and trail counters with Eco-Visio analytics for parks, cities, and DOTs - exhibited at NRPA 2026, TRB 2027, APA Planning 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.eco-counter.com/about-us/careers-us/"
@@ -23907,7 +23907,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "NRPA 2026; TRB 2027",
+    "source": "NRPA 2026; TRB 2027; APA Planning 2026",
     "researched": true,
     "competitors": [
       {
@@ -26045,7 +26045,7 @@
     "year_founded": 1978,
     "sector": "General Gov",
     "category": "Finance & ERP",
-    "description": "Connect fund accounting, utility billing, and payments for small and mid-size cities - exhibited at GFOA 2026, ICMA 2026",
+    "description": "Connect fund accounting, utility billing, and payments for small and mid-size cities - exhibited at GFOA 2026, ICMA 2026, IIMC 2026",
     "ats": {
       "type": "applicantpro",
       "ref": "casellejobs.applicantpro.com"
@@ -26069,7 +26069,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; GFOA 2026; ICMA 2026",
+    "source": "ICMA 2025; GFOA 2026; ICMA 2026; IIMC 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -27525,7 +27525,7 @@
     "year_founded": 2010,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "Cloud e-permitting and community development software for ~500 local governments (Finnish-born) - exhibited at ICC 2026",
+    "description": "Cloud e-permitting and community development software for ~500 local governments (Finnish-born) - exhibited at ICC 2026, APA Planning 2026",
     "ats": {
       "type": "html",
       "ref": "https://cloudpermit.com/open-positions"
@@ -27545,7 +27545,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; NIGP 2026; PWX 2026; ICC 2026",
+    "source": "ICMA 2025; NIGP 2026; PWX 2026; ICC 2026; APA Planning 2026",
     "researched": true,
     "posts_at": {
       "where": "own",
@@ -28313,7 +28313,7 @@
     "year_founded": 2014,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "BuildingBlocks property data platform: vacancy, blight, and code insights for cities - exhibited at ICC 2026, NLC City Summit 2026",
+    "description": "BuildingBlocks property data platform: vacancy, blight, and code insights for cities - exhibited at ICC 2026, NLC City Summit 2026, APA Planning 2026, APA West Virginia Chapter 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.tolemi.com/careers"
@@ -28326,7 +28326,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; ICC 2026; NLC City Summit 2026",
+    "source": "ICMA 2025; ICC 2026; NLC City Summit 2026; APA Planning 2026; APA West Virginia Chapter 2026",
     "researched": true,
     "also": [
       {
@@ -28798,7 +28798,7 @@
     "year_founded": 2014,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Community engagement, public comment, and meeting participation platform for agencies and DOTs - exhibited at 3CMA 2026",
+    "description": "Community engagement, public comment, and meeting participation platform for agencies and DOTs - exhibited at 3CMA 2026, APA Planning 2026, IIMC 2026",
     "ats": {
       "type": "greenhouse",
       "ref": "publicinput"
@@ -28822,7 +28822,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; 3CMA 2026",
+    "source": "ICMA 2025; 3CMA 2026; APA Planning 2026; IIMC 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -30159,7 +30159,7 @@
     "year_founded": 2024,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "AI assistant trained on a government's institutional knowledge; $3.5M seed backed by Granicus founders - exhibited at GFOA 2026, AWWA ACE 2026, GMIS International 2026, APA California Chapter 2026",
+    "description": "AI assistant trained on a government's institutional knowledge; $3.5M seed backed by Granicus founders - exhibited at GFOA 2026, AWWA ACE 2026, GMIS International 2026, APA California Chapter 2026, IIMC 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -30172,7 +30172,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; GFOA 2026; AWWA ACE 2026; GMIS International 2026; APA California Chapter 2026",
+    "source": "ICMA 2025; GFOA 2026; AWWA ACE 2026; GMIS International 2026; APA California Chapter 2026; IIMC 2026",
     "researched": true,
     "buyer": "General government (county and city manager's offices, IT) and water districts (utilities). Public sector only; no private-sector line was seen.",
     "buyer_source": "Gov IT & Cyber run 2026-09-11",
@@ -30286,7 +30286,7 @@
     "year_founded": 2024,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "AI agents for gov back office: FOIA/records processing and meeting management - exhibited at NLC City Summit 2026",
+    "description": "AI agents for gov back office: FOIA/records processing and meeting management - exhibited at NLC City Summit 2026, IIMC 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.commonsensetech.ai/careers"
@@ -30299,7 +30299,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; NLC City Summit 2026",
+    "source": "ICMA 2025; NLC City Summit 2026; IIMC 2026",
     "researched": true,
     "also_known_as": [
       "Common Sense"
@@ -30568,7 +30568,7 @@
     "year_founded": 2024,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Legislative and open-governance platform: meetings, records, boards & commissions, with AI",
+    "description": "Legislative and open-governance platform: meetings, records, boards & commissions, with AI - exhibited at IIMC 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -30581,7 +30581,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; NIGP 2026",
+    "source": "ICMA 2025; NIGP 2026; IIMC 2026",
     "researched": true,
     "competitors": [
       {
@@ -30687,7 +30687,7 @@
     "year_founded": 2007,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Meeting and agenda management for local gov and school boards (OnBoard company)",
+    "description": "Meeting and agenda management for local gov and school boards (OnBoard company) - exhibited at IIMC 2026",
     "ats": {
       "type": "greenhouse",
       "ref": "escribe"
@@ -30706,7 +30706,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; NACo 2026",
+    "source": "ICMA 2025; NACo 2026; IIMC 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -30902,7 +30902,7 @@
     "year_founded": 2000,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Agenda, minutes, and public records posting for municipal clerks, New England focus",
+    "description": "Agenda, minutes, and public records posting for municipal clerks, New England focus - exhibited at IIMC 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -30915,7 +30915,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; NIGP 2026",
+    "source": "ICMA 2025; NIGP 2026; IIMC 2026",
     "researched": true,
     "competitors": [
       {
@@ -31036,7 +31036,7 @@
     "year_founded": 2010,
     "sector": "General Gov",
     "category": "Strategy & Performance",
-    "description": "Strategy execution and integrated plan management for agencies and enterprises - exhibited at NLC City Summit 2026, NACCHO 360 2026, ICMA 2026",
+    "description": "Strategy execution and integrated plan management for agencies and enterprises - exhibited at NLC City Summit 2026, NACCHO 360 2026, ICMA 2026, APA Planning 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.achieveit.com/careers"
@@ -31049,7 +31049,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; NACo 2026; ICMA 2026; NLC City Summit 2026; NACCHO 360 2026",
+    "source": "ICMA 2025; NACo 2026; ICMA 2026; NLC City Summit 2026; NACCHO 360 2026; APA Planning 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -31799,7 +31799,7 @@
     "year_founded": 2023,
     "sector": "General Gov",
     "category": "Strategy & Performance",
-    "description": "AI legislative drafting, research, and ordinance database for local governments - exhibited at IMLA 2026",
+    "description": "AI legislative drafting, research, and ordinance database for local governments - exhibited at IMLA 2026, APA Planning 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -31812,7 +31812,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; IMLA 2026",
+    "source": "ICMA 2025; IMLA 2026; APA Planning 2026",
     "researched": true,
     "competitors": [
       {
@@ -34179,7 +34179,7 @@
     "year_founded": 2015,
     "sector": "General Gov",
     "category": "Finance & ERP",
-    "description": "County land records preservation, digitization, and Kleio records software for clerks and recorders - exhibited at IAAO 2026",
+    "description": "County land records preservation, digitization, and Kleio records software for clerks and recorders - exhibited at IAAO 2026, IIMC 2026",
     "ats": {
       "type": "html",
       "ref": "https://kofile.com/careers"
@@ -34192,7 +34192,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "NACo 2026; IAAO 2026",
+    "source": "NACo 2026; IAAO 2026; IIMC 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -34444,7 +34444,7 @@
     "year_founded": 2014,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "Cloud permitting, licensing, code enforcement, and GIS workflows for local governments - exhibited at GFOA 2026, ICC 2026, NLC City Summit 2026",
+    "description": "Cloud permitting, licensing, code enforcement, and GIS workflows for local governments - exhibited at GFOA 2026, ICC 2026, NLC City Summit 2026, IIMC 2026",
     "ats": {
       "type": "rippling",
       "ref": "sdl"
@@ -34463,7 +34463,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "NACo 2026; GFOA 2026; ICC 2026; NLC City Summit 2026",
+    "source": "NACo 2026; GFOA 2026; ICC 2026; NLC City Summit 2026; IIMC 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -35632,7 +35632,7 @@
     "year_founded": 2004,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "311/citizen requests, code enforcement, and notifications for ~600 small and mid-size govs - exhibited at 3CMA 2026",
+    "description": "311/citizen requests, code enforcement, and notifications for ~600 small and mid-size govs - exhibited at 3CMA 2026, IIMC 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.gogovapps.com/careers"
@@ -35652,7 +35652,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; NACo 2026; 3CMA 2026",
+    "source": "ICMA 2025; NACo 2026; 3CMA 2026; IIMC 2026",
     "researched": true,
     "posts_at": {
       "where": "linkedin",
@@ -38011,7 +38011,7 @@
     "year_founded": 2010,
     "sector": "Courts & Justice",
     "category": "Prosecution & Defense",
-    "description": "Cloud ediscovery and litigation platform for law firms, corporations, county DAs, and state AGs - exhibited at IMLA 2026, NASCIO 2026",
+    "description": "Cloud ediscovery and litigation platform for law firms, corporations, county DAs, and state AGs - exhibited at IMLA 2026, NASCIO 2026, IIMC 2026",
     "ats": {
       "type": "greenhouse",
       "ref": "everlaw"
@@ -38075,7 +38075,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "NACo 2026; IMLA 2026; NASCIO 2026",
+    "source": "NACo 2026; IMLA 2026; NASCIO 2026; IIMC 2026",
     "researched": true,
     "buyer": "Law firms and corporate in-house legal departments, alongside state and local government law offices and federal agencies.",
     "sells_to_gov": "yes",
@@ -40402,7 +40402,7 @@
     "year_founded": 1984,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "EAM/CMMS and land management software for cities, counties, and transit",
+    "description": "EAM/CMMS and land management software for cities, counties, and transit - exhibited at APA Planning 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.maintstar.com/careers"
@@ -40415,7 +40415,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "PWX 2026",
+    "source": "PWX 2026; APA Planning 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -41028,7 +41028,7 @@
     "year_founded": 1977,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Bid Express e-bidding and Appia construction administration for DOTs and local agencies - exhibited at TRB 2027",
+    "description": "Bid Express e-bidding and Appia construction administration for DOTs and local agencies - exhibited at TRB 2027, APA Planning 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.infotechinc.com/careers"
@@ -41041,7 +41041,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "PWX 2026; TRB 2027",
+    "source": "PWX 2026; TRB 2027; APA Planning 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -43004,7 +43004,7 @@
     "year_founded": 2019,
     "sector": "Public Works",
     "category": "Water",
-    "description": "Floodplain management software: NFIP/CRS compliance, elevation certificates; $26.3M Series B - exhibited at StormCon 2026, ICC 2026, NLC City Summit 2026",
+    "description": "Floodplain management software: NFIP/CRS compliance, elevation certificates; $26.3M Series B - exhibited at StormCon 2026, ICC 2026, NLC City Summit 2026, IAEM 2026",
     "ats": {
       "type": "ashby",
       "ref": "forerunner"
@@ -43023,7 +43023,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "PWX 2026; StormCon 2026; ICC 2026; NLC City Summit 2026",
+    "source": "PWX 2026; StormCon 2026; ICC 2026; NLC City Summit 2026; IAEM 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -44262,7 +44262,7 @@
     "year_founded": 2006,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "ProjectDox electronic plan review for building, fire, planning, and public works agencies - exhibited at ICMA 2026, ICC 2026",
+    "description": "ProjectDox electronic plan review for building, fire, planning, and public works agencies - exhibited at ICMA 2026, ICC 2026, APA Planning 2026",
     "ats": {
       "type": "jazzhr",
       "ref": "avolvesoftwaregroup"
@@ -44275,7 +44275,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "direct add; ICMA 2026; ICC 2026",
+    "source": "direct add; ICMA 2026; ICC 2026; APA Planning 2026",
     "researched": true,
     "also_known_as": [
       "Avolve"
@@ -53941,7 +53941,7 @@
     "year_founded": 1987,
     "sector": "General Gov",
     "category": "Finance & ERP",
-    "description": "Enterprise content management, records, and workflow automation for government - exhibited at EDUCAUSE 2026",
+    "description": "Enterprise content management, records, and workflow automation for government - exhibited at EDUCAUSE 2026, IIMC 2026",
     "ats": {
       "type": "html",
       "ref": "https://jobs.laserfiche.com"
@@ -53954,7 +53954,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "IACP 2026; EDUCAUSE 2026",
+    "source": "IACP 2026; EDUCAUSE 2026; IIMC 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -64158,7 +64158,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "Short-term rental compliance: finds unpermitted rentals, automates permitting and tax enforcement - exhibited at NLC City Summit 2026",
+    "description": "Short-term rental compliance: finds unpermitted rentals, automates permitting and tax enforcement - exhibited at NLC City Summit 2026, APA Planning 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -64171,7 +64171,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; ICMA 2026; NLC City Summit 2026",
+    "source": "ICMA 2025; ICMA 2026; NLC City Summit 2026; APA Planning 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -79117,7 +79117,7 @@
     "year_founded": 2006,
     "sector": "General Gov",
     "category": "Suppliers & Services",
-    "description": "Cloud computing platform - exhibited at ICMA 2025, NACM 2026, AIRA 2026, EDUCAUSE 2026, NASWA 2025, ITS America 2026, NCSL Legislative Summit 2026, DISTRIBUTECH 2026, DISTRIBUTECH 2027, Healthcare IT Connect 2026",
+    "description": "Cloud computing platform - exhibited at ICMA 2025, NACM 2026, AIRA 2026, EDUCAUSE 2026, NASWA 2025, ITS America 2026, NCSL Legislative Summit 2026, DISTRIBUTECH 2026, DISTRIBUTECH 2027, Healthcare IT Connect 2026, FTA 2026",
     "ats": {
       "type": "amazonjobs",
       "ref": "aws"
@@ -79866,7 +79866,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; NACM 2026; AIRA 2026; EDUCAUSE 2026; NASWA 2025; ITS America 2026; NCSL Legislative Summit 2026; DISTRIBUTECH 2026; DISTRIBUTECH 2027; Healthcare IT Connect 2026",
+    "source": "ICMA 2025; NACM 2026; AIRA 2026; EDUCAUSE 2026; NASWA 2025; ITS America 2026; NCSL Legislative Summit 2026; DISTRIBUTECH 2026; DISTRIBUTECH 2027; Healthcare IT Connect 2026; FTA 2026",
     "researched": false,
     "notes": [
       {
@@ -81791,7 +81791,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Suppliers & Services",
-    "description": "AI permit pre-check and plan review - exhibited at ICMA 2025, ICC 2026, ICMA 2026, APA Texas Chapter 2026",
+    "description": "AI permit pre-check and plan review - exhibited at ICMA 2025, ICC 2026, ICMA 2026, APA Texas Chapter 2026, APA Planning 2026",
     "ats": {
       "type": "html",
       "ref": "https://blitzpermits.ai/careers"
@@ -81804,7 +81804,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; ICC 2026; ICMA 2026; APA Texas Chapter 2026",
+    "source": "ICMA 2025; ICC 2026; ICMA 2026; APA Texas Chapter 2026; APA Planning 2026",
     "researched": false,
     "also": [
       {
@@ -87168,7 +87168,7 @@
     "year_founded": 1994,
     "sector": "General Gov",
     "category": "Suppliers & Services",
-    "description": "Code Council digital permitting/code solutions - exhibited at ICMA 2025, IMLA 2026, Maryland Municipal League 2026, APA California Chapter 2026, APA Texas Chapter 2026",
+    "description": "Code Council digital permitting/code solutions - exhibited at ICMA 2025, IMLA 2026, Maryland Municipal League 2026, APA California Chapter 2026, APA Texas Chapter 2026, APA Planning 2026, IIMC 2026",
     "ats": {
       "type": "paylocity",
       "ref": "https://recruiting.paylocity.com/Recruiting/Jobs/All/1a12da52-a185-495d-9e82-83e9eb874c54/INTERNATIONAL-CODE-COUNCIL-INC"
@@ -87181,7 +87181,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; IMLA 2026; Maryland Municipal League 2026; APA California Chapter 2026; APA Texas Chapter 2026",
+    "source": "ICMA 2025; IMLA 2026; Maryland Municipal League 2026; APA California Chapter 2026; APA Texas Chapter 2026; APA Planning 2026; IIMC 2026",
     "researched": false,
     "ats_note": "unwired 2026-09-02: the Paylocity tenant is 'INTERNATIONAL-CODE-COUNCIL-INC', which is not this company's name - a parent's board or a former name. Queued in Boards we found for a person to rule.",
     "buyer": "Local jurisdictions \u2014 building departments, towns, boroughs and counties buying codification, ePermitting, electronic plan review and code-enforcement tools.",
@@ -90114,7 +90114,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Suppliers & Services",
-    "description": "Document management and process automation for government - exhibited at ICMA 2025, GMIS International 2026",
+    "description": "Document management and process automation for government - exhibited at ICMA 2025, GMIS International 2026, APA Planning 2026",
     "ats": {
       "type": "html",
       "ref": "https://mcci.com/about/employment/"
@@ -90127,7 +90127,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; GMIS International 2026",
+    "source": "ICMA 2025; GMIS International 2026; APA Planning 2026",
     "researched": false,
     "buyer": "General government: clerks and records offices, community development/permitting, plus AP/HR process automation. It also serves law enforcement, K-12, higher ed and commercial clients, but government is primary (2,100+ agencies; most blog content addresses government agencies).",
     "buyer_source": "Gov IT & Cyber run 2026-09-11",
@@ -90732,7 +90732,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Suppliers & Services",
-    "description": "Permitting, licensing and inspections software - exhibited at NACo 2026",
+    "description": "Permitting, licensing and inspections software - exhibited at NACo 2026, APA Planning 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -90745,7 +90745,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "NACo 2026",
+    "source": "NACo 2026; APA Planning 2026",
     "researched": false,
     "also": [
       {
@@ -92436,7 +92436,7 @@
     "year_founded": null,
     "sector": "Public Safety",
     "category": "Suppliers & Services",
-    "description": "Enterprise database, cloud and ERP software - exhibited at IACP 2026, NSA 2026, GFOA 2026, PSHRA 2026, NatCon 2026, APTA 2026, ICC 2026, ASBO School Business 2026, DISTRIBUTECH 2026, APA California Chapter 2026, NLC City Summit 2026",
+    "description": "Enterprise database, cloud and ERP software - exhibited at IACP 2026, NSA 2026, GFOA 2026, PSHRA 2026, NatCon 2026, APTA 2026, ICC 2026, ASBO School Business 2026, DISTRIBUTECH 2026, APA California Chapter 2026, NLC City Summit 2026, APA Planning 2026",
     "ats": {
       "type": "oracle",
       "ref": "eeho.fa.us2.oraclecloud.com|CX_45001"
@@ -92985,7 +92985,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "IACP 2026; NSA 2026; GFOA 2026; PSHRA 2026; NatCon 2026; APTA 2026; ICC 2026; ASBO School Business 2026; DISTRIBUTECH 2026; APA California Chapter 2026; NLC City Summit 2026",
+    "source": "IACP 2026; NSA 2026; GFOA 2026; PSHRA 2026; NatCon 2026; APTA 2026; ICC 2026; ASBO School Business 2026; DISTRIBUTECH 2026; APA California Chapter 2026; NLC City Summit 2026; APA Planning 2026",
     "researched": false,
     "also_known_as": [
       "Oracle Corporation",
@@ -124081,7 +124081,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Interactive document feedback and public comment tool for agencies - exhibited at APA California Chapter 2026, APA Colorado Chapter 2026",
+    "description": "Interactive document feedback and public comment tool for agencies - exhibited at APA California Chapter 2026, APA Colorado Chapter 2026, APA Planning 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -124095,7 +124095,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; APA California Chapter 2026; APA Colorado Chapter 2026",
+    "source": "competitor sweep; APA California Chapter 2026; APA Colorado Chapter 2026; APA Planning 2026",
     "profile": {
       "paragraphs": [
         "Konveio sells an engagement platform built around planning documents and the full plan lifecycle. The platform is split into an Engagement Hub for public input and a Plan Hub that publishes a Plan Library. Organizations upload materials they already have and take comments on them in place. The company dates its inception to 2020.",
@@ -125182,7 +125182,7 @@
     "year_founded": 1936,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Municipal code codification and public online code hosting for cities",
+    "description": "Municipal code codification and public online code hosting for cities - exhibited at IIMC 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.amlegal.com/careers"
@@ -125196,7 +125196,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep",
+    "source": "competitor sweep; IIMC 2026",
     "ats_note": "unwired 2026-09-02: the Paylocity tenant is 'General-Code', which is not this company's name - a parent's board or a former name. Queued in Boards we found for a person to rule.",
     "profile": {
       "paragraphs": [
@@ -125730,7 +125730,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Public records request intake and fulfillment portal for agencies - exhibited at ASBO School Business 2026",
+    "description": "Public records request intake and fulfillment portal for agencies - exhibited at ASBO School Business 2026, IIMC 2026",
     "ats": {
       "type": "rippling",
       "ref": "justfoia"
@@ -125750,7 +125750,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; ASBO School Business 2026",
+    "source": "competitor sweep; ASBO School Business 2026; IIMC 2026",
     "profile": {
       "paragraphs": [
         "JustFOIA sells software for handling public records requests, from intake through delivery. The home page calls the product FOIA request management software. The same page lists product features including a public portal for submitting, tracking, and searching requests.",
@@ -128498,7 +128498,7 @@
     "year_founded": 1998,
     "sector": "General Gov",
     "category": "HR & Workforce",
-    "description": "Unemployment insurance, labor and revenue systems for state agencies - exhibited at NASWA 2025, NCSEA 2026, NCSEA Policy Forum 2027",
+    "description": "Unemployment insurance, labor and revenue systems for state agencies - exhibited at NASWA 2025, NCSEA 2026, NCSEA Policy Forum 2027, FTA 2026",
     "ats": {
       "type": "icims",
       "ref": "careers-fastenterprises"
@@ -128512,7 +128512,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; NASWA 2025; NCSEA 2026; NCSEA Policy Forum 2027",
+    "source": "competitor sweep; NASWA 2025; NCSEA 2026; NCSEA Policy Forum 2027; FTA 2026",
     "profile": {
       "paragraphs": [
         "Fast Enterprises builds the administrative systems government agencies use to run public-facing programs. The company says it began in 1997 around the idea of all-in-one software for government agencies.",
@@ -128873,7 +128873,7 @@
     "year_founded": 2002,
     "sector": "General Gov",
     "category": "Elections",
-    "description": "Voting systems, tabulators and election management software for jurisdictions - exhibited at NASS Winter/Summer 2026",
+    "description": "Voting systems, tabulators and election management software for jurisdictions - exhibited at NASS Winter/Summer 2026, IIMC 2026",
     "ats": {
       "type": "paylocity",
       "ref": "https://recruiting.paylocity.com/recruiting/jobs/All/d26bc2af-65c9-44bc-8038-5ec10cc05f98/Liberty-Vote-USA-Inc"
@@ -128887,7 +128887,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; NASS Winter/Summer 2026",
+    "source": "competitor sweep; NASS Winter/Summer 2026; IIMC 2026",
     "ats_note": "unwired 2026-09-02: the Paylocity tenant is 'Liberty-Vote-USA-Inc', which is not this company's name - a parent's board or a former name. Queued in Boards we found for a person to rule.",
     "profile": {
       "paragraphs": [
@@ -129418,7 +129418,7 @@
     "year_founded": 2018,
     "sector": "General Gov",
     "category": "Elections",
-    "description": "Open-source voting systems and risk-limiting audit tools for election offices",
+    "description": "Open-source voting systems and risk-limiting audit tools for election offices - exhibited at IIMC 2026",
     "ats": {
       "type": "breezy",
       "ref": "votingworks"
@@ -129432,7 +129432,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep",
+    "source": "competitor sweep; IIMC 2026",
     "profile": {
       "paragraphs": [
         "VotingWorks is a nonpartisan nonprofit that builds election technology for the officials who run American elections. There are two products. VxSuite is a complete voting system designed to the latest federal standard. The organization calls it the only open-source voting system used in United States elections. Arlo is an open-source application for auditing vote tabulation after an election.",
@@ -131373,7 +131373,7 @@
     "year_founded": 1998,
     "sector": "General Gov",
     "category": "Elections",
-    "description": "Campaign finance and disclosure e-filing for state and local jurisdictions",
+    "description": "Campaign finance and disclosure e-filing for state and local jurisdictions - exhibited at IIMC 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -131387,7 +131387,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep",
+    "source": "competitor sweep; IIMC 2026",
     "competitors": [
       {
         "id": "aristotle-international",
@@ -133514,7 +133514,7 @@
     "year_founded": 2011,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "Mobility and travel-pattern analytics for DOTs, MPOs and cities - exhibited at TRB 2027, APA California Chapter 2026, APA Quad State Conference 2026",
+    "description": "Mobility and travel-pattern analytics for DOTs, MPOs and cities - exhibited at TRB 2027, APA California Chapter 2026, APA Quad State Conference 2026, APA Planning 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.streetlightdata.com/careers/"
@@ -133528,7 +133528,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; TRB 2027; APA California Chapter 2026; APA Quad State Conference 2026",
+    "source": "competitor sweep; TRB 2027; APA California Chapter 2026; APA Quad State Conference 2026; APA Planning 2026",
     "profile": {
       "paragraphs": [
         "StreetLight sells transportation analytics built on a big data platform rather than on field counts. The platform covers roadway volumes, transportation modeling, congestion management and safety studies, with AADT and origin-destination metrics. Delivery runs three ways: self-serve software, bulk data through an API, and custom services from a data science team.",
@@ -146020,7 +146020,7 @@
     "year_founded": 2019,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "GIS-based asset and work management for local government and utilities - exhibited at AWWA ACE 2026, URISA GIS-Pro 2026, NSGIC 2026, DISTRIBUTECH 2026",
+    "description": "GIS-based asset and work management for local government and utilities - exhibited at AWWA ACE 2026, URISA GIS-Pro 2026, NSGIC 2026, DISTRIBUTECH 2026, APA Planning 2026",
     "ats": {
       "type": "recruitee",
       "ref": "vertigis"
@@ -146045,7 +146045,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; AWWA ACE 2026; URISA GIS-Pro 2026; NSGIC 2026; DISTRIBUTECH 2026",
+    "source": "competitor sweep; AWWA ACE 2026; URISA GIS-Pro 2026; NSGIC 2026; DISTRIBUTECH 2026; APA Planning 2026",
     "buyer": "Local governments, public safety and transportation authorities, and public utilities, alongside private utilities, telecom network operators, oil and gas firms, engineering and construction companies, manufacturers and real-estate/facility managers.",
     "sells_to_gov": "yes",
     "buyer_source": "https://www.vertigis.com",
@@ -153046,7 +153046,7 @@
     "year_founded": 2023,
     "sector": "Health & Human Services",
     "category": "Benefits & Medicaid Systems",
-    "description": "HHS, tax and workforce modernization software for state agencies",
+    "description": "HHS, tax and workforce modernization software for state agencies - exhibited at FTA 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.voyatek.com/our-culture/"
@@ -153060,7 +153060,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep",
+    "source": "competitor sweep; FTA 2026",
     "competitors": [
       {
         "id": "merative",
@@ -186557,7 +186557,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "Electronic plan review software for building and public works departments - exhibited at ICC 2026",
+    "description": "Electronic plan review software for building and public works departments - exhibited at ICC 2026, APA Planning 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.eplansoft.com/careers"
@@ -186578,7 +186578,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; ICC 2026",
+    "source": "competitor sweep; ICC 2026; APA Planning 2026",
     "posts_at": {
       "where": "own",
       "label": "their own careers page",
@@ -187133,7 +187133,7 @@
     "year_founded": 1982,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "Community development, permitting and inspections software for municipalities - exhibited at ICC 2026",
+    "description": "Community development, permitting and inspections software for municipalities - exhibited at ICC 2026, APA Planning 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.municipalsoftware.com/careers"
@@ -187147,7 +187147,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; ICC 2026",
+    "source": "competitor sweep; ICC 2026; APA Planning 2026",
     "profile": {
       "paragraphs": [
         "CityView sells community development software to municipalities, giving them one integrated system for permitting, inspections, planning, code enforcement and licensing. The company describes the platform as purpose-built for local government.",
@@ -187580,7 +187580,7 @@
     "year_founded": 2018,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "AI planning and building code assessment tools sold to councils and cities - exhibited at ICMA 2026, Smart Cities Connect 2026, ICC 2026, APA California Chapter 2026",
+    "description": "AI planning and building code assessment tools sold to councils and cities - exhibited at ICMA 2026, Smart Cities Connect 2026, ICC 2026, APA California Chapter 2026, APA Planning 2026",
     "ats": {
       "type": "workable",
       "ref": "archistar"
@@ -187625,7 +187625,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; ICMA 2026; Smart Cities Connect 2026; ICC 2026; APA California Chapter 2026",
+    "source": "competitor sweep; ICMA 2026; Smart Cities Connect 2026; ICC 2026; APA California Chapter 2026; APA Planning 2026",
     "profile": {
       "paragraphs": [
         "Archistar sells AI plan review software to local governments, with a product called AI PreCheck that speeds building code and zoning compliance checks so permits can be issued faster. The same platform is offered to developers, architects and certifiers, who can check compliance before submitting to a municipality or council.",
@@ -205730,7 +205730,7 @@
     "year_founded": 1994,
     "sector": "General Gov",
     "category": "Procurement & Payments",
-    "description": "Cashiering, remittance, and intelligent document capture software for tax, revenue, and motor vehicle agencies - exhibited at GFOA 2026",
+    "description": "Cashiering, remittance, and intelligent document capture software for tax, revenue, and motor vehicle agencies - exhibited at GFOA 2026, FTA 2026",
     "ats": {
       "type": "html",
       "ref": "https://fairfaxsoftware.com/home/about-us/career-opportunities/"
@@ -205743,7 +205743,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: GFOA 2026",
+    "source": "conference sweep: GFOA 2026; FTA 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -241737,7 +241737,7 @@
     "year_founded": 1996,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Cablecast broadcast automation, streaming, captioning and digital signage software for government access channels, PEG stations and schools - exhibited at 3CMA 2026",
+    "description": "Cablecast broadcast automation, streaming, captioning and digital signage software for government access channels, PEG stations and schools - exhibited at 3CMA 2026, NATOA 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -241750,7 +241750,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: 3CMA 2026",
+    "source": "conference sweep: 3CMA 2026; NATOA 2026",
     "researched": true,
     "competitors": [
       {
@@ -246041,7 +246041,7 @@
     "year_founded": 1996,
     "sector": "General Gov",
     "category": "Finance & ERP",
-    "description": "Tax, property and revenue administration software for state and local government revenue agencies - exhibited at GFOA 2026",
+    "description": "Tax, property and revenue administration software for state and local government revenue agencies - exhibited at GFOA 2026, FTA 2026",
     "ats": {
       "type": "paylocity",
       "ref": "https://recruiting.paylocity.com/recruiting/jobs/All/133a9a75-e44a-4f7e-b954-9af8522b1acb/Revenue-Solutions-Inc"
@@ -246054,7 +246054,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: GFOA 2026",
+    "source": "conference sweep: GFOA 2026; FTA 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -275239,7 +275239,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "Sells AI site-feasibility software to home builders and AI permit intake and plan review software to local government planning and permitting departments - exhibited at ICMA 2026, APA California Chapter 2026",
+    "description": "Sells AI site-feasibility software to home builders and AI permit intake and plan review software to local government planning and permitting departments - exhibited at ICMA 2026, APA California Chapter 2026, APA Planning 2026",
     "ats": {
       "type": "html",
       "ref": "https://canibuild.com/en-us/careers"
@@ -275252,7 +275252,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: ICMA 2026; APA California Chapter 2026",
+    "source": "conference sweep: ICMA 2026; APA California Chapter 2026; APA Planning 2026",
     "researched": true,
     "also": [
       {
@@ -283722,7 +283722,7 @@
     "year_founded": null,
     "sector": "Housing & Community Dev",
     "category": "Planning & Economic Development",
-    "description": "Online municipal code management, zoning and comprehensive plan publishing and GIS tools for city and county planners, clerks and zoning administrators",
+    "description": "Online municipal code management, zoning and comprehensive plan publishing and GIS tools for city and county planners, clerks and zoning administrators - exhibited at APA Planning 2026, IIMC 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -283735,7 +283735,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "research pass: housing research 2026-10-20",
+    "source": "research pass: housing research 2026-10-20; APA Planning 2026; IIMC 2026",
     "researched": true,
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
@@ -284855,7 +284855,7 @@
     "year_founded": null,
     "sector": "Housing & Community Dev",
     "category": "Planning & Economic Development",
-    "description": "Map-based community engagement and survey platform for comprehensive plans, transportation and parks planning, used by cities, planners and consultancies",
+    "description": "Map-based community engagement and survey platform for comprehensive plans, transportation and parks planning, used by cities, planners and consultancies - exhibited at APA Planning 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -284868,7 +284868,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "research pass: housing research 2026-10-20",
+    "source": "research pass: housing research 2026-10-20; APA Planning 2026",
     "researched": true,
     "competitors": [
       {
@@ -294831,7 +294831,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "IT & AI Platforms",
-    "description": "Sells a cloud-native GIS and spatial analytics platform to city and government agencies and to companies in other industries - exhibited at ITS America 2026",
+    "description": "Sells a cloud-native GIS and spatial analytics platform to city and government agencies and to companies in other industries - exhibited at ITS America 2026, APA Planning 2026",
     "ats": {
       "type": "pinpoint",
       "ref": "carto"
@@ -294844,7 +294844,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: ITS America 2026",
+    "source": "conference sweep: ITS America 2026; APA Planning 2026",
     "researched": true,
     "ats_note": "wired 2026-11-21: carto.com/careers links to the board; the board names \"CARTO\"; 1 posting read",
     "competitors": [

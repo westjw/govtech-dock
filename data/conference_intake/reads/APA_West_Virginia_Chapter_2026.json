@@ -1,0 +1,56 @@
+[
+ {
+  "file": "exhibitors_APA_West_Virginia_Chapter_2026.json",
+  "event": "APA West Virginia Chapter 2026",
+  "name": "APA West Virginia Chapter",
+  "verdict": "unsure",
+  "why": "split: reader not_a_company (The event's own namesake host (APA WV lists the Mountain State Land Use Summit as its conference); a partner logo on organiser WVLSC's spons); skeptic supplier (Planning association chapter (wv.planning.org); its logo sits under Silver Level on wvlsc.org/sponsors-2026, a real sponsor not a partner badge; held for a pers)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_West_Virginia_Chapter_2026.json",
+  "event": "APA West Virginia Chapter 2026",
+  "name": "The Thrasher Group",
+  "verdict": "supplier",
+  "why": "Architecture, engineering and field-services firm (thethrashergroup.com); sponsor logo on wvlsc.org/sponsors-2026",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_West_Virginia_Chapter_2026.json",
+  "event": "APA West Virginia Chapter 2026",
+  "name": "West Virginia Municipal League",
+  "verdict": "supplier",
+  "why": "Association of West Virginia cities (wvml.org), a membership body not a product; sponsor logo on wvlsc.org",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_West_Virginia_Chapter_2026.json",
+  "event": "APA West Virginia Chapter 2026",
+  "name": "Downstream Strategies",
+  "verdict": "supplier",
+  "why": "Bronze sponsor logo; Downstream Strategies is a West Virginia environmental and economic consulting firm - services, not a product",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_West_Virginia_Chapter_2026.json",
+  "event": "APA West Virginia Chapter 2026",
+  "name": "WVCN",
+  "verdict": "unsure",
+  "why": "Bronze sponsor logo named only by its initials in the image file; the full name is not on the page",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_West_Virginia_Chapter_2026.json",
+  "event": "APA West Virginia Chapter 2026",
+  "name": "CLRA",
+  "verdict": "unsure",
+  "why": "Bronze sponsor logo named only by its initials in the image file; the full name is not on the page",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ }
+]
