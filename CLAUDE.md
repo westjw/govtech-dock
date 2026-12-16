@@ -10182,10 +10182,13 @@ produced nothing", which the board counts as not read.
   unit only when its other segments are a job's furniture (kind, date,
   arrangement, place: `_job_furniture`), and a row with a segment that says
   its role is shut ("Account Executive | Filled", a table's status column:
-  no job word, and a shut word at its start or anywhere in it - "Applications
-  closed", "Not accepting applications", "Cancelled", "Withdrawn",
-  "Archived", "Inactive", "Hired"; "Open until filled" is open) grounds none
-  of its segments (`_shut_row`, `_shut_cell`); a "Location:" label's rest
+  no job word, and a shut word at its start, `_SHUT_CELL`, or the whole cell
+  a status, `_SHUT_WHOLE` - "Applications closed", "Not accepting
+  applications", "Cancelled", "Withdrawn", "Archived", "Inactive", "Hired";
+  "Open until position is filled", "Visa sponsorship not available",
+  "Relocation not available" are open) grounds none of its segments
+  (`_shut_row`, `_shut_cell`; a hiring label's rest is still shut by a shut
+  word anywhere in it, `_label_rest_is_a_role`); a "Location:" label's rest
   grounds a place only; (C3) in a DRAWN
   view a table row's tabs become " | " (`_cells`), and judge() drops a title
   shaped like a town and its state with no job word in it (`_PLACE_SHAPE`,
@@ -10216,8 +10219,8 @@ produced nothing", which the board counts as not read.
   careers pages that were refused now read as listed; the seventeen
   invented-title probes stay refused except one a product page's own link
   text already grounded before this change. (Following one link and a plain
-  read first were then the owner's to decide: see the next item.) Six checks,
-  each seen to fail with its rule taken out:
+  read first were then the owner's to decide: see "One link further" below.)
+  Six checks, each seen to fail with its rule taken out:
   `check_page_reader_takes_a_roles_own_link_named_after_it`,
   `check_page_reader_grounds_a_title_behind_a_hiring_label_or_an_arrow`,
   `check_page_reader_keeps_a_tables_cells_apart`,
@@ -10259,9 +10262,9 @@ produced nothing", which the board counts as not read.
   link must go to a menu's address, in (C) and (D) alike (a role's own
   /open-roles/<title>, /join/<title>, a Google Form or a "#role-1" anchor
   was passed over); a table's status cell is shut by a shut word anywhere in
-  it (narrowed again to a whole status by a fifth blind review: below); and a
-  hiring label's rest that names an opening or an application and
-  no job is no title. Replayed with no model: the 184 regression views and
+  it (since narrowed to a whole status: (C2) above); and a hiring label's
+  rest that names an opening or an application and no job is no title.
+  Replayed with no model: the 184 regression views and
   the 85 diagnosed answers judge as before (the lines that lose the run rule
   are on pages read the same either way), every menu link the diagnosis
   passed over still passes, and a stale none sentence planted at 29,472
@@ -10271,357 +10274,176 @@ produced nothing", which the board counts as not read.
   answers).** (U1) Asked whether the reader may follow the one link a careers
   page gives to its list, he said "Yes, but not paged lists": "Follow one
   link; never hop from a page that says nothing is open; a list split over
-  several pages is held for a person rather than published as page 1 only."
-  So a DRAWN careers page whose answer is "unclear" (only then) is followed
-  one link (`page_reader.follow_link`): one of the WHOLE drawn page's links
-  (`prepare`'s `all_links`, past LINKS_CAP - one careers page's came after a
-  consent dialog's 150), on the company's own site (`theirs`) and in no other
-  record's part of it (`closer_claim`), not the page itself or the address
-  asked, not a file, not a link too long to send, not one job's own page (a
-  number in its path or in a job's query key - a per-visit "?sid=AAA111" is
-  no job's number - or named after a line of the page, `_named_for`), not a
-  story's, person's, product's, leadership or contact page
-  (`_NOT_A_ROLES_PAGE`, `_NOT_A_LIST`), and either its words are a list's
-  NAME (`_LIST_LABEL`: a short label whose head is a plural noun for
-  openings - "Open positions", "Explore jobs", "View all roles";
-  "opportunities" only after a job's, career's or employment's word, never
-  "Funding opportunities") or its address is a job's whose last part names a
-  list ("/job-openings/"); a bare "see more" / "learn more" never picks one.
-  NEVER off a page any line of whose whole text (`all_text`, past TEXT_CAP)
-  says nothing is open, by a WIDE test (`says_nothing_open`: NONE_SHAPE,
-  "none at this time", "all positions have been filled", "not accepting
-  applications", "hiring is paused", "check back", "no results", a list's
-  heading over "None" or "Coming soon" - not the narrow `says_none`, which
-  decides a page READS as listing nothing; here a false match only leaves a
-  page unread) - a hop ON FILE is held to a narrow test instead (a fifth
-  blind review: below). NEVER IN PLACE OF A READ ON FILE: a careers page whose answer
-  on file READ it (inside FRESH_DAYS) is not followed on a flaky "unclear",
-  unless its roles were read off the very page the link leads to - the read
-  on file stands (`Reader._hop`, `_record`). The page followed to is drawn as
-  every page is (`follow`: robots.txt at every hop, the company's own site
-  and no other record's part of it (`closer_claim`) where it ends, not the
-  careers page again), asked
-  once and judged against ITSELF; a link on it back to the careers page is
-  not "elsewhere" (`hidden_list`, `came_from`). A list split over pages
-  (`paged`: "1 to 10 of 58", "Page 1 of 6", a pager, "Load more jobs", a link
-  that turns the list's own page) is HELD: no call, on file as refused with
-  the reason `PAGED` - not read, so the desk's Boards worklist offers it to a
-  person as every careers page that reads nothing - and named in the run's
-  summary. The hop is one draw and one call under every cap (MAX_CALLS,
-  MAX_USD, MAX_MINUTES, the browser's seconds and LISTINGS_SHARE; with no room
-  the careers page's own answer is recorded), and the entry keeps its address
-  WITHOUT ITS QUERY (`_hop_key`, as `digest` reads a link: a per-visit token
-  is neither kept in the public file nor makes the page new every night) and
-  its hash (`hop`, `hop_hash`, in ENTRY_KEYS): unchanged inside FRESH_DAYS it
-  is confirmed with no call, changed it is asked. A hold is what is on file,
-  in place of a read of that list (a fifth blind review: below), and is named
-  in the run's summary. (C5) Asked whether a careers
-  page on file off a drawn page whose answer did not read it should be read
-  plain first, at one more request and up to one more call per page every two
-  weeks, he said "Yes": once its fortnight is out it is taken plain first
-  (`Reader.read`), its answer kept when it READ, and drawn as before
-  otherwise or when the plain page does not open; a plain list on a page that
-  also says outright that nothing is open (the narrow test since a sixth
-  blind review: below) is not kept
-  (`PLAIN_SAYS_NONE`: one careers page's markup carries two rows a stylesheet
-  hides under its visible "There are no open positions available.") - unless
-  the drawn page then shows every role it listed and none of the words heard
-  (`PLAIN_NONE_HIDDEN`, a seventh blind review: below), when it stands with no
-  call. A plain
-  answer that did not read the page CHANGES NOTHING ON FILE (the drawn
-  verdict stands, even with no draw tonight), and the plain page is taken
-  ONCE A FORTNIGHT (`plain_first`: not again while its last turn, `tried`, is
-  after `asked` and inside FRESH_DAYS) - nor opened by the nightly with the
-  caps reached. `--trial` reads each page the same way
-  (plain, drawn, one link) and writes `via` and `hop` per row. On saved and
-  fresh pages (no model, hand-made answers): one careers page's 14 roles and
-  another's 78 are read one link away, one whose list shows "1 to 10 of 58"
-  is held, one whose list says "Sorry! No jobs to show." under a menu leading
-  back reads as none listed, one whose own page says "No Open Positions" over
-  two old roles' pages is not followed, and one whose drawn page showed
-  nothing reads its 3 roles plain. A BLIND REVIEW of this (2026-12-16, nine
-  findings) found a flaky "unclear" re-sourcing a page that lists its own
-  roles, hops off seven ways of saying none, links to a leadership page, a
-  contact page, a news post and one role's page taken for lists, nine shapes
-  of a split list missed, a list link landing in another record's part of
-  the site, a per-visit token making both pages new every night, and a plain
-  answer replacing the drawn verdict with a call a night; each is narrowed as
-  above. Replayed on saved pages (no model): every READ entry on file (95)
-  comes out the same on an ordinary night and none is followed anywhere on a
-  flaky "unclear" (one was before, to a news post), `follow_link` no longer
-  picks the 4 links of the 10 it took that lead to no list, and the six pages
-  above behave as before. Not built: the desk row of a held
-  company still reads "careers page reads nothing" (the run's summary names
-  it). Not built, on his word: a form button as a
-  role's link ("No, keep refusing"); not asked: the unquoted arm, so
-  `PAGE_READER_UNQUOTED` stays off. Five checks, each seen to fail with its
-  rule taken out (64 mutations):
+  several pages is held for a person rather than published as page 1 only." So
+  a DRAWN careers page answered "unclear" is followed one link
+  (`page_reader.follow_link`, `Reader._hop`; with a hop on file, any answer
+  that did not read it is: the routing fix below), and the page followed to is
+  never followed from. THE LINK is one of the WHOLE drawn page's (`prepare`'s
+  `all_links`, past LINKS_CAP - one careers page's came after a consent
+  dialog's 150), on the company's own site (`theirs`) and in no other record's
+  part of it (`closer_claim`); not the page itself or the address asked, not a
+  file, not a link too long to send, not one job's own page (`_one_jobs_page`:
+  a number in its path or in a query key that names a job, `_JOB_ID_KEYS` - a
+  per-visit "?sid=AAA111" is no job's number - or named after a line of the
+  page, `_named_for`), not a story's, person's, product's, leadership or
+  contact page (`_NOT_A_ROLES_PAGE`, `_NOT_A_LIST`); and either its words are
+  a list's NAME (`_LIST_LABEL`: at most LIST_LABEL_WORDS words whose head is a
+  plural noun for openings - "Open positions", "Explore jobs", "View all
+  roles"; "opportunities" only after a job's, career's or employment's word,
+  never "Funding opportunities") or its address is a job's whose last part
+  names a list ("/job-openings/": `_names_a_list`); a bare "see more" / "learn
+  more" (`_BARE_MORE`) never picks one. NEVER OFF A PAGE THAT SAYS NOTHING IS
+  OPEN, by the one wide test (`says_nothing_open`: the design review's item
+  below). NEVER IN PLACE OF A READ ON FILE: a careers page whose answer on
+  file READ it (listings or none_posted, `checked` inside FRESH_DAYS) is not
+  followed on a flaky "unclear" - the read stands (`_record`), as before this
+  rule - unless its roles were read off the very page the link leads to
+  (`hop`). THE PAGE FOLLOWED TO is drawn as every page is (`follow`:
+  robots.txt at every hop, the company's own site and no other record's part
+  of it where it ENDS, not the careers page again), asked once and judged
+  against ITSELF; a link on it back to the careers page is not "elsewhere"
+  (`hidden_list`, `came_from`). A LIST SPLIT OVER PAGES IS HELD, with no call
+  (`paged`, a wide net for holding only): a count of a part ("1 to 10 of 58",
+  "Showing 25 of 100", "Page 1 of 6"; not "1-14 of 14" or "Step 1 of 3"), a
+  pager with or without numbers ("‹ 1 of 4 ›", "Pages: 1 2 3", "Next 10", "«
+  Previous | Next »", "Newer | Older": `_pager_past_one`,
+  `_pager_words_only`), "Load more jobs", "Show 10 more", a "per page"
+  control, a "View all openings" control that is not back to the page or the
+  careers page, a link that turns the list's page under its host with or
+  without "www." (`_turns_the_page`: <list>/page-2, a page key of 2 or more
+  anywhere on the site, "?p=" only on the list's own address or behind a
+  pager's words), "See all 58 jobs" over fewer rows - and, after its one call,
+  a page that STATES more rows than its answer read (`short_of_count`,
+  `said_count`: any count on a short line or in a link's words, "58 open
+  positions", "Open positions (58)", "Open Positions: 12", "58 jobs found",
+  never a year, `_a_count`; a row judge() dropped as spelled otherwise is
+  counted as read, `unmatched`). A hold is on file as refused with the reason
+  `PAGED` - not read, so the desk's Boards worklist offers it to a person as
+  every careers page that reads nothing - REPLACES any read of that list on
+  file (`_keep`, not `_record`: kept under the read it never took the list's
+  hash, and the unchanged list was asked, and billed, every night) and is
+  named in the run's summary. THE HOP IS ONE DRAW AND ONE CALL under every cap
+  (MAX_CALLS, MAX_USD, MAX_MINUTES, the browser's seconds and LISTINGS_SHARE;
+  with no room the careers page's own answer is recorded), and the entry keeps
+  its address WITHOUT ITS QUERY (`_hop_key`, as `digest` reads a link: a
+  per-visit token is neither kept in the public file nor makes the page new
+  every night) and its hash (`hop`, `hop_hash`, in ENTRY_KEYS): unchanged
+  inside FRESH_DAYS it is confirmed with no call, changed it is asked. (C5)
+  Asked whether a careers page on file off a drawn page whose answer did not
+  read it should be read plain first, at one more request and up to one more
+  call per page every two weeks, he said "Yes": once its fortnight is out it
+  is taken plain first (`Reader.read`), its answer kept when it READ, and
+  drawn as before otherwise or when the plain page does not open or is under
+  THIN. A plain answer that did not read it CHANGES NOTHING ON FILE (the drawn
+  verdict stands, even with no draw tonight), and the plain page is taken ONCE
+  A FORTNIGHT, its turn stamped when it is taken whatever comes of it
+  (`plain_first`: not again while `tried` is after `asked` and inside
+  FRESH_DAYS) - nor opened by the nightly with the caps reached
+  (`read_boards`' prefetch asks the same). A plain page the wide test hears is
+  NOT ASKED and is drawn as before (`PLAIN_SAYS_NONE`, counted in the run's
+  summary): its markup can carry rows a stylesheet hides - one careers page
+  has two under its visible "There are no open positions available." - so a
+  plain list beside such a line is never kept, no other plain answer of such a
+  page is either, and the call would buy nothing. `--trial` reads each page as
+  the nightly reads one it has never read (plain, drawn, one link:
+  `_trial_page`) and writes `via` and `hop` per row. On saved and fresh pages
+  (no model, hand-made answers): one careers page's 14 roles and another's 78
+  are read one link away, one whose list shows "1 to 10 of 58" is held, one
+  whose list says "Sorry! No jobs to show." under a menu leading back reads as
+  none listed, one whose own page says "No Open Positions" over two old roles'
+  pages is not followed, and one whose drawn page showed nothing reads its 3
+  roles plain. Not built: the desk row of a held company still reads "careers
+  page reads nothing" (the run's summary names it). Not built, on his word: a
+  form button as a role's link ("No, keep refusing"); not asked: the unquoted
+  arm, so `PAGE_READER_UNQUOTED` stays off.
+- **Roles read one link away stand only while the careers page leads there,
+  and while that page may be read and is the company's.** When `follow_link`
+  gives no link (the wide test hears the careers page, a record now claims the
+  page one link away, the link moved past LINKS_CAP where the digest does not
+  see) or another, the roles read off the old page go
+  (`Reader._led_elsewhere`, `HOP_LED_ELSEWHERE`): an unchanged careers page is
+  not asked - its own "unclear" is put on file, dated as the entry was asked,
+  and carried for its fortnight - and a page it now leads to is followed the
+  same night as a first hop, under the same caps (with no room, or that page
+  not read, the careers page's own answer is what is on file, never the old
+  roles). A page whose roles are on file that is now kept out by robots.txt,
+  ends off the company's site or ends in another record's part of it
+  (`HOP_DROPS`) loses them at once, as the careers page itself does
+  (`Reader._view`); with no browser turn, `Reader._carry` - and `on_file`,
+  build_board's net - asks robots.txt and the site index of that page too.
+  While the careers page leads there its hash is kept up, so one that changed
+  while its list did not is not asked again the next night. Not built: a list
+  one link away that answers "unclear" over the roles read off it keeps them
+  and is asked again each night inside the fortnight (`_record` keeps the read
+  on file, and its old `hop_hash` with it).
+- **One wide test decides every hop and every plain-first ask (a design
+  review, 2026-12-16).** "Says nothing is open" is ONE test,
+  `says_nothing_open`, over every line of the page's WHOLE text (`all_text`,
+  past TEXT_CAP, where the digest does not look): `NONE_SHAPE`;
+  `_NOTHING_OPEN` ("none at this time", "all positions have been filled", "not
+  accepting applications", hiring or recruiting paused or on hold in either
+  order, "fully staffed", "nothing open", "nothing posted", "nothing to see",
+  "our team is complete", "check back", "no results"); a bare status line
+  (`_filled`, `_FILLED_LINE`: "Positions filled", a table's "All positions |
+  Filled"); a list's heading with "None", "N/A", "TBD", "Coming soon", "check
+  back" or a talent network after it on its line or the next two
+  (`_LABEL_NO_ROLE`), or with a count of none ("Open Positions (0)", "Open
+  positions: 0", a "0" under it). A heading is found after any section label
+  and at every colon, dash or table cell (`_a_list_heading`, `_HEAD_SEP`:
+  "Careers - Open Positions (0)", "Current Openings | None"), the company's
+  own name taken out first (`_less_the_name`: the record's name -
+  `Reader.names`, which `read_boards` fills, or follow_link's
+  `company["name"]` - its legal ending aside, and a proper name after "Careers
+  at": "Job Openings at Euna Solutions" over "None at this time."). Not
+  `says_none`, which stays narrow on purpose: it decides that a page READS as
+  listing nothing, where a false match publishes a none. The wide test only
+  ever refuses, in three places: (a) no FIRST hop off a page it hears
+  (`follow_link`); (b) a HOP ON FILE ends the night its careers page has a
+  line it hears, and the roles read one link away go (`_hop`,
+  `_led_elsewhere`), so what is published never depends on whether the line
+  came before or after the list was first followed; (c) the plain page of a
+  page whose drawn read did not read it is not asked (`PLAIN_SAYS_NONE`,
+  before the call). EVERY FALSE MATCH PUBLISHES NO MORE THAN THE READER DID
+  BEFORE THE OWNER'S TWO ANSWERS, when it never hopped: no hop, the page
+  drawn, or the list held for a person. A count the page states holds the list
+  the same way: `said_count` is card-blind, so a role card's seats ("Open
+  positions: 3", "3 openings") over fewer rows read hold the whole list for a
+  person, the side the owner chose. THE ACCEPTED TRADE-OFF IS OVER-REFUSAL:
+  boilerplate such as "Don't see a role that fits?", "check back!", "Positions
+  are filled on a rolling basis.", a job ad's "Visa sponsorship is not
+  available for this position.", a role card's "Position filled" or "No of
+  openings : 1", or a line about one department, season, office or role ends a
+  hop or loses a plain-first rescue, and a card's seats hold a whole list.
+  That is the safe side and is NOT a finding; a path that PUBLISHES more than
+  the reader did before without the owner's conditions, or that bills more
+  than he approved, IS. THE ROUTING FIX: a careers page with a hop on file
+  that changed to a quoted "none" was answered `none_posted` (or
+  `not_a_careers_page`), `none_rule` refused it beside the link to its list,
+  only "unclear" reached the hop's test, and `_record` kept the roles read one
+  link away published beside its "We have no open positions at this time.",
+  its hash unmoved and the page asked again every night for up to FRESH_DAYS.
+  Now `Reader._draw` sends ANY answer that did not READ the careers page
+  through `_hop` when a hop is on file: the roles go the night it changed and
+  it is asked once; one that says nothing of the sort still leads to its list,
+  confirmed with no call while unchanged. A first hop is still taken only off
+  "unclear". Replayed with no model: 0 of 192 and 0 of 152 judged answers
+  move, none of the 163 READ entries on file moves on an ordinary night, and
+  all 611 saved views decide the same. Nine checks pin the one-link rules:
   `check_page_reader_follows_one_link_to_its_list`,
   `check_page_reader_keeps_a_read_on_file_over_a_link_followed`,
   `check_page_reader_holds_a_list_split_over_pages`,
   `check_page_reader_counts_a_hop_in_its_caps`,
-  `check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_read`.
-- **One link further and the plain page first, after a third blind review
-  (2026-12-16; six findings, each narrowed).** (1) ROLES READ ONE LINK AWAY GO
-  WHEN THAT PAGE MAY NO LONGER BE READ OR IS NOT THE COMPANY'S: a page whose
-  roles are on file that is now kept out by robots.txt, ends off the
-  company's site or ends in another record's part of it (`HOP_DROPS`) loses
-  them at once, as the careers page itself does (`Reader._view`); they had
-  stayed published for up to FRESH_DAYS. With no browser turn,
-  `Reader._carry` - and `on_file`, build_board's net - asks robots.txt and the
-  site index of that page too. (2) AN UNCHANGED CAREERS PAGE IS NOT ASKED
-  AGAIN FOR A LINK THAT MOVED: whose hop on file is no longer the link
-  `follow_link` takes (a record now claims that page, its link moved past
-  LINKS_CAP where the digest does not see, the rules changed), it was asked
-  every night for a fortnight; now no call - the roles read off a page it no
-  longer leads to go, and its own "unclear" is on file, dated as the entry
-  was asked (`Reader._led_elsewhere`) - and where it leads to another page
-  now, that page is followed the same night as a first hop (a fifth blind
-  review: below). A careers page that changed and now leads elsewhere is asked
-  (it changed) and those roles go too, the page it leads to now followed in
-  their place; roles read off the careers page itself
-  still stand on a flaky "unclear". While it leads there its hash is kept up,
-  so a careers page that changed while its list did not, or whose list then
-  answered "unclear", is not asked again the next night. (3) THE PLAIN TURN IS
-  STAMPED WHEN THE PLAIN PAGE IS TAKEN, whatever comes of it (`Reader.read`):
-  a thin or failing plain page with no browser turn was opened every night,
-  where the owner's "Yes" was to one request a fortnight. (4) "SAYS NOTHING
-  IS OPEN" IS WIDER: a list heading's zero count ("Open Positions (0)", ":
-  0", a "0" under it), "fully staffed", "nothing open/posted", "nothing to
-  see", recruiting or hiring paused or on hold in either order, a bare
-  "Positions filled", "our team is complete". (5) A SPLIT LIST IS READ BY KIND,
-  not form by form (`paged`): a short line of pager tokens past page 1 ("‹ 1
-  of 4 ›", "Pages: 1 2 3", "Page 2", "Next 10"), "N of M" with a count's
-  words only ("Showing 25 of 100", "1 of 4"; not "Step 1 of 3"), "Show 10
-  more", a "per page" control, a "View all openings" control (not one back to
-  the page or the careers page), a link to `<list>/page-2`, a page key of 2 or
-  more anywhere on the site ("?p=" only on the list's own address or behind a
-  pager's words: it is also a WordPress post's number); and a COUNT of rows
-  greater than the roles the page's answer read ("58 open positions", "Open
-  positions (58)", "58 jobs found") is held after that one call
-  (`short_of_count`) - not against the rows the page seems to show, since a
-  saved list says "2 jobs" over two roles of which `role_lines` finds one.
-  (6) The checks now hold what five mutants slipped past: a read confirmed
-  yesterday but asked 20 days ago, a third night after the careers page
-  changed (its hash kept up), LISTINGS_SHARE and a browser gone for the hop,
-  and "Explore opportunities" to a page that is no list. Replayed on saved pages (no
-  model): the 95 READ entries on file come out the same on an ordinary night
-  and on a flaky "unclear"; `follow_link` and `paged` decide as before on all
-  269 saved views of the regression and diagnosed sets, but for one careers
-  page whose rows say "POSITION FILLED" (now "says nothing is open": no hop
-  off it, the safe side); of the 8 saved pages that state a count, 2 state
-  more than the roles on file (one "5 roles found" over 3, one "11 roles"
-  counting openings over 7 rows) and would be held if they were a page one
-  link away. Two new checks; each rule, old and new, seen to fail a check
-  with it taken out (75 mutations, all caught):
   `check_page_reader_drops_roles_read_off_a_page_it_may_no_longer_read`,
-  `check_page_reader_asks_no_call_when_its_careers_page_no_longer_leads_to_its_list`.
-- **One link further, after a fifth blind review (2026-12-16; five findings,
-  each reproduced on the code and narrowed).** (1) A TABLE'S STATUS CELL IS
-  SHUT ONLY WHEN THE WHOLE CELL IS A STATUS (`_shut_cell`: `_SHUT_CELL`, or
-  `_SHUT_WHOLE` - an optional "Status:", "this" / "the" and a role's noun, a
-  verb of being, then closed, filled, cancelled, withdrawn, archived,
-  inactive, on hold, no longer available, not accepting applications and the
-  like, with at most a date or "at this time" after it): a shut word anywhere
-  in the cell dropped open roles - "Open until position is filled", "Closes
-  when filled", "Deadline: when filled", "Visa sponsorship not available",
-  "Inactive clearance accepted", "Relocation not available". (2) A HOP ON FILE
-  ENDS ONLY WHERE THE CAREERS PAGE SAYS NONE OUTRIGHT: `follow_link(on_file=)`
-  keeps the link on file off a page the wide test takes unless
-  `says_nothing_open(narrow=True)` - a sentence `says_none` hears or one that
-  ends on a shut status with at most a time word after it (`_CLEARLY`: "All
-  positions have been filled.", "We are not accepting applications at this
-  time.", "We have no actively open roles at this time."), never a question;
-  a bare "Positions filled"; a list heading's zero count, or "None" / "N/A" /
-  "TBD" / "Coming soon" after it. The wide test still refuses a FIRST hop and
-  any NEW link. Before, a careers page that gained "Don't see a role that
-  fits?" or "check back!" - or such a line past TEXT_CAP, where the digest
-  does not look - lost the roles read one link away and carried "unclear" for
-  a fortnight with nothing asked. (3) A LIST LINK THAT MOVED IS FOLLOWED THE
-  SAME NIGHT AS A FIRST HOP (`Reader._hop`, now on the unchanged path too):
-  the roles read off the old page go (`_led_elsewhere`) and the page it leads
-  to now is drawn and asked under the same caps; with no room, or that page
-  not read, the careers page's own "unclear" is what is on file and handed
-  on (never the old roles), and it waits out its fortnight as a first hop's
-  does. Before, the roles were off the board for a fortnight with their list
-  one link away.
-  (4) A SPLIT LIST WITH NO NUMBERS IS HELD (`paged`, `_pager_words_only`): a
-  line of nothing but a pager's words and arrows with "next" or "older" in it
-  ("« Previous | Next »", "Prev | Next", "First Previous Next Last", "« Older
-  Entries", "Older listings", "Newer | Older"; not "Up next: our benefits",
-  "Read next", "What happens next"); a page-turning link under the list's
-  host with or without "www." (`_turns_the_page`); and a label's count is a
-  stated count (`said_count`, `_LABEL_COUNT`: "Open Positions: 12", "Results:
-  34", "Open roles - 34", "Job openings: 12"; not "Positions: 3"). (5) A HOLD
-  REPLACES THE READ ON FILE (`Reader._hop`'s `hold`, through `_keep`, not
-  `_record`): kept under a read inside FRESH_DAYS, the hold never took the
-  list's hash, so the unchanged list was asked again - a paid call - every
-  night for a fortnight; now it is asked once and held, and named in the
-  run's summary. Replayed with no model: the 184 regression views and the 85
-  diagnosed answers judge as on the code before (0 of 192 and 0 of 152
-  answers moved; the 26 fresh views are no longer on disk); the 95 READ
-  entries on file come out the same on an ordinary night; `paged`,
-  `said_count` and the wide test decide as before on all 269 saved views; of
-  358 saved views one prose line ("... are no longer just ideas - they") is
-  no longer a shut row, and no answer moved; of the 69 saved pages the wide
-  test takes, the narrow one takes 37 (the rest say "If you don't see a
-  position that interests you...", a search's "No results" and the like). Not
-  built: a list one link away that answers "unclear" is still asked again
-  each night inside the fortnight (the checks pin that re-ask after a flaky
-  "unclear"); `_label_rest_is_a_role` still reads `_SHUT_STATUS` anywhere in
-  a hiring label's rest. One new check and three extended, all four failing
-  on the reader before this round and each rule seen to fail a check with it
-  taken out (30 mutations, all caught):
-  `check_page_reader_a_hop_on_file_ends_only_where_the_page_says_none_outright`,
-  `check_page_reader_keeps_a_tables_cells_apart`,
   `check_page_reader_asks_no_call_when_its_careers_page_no_longer_leads_to_its_list`,
-  `check_page_reader_holds_a_list_split_over_pages`.
-- **One link further and the plain page first, after a sixth blind review
-  (2026-12-16; four findings, each reproduced on the code and narrowed).**
-  (1) A SHUT STATUS MAY HAVE A CLAUSE AFTER IT: the narrow test
-  (`says_nothing_open(narrow=True)`, what ends a hop on file) wanted the
-  status to END its sentence, so "We are not accepting applications at this
-  time, but please check back soon.", "All positions have been filled, but
-  we're always looking for great people.", "Hiring is currently on hold due
-  to the merger." and "Current openings - none at the moment" kept the roles
-  read one link away - past TEXT_CAP with no call at all. Now only the rest of
-  the status's OWN clause is held to words of time or of the whole company
-  (`_clear_from`, `_CLEAR_TAIL`: "at this time", "for any open positions",
-  "in any of our offices"; not "via email", "from recruiters", "for
-  engineering roles"), the clause ending at a comma, a dash, "but",
-  "please", "due to", "until" ("until further notice") and the like
-  (`_SHUT_CLAUSE_END`); after it nothing may take part of it back
-  ("except ...", "but not ...", "but one": `_TAKES_BACK`) or say that
-  something is open; every shut status in the sentence is asked; and a
-  list's heading is parted from what follows
-  on its line by a colon OR a dash (`_HEAD_SEP`). (2) A LINE ABOUT ONE PART
-  SAYS NOTHING OF THE REST: the narrow test took "Internships: no open
-  positions at this time.", "Austin, TX: no open positions right now." and
-  an "Internships" heading over "None at this time." (says_none refuses the
-  first two, `_only_part`), and the full-time roles one link away went at
-  once, carried "unclear" for a fortnight. Now a line that opens with a
-  label naming a department, a kind of job or a town before a colon or a
-  dash, or a shut status with such a label before its colon in its sentence
-  (`_names_a_part`), or a line right under a short heading of a kind of job
-  or a town (`_a_part_heading` - not a department's word alone, which is a
-  site's menu too: one saved careers page says "No open job listings right
-  now, check back later!" under its menu's "Contact Us"), is no outright
-  none; "None", "N/A", "TBD", "Coming soon" count only under a heading of the
-  WHOLE list ("Current Openings", not "Open positions in Engineering") and
-  with no more than when after them ("Nothing compares to our culture." is
-  not one), never on a line alone. The wide test is unchanged for a FIRST
-  hop. (3) A LABEL'S COUNT IS THE LIST'S ONLY WHERE IT HEADS THE LIST
-  (`said_count`, `_first_role_line`, `_a_count`): `_LABEL_COUNT` read a role
-  card's seats ("Grants Analyst / Austin, TX / Open positions: 3", "Total
-  openings: 4") and a year's heading ("Open Positions - 2026", "Job
-  openings: 2026") as the number of rows, and the whole list - a read on file
-  replaced at once - was held for a fortnight. Now a label counts on a line
-  above the first line carrying one of the answer's titles (a job's word's
-  line when no titles are given) or in a link's words, and no count is a
-  year (19xx, 20xx; "Open positions (2026)" too) - no other bound: "Total
-  openings: 5000" over two rows is a part, and held. A bare "N openings"
-  under a role (`_ROW_COUNT`) is as before. (4) THE PLAIN
-  PAGE FIRST ASKS THE NARROW TEST (`PLAIN_SAYS_NONE`): the wide one threw
-  away the plain list the owner's "Yes" paid for beside a job ad's "Visa
-  sponsorship is not available for this position." or "Don't see a role that
-  fits?", and drew the page "unclear" again, every fortnight (19 of 89 such
-  saved pages by the review's count). "There are no open positions
-  available." over hidden rows is still refused. Replayed with no model: the
-  184 regression views and 85 diagnosed answers judge as before (0 of 192
-  and 0 of 152 answers moved); the 163 READ entries on file come out the same
-  on an ordinary night; `paged`, `said_count`, the wide and the narrow test
-  decide as before on all 269 saved views; of 83 saved plain views whose
-  answer lists roles, the wide test takes 18 and the narrow 5 (as before:
-  "No current job openings.", "We don't have any open roles at this time.",
-  "No Openings Found", and two a role's own line trips: "No of openings : 1",
-  "Position filled"). Not built: `says_none` and `_FILLED_LINE` are
-  untouched, so those two role lines still read as a page's none, and a
-  label's "it" before a colon ("It's simple: we are not hiring right now.")
-  still reads as a department there, as before. Three checks extended, each
-  failing on the reader before this round, and each new rule seen to fail a
-  check with it taken out (35 mutations, all caught):
-  `check_page_reader_a_hop_on_file_ends_only_where_the_page_says_none_outright`,
-  `check_page_reader_holds_a_list_split_over_pages`,
+  `check_page_reader_a_hop_on_file_ends_where_a_first_hop_is_refused`,
+  `check_page_reader_a_hop_on_file_is_asked_whatever_its_careers_page_answers`,
   `check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_read`.
-- **One link further and the plain page first, after a seventh blind review
-  (2026-12-16; thirteen findings, each reproduced on the code and narrowed;
-  where two asked opposite things the owner's conditions and the refusing
-  side won).** (1) A FIRST HOP OFF A PAGE THAT SAYS NOTHING IS OPEN: the wide
-  test parted a list's heading at its FIRST colon or dash only, so "Careers -
-  Open Positions (0)", "Join Our Team — Job Openings (0)", "Careers –
-  Current Openings" over "None" named no list, and a drawn table's row
-  ("Current Openings | None", "All positions | Filled", "Open positions | 0")
-  was heard by neither test - and the list one link away was published. Now
-  every colon, dash and cell is tried, the shortest heading from the line's
-  start and then after each leading label (`_a_list_heading`, `_HEAD_SEP`
-  with "|"), and a row is read with its pipes dropped (`_filled`). (2) THE
-  COMPANY'S OWN NAME IS NO DEPARTMENT: "Job Openings at Euna Solutions" over
-  "None at this time.", "Careers at CobbleStone Software: there are no open
-  positions...", "Careers at First Student" read as one department or kind
-  of job and kept the roles on file. The record's name (`Reader.names`, set
-  by `read_boards`; follow_link's `company["name"]`, legal ending aside) and
-  a proper name after "Careers at" (`_less_the_name`) are
-  taken out before a line is asked whether it names a part; with no name on
-  file "Springbrook Software: we are not accepting applications." still keeps
-  them (as before). "None at this time." right under a careers page's own
-  heading ("Opportunities", "We're Hiring!", "Join our team") is heard again
-  (`_careers_heading`; a bare "None" there is not, as the wide test does not
-  hear it). (3) A NEGATOR COUNTS ONLY IN ITS OWN CLAUSE: one
-  anywhere after the status excused a clause that says something IS open
-  ("All positions have been filled, but we're hiring drivers, no experience
-  needed."); now only a negator before the "open" in that clause does
-  (`_takes_back`; the status's own clause counts for the first, so "We don't
-  have any job openings available at the moment" stays a none), and what
-  says_none hears is asked what follows it too ("We are not currently
-  hiring, except for seasonal positions."). (4) A STATUS OF ONE PART: one
-  whose subject is a kind or season of job, a department's unit, a town's
-  office or one role ("All internship positions have been filled.", "Our
-  sales team is fully staffed.", "Our Austin office is not hiring.", "This
-  position has been filled.": `_subject_a_part`), whose clause is "for this
-  position" or "for summer" (`_ONE_ROLE`, `_SEASON_ROLES`, `_SEASON_WORD`;
-  "for the summer" is a time), or whose first clause after its comma or
-  dash names a scope or a part ("..., for engineering roles.", "—
-  internships only.": `_part_after`) ends no hop. (5) A CARD'S SEATS ARE THE
-  CARD'S, ANY OTHER COUNT THE LIST'S (`said_count`, `_title_rows`,
-  `_a_cards_count`; `_first_role_line` is gone): a title inside a hero's
-  line ("Featured: Field Technician") counted as the list's first row, so
-  "Open positions: 58" under it and "Total jobs: 58" below the list
-  published 2 of 58 rows; and a card's "3 openings" (`_ROW_COUNT`,
-  `_HEAD_COUNT`) held a whole list. Now a role's line is one of the answer's
-  titles whole or as a cell, and a count of any kind is a card's only between
-  two such lines or below the last when every card carries one; a lone
-  count below the last role is the list's total too, and held (the safe
-  side; the check's old "one card's 'Total openings: 4'" case is now held).
-  A row judge() dropped as not spelled as the page (a tidied title, an
-  address the page does not hold) is counted as read (`unmatched`), so
-  "Open Positions: 2" over an answer that tidied one title is not held as
-  split; a place's cell dropped is not. (6) THE PLAIN PAGE'S "NONE" MAY BE
-  WHAT IS HIDDEN: three saved careers pages keep an empty board's message in
-  their markup beside the real roles; the plain list now stands, with no
-  call, when the drawn page shows every role it listed and none of the
-  words heard and says no none of its own (`none_hidden`,
-  `PLAIN_NONE_HIDDEN`); "Position filled" said on more than one line is each
-  card's (`_filled`), and "No of openings : 1" is a number, not a negator
-  (`_NONE_STRICT`). Replayed with no model: 0 of 192 and 0 of 152 judged
-  answers moved; the 163 READ entries on file come out the same; on all 269
-  saved views `paged`, `said_count` and the wide test decide as before and
-  the narrow test hears 3 fewer (cardinality-ai's "No of openings : 1",
-  kynd's drawn and plain "POSITION FILLED" cards beside its one open role);
-  over the 28,552 saved lines and line pairs the wide test is unchanged and
-  the narrow moves only on cardinality-ai's cards; of 83 saved plain views
-  whose answer lists roles the narrow test hears 3 (was 5), and of those
-  collective-data and eta keep their plain lists by `none_hidden`, while
-  correctek-inc (its drawn page says the none and shows no role) is drawn as
-  before. Not built: a company name before a status with no "at" and no
-  record name ("Springbrook Software - we have no open positions") still
-  reads as a part; a town's line above a status ("Austin, TX" over "We are
-  not accepting applications at this time.") still does, by the sixth
-  review's rule; the trial (`--trial`) still keeps any plain list that READ.
-  Three checks extended, each failing on the reader before this round, and
-  each new rule seen to fail a check with it taken out (65 mutations, all caught):
-  `check_page_reader_a_hop_on_file_ends_only_where_the_page_says_none_outright`,
-  `check_page_reader_holds_a_list_split_over_pages`,
-  `check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_read`.
+- **How the one-link rules got here (2026-12-16).** Seven blind reviews in one
+  day held a hop on file, a plain list and a stated count to narrower tests
+  than the wide one - a parser of shut statuses and of the clauses, parts,
+  seasons, roles, company names, card counts and hidden "none"s around them -
+  and each found holes in it both ways: it did not converge, and it decided no
+  real page. A design review replaced it with the one wide test above.
 - **The page is untrusted data and stays out of the repository.** Its text
   goes in the user message only, inside a fence it cannot close; "ignore the
   above" on a page changes nothing because the checks do not read prompts.
