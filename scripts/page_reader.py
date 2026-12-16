@@ -447,15 +447,49 @@ def plain_view(url: str, home: str | None = None) -> dict:
             "drawn": False}
 
 
+# A TABLE'S CELLS ARE SEGMENTS OF ITS ROW (2026-12-16). Chromium's innerText
+# writes a table row as its cells with a TAB between them, and _lines squashed
+# the tab to a space, so "Records Technician<TAB>Maple Falls, OR" was
+# one run of words and neither the title nor the place was a line or a segment:
+# a careers page that lists five roles in a table was refused (a page
+# diagnosis, 2026-12-15). A tab becomes " | ", the separator a row's segments
+# already have (_SEP), and the empty cells at a row's ends go. DRAWN VIEWS
+# ONLY: a plain read puts a cell on a line of its own (_BLOCK), and a tab in
+# markup is the source's indenting, not a cell. judge() drops a "title" that
+# is a place's cell (_PLACE_SHAPE), which this makes a unit.
+_TAB_CELL = re.compile(r"[ \u00a0]*\t[\t \u00a0]*")
+
+
+def _cells(text: str) -> str:
+    """A drawn page's text with each run of tabs between cells made " | ", and
+    the pipes at the ends of such a row trimmed; every other line as it was."""
+    return "\n".join(_TAB_CELL.sub(" | ", ln).strip(" |") if "\t" in ln else ln
+                     for ln in (text or "").split("\n"))
+
+
+# A DRAWN PAGE THAT MAY NOT HAVE DRAWN ITS LIST YET (2026-12-16): its text is
+# under THIN, or its last line names a list (LISTISH) with nothing under it. A
+# slider or an embed that loads when it is scrolled into view showed a careers
+# page as 102 characters while its markup held three titles (a page diagnosis,
+# 2026-12-15). render_fetch scrolls such a page, and only such a page, to the
+# bottom before reading it again (render_fetch.fetch_page's scroll_when): a
+# scroll costs seconds of the browser's time, and most pages are whole at once.
+def _unfinished(text: str) -> bool:
+    lines = _lines(text).splitlines()
+    return len("\n".join(lines)) < THIN or bool(lines and LISTISH.search(lines[-1]))
+
+
 def drawn_view(url: str, home: str | None = None) -> dict:
     """The page as a browser draws it, through render_fetch (robots.txt at
     every step a browser takes on its own; the crawler's own name). `home`:
     as plain_view, for the redirects walked before the browser opens and for
-    the address the drawn page says it is (a script can send a browser on)."""
+    the address the drawn page says it is (a script can send a browser on).
+    A table's cells are kept apart (_cells), and a page that may not have
+    drawn its list yet is scrolled before it is read (_unfinished)."""
     if not can_draw():
         raise RuntimeError("no browser here (playwright is not installed)")
-    v = render_fetch.fetch_page(url, may=_stay(home))
-    return landed({"url": v["url"], "text": v.get("text") or "",
+    v = render_fetch.fetch_page(url, may=_stay(home), scroll_when=_unfinished)
+    return landed({"url": v["url"], "text": _cells(v.get("text") or ""),
                    "links": list(v.get("links") or []),
                    "frames": list(v.get("frames") or []),
                    "scripts": list(v.get("scripts") or []),
@@ -790,6 +824,28 @@ def _norm(s: str) -> str:
 _SEP = re.compile(r"\s+[-\u2013\u2014]\s+|\s*[|\u2022\u00b7]\s*")
 
 
+# A TITLE WRITTEN BEHIND A HIRING LABEL OR IN FRONT OF AN ARROW IS STILL THE
+# LINE'S TITLE (2026-12-16). "Hiring for Grants Analyst", "The Role: Field
+# Liaison (Public Works)" and "Sr. GIS Developer, Planning >" are each a
+# whole line, so none of them was a line or a segment that EQUALS the title,
+# and three careers pages that list their roles that way were refused (a page
+# diagnosis, 2026-12-15). The arrows are the glyphs furniture() already strips;
+# the labels are a hiring page's own words. NOT a bare "Role:" or "Title:":
+# that is how a staff card labels a person's job ("Title: VP of Sales"). A
+# noun label ("Position", "Opening", "The Role", "Job Title") needs its colon
+# or dash, so "Position Summary" does not make "Summary" a unit; a hiring
+# phrase ("Hiring for", "Now hiring") takes its object without one. Only the
+# start of the LINE is asked: a label in the middle of a row ("Jane Doe |
+# Position: ...") is a staff card's layout, not a listing's.
+_ARROWS = "\u203a\u00bb\u2192\u279e\u25b8\u276f>"
+_HIRING_LABEL = re.compile(
+    r"^(?:(?:the\s+role|position|job\s+title|opening)\s*[:\u2013\u2014-]"
+    r"|(?:hiring\s+for|now\s+hiring|we(?:'|\u2019)?re\s+hiring|we\s+are\s+hiring)\s*[:\u2013\u2014-]?)"
+    r"\s*(?P<rest>\S.*)$", re.I)
+# "Location: Austin, TX" grounds the PLACE "Austin, TX", and never a title
+_PLACE_LABEL = re.compile(r"^locations?\s*[:\u2013\u2014-]\s*(?P<rest>\S.*)$", re.I)
+
+
 def _units(text: str) -> tuple[dict, dict]:
     """What the page's lines can ground: (index, at).
 
@@ -804,7 +860,13 @@ def _units(text: str) -> tuple[dict, dict]:
     Sales Manager, who ...") or a footer or a cookie notice. A unit must be a
     line or a segment of one; a sentence (more than six words ending in a
     full stop) is no title and none of its pieces is; a line of a paragraph's
-    length is neither."""
+    length is neither.
+
+    Also a unit (2026-12-16): a line or a segment with an arrow glyph off its
+    ends (_ARROWS), and the rest of a line after a hiring label
+    (_HIRING_LABEL), and that rest's first segment. The rest of a "Location:"
+    label (_PLACE_LABEL) is put in `at` only: it grounds a place, never a
+    title."""
     index: dict = {}
     at: dict = {}
     for i, ln in enumerate(text.splitlines()):
@@ -814,12 +876,30 @@ def _units(text: str) -> tuple[dict, dict]:
         if ln[-1] in ".!?" and len(ln.split()) > 6:
             continue
         keys = at.setdefault(i, {})
-        for piece in [ln] + _SEP.split(ln):
+        pieces = [ln] + _SEP.split(ln)
+        for piece in pieces:
             piece = piece.strip(" .:;,")
             k = _norm(piece)
             if k:
                 keys.setdefault(k, piece)
                 index.setdefault(k, []).append((i, piece))
+        bare = " .:;," + _ARROWS
+        extra = [p.strip(bare) for p in pieces]
+        label = _HIRING_LABEL.match(ln)
+        if label:
+            rest = label.group("rest").strip(bare)
+            extra += [rest, _SEP.split(rest)[0].strip(bare)]
+        for piece in extra:
+            k = _norm(piece)
+            if k and k not in keys:
+                keys[k] = piece
+                index.setdefault(k, []).append((i, piece))
+        for p in pieces:
+            place = _PLACE_LABEL.match(p.strip(bare))
+            if place:
+                piece = place.group("rest").strip(bare)
+                if _norm(piece):
+                    keys.setdefault(_norm(piece), piece)
     return index, at
 
 
@@ -1004,6 +1084,26 @@ _SOME_OPEN = re.compile(
     r"|\b(?:view|see|browse|explore)\b.{0,24}\b(?:openings|positions|jobs|roles)\b", re.I)
 _NEGATED = re.compile(r"\b(?:no|not|none|aren'?t|isn'?t|don'?t|doesn'?t|without|zero|"
                       r"0|never)\b", re.I)
+# A BOARD'S OWN EMPTY STATE, AND A PROMISE ABOUT LATER (2026-12-16). "No jobs
+# to show." is how a careers page's board says it is empty, and it was
+# refused because "show" is no word of availability; "No openings right now
+# ... we will tell you when new roles open up." was refused because "roles
+# open" read as something open now (a page diagnosis, 2026-12-15). So "to show", "to display" and "found" count as availability
+# only RIGHT AFTER the noun the negator governs ("no jobs to show", "no
+# positions found"; not "no role is too small to show"), and a match of
+# _SOME_OPEN inside a clause that starts with when, once, if, as soon as or
+# whenever is about later, not now. EVERY match is asked: "When roles open we
+# post them; apply now" still says something is open now.
+_SHOWN = re.compile(r"\s+(?:to\s+(?:show|display)|found)\b", re.I)
+_LATER = re.compile(r"\b(?:when|whenever|once|if|as\s+soon\s+as)\b", re.I)
+
+
+def _about_later(s: str, at: int) -> bool:
+    """The clause of `s` that holds position `at` (from the last comma, semicolon,
+    colon, "and" or "but" before it) has when / once / if / as soon as /
+    whenever before `at`."""
+    clause = re.split(r"[,;:]|\b(?:and|but)\b", s[:at])[-1]
+    return bool(_LATER.search(clause))
 
 
 def says_none(quote: str) -> bool:
@@ -1015,9 +1115,10 @@ def says_none(quote: str) -> bool:
         if m and (m.group("hiring") or not re.match(r"(?i)(?:positions?|jobs?|roles?|"
                                                     r"opportunit|listings?|postings?)",
                                                     m.group("noun"))
-                  or _AVAILABILITY.search(s)):
+                  or _AVAILABILITY.search(s) or _SHOWN.match(s, m.end())):
             said = True
-        elif _SOME_OPEN.search(s) and not _NEGATED.search(s):
+        elif not _NEGATED.search(s) and any(not _about_later(s, o.start())
+                                            for o in _SOME_OPEN.finditer(s)):
             return False
     return said
 
@@ -1283,11 +1384,62 @@ def _job_href(u: str) -> bool:
     return bool(rx.search(u or ""))
 
 
+# A ROLE'S OWN BUTTON LINK, NAMED AFTER THE ROLE (2026-12-16). The prompt asks
+# for the job's own link, and on many careers pages that link is a "Read
+# More", "Apply Now" or "DETAILS" button whose address is named after the job
+# (/field-engineer, /open-positions/product-manager-east,
+# /roles/<title>) or is a job board's page for it (apply.workable.com/j/...).
+# Neither says the title in its words nor looks like a job's address, so the
+# row was dropped and the half rule refused four careers pages whose roles are
+# all on them (a page diagnosis, 2026-12-15). Accepted now: an address on a
+# job board's host (refresh._ATS_HOSTS), or one whose LAST path segment is the
+# title's words in a row with at most two other words (a place or an id:
+# "texas-customer-success-manager", "product-manager-east"); a one-word title
+# must be the whole segment. NOT the diagnosis's first rule, the title
+# anywhere in the segment: that took "/blog/a-day-in-the-life-of-a-field-
+# technician" and "/meet-our-senior-engineer-jane", a story's and a person's
+# page, as a role's own. A story's, a person's, a product's or a customer's
+# page (_NOT_A_ROLES_PAGE) is never one. The title must still be a line of the
+# page: a row with no link at all was already published; this only chooses
+# the link for it.
+_NOT_A_ROLES_PAGE = re.compile(
+    r"/(?:blog|news|stories|story|team|people|about|press|events?|case-stud\w*|"
+    r"customers?|products?|solutions?)/", re.I)
+_SLUG_SPARE = 2                    # words a role's address may carry beside its title
+
+
+def _slug_words(s: str) -> list:
+    return [w for w in re.split(r"[^0-9a-z]+", _norm(s)) if w]
+
+
+def _named_for(title: str, address: str) -> bool:
+    """The address's last path segment is the title's words in a row, with at
+    most _SLUG_SPARE other words, and the address is no story's, person's,
+    product's or customer's page (_NOT_A_ROLES_PAGE)."""
+    try:
+        path = urllib.parse.urlsplit(address or "").path
+    except ValueError:
+        return False
+    segs = [s for s in path.split("/") if s]
+    if not segs or _NOT_A_ROLES_PAGE.search(path + "/"):
+        return False
+    sw, tw = _slug_words(urllib.parse.unquote(segs[-1])), _slug_words(title)
+    if not tw or len(sw) - len(tw) > _SLUG_SPARE:
+        return False
+    if sw == tw:
+        return True
+    if len(tw) < 2:
+        return False
+    return any(sw[k:k + len(tw)] == tw for k in range(len(sw) - len(tw) + 1))
+
+
 def _is_job_address(title: str, address: str, texts: list) -> bool:
     """A page's link that a role may carry as ITS address: the link says the
-    role's title, or its address is a job's (render_fetch.JOB_HREF). The
-    Privacy link and a social icon are on the page, and no role's."""
-    return any(title in t for t in texts) or _job_href(address)
+    role's title, or its address is a job's (render_fetch.JOB_HREF), on a job
+    board's host, or named after the title (_named_for). The Privacy link and
+    a social icon are on the page, and no role's."""
+    return any(title in t for t in texts) or _job_href(address) \
+        or _on_host(address, _board_hosts()) or _named_for(title, address)
 
 
 def _job_shaped(t: str, u: str) -> bool:
@@ -1484,6 +1636,48 @@ def none_rule(answer: dict, page: dict) -> tuple[bool, str]:
     return True, "unquoted"
 
 
+# A PLACE'S CELL IS NOT A ROLE (2026-12-16). With a table's cells kept apart
+# (_cells), "Maple Falls, OR" is a segment of its row, and a title must only
+# be a line or a segment: an answer listing it as a role would be grounded.
+# So a "title" shaped like a town and its state, with no word of a job's in it,
+# is dropped, and so is a title that is another kept row's place. NOT
+# render_fetch._looks_like_location, which would drop 49 real board titles
+# (a title with its town after a dash, say); and the job word is asked
+# because 8 of the 12,016 titles on the board have this shape and are roles
+# ("Senior Manager, IT", "Account Executive, UK").
+_PLACE_SHAPE = re.compile(r"^[A-Z][a-z]+(?: [A-Z][a-z]+){0,2}, [A-Z]{2}$")
+
+
+# A TITLE THE PAGE WRITES OVER TWO SHORT LINES, NAMED BY THE PAGE'S OWN LINK
+# (2026-12-16). One careers page sets each role's title as two headings,
+# "Permit" over "Technician" and "Customer Support" over "Specialist",
+# in its drawn and its plain read alike, so no title was a line and the page
+# was refused (a page diagnosis, 2026-12-15). Joining two lines is what the
+# line rule was made to stop ("Sales" over "Account Executive"), so it is
+# allowed only when the PAGE says the joined title is one: two CONSECUTIVE
+# lines of at most four words each, neither ending a sentence or a label (. !
+# ? :), whose join is the title, and a link of the page named for that title
+# by the tight rule (_named_for: /careers/permit-technician/). A title with a
+# word more ("Senior Permit Technician") or one less is not that join.
+_SPLIT_WORDS = 4
+
+
+def _split_title(t: str, lines: list, links: list) -> tuple[list, str]:
+    """([(line, spelling), (next line, spelling)], spelling) for the normalised
+    title `t` written over two consecutive short lines of the page and named by
+    one of its links; otherwise ([], "")."""
+    if not any(_named_for(t, u) for _, u in links):
+        return [], ""
+    for i in range(len(lines) - 1):
+        a, b = lines[i].strip(), lines[i + 1].strip()
+        if not a or not b or len(a.split()) > _SPLIT_WORDS or len(b.split()) > _SPLIT_WORDS \
+                or a[-1] in ".!?:" or b[-1] in ".!?:":
+            continue
+        if _norm(a + " " + b) == t:
+            return [(i, a + " " + b), (i + 1, a + " " + b)], a + " " + b
+    return [], ""
+
+
 def judge(answer, page: dict) -> dict:
     """The model's answer, held to the page. {kind, roles, dropped, why}.
 
@@ -1533,6 +1727,8 @@ def judge(answer, page: dict) -> dict:
         t = _norm(title)
         hit = index.get(t) or []
         spelled = hit[0][1] if hit else link_spell.get(t, "")
+        if not spelled:
+            hit, spelled = _split_title(t, lines, page["links"])
         # published as the PAGE spells it: its capitals, its dashes, its quotes
         if not (3 <= len(title) <= 120) or not re.search(r"[^\W\d_]", title) \
                 or len(title.split()) > 14 or not spelled or len(spelled) > 120:
@@ -1540,6 +1736,9 @@ def judge(answer, page: dict) -> dict:
             continue
         if contact_line(spelled):
             continue                              # the page's mailbox or telephone (CONTACT)
+        if _PLACE_SHAPE.match(spelled) and not _title_word(spelled):
+            dropped += 1                          # a place's cell, not a role (_PLACE_SHAPE)
+            continue
         url = r.get("url")
         url = url.strip() if isinstance(url, str) else ""
         if url:
@@ -1587,6 +1786,10 @@ def judge(answer, page: dict) -> dict:
             continue                              # the same row twice is one row
         seen.add(mark)
         kept.append({"title": spelled, "location": where, "url": url})
+    # a "title" that is another row's place is that row's place, not a role
+    places = {_norm(k["location"]) for k in kept if k["location"]}
+    dropped += sum(1 for k in kept if _norm(k["title"]) in places)
+    kept = [k for k in kept if _norm(k["title"]) not in places]
     if dropped * 2 > len(rows):
         return rejected("more than half the roles are not on the page", dropped)
     if not kept:

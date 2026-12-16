@@ -173,6 +173,28 @@ _EMBEDS = ("([attrs, most]) => { const out = [], tags = new Set();"
            " return {scripts: out, tags: Array.from(tags)}; }")
 
 
+# A PAGE THAT LOADS ITS LIST WHEN IT IS SCROLLED TO (2026-12-16). A slider or
+# an embed that waits until it is scrolled into view is not drawn by a browser
+# that never scrolls: one careers page drew as 102 characters while its markup
+# held its three titles (a page diagnosis, 2026-12-15). When the caller's
+# `scroll_when(text)` says the first read looks unfinished, the page is
+# scrolled to the bottom in SCROLL_STEPS steps of a window's height with
+# SCROLL_PAUSE_MS between them, given a short while to load, and read again -
+# links, text, frames, script addresses - with a menu's choices taken out
+# again before innerText. It adds only what a person scrolling would see, and
+# robots.txt and the caller's rule are asked of where the page is after it.
+# Only for a caller that asks, and only when it asks: a scroll costs seconds of
+# the browser's time.
+SCROLL_STEPS = 8
+SCROLL_PAUSE_MS = 300
+SCROLL_IDLE_MS = 5000
+SCROLL_SETTLE_MS = 800
+_SCROLL = ("async ([steps, pause]) => { for (let i = 0; i < steps; i++) {"
+           " window.scrollBy(0, Math.max(window.innerHeight, 600));"
+           " await new Promise(r => setTimeout(r, pause)); }"
+           " window.scrollTo(0, document.documentElement.scrollHeight); }")
+
+
 class RenderUnavailable(RuntimeError):
     """Playwright is not installed. Callers fall back to the requests path."""
 
@@ -186,7 +208,8 @@ def available() -> bool:
 
 
 def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
-           want_text: bool = False, may=None) -> tuple[str, str, list, str, list, int, dict]:
+           want_text: bool = False, may=None,
+           scroll_when=None) -> tuple[str, str, list, str, list, int, dict]:
     """Open `url` in the browser and hand back (the address its redirects
     end on, the address the drawn page says it is, its links as [href, text]
     pairs, and - only when asked - its visible text and the addresses of
@@ -248,22 +271,52 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
             robots.check(page.url)
             if may is not None:
                 may(page.url)                     # a script can send a browser on
-            links = page.eval_on_selector_all(
-                "a[href]",
-                "els => els.map(e => [e.getAttribute('href') || '', "
-                "(e.innerText || '').trim()])")
-            if want_text:
+
+            def read_links():
+                return page.eval_on_selector_all(
+                    "a[href]",
+                    "els => els.map(e => [e.getAttribute('href') || '', "
+                    "(e.innerText || '').trim()])")
+
+            def read_text(embeds):
                 # what scripts and lazy frames will load, and the custom
                 # elements a script draws into (_EMBEDS), read off the page
                 # as drawn, before anything is taken out of it
-                embeds = page.evaluate(_EMBEDS, [list(SCRIPT_ADDRESS_ATTRS), MAX_TAGS]) or {}
+                # (after a scroll, added to what the first read found)
+                more = page.evaluate(_EMBEDS, [list(SCRIPT_ADDRESS_ATTRS), MAX_TAGS]) or {}
+                if isinstance(more, dict):
+                    for k in ("scripts", "tags"):
+                        have = embeds.setdefault(k, [])
+                        have += [x for x in more.get(k) or [] if x not in have]
                 # a menu's choices are not lines of the page (NOT_TEXT): out
                 # of the copy being read, BEFORE innerText reads it
                 page.evaluate(_DROP_NOT_TEXT, list(NOT_TEXT))
                 # what a person sees: innerText leaves out scripts, styles
                 # and anything the page hides
-                text = page.evaluate(
+                return embeds, page.evaluate(
                     "() => document.body ? document.body.innerText : ''") or ""
+
+            links = read_links()
+            if want_text:
+                embeds, text = read_text({})
+                if scroll_when is not None and scroll_when(text):
+                    # a list that loads when it is scrolled to (SCROLL_STEPS);
+                    # a script that sends the page on mid-scroll ends the
+                    # scroll, not the read: where it went is asked below
+                    try:
+                        page.evaluate(_SCROLL, [SCROLL_STEPS, SCROLL_PAUSE_MS])
+                    except Exception:
+                        pass
+                    try:
+                        page.wait_for_load_state("networkidle", timeout=SCROLL_IDLE_MS)
+                    except Exception:
+                        pass
+                    page.wait_for_timeout(SCROLL_SETTLE_MS)
+                    robots.check(page.url)
+                    if may is not None:
+                        may(page.url)
+                    links = read_links()
+                    embeds, text = read_text(embeds)
                 # a board in a frame has no link on the page: its address is
                 # how the reader knows a board is there (never opened here)
                 frames = page.eval_on_selector_all(
@@ -285,7 +338,7 @@ def _join(base: str, ref: str) -> str:
 
 
 def fetch_page(url: str, *, timeout_ms: int = 25000,
-               settle_ms: int = 2200, may=None) -> dict:
+               settle_ms: int = 2200, may=None, scroll_when=None) -> dict:
     """{url, text, links, frames, scripts, tags}: the drawn page's own
     address, its visible text (a menu's choices left out: NOT_TEXT), its
     links as (text, absolute address) pairs, its frames' addresses, the
@@ -300,9 +353,12 @@ def fetch_page(url: str, *, timeout_ms: int = 25000,
     own text, and "no roles listed" would be a zero made of a refusal.
 
     `may(u)` raises to refuse an address: asked of every redirect hop and of
-    the address the drawn page ends on (_drawn)."""
+    the address the drawn page ends on (_drawn). `scroll_when(text)`, when
+    given, says from the first read's text whether the page is scrolled to
+    the bottom and read again (a list that loads when scrolled to: _SCROLL)."""
     _, landed, links, text, frames, status, embeds = _drawn(
-        url, timeout_ms=timeout_ms, settle_ms=settle_ms, want_text=True, may=may)
+        url, timeout_ms=timeout_ms, settle_ms=settle_ms, want_text=True, may=may,
+        scroll_when=scroll_when)
     if status >= 400:
         raise ValueError(f"the page answered HTTP {status}")
     pairs = [(re.sub(r"\s+", " ", raw or "").strip(), _join(landed, href))

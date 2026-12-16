@@ -107456,10 +107456,11 @@ def check_page_reader_treats_the_page_as_data() -> int:
     if "first line" not in far["text"] or "after the cap" in far["text"]:
         errors += fail(f"a 2.6 MB page was read past pr.RAW_CAP ({pr.RAW_CAP:,} characters of "
                        f"markup): a page is not a book")
-    # ...and the two views are the repository's own page fetchers
+    # ...and the two views are the repository's own page fetchers (the drawn
+    # one also hands render_fetch when to scroll, 2026-12-16: the prefix)
     code = _code_only(ROOT / "scripts" / "page_reader.py")
     if "ats._page(url, may=_stay(home))" not in code \
-            or "render_fetch.fetch_page(url, may=_stay(home))" not in code \
+            or "render_fetch.fetch_page(url, may=_stay(home)" not in code \
             or re.search(r"\brequests\.|ats\._get\(|urlopen\(|sync_playwright", code):
         errors += fail("page_reader.py fetches a page some way other than ats._page and "
                        "render_fetch.fetch_page, which are what ask robots.txt at every hop")
@@ -109663,13 +109664,25 @@ class _SyncPage:
     as a line - until a script handed a list of tags removes them
     (render_fetch._DROP_NOT_TEXT). spec["embeds"] is what the script that
     reads the page's script addresses and custom elements gets
-    (render_fetch._EMBEDS); what it was handed is logged."""
+    (render_fetch._EMBEDS); what it was handed is logged.
+
+    A scroll (render_fetch._SCROLL, 2026-12-16) is logged ("scrolled", its
+    argument) and then draws what the page loads when scrolled to: the
+    "below" text, "links_below", "frames_below" and "menus_below" are added,
+    the menus come back until they are removed again (new elements were
+    drawn), the script addresses and custom elements are "embeds_after"
+    when the spec names them (a script that took itself out of the page),
+    and the page is at "landed_after" when the spec names one; with
+    "scroll_raises" the scroll raises as a page that navigated mid-scroll
+    does."""
 
     def __init__(self, spec, log):
-        self.spec, self.log, self.removed = spec, log, set()
+        self.spec, self.log, self.removed, self.scrolled = spec, log, set(), False
 
     @property
     def url(self):
+        if self.scrolled and self.spec.get("landed_after"):
+            return self.spec["landed_after"]
         return self.spec["landed"]
 
     def route(self, pattern, handler):
@@ -109687,22 +109700,38 @@ class _SyncPage:
     def wait_for_timeout(self, ms):
         pass
 
+    def _below(self, key):
+        return list(self.spec.get(key) or []) if self.scrolled else []
+
     def eval_on_selector_all(self, selector, script):
-        return self.spec["links"] if selector == "a[href]" else self.spec["frames"]
+        if selector == "a[href]":
+            return self.spec["links"] + self._below("links_below")
+        return self.spec["frames"] + self._below("frames_below")
 
     def evaluate(self, script, arg=None):
         if ".remove()" in script:
             self.log.append(("removed", list(arg or ())))
             self.removed |= set(arg or ())
             return None
+        if "scrollBy" in script:
+            self.log.append(("scrolled", arg))
+            self.scrolled, self.removed = True, set()
+            if self.spec.get("scroll_raises"):
+                raise RuntimeError("Execution context was destroyed")
+            return None
         if "localName" in script:
             self.log.append(("embeds", arg))
+            if self.scrolled and "embeds_after" in self.spec:
+                return self.spec["embeds_after"]
             return self.spec.get("embeds") or {}
         if "innerText" in script:
             self.log.append(("innerText", None))
-            menus = [ln for tag, lines in (self.spec.get("menus") or {}).items()
-                     if tag not in self.removed for ln in lines]
-            return self.spec["text"] + "".join(ln + "\n" for ln in menus)
+            spec = dict(self.spec.get("menus") or {})
+            for tag, lines in ((self.spec.get("menus_below") or {}).items() if self.scrolled else ()):
+                spec[tag] = list(spec.get(tag) or []) + list(lines)
+            menus = [ln for tag, lines in spec.items() if tag not in self.removed for ln in lines]
+            below = self.spec.get("below", "") if self.scrolled else ""
+            return self.spec["text"] + below + "".join(ln + "\n" for ln in menus)
         return self.spec["text_content"]
 
 
@@ -111564,6 +111593,463 @@ def check_page_reader_a_department_menu_is_not_a_title_line() -> int:
     return errors
 
 
+
+# --- the page reader's grounding and drawing, after the same diagnosis ------
+#
+# (2026-12-16; the owner: "we have to do something, like a webscrub .....
+# this needs to be fixed".) The checks above narrowed the reader's refusals of
+# "no roles listed". These six let a role the page plainly lists be grounded
+# where the line rule could not see it: a button link named after the role, a
+# hiring label or an arrow on the title's line, a table's cells, a title set
+# over two short lines, a board's own empty state, and a list that loads when
+# it is scrolled to. Each was held to the made-up titles that must stay
+# refused. Synthetic pages only, as above.
+
+
+def check_page_reader_takes_a_roles_own_link_named_after_it() -> int:
+    """A role's own button link, named after the role or on a job board's
+    host, is the role's address (2026-12-16).
+
+    The prompt asks for the job's own link, and on many careers pages that is
+    a "Read More" or "DETAILS" button to a page named after the job
+    (/field-engineer, /open-positions/product-manager-east) or to a job
+    board's page (apply.workable.com/j/...). It neither says the title nor
+    looks like a job's address, so judge() dropped the row and the half rule
+    refused four careers pages whose roles are all on them (a page diagnosis,
+    2026-12-15). Accepted now: a job board's host (refresh._ATS_HOSTS), or a
+    LAST path segment that is the title's words in a row with at most two
+    other words (_SLUG_SPARE), the whole segment for a one-word title. NOT the
+    diagnosis's first rule (the title anywhere in the segment), which took a
+    blog post's and a staff profile's address as a role's; never a story's, a
+    person's, a product's or a customer's page (_NOT_A_ROLES_PAGE). The title
+    must still be a line of the page.
+    """
+    import page_reader as pr
+    errors = 0
+    root = "https://acmegov.example.invalid"
+    text = ("Open Positions\nField Engineer\nSpringfield, IL\nRead More\n"
+            "Customer Success Manager\nTexas\nRead More\nProduct Manager\nUnited States\nDETAILS\n"
+            "Account Executive\nDETAILS\nProject Manager - Public Sector\nApply\nEstimator\nDETAILS\n"
+            "Field Technician\nSenior Engineer\nRecords Clerk\nPermit Technician\n"
+            "We build software for city halls, and this line keeps the page a page.")
+
+    def verdict(title, url):
+        page = pr.prepare(_pr_view(text, [("Read More", url)], drawn=True))
+        got = pr.judge({"page_kind": "listings", "none_quote": "",
+                        "roles": [{"title": title, "location": "", "url": url}]}, page)
+        return got.get("kind"), [r["url"] for r in got.get("roles") or []]
+
+    for title, url in (
+            ("Field Engineer", root + "/field-engineer?lang=en"),
+            ("Customer Success Manager", root + "/texas-customer-success-manager"),
+            ("Product Manager", root + "/open-positions/product-manager-east"),
+            ("Account Executive", root + "/open-positions/account-executive-austin-tx"),
+            ("Project Manager - Public Sector", "https://apply.workable.com/j/AB12CD34EF"),
+            ("Project Manager - Public Sector", "https://acmegov.recruitee.com/o/x7"),
+            ("Estimator", root + "/roles/estimator/"),
+            ("Records Clerk", root + "/roles/Records%20Clerk")):
+        if verdict(title, url) != ("listings", [url]):
+            errors += fail(f"{title!r} with its own button link {url}: read as "
+                           f"{verdict(title, url)}: a link named after the role (its last "
+                           f"segment, at most two other words) or on a job board's host is "
+                           f"the role's own")
+    for title, url, why in (
+            ("Field Technician", root + "/blog/a-day-in-the-life-of-a-field-technician",
+             "a blog post's"),
+            ("Senior Engineer", root + "/meet-our-senior-engineer-jane", "more than two other words"),
+            ("Product Manager", root + "/open-positions/product-manager-east-remote-team",
+             "three other words"),
+            ("Product Manager", root + "/product-east-manager", "the words not in a row"),
+            ("Product Manager", root + "/product-manager/apply", "not the last segment"),
+            ("Estimator", root + "/roles/estimator-austin", "a one-word title not the whole segment"),
+            ("Permit Technician", "https://jobs.example.invalid/j/AB12C", "a host no board list knows"),
+            *[("Field Technician", f"{root}/{w}/field-technician", f"a page under /{w}/")
+              for w in ("blog", "news", "stories", "story", "team", "people", "about", "press",
+                        "events", "event", "case-studies", "customers", "customer", "products",
+                        "product", "solutions", "solution")]):
+        if verdict(title, url)[0] != "rejected":
+            errors += fail(f"{title!r} with the link {url} ({why}): read as {verdict(title, url)}: "
+                           f"a story's, a person's or a product's page is no role's own, and a "
+                           f"title is not found anywhere in an address")
+    # a title the page does not list stays refused, whatever its link is named
+    for title, url in (("Senior Product Manager", _PR_HOME + "/open-positions/senior-product-manager"),
+                       ("Field Engineer II", root + "/field-engineer-ii")):
+        if verdict(title, url)[0] != "rejected":
+            errors += fail(f"{title!r}, not a line of the page, was read with the link {url}: a "
+                           f"link named for a title is no ground for it")
+    if not (pr._named_for("Field Technician", root + "/careers/field-technician/")
+            and not pr._named_for("Field Technician", root + "/careers/")):
+        errors += fail("page_reader._named_for does not read the last path segment")
+    return errors
+
+
+def check_page_reader_grounds_a_title_behind_a_hiring_label_or_an_arrow() -> int:
+    """A title written behind a hiring label or in front of an arrow is the
+    line's title (2026-12-16).
+
+    "Hiring for <title>", "The Role: <title>" and "<title> \u203a" are each a
+    whole line, so none was a line or a segment that EQUALS the title, and
+    three careers pages that list their roles that way were refused (a page
+    diagnosis, 2026-12-15). _units now also indexes a piece with an arrow
+    glyph off its ends, and the rest of a line after a hiring label ("the
+    role", "position", "job title", "opening" with a colon or dash; "hiring
+    for", "now hiring", "we're hiring", "we are hiring" with or without one),
+    and that rest's first segment. NOT a bare "Role:" or "Title:", how a staff
+    card labels a person's job; not a label in the middle of a row; not
+    "Position Summary". A "Location:" label's rest grounds a place, never a
+    title.
+    """
+    import page_reader as pr
+    errors = 0
+    gap = "\nWe build software for city halls, and this line sits between the rows.\n"
+
+    def verdict(line, title, location="", after=""):
+        page = pr.prepare(_pr_view(gap + line + "\n" + after + gap, drawn=True))
+        got = pr.judge({"page_kind": "listings", "none_quote": "",
+                        "roles": [{"title": title, "location": location, "url": ""}]}, page)
+        return (got.get("kind"), [(r["title"], r["location"]) for r in got.get("roles") or []])
+
+    for line, title in (("Hiring for Permit Technician", "Permit Technician"),
+                        ("HIRING FOR Permit Technician", "Permit Technician"),
+                        ("The Role: Field Liaison (Public Works)", "Field Liaison (Public Works)"),
+                        ("Sr. GIS Developer, Planning \u203a", "Sr. GIS Developer, Planning"),
+                        ("Planning Analyst \u00bb", "Planning Analyst"),
+                        ("\u2192 Records Clerk", "Records Clerk"),
+                        ("Grants Analyst >", "Grants Analyst"),
+                        ("Now hiring: Field Technician - Austin, TX", "Field Technician"),
+                        ("We\u2019re hiring Grants Analyst", "Grants Analyst"),
+                        ("We are hiring Budget Analyst", "Budget Analyst"),
+                        ("Position: Permit Technician", "Permit Technician"),
+                        ("Opening: Records Clerk", "Records Clerk"),
+                        ("Job Title: GIS Analyst", "GIS Analyst")):
+        if verdict(line, title) != ("listings", [(title, "")]):
+            errors += fail(f"the line {line!r} did not ground {title!r} ({verdict(line, title)}): "
+                           f"a title behind a hiring label or in front of an arrow is the "
+                           f"line's title")
+    for line, title, why in (
+            ("Role: VP of Sales", "VP of Sales", "a bare 'Role:', a staff card's label"),
+            ("Title: Director of Engineering", "Director of Engineering", "a bare 'Title:'"),
+            ("Position Summary", "Summary", "a noun label with no colon or dash"),
+            ("Opening Day Celebration", "Day Celebration", "a noun label with no colon or dash"),
+            ("Jane Doe | Position: Chief Engineer", "Chief Engineer", "a label in the middle of a row"),
+            ("Hiring Managers love our software", "Managers love our software", "a bare 'Hiring'"),
+            ("Hiring for Permit Technician", "Senior Permit Technician", "a title not on the page"),
+            ("Hiring for Permit Technician", "Permit Technician II", "a title not on the page"),
+            ("Locations: Denver and Boulder", "Denver and Boulder", "a place's label")):
+        if verdict(line, title)[0] != "rejected":
+            errors += fail(f"the line {line!r} grounded {title!r} ({why}): read as "
+                           f"{verdict(line, title)}")
+    got = verdict("Hiring for Permit Technician", "Permit Technician", "Denver and Boulder",
+                  after="Locations: Denver and Boulder")
+    if got != ("listings", [("Permit Technician", "Denver and Boulder")]):
+        errors += fail(f"a role over 'Locations: Denver and Boulder' was read as {got}: the rest of "
+                       f"a place's label is that role's place")
+    return errors
+
+
+def check_page_reader_keeps_a_tables_cells_apart() -> int:
+    """A drawn table's cells are segments of its row, and a place's cell is
+    never a role (2026-12-16).
+
+    Chromium's innerText writes a table row as its cells with a TAB between
+    them, and the reader squashed the tab to a space: "<title><TAB><town, ST>"
+    was one run of words, neither part a line or a segment, and a careers page
+    listing five roles in a table was refused (a page diagnosis, 2026-12-15).
+    drawn_view now makes each run of tabs " | " and trims the empty cells at a
+    row's ends (_cells); a plain read is left as it was (its cells are lines
+    already, and a tab in markup is indenting). With the cells apart, a place
+    cell is a segment, so judge() drops a "title" shaped like a town and its
+    state with no job word in it (_PLACE_SHAPE), and one that is another kept
+    row's place. NOT render_fetch._looks_like_location, which would drop real
+    titles; and a title of that shape with a job word ("Senior Manager, IT")
+    is a role, as is one whose last part is not two capitals ("Key Holder,
+    Pt").
+    """
+    import page_reader as pr
+    import render_fetch
+    errors = 0
+    drawn = ("Open roles\nRecords Technician\tMaple Falls, OR\n"
+             "Production Technician\t\tRiverton, WY\t\n\t\t\n"
+             "Inspection Systems Specialist \t Dallas, TX\nRecords Clerk\tSt. Clair, MO\n"
+             "Senior Manager, IT\tDenver, CO\nKey Holder, Pt\tAustin, TX\n"
+             "We build software for city halls.")
+    keep = render_fetch.fetch_page, pr.can_draw
+    try:
+        render_fetch.fetch_page = lambda url, **kw: {"url": _PR_HOME, "text": drawn,
+                                                     "links": [], "frames": []}
+        pr.can_draw = lambda: True
+        view = pr.drawn_view(_PR_HOME)
+    finally:
+        render_fetch.fetch_page, pr.can_draw = keep
+    want = ["Open roles", "Records Technician | Maple Falls, OR",
+            "Production Technician | Riverton, WY", "",
+            "Inspection Systems Specialist | Dallas, TX", "Records Clerk | St. Clair, MO",
+            "Senior Manager, IT | Denver, CO", "Key Holder, Pt | Austin, TX",
+            "We build software for city halls."]
+    if view["text"].split("\n") != want:
+        errors += fail(f"the drawn view's rows are {view['text'].splitlines()}: each run of tabs "
+                       f"between cells is ' | ', and the empty cells at a row's ends go")
+    plain = pr._markup("<p>Field Technician\tAustin, TX</p>", _PR_HOME)[0]
+    if "|" in plain or "|" in pr.prepare(_pr_view("Field Technician\tAustin, TX"))["text"]:
+        errors += fail("a plain read's tab was made a cell's edge: only a drawn page's tabs are "
+                       "a table's (a plain read puts a cell on a line of its own)")
+    page = pr.prepare(dict(view, drawn=True))
+    rows = [("Records Technician", "Maple Falls, OR"), ("Production Technician", "Riverton, WY"),
+            ("Inspection Systems Specialist", "Dallas, TX"), ("Records Clerk", "St. Clair, MO"),
+            ("Senior Manager, IT", "Denver, CO"), ("Key Holder, Pt", "Austin, TX")]
+
+    def judge(extra=()):
+        roles = [{"title": t, "location": p, "url": ""} for t, p in list(rows) + list(extra)]
+        got = pr.judge({"page_kind": "listings", "none_quote": "", "roles": roles}, page)
+        return got.get("kind"), [(r["title"], r["location"]) for r in got.get("roles") or []], \
+            got.get("dropped")
+
+    if judge() != ("listings", rows, 0):
+        errors += fail(f"a drawn table of six roles was read as {judge()}: each row's cells are "
+                       f"its title and its place (a title with a job word, or whose last part is "
+                       f"not a state's two capitals, is no place)")
+    # ("St. Clair, MO" is not of the town's shape: only the other row's place drops it)
+    for extra in (("Maple Falls, OR", ""), ("Riverton, WY", "Dallas, TX"), ("St. Clair, MO", ""),
+                  ("Denver, CO", "")):
+        got = judge([extra])
+        if got != ("listings", rows, 1):
+            errors += fail(f"the place {extra[0]!r} listed as a role beside the table's five was "
+                           f"read as {got}: a place's cell is never a role")
+    for title in ("Maple Falls, OR", "Dallas, TX"):
+        got = pr.judge({"page_kind": "listings", "none_quote": "",
+                        "roles": [{"title": title, "location": "", "url": ""}]}, page)
+        if got.get("kind") != "rejected":
+            errors += fail(f"an answer listing only the place {title!r} was read as {got}")
+    return errors
+
+
+def check_page_reader_joins_a_title_set_over_two_lines_only_when_its_link_names_it() -> int:
+    """A title the page sets over two short consecutive lines is grounded
+    only when one of the page's own links is named for the joined title
+    (2026-12-16).
+
+    One careers page sets each title as two headings ("Software" over
+    "Engineer"), in its drawn and its plain read alike, so no title was a line
+    and the page was refused (a page diagnosis, 2026-12-15). Joining two lines
+    is what the line rule was written to stop ("Sales" over "Account
+    Executive" read as "Sales Account Executive"), so the join is allowed only
+    when the PAGE names it: two CONSECUTIVE lines of at most four words each,
+    neither ending in . ! ? or :, and a link of the page whose last segment
+    is the joined title by the tight rule (_named_for).
+    """
+    import page_reader as pr
+    errors = 0
+    root = "https://acmegov.example.invalid"
+    text = ("All Openings\nPermit\nTechnician\nCedar Bend, KS\nLEARN MORE\nCustomer Support\n"
+            "Specialist\nCedar Bend, KS | Elm Ridge, KS\nLEARN MORE\n"
+            "Sales\nAccount Executive\nRecords:\nClerk\nRegional Land Planning and Zoning\nAnalyst\n"
+            "Budget\nWe build software for city halls.\nAnalyst\nCustomer\nSuccess\n"
+            "We build software for city halls, and this line keeps the page a page.")
+    links = [("LEARN MORE", _PR_HOME + "/permit-technician/"),
+             ("LEARN MORE", root + "/customer-support-specialist/"),
+             ("More", root + "/sales-account-executive"), ("More", root + "/records-clerk"),
+             ("More", root + "/regional-land-planning-and-zoning-analyst"), ("More", root + "/budget-analyst"),
+             ("More", root + "/customer-success")]
+
+    def verdict(rows, page_links=links):
+        page = pr.prepare(_pr_view(text, page_links, drawn=True))
+        got = pr.judge({"page_kind": "listings", "none_quote": "",
+                        "roles": [{"title": t, "location": p, "url": u} for t, p, u in rows]}, page)
+        return got.get("kind"), [(r["title"], r["location"], r["url"]) for r in got.get("roles") or []]
+
+    two = [("Permit Technician", "Cedar Bend, KS", _PR_HOME + "/permit-technician/"),
+           ("Customer Support Specialist", "Elm Ridge, KS", "")]
+    if verdict(two) != ("listings", [two[0], (two[1][0], two[1][1], _PR_HOME)]):
+        errors += fail(f"two titles each set over two lines, each named by the page's own link, "
+                       f"were read as {verdict(two)}")
+    got = verdict([("Sales Account Executive", "", "")])
+    if got[0] != "listings":
+        errors += fail(f"'Sales' over 'Account Executive' with the page's own link named "
+                       f"/sales-account-executive was read as {got}: the page names the join")
+    for rows, page_links, why in (
+            ([("Permit Technician", "", "")], [("LEARN MORE", root + "/careers/12")], "no link names it"),
+            ([("Permit Technician", "", "")], [("Story", root + "/blog/permit-technician")],
+             "only a blog post's address names it"),
+            ([("Sales Account Executive", "", "")], [], "no link at all: the classic made-up join"),
+            ([("Senior Permit Technician", "", "")], links + [("x", root + "/senior-permit-technician")],
+             "not two lines of the page"),
+            ([("Support Specialist", "", "")], links + [("x", root + "/support-specialist")],
+             "the end of one line and the next"),
+            ([("Records Clerk", "", "")], links, "the first line ends in a colon"),
+            ([("Regional Land Planning and Zoning Analyst", "", "")], links, "a line of five words"),
+            ([("Budget Analyst", "", "")], links, "the lines are not consecutive"),
+            ([("Customer Success", "", "")], links, "a department's words, nothing of a job beside")):
+        got = verdict(rows, page_links)
+        if got[0] != "rejected":
+            errors += fail(f"{rows[0][0]!r} ({why}) was read as {got}")
+    return errors
+
+
+def check_page_reader_hears_a_boards_empty_state_and_a_promise_about_later() -> int:
+    """says_none hears "no jobs to show" and does not take "when new roles
+    open up" for something open now (2026-12-16).
+
+    "No jobs to show." is how a careers page's board says it is empty, and it
+    was refused: "show" is no word of availability. "... to be the first to
+    know when new roles open up." was refused because "roles open" read as
+    something open now (a page diagnosis, 2026-12-15). Now "to show", "to
+    display" and "found" count only RIGHT AFTER the noun the negator governs
+    (_SHOWN: not "no role is too small to show"), and a match of _SOME_OPEN
+    inside a clause that starts with when, whenever, once, if or as soon as is
+    about later - every match asked, so a sentence that also says something
+    is open now still refuses.
+    """
+    import page_reader as pr
+    errors = 0
+    for quote in ("Sorry, no jobs to show.", "No jobs to show", "No jobs found.",
+                  "There are no positions to display.", "No roles found.",
+                  "We have no openings right now. Sign up for alerts to hear when new roles open up.",
+                  "There are no open positions at this time. When positions are open we post them here.",
+                  "We have no open positions at this time. Once roles open up, we will post them.",
+                  "No current openings; we will post here as soon as positions are available.",
+                  "No openings right now. Whenever roles open, we list them here.",
+                  "No openings today. If roles open later, we post them here."):
+        if not pr.says_none(quote):
+            errors += fail(f"says_none refused {quote!r}: the page says nothing is open now")
+    for quote in ("No role is too small to show.", "No job is too big, and our work is found everywhere.",
+                  "No jobs to show for this filter. Engineering roles are available below.",
+                  "There are no open positions in Austin. Roles are open now in Dallas.",
+                  "No openings in sales. Apply now for engineering roles below.",
+                  "No openings right now. When roles open we post them; apply now.",
+                  "No openings in sales. When roles open we post them, and positions are open now in Dallas.",
+                  "No openings in sales. If you are an engineer, roles are open now in Denver.",
+                  "No openings in sales. Positions are open in Denver if you relocate.",
+                  "No openings in sales. Until Friday roles are open in Denver."):
+        if pr.says_none(quote):
+            errors += fail(f"says_none accepted {quote!r}: it does not say nothing is open, or it "
+                           f"also says something is open now")
+    text = ("Careers\n" + _PR_CANARY + "\nCurrent Openings\nSorry, no jobs to show.\n"
+            "Acme Gov builds permitting software for city halls, from an office beside the "
+            "river, and says what the place is like on this page at some length.")
+    got = pr.judge({"page_kind": "none_posted", "roles": [], "none_quote": "Sorry, no jobs to show."},
+                   pr.prepare(_pr_view(text, drawn=True)))
+    if (got.get("kind"), got.get("why")) != ("none_posted", "quoted"):
+        errors += fail(f"a drawn careers page whose board says 'Sorry, no jobs to show.' was read "
+                       f"as {got}")
+    return errors
+
+
+def check_the_drawn_page_is_scrolled_when_its_list_may_not_be_drawn() -> int:
+    """A drawn page that may not have drawn its list yet is scrolled to the
+    bottom and read again; any other page is read as it is (2026-12-16).
+
+    A slider or an embed that loads when scrolled into view is not drawn by a
+    browser that never scrolls: one careers page drew as 102 characters while
+    its markup held its three titles (a page diagnosis, 2026-12-15). The page
+    reader asks render_fetch to scroll only a page whose first read is under
+    THIN characters or whose last line names a list with nothing under it
+    (page_reader._unfinished): a scroll costs seconds of the browser's time.
+    After the scroll the links, the text, the frames and the script addresses
+    are read again, a menu's choices are taken out again before innerText, and
+    robots.txt and the caller's rule are asked of where the page is.
+    """
+    import page_reader as pr
+    import render_fetch
+    errors = 0
+    base = "https://acmegov.example.invalid/careers/"
+    long = "Careers at Acme Gov\n" + ("We build software for city halls. " * 20) + "\n"
+    below = "Field Technician\nAustin, TX\n"
+
+    def draw(text, scroll_when, **more):
+        spec = dict({"landed": base, "status": 200, "text": text, "text_content": "",
+                     "links": [["/about", "About"]], "frames": [], "below": below,
+                     "links_below": [["/careers/field-technician", "Field Technician"]],
+                     "frames_below": ["https://widgets.example.invalid/board"],
+                     "embeds": {"scripts": ["/app.js"], "tags": []},
+                     "embeds_after": {"scripts": ["https://acmegov.example.invalid/lazy.js"],
+                                      "tags": ["job-list"]},
+                     "menus_below": {"select": ["Grants Analyst"]}}, **more)
+        log = []
+        with _fake_sync_playwright(spec, log):
+            got = render_fetch.fetch_page("https://acmegov.example.invalid/open",
+                                          scroll_when=scroll_when)
+        return got, log
+
+    got, log = draw("Careers\n", lambda t: True)
+    order = [k for k, _ in log if k in ("removed", "innerText", "scrolled")]
+    if order != ["removed", "innerText", "scrolled", "removed", "innerText"]:
+        errors += fail(f"a scrolled page was asked {order}: read, scroll, then the menus out "
+                       f"again BEFORE innerText reads it again")
+    if "Field Technician" not in got["text"] or "Grants Analyst" in got["text"] \
+            or ("Field Technician", base + "field-technician") not in got["links"] \
+            or "https://widgets.example.invalid/board" not in got["frames"] \
+            or "https://acmegov.example.invalid/lazy.js" not in got["scripts"] \
+            or "https://acmegov.example.invalid/app.js" not in got["scripts"] \
+            or "job-list" not in got["tags"]:
+        errors += fail(f"after the scroll the page read is {got}: its text, links, frames and "
+                       f"script addresses are read again, what the first read found is kept, and "
+                       f"a menu's choices stay out")
+    try:
+        text = draw("Careers\n", lambda t: True, scroll_raises=True)[0]["text"]
+    except Exception as exc:
+        text = f"(raised {exc})"
+    if "Field Technician" not in text:
+        errors += fail(f"a page whose scroll raised (it went on mid-scroll) was not read again: "
+                       f"{text!r}; the scroll ends, the read does not")
+    for scroll_when in (None, lambda t: False):
+        got, log = draw("Careers\n", scroll_when)
+        if any(k == "scrolled" for k, _ in log) or "Field Technician" in got["text"]:
+            errors += fail("a page was scrolled though its caller did not ask")
+    # robots.txt and the caller's rule, of where the page is after the scroll
+    asked = []
+
+    def may(u):
+        asked.append(u)
+        if "elsewhere" in u:
+            raise pr.OffSite("left")
+    with _fake_sync_playwright({"landed": base, "status": 200, "text": "Careers\n",
+                                "text_content": "", "links": [], "frames": [],
+                                "landed_after": "https://elsewhere.example.invalid/x"}, []):
+        try:
+            render_fetch.fetch_page(base, may=may, scroll_when=lambda t: True)
+            errors += fail("a page a script sent elsewhere during the scroll was read")
+        except pr.OffSite:
+            pass
+    went, kept_rules = "https://scrolled.robots-fixture", robots._rules
+    try:
+        robots._rules = lambda b, fetch=None: _ROBOTS_RULES(
+            b, (lambda url: (200, "User-agent: *\nDisallow: /\n")) if b == went
+            else (lambda url: (404, "")))
+        robots._CACHE.pop(went, None)
+        with _fake_sync_playwright({"landed": base, "status": 200, "text": "Careers\n",
+                                    "text_content": "", "links": [], "frames": [],
+                                    "landed_after": went + "/careers"}, []):
+            try:
+                render_fetch.fetch_page(base, scroll_when=lambda t: True)
+                errors += fail("a page robots.txt closes, where the scroll left the browser, "
+                               "was read")
+            except robots.Refused:
+                pass
+    finally:
+        robots._rules = kept_rules
+        robots._CACHE.pop(went, None)
+    # the page reader asks for it only when the page may be unfinished
+    for text, want in (("Careers\nJoin us", True), (long, False),
+                       (long + "Open Positions", True), (long + "View all jobs\n", True),
+                       ("Open Positions\n" + long, False), (long + "Benefits", False)):
+        if pr._unfinished(text) != want:
+            errors += fail(f"page_reader._unfinished says {not want} of a page of "
+                           f"{len(text)} characters ending {text.splitlines()[-1][:30]!r}")
+        keep = pr.can_draw
+        try:
+            pr.can_draw = lambda: True
+            with _fake_sync_playwright({"landed": base, "status": 200, "text": text,
+                                        "text_content": "", "links": [], "frames": [],
+                                        "below": below}, []):
+                view = pr.drawn_view(base)
+        finally:
+            pr.can_draw = keep
+        if ("Field Technician" in view["text"]) != want:
+            errors += fail(f"drawn_view {'did not scroll' if want else 'scrolled'} a page of "
+                           f"{len(text)} characters ending {text.splitlines()[-1][:30]!r}")
+    return errors
+
+
 def main() -> int:
     errors = 0
     # THE SUITE MUST NOT WRITE TO WHAT IT CHECKS. Two checks stub write_atomic
@@ -112204,6 +112690,12 @@ def main() -> int:
     errors += check_page_reader_a_link_to_the_page_itself_is_not_elsewhere()
     errors += check_page_reader_passes_over_a_frame_that_cannot_be_a_board()
     errors += check_page_reader_a_department_menu_is_not_a_title_line()
+    errors += check_page_reader_takes_a_roles_own_link_named_after_it()
+    errors += check_page_reader_grounds_a_title_behind_a_hiring_label_or_an_arrow()
+    errors += check_page_reader_keeps_a_tables_cells_apart()
+    errors += check_page_reader_joins_a_title_set_over_two_lines_only_when_its_link_names_it()
+    errors += check_page_reader_hears_a_boards_empty_state_and_a_promise_about_later()
+    errors += check_the_drawn_page_is_scrolled_when_its_list_may_not_be_drawn()
     errors += check_a_long_location_is_published_short()
     errors += check_hirebridge_and_applicantpro_read_what_their_boards_publish()
     errors += check_teamtailor_is_read_and_found_as_its_sites_are()
