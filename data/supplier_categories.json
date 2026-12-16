@@ -14731,8 +14731,8 @@
   {
    "supplier_id": "united-rentals-inc",
    "name": "United Rentals, (North America) Inc.",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
+   "status": "publish",
+   "website": "https://www.unitedrentals.com"
   },
   {
    "supplier_id": "united-safety-and-survivability-corporation",
@@ -17229,8 +17229,8 @@
   {
    "supplier_id": "cherry-bekaert",
    "name": "Cherry Bekaert",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
+   "status": "publish",
+   "website": "https://www.cbh.com"
   },
   {
    "supplier_id": "citi",
@@ -55416,6 +55416,354 @@
    "held": "website not confirmed by what it sells"
   },
   {
+   "supplier_id": "action-for-child-protection",
+   "name": "Action for Child Protection",
+   "status": "publish",
+   "website": "https://action4cp.org/"
+  },
+  {
+   "supplier_id": "9-rooftops",
+   "name": "9 Rooftops",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "american-university-school-of-communication",
+   "name": "American University School of Communication",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "graphtech",
+   "name": "GraphTech",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "triscari",
+   "name": "Triscari",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "university-of-delaware-m-a-in-strategic-communication",
+   "name": "University of Delaware M.A. in Strategic Communication",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "crowe",
+   "name": "Crowe",
+   "status": "publish",
+   "website": "https://www.crowe.com/"
+  },
+  {
+   "supplier_id": "the-iia-institute-of-internal-auditors",
+   "name": "The IIA (Institute of Internal Auditors)",
+   "status": "publish",
+   "website": "https://www.theiia.org/PublicSector"
+  },
+  {
+   "supplier_id": "uhy",
+   "name": "UHY",
+   "status": "publish",
+   "website": "https://uhy-us.com/"
+  },
+  {
+   "supplier_id": "advanced-roadway-mfg-inc",
+   "name": "Advanced Roadway Mfg, Inc.",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "d-h-equipment-ltd",
+   "name": "D&H Equipment, Ltd.",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "pro-pipe",
+   "name": "Pro-Pipe",
+   "status": "publish",
+   "website": "https://propipe.com"
+  },
+  {
+   "supplier_id": "72east-llc",
+   "name": "72East LLC",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "aew-capital-management-l-p",
+   "name": "AEW Capital Management, L.P.",
+   "status": "publish",
+   "website": "https://www.aew.com/"
+  },
+  {
+   "supplier_id": "akerman",
+   "name": "Akerman",
+   "status": "held",
+   "held": "website unread (homepage: HTTP 404 for https://www.akerman.com/en)"
+  },
+  {
+   "supplier_id": "allen-matkins-leck-gamble-mallory-natsis-llp",
+   "name": "Allen Matkins Leck Gamble Mallory & Natsis LLP",
+   "status": "publish",
+   "website": "http://www.allenmatkins.com/"
+  },
+  {
+   "supplier_id": "anf-group-inc",
+   "name": "ANF Group, Inc.",
+   "status": "publish",
+   "website": "http://www.anfgroup.com/"
+  },
+  {
+   "supplier_id": "bank-of-america",
+   "name": "Bank of America",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "berkadia",
+   "name": "Berkadia",
+   "status": "publish",
+   "website": "https://www.berkadia.com/"
+  },
+  {
+   "supplier_id": "bilzin-sumberg",
+   "name": "Bilzin Sumberg",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "bohler",
+   "name": "Bohler",
+   "status": "publish",
+   "website": "http://bohlerengineering.com/"
+  },
+  {
+   "supplier_id": "cabot-properties",
+   "name": "Cabot Properties",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "chicago-title-national-commercial-services",
+   "name": "Chicago Title - National Commercial Services",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "citadel",
+   "name": "Citadel",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "city-national-bank-of-florida",
+   "name": "City National Bank of Florida",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "city-permit-construction-consultants",
+   "name": "City Permit Construction Consultants",
+   "status": "publish",
+   "website": "https://citypermit.us/"
+  },
+  {
+   "supplier_id": "coastal-construction",
+   "name": "Coastal Construction",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "colliers",
+   "name": "Colliers",
+   "status": "held",
+   "held": "website unread (not read)"
+  },
+  {
+   "supplier_id": "commonwealth-land-title-insurance-company",
+   "name": "Commonwealth Land Title Insurance Company",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "corgan",
+   "name": "Corgan",
+   "status": "publish",
+   "website": "https://www.corgan.com/"
+  },
+  {
+   "supplier_id": "dart-enterprises-ltd",
+   "name": "Dart Enterprises LTD",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "eastdil-secured-savills",
+   "name": "Eastdil Secured Savills",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "eden-residential",
+   "name": "Eden Residential",
+   "status": "publish",
+   "website": "https://edenresidential.com"
+  },
+  {
+   "supplier_id": "edsa",
+   "name": "EDSA",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "fidelity-national-financial",
+   "name": "Fidelity National Financial",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "first-american-title-insurance-company",
+   "name": "First American Title Insurance Company",
+   "status": "held",
+   "held": "website unread (not read)"
+  },
+  {
+   "supplier_id": "florida-international-university",
+   "name": "Florida International University",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "florida-state-university",
+   "name": "Florida State University",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "flow",
+   "name": "Flow",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "franklin-street",
+   "name": "Franklin Street",
+   "status": "held",
+   "held": "website unread (not read)"
+  },
+  {
+   "supplier_id": "greenberg-traurig-llp",
+   "name": "Greenberg Traurig, LLP",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "holland-knight-llp",
+   "name": "Holland & Knight, LLP",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "housing-trust-group",
+   "name": "Housing Trust Group",
+   "status": "publish",
+   "website": "http://www.htgf.com/"
+  },
+  {
+   "supplier_id": "integra-investments-llc",
+   "name": "Integra Investments LLC",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "integra-realty-resources-inc",
+   "name": "Integra Realty Resources, Inc.",
+   "status": "publish",
+   "website": "https://www.irr.com/"
+  },
+  {
+   "supplier_id": "jll",
+   "name": "JLL",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "lasalle-investment-management",
+   "name": "LaSalle Investment Management",
+   "status": "held",
+   "held": "website unread (not read)"
+  },
+  {
+   "supplier_id": "metlife-investment-management",
+   "name": "MetLife Investment Management",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "moss-construction",
+   "name": "Moss Construction",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "newmark",
+   "name": "Newmark",
+   "status": "held",
+   "held": "website unread (not read)"
+  },
+  {
+   "supplier_id": "nova-southeastern-university-nsu",
+   "name": "Nova Southeastern University - NSU",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "prophetic-software",
+   "name": "Prophetic Software",
+   "status": "publish",
+   "website": "https://www.propheticsoftware.ai/"
+  },
+  {
+   "supplier_id": "saul-ewing-llp",
+   "name": "Saul Ewing LLP",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "udr-inc",
+   "name": "UDR, Inc.",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "university-of-miami-school-of-architecture",
+   "name": "University of Miami-School of Architecture",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "woodworks-wood-products-council",
+   "name": "WoodWorks - Wood Products Council",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "k12-insight",
+   "name": "K12 Insight",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "second-life-mac",
+   "name": "Second Life Mac",
+   "status": "publish",
+   "website": "https://secondlifemac.com"
+  },
+  {
    "supplier_id": "telephone-town-hall-meeting",
    "name": "Telephone Town Hall Meeting",
    "status": {
@@ -56484,7 +56832,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "ACP International/SA-SO"
    }
   },
@@ -56529,7 +56877,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "ADA Solutions, a Division of SureWerx USA"
    }
   },
@@ -56673,7 +57021,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "AMS"
    }
   },
@@ -56844,7 +57192,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "ARX Perimeters"
    }
   },
@@ -56907,7 +57255,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "ATG USA"
    }
   },
@@ -57069,7 +57417,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Advanced Drainage Systems, Inc."
    }
   },
@@ -57114,7 +57462,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Advanced Security Technologies LLC"
    }
   },
@@ -57186,7 +57534,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Adventus Materials"
    }
   },
@@ -57276,7 +57624,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Agria-Werke GmbH"
    }
   },
@@ -57321,7 +57669,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Airstar America, Inc."
    }
   },
@@ -57348,7 +57696,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Alamo Group Operator Safety Training"
    }
   },
@@ -57411,7 +57759,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "All Traffic Solutions"
    }
   },
@@ -57447,7 +57795,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "AllTerra"
    }
   },
@@ -57456,7 +57804,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Allegiant Generator Services NA"
    }
   },
@@ -57555,7 +57903,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Altoz"
    }
   },
@@ -57726,7 +58074,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "American Concrete Pavement Association"
    }
   },
@@ -57753,7 +58101,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "American Highway Products"
    }
   },
@@ -57996,7 +58344,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Apex Dispensing Systems"
    }
   },
@@ -58041,7 +58389,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Aquarius Systems"
    }
   },
@@ -58113,7 +58461,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Ariens Company"
    }
   },
@@ -58131,7 +58479,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Aries Industries Inc."
    }
   },
@@ -58329,7 +58677,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Atlas Jetters"
    }
   },
@@ -58338,7 +58686,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Atmax Equipment Co."
    }
   },
@@ -58365,7 +58713,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "AutoZone Parts, Inc."
    }
   },
@@ -58550,6 +58898,15 @@
    }
   },
   {
+   "supplier_id": "b-h-b2b",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://cosn2026.eventscribe.net/sponsors.asp?pfp=Sponsors",
+    "quote": "B&H B2B"
+   }
+  },
+  {
    "supplier_id": "bae-systems",
    "industry": "transit-parking/suppliers-and-services",
    "basis": "conference",
@@ -58662,7 +59019,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "BOSS Industries, LLC"
    }
   },
@@ -58842,7 +59199,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Bass & Hays Foundry"
    }
   },
@@ -59112,7 +59469,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Blackburn Manufacturing"
    }
   },
@@ -59130,7 +59487,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Blair Corporation"
    }
   },
@@ -59166,7 +59523,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Blickfeld North America, Inc."
    }
   },
@@ -59292,7 +59649,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Bobcat Company"
    }
   },
@@ -59445,7 +59802,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Bradley Lighting"
    }
   },
@@ -59526,7 +59883,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Braun Intertec Corporation"
    }
   },
@@ -59634,7 +59991,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Britespan Building Systems Inc."
    }
   },
@@ -59715,7 +60072,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Bucher Municipal North America"
    }
   },
@@ -59733,7 +60090,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Bulk Storage Inc"
    }
   },
@@ -59751,7 +60108,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Bureau Veritas"
    }
   },
@@ -59976,7 +60333,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "CASE Construction Equipment"
    }
   },
@@ -60003,7 +60360,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "CCI Piping Systems"
    }
   },
@@ -60021,7 +60378,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "CCP Direct"
    }
   },
@@ -60093,7 +60450,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "CMIS"
    }
   },
@@ -60210,7 +60567,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Calhoun Super Structure"
    }
   },
@@ -60309,7 +60666,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Can-Ex Technologies"
    }
   },
@@ -60687,7 +61044,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Charlotte Pipe and Foundry Infrastructure"
    }
   },
@@ -60696,7 +61053,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Chemtek, Inc (PavePro & NeSilex)"
    }
   },
@@ -60750,7 +61107,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Chief Solutions Inc."
    }
   },
@@ -60786,7 +61143,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Choice Partners Purchasing Cooperative"
    }
   },
@@ -60894,7 +61251,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Citymaster"
    }
   },
@@ -61011,7 +61368,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "ClearSpan Structures"
    }
   },
@@ -61137,7 +61494,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Columbia Southern University"
    }
   },
@@ -61218,7 +61575,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "CompassCom Software Corp."
    }
   },
@@ -61263,7 +61620,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Composite Access Products"
    }
   },
@@ -61308,7 +61665,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Concord Road Equipment"
    }
   },
@@ -61317,7 +61674,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Concrete Sealants, Inc."
    }
   },
@@ -61363,6 +61720,15 @@
    "basis": "conference",
    "source": {
     "url": "https://nigp26.myexpoonline.com/exhibitors",
+    "quote": "Connection Public Sector Solutions"
+   }
+  },
+  {
+   "supplier_id": "connection-public-sector-solutions",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://cosn2026.eventscribe.net/sponsors.asp?pfp=Sponsors",
     "quote": "Connection Public Sector Solutions"
    }
   },
@@ -61470,7 +61836,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Copart"
    }
   },
@@ -61524,7 +61890,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Corrective Asphalt Materials"
    }
   },
@@ -61623,7 +61989,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Cretex Specialty Products"
    }
   },
@@ -61632,7 +61998,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "CrewPlex, LLC"
    }
   },
@@ -61668,7 +62034,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "CrowderGulf"
    }
   },
@@ -61731,7 +62097,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Curb Roller"
    }
   },
@@ -61920,7 +62286,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "DLTS CDL Training"
    }
   },
@@ -62100,7 +62466,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Dark Matter Blade Company"
    }
   },
@@ -62145,7 +62511,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Davey Resource Group, Inc./ greehill"
    }
   },
@@ -62154,7 +62520,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Daxbot"
    }
   },
@@ -62163,7 +62529,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "DebrisClear"
    }
   },
@@ -62231,6 +62597,15 @@
    }
   },
   {
+   "supplier_id": "dell-technologies",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://cosn2026.eventscribe.net/sponsors.asp?pfp=Sponsors",
+    "quote": "Dell Technologies"
+   }
+  },
+  {
    "supplier_id": "dellner-polymer-solutions",
    "industry": "transit-parking/fleet-and-operations",
    "basis": "own_site",
@@ -62272,6 +62647,15 @@
    "basis": "conference",
    "source": {
     "url": "https://www.itsamericaevents.com/expo/en-us/exhibitor-list.html",
+    "quote": "Deloitte"
+   }
+  },
+  {
+   "supplier_id": "deloitte",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
     "quote": "Deloitte"
    }
   },
@@ -62325,7 +62709,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Develon"
    }
   },
@@ -62550,7 +62934,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Drive Management Group"
    }
   },
@@ -62577,7 +62961,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Driver Training Solutions"
    }
   },
@@ -62811,7 +63195,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "EDGITAL by Turner/ACS Group"
    }
   },
@@ -62838,7 +63222,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "EJ"
    }
   },
@@ -62910,7 +63294,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "EPIC Engineering & Consulting Group, LLC"
    }
   },
@@ -62919,7 +63303,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "EQUALTILE"
    }
   },
@@ -62946,7 +63330,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "ESCO Group"
    }
   },
@@ -62982,7 +63366,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "EZ Liner - Arrow"
    }
   },
@@ -63000,7 +63384,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Eartec Company"
    }
   },
@@ -63063,7 +63447,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Ecobeton-USA"
    }
   },
@@ -63144,7 +63528,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Egholm A/S"
    }
   },
@@ -63306,7 +63690,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Empco-Lite"
    }
   },
@@ -63342,7 +63726,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Energreen America Inc."
    }
   },
@@ -63387,7 +63771,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "England-Thims & Miller, Inc. (ETM)"
    }
   },
@@ -63459,7 +63843,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Enz USA Inc."
    }
   },
@@ -63522,7 +63906,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Ergon Asphalt & Emulsions, Inc"
    }
   },
@@ -63594,7 +63978,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Erkon D\u00f6k\u00fcm \u0130n\u015faat Tur. T\u0130c ve San. A.\u015e."
    }
   },
@@ -63639,7 +64023,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Etnyre International"
    }
   },
@@ -63648,7 +64032,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Eureka Chemical Co."
    }
   },
@@ -63990,7 +64374,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "FJ Turner Company"
    }
   },
@@ -64044,7 +64428,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "FORTA"
    }
   },
@@ -64134,7 +64518,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Falcon Asphalt Repair Equipment"
    }
   },
@@ -64188,7 +64572,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Fechometal USA LLC"
    }
   },
@@ -64206,7 +64590,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Federal Signal"
    }
   },
@@ -64296,7 +64680,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "FieldFLEX Mobile"
    }
   },
@@ -64377,7 +64761,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "FirstStep Pavement Management"
    }
   },
@@ -64467,7 +64851,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Floodproofing.com"
    }
   },
@@ -64656,7 +65040,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Fugro"
    }
   },
@@ -64926,7 +65310,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Gaia Enterprises, Inc."
    }
   },
@@ -65034,7 +65418,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Garver"
    }
   },
@@ -65070,7 +65454,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Generac Power Systems"
    }
   },
@@ -65097,7 +65481,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Gensai GEO SEARCH x GUIDA"
    }
   },
@@ -65124,7 +65508,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "GeoShack"
    }
   },
@@ -65241,7 +65625,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Global Environmental Products, Inc."
    }
   },
@@ -65295,7 +65679,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Godwin Group / Allied Mobile Systems"
    }
   },
@@ -65376,7 +65760,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Graco Inc."
    }
   },
@@ -65475,7 +65859,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Green Climber of North America & Raymo USA"
    }
   },
@@ -65601,7 +65985,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "H.D. Industries, Inc."
    }
   },
@@ -65718,7 +66102,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "HGACBuy"
    }
   },
@@ -66051,7 +66435,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Henderson Products, Inc"
    }
   },
@@ -66195,7 +66579,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Hitachi Construction Machinery Americas Inc."
    }
   },
@@ -66231,7 +66615,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Holistic Utility Solutions"
    }
   },
@@ -66357,7 +66741,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Huber Corporation"
    }
   },
@@ -66429,7 +66813,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Hybrid Power Solutions"
    }
   },
@@ -66438,7 +66822,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Hydra-Flex, Inc."
    }
   },
@@ -66465,7 +66849,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Hydro-Chem Systems"
    }
   },
@@ -66627,7 +67011,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "IMAGINiT Technologies"
    }
   },
@@ -66654,7 +67038,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "IMSA"
    }
   },
@@ -66798,7 +67182,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "InScope"
    }
   },
@@ -66825,7 +67209,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Industrial Disposal Supply"
    }
   },
@@ -66834,7 +67218,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Industrial Drilling"
    }
   },
@@ -66888,7 +67272,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Innovations Amplified"
    }
   },
@@ -66906,7 +67290,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Innovative Equipment Solutions, Inc."
    }
   },
@@ -66987,7 +67371,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "InterClean Equipment, LLC"
    }
   },
@@ -67248,7 +67632,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "JJ Kane Auctions"
    }
   },
@@ -67257,7 +67641,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "JackJaw"
    }
   },
@@ -67356,7 +67740,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "John Thomas, Inc."
    }
   },
@@ -67365,7 +67749,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "John Wright Associates, Inc"
    }
   },
@@ -67419,7 +67803,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "K&K Systems, Inc."
    }
   },
@@ -67446,7 +67830,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "KATO"
    }
   },
@@ -67536,7 +67920,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Karcher Municipal North America Corporation"
    }
   },
@@ -67599,7 +67983,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Keystone Engineering"
    }
   },
@@ -67689,7 +68073,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Kimley-Horn and Associates, Inc."
    }
   },
@@ -67770,7 +68154,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Knapheide Manufacturing Company"
    }
   },
@@ -67806,7 +68190,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Komline-AquaShield"
    }
   },
@@ -67923,7 +68307,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "LAN Inc."
    }
   },
@@ -68067,7 +68451,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "LTAP"
    }
   },
@@ -68166,7 +68550,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Lane Enterprises Inc"
    }
   },
@@ -68319,7 +68703,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Lefixea Inc."
    }
   },
@@ -68679,7 +69063,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Liquitube Marketing International"
    }
   },
@@ -68796,7 +69180,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Logan Clutch Corp."
    }
   },
@@ -68814,7 +69198,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Lordon, Inc."
    }
   },
@@ -68913,7 +69297,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "MANCON"
    }
   },
@@ -69075,7 +69459,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "MRL Equipment Company, HOG Tecnologies, Blasters"
    }
   },
@@ -69210,7 +69594,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Maguire"
    }
   },
@@ -69273,7 +69657,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Mansfield Energy"
    }
   },
@@ -69282,7 +69666,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Mantis"
    }
   },
@@ -69309,7 +69693,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Marcus Construction Company"
    }
   },
@@ -69498,7 +69882,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Mean Green Electric Mowers"
    }
   },
@@ -69507,7 +69891,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Mecalac North America"
    }
   },
@@ -69552,7 +69936,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Mel Northey Co. Inc."
    }
   },
@@ -69561,7 +69945,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Menzi USA"
    }
   },
@@ -69606,7 +69990,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Meridian Rapid Defense Group"
    }
   },
@@ -69813,7 +70197,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Minicam"
    }
   },
@@ -70047,7 +70431,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Mohawk Lifts/Hunter Engineering"
    }
   },
@@ -70083,7 +70467,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Montage Enterprises"
    }
   },
@@ -70443,7 +70827,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "NCTech"
    }
   },
@@ -70560,7 +70944,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "NNA Surety Bonds"
    }
   },
@@ -70587,7 +70971,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "NOISE-STOP \u00ae The Urban Soundproofing"
    }
   },
@@ -70659,7 +71043,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "NS Truck Washing Systems"
    }
   },
@@ -70767,7 +71151,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "National Association of State Procurement Officials"
    }
   },
@@ -70875,7 +71259,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "National Highway Products, Inc."
    }
   },
@@ -71001,7 +71385,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "National Rent-A-Fence"
    }
   },
@@ -71073,7 +71457,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Natrx, Inc"
    }
   },
@@ -71253,7 +71637,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Nite Beam Products"
    }
   },
@@ -71289,7 +71673,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "NoTraffic and Texas Highway Products"
    }
   },
@@ -71325,7 +71709,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Noregon Systems"
    }
   },
@@ -71352,7 +71736,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "North American Rescue"
    }
   },
@@ -71361,7 +71745,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "North American Society for Trenchless Technology (NASTT)"
    }
   },
@@ -71451,7 +71835,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "ODRA Road Sweepers"
    }
   },
@@ -71505,7 +71889,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Ochoco Mfg. Corp. (OMCO)"
    }
   },
@@ -71604,7 +71988,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Omega Liner Company, Inc."
    }
   },
@@ -71676,7 +72060,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Ontario Bollards Inc"
    }
   },
@@ -71793,7 +72177,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Orbital Installation Technologies"
    }
   },
@@ -72117,7 +72501,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Pac-Mac"
    }
   },
@@ -72216,7 +72600,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Par-Kan Company"
    }
   },
@@ -72315,7 +72699,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Partners for Public Good"
    }
   },
@@ -72513,7 +72897,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Perma-Patch"
    }
   },
@@ -72531,7 +72915,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Petersen Industries, Inc."
    }
   },
@@ -73251,7 +73635,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Precision Concrete Cutting"
    }
   },
@@ -73269,7 +73653,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Precision Infrastructure Management"
    }
   },
@@ -73404,7 +73788,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "ProCom Headsets"
    }
   },
@@ -73755,7 +74139,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Purple Wave Auction"
    }
   },
@@ -73827,7 +74211,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Quick Dam"
    }
   },
@@ -73935,7 +74319,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "RAVO"
    }
   },
@@ -73953,7 +74337,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "RC Mowers"
    }
   },
@@ -74079,7 +74463,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "RJN Group"
    }
   },
@@ -74115,7 +74499,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "RTC Manufacturing Inc."
    }
   },
@@ -74241,7 +74625,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Ramudden Urban Solutions"
    }
   },
@@ -74295,7 +74679,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Ready Mixer"
    }
   },
@@ -74520,7 +74904,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Retem Steel"
    }
   },
@@ -74628,7 +75012,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Ring-O-Matic"
    }
   },
@@ -74637,7 +75021,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Rinker Materials"
    }
   },
@@ -74646,7 +75030,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Ripagreen"
    }
   },
@@ -74691,7 +75075,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Roadsafe Traffic Systems Inc. & Innovative Access Solutions"
    }
   },
@@ -74700,7 +75084,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Roadway Asset Services"
    }
   },
@@ -74871,7 +75255,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "RootX Company"
    }
   },
@@ -74970,7 +75354,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Royal Truck & Equipment"
    }
   },
@@ -75015,7 +75399,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Rush Refuse Systems"
    }
   },
@@ -75033,7 +75417,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Rynse"
    }
   },
@@ -75087,7 +75471,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "SAFEbuilt"
    }
   },
@@ -75123,7 +75507,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "SCHAEFER PLASTICS"
    }
   },
@@ -75348,7 +75732,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "SPL"
    }
   },
@@ -75438,7 +75822,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "STUDSON"
    }
   },
@@ -75546,7 +75930,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Safe Site Utility Services"
    }
   },
@@ -75609,7 +75993,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Safety Technologies, Inc."
    }
   },
@@ -75663,7 +76047,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Sames Auto Group"
    }
   },
@@ -75879,7 +76263,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "SealMaster"
    }
   },
@@ -75897,7 +76281,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Sealing Systems, Inc."
    }
   },
@@ -75942,7 +76326,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Seek Thermal"
    }
   },
@@ -76257,7 +76641,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Siemens"
    }
   },
@@ -76536,7 +76920,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Snap Tite/ISCO"
    }
   },
@@ -76545,7 +76929,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Sno-Biz"
    }
   },
@@ -76572,7 +76956,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "SoilFreeze, Inc."
    }
   },
@@ -76581,7 +76965,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Solarpath Inc."
    }
   },
@@ -76590,7 +76974,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Solera Solar Lighting"
    }
   },
@@ -76599,7 +76983,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Solutions RG2S Inc."
    }
   },
@@ -76626,7 +77010,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Soppec"
    }
   },
@@ -76644,7 +77028,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "SoundOff Signal"
    }
   },
@@ -76689,7 +77073,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Sourcewell"
    }
   },
@@ -76743,7 +77127,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Sowells Consulting Engineers"
    }
   },
@@ -76861,6 +77245,15 @@
    "basis": "conference",
    "source": {
     "url": "https://www.naco.org/event/2026-naco-annual-conference-exposition",
+    "quote": "Spectrum Business"
+   }
+  },
+  {
+   "supplier_id": "spectrum-business",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://cosn2026.eventscribe.net/sponsors.asp?pfp=Sponsors",
     "quote": "Spectrum Business"
    }
   },
@@ -77040,7 +77433,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Sprung Structures"
    }
   },
@@ -77112,7 +77505,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Stalker Street Dynamics"
    }
   },
@@ -77283,7 +77676,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Street Smart Rentals, LLC"
    }
   },
@@ -77328,7 +77721,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Streetscapes Inc."
    }
   },
@@ -77499,7 +77892,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Surface Systems and Instruments, Inc"
    }
   },
@@ -77508,7 +77901,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Surface Tech LLC"
    }
   },
@@ -77553,7 +77946,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Switch-N-Go"
    }
   },
@@ -77598,7 +77991,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Synapse ITS"
    }
   },
@@ -77625,7 +78018,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Syntech Systems, Inc./FuelMaster"
    }
   },
@@ -77697,7 +78090,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "TAPCO (Traffic and Parking Control Co., Inc.)"
    }
   },
@@ -77724,7 +78117,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "TBL Durables US Inc."
    }
   },
@@ -78156,7 +78549,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Tennant Sales And Services"
    }
   },
@@ -78219,7 +78612,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Texas Asphalt Pavement Association"
    }
   },
@@ -78282,7 +78675,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "The EZ Street Company"
    }
   },
@@ -78381,7 +78774,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "The Municipal Magazine"
    }
   },
@@ -78444,7 +78837,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "The Public Group , Public Surplus"
    }
   },
@@ -78471,7 +78864,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "The Sandbagger LLC"
    }
   },
@@ -78507,7 +78900,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "The Temp Fence Store"
    }
   },
@@ -78606,7 +78999,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Thompson Consulting Services"
    }
   },
@@ -78624,7 +79017,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Tiger Eye Engineering LLC"
    }
   },
@@ -78948,7 +79341,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "TreeDiaper"
    }
   },
@@ -78984,7 +79377,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Trick Shot Sustainable Products"
    }
   },
@@ -79191,7 +79584,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "U.S. Flood Control Corp"
    }
   },
@@ -79353,7 +79746,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "UTA EEC TxLTAP"
    }
   },
@@ -79425,7 +79818,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Unique Paving Materials Corp."
    }
   },
@@ -79463,6 +79856,15 @@
    "source": {
     "url": "https://www.naco.org/event/2026-naco-annual-conference-exposition",
     "quote": "United Rentals"
+   }
+  },
+  {
+   "supplier_id": "united-rentals-inc",
+   "industry": "public-works/fleet-and-asset-mgmt",
+   "basis": "own_site",
+   "source": {
+    "url": "https://www.unitedrentals.com",
+    "quote": "Break Down Data Silos with an Open Fleet Management Platform"
    }
   },
   {
@@ -79614,7 +80016,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Utility Business Media, Inc."
    }
   },
@@ -79749,7 +80151,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Vanguard ADA Systems"
    }
   },
@@ -79812,7 +80214,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Vector Disease Control International (VDCI)"
    }
   },
@@ -79857,7 +80259,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Ver-Mac Inc."
    }
   },
@@ -79893,7 +80295,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Veregy"
    }
   },
@@ -80001,7 +80403,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Viking Industrial Painting"
    }
   },
@@ -80199,7 +80601,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Vulcan Signs"
    }
   },
@@ -80208,7 +80610,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "W.R. Meadows"
    }
   },
@@ -80262,7 +80664,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "WCCTV"
    }
   },
@@ -80541,7 +80943,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Walter P Moore"
    }
   },
@@ -80685,7 +81087,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Weedoo"
    }
   },
@@ -80748,7 +81150,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "West Coast Arborists, Inc."
    }
   },
@@ -80793,7 +81195,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Westwood"
    }
   },
@@ -80910,7 +81312,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Willdan"
    }
   },
@@ -80982,7 +81384,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Winter Equipment Company"
    }
   },
@@ -81054,7 +81456,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Wood Chipper Safety Shield. LLC"
    }
   },
@@ -81297,7 +81699,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "ZWAGZ by ZZ2"
    }
   },
@@ -81360,7 +81762,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "Zilla Corporation"
    }
   },
@@ -81378,7 +81780,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "allwater"
    }
   },
@@ -81387,7 +81789,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "archSCAN LLC"
    }
   },
@@ -81441,7 +81843,7 @@
    "industry": "public-works/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://www.apwa.org/events/pwx-conference/",
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
     "quote": "ecoPoste North"
    }
   },
@@ -83751,6 +84153,15 @@
   },
   {
    "supplier_id": "cherry-bekaert",
+   "industry": "general-gov/finance-and-erp",
+   "basis": "own_site",
+   "source": {
+    "url": "https://www.cbh.com",
+    "quote": "Grant Accounting Services for NIH, DOE and NSF Award Recipients"
+   }
+  },
+  {
+   "supplier_id": "cherry-bekaert",
    "industry": "higher-education/business-and-finance",
    "basis": "conference",
    "source": {
@@ -83764,6 +84175,15 @@
    "basis": "conference",
    "source": {
     "url": "https://exhibits.nacuboannualmeeting.org/2026/exhibitor_list.cfm",
+    "quote": "Citi"
+   }
+  },
+  {
+   "supplier_id": "citi",
+   "industry": "health-human-services/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://aphsa.org/national-summit/sponsors/",
     "quote": "Citi"
    }
   },
@@ -95445,7 +95865,7 @@
    "industry": "health-human-services/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://aphsa.org/national-summit/",
+    "url": "https://aphsa.org/national-summit/sponsors/",
     "quote": "Milliman"
    }
   },
@@ -95454,7 +95874,7 @@
    "industry": "health-human-services/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://aphsa.org/national-summit/",
+    "url": "https://aphsa.org/national-summit/sponsors/",
     "quote": "ICF"
    }
   },
@@ -95463,7 +95883,7 @@
    "industry": "health-human-services/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://aphsa.org/national-summit/",
+    "url": "https://aphsa.org/national-summit/sponsors/",
     "quote": "Administration for Children & Families"
    }
   },
@@ -95472,7 +95892,7 @@
    "industry": "health-human-services/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://aphsa.org/national-summit/",
+    "url": "https://aphsa.org/national-summit/sponsors/",
     "quote": "Child Welfare Information Gateway"
    }
   },
@@ -95481,7 +95901,7 @@
    "industry": "health-human-services/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://aphsa.org/national-summit/",
+    "url": "https://aphsa.org/national-summit/sponsors/",
     "quote": "FFTA"
    }
   },
@@ -95490,7 +95910,7 @@
    "industry": "health-human-services/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://aphsa.org/national-summit/",
+    "url": "https://aphsa.org/national-summit/sponsors/",
     "quote": "Grandfamilies & Kinship Support Network/Generations United"
    }
   },
@@ -95499,7 +95919,7 @@
    "industry": "health-human-services/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://aphsa.org/national-summit/",
+    "url": "https://aphsa.org/national-summit/sponsors/",
     "quote": "InApp"
    }
   },
@@ -95508,7 +95928,7 @@
    "industry": "health-human-services/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://aphsa.org/national-summit/",
+    "url": "https://aphsa.org/national-summit/sponsors/",
     "quote": "National Association of Welfare Research and Statistics (NAWRS)"
    }
   },
@@ -95517,7 +95937,7 @@
    "industry": "health-human-services/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://aphsa.org/national-summit/",
+    "url": "https://aphsa.org/national-summit/sponsors/",
     "quote": "National Center for Adoption Competent Mental Health Services"
    }
   },
@@ -95526,7 +95946,7 @@
    "industry": "health-human-services/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://aphsa.org/national-summit/",
+    "url": "https://aphsa.org/national-summit/sponsors/",
     "quote": "National Center on Substance Abuse and Child Welfare"
    }
   },
@@ -95535,7 +95955,7 @@
    "industry": "health-human-services/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://aphsa.org/national-summit/",
+    "url": "https://aphsa.org/national-summit/sponsors/",
     "quote": "Public Consulting Group"
    }
   },
@@ -95553,7 +95973,7 @@
    "industry": "health-human-services/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://aphsa.org/national-summit/",
+    "url": "https://aphsa.org/national-summit/sponsors/",
     "quote": "Shine Early"
    }
   },
@@ -95562,7 +95982,7 @@
    "industry": "health-human-services/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://aphsa.org/national-summit/",
+    "url": "https://aphsa.org/national-summit/sponsors/",
     "quote": "Sivic Solutions Group"
    }
   },
@@ -95571,7 +95991,7 @@
    "industry": "health-human-services/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://aphsa.org/national-summit/",
+    "url": "https://aphsa.org/national-summit/sponsors/",
     "quote": "Social Current"
    }
   },
@@ -95589,7 +96009,7 @@
    "industry": "health-human-services/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://aphsa.org/national-summit/",
+    "url": "https://aphsa.org/national-summit/sponsors/",
     "quote": "Wilson Sheehan Lab for Economic Opportunities (LEO) at the University of Notre Dame"
    }
   },
@@ -95598,7 +96018,7 @@
    "industry": "health-human-services/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://aphsa.org/national-summit/",
+    "url": "https://aphsa.org/national-summit/sponsors/",
     "quote": "Wise Care Counts, LLC"
    }
   },
@@ -95607,7 +96027,7 @@
    "industry": "health-human-services/suppliers-and-services",
    "basis": "conference",
    "source": {
-    "url": "https://aphsa.org/national-summit/",
+    "url": "https://aphsa.org/national-summit/sponsors/",
     "quote": "YPTC"
    }
   },
@@ -99797,6 +100217,15 @@
    }
   },
   {
+   "supplier_id": "pwc",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "PwC"
+   }
+  },
+  {
    "supplier_id": "qlarant",
    "industry": "health-human-services/behavioral-health",
    "basis": "own_site",
@@ -100432,6 +100861,15 @@
    "basis": "conference",
    "source": {
     "url": "https://www.nascio.org/events/conferences/annual/sponsors/",
+    "quote": "Rubrik"
+   }
+  },
+  {
+   "supplier_id": "rubrik",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://cosn2026.eventscribe.net/sponsors.asp?pfp=Sponsors",
     "quote": "Rubrik"
    }
   },
@@ -101566,6 +102004,15 @@
    "basis": "conference",
    "source": {
     "url": "https://dt2026.mapyourshow.com/8_0/explore/exhibitor-alphalist.cfm",
+    "quote": "Fortinet"
+   }
+  },
+  {
+   "supplier_id": "fortinet",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://cosn2026.eventscribe.net/sponsors.asp?pfp=Sponsors",
     "quote": "Fortinet"
    }
   },
@@ -108919,6 +109366,15 @@
    "basis": "conference",
    "source": {
     "url": "https://weftec26.mapyourshow.com/8_0/explore/exhibitor-alphalist.cfm",
+    "quote": "Ramboll"
+   }
+  },
+  {
+   "supplier_id": "ramboll",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
     "quote": "Ramboll"
    }
   },
@@ -140141,6 +140597,528 @@
    "source": {
     "url": "https://www.wvlsc.org/sponsors-2026",
     "quote": "West Virginia Municipal League"
+   }
+  },
+  {
+   "supplier_id": "action-for-child-protection",
+   "industry": "health-human-services/child-and-family-services",
+   "basis": "own_site",
+   "source": {
+    "url": "https://action4cp.org/",
+    "quote": "Protecting the most vulnerable children and families has always been the work of child welfare."
+   }
+  },
+  {
+   "supplier_id": "9-rooftops",
+   "industry": "general-gov/citizen-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://nagc.com/page/2026communicationsschool",
+    "quote": "9 Rooftops"
+   }
+  },
+  {
+   "supplier_id": "american-university-school-of-communication",
+   "industry": "general-gov/citizen-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://nagc.com/page/2026communicationsschool",
+    "quote": "American University School of Communication"
+   }
+  },
+  {
+   "supplier_id": "graphtech",
+   "industry": "general-gov/citizen-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://nagc.com/page/2026communicationsschool",
+    "quote": "GraphTech"
+   }
+  },
+  {
+   "supplier_id": "triscari",
+   "industry": "general-gov/citizen-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://nagc.com/page/2026communicationsschool",
+    "quote": "Triscari"
+   }
+  },
+  {
+   "supplier_id": "university-of-delaware-m-a-in-strategic-communication",
+   "industry": "general-gov/citizen-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://nagc.com/page/2026communicationsschool",
+    "quote": "University of Delaware M.A. in Strategic Communication"
+   }
+  },
+  {
+   "supplier_id": "crowe",
+   "industry": "general-gov/finance-and-erp",
+   "basis": "own_site",
+   "source": {
+    "url": "https://www.crowe.com/",
+    "quote": "Get a risk-based financial statement audit with our high-quality, technology-powered approach."
+   }
+  },
+  {
+   "supplier_id": "the-iia-institute-of-internal-auditors",
+   "industry": "general-gov/finance-and-erp",
+   "basis": "own_site",
+   "source": {
+    "url": "https://www.theiia.org/PublicSector",
+    "quote": "Public sector auditors include anyone fulfilling an audit capacity and working in local, state, tribal, or federal government, or any publicly controlled or publicly funded agencies, enterprises, and other entities that deliver public programs, goods, or services."
+   }
+  },
+  {
+   "supplier_id": "uhy",
+   "industry": "general-gov/finance-and-erp",
+   "basis": "own_site",
+   "source": {
+    "url": "https://uhy-us.com/",
+    "quote": "Protecting Your Staffing Business from Payroll Fraud"
+   }
+  },
+  {
+   "supplier_id": "advanced-roadway-mfg-inc",
+   "industry": "public-works/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
+    "quote": "Advanced Roadway Mfg, Inc."
+   }
+  },
+  {
+   "supplier_id": "d-h-equipment-ltd",
+   "industry": "public-works/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
+    "quote": "D&H Equipment, Ltd."
+   }
+  },
+  {
+   "supplier_id": "pro-pipe",
+   "industry": "public-works/water",
+   "basis": "own_site",
+   "source": {
+    "url": "https://propipe.com",
+    "quote": "Pipeline equipment & field services"
+   }
+  },
+  {
+   "supplier_id": "72east-llc",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "72East LLC"
+   }
+  },
+  {
+   "supplier_id": "aew-capital-management-l-p",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "AEW Capital Management, L.P."
+   }
+  },
+  {
+   "supplier_id": "akerman",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Akerman"
+   }
+  },
+  {
+   "supplier_id": "allen-matkins-leck-gamble-mallory-natsis-llp",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Allen Matkins Leck Gamble Mallory & Natsis LLP"
+   }
+  },
+  {
+   "supplier_id": "anf-group-inc",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "ANF Group, Inc."
+   }
+  },
+  {
+   "supplier_id": "bank-of-america",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Bank of America"
+   }
+  },
+  {
+   "supplier_id": "berkadia",
+   "industry": "housing-community-dev/housing-and-assistance",
+   "basis": "own_site",
+   "source": {
+    "url": "https://www.berkadia.com/",
+    "quote": "#2 Targeted Affordable Housing Lender"
+   }
+  },
+  {
+   "supplier_id": "bilzin-sumberg",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Bilzin Sumberg"
+   }
+  },
+  {
+   "supplier_id": "bohler",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "own_site",
+   "source": {
+    "url": "https://bohlerengineering.com/services/site-civil-engineering/",
+    "quote": "From zoning and utilities to environmental considerations, we evaluate critical site elements from the start."
+   }
+  },
+  {
+   "supplier_id": "cabot-properties",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Cabot Properties"
+   }
+  },
+  {
+   "supplier_id": "chicago-title-national-commercial-services",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Chicago Title - National Commercial Services"
+   }
+  },
+  {
+   "supplier_id": "citadel",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Citadel"
+   }
+  },
+  {
+   "supplier_id": "city-national-bank-of-florida",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "City National Bank of Florida"
+   }
+  },
+  {
+   "supplier_id": "city-permit-construction-consultants",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "City Permit Construction Consultants"
+   }
+  },
+  {
+   "supplier_id": "coastal-construction",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Coastal Construction"
+   }
+  },
+  {
+   "supplier_id": "colliers",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Colliers"
+   }
+  },
+  {
+   "supplier_id": "commonwealth-land-title-insurance-company",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Commonwealth Land Title Insurance Company"
+   }
+  },
+  {
+   "supplier_id": "corgan",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Corgan"
+   }
+  },
+  {
+   "supplier_id": "dart-enterprises-ltd",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Dart Enterprises LTD"
+   }
+  },
+  {
+   "supplier_id": "eastdil-secured-savills",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Eastdil Secured Savills"
+   }
+  },
+  {
+   "supplier_id": "eden-residential",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Eden Residential"
+   }
+  },
+  {
+   "supplier_id": "edsa",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "EDSA"
+   }
+  },
+  {
+   "supplier_id": "fidelity-national-financial",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Fidelity National Financial"
+   }
+  },
+  {
+   "supplier_id": "first-american-title-insurance-company",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "First American Title Insurance Company"
+   }
+  },
+  {
+   "supplier_id": "florida-international-university",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Florida International University"
+   }
+  },
+  {
+   "supplier_id": "florida-state-university",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Florida State University"
+   }
+  },
+  {
+   "supplier_id": "flow",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Flow"
+   }
+  },
+  {
+   "supplier_id": "franklin-street",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Franklin Street"
+   }
+  },
+  {
+   "supplier_id": "greenberg-traurig-llp",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Greenberg Traurig, LLP"
+   }
+  },
+  {
+   "supplier_id": "holland-knight-llp",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Holland & Knight, LLP"
+   }
+  },
+  {
+   "supplier_id": "housing-trust-group",
+   "industry": "housing-community-dev/housing-and-assistance",
+   "basis": "own_site",
+   "source": {
+    "url": "http://www.htgf.com/",
+    "quote": "Affordable Housing Finance"
+   }
+  },
+  {
+   "supplier_id": "integra-investments-llc",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Integra Investments LLC"
+   }
+  },
+  {
+   "supplier_id": "integra-realty-resources-inc",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Integra Realty Resources, Inc."
+   }
+  },
+  {
+   "supplier_id": "jll",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "JLL"
+   }
+  },
+  {
+   "supplier_id": "lasalle-investment-management",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "LaSalle Investment Management"
+   }
+  },
+  {
+   "supplier_id": "metlife-investment-management",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "MetLife Investment Management"
+   }
+  },
+  {
+   "supplier_id": "moss-construction",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Moss Construction"
+   }
+  },
+  {
+   "supplier_id": "newmark",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Newmark"
+   }
+  },
+  {
+   "supplier_id": "nova-southeastern-university-nsu",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Nova Southeastern University - NSU"
+   }
+  },
+  {
+   "supplier_id": "prophetic-software",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "own_site",
+   "source": {
+    "url": "https://www.propheticsoftware.ai/",
+    "quote": "Search entire markets by what you plan to build, see what the zoning actually allows, and know a site's unit yield in minutes instead of weeks."
+   }
+  },
+  {
+   "supplier_id": "saul-ewing-llp",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "Saul Ewing LLP"
+   }
+  },
+  {
+   "supplier_id": "udr-inc",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "UDR, Inc."
+   }
+  },
+  {
+   "supplier_id": "university-of-miami-school-of-architecture",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "University of Miami-School of Architecture"
+   }
+  },
+  {
+   "supplier_id": "woodworks-wood-products-council",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://fall.uli.org/sponsor/",
+    "quote": "WoodWorks - Wood Products Council"
+   }
+  },
+  {
+   "supplier_id": "k12-insight",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://cosn2026.eventscribe.net/sponsors.asp?pfp=Sponsors",
+    "quote": "K12 Insight"
+   }
+  },
+  {
+   "supplier_id": "second-life-mac",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://cosn2026.eventscribe.net/sponsors.asp?pfp=Sponsors",
+    "quote": "Second Life Mac"
    }
   }
  ]

@@ -223,7 +223,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Association of city-county communications professionals - exhibited at ICMA 2025, ICMA 2026",
+  "description": "Association of city-county communications professionals - exhibited at ICMA 2025, ICMA 2026, NAGC 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -236,7 +236,7 @@
   },
   "govtech": false,
   "vendor_type": "Association / Gov / Media",
-  "source": "ICMA 2025; ICMA 2026",
+  "source": "ICMA 2025; ICMA 2026; NAGC 2026",
   "researched": false
  },
  {
@@ -2504,7 +2504,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Short-term rental marketplace platform - exhibited at ICMA 2025, NACo 2026, NLC City Summit 2026, ICMA 2026, APA Planning 2026",
+  "description": "Short-term rental marketplace platform - exhibited at ICMA 2025, NACo 2026, NLC City Summit 2026, ICMA 2026, APA Planning 2026, ULI Fall Meeting 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -2517,7 +2517,7 @@
   },
   "govtech": false,
   "vendor_type": "Services (non-tech)",
-  "source": "ICMA 2025; NACo 2026; ICMA 2026; NLC City Summit 2026; APA Planning 2026",
+  "source": "ICMA 2025; NACo 2026; ICMA 2026; NLC City Summit 2026; APA Planning 2026; ULI Fall Meeting 2026",
   "researched": false
  },
  {
@@ -4835,7 +4835,7 @@
   "year_founded": null,
   "sector": "Parks & Rec",
   "category": "Suppliers & Services",
-  "description": "Athletic facility trade magazine and show - exhibited at AB Show 2026, NRPA 2026",
+  "description": "Athletic facility trade magazine and show - exhibited at AB Show 2026, NRPA 2026, NAYS 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -4848,7 +4848,7 @@
   },
   "govtech": false,
   "vendor_type": "Association / Gov / Media",
-  "source": "AB Show 2026; NRPA 2026",
+  "source": "AB Show 2026; NRPA 2026; NAYS 2026",
   "researched": false
  },
  {
@@ -5448,7 +5448,7 @@
   },
   "govtech": false,
   "vendor_type": "Distributor / Reseller / Co-op",
-  "source": "ICMA 2025; NIGP 2026",
+  "source": "ICMA 2025; NIGP 2026; CoSN 2026",
   "researched": false
  },
  {
@@ -6587,7 +6587,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Engineering / Consulting - exhibited at ICMA 2025, NRPA 2026, PWX 2026, NASCIO 2026, EDUCAUSE 2026, NAMPI 2026, APCO 2026, ICMA 2026, APA Texas Chapter 2026, APA Planning 2026",
+  "description": "Engineering / Consulting - exhibited at ICMA 2025, NRPA 2026, PWX 2026, NASCIO 2026, EDUCAUSE 2026, NAMPI 2026, APCO 2026, ICMA 2026, APA Texas Chapter 2026, APA Planning 2026, ALGA 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -6600,7 +6600,7 @@
   },
   "govtech": false,
   "vendor_type": "Engineering / Consulting",
-  "source": "ICMA 2025; NRPA 2026; PWX 2026; APCO 2026; EDUCAUSE 2026; NAMPI 2026; ICMA 2026; APA Texas Chapter 2026; APA Planning 2026",
+  "source": "ICMA 2025; NRPA 2026; PWX 2026; APCO 2026; EDUCAUSE 2026; NAMPI 2026; ICMA 2026; APA Texas Chapter 2026; APA Planning 2026; ALGA 2026",
   "researched": false
  },
  {
@@ -12561,7 +12561,7 @@
   },
   "govtech": false,
   "vendor_type": "Distributor / Reseller / Co-op",
-  "source": "NIGP 2026",
+  "source": "NIGP 2026; CoSN 2026",
   "researched": false
  },
  {
@@ -13340,7 +13340,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Disaster debris removal and recovery contractor - exhibited at NACo 2026",
+  "description": "Disaster debris removal and recovery contractor - exhibited at NACo 2026, PWX 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -13353,7 +13353,7 @@
   },
   "govtech": false,
   "vendor_type": "Services (non-tech)",
-  "source": "NACo 2026",
+  "source": "NACo 2026; PWX 2026",
   "researched": false
  },
  {
@@ -14697,7 +14697,7 @@
   },
   "govtech": false,
   "vendor_type": "Equipment / Components",
-  "source": "IACP 2026; NACo 2026; NSA 2026; Smart Cities Connect 2026; NCSL Legislative Summit 2026; FDIC International 2026",
+  "source": "IACP 2026; NACo 2026; NSA 2026; Smart Cities Connect 2026; NCSL Legislative Summit 2026; FDIC International 2026; CoSN 2026",
   "researched": false
  },
  {
@@ -14732,7 +14732,7 @@
   "year_founded": null,
   "sector": "Public Safety",
   "category": "Suppliers & Services",
-  "description": "Engineering / Consulting - exhibited at IACP 2026, GFOA 2026, NASWA 2025, NASCIO 2026, NCSEA 2026, APHSA 2026, EDUCAUSE 2026, Healthcare IT Connect 2026, NAMPI 2026, NHCAA 2025, Maryland Municipal League 2026, NCSEA Policy Forum 2027, ITS America 2026, IAEM 2026, NCPERS 2026, AGA PDT 2026",
+  "description": "Engineering / Consulting - exhibited at IACP 2026, GFOA 2026, NASWA 2025, NASCIO 2026, NCSEA 2026, APHSA 2026, EDUCAUSE 2026, Healthcare IT Connect 2026, NAMPI 2026, NHCAA 2025, Maryland Municipal League 2026, NCSEA Policy Forum 2027, ITS America 2026, IAEM 2026, NCPERS 2026, AGA PDT 2026, ULI Fall Meeting 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -14745,7 +14745,7 @@
   },
   "govtech": false,
   "vendor_type": "Engineering / Consulting",
-  "source": "IACP 2026; GFOA 2026; Healthcare IT Connect 2026; Maryland Municipal League 2026; NAMPI 2026; NCSEA 2026; NCSEA Policy Forum 2027; NHCAA 2025; ITS America 2026; IAEM 2026; NCPERS 2026; AGA PDT 2026",
+  "source": "IACP 2026; GFOA 2026; Healthcare IT Connect 2026; Maryland Municipal League 2026; NAMPI 2026; NCSEA 2026; NCSEA Policy Forum 2027; NHCAA 2025; ITS America 2026; IAEM 2026; NCPERS 2026; AGA PDT 2026; APHSA 2026; ULI Fall Meeting 2026",
   "researched": false
  },
  {
@@ -19338,7 +19338,7 @@
   "year_founded": null,
   "sector": "Public Safety",
   "category": "Suppliers & Services",
-  "description": "Association / Gov / Media - exhibited at NSA 2026, IAFC FRI 2026, FDIC International 2026, FDIC International 2027",
+  "description": "Association / Gov / Media - exhibited at NSA 2026, IAFC FRI 2026, FDIC International 2026, FDIC International 2027, PWX 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -19351,7 +19351,7 @@
   },
   "govtech": false,
   "vendor_type": "Association / Gov / Media",
-  "source": "NSA 2026; IAFC FRI 2026; FDIC International 2026; FDIC International 2027",
+  "source": "NSA 2026; IAFC FRI 2026; FDIC International 2026; FDIC International 2027; PWX 2026",
   "researched": false
  },
  {
@@ -22231,7 +22231,7 @@
   "year_founded": null,
   "sector": "Parks & Rec",
   "category": "Suppliers & Services",
-  "description": "Line striping and fluid handling equipment - exhibited at NRPA 2026",
+  "description": "Line striping and fluid handling equipment - exhibited at NRPA 2026, PWX 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -22244,7 +22244,7 @@
   },
   "govtech": false,
   "vendor_type": "Equipment / Components",
-  "source": "NRPA 2026",
+  "source": "NRPA 2026; PWX 2026",
   "researched": false
  },
  {
@@ -31660,7 +31660,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "MRO supply chain and logistics provider - exhibited at NIGP 2026, APTA 2026",
+  "description": "MRO supply chain and logistics provider - exhibited at NIGP 2026, APTA 2026, PWX 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -31673,7 +31673,7 @@
   },
   "govtech": false,
   "vendor_type": "Distributor / Reseller / Co-op",
-  "source": "NIGP 2026; APTA 2026",
+  "source": "NIGP 2026; APTA 2026; PWX 2026",
   "researched": false
  },
  {
@@ -36906,7 +36906,7 @@
   "year_founded": null,
   "sector": "Public Safety",
   "category": "Suppliers & Services",
-  "description": "Equipment / Components - exhibited at IACP 2026, IAFC FRI 2026, IAEM 2026, FDIC International 2026, FDIC International 2027",
+  "description": "Equipment / Components - exhibited at IACP 2026, IAFC FRI 2026, IAEM 2026, FDIC International 2026, FDIC International 2027, PWX 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -36919,7 +36919,7 @@
   },
   "govtech": false,
   "vendor_type": "Equipment / Components",
-  "source": "IACP 2026; IAFC FRI 2026; IAEM 2026; FDIC International 2026; FDIC International 2027",
+  "source": "IACP 2026; IAFC FRI 2026; IAEM 2026; FDIC International 2026; FDIC International 2027; PWX 2026",
   "researched": false
  },
  {
@@ -45904,7 +45904,7 @@
   "year_founded": null,
   "sector": "Parks & Rec",
   "category": "Suppliers & Services",
-  "description": "Equipment / Components - exhibited at NRPA 2026, Washington Recreation and Park Association 2026",
+  "description": "Equipment / Components - exhibited at NRPA 2026, Washington Recreation and Park Association 2026, NAYS 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -45917,7 +45917,7 @@
   },
   "govtech": false,
   "vendor_type": "Equipment / Components",
-  "source": "NRPA 2026; Washington Recreation and Park Association 2026",
+  "source": "NRPA 2026; Washington Recreation and Park Association 2026; NAYS 2026",
   "researched": false
  },
  {
@@ -49560,7 +49560,7 @@
   },
   "govtech": false,
   "vendor_type": "Distributor / Reseller / Co-op",
-  "source": "IACP 2026; NIGP 2026; NRPA 2026; PWX 2026; TechConnect 2026; AAAE 2026; IAFC FRI 2026; APCO 2026; NAPT Summit 2026; SWANA WASTECON 2025; SALGBA 2026; AAAE 2027; AASA 2026; SNA ANC 2027; Smart Cities Connect 2026; FDIC International 2026; FDIC International 2027",
+  "source": "IACP 2026; NIGP 2026; NRPA 2026; PWX 2026; TechConnect 2026; AAAE 2026; IAFC FRI 2026; APCO 2026; NAPT Summit 2026; SWANA WASTECON 2025; SALGBA 2026; AAAE 2027; AASA 2026; SNA ANC 2027; Smart Cities Connect 2026; FDIC International 2026; FDIC International 2027; CoSN 2026",
   "researched": false
  },
  {
@@ -50002,7 +50002,7 @@
   },
   "govtech": false,
   "vendor_type": "Services (non-tech)",
-  "source": "NACo 2026",
+  "source": "NACo 2026; CoSN 2026",
   "researched": false
  },
  {
@@ -52567,7 +52567,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Regenerative air street sweepers - exhibited at NIGP 2026, StormCon 2026, AAAE 2027",
+  "description": "Regenerative air street sweepers - exhibited at NIGP 2026, StormCon 2026, AAAE 2027, PWX 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -52580,7 +52580,7 @@
   },
   "govtech": false,
   "vendor_type": "Equipment / Components",
-  "source": "NIGP 2026; AAAE 2026; StormCon 2026; AAAE 2027",
+  "source": "NIGP 2026; AAAE 2026; StormCon 2026; AAAE 2027; PWX 2026",
   "researched": false
  },
  {
@@ -53912,7 +53912,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Distributor / Reseller / Co-op - exhibited at NACo 2026, NLC City Summit 2026",
+  "description": "Distributor / Reseller / Co-op - exhibited at NACo 2026, NLC City Summit 2026, PWX 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -53925,7 +53925,7 @@
   },
   "govtech": false,
   "vendor_type": "Distributor / Reseller / Co-op",
-  "source": "NACo 2026; ICMA 2026",
+  "source": "NACo 2026; ICMA 2026; PWX 2026",
   "researched": false
  },
  {
@@ -56604,7 +56604,7 @@
   "year_founded": null,
   "sector": "Parks & Rec",
   "category": "Suppliers & Services",
-  "description": "Distributor / Reseller / Co-op - exhibited at NRPA 2026",
+  "description": "Distributor / Reseller / Co-op - exhibited at NRPA 2026, PWX 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -56617,7 +56617,7 @@
   },
   "govtech": false,
   "vendor_type": "Distributor / Reseller / Co-op",
-  "source": "NRPA 2026",
+  "source": "NRPA 2026; PWX 2026",
   "researched": false
  },
  {
@@ -57527,7 +57527,7 @@
   "year_founded": null,
   "sector": "Public Safety",
   "category": "Suppliers & Services",
-  "description": "Message boards and traffic safety equipment - exhibited at IACP 2026",
+  "description": "Message boards and traffic safety equipment - exhibited at IACP 2026, PWX 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -57540,7 +57540,7 @@
   },
   "govtech": false,
   "vendor_type": "Equipment / Components",
-  "source": "IACP 2026",
+  "source": "IACP 2026; PWX 2026",
   "researched": false
  },
  {
@@ -61355,7 +61355,7 @@
   "year_founded": 1931,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Accounting, tax, and public-sector advisory services - exhibited at ICMA 2026, GFOA 2026, NLC City Summit 2026, PSHRA 2026, APPA Public Power 2026, NAHRO 2026, NatCon 2026, APA Planning 2026",
+  "description": "Accounting, tax, and public-sector advisory services - exhibited at ICMA 2026, GFOA 2026, NLC City Summit 2026, PSHRA 2026, APPA Public Power 2026, NAHRO 2026, NatCon 2026, APA Planning 2026, ALGA 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -61369,7 +61369,7 @@
   "govtech": false,
   "researched": false,
   "vendor_type": "Engineering / Consulting",
-  "source": "ICMA 2026; GFOA 2026; NAHRO 2026; NLC City Summit 2026; NatCon 2026; PSHRA 2026; APA Planning 2026"
+  "source": "ICMA 2026; GFOA 2026; NAHRO 2026; NLC City Summit 2026; NatCon 2026; PSHRA 2026; APA Planning 2026; ALGA 2026"
  },
  {
   "id": "bureau-veritas-north-america",
@@ -64283,7 +64283,7 @@
   "year_founded": null,
   "sector": "Airports & Aviation",
   "category": "Suppliers & Services",
-  "description": "Airport planning, design and engineering consultancy - exhibited at AAAE 2026, WEFTEC 2026, AAAE 2027, DISTRIBUTECH 2026, DISTRIBUTECH 2027, APA California Chapter 2026, APA North Carolina Chapter 2026, APA Quad State Conference 2026, APA Texas Chapter 2026, APA Virginia Chapter 2026",
+  "description": "Airport planning, design and engineering consultancy - exhibited at AAAE 2026, WEFTEC 2026, AAAE 2027, DISTRIBUTECH 2026, DISTRIBUTECH 2027, APA California Chapter 2026, APA North Carolina Chapter 2026, APA Quad State Conference 2026, APA Texas Chapter 2026, APA Virginia Chapter 2026, PWX 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -64297,7 +64297,7 @@
   "govtech": false,
   "researched": false,
   "vendor_type": "Engineering / Consulting",
-  "source": "AAAE 2026; WEFTEC 2026; AAAE 2027; DISTRIBUTECH 2026; DISTRIBUTECH 2027; APA California Chapter 2026; APA North Carolina Chapter 2026; APA Quad State Conference 2026; APA Texas Chapter 2026; APA Virginia Chapter 2026"
+  "source": "AAAE 2026; WEFTEC 2026; AAAE 2027; DISTRIBUTECH 2026; DISTRIBUTECH 2027; APA California Chapter 2026; APA North Carolina Chapter 2026; APA Quad State Conference 2026; APA Texas Chapter 2026; APA Virginia Chapter 2026; PWX 2026"
  },
  {
   "id": "kinley-construction",
@@ -66473,7 +66473,7 @@
   "year_founded": null,
   "sector": "Higher Education",
   "category": "Suppliers & Services",
-  "description": "Accounting and advisory services - exhibited at NACUBO 2026",
+  "description": "Accounting and advisory services - exhibited at NACUBO 2026, ALGA 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -66484,7 +66484,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: NACUBO 2026"
+  "source": "conference sweep: NACUBO 2026; ALGA 2026"
  },
  {
   "id": "citi",
@@ -66505,7 +66505,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: NACUBO 2026"
+  "source": "conference sweep: NACUBO 2026; APHSA 2026"
  },
  {
   "id": "cla-cliftonlarsonallen-llp",
@@ -66765,7 +66765,7 @@
   "year_founded": null,
   "sector": "Higher Education",
   "category": "Suppliers & Services",
-  "description": "Accounting and audit services - exhibited at NACUBO 2026, GFOA 2026, Iowa State Association of Counties 2026",
+  "description": "Accounting and audit services - exhibited at NACUBO 2026, GFOA 2026, Iowa State Association of Counties 2026, ALGA 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -66776,7 +66776,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: GFOA 2026; Iowa State Association of Counties 2026; NACUBO 2026"
+  "source": "conference sweep: GFOA 2026; Iowa State Association of Counties 2026; NACUBO 2026; ALGA 2026"
  },
  {
   "id": "gradguard",
@@ -67185,7 +67185,7 @@
   "year_founded": null,
   "sector": "Higher Education",
   "category": "Suppliers & Services",
-  "description": "Accounting and consulting services - exhibited at NACUBO 2026, GFOA 2026, PSHRA 2026, PTI 2026",
+  "description": "Accounting and consulting services - exhibited at NACUBO 2026, GFOA 2026, PSHRA 2026, PTI 2026, ALGA 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -67196,7 +67196,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: GFOA 2026; NACUBO 2026; PSHRA 2026; PTI 2026"
+  "source": "conference sweep: GFOA 2026; NACUBO 2026; PSHRA 2026; PTI 2026; ALGA 2026"
  },
  {
   "id": "porter-khouw-consulting-inc",
@@ -74465,7 +74465,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Accounting and advisory services - exhibited at GFOA 2026, NACUBO 2026",
+  "description": "Accounting and advisory services - exhibited at GFOA 2026, NACUBO 2026, ALGA 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -74476,7 +74476,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: GFOA 2026; NACUBO 2026"
+  "source": "conference sweep: GFOA 2026; NACUBO 2026; ALGA 2026"
  },
  {
   "id": "claremont-lincoln-university",
@@ -76114,7 +76114,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Government banking and treasury services - exhibited at GFOA 2026, USAging 2026, Housing Washington 2026",
+  "description": "Government banking and treasury services - exhibited at GFOA 2026, USAging 2026, Housing Washington 2026, ULI Fall Meeting 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -76125,7 +76125,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: GFOA 2026; Housing Washington 2026"
+  "source": "conference sweep: GFOA 2026; Housing Washington 2026; ULI Fall Meeting 2026"
  },
  {
   "id": "zions-bank",
@@ -89780,7 +89780,7 @@
   "year_founded": null,
   "sector": "Health & Human Services",
   "category": "Suppliers & Services",
-  "description": "Government program modernization consulting - exhibited at NASWA 2025, NCSEA 2026, Healthcare IT Connect 2026, NCSEA Policy Forum 2027",
+  "description": "Government program modernization consulting - exhibited at NASWA 2025, NCSEA 2026, Healthcare IT Connect 2026, NCSEA Policy Forum 2027, APHSA 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -89791,7 +89791,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: Healthcare IT Connect 2026; NCSEA 2026; NCSEA Policy Forum 2027"
+  "source": "conference sweep: Healthcare IT Connect 2026; NCSEA 2026; NCSEA Policy Forum 2027; APHSA 2026"
  },
  {
   "id": "ey",
@@ -91162,7 +91162,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: Healthcare IT Connect 2026; NAMPI 2026"
+  "source": "conference sweep: Healthcare IT Connect 2026; NAMPI 2026; APHSA 2026"
  },
  {
   "id": "verizon",
@@ -91226,7 +91226,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: GMIS International 2026"
  },
  {
   "id": "controlaltprotect",
@@ -91246,7 +91247,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: GMIS International 2026"
  },
  {
   "id": "global-solutions-group-inc",
@@ -91267,7 +91269,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: NAHRO 2026"
+  "source": "conference sweep: NAHRO 2026; GMIS International 2026"
  },
  {
   "id": "gmis-accreditation-program",
@@ -91308,7 +91310,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: FDIC International 2026"
+  "source": "conference sweep: FDIC International 2026; GMIS International 2026"
  },
  {
   "id": "itml-institute",
@@ -91328,7 +91330,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: GMIS International 2026"
  },
  {
   "id": "mra-international",
@@ -91348,7 +91351,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: GMIS International 2026"
  },
  {
   "id": "nfina-technologies",
@@ -91368,7 +91372,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: GMIS International 2026"
  },
  {
   "id": "otm-cyber",
@@ -91389,7 +91394,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: APCO 2026"
+  "source": "conference sweep: APCO 2026; GMIS International 2026"
  },
  {
   "id": "starnet-solutions-inc",
@@ -91409,7 +91414,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: GMIS International 2026"
  },
  {
   "id": "t-mobile",
@@ -91430,7 +91436,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: Maryland Municipal League 2026; Michigan Sheriffs Association 2026; IAEM 2026; FDIC International 2026; DISTRIBUTECH 2026; DISTRIBUTECH 2027",
+  "source": "conference sweep: Maryland Municipal League 2026; Michigan Sheriffs Association 2026; IAEM 2026; FDIC International 2026; DISTRIBUTECH 2026; DISTRIBUTECH 2027; GMIS International 2026",
   "also_known_as": [
    "T-Mobile for Business"
   ]
@@ -91453,7 +91459,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: GMIS International 2026"
  },
  {
   "id": "top-ten-usa-llc",
@@ -91473,7 +91480,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: GMIS International 2026"
  },
  {
   "id": "tracesecurity-llc",
@@ -91493,7 +91501,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: GMIS International 2026"
  },
  {
   "id": "mission-critical-partners",
@@ -91627,7 +91636,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "hpe",
@@ -91648,7 +91658,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: Maryland Municipal League 2026"
+  "source": "conference sweep: Maryland Municipal League 2026; CoSN 2026"
  },
  {
   "id": "funds-for-learning",
@@ -91668,7 +91678,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "cisco",
@@ -91688,7 +91699,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "cdw-education",
@@ -91708,7 +91720,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "secured-tech",
@@ -91771,7 +91784,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: Smart Cities Connect 2026"
+  "source": "conference sweep: Smart Cities Connect 2026; CoSN 2026"
  },
  {
   "id": "jar-systems",
@@ -91791,7 +91804,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "logitech",
@@ -91811,7 +91825,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "united-data-technologies",
@@ -91831,7 +91846,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "ctl-corporation",
@@ -91851,7 +91867,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "five-star-technology-solutions",
@@ -91871,7 +91888,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "learn21",
@@ -91891,7 +91909,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "ipevo",
@@ -91932,7 +91951,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "infocase",
@@ -91952,7 +91972,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "mission-telecom",
@@ -91972,7 +91993,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "prime-systems",
@@ -91992,7 +92014,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "camcor",
@@ -92012,7 +92035,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "arista",
@@ -92032,7 +92056,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "vivi",
@@ -92052,7 +92077,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "powergistics",
@@ -92072,7 +92098,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "mac-of-all-trades",
@@ -92092,7 +92119,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "k12-tech",
@@ -92112,7 +92140,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "nextivity",
@@ -92132,7 +92161,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "hovercam-eglass-pathway-innovations-inc",
@@ -92152,7 +92182,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "acer-america-corporation",
@@ -92172,7 +92203,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CoSN 2026"
  },
  {
   "id": "xpel-by-forward-edge",
@@ -92315,7 +92347,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APHSA 2026"
  },
  {
   "id": "human-services-group",
@@ -92335,7 +92368,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APHSA 2026"
  },
  {
   "id": "sellers-dorsey",
@@ -92355,7 +92389,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APHSA 2026"
  },
  {
   "id": "milliman",
@@ -92376,7 +92411,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: NatCon 2026"
+  "source": "conference sweep: NatCon 2026; APHSA 2026"
  },
  {
   "id": "icf",
@@ -92396,7 +92431,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APHSA 2026"
  },
  {
   "id": "administration-for-children-families",
@@ -102281,7 +102317,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Audit, assurance, tax and consulting firm whose Health Industries practice advises healthcare, pharmaceutical, life sciences and medical device organizations - exhibited at NAMPI 2026",
+  "description": "Audit, assurance, tax and consulting firm whose Health Industries practice advises healthcare, pharmaceutical, life sciences and medical device organizations - exhibited at NAMPI 2026, ULI Fall Meeting 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -102292,7 +102328,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: NAMPI 2026"
+  "source": "conference sweep: NAMPI 2026; ULI Fall Meeting 2026"
  },
  {
   "id": "qlarant",
@@ -103689,7 +103725,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "exhibited at MESC 2026",
+  "description": "exhibited at MESC 2026, GMIS International 2026, CoSN 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -103700,7 +103736,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: MESC 2026; NASCIO 2026"
+  "source": "conference sweep: MESC 2026; NASCIO 2026; GMIS International 2026; CoSN 2026"
  },
  {
   "id": "sas",
@@ -106296,7 +106332,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "exhibited at Connecticut Conference of Municipalities 2026, ITS America 2026, DISTRIBUTECH 2026, DISTRIBUTECH 2027",
+  "description": "exhibited at Connecticut Conference of Municipalities 2026, ITS America 2026, DISTRIBUTECH 2026, DISTRIBUTECH 2027, CoSN 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -106307,7 +106343,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: Connecticut Conference of Municipalities 2026; ITS America 2026; DISTRIBUTECH 2026; NASCIO 2026; DISTRIBUTECH 2027",
+  "source": "conference sweep: Connecticut Conference of Municipalities 2026; ITS America 2026; DISTRIBUTECH 2026; NASCIO 2026; DISTRIBUTECH 2027; CoSN 2026",
   "also_known_as": [
    "Fortinet - NA"
   ]
@@ -125092,7 +125128,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "exhibited at WEFTEC 2026",
+  "description": "exhibited at WEFTEC 2026, ULI Fall Meeting 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -125103,7 +125139,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: WEFTEC 2026"
+  "source": "conference sweep: WEFTEC 2026; ULI Fall Meeting 2026"
  },
  {
   "id": "rausch-usa",
@@ -140459,7 +140495,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "exhibited at SWANA WASTECON 2025",
+  "description": "exhibited at SWANA WASTECON 2025, PWX 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -140470,7 +140506,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: SWANA WASTECON 2025"
+  "source": "conference sweep: SWANA WASTECON 2025; PWX 2026"
  },
  {
   "id": "scs-engineers",
@@ -192380,7 +192416,7 @@
   "year_founded": null,
   "sector": "Housing & Community Dev",
   "category": "Suppliers & Services",
-  "description": "exhibited at APA Texas Chapter 2026",
+  "description": "exhibited at APA Texas Chapter 2026, ULI Fall Meeting 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -192391,7 +192427,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: APA Texas Chapter 2026"
+  "source": "conference sweep: APA Texas Chapter 2026; ULI Fall Meeting 2026"
  },
  {
   "id": "grapevine-texas-planning-services",
@@ -198663,6 +198699,1166 @@
   "sector": "Housing & Community Dev",
   "category": "Suppliers & Services",
   "description": "exhibited at APA West Virginia Chapter 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "action-for-child-protection",
+  "name": "Action for Child Protection",
+  "website": "https://action4cp.org/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at APHSA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "9-rooftops",
+  "name": "9 Rooftops",
+  "website": "https://www.9rooftops.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NAGC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "american-university-school-of-communication",
+  "name": "American University School of Communication",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NAGC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "graphtech",
+  "name": "GraphTech",
+  "website": "https://thinkgraphtech.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NAGC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "triscari",
+  "name": "Triscari",
+  "website": "https://triscari.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NAGC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "university-of-delaware-m-a-in-strategic-communication",
+  "name": "University of Delaware M.A. in Strategic Communication",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NAGC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "crowe",
+  "name": "Crowe",
+  "website": "https://www.crowe.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ALGA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "the-iia-institute-of-internal-auditors",
+  "name": "The IIA (Institute of Internal Auditors)",
+  "website": "https://www.theiia.org/PublicSector",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ALGA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "uhy",
+  "name": "UHY",
+  "website": "https://uhy-us.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ALGA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "advanced-roadway-mfg-inc",
+  "name": "Advanced Roadway Mfg, Inc.",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at PWX 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "d-h-equipment-ltd",
+  "name": "D&H Equipment, Ltd.",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at PWX 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "pro-pipe",
+  "name": "Pro-Pipe",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at PWX 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "72east-llc",
+  "name": "72East LLC",
+  "website": "https://www.72east.capital/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "aew-capital-management-l-p",
+  "name": "AEW Capital Management, L.P.",
+  "website": "https://www.aew.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "akerman",
+  "name": "Akerman",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "allen-matkins-leck-gamble-mallory-natsis-llp",
+  "name": "Allen Matkins Leck Gamble Mallory & Natsis LLP",
+  "website": "http://www.allenmatkins.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "anf-group-inc",
+  "name": "ANF Group, Inc.",
+  "website": "http://www.anfgroup.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "bank-of-america",
+  "name": "Bank of America",
+  "website": "https://business.bofa.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "berkadia",
+  "name": "Berkadia",
+  "website": "https://www.berkadia.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "bilzin-sumberg",
+  "name": "Bilzin Sumberg",
+  "website": "https://www.bilzin.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "bohler",
+  "name": "Bohler",
+  "website": "http://bohlerengineering.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "cabot-properties",
+  "name": "Cabot Properties",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "chicago-title-national-commercial-services",
+  "name": "Chicago Title - National Commercial Services",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "citadel",
+  "name": "Citadel",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "city-national-bank-of-florida",
+  "name": "City National Bank of Florida",
+  "website": "https://www.citynational.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "city-permit-construction-consultants",
+  "name": "City Permit Construction Consultants",
+  "website": "https://citypermit.us/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "coastal-construction",
+  "name": "Coastal Construction",
+  "website": "http://coastalconstruction.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "colliers",
+  "name": "Colliers",
+  "website": "http://www.colliers.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "commonwealth-land-title-insurance-company",
+  "name": "Commonwealth Land Title Insurance Company",
+  "website": "https://cltic.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "corgan",
+  "name": "Corgan",
+  "website": "https://www.corgan.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "dart-enterprises-ltd",
+  "name": "Dart Enterprises LTD",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "eastdil-secured-savills",
+  "name": "Eastdil Secured Savills",
+  "website": "https://www.eastdilsecured.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "eden-residential",
+  "name": "Eden Residential",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "edsa",
+  "name": "EDSA",
+  "website": "http://www.edsaplan.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "fidelity-national-financial",
+  "name": "Fidelity National Financial",
+  "website": "https://fntic.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "first-american-title-insurance-company",
+  "name": "First American Title Insurance Company",
+  "website": "http://www.firstam.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "florida-international-university",
+  "name": "Florida International University",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "florida-state-university",
+  "name": "Florida State University",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "flow",
+  "name": "Flow",
+  "website": "https://flow.life/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "franklin-street",
+  "name": "Franklin Street",
+  "website": "http://www.franklinstreetfinancial.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "greenberg-traurig-llp",
+  "name": "Greenberg Traurig, LLP",
+  "website": "http://www.gtlaw.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "holland-knight-llp",
+  "name": "Holland & Knight, LLP",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "housing-trust-group",
+  "name": "Housing Trust Group",
+  "website": "http://www.htgf.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "integra-investments-llc",
+  "name": "Integra Investments LLC",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "integra-realty-resources-inc",
+  "name": "Integra Realty Resources, Inc.",
+  "website": "https://www.irr.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "jll",
+  "name": "JLL",
+  "website": "https://www.us.jll.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "lasalle-investment-management",
+  "name": "LaSalle Investment Management",
+  "website": "https://www.lasalle.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "metlife-investment-management",
+  "name": "MetLife Investment Management",
+  "website": "https://investments.metlife.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "moss-construction",
+  "name": "Moss Construction",
+  "website": "https://moss.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "newmark",
+  "name": "Newmark",
+  "website": "http://www.ngkf.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "nova-southeastern-university-nsu",
+  "name": "Nova Southeastern University - NSU",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "prophetic-software",
+  "name": "Prophetic Software",
+  "website": "https://www.propheticsoftware.ai/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "saul-ewing-llp",
+  "name": "Saul Ewing LLP",
+  "website": "https://www.saul.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "udr-inc",
+  "name": "UDR, Inc.",
+  "website": "http://www.udr.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "university-of-miami-school-of-architecture",
+  "name": "University of Miami-School of Architecture",
+  "website": "http://miami.edu/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "woodworks-wood-products-council",
+  "name": "WoodWorks - Wood Products Council",
+  "website": "http://www.woodworks.org/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at ULI Fall Meeting 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "k12-insight",
+  "name": "K12 Insight",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CoSN 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "second-life-mac",
+  "name": "Second Life Mac",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CoSN 2026",
   "ats": {
    "type": "unknown",
    "ref": null

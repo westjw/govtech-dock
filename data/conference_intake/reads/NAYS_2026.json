@@ -1,0 +1,38 @@
+[
+ {
+  "file": "exhibitors_NAYS_2026.json",
+  "event": "NAYS 2026",
+  "name": "Athletic Business",
+  "verdict": "supplier",
+  "why": "Trade publication and AB Show organiser for athletics/recreation facilities; media",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NAYS_2026.json",
+  "event": "NAYS 2026",
+  "name": "BAND",
+  "verdict": "vendor",
+  "why": "Group communication app (posts, calendars, chat, polls) for teams, leagues and schools; already on the board as a vendor",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NAYS_2026.json",
+  "event": "NAYS 2026",
+  "name": "Matterhorn",
+  "verdict": "supplier",
+  "why": "Floor note says its logo links to NAYS's own insurance page, so this is NAYS's insurance provider, not the board's Court Innovations Matterhorn (court ODR); insurer",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NAYS_2026.json",
+  "event": "NAYS 2026",
+  "name": "Score Sports",
+  "verdict": "supplier",
+  "why": "Youth sports uniform and apparel maker (scoresports.com); already a filed supplier",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ }
+]

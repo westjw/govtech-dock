@@ -7504,5 +7504,75 @@
   "vertical": null,
   "description": null,
   "source_event": "IAEM 2026"
+ },
+ {
+  "name": "Cision",
+  "website": "https://www.cision.com/",
+  "vertical": null,
+  "description": null,
+  "source_event": "NAGC 2026"
+ },
+ {
+  "name": "DataSnipper",
+  "website": "https://www.datasnipper.com/",
+  "vertical": null,
+  "description": null,
+  "source_event": "ALGA 2026"
+ },
+ {
+  "name": "Empowered Systems",
+  "website": "https://empoweredsystems.com/",
+  "vertical": null,
+  "description": null,
+  "source_event": "ALGA 2026"
+ },
+ {
+  "name": "Mission Mark",
+  "website": "https://missionmark.com/",
+  "vertical": null,
+  "description": null,
+  "source_event": "ALGA 2026"
+ },
+ {
+  "name": "Optro",
+  "website": "https://optro.ai/",
+  "vertical": null,
+  "description": null,
+  "source_event": "ALGA 2026"
+ },
+ {
+  "name": "Suralink",
+  "website": "https://www.suralink.com/",
+  "vertical": null,
+  "description": null,
+  "source_event": "ALGA 2026"
+ },
+ {
+  "name": "Unified Audit",
+  "website": "https://www.unifiedaudit.com/",
+  "vertical": null,
+  "description": null,
+  "source_event": "ALGA 2026"
+ },
+ {
+  "name": "Wolters Kluwer TeamMate",
+  "website": "https://www.teammatesolutions.com/",
+  "vertical": null,
+  "description": null,
+  "source_event": "ALGA 2026"
+ },
+ {
+  "name": "Kruvex",
+  "website": null,
+  "vertical": null,
+  "description": null,
+  "source_event": "PWX 2026"
+ },
+ {
+  "name": "CoStar Group",
+  "website": "https://www.costargroup.com/",
+  "vertical": null,
+  "description": null,
+  "source_event": "ULI Fall Meeting 2026"
  }
 ]

@@ -1,0 +1,2008 @@
+{
+ "event_tag": "PWX 2026",
+ "conference": "APWA PWX",
+ "found": true,
+ "source_url": "https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E",
+ "source_note": "Read on 2026-12-16 by Claude in the desktop app's built-in browser (the crawler is refused) from the PWX 2026 Exhibit Hall Map's exhibitor list (linked from apwa.org's PWX page); the show organiser's 'zPWX Admin' booth left out. Names only: the list links each booth to the event app, not to the company's site. 486 name(s), 0 with a website the page linked. Names only.",
+ "exhibitors": [
+  {
+   "name": "1-800-SWEEPER",
+   "website": null
+  },
+  {
+   "name": "ACP International/SA-SO",
+   "website": null
+  },
+  {
+   "name": "ADA Solutions, a Division of SureWerx USA",
+   "website": null
+  },
+  {
+   "name": "Advanced Drainage Systems, Inc.",
+   "website": null
+  },
+  {
+   "name": "Advanced Roadway Mfg, Inc.",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: A roadway equipment manufacturer ('Mfg') at the public works expo. Equipment maker, not software.",
+   "read": {
+    "verdict": "supplier",
+    "why": "A roadway equipment manufacturer ('Mfg') at the public works expo. Equipment maker, not software.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Advanced Security Technologies LLC",
+   "website": null
+  },
+  {
+   "name": "Adventus Materials",
+   "website": null
+  },
+  {
+   "name": "Aebi Schmidt Group",
+   "website": null
+  },
+  {
+   "name": "Agria-Werke GmbH",
+   "website": null
+  },
+  {
+   "name": "Airstar America, Inc.",
+   "website": null
+  },
+  {
+   "name": "Alamo Group Inc.",
+   "website": null
+  },
+  {
+   "name": "Alamo Group Operator Safety Training",
+   "website": null
+  },
+  {
+   "name": "Alchatek",
+   "website": null
+  },
+  {
+   "name": "All Traffic Solutions",
+   "website": null
+  },
+  {
+   "name": "Allegiant Generator Services NA",
+   "website": null
+  },
+  {
+   "name": "AllTerra",
+   "website": null
+  },
+  {
+   "name": "allwater",
+   "website": null
+  },
+  {
+   "name": "Alta Grid",
+   "website": null
+  },
+  {
+   "name": "Altoz",
+   "website": null
+  },
+  {
+   "name": "American Concrete Pavement Association",
+   "website": null
+  },
+  {
+   "name": "American Highway Products",
+   "website": null
+  },
+  {
+   "name": "AMS",
+   "website": null
+  },
+  {
+   "name": "Apex Dispensing Systems",
+   "website": null
+  },
+  {
+   "name": "Aquaphalt",
+   "website": null
+  },
+  {
+   "name": "Aquarius Systems",
+   "website": null
+  },
+  {
+   "name": "archSCAN LLC",
+   "website": null
+  },
+  {
+   "name": "Ariens Company",
+   "website": null
+  },
+  {
+   "name": "Aries Industries Inc.",
+   "website": null
+  },
+  {
+   "name": "Arkon Mounts",
+   "website": null
+  },
+  {
+   "name": "ARX Perimeters",
+   "website": null
+  },
+  {
+   "name": "Asphalt Pavement Alliance",
+   "website": null
+  },
+  {
+   "name": "Asphalt Zipper, Inc.",
+   "website": null
+  },
+  {
+   "name": "AssetWorks EAM",
+   "website": null
+  },
+  {
+   "name": "ATG USA",
+   "website": null
+  },
+  {
+   "name": "Atlan Stormwater",
+   "website": null
+  },
+  {
+   "name": "Atlas Jetters",
+   "website": null
+  },
+  {
+   "name": "AtlasView",
+   "website": null
+  },
+  {
+   "name": "Atmax Equipment Co.",
+   "website": null
+  },
+  {
+   "name": "AtomAI Solutions",
+   "website": null
+  },
+  {
+   "name": "Aurigo Software Technologies Inc.",
+   "website": null
+  },
+  {
+   "name": "AutoZone Parts, Inc.",
+   "website": null
+  },
+  {
+   "name": "Avolve",
+   "website": null
+  },
+  {
+   "name": "Azuga",
+   "website": null
+  },
+  {
+   "name": "Badger Meter",
+   "website": null
+  },
+  {
+   "name": "Baseline Telematics",
+   "website": null
+  },
+  {
+   "name": "Basic Equipment",
+   "website": null
+  },
+  {
+   "name": "Bass & Hays Foundry",
+   "website": null
+  },
+  {
+   "name": "Beacon Bid",
+   "website": null
+  },
+  {
+   "name": "Beam Global",
+   "website": null
+  },
+  {
+   "name": "Benesch",
+   "website": null
+  },
+  {
+   "name": "Bergkamp Inc.",
+   "website": null
+  },
+  {
+   "name": "BerryDunn",
+   "website": null
+  },
+  {
+   "name": "Blackburn Manufacturing",
+   "website": null
+  },
+  {
+   "name": "Blair Corporation",
+   "website": null
+  },
+  {
+   "name": "Blickfeld North America, Inc.",
+   "website": null
+  },
+  {
+   "name": "Blyncsy",
+   "website": null
+  },
+  {
+   "name": "Bobcat Company",
+   "website": null
+  },
+  {
+   "name": "BOSS Industries, LLC",
+   "website": null
+  },
+  {
+   "name": "Bradley Lighting",
+   "website": null
+  },
+  {
+   "name": "Braun Intertec Corporation",
+   "website": null
+  },
+  {
+   "name": "Brigade Electronics, Inc.",
+   "website": null
+  },
+  {
+   "name": "Britespan Building Systems Inc.",
+   "website": null
+  },
+  {
+   "name": "Bucher Municipal North America",
+   "website": null
+  },
+  {
+   "name": "Bulk Storage Inc",
+   "website": null
+  },
+  {
+   "name": "Bureau Veritas",
+   "website": null
+  },
+  {
+   "name": "Buyers Barricades",
+   "website": null
+  },
+  {
+   "name": "Buyers Products Company",
+   "website": null
+  },
+  {
+   "name": "Calhoun Super Structure",
+   "website": null
+  },
+  {
+   "name": "Can-Ex Technologies",
+   "website": null
+  },
+  {
+   "name": "Cascade Cart Solutions",
+   "website": null
+  },
+  {
+   "name": "CASE Construction Equipment",
+   "website": null
+  },
+  {
+   "name": "Catalis",
+   "website": null
+  },
+  {
+   "name": "Caterpillar Inc.",
+   "website": null
+  },
+  {
+   "name": "Causeway one.network",
+   "website": null
+  },
+  {
+   "name": "CCI Piping Systems",
+   "website": null
+  },
+  {
+   "name": "CCP Direct",
+   "website": null
+  },
+  {
+   "name": "Cemen Tech",
+   "website": null
+  },
+  {
+   "name": "Certerra",
+   "website": null
+  },
+  {
+   "name": "Certified Power Solutions",
+   "website": null
+  },
+  {
+   "name": "Charlotte Pipe and Foundry Infrastructure",
+   "website": null
+  },
+  {
+   "name": "Chemtek, Inc (PavePro & Ultrabond)",
+   "website": null
+  },
+  {
+   "name": "Chief Solutions Inc.",
+   "website": null
+  },
+  {
+   "name": "Choice Partners Purchasing Cooperative",
+   "website": null
+  },
+  {
+   "name": "Cintas Corporation",
+   "website": null
+  },
+  {
+   "name": "City Detect",
+   "website": null
+  },
+  {
+   "name": "City View Specialty Vehicles/ Tenax North America",
+   "website": null
+  },
+  {
+   "name": "Citylogix",
+   "website": null
+  },
+  {
+   "name": "Citymaster",
+   "website": null
+  },
+  {
+   "name": "CITYROVER",
+   "website": null
+  },
+  {
+   "name": "CivicPlus",
+   "website": null
+  },
+  {
+   "name": "CivilGrid",
+   "website": null
+  },
+  {
+   "name": "ClearSpan Structures",
+   "website": null
+  },
+  {
+   "name": "Cloudpermit Inc",
+   "website": null
+  },
+  {
+   "name": "CMIS",
+   "website": null
+  },
+  {
+   "name": "Collier Engineering Company, Inc.",
+   "website": null
+  },
+  {
+   "name": "Columbia Southern University",
+   "website": null
+  },
+  {
+   "name": "CompassCom Software Corp.",
+   "website": null
+  },
+  {
+   "name": "Composite Access Products",
+   "website": null
+  },
+  {
+   "name": "Concord Road Equipment",
+   "website": null
+  },
+  {
+   "name": "Concrete Sealants, Inc.",
+   "website": null
+  },
+  {
+   "name": "Copart",
+   "website": null
+  },
+  {
+   "name": "Corrective Asphalt Materials",
+   "website": null
+  },
+  {
+   "name": "Crafco, Inc",
+   "website": null
+  },
+  {
+   "name": "Cretex Specialty Products",
+   "website": null
+  },
+  {
+   "name": "CrewPlex, LLC",
+   "website": null
+  },
+  {
+   "name": "CrowderGulf",
+   "website": null
+  },
+  {
+   "name": "Curb Roller",
+   "website": null
+  },
+  {
+   "name": "Cutler Repaving, Inc.",
+   "website": null
+  },
+  {
+   "name": "Cyclomedia Technology, Inc.",
+   "website": null
+  },
+  {
+   "name": "Cyclone Technology",
+   "website": null
+  },
+  {
+   "name": "Cyvl",
+   "website": null
+  },
+  {
+   "name": "D&H Equipment, Ltd.",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Equipment dealer at the public works expo. Sells hardware/equipment, not software.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Equipment dealer at the public works expo. Sells hardware/equipment, not software.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Davey Resource Group, Inc./ greehill",
+   "website": null
+  },
+  {
+   "name": "Daxbot",
+   "website": null
+  },
+  {
+   "name": "DebrisClear",
+   "website": null
+  },
+  {
+   "name": "Decision Optimization Technology-US",
+   "website": null
+  },
+  {
+   "name": "DeepWalk",
+   "website": null
+  },
+  {
+   "name": "Detectable Warning Systems",
+   "website": null
+  },
+  {
+   "name": "Develon",
+   "website": null
+  },
+  {
+   "name": "Diamond Mowers",
+   "website": null
+  },
+  {
+   "name": "DLTS CDL Training",
+   "website": null
+  },
+  {
+   "name": "DraggTec",
+   "website": null
+  },
+  {
+   "name": "DRC Emergency Services, LLC",
+   "website": null
+  },
+  {
+   "name": "Drive Management Group",
+   "website": null
+  },
+  {
+   "name": "Driver Training Solutions",
+   "website": null
+  },
+  {
+   "name": "Drone as a Service",
+   "website": null
+  },
+  {
+   "name": "DULEVO",
+   "website": null
+  },
+  {
+   "name": "Dynamic Infrastructure",
+   "website": null
+  },
+  {
+   "name": "Eartec Company",
+   "website": null
+  },
+  {
+   "name": "Ecobeton-USA",
+   "website": null
+  },
+  {
+   "name": "ecoPoste North",
+   "website": null
+  },
+  {
+   "name": "Ecos Systems Inc",
+   "website": null
+  },
+  {
+   "name": "Edge AI Solutions",
+   "website": null
+  },
+  {
+   "name": "EDGITAL by Turner/ACS Group",
+   "website": null
+  },
+  {
+   "name": "Egholm A/S",
+   "website": null
+  },
+  {
+   "name": "EJ",
+   "website": null
+  },
+  {
+   "name": "Elgin Sweeper Co/Vactor Manufacturing",
+   "website": null
+  },
+  {
+   "name": "Empco-Lite",
+   "website": null
+  },
+  {
+   "name": "Energreen America Inc.",
+   "website": null
+  },
+  {
+   "name": "England-Thims & Miller, Inc. (ETM)",
+   "website": null
+  },
+  {
+   "name": "Enz USA Inc.",
+   "website": null
+  },
+  {
+   "name": "EPIC Engineering & Consulting Group, LLC",
+   "website": null
+  },
+  {
+   "name": "Ergon Asphalt & Emulsions, Inc",
+   "website": null
+  },
+  {
+   "name": "Erkon Döküm İnşaat Tur. Tİc ve San. A.Ş.",
+   "website": null
+  },
+  {
+   "name": "ESCO Group",
+   "website": null
+  },
+  {
+   "name": "Esri",
+   "website": null
+  },
+  {
+   "name": "Etnyre International",
+   "website": null
+  },
+  {
+   "name": "Eureka Chemical Co.",
+   "website": null
+  },
+  {
+   "name": "Evolution Edges",
+   "website": null
+  },
+  {
+   "name": "EYERIDE.IO",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: Fleet video telematics and driver-monitoring platform (eyeride.io). Already on the board as EYERIDE.",
+   "read": {
+    "verdict": "vendor",
+    "why": "Fleet video telematics and driver-monitoring platform (eyeride.io). Already on the board as EYERIDE.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "EZ Industries",
+   "website": null
+  },
+  {
+   "name": "EZ Liner - Arrow",
+   "website": null
+  },
+  {
+   "name": "Falcon Asphalt Repair Equipment",
+   "website": null
+  },
+  {
+   "name": "FASTER by Transit Technologies",
+   "website": null
+  },
+  {
+   "name": "Fechometal USA LLC",
+   "website": null
+  },
+  {
+   "name": "Federal Signal",
+   "website": null
+  },
+  {
+   "name": "FieldFLEX Mobile",
+   "website": null
+  },
+  {
+   "name": "FirstStep Pavement Management",
+   "website": null
+  },
+  {
+   "name": "FJ Turner Company",
+   "website": null
+  },
+  {
+   "name": "Fleetio",
+   "website": null
+  },
+  {
+   "name": "Flexamat",
+   "website": null
+  },
+  {
+   "name": "Floodproofing.com",
+   "website": null
+  },
+  {
+   "name": "FMX",
+   "website": null
+  },
+  {
+   "name": "FORCE America, Inc.",
+   "website": null
+  },
+  {
+   "name": "Forerunner",
+   "website": null
+  },
+  {
+   "name": "FORTA",
+   "website": null
+  },
+  {
+   "name": "Forward Thinking Systems, LLC",
+   "website": null
+  },
+  {
+   "name": "FPT Infrastructure",
+   "website": null
+  },
+  {
+   "name": "Frost Solutions",
+   "website": null
+  },
+  {
+   "name": "Fugro",
+   "website": null
+  },
+  {
+   "name": "Gaia Enterprises, Inc.",
+   "website": null
+  },
+  {
+   "name": "GapVax, Inc.",
+   "website": null
+  },
+  {
+   "name": "Garage",
+   "website": null
+  },
+  {
+   "name": "Garbo Grabber, LLC",
+   "website": null
+  },
+  {
+   "name": "Garver",
+   "website": null
+  },
+  {
+   "name": "Gasboy",
+   "website": null
+  },
+  {
+   "name": "Generac Power Systems",
+   "website": null
+  },
+  {
+   "name": "Gensai GEO SEARCH x GUIDA",
+   "website": null
+  },
+  {
+   "name": "GeoCivix",
+   "website": null
+  },
+  {
+   "name": "GeoShack",
+   "website": null
+  },
+  {
+   "name": "Geotab",
+   "website": null
+  },
+  {
+   "name": "Global Environmental Products, Inc.",
+   "website": null
+  },
+  {
+   "name": "Godwin Group / Allied Mobile Systems",
+   "website": null
+  },
+  {
+   "name": "Gordian",
+   "website": null
+  },
+  {
+   "name": "goSafe",
+   "website": null
+  },
+  {
+   "name": "GovDeals, Inc.",
+   "website": null
+  },
+  {
+   "name": "Graco Inc.",
+   "website": null
+  },
+  {
+   "name": "Gradall",
+   "website": null
+  },
+  {
+   "name": "Graffiti Solutions, Inc.",
+   "website": null
+  },
+  {
+   "name": "Green Climber of North America & Raymo USA",
+   "website": null
+  },
+  {
+   "name": "Gregory Highway",
+   "website": null
+  },
+  {
+   "name": "H.D. Industries, Inc.",
+   "website": null
+  },
+  {
+   "name": "Halff",
+   "website": null
+  },
+  {
+   "name": "Heil of Texas",
+   "website": null
+  },
+  {
+   "name": "Henderson Products, Inc",
+   "website": null
+  },
+  {
+   "name": "Herc Rentals",
+   "website": null
+  },
+  {
+   "name": "HGACBuy",
+   "website": null
+  },
+  {
+   "name": "Hitachi Construction Machinery Americas Inc.",
+   "website": null
+  },
+  {
+   "name": "Holbrook Asphalt, LLC.",
+   "website": null
+  },
+  {
+   "name": "Holistic Utility Solutions",
+   "website": null
+  },
+  {
+   "name": "Horizon Motor",
+   "website": null
+  },
+  {
+   "name": "Horrocks",
+   "website": null
+  },
+  {
+   "name": "Hot-In-Place Recycling (Gallagher Asphalt)",
+   "website": null
+  },
+  {
+   "name": "Houston Public Works",
+   "website": null
+  },
+  {
+   "name": "Huber Corporation",
+   "website": null
+  },
+  {
+   "name": "Hybrid Power Solutions",
+   "website": null
+  },
+  {
+   "name": "Hydra-Flex, Inc.",
+   "website": null
+  },
+  {
+   "name": "Hydra-Stop",
+   "website": null
+  },
+  {
+   "name": "Hydro-Chem Systems",
+   "website": null
+  },
+  {
+   "name": "ICC-IMS",
+   "website": null
+  },
+  {
+   "name": "IMAGINiT Technologies",
+   "website": null
+  },
+  {
+   "name": "IMSA",
+   "website": null
+  },
+  {
+   "name": "Industrial Disposal Supply",
+   "website": null
+  },
+  {
+   "name": "Industrial Drilling",
+   "website": null
+  },
+  {
+   "name": "Infotech",
+   "website": null
+  },
+  {
+   "name": "InfraHub",
+   "website": null
+  },
+  {
+   "name": "Innovations Amplified",
+   "website": null
+  },
+  {
+   "name": "Innovative Equipment Solutions, Inc.",
+   "website": null
+  },
+  {
+   "name": "InScope",
+   "website": null
+  },
+  {
+   "name": "InterClean Equipment, LLC",
+   "website": null
+  },
+  {
+   "name": "Intermountain Slurry Seal",
+   "website": null
+  },
+  {
+   "name": "ISeeChange",
+   "website": null
+  },
+  {
+   "name": "JackJaw",
+   "website": null
+  },
+  {
+   "name": "JCB Inc",
+   "website": null
+  },
+  {
+   "name": "JJ Kane Auctions",
+   "website": null
+  },
+  {
+   "name": "John Thomas, Inc.",
+   "website": null
+  },
+  {
+   "name": "John Wright Associates, Inc",
+   "website": null
+  },
+  {
+   "name": "Just Appraised",
+   "website": null
+  },
+  {
+   "name": "Kaiser Premier, LLC",
+   "website": null
+  },
+  {
+   "name": "Karcher Municipal North America Corporation",
+   "website": null
+  },
+  {
+   "name": "KATO",
+   "website": null
+  },
+  {
+   "name": "KBI",
+   "website": null
+  },
+  {
+   "name": "Keystone Engineering",
+   "website": null
+  },
+  {
+   "name": "Kimley-Horn",
+   "website": null
+  },
+  {
+   "name": "KM International, Inc",
+   "website": null
+  },
+  {
+   "name": "Knapheide Manufacturing Company",
+   "website": null
+  },
+  {
+   "name": "Komline-AquaShield",
+   "website": null
+  },
+  {
+   "name": "Kruvex",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: Site kruvex.com: crew routing and job-management software and app for utility contractors and municipal water/gas departments.",
+   "read": {
+    "verdict": "vendor",
+    "why": "Site kruvex.com: crew routing and job-management software and app for utility contractors and municipal water/gas departments.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Kryton International",
+   "website": null
+  },
+  {
+   "name": "Ladtech, Inc.",
+   "website": null
+  },
+  {
+   "name": "LAN Inc.",
+   "website": null
+  },
+  {
+   "name": "Lane Enterprises Inc",
+   "website": null
+  },
+  {
+   "name": "LeeBoy",
+   "website": null
+  },
+  {
+   "name": "Lefixea Inc.",
+   "website": null
+  },
+  {
+   "name": "Lime Association of Texas",
+   "website": null
+  },
+  {
+   "name": "Liquitube Marketing International",
+   "website": null
+  },
+  {
+   "name": "Logan Clutch Corp.",
+   "website": null
+  },
+  {
+   "name": "Lordon, Inc.",
+   "website": null
+  },
+  {
+   "name": "LTAP",
+   "website": null
+  },
+  {
+   "name": "LVT",
+   "website": null
+  },
+  {
+   "name": "Maguire",
+   "website": null
+  },
+  {
+   "name": "MaintainX",
+   "website": null
+  },
+  {
+   "name": "MaintStar, Inc.",
+   "website": null
+  },
+  {
+   "name": "MANCON",
+   "website": null
+  },
+  {
+   "name": "Mansfield Energy",
+   "website": null
+  },
+  {
+   "name": "Mantis",
+   "website": null
+  },
+  {
+   "name": "Marcus Construction Company",
+   "website": null
+  },
+  {
+   "name": "Maxwell Products, Inc.",
+   "website": null
+  },
+  {
+   "name": "Mean Green Electric Mowers",
+   "website": null
+  },
+  {
+   "name": "Mecalac North America",
+   "website": null
+  },
+  {
+   "name": "Mechnician",
+   "website": null
+  },
+  {
+   "name": "Mel Northey Co. Inc.",
+   "website": null
+  },
+  {
+   "name": "Menzi USA",
+   "website": null
+  },
+  {
+   "name": "Meridian Rapid Defense Group",
+   "website": null
+  },
+  {
+   "name": "Minicam",
+   "website": null
+  },
+  {
+   "name": "Modelve",
+   "website": null
+  },
+  {
+   "name": "Mohawk Lifts/Hunter Engineering",
+   "website": null
+  },
+  {
+   "name": "Montage Enterprises, Inc.",
+   "website": null
+  },
+  {
+   "name": "Motive",
+   "website": null
+  },
+  {
+   "name": "Movex Innovation",
+   "website": null
+  },
+  {
+   "name": "MRL Equipment Company, HOG Tecnologies, Blasters",
+   "website": null
+  },
+  {
+   "name": "Multihog",
+   "website": null
+  },
+  {
+   "name": "National Association of State Procurement Officials",
+   "website": null
+  },
+  {
+   "name": "National Clay Pipe Institute",
+   "website": null
+  },
+  {
+   "name": "National Highway Products, Inc.",
+   "website": null
+  },
+  {
+   "name": "National Rent-A-Fence",
+   "website": null
+  },
+  {
+   "name": "Natrx, Inc",
+   "website": null
+  },
+  {
+   "name": "NCTech",
+   "website": null
+  },
+  {
+   "name": "NEXGEN Asset Management",
+   "website": null
+  },
+  {
+   "name": "NEXT",
+   "website": null
+  },
+  {
+   "name": "NIRA Dynamics Inc.",
+   "website": null
+  },
+  {
+   "name": "Nite Beam Products",
+   "website": null
+  },
+  {
+   "name": "NiteHawk Sweepers",
+   "website": null
+  },
+  {
+   "name": "NNA Surety Bonds",
+   "website": null
+  },
+  {
+   "name": "NOISE-STOP ® The Urban Soundproofing",
+   "website": null
+  },
+  {
+   "name": "Noregon Systems",
+   "website": null
+  },
+  {
+   "name": "North American Rescue",
+   "website": null
+  },
+  {
+   "name": "North American Society for Trenchless Technology (NASTT)",
+   "website": null
+  },
+  {
+   "name": "Noti-FLY Inc",
+   "website": null
+  },
+  {
+   "name": "NoTraffic and Texas Highway Products",
+   "website": null
+  },
+  {
+   "name": "Novotx, An Accela Company",
+   "website": null
+  },
+  {
+   "name": "Nozzteq Inc.",
+   "website": null
+  },
+  {
+   "name": "NS Truck Washing Systems",
+   "website": null
+  },
+  {
+   "name": "Ochoco Mfg. Corp. (OMCO)",
+   "website": null
+  },
+  {
+   "name": "ODRA Road Sweepers",
+   "website": null
+  },
+  {
+   "name": "Omega Liner Company, Inc.",
+   "website": null
+  },
+  {
+   "name": "Omen AI",
+   "website": null
+  },
+  {
+   "name": "Ontario Bollards Inc",
+   "website": null
+  },
+  {
+   "name": "OpenGov",
+   "website": null
+  },
+  {
+   "name": "Opifex Synergy",
+   "website": null
+  },
+  {
+   "name": "Orbital Installation Technologies",
+   "website": null
+  },
+  {
+   "name": "Oversite",
+   "website": null
+  },
+  {
+   "name": "Pac-Mac",
+   "website": null
+  },
+  {
+   "name": "Pape-Dawson",
+   "website": null
+  },
+  {
+   "name": "Par-Kan Company",
+   "website": null
+  },
+  {
+   "name": "Partners for Public Good",
+   "website": null
+  },
+  {
+   "name": "Passport Workforce",
+   "website": null
+  },
+  {
+   "name": "Pavecon LTD",
+   "website": null
+  },
+  {
+   "name": "Pavement Management Group",
+   "website": null
+  },
+  {
+   "name": "Pavement Technology, Inc.",
+   "website": null
+  },
+  {
+   "name": "PaveX",
+   "website": null
+  },
+  {
+   "name": "PB Loader Corporation",
+   "website": null
+  },
+  {
+   "name": "Performance Services",
+   "website": null
+  },
+  {
+   "name": "Perma-Patch",
+   "website": null
+  },
+  {
+   "name": "Petersen Industries, Inc.",
+   "website": null
+  },
+  {
+   "name": "Pipe View America",
+   "website": null
+  },
+  {
+   "name": "PipeAid",
+   "website": null
+  },
+  {
+   "name": "PlanetBids",
+   "website": null
+  },
+  {
+   "name": "Plate Locks - Road Plate Ramps",
+   "website": null
+  },
+  {
+   "name": "Plymovent Corporation",
+   "website": null
+  },
+  {
+   "name": "Polygrate Tree Grates",
+   "website": null
+  },
+  {
+   "name": "PowerDMS by NEOGOV",
+   "website": null
+  },
+  {
+   "name": "Powerfleet Inc.",
+   "website": null
+  },
+  {
+   "name": "PPG",
+   "website": null
+  },
+  {
+   "name": "PreCise MRM, LLC",
+   "website": null
+  },
+  {
+   "name": "Precision Concrete Cutting",
+   "website": null
+  },
+  {
+   "name": "Precision Infrastructure Management",
+   "website": null
+  },
+  {
+   "name": "Pro-Pipe",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Pipeline cleaning, inspection and rehab contractor. Field services, not a tech product.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Pipeline cleaning, inspection and rehab contractor. Field services, not a tech product.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "ProCom Headsets",
+   "website": null
+  },
+  {
+   "name": "Procore",
+   "website": null
+  },
+  {
+   "name": "Projectmates",
+   "website": null
+  },
+  {
+   "name": "PSD Citywide Inc.",
+   "website": null
+  },
+  {
+   "name": "PSS Innovations",
+   "website": null
+  },
+  {
+   "name": "Public Works Products",
+   "website": null
+  },
+  {
+   "name": "Purple Wave Auction",
+   "website": null
+  },
+  {
+   "name": "Quick Dam",
+   "website": null
+  },
+  {
+   "name": "Quiddity Engineering, LLC",
+   "website": null
+  },
+  {
+   "name": "Radarsign LLC",
+   "website": null
+  },
+  {
+   "name": "Ramudden Urban Solutions",
+   "website": null
+  },
+  {
+   "name": "RapidView IBAK North America",
+   "website": null
+  },
+  {
+   "name": "RAVO",
+   "website": null
+  },
+  {
+   "name": "RC Mowers",
+   "website": null
+  },
+  {
+   "name": "Reading Truck",
+   "website": null
+  },
+  {
+   "name": "Ready Mixer",
+   "website": null
+  },
+  {
+   "name": "Retem Steel",
+   "website": null
+  },
+  {
+   "name": "Rhomar Industries",
+   "website": null
+  },
+  {
+   "name": "Ring-O-Matic",
+   "website": null
+  },
+  {
+   "name": "Rinker Materials",
+   "website": null
+  },
+  {
+   "name": "Ripagreen",
+   "website": null
+  },
+  {
+   "name": "RJN Group",
+   "website": null
+  },
+  {
+   "name": "RoadPrintz, Inc.",
+   "website": null
+  },
+  {
+   "name": "Roads & Bridges",
+   "website": null
+  },
+  {
+   "name": "Roadsafe Traffic Systems Inc. & Innovative Access Solutions",
+   "website": null
+  },
+  {
+   "name": "Roadway Asset Services",
+   "website": null
+  },
+  {
+   "name": "Roadway Management Technologies",
+   "website": null
+  },
+  {
+   "name": "Rock Asphalt",
+   "website": null
+  },
+  {
+   "name": "Roots MultiClean Inc/Victory Sweepers",
+   "website": null
+  },
+  {
+   "name": "RootX Company",
+   "website": null
+  },
+  {
+   "name": "Rotobec Inc",
+   "website": null
+  },
+  {
+   "name": "Route4Me",
+   "website": null
+  },
+  {
+   "name": "RouteSmart Technologies",
+   "website": null
+  },
+  {
+   "name": "Routeware, Inc.",
+   "website": null
+  },
+  {
+   "name": "Royal Truck & Equipment",
+   "website": null
+  },
+  {
+   "name": "RTC Manufacturing Inc.",
+   "website": null
+  },
+  {
+   "name": "RTVision",
+   "website": null
+  },
+  {
+   "name": "RubberForm Recycled Products, LLC",
+   "website": null
+  },
+  {
+   "name": "Rush Refuse Systems",
+   "website": null
+  },
+  {
+   "name": "Rynse",
+   "website": null
+  },
+  {
+   "name": "Safe Site Utility Services",
+   "website": null
+  },
+  {
+   "name": "SAFEbuilt",
+   "website": null
+  },
+  {
+   "name": "Safety Technologies, Inc.",
+   "website": null
+  },
+  {
+   "name": "Sames Auto Group",
+   "website": null
+  },
+  {
+   "name": "Samsara",
+   "website": null
+  },
+  {
+   "name": "SASE Company, Inc.",
+   "website": null
+  },
+  {
+   "name": "Scarab Sweepers",
+   "website": null
+  },
+  {
+   "name": "SCHAEFER PLASTICS NORTH AMERICA",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Makes waste carts and containers. An earlier SWANA read also said supplier.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Makes waste carts and containers. An earlier SWANA read also said supplier.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Schneider Geospatial",
+   "website": null
+  },
+  {
+   "name": "Schwarze Industries LLC",
+   "website": null
+  },
+  {
+   "name": "Sealing Systems, Inc.",
+   "website": null
+  },
+  {
+   "name": "SealMaster",
+   "website": null
+  },
+  {
+   "name": "Securr",
+   "website": null
+  },
+  {
+   "name": "SeeDevil Lighting & Power",
+   "website": null
+  },
+  {
+   "name": "Seek Thermal",
+   "website": null
+  },
+  {
+   "name": "Siemens",
+   "website": null
+  },
+  {
+   "name": "SimplyFuel Solutions / E.J. Ward Inc.",
+   "website": null
+  },
+  {
+   "name": "Snap Tite/ISCO",
+   "website": null
+  },
+  {
+   "name": "Sno-Biz",
+   "website": null
+  },
+  {
+   "name": "SoilFLO",
+   "website": null
+  },
+  {
+   "name": "SoilFreeze, Inc.",
+   "website": null
+  },
+  {
+   "name": "Sol by Sunna Design",
+   "website": null
+  },
+  {
+   "name": "Solarpath Inc.",
+   "website": null
+  },
+  {
+   "name": "Solera Solar Lighting",
+   "website": null
+  },
+  {
+   "name": "Solutions RG2S Inc.",
+   "website": null
+  },
+  {
+   "name": "Soppec",
+   "website": null
+  },
+  {
+   "name": "SoundOff Signal",
+   "website": null
+  },
+  {
+   "name": "Sourcewell",
+   "website": null
+  },
+  {
+   "name": "Sowells Consulting Engineers",
+   "website": null
+  },
+  {
+   "name": "Sox Erosion Solutions",
+   "website": null
+  },
+  {
+   "name": "SPL",
+   "website": null
+  },
+  {
+   "name": "Sprung Structures",
+   "website": null
+  },
+  {
+   "name": "Stalker Street Dynamics",
+   "website": null
+  },
+  {
+   "name": "STETCO",
+   "website": null
+  },
+  {
+   "name": "Stone Strong Systems",
+   "website": null
+  },
+  {
+   "name": "Storm Water Systems, Inc.",
+   "website": null
+  },
+  {
+   "name": "StormTrap",
+   "website": null
+  },
+  {
+   "name": "Street Smart Rentals, LLC",
+   "website": null
+  },
+  {
+   "name": "StreetBond",
+   "website": null
+  },
+  {
+   "name": "StreetSaver",
+   "website": null
+  },
+  {
+   "name": "Streetscapes Inc.",
+   "website": null
+  },
+  {
+   "name": "STUDSON",
+   "website": null
+  },
+  {
+   "name": "Super Products",
+   "website": null
+  },
+  {
+   "name": "Surety2000",
+   "website": null
+  },
+  {
+   "name": "Surface Systems and Instruments, Inc",
+   "website": null
+  },
+  {
+   "name": "Surface Tech LLC",
+   "website": null
+  },
+  {
+   "name": "Sweats Mechtech Solutions",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "No website on the floor list, and the guessed sweatsmechtech.com returned an empty page. The name suggests mechanical/equipment services, but what it sells is unconfirmed.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "Sweeping Corporation of America",
+   "website": null
+  },
+  {
+   "name": "Switch-N-Go",
+   "website": null
+  },
+  {
+   "name": "Synapse ITS",
+   "website": null
+  },
+  {
+   "name": "Syntech Systems, Inc./FuelMaster",
+   "website": null
+  },
+  {
+   "name": "TAPCO (Traffic and Parking Control Co., Inc.)",
+   "website": null
+  },
+  {
+   "name": "TBL Durables US Inc.",
+   "website": null
+  },
+  {
+   "name": "Tennant Sales And Services",
+   "website": null
+  },
+  {
+   "name": "TerraGo Technologies",
+   "website": null
+  },
+  {
+   "name": "Tetra Tech",
+   "website": null
+  },
+  {
+   "name": "Texas Asphalt Pavement Association",
+   "website": null
+  },
+  {
+   "name": "The EZ Street Company",
+   "website": null
+  },
+  {
+   "name": "The Municipal Magazine",
+   "website": null
+  },
+  {
+   "name": "The Public Group , Public Surplus",
+   "website": null
+  },
+  {
+   "name": "The Sandbagger LLC",
+   "website": null
+  },
+  {
+   "name": "The Temp Fence Store",
+   "website": null
+  },
+  {
+   "name": "Thompson Consulting Services",
+   "website": null
+  },
+  {
+   "name": "Tiger Eye Engineering LLC",
+   "website": null
+  },
+  {
+   "name": "TOMAR Electronics, Inc.",
+   "website": null
+  },
+  {
+   "name": "Total Contracting Limited",
+   "website": null
+  },
+  {
+   "name": "Trackless Vehicles",
+   "website": null
+  },
+  {
+   "name": "TrackVia",
+   "website": null
+  },
+  {
+   "name": "Transconomy, LLC",
+   "website": null
+  },
+  {
+   "name": "Transline Industries",
+   "website": null
+  },
+  {
+   "name": "Transpo Industries",
+   "website": null
+  },
+  {
+   "name": "TreeDiaper",
+   "website": null
+  },
+  {
+   "name": "Trick Shot Sustainable Products",
+   "website": null
+  },
+  {
+   "name": "Tricor Refining, LLC",
+   "website": null
+  },
+  {
+   "name": "Trimble",
+   "website": null
+  },
+  {
+   "name": "TufTile, Inc",
+   "website": null
+  },
+  {
+   "name": "TYMCO",
+   "website": null
+  },
+  {
+   "name": "U.S. Flood Control Corp",
+   "website": null
+  },
+  {
+   "name": "Unique Paving Materials Corp.",
+   "website": null
+  },
+  {
+   "name": "United Rentals",
+   "website": null
+  },
+  {
+   "name": "USB USA",
+   "website": null
+  },
+  {
+   "name": "UTA EEC TxLTAP",
+   "website": null
+  },
+  {
+   "name": "Utility Business Media, Inc.",
+   "website": null
+  },
+  {
+   "name": "Vacall",
+   "website": null
+  },
+  {
+   "name": "Vaisala Xweather",
+   "website": null
+  },
+  {
+   "name": "Valtir, LLC",
+   "website": null
+  },
+  {
+   "name": "Vanguard ADA Systems",
+   "website": null
+  },
+  {
+   "name": "VAPAR",
+   "website": null
+  },
+  {
+   "name": "Vector Disease Control International (VDCI)",
+   "website": null
+  },
+  {
+   "name": "Ver-Mac Inc.",
+   "website": null
+  },
+  {
+   "name": "Veregy",
+   "website": null
+  },
+  {
+   "name": "Verizon Connect",
+   "website": null
+  },
+  {
+   "name": "vialytics",
+   "website": null
+  },
+  {
+   "name": "Viking Industrial Painting",
+   "website": null
+  },
+  {
+   "name": "Virtual Project Manager",
+   "website": null
+  },
+  {
+   "name": "Vortex Companies",
+   "website": null
+  },
+  {
+   "name": "VUEWorks®, An AtkinsRéalis Technology",
+   "website": null
+  },
+  {
+   "name": "Vulcan Signs",
+   "website": null
+  },
+  {
+   "name": "W.R. Meadows",
+   "website": null
+  },
+  {
+   "name": "Walter P Moore",
+   "website": null
+  },
+  {
+   "name": "Wavetronix",
+   "website": null
+  },
+  {
+   "name": "WCCTV",
+   "website": null
+  },
+  {
+   "name": "Weathermatic",
+   "website": null
+  },
+  {
+   "name": "Weedoo",
+   "website": null
+  },
+  {
+   "name": "West Coast Arborists, Inc.",
+   "website": null
+  },
+  {
+   "name": "Westwood",
+   "website": null
+  },
+  {
+   "name": "Willdan",
+   "website": null
+  },
+  {
+   "name": "Winter Equipment Company",
+   "website": null
+  },
+  {
+   "name": "WithersRavenel",
+   "website": null
+  },
+  {
+   "name": "Wood Chipper Safety Shield. LLC",
+   "website": null
+  },
+  {
+   "name": "Wrangler.ai",
+   "website": null
+  },
+  {
+   "name": "XBroom by Nescon, LLC",
+   "website": null
+  },
+  {
+   "name": "XenomatiX",
+   "website": null
+  },
+  {
+   "name": "Xylem",
+   "website": null
+  },
+  {
+   "name": "Zilla Corporation",
+   "website": null
+  },
+  {
+   "name": "Zonar Systems",
+   "website": null
+  },
+  {
+   "name": "ZWAGZ by ZZ2",
+   "website": null
+  }
+ ],
+ "why": null,
+ "quality": "read",
+ "read_dropped": 1,
+ "quality_was": "good"
+}

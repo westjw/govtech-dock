@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T09:26:17-05:00",
+ "generated": "2026-12-16T18:30:38-05:00",
  "verdicts": {
   "theirs": "the website on file names them",
   "unconfirmed": "the website on file answers but does not state their full name - usually an acronym, brand or parent; likely theirs, not confirmed",
@@ -93017,6 +93017,700 @@
   "national-trust-for-historic-preservation": {
    "verdict": "not_found",
    "tried": 22,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "crowe": {
+   "url": "https://www.crowe.com/",
+   "final": "https://www.crowe.com",
+   "says": "Audit, tax, advisory, and consulting services | Crowe Crowe specialists provide audit, tax, advisory, and consulting ser",
+   "present": [
+    "crowe"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.crowe.com/"
+  },
+  "9-rooftops": {
+   "url": "https://www.9rooftops.com/",
+   "final": "https://www.9rooftops.com",
+   "says": "Architects of the Unfair Advantage | 9Rooftops We build unfair advantages through strategy, creativity and data. Offices",
+   "present": [
+    "rooftops"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.9rooftops.com/"
+  },
+  "uhy": {
+   "url": "https://uhy-us.com/",
+   "final": "https://uhy-us.com",
+   "says": "UHY | Professional Services | Connect to Possibility The right CPA firm makes all the difference. Find out more about ou",
+   "present": [
+    "uhy"
+   ],
+   "missing": [],
+   "verdict": "unconfirmed",
+   "page_names": [
+    "UHY",
+    "UHY US"
+   ],
+   "why": "the page does not state their full name",
+   "checked_on": "2026-12-16",
+   "website_was": "https://uhy-us.com/"
+  },
+  "action-for-child-protection": {
+   "url": "https://action4cp.org/",
+   "final": "https://action4cp.org",
+   "says": "Action 4 Child Protection | Protecting All Children & Families Protecting the most vulnerable children and families has ",
+   "present": [
+    "action",
+    "for",
+    "child",
+    "protection"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://action4cp.org/"
+  },
+  "72east-llc": {
+   "url": "https://www.72east.capital/",
+   "final": "https://www.72east.capital",
+   "says": "72east - Raise early stage funding Helping early-stage startups raise funds \u2014 from pre-seed to pre-Series A. Backed by d",
+   "present": [
+    "72east"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.72east.capital/"
+  },
+  "advanced-roadway-mfg-inc": {
+   "url": "https://equaltile.com",
+   "says": "Equaltile | Advanced Roadway Manufacturing  Industry Leader in Detectable Warning Surfaces",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "aew-capital-management-l-p": {
+   "url": "https://www.aew.com/",
+   "final": "https://www.aew.com",
+   "says": "AEW Global Real Estate Investment Management Services         \n                 Disciplined & Time Tested               ",
+   "present": [
+    "aew",
+    "management"
+   ],
+   "missing": [
+    "capital"
+   ],
+   "verdict": "unconfirmed",
+   "page_names": [
+    "AEW Logo"
+   ],
+   "why": "the page does not state their full name",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.aew.com/"
+  },
+  "graphtech": {
+   "url": "https://thinkgraphtech.com/",
+   "final": "https://graphtechmarketing.com",
+   "says": "graphtechmarketing.com We make marketing  \n execution easy.",
+   "present": [
+    "graphtech"
+   ],
+   "missing": [],
+   "moved_to": "graphtechmarketing.com",
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://thinkgraphtech.com/"
+  },
+  "triscari": {
+   "url": "https://triscari.com/",
+   "final": "https://triscari.com",
+   "says": "Triscari - Central PA\u2019s Leader in Video, Web & Marketing Triscari Video Web Marketing, located in Camp Hill, PA, special",
+   "present": [
+    "triscari"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://triscari.com/"
+  },
+  "the-iia-institute-of-internal-auditors": {
+   "url": "https://www.theiia.org/PublicSector",
+   "final": "https://www.theiia.org/en/resources/knowledge-centers/public-sector",
+   "says": "Public Sector Resources in Internal Audit | The IIA Public Sector Resources in Internal Audit | The IIA Explore public s",
+   "present": [
+    "iia",
+    "internal",
+    "auditors"
+   ],
+   "missing": [
+    "institute",
+    "of"
+   ],
+   "verdict": "unconfirmed",
+   "page_names": [
+    "The IIA",
+    "The Institute of Internal Auditors"
+   ],
+   "why": "the page does not state their full name",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.theiia.org/PublicSector"
+  },
+  "pro-pipe": {
+   "url": "https://propipe.com",
+   "says": "Hot Tapping, Line Stopping & Pipeline Solutions | Propipe Explore Propipe\u2019s hot tapping and line stopping equipment, pip",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "berkadia": {
+   "url": "https://www.berkadia.com/",
+   "final": "https://www.berkadia.com",
+   "says": "Commercial Real Estate Services & Mortgage Solutions - Berkadia Your top choice for premier commercial real estate servi",
+   "present": [
+    "berkadia"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.berkadia.com/"
+  },
+  "akerman": {
+   "url": "https://www.akerman.com/en",
+   "says": "Homepage - Akerman LLP Akerman is recognized by Financial Times as among the most forward thinking law firms in the indu",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "bilzin-sumberg": {
+   "url": "https://www.bilzin.com/",
+   "final": "https://www.bilzin.com",
+   "says": "Bilzin Sumberg Bilzin Sumberg is a Miami law firm advising clients on real estate, litigation, corporate law, tax, priva",
+   "present": [
+    "bilzin",
+    "sumberg"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.bilzin.com/"
+  },
+  "allen-matkins-leck-gamble-mallory-natsis-llp": {
+   "url": "http://www.allenmatkins.com/",
+   "final": "https://www.allenmatkins.com",
+   "says": "Allen Matkins | Allen Matkins Allen Matkins, a law firm with more than 270 attorneys, was founded with deep roots in rea",
+   "present": [
+    "allen",
+    "matkins"
+   ],
+   "missing": [
+    "leck",
+    "gamble",
+    "mallory",
+    "natsis",
+    "llp"
+   ],
+   "verdict": "unconfirmed",
+   "page_names": [
+    "Allen Matkins - Allen Matkins",
+    "Allen Matkins"
+   ],
+   "why": "the page does not state their full name",
+   "checked_on": "2026-12-16",
+   "website_was": "http://www.allenmatkins.com/"
+  },
+  "anf-group-inc": {
+   "url": "http://www.anfgroup.com/",
+   "final": "https://anfgroup.com",
+   "says": "ANF Group: Trusted Construction in South Florida Building South Florida since 1981, ANF Group excels in construction man",
+   "present": [
+    "anf",
+    "group"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "http://www.anfgroup.com/"
+  },
+  "bank-of-america": {
+   "url": "https://business.bofa.com/",
+   "final": "https://business.bofa.com/content/boaml/en_us/home.html",
+   "says": "Bank of America & BofA Securities - Global Insights & Solutions Bank of America and BofA Securities provide global insig",
+   "present": [
+    "bank",
+    "of",
+    "america"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://business.bofa.com/"
+  },
+  "city-national-bank-of-florida": {
+   "url": "https://www.citynational.com/",
+   "final": "https://www.citynational.com",
+   "says": "City National Bank of Florida MyBank Home  80 Years  and counting. MAKE EVERY SALE COUNT. Bank like a winner.",
+   "present": [
+    "city",
+    "national",
+    "bank",
+    "of",
+    "florida"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.citynational.com/"
+  },
+  "city-permit-construction-consultants": {
+   "url": "https://citypermit.us/",
+   "final": "https://citypermit.us",
+   "says": "City Permit U.S \u2013 Construction Permitting, Licensing & Approvals City Permit U.S is a fast-turnaround permit expediter o",
+   "present": [
+    "city",
+    "permit",
+    "construction"
+   ],
+   "missing": [
+    "consultants"
+   ],
+   "verdict": "unconfirmed",
+   "page_names": [
+    "City Permit",
+    "City Permit U.S"
+   ],
+   "why": "the page does not state their full name",
+   "checked_on": "2026-12-16",
+   "website_was": "https://citypermit.us/"
+  },
+  "bohler": {
+   "url": "http://bohlerengineering.com/",
+   "final": "https://bohlerengineering.com",
+   "says": "Land Development, Site Design & Civil Engineering Firm | Bohler Bohler is a land development, site design and civil engi",
+   "present": [
+    "bohler"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "http://bohlerengineering.com/"
+  },
+  "commonwealth-land-title-insurance-company": {
+   "url": "https://cltic.com/",
+   "final": "https://cltic.com",
+   "says": "Welcome to Commonwealth Land Title Insurance Company\r\n Welcome to Commonwealth*",
+   "present": [
+    "commonwealth",
+    "land",
+    "title",
+    "insurance"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://cltic.com/"
+  },
+  "corgan": {
+   "url": "https://www.corgan.com/",
+   "final": "https://www.corgan.com",
+   "says": "Corgan Corgan Menu Corgan, a leading architecture and design firm founded nearly 90 years ago, creates places across the",
+   "present": [
+    "corgan"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.corgan.com/"
+  },
+  "university-of-delaware-m-a-in-strategic-communication": {
+   "verdict": "not_found",
+   "tried": 10,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "eden-residential": {
+   "url": "https://edenresidential.com",
+   "says": "Home | Eden Residential EDEN Residential is a residential development & investment firm capitalizing on unique off-marke",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "cabot-properties": {
+   "url": "https://cabot.com",
+   "says": "Cabot Loading your Cabot experience. Explore Cabot\u2019s properties all over the world and experience some of the best golf ",
+   "tried": 7,
+   "verdict": "found",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "eastdil-secured-savills": {
+   "url": "https://www.eastdilsecured.com/",
+   "final": "https://www.eastdilsecured.com",
+   "says": "Home - Eastdil Secured Savills Home - Eastdil Secured Savills Eastdil Secured Savills   the  Global  Real Estate Investm",
+   "present": [
+    "eastdil",
+    "secured",
+    "savills"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.eastdilsecured.com/"
+  },
+  "coastal-construction": {
+   "url": "http://coastalconstruction.com/",
+   "final": "https://coastalconstruction.com",
+   "says": "Home - Coastal Construction : Coastal Construction QUALITY WORK, LONG-STANDING RELATIONSHIPS & UNWAVERING PERSONAL COMMI",
+   "present": [
+    "coastal",
+    "construction"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "http://coastalconstruction.com/"
+  },
+  "fidelity-national-financial": {
+   "url": "https://fntic.com/",
+   "final": "https://fntic.com",
+   "says": "Fidelity National Title Insurance Company\r\n Fntic.com includes the history of Fidelity National Title Insurance Company,",
+   "present": [
+    "fidelity",
+    "national"
+   ],
+   "missing": [
+    "financial"
+   ],
+   "verdict": "unconfirmed",
+   "page_names": [
+    "Fidelity National Title Insurance Company",
+    "Fidelity National Financial"
+   ],
+   "why": "the page does not state their full name",
+   "checked_on": "2026-12-16",
+   "website_was": "https://fntic.com/"
+  },
+  "colliers": {
+   "verdict": "unreadable",
+   "url": "http://www.colliers.com/",
+   "why": "RobotsRefused: robots.txt asks crawlers not to read www.colliers.com",
+   "home_tried": true,
+   "checked_on": "2026-12-16",
+   "website_was": "http://www.colliers.com/"
+  },
+  "flow": {
+   "url": "https://flow.life/",
+   "final": "https://flow.life",
+   "says": "Flow | Communities designed to connect you with yourself, your neighbors, and the natural world. Flow communities are de",
+   "present": [
+    "flow"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://flow.life/"
+  },
+  "edsa": {
+   "url": "http://www.edsaplan.com/",
+   "final": "https://www.edsaplan.com",
+   "says": "EDSA - Planning, Landscape Architecture, Urban Design For our team, design is a way of life \u2013 a professional philosophy,",
+   "present": [
+    "edsa"
+   ],
+   "missing": [],
+   "verdict": "unconfirmed",
+   "page_names": [
+    "EDSA",
+    "Planning, Landscape Architecture, Urban Design"
+   ],
+   "why": "the page does not state their full name",
+   "checked_on": "2026-12-16",
+   "website_was": "http://www.edsaplan.com/"
+  },
+  "greenberg-traurig-llp": {
+   "url": "http://www.gtlaw.com/",
+   "final": "https://www.gtlaw.com",
+   "says": "Greenberg Traurig, LLP | Greenberg Traurig LLP search menu submit search Greenberg Traurig, LLP has more than 3,200 atto",
+   "present": [
+    "greenberg",
+    "traurig",
+    "llp"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "http://www.gtlaw.com/"
+  },
+  "housing-trust-group": {
+   "url": "http://www.htgf.com/",
+   "final": "https://www.htgf.com",
+   "says": "Home | Housing Trust Group  Built on   Trust .   Designed for   Living  . Ready to find your new home?",
+   "present": [
+    "housing",
+    "trust"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "http://www.htgf.com/"
+  },
+  "first-american-title-insurance-company": {
+   "verdict": "unreadable",
+   "url": "http://www.firstam.com/",
+   "why": "AtsError: HTTP 403 for https://www.firstam.com/",
+   "home_tried": true,
+   "checked_on": "2026-12-16",
+   "website_was": "http://www.firstam.com/"
+  },
+  "integra-realty-resources-inc": {
+   "url": "https://www.irr.com/",
+   "final": "https://www.irr.com",
+   "says": "Integra Realty Resources | Commercial Real Estate Services IRR provides world-class, comprehensive commercial real estat",
+   "present": [
+    "integra",
+    "realty",
+    "resources"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.irr.com/"
+  },
+  "florida-international-university": {
+   "url": "https://www.fnu.edu",
+   "says": "Home - Florida National University (FNU) Home - Florida National University (FNU) Florida National University (FNU) Emba",
+   "tried": 4,
+   "verdict": "found",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "jll": {
+   "url": "https://www.us.jll.com/",
+   "final": "https://www.jll.com/en-us",
+   "says": "JLL | Commercial Real Estate and Property Investment JLL Logo JLL Logo JLL connects owners, tenants and investors with l",
+   "present": [
+    "jll"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.us.jll.com/"
+  },
+  "lasalle-investment-management": {
+   "verdict": "unreadable",
+   "url": "https://www.lasalle.com/",
+   "why": "AtsError: HTTP 403 for https://www.lasalle.com/",
+   "home_tried": true,
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.lasalle.com/"
+  },
+  "moss-construction": {
+   "url": "https://moss.com/",
+   "final": "https://moss.com",
+   "says": "Construction Management Company | Moss Moss is a trusted construction company dedicated to building the future. From res",
+   "present": [
+    "moss",
+    "construction"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://moss.com/"
+  },
+  "metlife-investment-management": {
+   "url": "https://investments.metlife.com/",
+   "final": "https://www.metlife.com/investments/en-us",
+   "says": "Global Asset Manager | MetLife Investment Management Discover active investment strategies, global insights, and long\u2011te",
+   "present": [
+    "metlife",
+    "investment",
+    "management"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://investments.metlife.com/"
+  },
+  "prophetic-software": {
+   "url": "https://www.propheticsoftware.ai/",
+   "final": "https://www.propheticsoftware.ai",
+   "says": "Prophetic - The AI-Native Land Acquisition Platform Know your whole market. The Operating System for Land Acquisition, H",
+   "present": [
+    "prophetic"
+   ],
+   "missing": [
+    "software"
+   ],
+   "verdict": "unconfirmed",
+   "page_names": [
+    "Prophetic",
+    "Commercial Real Estate Firm"
+   ],
+   "why": "the page does not state their full name",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.propheticsoftware.ai/"
+  },
+  "saul-ewing-llp": {
+   "url": "https://www.saul.com/",
+   "final": "https://www.saul.com",
+   "says": "Inspired People. Inspiring Trust.\u00ae | Saul Ewing LLP Saul Ewing is a full-service, national law firm with more than 450 l",
+   "present": [
+    "saul",
+    "ewing",
+    "llp"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "https://www.saul.com/"
+  },
+  "newmark": {
+   "verdict": "unreadable",
+   "url": "http://www.ngkf.com/",
+   "why": "AtsError: HTTP 403 for https://www.nmrk.com/",
+   "home_tried": true,
+   "checked_on": "2026-12-16",
+   "website_was": "http://www.ngkf.com/"
+  },
+  "integra-investments-llc": {
+   "verdict": "not_found",
+   "tried": 19,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "udr-inc": {
+   "url": "http://www.udr.com/",
+   "final": "https://www.udr.com",
+   "says": "UDR Apartments | Apartment for Rent Nationwide Discover upscale apartment living and exceptional service in New York Cit",
+   "present": [
+    "udr"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "http://www.udr.com/"
+  },
+  "second-life-mac": {
+   "url": "https://secondlifemac.com",
+   "says": "Second Life Mac | Secure Apple Device Buyback & Disposition for Education, Healthcare, and Business Home Second Life Mac",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "university-of-miami-school-of-architecture": {
+   "url": "http://miami.edu/",
+   "final": "https://welcome.miami.edu",
+   "says": "University of Miami\n         University of Miami University of Miami University of Miami",
+   "present": [
+    "university",
+    "of",
+    "miami",
+    "of"
+   ],
+   "missing": [
+    "school",
+    "architecture"
+   ],
+   "verdict": "unconfirmed",
+   "page_names": [
+    "University of Miami"
+   ],
+   "why": "the page does not state their full name",
+   "checked_on": "2026-12-16",
+   "website_was": "http://miami.edu/"
+  },
+  "woodworks-wood-products-council": {
+   "url": "http://www.woodworks.org/",
+   "final": "https://www.woodworks.org",
+   "says": "WoodWorks | Wood Products Council Free project support, education, and resources. WoodWorks is your go-to resource for a",
+   "present": [
+    "woodworks",
+    "wood",
+    "products",
+    "council"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-16",
+   "website_was": "http://www.woodworks.org/"
+  },
+  "franklin-street": {
+   "verdict": "unreadable",
+   "url": "http://www.franklinstreetfinancial.com/",
+   "why": "AtsError: network error: robots.txt on www.franklinstreetfinancial.com did not answer (ConnectTimeout)",
+   "home_tried": true,
+   "checked_on": "2026-12-16",
+   "website_was": "http://www.franklinstreetfinancial.com/"
+  },
+  "nova-southeastern-university-nsu": {
+   "url": "https://nsu.org",
+   "says": "Frontpage - NSU Frontpage - NSU NSU",
+   "tried": 18,
+   "verdict": "found_review",
+   "matched_on": "NSU",
+   "why": "the page names part of their listed name",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "holland-knight-llp": {
+   "verdict": "not_found",
+   "tried": 24,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "american-university-school-of-communication": {
+   "verdict": "not_found",
+   "tried": 19,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "chicago-title-national-commercial-services": {
+   "verdict": "not_found",
+   "tried": 34,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "d-h-equipment-ltd": {
+   "verdict": "not_found",
+   "tried": 18,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "florida-state-university": {
+   "url": "https://www.fsu.edu",
+   "says": "Florida State University Florida State University Florida State University  Florida State University  \n Florida State Un",
+   "tried": 11,
+   "verdict": "found",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "citadel": {
+   "verdict": "not_found",
+   "tried": 11,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-16",
+   "website_was": null
+  },
+  "dart-enterprises-ltd": {
+   "verdict": "not_found",
+   "tried": 21,
    "why": "no guessed domain named them",
    "checked_on": "2026-12-16",
    "website_was": null

@@ -1,0 +1,60 @@
+{
+ "event_tag": "NAYS 2026",
+ "conference": "NAYS",
+ "found": true,
+ "source_url": "https://www.nays.org/annual-youth-sports-congress#sponsors",
+ "source_note": "Read on 2026-12-16 by Claude in the built-in browser from the 2026 NAYS Youth Sports Congress page (November 17-19, 2026, Orlando), its Sponsors logo row (names from the logo files; Matterhorn's logo links to NAYS's own insurance page, so no site kept). 4 name(s), 3 with a website the page linked. Names only.",
+ "exhibitors": [
+  {
+   "name": "Athletic Business",
+   "website": "https://www.athleticbusiness.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Trade publication and AB Show organiser for athletics/recreation facilities; media",
+   "read": {
+    "verdict": "supplier",
+    "why": "Trade publication and AB Show organiser for athletics/recreation facilities; media",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "BAND",
+   "website": "https://www.band.us/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: Group communication app (posts, calendars, chat, polls) for teams, leagues and schools; already on the board as a vendor",
+   "read": {
+    "verdict": "vendor",
+    "why": "Group communication app (posts, calendars, chat, polls) for teams, leagues and schools; already on the board as a vendor",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Matterhorn",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Floor note says its logo links to NAYS's own insurance page, so this is NAYS's insurance provider, not the board's Court Innovations Matterhorn (court ODR); insurer",
+   "read": {
+    "verdict": "supplier",
+    "why": "Floor note says its logo links to NAYS's own insurance page, so this is NAYS's insurance provider, not the board's Court Innovations Matterhorn (court ODR); insurer",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Score Sports",
+   "website": "https://scoresports.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Youth sports uniform and apparel maker (scoresports.com); already a filed supplier",
+   "read": {
+    "verdict": "supplier",
+    "why": "Youth sports uniform and apparel maker (scoresports.com); already a filed supplier",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  }
+ ],
+ "why": null,
+ "quality": "read",
+ "quality_was": "doubtful"
+}

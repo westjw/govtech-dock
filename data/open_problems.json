@@ -648,5 +648,23 @@
     "filed_by": "agent:session-2026-12-16",
     "filed_on": "2026-12-16",
     "status": "open"
+  },
+  {
+    "id": "floor-queued-name-never-gets-event",
+    "area": "conferences",
+    "topic": "floors",
+    "kind": "pile",
+    "subject": "A floor name already in the research queue from another show is never filed under the new show",
+    "says": "read_floor.py brief skips a name that is already a govtech candidate (queued), so no reader judges it on the new floor, and conference_intake.py then holds it back as 'unread' because it is not on the board, not a supplier and carries no verdict. The queue row keeps only the show it was first filed off, so when the company lands through the card door its Conferences box misses the later show. Seen on the 2026-12-16 browser reads: Check Point Software, Nomic Networks and Scale Computing (GMIS International 2026), ScreenSteps (APHSA 2026), Google, PDQ and SolarWinds (CoSN 2026).",
+    "next": "Decide one rule for both scripts: either intake records the new show on the queued row (a second source_event), or the brief offers queued names to the reader again. Then a check that pins it.",
+    "evidence": [
+      "scripts/read_floor.py",
+      "scripts/conference_intake.py",
+      "data/conference_intake/govtech_candidates.json"
+    ],
+    "filed_by": "agent:conf-scrub-2026-12-16-blocked16",
+    "filed_on": "2026-12-16",
+    "status": "open",
+    "count": 7
   }
 ]

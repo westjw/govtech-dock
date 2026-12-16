@@ -1,0 +1,196 @@
+{
+ "event_tag": "ALGA 2026",
+ "conference": "ALGA",
+ "found": true,
+ "source_url": "https://algaonline.org/page/conference",
+ "source_note": "Read on 2026-12-16 by Claude in the desktop app's built-in browser (the crawler gets 403) from ALGA's Annual Conference page, '2026 CORPORATE SPONSORS' (Diamond, Gold, Silver levels). Names and websites only; the page's contact people are not kept. 18 name(s), 18 with a website the page linked. Names only.",
+ "exhibitors": [
+  {
+   "name": "Baker Tilly",
+   "website": "https://www.bakertilly.com/"
+  },
+  {
+   "name": "BerryDunn",
+   "website": "https://www.berrydunn.com/"
+  },
+  {
+   "name": "Cherry Bekaert",
+   "website": "https://www.cbh.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: CPA/accounting and advisory firm.",
+   "read": {
+    "verdict": "supplier",
+    "why": "CPA/accounting and advisory firm.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "CLA (CliftonLarsonAllen)",
+   "website": "https://www.claconnect.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: CPA/accounting and advisory firm.",
+   "read": {
+    "verdict": "supplier",
+    "why": "CPA/accounting and advisory firm.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Crowe",
+   "website": "https://www.crowe.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Accounting, audit and consulting firm.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Accounting, audit and consulting firm.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "DataSnipper",
+   "website": "https://www.datasnipper.com/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: Sells audit automation software (Excel-based document matching) to audit teams. Exhibiting to local government auditors at ALGA.",
+   "read": {
+    "verdict": "vendor",
+    "why": "Sells audit automation software (Excel-based document matching) to audit teams. Exhibiting to local government auditors at ALGA.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Diligent",
+   "website": "https://www.diligent.com/"
+  },
+  {
+   "name": "Empowered Systems",
+   "website": "https://empoweredsystems.com/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: Site: audit management and GRC software (AutoAudit, Connected Risk platform). Exhibiting to government auditors.",
+   "read": {
+    "verdict": "vendor",
+    "why": "Site: audit management and GRC software (AutoAudit, Connected Risk platform). Exhibiting to government auditors.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Forvis Mazars",
+   "website": "https://www.forvismazars.us/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Accounting firm. Earlier GFOA and NACUBO reads also said supplier.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Accounting firm. Earlier GFOA and NACUBO reads also said supplier.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Mission Mark",
+   "website": "https://missionmark.com/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: Site: Missionmark audit automation and workflow software built for government audit shops (workpapers, recommendation portal).",
+   "read": {
+    "verdict": "vendor",
+    "why": "Site: Missionmark audit automation and workflow software built for government audit shops (workpapers, recommendation portal).",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Optro",
+   "website": "https://optro.ai/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: Site (optro.ai): GRC intelligence platform with audit, risk, infosec and compliance SaaS. Exhibiting to local government auditors.",
+   "read": {
+    "verdict": "vendor",
+    "why": "Site (optro.ai): GRC intelligence platform with audit, risk, infosec and compliance SaaS. Exhibiting to local government auditors.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Plante Moran",
+   "website": "https://www.plantemoran.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Accounting and consulting firm. Earlier reads also said supplier.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Accounting and consulting firm. Earlier reads also said supplier.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Suralink",
+   "website": "https://www.suralink.com/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: Sells audit request and document-collection (PBC) SaaS to audit teams. Exhibiting at the local government auditors' conference.",
+   "read": {
+    "verdict": "vendor",
+    "why": "Sells audit request and document-collection (PBC) SaaS to audit teams. Exhibiting at the local government auditors' conference.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "The IIA (Institute of Internal Auditors)",
+   "website": "https://www.theiia.org/PublicSector",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Professional association for internal auditors. A trade body, not a vendor.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Professional association for internal auditors. A trade body, not a vendor.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "UHY",
+   "website": "https://uhy-us.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: CPA/accounting and advisory firm.",
+   "read": {
+    "verdict": "supplier",
+    "why": "CPA/accounting and advisory firm.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Unified Audit",
+   "website": "https://www.unifiedaudit.com/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: Site: audit management software for government internal audit, run inside the client's Microsoft 365/Azure tenant.",
+   "read": {
+    "verdict": "vendor",
+    "why": "Site: audit management software for government internal audit, run inside the client's Microsoft 365/Azure tenant.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Wolters Kluwer TeamMate",
+   "website": "https://www.teammatesolutions.com/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: TeamMate audit management software, widely used by government internal audit departments.",
+   "read": {
+    "verdict": "vendor",
+    "why": "TeamMate audit management software, widely used by government internal audit departments.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Workiva",
+   "website": "https://www.workiva.com/"
+  }
+ ],
+ "why": null,
+ "quality": "read",
+ "quality_was": "mixed"
+}

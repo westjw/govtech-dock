@@ -1,0 +1,452 @@
+[
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "72East LLC",
+  "verdict": "supplier",
+  "why": "Real-estate investment/capital firm (72east.capital).",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "AEW Capital Management, L.P.",
+  "verdict": "supplier",
+  "why": "Real-estate investment manager.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Akerman",
+  "verdict": "supplier",
+  "why": "Law firm.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Allen Matkins Leck Gamble Mallory & Natsis LLP",
+  "verdict": "supplier",
+  "why": "Law firm (real estate practice).",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "ANF Group, Inc.",
+  "verdict": "supplier",
+  "why": "Construction / general contracting firm.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Bank of America",
+  "verdict": "supplier",
+  "why": "Bank.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Berkadia",
+  "verdict": "supplier",
+  "why": "Commercial real-estate mortgage banking and servicing firm.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Bilzin Sumberg",
+  "verdict": "supplier",
+  "why": "Law firm (Miami real estate law).",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Bohler",
+  "verdict": "supplier",
+  "why": "Site/civil engineering firm (Bohler Engineering).",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Cabot Properties",
+  "verdict": "supplier",
+  "why": "Industrial real-estate investor.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Chicago Title - National Commercial Services",
+  "verdict": "supplier",
+  "why": "Title insurance company, commercial division.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Citadel",
+  "verdict": "supplier",
+  "why": "Investment/hedge fund firm sponsoring a real-estate (ULI) meeting. A financial firm, not a tech vendor.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "City National Bank of Florida",
+  "verdict": "supplier",
+  "why": "Bank.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "City Permit Construction Consultants",
+  "verdict": "supplier",
+  "why": "Permit expediting / construction consulting firm (citypermit.us). Services.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Coastal Construction",
+  "verdict": "supplier",
+  "why": "Florida general contractor / construction firm (coastalconstruction.com); construction is not a tech vendor",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Colliers",
+  "verdict": "supplier",
+  "why": "Commercial real estate services and brokerage firm (colliers.com)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Commonwealth Land Title Insurance Company",
+  "verdict": "supplier",
+  "why": "Title insurance underwriter (cltic.com, part of Fidelity National Financial); insurer",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Corgan",
+  "verdict": "supplier",
+  "why": "Architecture and design firm (corgan.com)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "CoStar Group",
+  "verdict": "vendor",
+  "why": "Real estate data and analytics platform (CoStar, LoopNet) also subscribed by economic development agencies and assessors; its Real Estate Manager + Visual Lease lease-accounting software already exhibits to government finance (GFOA 2026 on file). Own site returned 403, judged from knowledge",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Dart Enterprises LTD",
+  "verdict": "supplier",
+  "why": "Dart family real estate investment and development company (Camana Bay developer); a developer, not tech",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Eastdil Secured Savills",
+  "verdict": "supplier",
+  "why": "Real estate investment bank / capital markets advisor (eastdilsecured.com)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Eden Residential",
+  "verdict": "supplier",
+  "why": "Residential real estate developer/operator sponsoring a ULI meeting; a developer, not a tech vendor (no site linked)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "EDSA",
+  "verdict": "supplier",
+  "why": "Landscape architecture and planning firm (edsaplan.com)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Fidelity National Financial",
+  "verdict": "supplier",
+  "why": "Title insurance and settlement services company (fntic.com); insurer",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "First American Title Insurance Company",
+  "verdict": "supplier",
+  "why": "Title insurance company (firstam.com); insurer",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Florida International University",
+  "verdict": "supplier",
+  "why": "Public university sponsoring ULI (its real estate/architecture programmes); sells degrees, not a buyer at this floor",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Florida State University",
+  "verdict": "supplier",
+  "why": "Public university sponsoring ULI via its real estate programme; a university is a supplier",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Flow",
+  "verdict": "supplier",
+  "why": "flow.life is Adam Neumann's residential real estate / apartment operating company; real estate, not govtech",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Franklin Street",
+  "verdict": "supplier",
+  "why": "Florida commercial real estate brokerage, capital markets and insurance firm (franklinstreetfinancial.com)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Gensler",
+  "verdict": "supplier",
+  "why": "Global architecture and design firm (gensler.com)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Greenberg Traurig, LLP",
+  "verdict": "supplier",
+  "why": "Law firm (gtlaw.com)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Holland & Knight, LLP",
+  "verdict": "supplier",
+  "why": "Law firm",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Housing Trust Group",
+  "verdict": "supplier",
+  "why": "Florida affordable housing developer (htgf.com)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Integra Investments LLC",
+  "verdict": "supplier",
+  "why": "Miami real estate investment and development firm",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Integra Realty Resources, Inc.",
+  "verdict": "supplier",
+  "why": "Commercial real estate valuation and appraisal consultancy (irr.com)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "JLL",
+  "verdict": "supplier",
+  "why": "Commercial real estate services firm (us.jll.com)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "LaSalle Investment Management",
+  "verdict": "supplier",
+  "why": "Real estate investment manager (lasalle.com)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "MetLife Investment Management",
+  "verdict": "supplier",
+  "why": "Institutional investment manager / real estate lender (investments.metlife.com)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Metropolis Technologies",
+  "verdict": "vendor",
+  "why": "Computer-vision checkout-free parking platform, owner of SP+, runs airport and municipal parking; same company as the board's Metropolis (metropolis.io)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Moss Construction",
+  "verdict": "supplier",
+  "why": "General contractor / construction firm (moss.com)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Newmark",
+  "verdict": "supplier",
+  "why": "Commercial real estate advisory and brokerage firm (ngkf.com)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Nova Southeastern University - NSU",
+  "verdict": "supplier",
+  "why": "Private university sponsoring ULI; a university is a supplier",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Prophetic Software",
+  "verdict": "supplier",
+  "why": "Site says AI land acquisition platform for homebuilders, multifamily developers and brokerages; no government buyers named, so not a govtech vendor",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "PwC",
+  "verdict": "supplier",
+  "why": "Audit, tax and consulting firm; accounting firms are not vendors",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Ramboll",
+  "verdict": "supplier",
+  "why": "Engineering, architecture and environmental consultancy (ramboll.com)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Saul Ewing LLP",
+  "verdict": "supplier",
+  "why": "Law firm (saul.com)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "UDR, Inc.",
+  "verdict": "supplier",
+  "why": "Multifamily apartment REIT (udr.com)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "University of Miami-School of Architecture",
+  "verdict": "supplier",
+  "why": "University architecture school sponsoring ULI; a university programme is a supplier",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "Wells Fargo",
+  "verdict": "supplier",
+  "why": "Bank; banks are not tech vendors",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ULI_Fall_Meeting_2026.json",
+  "event": "ULI Fall Meeting 2026",
+  "name": "WoodWorks - Wood Products Council",
+  "verdict": "supplier",
+  "why": "Nonprofit wood-industry trade body giving design support for wood buildings (woodworks.org)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ }
+]

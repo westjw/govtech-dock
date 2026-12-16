@@ -397,9 +397,9 @@
    "dates_confidence": "medium",
    "discovery_notes": "directory read 2026-10-14: unreadable - naag.org/events/ and the naag.org home page both answered HTTP 403 to the crawler; no page on the site could be read. | directory read 2026-10-16: unreadable - naag.org/events/, naag.org home and sitemap_index.xml all answer HTTP 403 to the identified crawler, although robots.txt (readable) allows them. Nothing on the ",
    "dates_checked_on": "2026-10-20",
-   "floor_checked_on": "2026-12-03",
-   "floor_check": "unreadable",
-   "floor_check_note": "could not read the event page https://www.naag.org/events/",
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "needs_person",
+   "floor_check_note": "read 2026-12-16: the event pages open only to signed-in members; nothing public names exhibitors or sponsors.",
    "dates_note": "read 2026-12-15: could not read a next-edition date - naag.org/events/, the www home and the bare host all answered HTTP 403 to the crawler; nothing read."
   },
   {
@@ -450,9 +450,9 @@
    "dates_confidence": "high",
    "discovery_notes": "directory read 2026-10-14: unreadable - Start page and nagc.com both answer HTTP 403 to the identified crawler; www.nagc.com's robots.txt did not answer (connection error). Nothing on the site could b | directory read 2026-10-16: unreadable - nagc.com start page and nagc.com/robots.txt answer HTTP 403; www.nagc.com robots.txt did not answer (ConnectionError) on two tries. Nothing on the site could be",
    "dates_checked_on": "2026-10-20",
-   "floor_checked_on": "2026-12-03",
-   "floor_check": "unreadable",
-   "floor_check_note": "could not read the event page https://nagc.com/page/2027communicationsschool"
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "floor_read",
+   "floor_check_note": "read 2026-12-16: 16 names read in a browser (the site refuses our crawler) from https://nagc.com/page/2026communicationsschool"
   },
   {
    "block": "Finance, procurement, HR, IT",
@@ -539,9 +539,9 @@
    "dates_confidence": "medium",
    "discovery_notes": "directory read 2026-10-14: unreadable - HTTP 403 for the ALGA home page and for /conference/; algaonline.org blocks the crawler. | directory read 2026-10-16: unreadable - algaonline.org, www.algaonline.org and algaonline.org/robots.txt all answer HTTP 403 to the identified crawler. Nothing on the site could be read.",
    "dates_checked_on": "2026-10-20",
-   "floor_checked_on": "2026-12-03",
-   "floor_check": "unreadable",
-   "floor_check_note": "could not read the event page https://algaonline.org/"
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "floor_read",
+   "floor_check_note": "read 2026-12-16: 18 names read in a browser (the site refuses our crawler) from https://algaonline.org/page/conference"
   },
   {
    "block": "Finance, procurement, HR, IT",
@@ -824,9 +824,9 @@
    "dates_source": "https://www.gmis.org/events/EventDetails.aspx?id=1667129",
    "dates_confidence": "high",
    "dates_checked_on": "2026-10-19",
-   "floor_checked_on": "2026-12-15",
-   "floor_check": "unreadable",
-   "floor_check_note": "AtsError: HTTP 403 for https://www.gmis.org/page/2026sponsors_exhibitors"
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "floor_read",
+   "floor_check_note": "read 2026-12-16: 36 names read in a browser (the site refuses our crawler) from https://www.gmis.org/page/2026sponsors_exhibitors"
   },
   {
    "block": "Finance, procurement, HR, IT",
@@ -933,9 +933,9 @@
    "dates_confidence": "high",
    "discovery_notes": "directory read 2026-10-14: unreadable - apwa.org/events/pwx-conference/, apwa.org/pwx and pwx.apwa.org all answered HTTP 403 to the identified crawler, so no link to an exhibitor host could be seen. A | directory read 2026-10-16: unreadable - apwa.org/events/pwx-conference/ and pwx.apwa.org/exhibit/ HTTP 403 to the identified crawler; www.pwxexpo.org robots.txt no answer. Guessed MapYourShow hosts pw",
    "dates_checked_on": "2026-10-19",
-   "floor_checked_on": "2026-12-15",
-   "floor_check": "unreadable",
-   "floor_check_note": "could not read the event page https://www.apwa.org/events/pwx-conference/"
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "floor_read",
+   "floor_check_note": "read 2026-12-16: 486 names read in a browser (the site refuses our crawler) from https://s23.a2zinc.net/clients/TaffyEvents/PWX2026/Public/EventMap.aspx?shmode=E"
   },
   {
    "block": "Public works and infrastructure",
@@ -1565,9 +1565,9 @@
    "dates_confidence": "high",
    "discovery_notes": "directory read 2026-10-14: unreadable - UNREAD: HTTP 403 for the EventDetails URL and for the www.nena.org home page; the whole host blocks the crawler. No alternate conference host is discoverable wi | directory read 2026-10-16: unreadable - HTTP 403 for both the EventDetails URL and the bare nena.org home page. The nena2026 and nena2027 MapYourShow hosts don't exist (410 no_showid). No other confer",
    "dates_checked_on": "2026-10-20",
-   "floor_checked_on": "2026-12-15",
-   "floor_check": "unreadable",
-   "floor_check_note": "could not read the event page https://www.nena.org/events/EventDetails.aspx?id=1963341"
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "not_a_floor",
+   "floor_check_note": "read 2026-12-16: the 2026 directory is gone (events.jspargo.com/nena2026 answers 404). The 2027 directory (88 names, nena2027.myexpoonline.com/exhibitors) is up and held apart for the 2027 row."
   },
   {
    "block": "Public safety",
@@ -1923,9 +1923,9 @@
    "dates_source": "https://aphsa.org/national-summit/",
    "dates_confidence": "high",
    "dates_checked_on": "2026-10-20",
-   "floor_checked_on": "2026-12-15",
-   "floor_check": "unreadable",
-   "floor_check_note": "AtsError: HTTP 403 for https://aphsa.org/national-summit/"
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "floor_read",
+   "floor_check_note": "read 2026-12-16: 30 names read in a browser (the site refuses our crawler) from https://aphsa.org/national-summit/sponsors/"
   },
   {
    "block": "Health and human services",
@@ -2145,9 +2145,9 @@
    "city": "Orlando, FL",
    "discovery_notes": "directory read 2026-10-14: unreadable - HTTP 403 for the 2026 conference page and for the site root; www.aace1.org blocks the crawler. | directory read 2026-10-16: unreadable - HTTP 403 on www.aace1.org/page/2026AACEconference, on aace1.org/page/2026AACEconference, on the aace1.org root and on /page/Exhibitors. The site blocks the iden",
    "dates_checked_on": "2026-10-19",
-   "floor_checked_on": "2026-12-03",
-   "floor_check": "unreadable",
-   "floor_check_note": "could not read the event page https://www.aace1.org/page/2026AACEconference"
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "read 2026-12-16: the 2026 conference page and its schedule (a PDF) name no exhibitors or sponsors."
   },
   {
    "block": "Community development",
@@ -2250,9 +2250,9 @@
    "dates_confidence": "high",
    "discovery_notes": "directory read 2026-10-14: unreadable - fall.uli.org, fall.uli.org/sponsors/ and uli.org all answer HTTP 403 to the identified crawler. Nothing read. | directory read 2026-10-16: unreadable - HTTP 403 on fall.uli.org, on fall.uli.org/sponsors-and-exhibitors/, on americas.uli.org and on www.uli.org. Every ULI host blocks the identified crawler; nothin",
    "dates_checked_on": "2026-10-20",
-   "floor_checked_on": "2026-12-03",
-   "floor_check": "unreadable",
-   "floor_check_note": "could not read the event page https://fall.uli.org/",
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "floor_read",
+   "floor_check_note": "read 2026-12-16: 54 names read in a browser (the site refuses our crawler) from https://fall.uli.org/sponsor/; the sponsor page is the 2026 Miami meeting's, while the site's header now shows the Philadelphia meeting",
    "dates_note": "read 2026-12-03: could not read a next-edition date - HTTP 403 for fall.uli.org and its future-meetings page."
   },
   {
@@ -2316,9 +2316,9 @@
    "dates_confidence": "high",
    "discovery_notes": "directory read 2026-10-14: unreadable - REFUSED: robots.txt on www.nays.org and on nays.org both answered HTTP 202; the crawler is kept out until robots.txt answers. Nothing was read. | directory read 2026-10-16: unreadable - robots.txt now answers, but the pages give HTTP 403: www.nays.org/annual-youth-sports-congress, the same path on nays.org, the www.nays.org home page and the co",
    "dates_note": "read 2026-12-03: could not read a next-edition date - robots.txt on www.nays.org did not answer (tried 3 times).",
-   "floor_checked_on": "2026-12-03",
-   "floor_check": "unreadable",
-   "floor_check_note": "could not read the event page https://www.nays.org/annual-youth-sports-congress"
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "floor_read",
+   "floor_check_note": "read 2026-12-16: 4 names read in a browser (the site refuses our crawler) from https://www.nays.org/annual-youth-sports-congress#sponsors"
   },
   {
    "block": "Parks, recreation, libraries",
@@ -2475,9 +2475,9 @@
    "dates_source": "https://www.cosn.org/cosn2027/",
    "dates_confidence": "high",
    "dates_checked_on": "2026-10-15",
-   "floor_checked_on": "2026-12-03",
-   "floor_check": "unreadable",
-   "floor_check_note": "AtsError: HTTP 403 for https://cosn2026.eventscribe.net/sponsors.asp?pfp=Sponsors"
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "floor_read",
+   "floor_check_note": "read 2026-12-16: 100 names read in a browser (the site refuses our crawler) from https://cosn2026.eventscribe.net/SearchByExpoCompany.asp?pfp=BrowsebyCompany"
   },
   {
    "block": "K-12 education",
@@ -2518,9 +2518,9 @@
    "dates_confidence": "high",
    "discovery_notes": "directory read 2026-10-14: unreadable - The 2027 conference event page and the naesp.org home page both answered HTTP 403 to the crawler; no page on the site could be read. | directory read 2026-10-16: unreadable - HTTP 403 on the 2027 National School Leaders Conference event page (www and bare naesp.org, which redirects to www) and on www.naesp.org/nslc/. Nothing on naesp",
    "dates_checked_on": "2026-10-20",
-   "floor_checked_on": "2026-12-15",
-   "floor_check": "unreadable",
-   "floor_check_note": "could not read the event page https://www.naesp.org/event/2027-national-school-leaders-conference-powered-by-naesp/"
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "read 2026-12-16: the 2026 page now forwards to the 2027 National School Leaders Conference registration page, which shows only six partner logos; no 2026 exhibitor list."
   },
   {
    "block": "K-12 education",
@@ -2582,9 +2582,9 @@
    "exhibitor_url_source": "read 2026-09-11, confirmed by a second reader: 8 company names visible",
    "dates": "July 4-9, 2027",
    "dates_checked_on": "2026-10-20",
-   "floor_checked_on": "2026-12-15",
-   "floor_check": "unreadable",
-   "floor_check_note": "AtsError: HTTP 404 for https://nasro.org/conference-sponsors/"
+   "floor_checked_on": "2026-12-16",
+   "floor_check": "needs_person",
+   "floor_check_note": "read 2026-12-16: the sponsors page answers 404; the 2026 floor plan (erc.expogenie.io/erc/conf26) asks for a sign-in behind a CAPTCHA, which we do not pass."
   },
   {
    "block": "K-12 education",

@@ -3131,7 +3131,7 @@
     "year_founded": 2005,
     "sector": "Public Safety",
     "category": "Police",
-    "description": "Solar-powered mobile surveillance units for cities, retail, and infrastructure - exhibited at APTA 2026, DISTRIBUTECH 2026",
+    "description": "Solar-powered mobile surveillance units for cities, retail, and infrastructure - exhibited at APTA 2026, DISTRIBUTECH 2026, PWX 2026",
     "ats": {
       "type": "ashby",
       "ref": "liveview-technologies"
@@ -3150,7 +3150,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "IACP 2026; APTA 2026; DISTRIBUTECH 2026",
+    "source": "IACP 2026; APTA 2026; DISTRIBUTECH 2026; PWX 2026",
     "researched": true,
     "also_known_as": [
       "LVT",
@@ -6067,7 +6067,7 @@
     "year_founded": 1999,
     "sector": "Public Works",
     "category": "Waste & Recycling",
-    "description": "Routing, in-cab fleet tech, and resident apps for waste operations - exhibited at SWANA WASTECON 2025",
+    "description": "Routing, in-cab fleet tech, and resident apps for waste operations - exhibited at SWANA WASTECON 2025, PWX 2026",
     "ats": {
       "type": "rippling",
       "ref": "routeware-careers"
@@ -8044,7 +8044,7 @@
     "year_founded": 2017,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "AI-powered traffic signal optimization platform - exhibited at TRB 2027",
+    "description": "AI-powered traffic signal optimization platform - exhibited at TRB 2027, PWX 2026",
     "ats": {
       "type": "workable",
       "ref": "notraffic"
@@ -8057,7 +8057,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "direct add; TRB 2027",
+    "source": "direct add; TRB 2027; PWX 2026",
     "researched": true,
     "competitors": [
       {
@@ -9084,7 +9084,7 @@
     "year_founded": 2020,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "Vehicle-mounted lidar + AI for pavement condition, sidewalk ADA, and street asset inventories - exhibited at NLC City Summit 2026",
+    "description": "Vehicle-mounted lidar + AI for pavement condition, sidewalk ADA, and street asset inventories - exhibited at NLC City Summit 2026, PWX 2026",
     "ats": {
       "type": "ashby",
       "ref": "cyvl"
@@ -9337,7 +9337,7 @@
     "year_founded": 2011,
     "sector": "Public Works",
     "category": "Water",
-    "description": "Water infrastructure: pumps, treatment, smart meters (Sensus), and analytics - exhibited at AWWA ACE 2026, WEFTEC 2026, DISTRIBUTECH 2026, DISTRIBUTECH 2027",
+    "description": "Water infrastructure: pumps, treatment, smart meters (Sensus), and analytics - exhibited at AWWA ACE 2026, WEFTEC 2026, DISTRIBUTECH 2026, DISTRIBUTECH 2027, PWX 2026",
     "ats": {
       "type": "workday",
       "ref": [
@@ -9645,7 +9645,7 @@
     "year_founded": 1905,
     "sector": "Public Works",
     "category": "Water",
-    "description": "Water meters and ORION AMI networks for utilities - exhibited at AWWA ACE 2026, WEFTEC 2026",
+    "description": "Water meters and ORION AMI networks for utilities - exhibited at AWWA ACE 2026, WEFTEC 2026, PWX 2026",
     "ats": {
       "type": "workday",
       "ref": [
@@ -10995,7 +10995,7 @@
     "year_founded": 1969,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "ArcGIS - the mapping and asset data backbone of most public works departments - exhibited at NLC City Summit 2026, AWWA ACE 2026, IAAO 2026, NASCIO 2026, WEFTEC 2026, IAFC FRI 2026, APCO 2026, APTA 2026, NRPA 2026, IAEM 2026, NCSL Legislative Summit 2026, URISA GIS-Pro 2026, NSGIC 2026, DISTRIBUTECH 2026, FDIC International 2026, FDIC International 2027, TRB 2027, DISTRIBUTECH 2027, APA Texas Chapter 2026, IEDC 2026, APA Planning 2026",
+    "description": "ArcGIS - the mapping and asset data backbone of most public works departments - exhibited at NLC City Summit 2026, AWWA ACE 2026, IAAO 2026, NASCIO 2026, WEFTEC 2026, IAFC FRI 2026, APCO 2026, APTA 2026, NRPA 2026, IAEM 2026, NCSL Legislative Summit 2026, URISA GIS-Pro 2026, NSGIC 2026, DISTRIBUTECH 2026, FDIC International 2026, FDIC International 2027, TRB 2027, DISTRIBUTECH 2027, APA Texas Chapter 2026, IEDC 2026, APA Planning 2026, PWX 2026",
     "ats": {
       "type": "greenhouse",
       "ref": "esri"
@@ -11454,7 +11454,7 @@
     "year_founded": 2015,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "IoT telematics and video safety for government fleets (public co) - exhibited at NLC City Summit 2026, PRIMA 2026, NAFA I&E 2026, NAPT Summit 2026, SWANA WASTECON 2025, APTA 2026",
+    "description": "IoT telematics and video safety for government fleets (public co) - exhibited at NLC City Summit 2026, PRIMA 2026, NAFA I&E 2026, NAPT Summit 2026, SWANA WASTECON 2025, APTA 2026, PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.samsara.com/company/careers/roles"
@@ -11625,7 +11625,7 @@
     "year_founded": 2000,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Fleet telematics with one of the largest municipal footprints - exhibited at NAFA I&E 2026, ITS America 2026",
+    "description": "Fleet telematics with one of the largest municipal footprints - exhibited at NAFA I&E 2026, ITS America 2026, PWX 2026",
     "ats": {
       "type": "greenhouse",
       "ref": "geotab"
@@ -12179,7 +12179,7 @@
     "year_founded": 1999,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Resident communications (govDelivery), meeting and agenda management, digital services; destination marketing as Simpleview, now Granicus Destinations - exhibited at 3CMA 2026, GMIS International 2026, APHSA 2026, ICC 2026, NLC City Summit 2026, APA Planning 2026, IIMC 2026",
+    "description": "Resident communications (govDelivery), meeting and agenda management, digital services; destination marketing as Simpleview, now Granicus Destinations - exhibited at 3CMA 2026, GMIS International 2026, APHSA 2026, ICC 2026, NLC City Summit 2026, APA Planning 2026, IIMC 2026, NAGC 2026",
     "ats": {
       "type": "icims",
       "ref": "careers-granicus"
@@ -12323,7 +12323,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; NACo 2026; NSA 2026; 3CMA 2026; GMIS International 2026; APHSA 2026; ICC 2026; NLC City Summit 2026; APA Planning 2026; IIMC 2026",
+    "source": "ICMA 2025; NACo 2026; NSA 2026; 3CMA 2026; GMIS International 2026; APHSA 2026; ICC 2026; NLC City Summit 2026; APA Planning 2026; IIMC 2026; NAGC 2026",
     "researched": true,
     "also": [
       {
@@ -12542,7 +12542,7 @@
     "year_founded": 1994,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Municipal websites, 311/CRM, mass notification, and agenda software - exhibited at NLC City Summit 2026, AWWA ACE 2026, 3CMA 2026, WEFTEC 2026, StormCon 2026, APTA 2026, NIGP 2026, NRPA 2026, ICC 2026, Washington Recreation and Park Association 2026, IIMC 2026",
+    "description": "Municipal websites, 311/CRM, mass notification, and agenda software - exhibited at NLC City Summit 2026, AWWA ACE 2026, 3CMA 2026, WEFTEC 2026, StormCon 2026, APTA 2026, NIGP 2026, NRPA 2026, ICC 2026, Washington Recreation and Park Association 2026, IIMC 2026, PWX 2026",
     "ats": {
       "type": "greenhouse",
       "ref": "civicplus"
@@ -12617,7 +12617,7 @@
     "year_founded": 2021,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "AI voice and chat agents plus constituent CRM for local governments - exhibited at NLC City Summit 2026, 3CMA 2026, GMIS International 2026, APHSA 2026, IIMC 2026",
+    "description": "AI voice and chat agents plus constituent CRM for local governments - exhibited at NLC City Summit 2026, 3CMA 2026, GMIS International 2026, APHSA 2026, IIMC 2026, NAGC 2026",
     "ats": {
       "type": "html",
       "ref": "https://app.trinethire.com/companies/381666-polimorphic/jobs"
@@ -12630,7 +12630,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; NACo 2026; ICMA 2026; NLC City Summit 2026; 3CMA 2026; GMIS International 2026; APHSA 2026; IIMC 2026",
+    "source": "ICMA 2025; NACo 2026; ICMA 2026; NLC City Summit 2026; 3CMA 2026; GMIS International 2026; APHSA 2026; IIMC 2026; NAGC 2026",
     "researched": true,
     "buyer": "General government (city and county administration / clerk and resident-services offices), sometimes individual departments such as a county surrogate; public sector only as far as the site shows.",
     "buyer_source": "Gov IT & Cyber run 2026-09-11",
@@ -13091,7 +13091,7 @@
     "year_founded": 2012,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "Permitting, budgeting, procurement, and asset management cloud suite (Cox-owned) - exhibited at GFOA 2026, NLC City Summit 2026, NACE 2026, AWWA ACE 2026, GMIS International 2026, Maryland Municipal League 2026, WEFTEC 2026, NRPA 2026, ICC 2026, ASBO School Business 2026, APA Texas Chapter 2026, APA Planning 2026, IIMC 2026",
+    "description": "Permitting, budgeting, procurement, and asset management cloud suite (Cox-owned) - exhibited at GFOA 2026, NLC City Summit 2026, NACE 2026, AWWA ACE 2026, GMIS International 2026, Maryland Municipal League 2026, WEFTEC 2026, NRPA 2026, ICC 2026, ASBO School Business 2026, APA Texas Chapter 2026, APA Planning 2026, IIMC 2026, PWX 2026",
     "ats": {
       "type": "ashby",
       "ref": "opengov"
@@ -13677,7 +13677,7 @@
     "year_founded": 2021,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "AI cameras on city fleet vehicles detect blight, graffiti, dumping for code enforcement - exhibited at NLC City Summit 2026, Smart Cities Connect 2026, ICC 2026",
+    "description": "AI cameras on city fleet vehicles detect blight, graffiti, dumping for code enforcement - exhibited at NLC City Summit 2026, Smart Cities Connect 2026, ICC 2026, PWX 2026",
     "ats": {
       "type": "gem",
       "ref": "citydetect"
@@ -18404,7 +18404,7 @@
     "year_founded": 2001,
     "sector": "K-12 Schools",
     "category": "Transportation",
-    "description": "School bus telematics, electronic inspections, and ridership tracking",
+    "description": "School bus telematics, electronic inspections, and ridership tracking - exhibited at PWX 2026",
     "ats": {
       "type": "jazzhr",
       "ref": "zonar"
@@ -21693,7 +21693,7 @@
     "year_founded": 2019,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "iPhone-lidar sidewalk and curb-ramp inspection for ADA transition plans, ArcGIS-integrated; 120+ munis - exhibited at ITS America 2026, TRB 2027",
+    "description": "iPhone-lidar sidewalk and curb-ramp inspection for ADA transition plans, ArcGIS-integrated; 120+ munis - exhibited at ITS America 2026, TRB 2027, PWX 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -21828,7 +21828,7 @@
     "year_founded": 2021,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "AI dashcams (EDGE/PULSE) for automated pothole and road-defect detection for public works - exhibited at CTAA EXPO 2026, APTA 2026",
+    "description": "AI dashcams (EDGE/PULSE) for automated pothole and road-defect detection for public works - exhibited at CTAA EXPO 2026, APTA 2026, PWX 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -22112,7 +22112,7 @@
     "year_founded": 2005,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Field data collection, asset management, and streetlight operations software for cities and utilities - exhibited at AWWA ACE 2026, DISTRIBUTECH 2026, DISTRIBUTECH 2027",
+    "description": "Field data collection, asset management, and streetlight operations software for cities and utilities - exhibited at AWWA ACE 2026, DISTRIBUTECH 2026, DISTRIBUTECH 2027, PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://terragotech.com/careers"
@@ -25318,7 +25318,7 @@
     "year_founded": 1991,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Fleet, fuel, and enterprise asset management software for governments and universities (Volaris) - exhibited at NAFA I&E 2026, NRPA 2026",
+    "description": "Fleet, fuel, and enterprise asset management software for governments and universities (Volaris) - exhibited at NAFA I&E 2026, NRPA 2026, PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.assetworks.com/careers"
@@ -25331,7 +25331,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "NRPA 2026; NAFA I&E 2026",
+    "source": "NRPA 2026; NAFA I&E 2026; PWX 2026",
     "researched": true,
     "also_known_as": [
       "AssetWorks EAM"
@@ -25470,7 +25470,7 @@
     "year_founded": 2012,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Cloud CMMS: work orders and preventive maintenance for K-12, local gov, and park & rec facilities - exhibited at NACUBO 2026, GFOA 2026, GMIS International 2026, NRPA 2026, ASBO School Business 2026, Washington Recreation and Park Association 2026",
+    "description": "Cloud CMMS: work orders and preventive maintenance for K-12, local gov, and park & rec facilities - exhibited at NACUBO 2026, GFOA 2026, GMIS International 2026, NRPA 2026, ASBO School Business 2026, Washington Recreation and Park Association 2026, PWX 2026",
     "ats": {
       "type": "workable",
       "ref": "fmx"
@@ -25656,7 +25656,7 @@
     "year_founded": 1999,
     "sector": "General Gov",
     "category": "Procurement & Payments",
-    "description": "Online surplus auction marketplace for government agencies and schools (Liquidity Services) - exhibited at NACUBO 2026, Maryland Municipal League 2026, North Carolina League of Municipalities 2027, NRPA 2026",
+    "description": "Online surplus auction marketplace for government agencies and schools (Liquidity Services) - exhibited at NACUBO 2026, Maryland Municipal League 2026, North Carolina League of Municipalities 2027, NRPA 2026, PWX 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -26170,7 +26170,7 @@
     "year_founded": 2018,
     "sector": "General Gov",
     "category": "Finance & ERP",
-    "description": "PE-backed govtech rollup: courts, land records, tax/CAMA, licensing, and citizen payments - exhibited at APPA Probation 2026, IAAO 2026, NASWA 2025, 3CMA 2026, ICMA 2026",
+    "description": "PE-backed govtech rollup: courts, land records, tax/CAMA, licensing, and citizen payments - exhibited at APPA Probation 2026, IAAO 2026, NASWA 2025, 3CMA 2026, ICMA 2026, PWX 2026",
     "ats": {
       "type": "paylocity",
       "ref": "https://recruiting.paylocity.com/recruiting/jobs/All/959ba0e3-c5ad-4abc-b549-d28be9607007/CATALIS"
@@ -26527,7 +26527,7 @@
     "year_founded": 2017,
     "sector": "General Gov",
     "category": "Finance & ERP",
-    "description": "AI workflow for county assessors: deed processing, exemptions, taxpayer communication (YC S17) - exhibited at NLC City Summit 2026, IAAO 2026",
+    "description": "AI workflow for county assessors: deed processing, exemptions, taxpayer communication (YC S17) - exhibited at NLC City Summit 2026, IAAO 2026, PWX 2026",
     "ats": {
       "type": "rippling",
       "ref": "just-appraised-jobs"
@@ -26939,7 +26939,7 @@
     "year_founded": 2018,
     "sector": "General Gov",
     "category": "Finance & ERP",
-    "description": "Beacon and qPublic.net public-access GIS/property portals for county assessors - exhibited at NLC City Summit 2026, AWWA ACE 2026, IAAO 2026, Iowa State Association of Counties 2026, NRPA 2026",
+    "description": "Beacon and qPublic.net public-access GIS/property portals for county assessors - exhibited at NLC City Summit 2026, AWWA ACE 2026, IAAO 2026, Iowa State Association of Counties 2026, NRPA 2026, PWX 2026",
     "ats": {
       "type": "lever",
       "ref": "schneidergis"
@@ -27454,7 +27454,7 @@
     "year_founded": 2010,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "Cloud e-permitting and community development software for ~500 local governments (Finnish-born) - exhibited at ICC 2026, APA Planning 2026",
+    "description": "Cloud e-permitting and community development software for ~500 local governments (Finnish-born) - exhibited at ICC 2026, APA Planning 2026, PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://cloudpermit.com/open-positions"
@@ -29021,7 +29021,7 @@
     "year_founded": 2013,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Statistically valid rapid resident surveys - community input in 48 hours - exhibited at NLC City Summit 2026, 3CMA 2026",
+    "description": "Statistically valid rapid resident surveys - community input in 48 hours - exhibited at NLC City Summit 2026, 3CMA 2026, NAGC 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -29034,7 +29034,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; ICMA 2026; NLC City Summit 2026; 3CMA 2026",
+    "source": "ICMA 2025; ICMA 2026; NLC City Summit 2026; 3CMA 2026; NAGC 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -29148,7 +29148,7 @@
     "year_founded": 2010,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Social media management and archiving for government and public safety (Graham Media) - exhibited at 3CMA 2026, NSBA 2026",
+    "description": "Social media management and archiving for government and public safety (Graham Media) - exhibited at 3CMA 2026, NSBA 2026, NAGC 2026",
     "ats": {
       "type": "ashby",
       "ref": "snd"
@@ -29167,7 +29167,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; 3CMA 2026; NSBA 2026",
+    "source": "ICMA 2025; 3CMA 2026; NSBA 2026; NAGC 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -31855,7 +31855,7 @@
     "year_founded": 2020,
     "sector": "General Gov",
     "category": "Procurement & Payments",
-    "description": "E-procurement: solicitation posting, evaluation, and supplier bid discovery - exhibited at GFOA 2026, NAHRO 2026, ICMA 2026, NIGP 2026, ASBO School Business 2026",
+    "description": "E-procurement: solicitation posting, evaluation, and supplier bid discovery - exhibited at GFOA 2026, NAHRO 2026, ICMA 2026, NIGP 2026, ASBO School Business 2026, PWX 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -31995,7 +31995,7 @@
     "year_founded": 2000,
     "sector": "General Gov",
     "category": "Procurement & Payments",
-    "description": "eProcurement SaaS: bid, vendor, contract, and insurance management for public agencies - exhibited at GFOA 2026",
+    "description": "eProcurement SaaS: bid, vendor, contract, and insurance management for public agencies - exhibited at GFOA 2026, PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://planetbids.com/careers"
@@ -33523,7 +33523,7 @@
     "year_founded": 2005,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Enterprise asset management, GIS, and budgeting software plus advisory for local governments",
+    "description": "Enterprise asset management, GIS, and budgeting software plus advisory for local governments - exhibited at PWX 2026",
     "ats": {
       "type": "bamboohr",
       "ref": "psd"
@@ -38102,7 +38102,7 @@
     "year_founded": 2014,
     "sector": "Courts & Justice",
     "category": "Courts & Case Management",
-    "description": "Online dispute resolution for courts: traffic, small claims, family - UMich Law spinout",
+    "description": "Online dispute resolution for courts: traffic, small claims, family - UMich Law spinout - exhibited at NAYS 2026",
     "ats": {
       "type": "paylocity",
       "ref": "https://recruiting.paylocity.com/recruiting/jobs/All/959ba0e3-c5ad-4abc-b549-d28be9607007/CATALIS"
@@ -38141,7 +38141,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "direct add",
+    "source": "direct add; NAYS 2026",
     "researched": true,
     "buyer": "Courts \u2014 municipal, district, county and state trial courts. The live court list names Pinal County Superior Court (AZ), the Delaware Justice of the Peace Court, Miami-Dade's Eleventh Judicial Circuit traffic court, Coweta County State Court (GA), a dozen Michigan district courts, Suffolk County Traffic and Parking Violations Agency (NY), Maumee and Wayne County municipal courts (OH), Hamilton County General Sessions (TN) and Farmers Branch Municipal Court (TX).",
     "sells_to_gov": "yes",
@@ -38674,7 +38674,7 @@
     "year_founded": 2023,
     "sector": "Public Safety",
     "category": "Fire",
-    "description": "Marketplace for used fire trucks and public safety equipment: appraisals, payments, financing ($13.5M raised, YC) - exhibited at FDIC International 2026, FDIC International 2027, IAFC FRI 2026",
+    "description": "Marketplace for used fire trucks and public safety equipment: appraisals, payments, financing ($13.5M raised, YC) - exhibited at FDIC International 2026, FDIC International 2027, IAFC FRI 2026, PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.ycombinator.com/companies/garage/jobs"
@@ -38930,7 +38930,7 @@
     "year_founded": 2003,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Masterworks capital program and construction management for DOTs, cities, water, and transit - exhibited at NACE 2026, ICMA 2026, DISTRIBUTECH 2026, DISTRIBUTECH 2027",
+    "description": "Masterworks capital program and construction management for DOTs, cities, water, and transit - exhibited at NACE 2026, ICMA 2026, DISTRIBUTECH 2026, DISTRIBUTECH 2027, PWX 2026",
     "ats": {
       "type": "successfactors",
       "ref": "https://careers.aurigo.com"
@@ -38943,7 +38943,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "direct add; NACE 2026; ICMA 2026; DISTRIBUTECH 2026; DISTRIBUTECH 2027",
+    "source": "direct add; NACE 2026; ICMA 2026; DISTRIBUTECH 2026; DISTRIBUTECH 2027; PWX 2026",
     "researched": true,
     "also_known_as": [
       "Aurigo",
@@ -39237,7 +39237,7 @@
     "year_founded": 2012,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Fleet maintenance SaaS: work orders, inspections, fuel for commercial and gov fleets - exhibited at NAFA I&E 2026",
+    "description": "Fleet maintenance SaaS: work orders, inspections, fuel for commercial and gov fleets - exhibited at NAFA I&E 2026, PWX 2026",
     "ats": {
       "type": "greenhouse",
       "ref": "fleetio"
@@ -39362,7 +39362,7 @@
     "year_founded": 2013,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "AI fleet platform: telematics, dashcams, spend - with a dedicated public-sector offering - exhibited at NAFA I&E 2026, SWANA WASTECON 2025, APTA 2026, NAPT Summit 2026",
+    "description": "AI fleet platform: telematics, dashcams, spend - with a dedicated public-sector offering - exhibited at NAFA I&E 2026, SWANA WASTECON 2025, APTA 2026, NAPT Summit 2026, PWX 2026",
     "ats": {
       "type": "greenhouse",
       "ref": "gomotive"
@@ -39672,7 +39672,7 @@
     "year_founded": 1993,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Unity AIoT fleet intelligence (incl. MiX Telematics, Fleet Complete) for enterprise and gov fleets",
+    "description": "Unity AIoT fleet intelligence (incl. MiX Telematics, Fleet Complete) for enterprise and gov fleets - exhibited at PWX 2026",
     "ats": {
       "type": "teamtailor",
       "ref": "https://careers.powerfleet.com"
@@ -39880,7 +39880,7 @@
     "year_founded": 2005,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "IntelliHub telematics, FleetCam video, and routing for commercial and government fleets",
+    "description": "IntelliHub telematics, FleetCam video, and routing for commercial and government fleets - exhibited at PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.ftsgps.com/careers"
@@ -40033,7 +40033,7 @@
     "year_founded": 2012,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "GPS fleet tracking and driver safety telematics for SMB and government fleets (Bridgestone)",
+    "description": "GPS fleet tracking and driver safety telematics for SMB and government fleets (Bridgestone) - exhibited at PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.azuga.com/careers"
@@ -40198,7 +40198,7 @@
     "year_founded": 2004,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Cloud EAM/CMMS with asset planning and 311 for public works and water utilities - exhibited at AWWA ACE 2026, WEFTEC 2026",
+    "description": "Cloud EAM/CMMS with asset planning and 311 for public works and water utilities - exhibited at AWWA ACE 2026, WEFTEC 2026, PWX 2026",
     "ats": {
       "type": "zohorecruit",
       "ref": "https://nexgenam.zohorecruit.com/jobs/Careers"
@@ -40331,7 +40331,7 @@
     "year_founded": 1984,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "EAM/CMMS and land management software for cities, counties, and transit - exhibited at APA Planning 2026",
+    "description": "EAM/CMMS and land management software for cities, counties, and transit - exhibited at APA Planning 2026, PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.maintstar.com/careers"
@@ -40452,7 +40452,7 @@
     "year_founded": 2018,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Mobile-first CMMS unicorn for maintenance ops, with a growing government vertical - exhibited at NRPA 2026, IFMA World Workplace 2026",
+    "description": "Mobile-first CMMS unicorn for maintenance ops, with a growing government vertical - exhibited at NRPA 2026, IFMA World Workplace 2026, PWX 2026",
     "ats": {
       "type": "ashby",
       "ref": "maintainx"
@@ -40694,7 +40694,7 @@
     "year_founded": 2004,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Elements XS ArcGIS-native asset and work management for utilities and local gov (acquired by Accela, Feb 2026) - exhibited at AWWA ACE 2026",
+    "description": "Elements XS ArcGIS-native asset and work management for utilities and local gov (acquired by Accela, Feb 2026) - exhibited at AWWA ACE 2026, PWX 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -40707,7 +40707,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "direct add; AWWA ACE 2026",
+    "source": "direct add; AWWA ACE 2026; PWX 2026",
     "researched": true,
     "also_known_as": [
       "Novotx, An Accela Company"
@@ -40957,7 +40957,7 @@
     "year_founded": 1977,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Bid Express e-bidding and Appia construction administration for DOTs and local agencies - exhibited at TRB 2027, APA Planning 2026",
+    "description": "Bid Express e-bidding and Appia construction administration for DOTs and local agencies - exhibited at TRB 2027, APA Planning 2026, PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.infotechinc.com/careers"
@@ -41089,7 +41089,7 @@
     "year_founded": 2001,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "OneOffice project, right-of-way, and e-permitting software for county highway departments - exhibited at NACE 2026",
+    "description": "OneOffice project, right-of-way, and e-permitting software for county highway departments - exhibited at NACE 2026, PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://rtvision.com/careers"
@@ -41218,7 +41218,7 @@
     "year_founded": 2022,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Infrastructure asset management SaaS: condition, budgeting/forecasting, public dashboards",
+    "description": "Infrastructure asset management SaaS: condition, budgeting/forecasting, public dashboards - exhibited at PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://atlasview.co/careers"
@@ -41321,7 +41321,7 @@
     "year_founded": 2023,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Atom asset/maintenance management and Coordinate ROW/project coordination (ex-SADA, ex-dotMaps)",
+    "description": "Atom asset/maintenance management and Coordinate ROW/project coordination (ex-SADA, ex-dotMaps) - exhibited at PWX 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -41448,7 +41448,7 @@
     "year_founded": 1995,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Owner-side construction program management for K-12, government, and institutional capital projects",
+    "description": "Owner-side construction program management for K-12, government, and institutional capital projects - exhibited at PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.projectmates.com/careers"
@@ -41552,7 +41552,7 @@
     "year_founded": 2001,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "Live road closure, work zone, and traffic management data platform for DOTs and cities (ex-Elgin)",
+    "description": "Live road closure, work zone, and traffic management data platform for DOTs and cities (ex-Elgin) - exhibited at PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://one.network/careers"
@@ -41642,7 +41642,7 @@
     "year_founded": 2000,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "SmartSensor radar vehicle detection for intersections and highways - exhibited at TRB 2027",
+    "description": "SmartSensor radar vehicle detection for intersections and highways - exhibited at TRB 2027, PWX 2026",
     "ats": {
       "type": "breezy",
       "ref": "wavetronix"
@@ -41806,7 +41806,7 @@
     "year_founded": 2018,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "Smartphone-mounted AI road condition assessment and management for municipalities (US: Edison, NJ) - exhibited at NACE 2026, Maryland Municipal League 2026, NLC City Summit 2026",
+    "description": "Smartphone-mounted AI road condition assessment and management for municipalities (US: Edison, NJ) - exhibited at NACE 2026, Maryland Municipal League 2026, NLC City Summit 2026, PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.vialytics.com/careers"
@@ -41921,7 +41921,7 @@
     "year_founded": 2014,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "AI detection of pavement markings and road defects from crowdsourced dashcams (Bentley Systems) - exhibited at ITS America 2026",
+    "description": "AI detection of pavement markings and road defects from crowdsourced dashcams (Bentley Systems) - exhibited at ITS America 2026, PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://blyncsy.com/careers/"
@@ -42098,7 +42098,7 @@
     "year_founded": 1980,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "Vehicle-captured 360 street imagery and lidar with AI analytics for local governments and utilities - exhibited at URISA GIS-Pro 2026, DISTRIBUTECH 2026, DISTRIBUTECH 2027, TRB 2027",
+    "description": "Vehicle-captured 360 street imagery and lidar with AI analytics for local governments and utilities - exhibited at URISA GIS-Pro 2026, DISTRIBUTECH 2026, DISTRIBUTECH 2027, TRB 2027, PWX 2026",
     "ats": {
       "type": "recruitee",
       "ref": "cyclomediatechnology"
@@ -42132,7 +42132,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "direct add; URISA GIS-Pro 2026; DISTRIBUTECH 2026; DISTRIBUTECH 2027; TRB 2027",
+    "source": "direct add; URISA GIS-Pro 2026; DISTRIBUTECH 2026; DISTRIBUTECH 2027; TRB 2027; PWX 2026",
     "researched": true,
     "also_known_as": [
       "Cyclomedia Technology, Inc."
@@ -42287,7 +42287,7 @@
     "year_founded": 2018,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "AI mining of inspection imagery to detect bridge and tunnel defects for DOTs and toll operators",
+    "description": "AI mining of inspection imagery to detect bridge and tunnel defects for DOTs and toll operators - exhibited at PWX 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -42314,7 +42314,7 @@
     "year_founded": 2001,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "Road surface condition data crowdsourced from connected cars for road authorities (VW Group) - exhibited at TRB 2027",
+    "description": "Road surface condition data crowdsourced from connected cars for road authorities (VW Group) - exhibited at TRB 2027, PWX 2026",
     "ats": {
       "type": "teamtailor",
       "ref": "https://niradynamics.teamtailor.com"
@@ -42450,7 +42450,7 @@
     "year_founded": 2015,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "AI/GIS asset management with vehicle-mounted road, sidewalk, and sign scanning (ex-StreetScan) - exhibited at Connecticut Conference of Municipalities 2026",
+    "description": "AI/GIS asset management with vehicle-mounted road, sidewalk, and sign scanning (ex-StreetScan) - exhibited at Connecticut Conference of Municipalities 2026, PWX 2026",
     "ats": {
       "type": "rippling",
       "ref": "citylogix"
@@ -42594,7 +42594,7 @@
     "year_founded": 2016,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "Solar road-weather stations and AI forecasting for municipal winter operations - exhibited at ASBO School Business 2026",
+    "description": "Solar road-weather stations and AI forecasting for municipal winter operations - exhibited at ASBO School Business 2026, PWX 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -42705,7 +42705,7 @@
     "year_founded": 1987,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "PCI pavement management system run by the Bay Area's MTC, used by cities/counties/MPOs nationwide",
+    "description": "PCI pavement management system run by the Bay Area's MTC, used by cities/counties/MPOs nationwide - exhibited at PWX 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -42843,7 +42843,7 @@
     "year_founded": 2022,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "AI pavement condition and asset platform from the Turner/HOCHTIEF venture family; US ops Denver",
+    "description": "AI pavement condition and asset platform from the Turner/HOCHTIEF venture family; US ops Denver - exhibited at PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://edgital.io/en/career/"
@@ -42856,7 +42856,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "direct add",
+    "source": "direct add; PWX 2026",
     "researched": true,
     "competitors": [
       {
@@ -42938,7 +42938,7 @@
     "year_founded": 2019,
     "sector": "Public Works",
     "category": "Water",
-    "description": "Floodplain management software: NFIP/CRS compliance, elevation certificates; $26.3M Series B - exhibited at StormCon 2026, ICC 2026, NLC City Summit 2026, IAEM 2026",
+    "description": "Floodplain management software: NFIP/CRS compliance, elevation certificates; $26.3M Series B - exhibited at StormCon 2026, ICC 2026, NLC City Summit 2026, IAEM 2026, PWX 2026",
     "ats": {
       "type": "ashby",
       "ref": "forerunner"
@@ -43080,7 +43080,7 @@
     "year_founded": 2012,
     "sector": "Public Works",
     "category": "Water",
-    "description": "Community climate and flood reporting paired with sensor data for cities and utilities",
+    "description": "Community climate and flood reporting paired with sensor data for cities and utilities - exhibited at PWX 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -43170,7 +43170,7 @@
     "year_founded": 2018,
     "sector": "Public Works",
     "category": "Water",
-    "description": "AI CCTV sewer and stormwater pipe condition assessment for councils and utilities - exhibited at WEFTEC 2026",
+    "description": "AI CCTV sewer and stormwater pipe condition assessment for councils and utilities - exhibited at WEFTEC 2026, PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://vapar.co/careers"
@@ -43292,7 +43292,7 @@
     "year_founded": 2021,
     "sector": "Public Works",
     "category": "Water",
-    "description": "Underground utility, geotech, and environmental records aggregated into one map for capital projects - exhibited at TRB 2027",
+    "description": "Underground utility, geotech, and environmental records aggregated into one map for capital projects - exhibited at TRB 2027, PWX 2026",
     "ats": {
       "type": "ashby",
       "ref": "civilgrid"
@@ -43413,7 +43413,7 @@
     "year_founded": 1998,
     "sector": "Public Works",
     "category": "Waste & Recycling",
-    "description": "ArcGIS route optimization for waste/recycling collection and postal/utility fleets (FedEx-owned, 2025) - exhibited at AWWA ACE 2026, SWANA WASTECON 2025, DISTRIBUTECH 2026",
+    "description": "ArcGIS route optimization for waste/recycling collection and postal/utility fleets (FedEx-owned, 2025) - exhibited at AWWA ACE 2026, SWANA WASTECON 2025, DISTRIBUTECH 2026, PWX 2026",
     "ats": {
       "type": "workable",
       "ref": "routesmart-technologies-inc"
@@ -43665,7 +43665,7 @@
     "year_founded": 1945,
     "sector": "Parks & Rec",
     "category": "Grounds, Irrigation & Turf",
-    "description": "Smart irrigation controllers and SmartLink water management SaaS for parks, campuses, and cities",
+    "description": "Smart irrigation controllers and SmartLink water management SaaS for parks, campuses, and cities - exhibited at PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.weathermatic.com/careers"
@@ -43773,7 +43773,7 @@
     "year_founded": 2006,
     "sector": "Utilities & Energy",
     "category": "Grid & Energy",
-    "description": "EV ARC transportable solar EV charging and storage for government fleets (Nasdaq: BEEM; ex-Envision Solar)",
+    "description": "EV ARC transportable solar EV charging and storage for government fleets (Nasdaq: BEEM; ex-Envision Solar) - exhibited at PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://beamforall.com/careers"
@@ -43905,7 +43905,7 @@
     "year_founded": 1990,
     "sector": "Utilities & Energy",
     "category": "Street Lighting & Poles",
-    "description": "Engineered solar LED street and pathway lighting for municipalities and DOTs (Sunna Design brand) - exhibited at NRPA 2026",
+    "description": "Engineered solar LED street and pathway lighting for municipalities and DOTs (Sunna Design brand) - exhibited at NRPA 2026, PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.solarlighting.com/join-us"
@@ -44040,7 +44040,7 @@
     "year_founded": 2001,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "Cloud permitting, plan review, inspections, and code enforcement for local gov and fire districts - exhibited at ICC 2026, FDIC International 2026, FDIC International 2027",
+    "description": "Cloud permitting, plan review, inspections, and code enforcement for local gov and fire districts - exhibited at ICC 2026, FDIC International 2026, FDIC International 2027, PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.geocivix.com/careers"
@@ -44196,7 +44196,7 @@
     "year_founded": 2006,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "ProjectDox electronic plan review for building, fire, planning, and public works agencies - exhibited at ICMA 2026, ICC 2026, APA Planning 2026",
+    "description": "ProjectDox electronic plan review for building, fire, planning, and public works agencies - exhibited at ICMA 2026, ICC 2026, APA Planning 2026, PWX 2026",
     "ats": {
       "type": "jazzhr",
       "ref": "avolvesoftwaregroup"
@@ -44209,7 +44209,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "direct add; ICMA 2026; ICC 2026; APA Planning 2026",
+    "source": "direct add; ICMA 2026; ICC 2026; APA Planning 2026; PWX 2026",
     "researched": true,
     "also_known_as": [
       "Avolve"
@@ -44344,7 +44344,7 @@
     "year_founded": 1990,
     "sector": "General Gov",
     "category": "HR & Workforce",
-    "description": "Crew management and certified payroll for DOT and public works field operations (distinct from Passport Inc.)",
+    "description": "Crew management and certified payroll for DOT and public works field operations (distinct from Passport Inc.) - exhibited at PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://passportworkforce.com/careers"
@@ -65311,7 +65311,7 @@
     "year_founded": null,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Construction inspection and CEI field capture with AI-assisted inspections for DOTs and agencies",
+    "description": "Construction inspection and CEI field capture with AI-assisted inspections for DOTs and agencies - exhibited at PWX 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -65423,7 +65423,7 @@
     "year_founded": null,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Asset investment planning: evidence-based capital and renewal scenario modeling for public owners",
+    "description": "Asset investment planning: evidence-based capital and renewal scenario modeling for public owners - exhibited at PWX 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -77353,7 +77353,7 @@
     "year_founded": 1947,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "Global engineering and program management for public infrastructure (47K staff, $12B rev); owns StreetLight transportation analytics - exhibited at AWWA ACE 2026, WEFTEC 2026, SWANA WASTECON 2025, AAAE 2027, APTA 2026, TRB 2027",
+    "description": "Global engineering and program management for public infrastructure (47K staff, $12B rev); owns StreetLight transportation analytics - exhibited at AWWA ACE 2026, WEFTEC 2026, SWANA WASTECON 2025, AAAE 2027, APTA 2026, TRB 2027, ULI Fall Meeting 2026",
     "ats": {
       "type": "html",
       "ref": "https://careers.jacobs.com"
@@ -77366,7 +77366,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "APTA 2026; AAAE 2026; AWWA ACE 2026; WEFTEC 2026; SWANA WASTECON 2025; AAAE 2027; TRB 2027",
+    "source": "APTA 2026; AAAE 2026; AWWA ACE 2026; WEFTEC 2026; SWANA WASTECON 2025; AAAE 2027; TRB 2027; ULI Fall Meeting 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -78706,7 +78706,7 @@
     "year_founded": 1982,
     "sector": "General Gov",
     "category": "Suppliers & Services",
-    "description": "Document, creative and digital experience software - exhibited at NACo 2026, NASCIO 2026, NCSEA 2026, CoSN 2026, APHSA 2026, EDUCAUSE 2026, Healthcare IT Connect 2026, MESC 2026, NCSEA Policy Forum 2027",
+    "description": "Document, creative and digital experience software - exhibited at NACo 2026, NASCIO 2026, NCSEA 2026, CoSN 2026, APHSA 2026, EDUCAUSE 2026, Healthcare IT Connect 2026, MESC 2026, NCSEA Policy Forum 2027, NAGC 2026",
     "ats": {
       "type": "phenom",
       "ref": "https://careers.adobe.com/us/en/"
@@ -78790,7 +78790,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "NACo 2026; NASCIO 2026; NCSEA 2026; CoSN 2026; APHSA 2026; EDUCAUSE 2026; Healthcare IT Connect 2026; MESC 2026; NCSEA Policy Forum 2027",
+    "source": "NACo 2026; NASCIO 2026; NCSEA 2026; CoSN 2026; APHSA 2026; EDUCAUSE 2026; Healthcare IT Connect 2026; MESC 2026; NCSEA Policy Forum 2027; NAGC 2026",
     "researched": false,
     "ats_note": "confirmed by hand in admin 2026-08-24",
     "profile": {
@@ -79074,7 +79074,7 @@
     "year_founded": 2006,
     "sector": "General Gov",
     "category": "Suppliers & Services",
-    "description": "Cloud computing platform - exhibited at ICMA 2025, NACM 2026, AIRA 2026, EDUCAUSE 2026, NASWA 2025, ITS America 2026, NCSL Legislative Summit 2026, DISTRIBUTECH 2026, DISTRIBUTECH 2027, Healthcare IT Connect 2026, FTA 2026",
+    "description": "Cloud computing platform - exhibited at ICMA 2025, NACM 2026, AIRA 2026, EDUCAUSE 2026, NASWA 2025, ITS America 2026, NCSL Legislative Summit 2026, DISTRIBUTECH 2026, DISTRIBUTECH 2027, Healthcare IT Connect 2026, FTA 2026, ULI Fall Meeting 2026",
     "ats": {
       "type": "amazonjobs",
       "ref": "aws"
@@ -79823,7 +79823,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; NACM 2026; AIRA 2026; EDUCAUSE 2026; NASWA 2025; ITS America 2026; NCSL Legislative Summit 2026; DISTRIBUTECH 2026; DISTRIBUTECH 2027; Healthcare IT Connect 2026; FTA 2026",
+    "source": "ICMA 2025; NACM 2026; AIRA 2026; EDUCAUSE 2026; NASWA 2025; ITS America 2026; NCSL Legislative Summit 2026; DISTRIBUTECH 2026; DISTRIBUTECH 2027; Healthcare IT Connect 2026; FTA 2026; ULI Fall Meeting 2026",
     "researched": false,
     "notes": [
       {
@@ -80959,7 +80959,7 @@
     "year_founded": 2012,
     "sector": "Parks & Rec",
     "category": "Youth Sports & Leagues",
-    "description": "Group communication app for teams and leagues - exhibited at AB Show 2026",
+    "description": "Group communication app for teams and leagues - exhibited at AB Show 2026, NAYS 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -80972,7 +80972,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "AB Show 2026",
+    "source": "AB Show 2026; NAYS 2026",
     "researched": false,
     "competitors": [],
     "competitors_checked_on": "2026-10-20",
@@ -94991,7 +94991,7 @@
     "year_founded": null,
     "sector": "Public Safety",
     "category": "Suppliers & Services",
-    "description": "Policy management and accreditation software - exhibited at NSA 2026, NatCon 2026, ACA Congress 2026, APCO 2026",
+    "description": "Policy management and accreditation software - exhibited at NSA 2026, NatCon 2026, ACA Congress 2026, APCO 2026, PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.powerdms.com/careers"
@@ -95004,7 +95004,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "NSA 2026; NatCon 2026; ACA Congress 2026; APCO 2026",
+    "source": "NSA 2026; NatCon 2026; ACA Congress 2026; APCO 2026; PWX 2026",
     "researched": false,
     "notes": [
       {
@@ -98879,7 +98879,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Suppliers & Services",
-    "description": "Electronic bid bond verification platform - exhibited at NIGP 2026",
+    "description": "Electronic bid bond verification platform - exhibited at NIGP 2026, PWX 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -98892,7 +98892,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "NIGP 2026",
+    "source": "NIGP 2026; PWX 2026",
     "researched": false,
     "also_known_as": [
       "Surety2000"
@@ -107094,7 +107094,7 @@
     "year_founded": 2017,
     "sector": "Airports & Aviation",
     "category": "Parking & Ground Transport",
-    "description": "Computer-vision checkout-free parking payment platform (drive-in/drive-out billing) plus parking operations and revenue management for airports; owner of SP+. - exhibited at AAAE 2027",
+    "description": "Computer-vision checkout-free parking payment platform (drive-in/drive-out billing) plus parking operations and revenue management for airports; owner of SP+. - exhibited at AAAE 2027, ULI Fall Meeting 2026",
     "ats": {
       "type": "greenhouse",
       "ref": "metropolis"
@@ -107129,7 +107129,7 @@
     "govtech": true,
     "researched": true,
     "vendor_type": "GovTech Product",
-    "source": "AAAE 2026; AAAE 2027",
+    "source": "AAAE 2026; AAAE 2027; ULI Fall Meeting 2026",
     "also": [
       {
         "sector": "Transit & Parking",
@@ -150255,7 +150255,7 @@
     "year_founded": 2011,
     "sector": "Health & Human Services",
     "category": "Benefits & Medicaid Systems",
-    "description": "Medicaid analytics, eligibility and health services for government agencies",
+    "description": "Medicaid analytics, eligibility and health services for government agencies - exhibited at APHSA 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -150269,7 +150269,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep",
+    "source": "competitor sweep; APHSA 2026",
     "competitors": [
       {
         "id": "gainwell-technologies",
@@ -199550,7 +199550,7 @@
     "year_founded": 1936,
     "sector": "Airports & Aviation",
     "category": "Airfield & Operations",
-    "description": "Airport weather observation systems and runway condition sensors for airports - exhibited at NACE 2026, TRB 2027",
+    "description": "Airport weather observation systems and runway condition sensors for airports - exhibited at NACE 2026, TRB 2027, PWX 2026",
     "ats": {
       "type": "successfactors",
       "ref": "https://careers.vaisala.com"
@@ -199570,7 +199570,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; NACE 2026; TRB 2027",
+    "source": "competitor sweep; NACE 2026; TRB 2027; PWX 2026",
     "competitors": [
       {
         "id": "the-weather-company",
@@ -224858,7 +224858,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "CMS, online forms, events, and citizen portal platform for municipal and local government websites - exhibited at 3CMA 2026",
+    "description": "CMS, online forms, events, and citizen portal platform for municipal and local government websites - exhibited at 3CMA 2026, NAGC 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -224871,7 +224871,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: 3CMA 2026",
+    "source": "conference sweep: 3CMA 2026; NAGC 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -236137,7 +236137,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Social media management, listening, archiving and community engagement platform built for government communications teams - exhibited at 3CMA 2026",
+    "description": "Social media management, listening, archiving and community engagement platform built for government communications teams - exhibited at 3CMA 2026, NAGC 2026",
     "ats": {
       "type": "html",
       "ref": "https://orlo.tech/careers/"
@@ -236150,7 +236150,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: 3CMA 2026",
+    "source": "conference sweep: 3CMA 2026; NAGC 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -254230,7 +254230,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Sells Canva Enterprise, a visual design and communication platform with brand controls, SSO and approval workflows, to government communications, public affairs and other agency teams - exhibited at 3CMA 2026, EDUCAUSE 2026",
+    "description": "Sells Canva Enterprise, a visual design and communication platform with brand controls, SSO and approval workflows, to government communications, public affairs and other agency teams - exhibited at 3CMA 2026, EDUCAUSE 2026, NAGC 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.lifeatcanva.com/en/"
@@ -254243,7 +254243,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: 3CMA 2026; EDUCAUSE 2026",
+    "source": "conference sweep: 3CMA 2026; EDUCAUSE 2026; NAGC 2026",
     "researched": true,
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
@@ -255452,7 +255452,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "IT & AI Platforms",
-    "description": "Sells the Falcon cybersecurity platform (endpoint, identity and cloud security, SIEM) to state and local government agencies, K-12 and higher education - exhibited at NASCIO 2026",
+    "description": "Sells the Falcon cybersecurity platform (endpoint, identity and cloud security, SIEM) to state and local government agencies, K-12 and higher education - exhibited at NASCIO 2026, CoSN 2026",
     "ats": {
       "type": "workday",
       "ref": [
@@ -256000,7 +256000,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: NASCIO 2026",
+    "source": "conference sweep: NASCIO 2026; CoSN 2026",
     "researched": true,
     "competitors": [
       {
@@ -264209,7 +264209,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "IT & AI Platforms",
-    "description": "Pantheon sells a managed hosting and WebOps platform for Drupal and WordPress websites to government agencies and schools - exhibited at 3CMA 2026",
+    "description": "Pantheon sells a managed hosting and WebOps platform for Drupal and WordPress websites to government agencies and schools - exhibited at 3CMA 2026, NAGC 2026",
     "ats": {
       "type": "greenhouse",
       "ref": "pantheon"
@@ -264228,7 +264228,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: 3CMA 2026",
+    "source": "conference sweep: 3CMA 2026; NAGC 2026",
     "researched": true,
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
@@ -268654,7 +268654,7 @@
     "year_founded": null,
     "sector": "Higher Education",
     "category": "Business & Finance",
-    "description": "Sells financial reporting, ACFR preparation and audit software to higher education finance teams and government agencies - exhibited at NACUBO 2026, GFOA 2026",
+    "description": "Sells financial reporting, ACFR preparation and audit software to higher education finance teams and government agencies - exhibited at NACUBO 2026, GFOA 2026, ALGA 2026",
     "ats": {
       "type": "workday",
       "ref": [
@@ -268792,7 +268792,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: NACUBO 2026; GFOA 2026",
+    "source": "conference sweep: NACUBO 2026; GFOA 2026; ALGA 2026",
     "researched": true,
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
@@ -270377,7 +270377,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Diligent sells board and meeting management software, including agendas, minutes and public transparency sites, to school boards, municipal councils and special districts - exhibited at Maryland Municipal League 2026, ASBO School Business 2026, NSBA 2026",
+    "description": "Diligent sells board and meeting management software, including agendas, minutes and public transparency sites, to school boards, municipal councils and special districts - exhibited at Maryland Municipal League 2026, ASBO School Business 2026, NSBA 2026, ALGA 2026",
     "ats": {
       "type": "workday",
       "ref": [
@@ -270480,7 +270480,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: Maryland Municipal League 2026; ASBO School Business 2026; NSBA 2026",
+    "source": "conference sweep: Maryland Municipal League 2026; ASBO School Business 2026; NSBA 2026; ALGA 2026",
     "researched": true,
     "also_known_as": [
       "BoardDocs a Diligent Brand"
@@ -300324,7 +300324,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "IT & AI Platforms",
-    "description": "IT help desk (BOSSDesk) and 811 one-call ticket software (BOSS811) sold mainly to cities, counties and state agencies, plus utilities and locators",
+    "description": "IT help desk (BOSSDesk) and 811 one-call ticket software (BOSS811) sold mainly to cities, counties and state agencies, plus utilities and locators - exhibited at GMIS International 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -300337,7 +300337,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "research pass: competitor research 2026-12-01",
+    "source": "research pass: competitor research 2026-12-01; GMIS International 2026",
     "researched": true,
     "profile": {
       "paragraphs": [

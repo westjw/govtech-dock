@@ -1,0 +1,83 @@
+[
+ {
+  "file": "exhibitors_APHSA_2026.json",
+  "event": "APHSA 2026",
+  "name": "Action for Child Protection",
+  "verdict": "supplier",
+  "why": "Nonprofit giving child-protection training and consulting to child welfare agencies. Not a tech product.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APHSA_2026.json",
+  "event": "APHSA 2026",
+  "name": "Center on Budget and Policy Priorities",
+  "verdict": "supplier",
+  "why": "Nonprofit policy think tank (cbpp.org). Not a tech vendor.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APHSA_2026.json",
+  "event": "APHSA 2026",
+  "name": "CITI",
+  "verdict": "vendor",
+  "why": "citi-us.com / CITI-HHS: HHS IT firm selling its own products to state agencies (Arise Child Care, Arise S-EBT, DataInsights for HHS). Not Citibank.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APHSA_2026.json",
+  "event": "APHSA 2026",
+  "name": "CSG Government Solutions",
+  "verdict": "supplier",
+  "why": "Site: consulting firm for project management, IV&V, QA and change management on state program modernization. Consultancy, no product.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APHSA_2026.json",
+  "event": "APHSA 2026",
+  "name": "Human Services Group",
+  "verdict": "supplier",
+  "why": "Site: consulting for HHS executives on Medicaid, SNAP, TANF and child welfare. A consultancy.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APHSA_2026.json",
+  "event": "APHSA 2026",
+  "name": "ICF",
+  "verdict": "supplier",
+  "why": "Large consulting and services firm (icf.com) doing government advisory and implementation. A consultancy, not a product vendor.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APHSA_2026.json",
+  "event": "APHSA 2026",
+  "name": "Milliman",
+  "verdict": "supplier",
+  "why": "Actuarial and consulting firm. An earlier NatCon read also said supplier.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APHSA_2026.json",
+  "event": "APHSA 2026",
+  "name": "Optum",
+  "verdict": "vendor",
+  "why": "Optum State Government (optum.com/stategov) sells Medicaid systems, health IT and analytics to states. Earlier reads also said vendor.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APHSA_2026.json",
+  "event": "APHSA 2026",
+  "name": "Sellers Dorsey",
+  "verdict": "supplier",
+  "why": "Healthcare and Medicaid policy consulting firm. A consultancy.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ }
+]

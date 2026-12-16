@@ -1,0 +1,131 @@
+[
+ {
+  "file": "exhibitors_GMIS_International_2026.json",
+  "event": "GMIS International 2026",
+  "name": "Brightspeed Business",
+  "verdict": "supplier",
+  "why": "Broadband carrier: fiber internet, ethernet and voice. A connectivity service, not a software product (an earlier GovIT read said the same).",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_GMIS_International_2026.json",
+  "event": "GMIS International 2026",
+  "name": "ControlAltProtect",
+  "verdict": "supplier",
+  "why": "Site: Birmingham AL cybersecurity services firm doing assessments, pen tests and 24/7 managed protection. A services provider with no product of its own.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_GMIS_International_2026.json",
+  "event": "GMIS International 2026",
+  "name": "Global Solutions Group, Inc.",
+  "verdict": "supplier",
+  "why": "Site: Michigan IT services integrator. Implements Laserfiche, Salesforce and ServiceNow, plus cyber assessments and vCISO. Resells and integrates, no product of its own.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_GMIS_International_2026.json",
+  "event": "GMIS International 2026",
+  "name": "GMIS Accreditation Program",
+  "verdict": "not_a_company",
+  "why": "The organizing association's (GMIS) own accreditation program, not an exhibiting company.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_GMIS_International_2026.json",
+  "event": "GMIS International 2026",
+  "name": "Howard Technology Solutions",
+  "verdict": "supplier",
+  "why": "Computer hardware maker and reseller (Howard Computers) for schools and government. Hardware, not a software product.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_GMIS_International_2026.json",
+  "event": "GMIS International 2026",
+  "name": "ITML Institute",
+  "verdict": "supplier",
+  "why": "Site: IT management and leadership training and certification body (ITMLP/ITMLE courses). Training provider, not a tech product.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_GMIS_International_2026.json",
+  "event": "GMIS International 2026",
+  "name": "MRA International",
+  "verdict": "supplier",
+  "why": "Site: IT hardware/software procurement, deployment, repair and E-Rate services for K-12 and government. A reseller and services firm.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_GMIS_International_2026.json",
+  "event": "GMIS International 2026",
+  "name": "Nfina Technologies",
+  "verdict": "unsure",
+  "why": "readers split (vendor / supplier); skeptic: supplier: Refutes A. nfina.com says 'US-built servers, SAN storage and hybrid cloud' plus hosting/DR services: a server and storage hardware maker like Dell (filed as equipment). The GovIT read of this same list also said supplier.",
+  "disputed": true,
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_GMIS_International_2026.json",
+  "event": "GMIS International 2026",
+  "name": "OTM Cyber",
+  "verdict": "supplier",
+  "why": "Site (otm.tech): managed cybersecurity and SOC services for public safety and 9-1-1 centers. Delivered as a service, no product of its own.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_GMIS_International_2026.json",
+  "event": "GMIS International 2026",
+  "name": "StarNet Solutions, Inc.",
+  "verdict": "supplier",
+  "why": "Site: NJ IT infrastructure integrator reselling storage, networking and virtualization (Tintri, Cradlepoint). Reseller and services.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_GMIS_International_2026.json",
+  "event": "GMIS International 2026",
+  "name": "T-Mobile",
+  "verdict": "supplier",
+  "why": "readers: vendor; skeptic: Refutes both readers. A wireless carrier sells connectivity (T-Priority is network priority service), not a software product. The GovIT reader+skeptic ruled this same GMIS entry supplier on 10-10, and the stamped row 'T-Mobile for Government' is govtech false, Services (non-tech), like AT&T and Brightspeed. Note: FDIC, IAEM, MML and DISTRIBUTECH reads said vendor, so the ",
+  "disputed": true,
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_GMIS_International_2026.json",
+  "event": "GMIS International 2026",
+  "name": "ThinkGard",
+  "verdict": "supplier",
+  "why": "Site: managed cybersecurity as a service and backup/DR (CyberGard, DataGard) for small municipalities. A managed service provider, close call.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_GMIS_International_2026.json",
+  "event": "GMIS International 2026",
+  "name": "Top Ten USA, LLC.",
+  "verdict": "supplier",
+  "why": "Site: third-party maintenance and upgrades for data-center hardware. Hardware support services.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_GMIS_International_2026.json",
+  "event": "GMIS International 2026",
+  "name": "TraceSecurity, LLC",
+  "verdict": "unsure",
+  "why": "readers split (vendor / supplier); skeptic: supplier: Readers split; supplier stands. The site title is 'Cybersecurity Compliance & Testing Services'. It leads with pen tests, IT audits and vCISO, the software is side modules, and every testimonial is a bank. The GovIT read said supplier.",
+  "disputed": true,
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ }
+]

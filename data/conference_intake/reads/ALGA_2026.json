@@ -1,0 +1,128 @@
+[
+ {
+  "file": "exhibitors_ALGA_2026.json",
+  "event": "ALGA 2026",
+  "name": "Cherry Bekaert",
+  "verdict": "supplier",
+  "why": "CPA/accounting and advisory firm.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ALGA_2026.json",
+  "event": "ALGA 2026",
+  "name": "CLA (CliftonLarsonAllen)",
+  "verdict": "supplier",
+  "why": "CPA/accounting and advisory firm.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ALGA_2026.json",
+  "event": "ALGA 2026",
+  "name": "Crowe",
+  "verdict": "supplier",
+  "why": "Accounting, audit and consulting firm.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ALGA_2026.json",
+  "event": "ALGA 2026",
+  "name": "DataSnipper",
+  "verdict": "vendor",
+  "why": "Sells audit automation software (Excel-based document matching) to audit teams. Exhibiting to local government auditors at ALGA.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ALGA_2026.json",
+  "event": "ALGA 2026",
+  "name": "Empowered Systems",
+  "verdict": "vendor",
+  "why": "Site: audit management and GRC software (AutoAudit, Connected Risk platform). Exhibiting to government auditors.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ALGA_2026.json",
+  "event": "ALGA 2026",
+  "name": "Forvis Mazars",
+  "verdict": "supplier",
+  "why": "Accounting firm. Earlier GFOA and NACUBO reads also said supplier.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ALGA_2026.json",
+  "event": "ALGA 2026",
+  "name": "Mission Mark",
+  "verdict": "vendor",
+  "why": "Site: Missionmark audit automation and workflow software built for government audit shops (workpapers, recommendation portal).",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ALGA_2026.json",
+  "event": "ALGA 2026",
+  "name": "Optro",
+  "verdict": "vendor",
+  "why": "Site (optro.ai): GRC intelligence platform with audit, risk, infosec and compliance SaaS. Exhibiting to local government auditors.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ALGA_2026.json",
+  "event": "ALGA 2026",
+  "name": "Plante Moran",
+  "verdict": "supplier",
+  "why": "Accounting and consulting firm. Earlier reads also said supplier.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ALGA_2026.json",
+  "event": "ALGA 2026",
+  "name": "Suralink",
+  "verdict": "vendor",
+  "why": "Sells audit request and document-collection (PBC) SaaS to audit teams. Exhibiting at the local government auditors' conference.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ALGA_2026.json",
+  "event": "ALGA 2026",
+  "name": "The IIA (Institute of Internal Auditors)",
+  "verdict": "supplier",
+  "why": "Professional association for internal auditors. A trade body, not a vendor.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ALGA_2026.json",
+  "event": "ALGA 2026",
+  "name": "UHY",
+  "verdict": "supplier",
+  "why": "CPA/accounting and advisory firm.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ALGA_2026.json",
+  "event": "ALGA 2026",
+  "name": "Unified Audit",
+  "verdict": "vendor",
+  "why": "Site: audit management software for government internal audit, run inside the client's Microsoft 365/Azure tenant.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_ALGA_2026.json",
+  "event": "ALGA 2026",
+  "name": "Wolters Kluwer TeamMate",
+  "verdict": "vendor",
+  "why": "TeamMate audit management software, widely used by government internal audit departments.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ }
+]
