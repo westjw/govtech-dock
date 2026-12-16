@@ -112263,6 +112263,17 @@ def check_page_reader_grounds_a_title_behind_a_hiring_label_or_an_arrow() -> int
     if got != ("listings", [("Permit Technician", "Denver and Boulder")]):
         errors += fail(f"a role over 'Locations: Denver and Boulder' was read as {got}: the rest of "
                        f"a place's label is that role's place")
+    # "NIL" (name, image and likeness: a college athletics job family) behind a
+    # hiring label is a title. A twelfth review (2026-12-16) found "nil" put in
+    # _LABEL_NO_ROLE for the wide test, so main's own grounding dropped "NIL
+    # Coordinator" and the answer was rejected; the wide test's "Nil" is its
+    # own whole cell under a list's heading (_NIL_CELL)
+    if "nil coordinator" not in pr._units("Now hiring: NIL Coordinator")[0]:
+        errors += fail("the rest of 'Now hiring: NIL Coordinator' is no unit: a title that starts with "
+                       "NIL is not 'nil' (none)")
+    got = verdict("Now hiring: NIL Coordinator", "NIL Coordinator")
+    if got != ("listings", [("NIL Coordinator", "")]):
+        errors += fail(f"'Now hiring: NIL Coordinator' was read as {got}: a NIL role is a role")
     return errors
 
 
@@ -114181,7 +114192,23 @@ def check_page_reader_the_wide_test_hears_how_careers_pages_say_nothing_is_open(
     Pinned: a line for each new arm, each refusing a first hop; a grid of
     the sweep's shapes, each heard; boilerplate a careers page carries beside
     its list (some of it from saved pages), each still hopping; and a grid of
-    the new arms' words followed by whom, how or which, none heard."""
+    the new arms' words followed by whom, how or which, none heard.
+
+    A TWELFTH REVIEW (2026-12-16) found the same openings still missed when the
+    page names what the applications are for ("for employment", "for any
+    positions", "for our team") or uses time words outside the bag ("at the
+    current time", "as of now", "until next year"; and, found with them,
+    "until spring", "for the next few months", "until the end of the year",
+    "until after the holidays", "until Q1"), or ends the line on an
+    emoji or "&"; stopped or closed forms, "not yet open", "dont" and "were"
+    with no apostrophe, holding off and a break from hiring, staffing needs
+    met, UK "posts to fill", "Nil vacancies", "Positions Vacant: Nil", "Our
+    Live Vacancies", and "All filled" or a dash under a list's heading - and
+    167 alternatives of the new arms that no check pinned. Each miss is now
+    heard (one-sided widenings; a "for" object is only the list's own noun,
+    never one role, a part or whom), a line per alternative pins every
+    alternative of the arms added since main (634 mutants, each killed), and
+    each end of _NOW_END has its mirror after whom or how, unheard."""
     import page_reader as pr
     errors = 0
     index = pr.site_index([_PR_HOP_CO, _PR_HOP_SUB])
@@ -114341,6 +114368,289 @@ def check_page_reader_the_wide_test_hears_how_careers_pages_say_nothing_is_open(
                        f"would keep its careers page from being followed")
     if len(taken) > 5:
         errors += fail(f"...and {len(taken) - 5} more of the {len(boiler)} such lines")
+    # THE TWELFTH REVIEW'S MISSES (2026-12-16), each heard and each refusing a
+    # first hop: what the applications are for ("for employment", "for any
+    # positions", "for our team"), more words of time ("at the current time",
+    # "as of now", "until next year"), a symbol ending the line or "&" for
+    # "and", stopped or closed, "not yet open", "dont" and "were" typed with no
+    # apostrophe, holding off or a break from hiring, staffing needs met, UK
+    # "posts to fill", "Nil vacancies", and a list's heading over "Nil", "All
+    # filled" or a dash
+    for said in (
+            "We aren't currently accepting applications for any positions.",
+            "We aren't accepting applications for employment at this time.",
+            'We aren’t accepting applications for employment at this time.',
+            'We do not accept applications for employment at this time.',
+            "We aren't accepting applications for our team.",
+            'We are no longer accepting applications for any positions at this time.',
+            "We aren't accepting applications at the current time.",
+            'We do not accept applications as of now.',
+            'We aren\'t accepting applications at this time \U0001f642',
+            "We aren't accepting applications at this time & will post updates here.",
+            'We have stopped accepting applications.', "We've stopped accepting applications for now.",
+            "We've closed applications.", "We're closed for applications.",
+            'Applications for all roles are now closed.', 'Recruitment for all positions has closed.',
+            'All vacancies have now closed.', 'Applications are not yet open.',
+            'We dont have plans to hire.', 'Were no longer accepting applications.', 'Were at capacity.',
+            "We're holding off on hiring for now.", "We're taking a break from hiring.",
+            'No recruitment is currently taking place.', 'Our staffing needs have been met.',
+            "We don't currently require any staff.", 'We have no posts to fill.',
+            'Nil vacancies at present.', 'Positions Vacant: Nil', 'Our Live Vacancies\nNone',
+            'Open Positions: All filled', 'Open Positions\n—'):
+        if pick(said):
+            errors += fail(f"a drawn careers page that says {said!r} gives {pick(said)!r} to follow: "
+                           f"never hop from a page that says nothing is open (says_nothing_open)")
+    # ONE LINE PER ALTERNATIVE: every alternative of every group in the wide
+    # test's arms added or changed since main (_APPS, _APPS_LIST, _NOW_END,
+    # _MONTHS, _FOR_LIST, _NOT_NOW, _STAFF, _NOTHING_OPEN's new arms,
+    # _LIVE_LIST, _NIL_CELL, _NONE_CELL), and each whole arm, switched off one
+    # at a time (634 mutants), makes at least one line below unheard - or the
+    # last three, the lookahead's mirrors, heard. Each is heard on its own,
+    # through the alternative it pins (a twelfth review found 167 of them
+    # pinned by no check).
+    for said in (
+            'We are not open for applications at this time.',
+            "We aren't seeking any more staff at the moment.", 'Applications are no longer being accepted.',
+            'New applications are not being accepted at this time.',
+            'No applications will be accepted at this time.', 'We are closed to further applications.',
+            "We aren't expanding the team for the foreseeable future.", 'We are not actively seeking staff.',
+            'Hiring status: closed', 'Recruitment status: on hold', 'There is no hiring going on right now.',
+            'We have no current requisitions.', 'Nothing to display.', 'Acme isnt hiring right now.',
+            'Live Roles\nNone', 'Job openings are not available at this time.',
+            'We’ve filled all of our open roles.', 'We cant hire for the time being.',
+            'The application window is currently closed.', "We don't anticipate hiring in the near future.",
+            "We won't be looking to fill positions this year.", 'Hiring has been put on hold.',
+            "We're not taking on new staff at present.", "We don't have any hiring needs right now.",
+            'We are pausing all hiring.', 'We have put a pause on hiring.', 'We are now fully recruited.',
+            'Our roster is currently complete.', "We aren't accepting applications until March 1st.",
+            'We cannot review resumes at the moment.', 'We’re no longer taking applications.',
+            "We aren't accepting applications or CVs at this time.", 'Applications are currently paused.',
+            'We haven’t got any vacancies at the moment.', 'There is a recruitment freeze in place.',
+            "We won't be hiring for any roles this year.", 'We do not hire until further notice.',
+            'We have no need for additional staff right now.', 'Applications are now closed.',
+            'Any vacancies are not currently being advertised.', 'Nothing here yet',
+            "We don't have anything posted today.", 'We have filled every vacancy.',
+            'Vacancies filled for now.', 'We are at full headcount at this point.',
+            'We have deferred all hiring at this time.', 'Recruiting remains paused.',
+            'Hiring is currently halted.',
+            "We aren't accepting applications at this time as we restructure.",
+            "We aren't accepting applications for a few weeks.",
+            'We are unable to accept new applications right now.',
+            'Unfortunately, applications are not currently being accepted.',
+            'We are not open to new hires right now.', "We aren't adding new team members.",
+            'We are not able to recruit right now.', "We aren't growing our team right now.",
+            'We do not currently recruit.', 'Our roles are closed for now.',
+            'We are not advertising any posts at present.', 'We have a full team in place for now.',
+            'We have all the staff we need right now.',
+            "We aren't accepting applications, CVs, and portfolios at this time.",
+            "We can't accept applications for current openings right now.",
+            "We can't accept applications for employment opportunities right now.",
+            'We werent able to accept applications this year.', "We aren't employing anyone at present.",
+            'We are not seeking to hire.', 'We are not looking to grow our team.',
+            "We aren't currently in hiring mode.", "We don't expect to hire this year.",
+            'We do not have a need to hire right now.', "We don't have any recruitment plans at this time.",
+            "Our team isn't growing right now.", 'There are no recruiting plans at this time.',
+            'Our staffing needs are currently met.', 'We have no open hiring needs.',
+            'No new applications are accepted.', 'The recruitment portal is closed.',
+            'The application period has closed.', 'There are no current posts available.',
+            'We have filled all the positions.', "We're at full staff right now.",
+            'Recruiting status: paused', "We've paused our hiring.", 'There is a hiring pause.',
+            "We've stepped back from hiring this season.", 'We cannot receive applications at this time.',
+            "We aren't accepting applications for the next few months.",
+            "We aren't accepting applications until the end of the year.",
+            "We aren't accepting applications before January.",
+            "We aren't accepting applications until after the holidays.",
+            "We aren't accepting applications until mid-2027.", 'We no longer accept applications.',
+            'We are not open to applications at present.',
+            "We aren't accepting applications at this time and will post new roles here.",
+            'Applications aren’t being accepted at this time.', 'Our hiring window is closed.',
+            "We're closed to new applications.", 'We’re no longer recruiting.',
+            'We do not hire at this time.', 'We have no open requisitions.',
+            "Vacancies aren't available at this time.", 'Nothing to show yet.', 'Nothing at the moment.',
+            'All roles filled for now.', "We're fully recruited.", 'Our roster is full at the moment.',
+            'Hiring on pause.', 'We do not review candidates at this time.',
+            "We aren't accepting résumés at this time.", "We aren't accepting cover letters at this time.",
+            "We aren't accepting portfolios at this time.", "We aren't accepting inquiries at this time.",
+            "We aren't accepting enquiries at this time.",
+            "We aren't accepting applications, CVs, or portfolios at this time.",
+            "We aren't accepting applications and CVs at this time.",
+            "We aren't accepting applications at this minute.",
+            "We aren't accepting applications at this stage.", "We aren't accepting applications just now.",
+            "We aren't accepting applications currently.", "We aren't accepting applications presently.",
+            "We aren't accepting applications soon.", "We aren't accepting applications anymore.",
+            "We aren't accepting applications this quarter.",
+            "We aren't accepting applications until the new year.",
+            "We aren't accepting applications until February.",
+            "We aren't accepting applications until April.", "We aren't accepting applications until May.",
+            "We aren't accepting applications until June.", "We aren't accepting applications until July.",
+            "We aren't accepting applications until August.",
+            "We aren't accepting applications until September.",
+            "We aren't accepting applications until October.",
+            "We aren't accepting applications until November.",
+            "We aren't accepting applications until December.",
+            "We aren't accepting applications at this time while we restructure.",
+            "We aren't accepting applications at this time, thank you for your interest.",
+            "We can't accept applications for open roles right now.",
+            "We can't accept applications for new roles right now.",
+            "We can't accept applications for job openings right now.",
+            "We can't accept applications for any of our roles right now.",
+            "We can't accept applications for jobs right now.",
+            "We can't accept applications for any vacancies right now.",
+            'We arent accepting applications at this time.',
+            'Acme isnt accepting applications at this time.',
+            'Acme doesnt accept applications at this time.', 'We wont be accepting applications this year.',
+            'Acme is no longer accepting applications.', 'We are not seeking further staff.',
+            "We aren't seeking employees at the moment.", "We aren't seeking people at the moment.",
+            "We aren't seeking personnel at the moment.", "We aren't seeking candidates at the moment.",
+            "We aren't seeking applicants at the moment.", "We aren't seeking talent at the moment.",
+            "We aren't seeking anybody at the moment.", "We aren't adding headcount at present.",
+            'We are not presently seeking staff.', "We aren't looking for new staff right now.",
+            'We cannot take on new staff right now.', "We're not bringing on new staff at present.",
+            "We aren't onboarding new staff at present.", "We aren't accepting new staff at present.",
+            "We don't need any more staff right now.", "We're not in need of new team members.",
+            "We aren't taking new hires right now.", "We're not making any hires this year.",
+            'We are not planning to hire.', "We won't be looking to fill roles this year.",
+            "We won't be looking to fill vacancies this year.", 'We are not looking to grow the team.',
+            'We are not adding to our team.', 'We are not in a hiring phase right now.',
+            'We do not hire right now.', 'We do not hire currently.', 'We do not hire presently.',
+            'We do not hire yet.', 'We do not hire today.', 'We do not hire this year.',
+            'We do not hire in the near future.', "We don't expect to be recruiting this year.",
+            "We don't expect to recruit this year.", 'We have no current plans to hire.',
+            'We have no immediate plans to hire.', 'We have no intention to hire at this time.',
+            'We have no plans to recruit.', 'Our team is not growing right now.',
+            'There is no current hiring.', 'There is no immediate hiring.', 'There is no active hiring.',
+            'There is no further hiring.', 'There are no recruiting needs at this time.',
+            'We have no staffing needs right now.', 'Our staffing needs are now met.',
+            'We have no current hiring needs within the company.',
+            'We have no immediate hiring needs within the company.',
+            'Applications are not presently being accepted.', 'Applications are not being taken.',
+            'Applications are not being reviewed.', 'Applications are not being considered.',
+            'Applications are not accepted at this time.', 'All applications are not being accepted.',
+            'Our applications are not being accepted.', 'Job applications are not being accepted.',
+            'Resumes are not being accepted.', 'Résumés are not being accepted.',
+            'CVs are not being accepted.', 'Applications is not being accepted.',
+            'No further applications are accepted.', 'No resumes are being accepted at this time.',
+            'No CVs are being accepted at this time.', 'No applications are being taken at this time.',
+            'No applications are being reviewed at this time.',
+            'No applications are being considered at this time.', 'Applications temporarily paused.',
+            'Applications are on hold.', 'The application window is now closed.',
+            'The application window is temporarily closed.', 'Applications have closed.',
+            'Applications are currently closed.', 'Applications are temporarily closed.',
+            'We have ceased accepting applications.', 'We have stopped taking applications.',
+            "We've stopped applications for now.", 'Sorry. Vacancies are not available.',
+            'Career openings are not available at this time.', 'Openings are not open at this time.',
+            'Vacancies are currently not available.', 'Vacancies are presently not available.',
+            'Vacancies are not presently being advertised.', 'Vacancies are not advertised at this time.',
+            'Vacancies are not posted at this time.', 'Vacancies are unavailable at this time.',
+            'Our job openings is not available.', 'Positions are closed for now.',
+            'Jobs are closed for now.', 'Opportunities are closed for now.', 'Posts are closed for now.',
+            "We aren't advertising any posts at present.", "Acme hasn't got any vacancies at the moment.",
+            "We haven't any openings.", "We haven't any positions.", "We haven't any roles.",
+            "We haven't any jobs.", "We haven't any opportunities.", "We haven't any posts.",
+            "We haven't any postings.", "We haven't any listings.", 'There are no open posts available.',
+            'There are no vacant posts available.', 'Nil vacancy', '0 results', 'Nothing right now.',
+            'Nothing currently.', 'Nothing presently.', 'Nothing for now.', 'Nothing yet.',
+            'We don’t have anything open this year!', 'We do not currently have anything available.',
+            'We do not currently have anything listed.', 'We have hired for every open role.',
+            'We have filled all current positions.', 'We have filled all available positions.',
+            'We have filled all vacancies.', 'We have filled every opening.', 'We have filled every job.',
+            'We have filled every post.', 'Vacancy now filled for now.', 'Positions filled for now.',
+            'Jobs filled for now.', 'Openings filled for now.', 'The team is fully recruited.',
+            'Were fully recruited at present.', 'We are currently fully recruited.',
+            'Our staff is complete.', 'Our staffing is complete.', 'Our roster is now complete.',
+            'Acme has a full team right now.', 'We have all the people we need.',
+            'We have all the team members we need.', 'Our team is at capacity.',
+            "We've reached full capacity.", 'Hiring status is paused.', 'Hiring status has been paused.',
+            'Hiring currently paused.', 'Hiring temporarily paused.', 'Hiring now paused.', 'Hiring frozen.',
+            'Hiring suspended.', 'We have suspended recruitment for now.',
+            'We’ve frozen hiring at the moment.', 'We have froze hiring.',
+            'We have halted hiring right now.', "We've stopped hiring for now.",
+            'We have paused any hiring.', 'We’ve paused new hiring this year.',
+            'Hiring and recruiting have been paused.', 'Hiring is temporarily halted.',
+            'Hiring is now halted.', 'Hiring has been placed on hold.', 'Hiring remains on pause.',
+            'Hiring remains frozen.', 'Hiring has been stopped.', 'Hiring has been deferred.',
+            'There is a recruiting freeze.', 'We are freezing hiring.', 'We are halting hiring.',
+            'We are pausing our hiring.', 'We are pausing recruiting.', 'We are pausing recruitment.',
+            'We have placed a pause on hiring.', 'We have put a hold on hiring.',
+            'We have put a freeze on hiring.', 'We have put a pause on recruiting.',
+            'We have put a pause on recruitment.', "We've hit pause on hiring for now.",
+            "We're holding off on recruiting.", "We're holding off on recruitment.",
+            'The Live Vacancies\nNone', 'Live Jobs\nNone', 'Live Positions\nNone',
+            'Live Opportunities\nNone', 'Positions open: 0', 'Open Positions\nClosed',
+            'Open Positions\nUnavailable', 'Open Positions\nZero', 'Open Positions\nNope!',
+            'We do not review applicants at this time.',
+            "We aren't accepting applications at this time but we keep CVs on file.",
+            "We aren't accepting applications at this time please send us your CV.",
+            "We aren't accepting applications at this time however we keep CVs on file.",
+            "We aren't accepting applications at this time though we keep CVs on file.",
+            "We aren't accepting applications at this time although we keep CVs on file.",
+            "We aren't accepting applications at this time so please follow us on LinkedIn.",
+            "We aren't accepting applications at this time because we are restructuring.",
+            "We aren't accepting applications at this time since we are restructuring.",
+            "We aren't accepting applications at this time due to restructuring.",
+            "We aren't accepting applications at this time as our teams restructure.",
+            "We aren't accepting applications at this time as all of our teams restructure.",
+            "We aren't accepting applications at this time; follow us on LinkedIn.",
+            "We aren't accepting applications at this time - follow us on LinkedIn.",
+            "We aren't actively accepting applications at this time.",
+            "We aren't presently accepting applications.", 'We cannot take applications at this time.',
+            "We aren't receiving applications at this time.",
+            'We cannot consider applications at this time.', 'We cannot process applications at this time.',
+            "We aren't collecting resumes at this time.",
+            "We aren't accepting more applications at this time.",
+            "We aren't accepting further applications at this time.",
+            "We aren't accepting additional applications at this time.",
+            "We can't accept job applications at this time.",
+            "We aren't accepting employment applications at this time.",
+            "We won't be hiring new staff this year.", "We won't be recruiting new staff this year.",
+            'There are no posts advertised at present.', 'There are no posts vacant at present.',
+            'Our hiring remains suspended.', "We won't be in a position to accept applications this year.",
+            "We won't be in a position to hire this year.", "We aren't accepting applications until spring.",
+            "We aren't accepting applications this summer.",
+            "We aren't accepting applications until autumn.",
+            "We aren't accepting applications until the fall.",
+            "We aren't accepting applications this winter.",
+            "We aren't accepting applications for a few days.",
+            "We aren't accepting applications in the coming weeks.",
+            "We aren't accepting applications for the rest of the year.",
+            "We aren't accepting applications for the remainder of 2026.",
+            "We aren't accepting applications until after Christmas.",
+            "We aren't accepting applications until early 2027.",
+            "We aren't accepting applications until late 2027.",
+            "We aren't accepting applications until later this year.",
+            "We aren't accepting applications until mid-year.", "We aren't accepting applications until Q1.",
+            "We aren't accepting applications until March 2nd.",
+            "We aren't accepting applications until March 3rd.",
+            "We aren't accepting applications until March 4th."):
+        if not heard(said):
+            errors += fail(f"the wide test does not hear {said!r}: a careers page that says so would be hopped from")
+    for said in (
+            'We do not accept applications, and resumes from agencies.',
+            'We do not accept applications, or CVs by email.',
+            'We do not accept applications, & CVs by email.'):
+        if heard(said):
+            errors += fail(f"the wide test hears {said!r}: a line about how to apply beside a list would keep its "
+                           f"careers page from being followed")
+    # EACH END OF _NOW_END, AND ITS MIRROR: after words of time it is heard;
+    # after whom or how ("from recruiters", "by email") it is not
+    for end in ("", ".", "!", "?", ";", ":", " (see below)", " \u2013 see below", " \u2014 see below", " - see below",
+                " but we keep CVs on file", ", but we keep CVs on file", " please follow us on LinkedIn",
+                " however we keep CVs on file", " though we keep CVs on file", " although we keep CVs on file",
+                " so please follow us on LinkedIn", " because we are restructuring", " since we are restructuring",
+                " due to restructuring", " while we restructure", " as we restructure", " as our teams restructure",
+                " as all of our teams restructure", ", thank you for your interest", " and thank you for your interest",
+                " & thank you for your interest", " \U0001F642", " +", " &"):
+        line = "We aren't accepting applications at this time" + end
+        if not heard(line):
+            errors += fail(f"the wide test does not hear {line!r}: a careers page that says so would be hopped from")
+        for whom in ("We aren't accepting applications from recruiters", "We do not accept applications by email"):
+            if heard(whom + end):
+                errors += fail(f"the wide test hears {whom + end!r}: a line about whom or how is no 'nothing is open'")
+    # "NIL" behind a list's heading is a NIL role (college athletics), not "nil"
+    nil_role = "Open Positions\nNIL Coordinator\nAccount Executive"
+    if heard(nil_role) or pick(nil_role) != _PR_HOP_LIST:
+        errors += fail("a careers page listing 'NIL Coordinator' under 'Open Positions' is taken for saying "
+                       "nothing is open")
     return errors
 
 

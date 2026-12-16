@@ -924,7 +924,7 @@ _PLACE_LABEL = re.compile(r"^locations?\s*[:\u2013\u2014-]\s*(?P<rest>\S.*)$", r
 # job's furniture - its kind, a date, "Apply", an arrangement or a place
 # (_job_furniture) - never a status or a sentence.
 _LABEL_NO_ROLE = re.compile(
-    r"^(?:no|not|n/?a|tbd|tba|nil)\b|\b(?:none|nothing)\b|\bcheck\s+back\b|\bcoming\s+soon\b"
+    r"^(?:no|not|n/?a|tbd|tba)\b|\b(?:none|nothing)\b|\bcheck\s+back\b|\bcoming\s+soon\b"
     r"|\bstay\s+tuned\b|\btalent\s+(?:network|community|pool)s?\b", re.I)
 _SHUT = re.compile(r"\b(?:closed|filled|no\s+longer|paused|on\s+hold|expired)\b", re.I)
 # A ROW THAT SAYS ITS ROLE IS SHUT GROUNDS NONE OF ITS PARTS (2026-12-16, the
@@ -2723,20 +2723,45 @@ _APPS_LIST = _APPS + r"(?:\s*,\s*(?:(?:and|or)\s+)?" + _APPS + r"|\s+(?:and|or)\
 # longer accepting applications for this position." - a line about whom, how
 # or one role, beside a list - are not. Never a parser: a bag of words, then a
 # mark.
+# ...WIDENED (a twelfth review, 2026-12-16): the bag also holds "current",
+# "as of", "month(s)", "quarter", "season", "next", "new", the months, the
+# seasons, "week(s)", "day(s)", "few", "coming", "end", "rest", "remainder",
+# "of", "a", "before", "after", "holiday(s)", "Christmas", "early", "late",
+# "later", "mid" ("mid-2027"), a quarter ("Q1") and a number ("2027",
+# "1st"): "at the current time", "as of now", "until the new year", "until
+# January 2027", "until spring", "for the next few months", "until the end of
+# the year", "until after the holidays", "until early 2027", "until Q1" -
+# never a noun of whom, how or which role; "&" is an "and"; and a run of marks or
+# symbols that ends the line (an emoji, "&", "+") is an end - so "We aren't
+# accepting applications at this time" with a smiley after it, and "... at
+# this time & will post updates here.", are heard.
+_MONTHS = r"(?:january|february|march|april|may|june|july|august|september|october|november|december)"
 _NOW_END = (r"(?:\s+(?:at|this|the|present|time|moment|minute|point|stage|right|just|for|now|currently|"
-            r"presently|yet|today|year|being|until|further|notice|in|near|future|soon|foreseeable|"
-            r"anymore))*\s*(?:$|[;:!?.()\u2013\u2014]|\s-\s|,?\s(?:but|please|however|though|although|so|because|"
+            r"presently|yet|today|years?|being|until|further|notice|in|near|future|soon|foreseeable|"
+            r"anymore|current|as\s+of|months?|quarter|season|next|new|spring|summer|autumn|fall|winter|"
+            r"weeks?|days?|few|coming|end|rest|remainder|of|a|before|after|holidays?|christmas|early|late|"
+            r"later|mid(?:-(?:\d{4}|year))?|q[1-4]|\d{1,4}(?:st|nd|rd|th)?|" + _MONTHS + r"))*"
+            r"\s*(?:$|[;:!?.()\u2013\u2014]|\s-\s|,?\s(?:but|please|however|though|although|so|because|"
             r"since|due|while|as\s+(?:we|our|all))\b"
-            r"|(?:,|\sand\b)(?!\s*(?:(?:and|or)\s+)?(?:new\s+)?" + _APPS + r"\b))")
+            r"|(?:,|\s(?:and\b|&))(?!\s*(?:(?:and|or|&)\s+)?(?:new\s+)?" + _APPS + r"\b)"
+            r"|[^\w\s]+\s*$)")
+# WHAT THE APPLICATIONS, OR THE HIRING, ARE FOR, when it is the list's own
+# noun (a twelfth review, 2026-12-16): "for employment", "for any positions",
+# "for any of our roles", "for open roles", "for our team" - never one role,
+# a part or whom ("for this position", "for internships", "for our Austin
+# office", "for jobs via email" are not followed by time alone)
+_FOR_LIST = (r"(?:\s+for\s+(?:(?:any|all|our|open|new|current|job|employment)\s+|any\s+of\s+our\s+)*"
+             r"(?:employment|positions|roles|openings|jobs|vacancies|opportunities|team))?")
 # a negator as a page types it: "not", any "n't" (after _norm a curly
 # apostrophe is a plain one), "arent"/"dont" with none, "unable to",
-# "cannot", and "no longer" after "are", "is" or "we" (a closed role's card
-# says a bare "No longer accepting applications")
-_NOT_NOW = (r"(?:\bnot|n't|\b(?:aren|isn|don|doesn|can|won|weren)t|(?:\b(?:are|is|we)|'re)\s+no\s+longer"
+# "cannot", and "no longer" after "are", "is", "we" or "were" (a "we're"
+# typed with no apostrophe; a closed role's card says a bare "No longer
+# accepting applications")
+_NOT_NOW = (r"(?:\bnot|n't|\b(?:aren|isn|don|doesn|can|won|weren)t|(?:\b(?:are|is|we|were)|'re)\s+no\s+longer"
             r"|\bunable\s+to|\bcannot)")
 # who is not being taken on: staff, team members, candidates, hires
 _STAFF = (r"(?:(?:any|new|more|additional|further)\s+)*(?:team\s+members|staff|employees|people|personnel|"
-          r"candidates|applicants|hires|talent|anyone|anybody)")
+          r"candidates|applicants|hires|talent|anyone|anybody|headcount)")
 _NOTHING_OPEN = re.compile(
     r"\bnone\b[^.!?\n]{0,30}?\b(?:at\s+(?:this|the\s+(?:moment|present))|right\s+now|currently"
     r"|for\s+now|yet|available|posted|listed|open)\b"
@@ -2750,7 +2775,7 @@ _NOTHING_OPEN = re.compile(
     r"|\b(?:hiring|recruiting|recruitment)(?:\s+status)?(?:\s*:)?\s+(?:is\s+|has\s+been\s+)?"
     r"(?:currently\s+|temporarily\s+|now\s+)?"
     r"(?:paused|on\s+(?:hold|pause)|frozen|closed|suspended)\b"
-    r"|\b(?:paused|suspended|frozen|froze|halted|stopped)\s+(?:all\s+|our\s+|any\s+)?"
+    r"|\b(?:paused|suspended|frozen|froze|halted|stopped|deferred)\s+(?:all\s+|our\s+|any\s+|new\s+)?"
     r"(?:hiring|recruiting|recruitment)\b"
     r"|\bcheck\s+back\b"
     r"|\bno\s+(?:current\s+|open\s+|active\s+|matching\s+)?(?:results|postings|matches)\b"
@@ -2766,7 +2791,7 @@ _NOTHING_OPEN = re.compile(
     # says_none hearing: "We are currently under a hiring freeze.",
     # "Applications are currently closed.", "We have no current hiring needs."
     r"|\bhiring\s+freeze\b"
-    r"|\bapplications\s+(?:are\s+|have\s+)?(?:now\s+|currently\s+|temporarily\s+)?closed\b"
+    r"|\bapplications" + _FOR_LIST + r"\s+(?:are\s+|have\s+)?(?:now\s+|currently\s+|temporarily\s+)?closed\b"
     r"|\bno\s+(?:current\s+|immediate\s+|open\s+)?hiring\s+needs\b"
     # ...and these, which an eleventh review's sweep of how US and UK careers
     # pages say it (2026-12-16) found heard by neither: the round-ten misses
@@ -2777,76 +2802,90 @@ _NOTHING_OPEN = re.compile(
     # candidates, each followed only by time (_NOW_END)
     r"|" + _NOT_NOW + r"\s+(?:be\s+)?(?:currently\s+|actively\s+|presently\s+|able\s+to\s+|"
     r"in\s+a\s+position\s+to\s+)?(?:accept(?:ing)?|tak(?:e|ing)|receiv(?:e|ing)|review(?:ing)?|"
-    r"consider(?:ing)?|process(?:ing)?|open\s+(?:for|to))\s+(?:any\s+)?(?:new\s+|more\s+|further\s+|"
-    r"additional\s+)?(?:job\s+|employment\s+)?" + _APPS_LIST + _NOW_END +
+    r"consider(?:ing)?|process(?:ing)?|collect(?:ing)?|open\s+(?:for|to))\s+(?:any\s+)?(?:new\s+|more\s+|further\s+|"
+    r"additional\s+)?(?:job\s+|employment\s+)?" + _APPS_LIST + _FOR_LIST + _NOW_END +
     # "Applications are not being accepted.", "No applications are currently
     # being accepted", "Applications are paused", "The application window is
     # closed", "We're closed to new applications" (the subject is the
     # sentence's own: "Incomplete applications are not accepted." is not)
-    r"|(?:^|[.!?:;,]\s*|\b(?:all|our|new|job)\s+)(?:applications|resumes|résumés|cvs)\s+(?:are|is)?\s*"
-    r"(?:not|n'?t|no\s+longer)\s+(?:currently\s+|presently\s+)?(?:being\s+(?:accepted|taken|reviewed|"
+    r"|(?:^|[.!?:;,]\s*|\b(?:all|our|new|job)\s+)(?:applications|resumes|résumés|cvs)" + _FOR_LIST +
+    r"\s+(?:are|is)?\s*"
+    r"(?:not|n'?t|no\s+longer)\s+(?:currently\s+|presently\s+|yet\s+)?(?:being\s+(?:accepted|taken|reviewed|"
     r"considered)|accepted|open)" + _NOW_END +
     r"|\bno\s+(?:new\s+|further\s+)?(?:applications|resumes|cvs)\s+(?:are|will\s+be)\s+(?:currently\s+)?"
     r"(?:being\s+)?(?:accepted|taken|reviewed|considered)" + _NOW_END +
     r"|\bapplications\s+(?:are\s+)?(?:currently\s+|temporarily\s+)?(?:paused|on\s+hold)\b"
     r"|\b(?:application|hiring|recruitment)\s+(?:portal|window|period)\s+(?:is\s+|has\s+)?"
     r"(?:now\s+|currently\s+|temporarily\s+)?closed\b"
-    r"|\bclosed\s+to\s+(?:new\s+|further\s+)?applications" + _NOW_END +
+    r"|\bclosed\s+(?:to|for)\s+(?:new\s+|further\s+)?applications" + _NOW_END +
+    # ...and stopped or closed (a twelfth review, 2026-12-16): "We have
+    # stopped accepting applications.", "We've closed applications."
+    r"|\b(?:stopped|ceased)\s+(?:accepting|taking)\s+" + _APPS_LIST + _FOR_LIST + _NOW_END +
+    r"|\b(?:closed|stopped)\s+(?:all\s+)?applications" + _NOW_END +
     # no hiring, recruiting, seeking, looking for or taking on staff, and no
     # plans to (the hiring arm of NONE_SHAPE hears only "not hiring")
     r"|" + _NOT_NOW + r"\s+(?:be\s+)?(?:currently\s+|actively\s+|presently\s+)?(?:(?:hiring|recruiting)"
-    r"(?:\s+for\s+any\s+(?:positions|roles|openings|vacancies))?"
-    r"|(?:hiring|recruiting|seeking|looking\s+for|taking\s+on|bringing\s+on|onboarding|accepting|adding|"
-    r"open\s+to)\s+"
+    + _FOR_LIST +
+    r"|(?:hiring|recruiting|seeking|looking\s+for|tak(?:e|ing)\s+on|bringing\s+on|onboarding|accepting|adding|"
+    r"open\s+to|require|need|in\s+need\s+of|taking|making|employing)\s+"
     + _STAFF +
     r"|(?:seeking|looking|planning|able|in\s+a\s+position)\s+to\s+(?:hire|recruit|"
-    r"fill\s+(?:any\s+)?(?:positions|roles|vacancies))"
+    r"fill\s+(?:any\s+)?(?:positions|roles|vacancies)|grow\s+(?:our|the)\s+team)"
     r"|(?:adding\s+to|expanding|growing)\s+(?:our|the)\s+team"
-    r"|(?:hire|recruit)(?:\s+(?:at|right|for\s+now|currently|presently|yet|today|this|until|in\s+the)\b|\s*[.!]?$)"
+    r"|in\s+(?:a\s+)?hiring\s+(?:mode|phase)"
+    r"|(?:hire|recruit)(?:\s+(?:at|right|for|currently|presently|yet|today|this|until|in\s+the)\b|\s*[.!]?$)"
     r"|(?:anticipate|expect)\s+(?:to\s+(?:be\s+)?)?(?:hiring|hire|recruiting|recruit))" + _NOW_END +
-    r"|(?:\bno|\bnot|n't)\s+(?:have\s+)?(?:any\s+)?(?:current\s+|immediate\s+)?(?:(?:plans?|intention)\s+to\s+"
-    r"(?:hire|recruit)|(?:hiring|recruitment)\s+(?:needs|plans))" + _NOW_END +
-    r"|\bno\s+(?:current\s+|immediate\s+|active\s+|further\s+)?(?:hiring|recruit(?:ment|ing))"
-    r"(?:\s+(?:plans|needs|is\s+taking\s+place|taking\s+place|going\s+on))?" + _NOW_END +
+    r"|(?:\bno|" + _NOT_NOW + r")\s+(?:have\s+)?(?:any\s+|a\s+)?(?:current\s+|immediate\s+)?(?:(?:plans?|intention|need)"
+    r"\s+to\s+(?:hire|recruit)|(?:hiring|recruitment)\s+(?:needs|plans)|need\s+for\s+" + _STAFF + r")" + _NOW_END +
+    r"|\bteam\s+is(?:\s+not|n'?t)\s+(?:currently\s+)?growing" + _NOW_END +
+    r"|\bno\s+(?:current\s+|immediate\s+|active\s+|further\s+)?(?:(?:hiring|recruit(?:ment|ing))"
+    r"(?:\s+(?:plans|needs|(?:is\s+)?(?:currently\s+)?(?:taking\s+place|going\s+on)))?|staffing\s+needs)" + _NOW_END +
+    r"|\bstaffing\s+needs\s+(?:are|have\s+been)\s+(?:currently\s+|now\s+)?met" + _NOW_END +
     r"|\bno\s+(?:current\s+|open\s+)?requisitions\b"
     # openings not available, open, advertised or posted; "haven't any"
     r"|(?:^|[.!?:;,]\s*|\b(?:all|our|any)\s+(?:of\s+our\s+)?)(?:job\s+|career\s+)?(?:openings|vacancies|"
-    r"positions|roles|jobs|opportunities|posts)\s+(?:are|is)?\s*(?:currently\s+|presently\s+)?"
+    r"positions|roles|jobs|opportunities|posts)\s+(?:are|is|have)?\s*(?:currently\s+|presently\s+|now\s+)?"
     r"(?:(?:not|n'?t)\s+(?:currently\s+|presently\s+)?(?:available|open|being\s+advertised|advertised|"
     r"posted)|unavailable|closed)" + _NOW_END +
     r"|(?:\bnot|n't)\s+(?:currently\s+)?advertising\s+(?:any\s+)?(?:new\s+)?posts" + _NOW_END +
     r"|\b(?:haven'?t|hasn'?t)\s+(?:got\s+)?any\s+(?:\w+\s+){0,2}?(?:openings|vacancies|positions|roles|"
     r"jobs|opportunities|posts|postings|listings)\b"
     r"|\bno\s+(?:current\s+|open\s+|vacant\s+)?posts\s+(?:are\s+)?(?:currently\s+)?(?:available|advertised|"
-    r"vacant)\b"
-    r"|\bnothing\s+to\s+(?:show|display)\b"
-    r"|^nothing\s+(?:at|right|currently|presently|for|yet)\b" + _NOW_END +
+    r"vacant|to\s+fill)\b"
+    r"|\bnil\s+vacanc(?:y|ies)\b"
+    r"|\bnothing\s+to\s+(?:show|display)\b|^0\s+results\b"
+    r"|^nothing\s+(?:at|right|currently|presently|for|yet|here)\b" + _NOW_END +
+    r"|" + _NOT_NOW + r"\s+(?:currently\s+)?have\s+anything\s+(?:open|posted|available|listed)" + _NOW_END +
     # every role filled, the team full, the roster complete
     # (followed only by time: a hiring product's "The county filled all open
     # positions in 30 days" is a customer's story)
-    r"|\bfilled\s+(?:all|every)\s+(?:of\s+)?(?:our\s+|the\s+)?(?:open\s+|current\s+|available\s+)?"
+    r"|\b(?:filled|hired\s+for)\s+(?:all|every)\s+(?:of\s+)?(?:our\s+|the\s+)?(?:open\s+|current\s+|available\s+)?"
     r"(?:positions?|roles?|vacanc(?:y|ies)|openings?|jobs?|posts?)" + _NOW_END +
-    r"|^(?:all\s+)?(?:positions?|roles?|jobs?|openings?|vacanc(?:y|ies))\s+(?:(?:have\s+been|are|now)\s+)?"
-    r"filled" + _NOW_END +
-    r"|(?:\b(?:are|is)|'re)\s+(?:now\s+|currently\s+)?fully\s+recruited" + _NOW_END +
+    r"|^(?:all\s+)?(?:positions?|roles?|jobs?|openings?|vacanc(?:y|ies))\s+(?:now\s+)?filled" + _NOW_END +
+    r"|(?:\b(?:are|is|were)|'re)\s+(?:now\s+|currently\s+)?fully\s+recruited" + _NOW_END +
     r"|\b(?:roster|staff|staffing)\s+is\s+(?:currently\s+|now\s+)?(?:complete|full)" + _NOW_END +
     r"|\b(?:have|has)\s+a\s+full\s+team(?:\s+in\s+place)?" + _NOW_END +
     r"|\ball\s+the\s+(?:staff|people|team\s+members)\s+we\s+need" + _NOW_END +
-    r"|\b(?:we\s+are|we're|team\s+is)\s+(?:currently\s+)?at\s+(?:full\s+)?capacity" + _NOW_END +
+    r"|\b(?:(?:we\s+are|we're|were|team\s+is)\s+(?:currently\s+)?at|reached)\s+(?:full\s+)?(?:capacity|staff|"
+    r"headcount)" + _NOW_END +
     # hiring stopped, in more of the ways a page says it
-    r"|\b(?:hiring|recruiting|recruitment)\s+(?:remains|has\s+been|have\s+been|is|has)\s+(?:currently\s+|"
-    r"temporarily\s+|now\s+)?(?:put\s+|placed\s+)?(?:paused|on\s+(?:hold|pause)|frozen|halted|stopped|"
-    r"suspended|closed)\b"
+    r"|\b(?:hiring|recruiting|recruitment)" + _FOR_LIST + r"\s+(?:remains|has\s+been|have\s+been|is|has)\s+"
+    r"(?:currently\s+|temporarily\s+|now\s+)?(?:put\s+|placed\s+)?(?:paused|on\s+(?:hold|pause)|frozen|halted|"
+    r"stopped|suspended|closed|deferred)\b"
     r"|\b(?:hiring|recruitment|recruiting)\s+(?:freeze|pause)\b"
     r"|\b(?:pausing|freezing|halting)\s+(?:all\s+|our\s+)?(?:hiring|recruiting|recruitment)\b"
-    r"|\b(?:put|placed)\s+(?:a\s+(?:pause|hold|freeze)\s+on\s+(?:all\s+)?(?:hiring|recruiting|recruitment)"
-    r"|(?:all\s+|our\s+)?(?:hiring|recruiting|recruitment)\s+on\s+(?:hold|pause))\b", re.I)
+    r"|\b(?:put|placed)\s+a\s+(?:pause|hold|freeze)\s+on\s+(?:all\s+)?(?:hiring|recruiting|recruitment)\b"
+    # ...and (a twelfth review, 2026-12-16) "We're holding off on hiring.",
+    # "We're taking a break from hiring.", "We've stepped back from hiring",
+    # "We've hit pause on hiring"
+    r"|\b(?:holding\s+off\s+on|taking\s+a\s+break\s+from|stepped\s+back\s+from|hit\s+pause\s+on)\s+"
+    r"(?:hiring|recruiting|recruitment)" + _NOW_END, re.I)
 # a bare status line: "Positions filled", "All roles filled."
 _FILLED_LINE = re.compile(r"^(?:all\s+)?(?:positions?|roles?|jobs?|openings?|vacanc(?:y|ies))\s+"
                           r"(?:(?:have\s+been|are|now)\s+)?filled\s*[.!]?$", re.I)
 # a count of none: "(0)", "0", ": 0" - after a list's heading
-_ZERO = re.compile(r"^\(?\s*0\s*\)?$")
-_HEADING_ZERO = re.compile(r"^(?P<head>.+?)\s*\(\s*0\s*\)$")
+_ZERO = re.compile(r"^\(?\s*0\s*\)?[.!]?$")
+_HEADING_ZERO = re.compile(r"^(?P<head>.+?)\s*\(\s*0\s*\)[.!]?$")
 # what parts a list's heading from what follows it on its line: a colon, a
 # dash, or a drawn table's cell (_cells writes " | "; a seventh blind review)
 _HEAD_SEP = re.compile(r"\s*(?::|\s[-–—|]\s|[–—])\s*")
@@ -2891,8 +2930,24 @@ def _less_the_name(text: str, name: str = "") -> str:
 
 
 # a UK careers page's heading for its list (an eleventh review's sweep,
-# 2026-12-16): "Live Vacancies" over "None"
-_LIVE_LIST = re.compile(r"^live\s+(?:vacancies|roles|jobs|positions|opportunities)$", re.I)
+# 2026-12-16): "Live Vacancies" over "None"; and (a twelfth review) "Our Live
+# Vacancies", an Australian page's "Positions Vacant" over "Nil", and
+# "Positions open: 0"
+_LIVE_LIST = re.compile(r"^(?:(?:our|the)\s+)?live\s+(?:vacancies|roles|jobs|positions|opportunities)$"
+                        r"|^positions\s+(?:vacant|open)$", re.I)
+# WHAT A LIST'S HEADING HAS AFTER IT, WHOLE, WHEN NOTHING IS OPEN, besides
+# _LABEL_NO_ROLE's words (a twelfth review, 2026-12-16). "Nil" (with only time
+# after it: "Nil at present"), on the heading's line or either of the next two
+# ("Positions Vacant: Nil") - asked only here, never in _LABEL_NO_ROLE, which
+# also decides what a hiring label grounds, so "Now hiring: NIL Coordinator"
+# (a college athletics role) is still a title. And "Filled", "All filled",
+# "Closed", "Unavailable", "Zero", "Nope" or only a dash, on the heading's line
+# or the line right under it ("Open Positions: All filled", "Open Positions"
+# over "-"): two lines down it is a listed role's status or a card's
+# separator ("Open Positions" / "Account Executive" / "Filled").
+_NIL_CELL = re.compile(r"^nil" + _NOW_END, re.I)
+_NONE_CELL = re.compile(r"^(?:(?:all\s+)?filled|closed|unavailable|zero|nope)" + _NOW_END
+                        + r"|^[-\u2013\u2014]+$", re.I)
 
 
 def _list_heading_words(head: str, name: str = "") -> bool:
@@ -2937,8 +2992,10 @@ def says_nothing_open(page: dict, *, name: str = "") -> bool:
     the two), each asked of the line as written and as _norm spells it, a
     bare "Positions filled" (_FILLED_LINE), or a list's heading with "None",
     "N/A", "TBD", "Coming soon", "check back" or a talent network after it on
-    its line or on either of the next two lines (_LABEL_NO_ROLE) - or with a
-    count of none: "Open Positions (0)", "Open positions: 0", or a line that
+    its line or on either of the next two lines (_LABEL_NO_ROLE), or a cell
+    that is, whole, "Nil" (_NIL_CELL, there too), or "Filled", "All filled",
+    "Closed", "Unavailable", "Zero" or a dash on its line or the next
+    (_NONE_CELL) - or with a count of none: "Open Positions (0)", "Open positions: 0", or a line that
     is only "0" under it (a careers widget's count; a third blind review,
     2026-12-16). A drawn table's row is read by its cells and with its pipes
     dropped ("Current Openings | None", "All positions | Filled"). `name`: the
@@ -2980,7 +3037,9 @@ def _nothing_open_lines(page: dict, name: str = ""):
             continue
         head, rest = _a_list_heading(ln, name)
         if head:
-            said = [x for x in [rest] + lines[i + 1:i + 3] if x and _LABEL_NO_ROLE.search(x)]
+            said = [x for x in [rest] + lines[i + 1:i + 3]
+                    if x and (_LABEL_NO_ROLE.search(x) or _NIL_CELL.match(x))]
+            said += [x for x in [rest] + lines[i + 1:i + 2] if x and _NONE_CELL.match(x)]
             if said:
                 yield ln if rest and said[0] == rest else said[0]
                 continue

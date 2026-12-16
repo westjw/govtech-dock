@@ -10426,24 +10426,59 @@ produced nothing", which the board counts as not read.
   "not available" or "closed", "haven't any vacancies", UK "posts", "nothing to
   show", "we've filled all our roles", "fully recruited", "our roster is full",
   "at capacity", hiring "remains paused", "halted", "on pause", "Hiring:
-  paused", a "recruitment freeze", "pausing hiring", "put hiring on hold").
+  paused", a "recruitment freeze", "pausing hiring", "put hiring on hold"; and,
+  after a twelfth review, stopped, ceased or closed applications, "not yet
+  open", "we were no longer" or "were at capacity" typed with no apostrophe,
+  holding off on, a break from, stepping back from or hitting pause on hiring,
+  "no recruitment taking place", staffing needs met, "don't require / need
+  any staff", "not making hires", "headcount", "in hiring mode", UK "posts to
+  fill" and "Nil vacancies", "nothing to display", "0 results", and "don't
+  have anything open"). WHAT THE APPLICATIONS OR HIRING ARE FOR is heard only
+  as the list's own noun (`_FOR_LIST`: "for employment", "for any / all / our
+  / open / new / current positions, roles, openings, jobs, vacancies,
+  opportunities", "for our team", "for any of our roles"), never one role, a
+  part of the company or whom ("for this position", "for internships", "for
+  our Austin office", "for jobs via email" still hop).
   WHERE A JOB AD SAYS THE SAME WORDS ABOUT WHOM, HOW OR ONE ROLE, THOSE ARMS
-  NEED THE CLAUSE TO END after words of time (`_NOW_END`: a bag of time words,
-  then a mark or "but / and / so / because / while ...", and a comma or "and"
-  only when no further noun of what is applied with follows): "We aren't
+  NEED THE CLAUSE TO END after words of time (`_NOW_END`: a bag of time words
+  - the twelfth review added "current", "as of", "month(s)", "quarter",
+  "season", "next", "new", the months (`_MONTHS`) and seasons, "week(s)",
+  "day(s)", "few", "coming", "end", "rest", "remainder", "of", "a", "before",
+  "after", "holiday(s)", "Christmas", "early", "late", "later", "mid", "Q1"
+  and a number: "until January 2027", "for the next few months", "until the
+  end of the year", "until after the holidays"; never a noun of whom, how or
+  which role - then a mark, any run of
+  symbols to the line's end (an emoji, "+"), or "but / and / & / so / because /
+  while ...", and a comma, "and" or "&" only when no further noun of what is
+  applied with follows): "We aren't
   accepting applications from recruiters.", "We do not accept applications by
   email.", "We cannot accept applications, CVs or cover letters via email.",
+  "We do not accept applications & CVs by email.",
   "We are no longer accepting applications for this position.", a closed
   card's bare "No longer accepting applications" and "This role is not open to
   visa sponsorship." still hop (an older arm already hears the spelled-out
   "We are not accepting applications from recruiters.", an accepted
-  over-refusal). Over the 611 saved views, 163 READ nights, 344 judged answers
-  and 303,524 lines of every saved page text, the new arms newly hear no line
-  and lose no first hop and no hop on file. `says_none` and `_NONE_STRICT` are
-  untouched (what main publishes as a quoted none does not change); a
-  heading's "Nil" (`_LABEL_NO_ROLE`) and a UK "Live Vacancies" heading
-  (`_LIVE_LIST`) are heard too. Pinned in
-  `check_page_reader_the_wide_test_hears_how_careers_pages_say_nothing_is_open`;
+  over-refusal). Over the 611 saved views, 163 READ nights, 344 judged answers,
+  42 night-by-night scenarios and 303,524 lines of every saved page text, the
+  new arms newly hear no line and lose no first hop and no hop on file.
+  `says_none` and `_NONE_STRICT` are untouched (what main publishes as a
+  quoted none does not change). `_LABEL_NO_ROLE` IS MAIN'S OWN AND STAYS SO:
+  it also decides that a hiring label's rest names no role (`_units`), so a
+  "nil" put in it for the wide test (a twelfth review) dropped "Now hiring: NIL
+  Coordinator" (a college athletics role) and rejected the answer; the wide
+  test's own cells are apart - `_NIL_CELL` (a whole cell "Nil", "Nil at
+  present", on the heading's line or the next two) and `_NONE_CELL` ("All
+  filled", "Filled", "Closed", "Unavailable", "Zero", "Nope", or a dash alone,
+  on the heading's line or the NEXT ONE only, so a listed role's status two
+  lines down is not heard). UK "Our Live Vacancies", "Positions Vacant" and
+  "Positions Open" are list headings (`_LIVE_LIST`). Pinned in
+  `check_page_reader_the_wide_test_hears_how_careers_pages_say_nothing_is_open`,
+  with ONE LINE PER ALTERNATIVE: every alternative of every group in the arms
+  added since main, switched off one at a time (634 mutants), makes a pinned
+  line unheard or a pinned whom/how mirror heard, and each end of `_NOW_END`
+  has its mirror after whom or how, unheard (a new alternative needs its own
+  line there; a twelfth review found 167 unpinned); "NIL Coordinator" is
+  pinned in `check_page_reader_grounds_a_title_behind_a_hiring_label_or_an_arrow`;
   a bare status line (`_filled`, `_FILLED_LINE`: "Positions filled", a table's
   "All positions | Filled"); a list's heading with "None", "N/A", "TBD",
   "Coming soon", "check back" or a talent network after it on its line or
