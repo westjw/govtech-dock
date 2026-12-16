@@ -26,10 +26,17 @@ THE MODEL IS BELIEVED ABOUT NOTHING IT CANNOT SHOW. Everything it returns is
 checked here, in code, against the page it was sent (judge()):
 
   - a title must be a LINE of the page (or a segment of one between
-    separators, or a link's text), and is published as the page spells it: not
-    built across two lines, not lifted out of a sentence, not shortened;
+    separators or a drawn table's cells, a link's text, or the rest of a line
+    after a hiring label - "Hiring for", "Position:" - that does not say none
+    or shut), and is published as the page spells it: not lifted out of a
+    sentence, not shortened, and built across two lines only when they are
+    short and consecutive, carry a job's word, and a link of the page is
+    named for the joined title (_split_title);
   - a role's address must be a link of the page that is a job's (it says the
-    title, or its address looks like a job's), or the page itself;
+    title, its address looks like a job's, it is a job board's page other
+    than the board's front page, or its last path segment is the title's
+    words with at most two others, never a story's, a person's or a
+    product's page), or the page itself;
   - a place must be a line or segment on the title's line or just around it,
     never a place that is merely somewhere on the page: otherwise it is
     blanked, never published;
@@ -44,8 +51,11 @@ checked here, in code, against the page it was sent (judge()):
     roles after the cut), with nothing on it that hides a list: no frame
     that may be a board (a chat, a video or a form on a closed list is not),
     no board linked, framed or loaded by a script, no job-shaped link or
-    line (a department's menu words are not one), no link about jobs that
-    leads elsewhere (a link to the page itself is not elsewhere). Then the
+    line (a department's menu words with nothing of a job's beside them are
+    not one), no link about jobs that leads elsewhere (a link to the page
+    itself or a plain anchor on it is not elsewhere; a hash route "#/jobs" is
+    another view), no element named for a list of jobs, no line announcing a
+    list that the page's own sentence does not answer. Then the
     page's own whole sentence saying nothing is open
     (says_none: one sentence, an allow-list of words), quoted and found on
     the page - or, with no sentence and only when the owner has turned
@@ -844,6 +854,22 @@ _HIRING_LABEL = re.compile(
     r"\s*(?P<rest>\S.*)$", re.I)
 # "Location: Austin, TX" grounds the PLACE "Austin, TX", and never a title
 _PLACE_LABEL = re.compile(r"^locations?\s*[:\u2013\u2014-]\s*(?P<rest>\S.*)$", re.I)
+# WHAT FOLLOWS A HIRING LABEL IS NO ROLE WHEN IT SAYS THERE IS NONE OR IT IS
+# SHUT (2026-12-16, after a blind review): "Now hiring: none at this time",
+# "We are hiring - check back soon" and "Position: Account Executive - CLOSED"
+# made "none at this time" and "Account Executive" units. The rest of such a
+# line grounds nothing; the line and its own segments are units as before.
+_LABEL_NO_ROLE = re.compile(
+    r"^(?:no|none|not|nothing|n/?a|tbd|tba)\b|\bcheck\s+back\b", re.I)
+_SHUT = re.compile(r"^(?:closed|filled|position\s+filled|on\s+hold|expired|"
+                   r"no\s+longer\s+(?:accepting\s+applications|available|open))$", re.I)
+
+
+def _label_rest_is_a_role(rest: str) -> bool:
+    """The rest of a hiring label's line may be a title: it does not say
+    there is none, and no part of it says the role is shut."""
+    return not (_LABEL_NO_ROLE.search(rest) or NONE_SHAPE.search(rest)
+                or any(_SHUT.match(x.strip(" .:;,()[]")) for x in _SEP.split(rest)))
 
 
 def _units(text: str) -> tuple[dict, dict]:
@@ -886,7 +912,7 @@ def _units(text: str) -> tuple[dict, dict]:
         bare = " .:;," + _ARROWS
         extra = [p.strip(bare) for p in pieces]
         label = _HIRING_LABEL.match(ln)
-        if label:
+        if label and _label_rest_is_a_role(label.group("rest").strip(bare)):
             rest = label.group("rest").strip(bare)
             extra += [rest, _SEP.split(rest)[0].strip(bare)]
         for piece in extra:
@@ -907,6 +933,27 @@ def _url_key(u: str) -> str:
     p = urllib.parse.urlsplit((u or "").strip())
     return urllib.parse.urlunsplit((p.scheme.lower(), p.netloc.lower(),
                                     p.path.rstrip("/"), p.query, ""))
+
+
+# A HASH ROUTE OR A SCRIPT'S ACTION IS NOT AN ANCHOR ON THIS PAGE (2026-12-16,
+# after a blind review). A single-page app draws "careers#/positions" or
+# "careers#!/jobs" as a view of its own - where its list is - and
+# "#elementor-action%3Aaction%3Dpopup..." opens a popup that holds a role, so
+# a link to one is a link somewhere else, though _url_key (which drops the
+# fragment) says it is the page itself. Only a plain anchor, an element's id
+# ("#openings", "#open-roles"), points at a part of the page that was drawn.
+_ANCHOR = re.compile(r"^[A-Za-z][\w.-]*$")
+
+
+def _this_page(u: str, here: str) -> bool:
+    """`u` is the page whose key is `here`, or a plain anchor on it."""
+    if _url_key(u) != here:
+        return False
+    try:
+        frag = urllib.parse.urlsplit((u or "").strip()).fragment
+    except ValueError:
+        return False
+    return not frag or bool(_ANCHOR.match(frag))
 
 
 # A BUTTON, A MENU WORD OR AN INVITATION IS NOT A JOB. One of these as a
@@ -1088,22 +1135,40 @@ _NEGATED = re.compile(r"\b(?:no|not|none|aren'?t|isn'?t|don'?t|doesn'?t|without|
 # to show." is how a careers page's board says it is empty, and it was
 # refused because "show" is no word of availability; "No openings right now
 # ... we will tell you when new roles open up." was refused because "roles
-# open" read as something open now (a page diagnosis, 2026-12-15). So "to show", "to display" and "found" count as availability
-# only RIGHT AFTER the noun the negator governs ("no jobs to show", "no
-# positions found"; not "no role is too small to show"), and a match of
-# _SOME_OPEN inside a clause that starts with when, once, if, as soon as or
-# whenever is about later, not now. EVERY match is asked: "When roles open we
-# post them; apply now" still says something is open now.
-_SHOWN = re.compile(r"\s+(?:to\s+(?:show|display)|found)\b", re.I)
-_LATER = re.compile(r"\b(?:when|whenever|once|if|as\s+soon\s+as)\b", re.I)
+# open" read as something open now (a page diagnosis, 2026-12-15). So "to
+# show" and "to display" count as availability only RIGHT AFTER the noun the
+# negator governs AND at the end of the sentence ("No jobs to show.", "No
+# positions to display at this time."; not "no role is too small to show"),
+# and a match of _SOME_OPEN that is the subject of a clause starting with
+# when, once, if, as soon as or whenever is about later, not now. EVERY match
+# is asked: "When roles open we post them; apply now" still says something is
+# open now.
+# NARROWED AFTER A BLIND REVIEW (2026-12-16). "No jobs found matching your
+# search.", "No positions to display in this category." and "No job found
+# that matches your skills? Send us your resume." are a search box's or a
+# filter's empty state, or a question, and said none: the words must now END
+# the sentence (a time word may follow), and a question mark is no end. And
+# "when / once / if" anywhere before the match excused it: "Once again we are
+# hiring", "We hire once a year so apply now" and "If you love GIS we are
+# hiring" read as about later. The word must now OPEN the clause the match is
+# the subject of - at most two of a noun's own words between them ("when new
+# roles open", "if any positions are open"), never "again" or "a year".
+# "found" is no longer one of the words at all: "No jobs found." and "0 jobs
+# found" are what a search's results say as often as a board's (the same
+# review), and no page on file that this rule was for says it that way.
+_SHOWN = re.compile(r"\s+to\s+(?:show|display)"
+                    r"(?:\s+(?:at\s+this\s+time|at\s+the\s+moment|right\s+now|currently|"
+                    r"yet|here|for\s+now))?\s*[.!]*\s*$", re.I)
+_LATER = re.compile(r"\b(?:when|whenever|once|if|as\s+soon\s+as)\s+"
+                    r"(?:(?:a|an|any|new|more|the|our|open|future|other|additional|"
+                    r"suitable|relevant|such|these|those)\s+){0,2}$", re.I)
 
 
 def _about_later(s: str, at: int) -> bool:
-    """The clause of `s` that holds position `at` (from the last comma, semicolon,
-    colon, "and" or "but" before it) has when / once / if / as soon as /
-    whenever before `at`."""
-    clause = re.split(r"[,;:]|\b(?:and|but)\b", s[:at])[-1]
-    return bool(_LATER.search(clause))
+    """The match at position `at` of `s` is the subject of a clause that opens
+    with when / whenever / once / if / as soon as: that word, then at most two
+    of a noun's own words (_LATER), then the match."""
+    return bool(_LATER.search(s[:at]))
 
 
 def says_none(quote: str) -> bool:
@@ -1233,6 +1298,10 @@ def _not_a_board(u: str) -> bool:
     except ValueError:
         return False
     host, path = (p.hostname or "").lower(), p.path or "/"
+    # a path that climbs out of its folder ("/recaptcha/../forms/...") is
+    # wherever it lands, which the list does not name (blind review, 2026-12-16)
+    if any(urllib.parse.unquote(x) in (".", "..") for x in path.split("/")):
+        return False
     return any(h.search(host) and pth.search(path) for h, pth in _NOT_A_BOARD_FRAME)
 
 
@@ -1280,17 +1349,31 @@ def role_lines(page: dict) -> list[str]:
 #   (C) judge()'s own drop rule for a heading: every word a department's or a
 #       menu's (heading_only), its job words only sales / support / success,
 #       no word for a person or a rank ("Rep", "Lead", "Senior", "Associate",
-#       "II"), no count ("Sales (3)"), and nothing of a job's beside it - no
-#       "Full-time", "Posted", "Apply", work arrangement or place on its line
-#       or the line above or the two below. judge() would never publish it;
+#       "II"), no count ("Sales (3)"), and nothing of a job's beside it
+#       (_beside_a_job);
 #   (D) or the words of a link that goes to a page that is not a job's (not a
 #       job's address, not a job board's, not named after the words, not a
 #       file or a Google Doc), with the same department-only job words, no
-#       person word and no count ("Technical Support" -> /support-portal).
+#       person word and no count ("Technical Support" -> /support-portal), and
+#       ALSO nothing of a job's beside it: a header link "Support" to a support
+#       portal does not make a row "Support - Austin, TX" a menu.
 # "Inside Sales", "Technical Support" and "Support - Austin, TX" as lines,
 # "Sales (3)", "Sales Associate - send resume to ...", and every sentence
 # about hiring are still title lines. The diagnosis's first, wider version of
 # this rule cleared all of those and was refuted.
+# NOTHING OF A JOB'S BESIDE IT (2026-12-16, after a blind review of this rule
+# found both holes): no kind, posted date or "Apply" in it or around it
+# (JOB_META), no work arrangement or place (a comma's "Austin, TX", "Remote")
+# on its line or the line above or the two below, no "Location:" line there
+# (_PLACE_LABEL), and no other part of its own line that is more than menu
+# words or furniture - "Support - Denver" and "Customer Success | EMEA" are a
+# role's row, and judge() publishes the row's other part as its place. Before
+# this, a menu link with the row's words ("Support" -> a support portal)
+# cleared the row, and a place without a comma was not a place, so a stale
+# "no openings in Engineering" sentence read such a page as listing nothing.
+# Still not seen: a bare town on a line of its own under the title ("Customer
+# Success" over "Denver"), which no rule here can tell from a menu's next word
+# ("Transit", "Events") without a list of towns.
 _DEPARTMENT = frozenset({"sales", "support", "success"})
 _PERSON = re.compile(
     r"\b(?:rep|reps|representative|vp|svp|evp|avp|rvp|head|chief|senior|sr|junior|jr|lead|"
@@ -1314,8 +1397,10 @@ def _department_only(s: str) -> bool:
 
 def _beside_a_job(lines: list, i: int, ln: str, seg: str) -> bool:
     """A job's furniture is beside `seg` (line i): a kind, a posted date or
-    "Apply" (JOB_META), a work arrangement or a place, in the rest of its line
-    or on the line above or the two below."""
+    "Apply" (JOB_META) in it or around it, a work arrangement or a place in
+    the rest of its line or on the line above or the two below, a "Location:"
+    line there (_PLACE_LABEL), or another part of its own line that is more
+    than a menu's words or furniture (a row's place, "Support - Denver")."""
     if render_fetch is None:
         return True                     # cannot tell a place: it stays a title line
     others = [x.strip(" .:;,") for x in _SEP.split(ln) if x.strip(" .:;,") not in ("", seg)] \
@@ -1323,6 +1408,10 @@ def _beside_a_job(lines: list, i: int, ln: str, seg: str) -> bool:
     near = [lines[j] for j in range(max(0, i - 1), min(len(lines), i + 3)) if j != i]
     if JOB_META.search(seg):
         return True
+    if any(not furniture(x) and not heading_only(x) for x in others):
+        return True                     # a row: its other part is the role's place or kind
+    if any(_PLACE_LABEL.match(x.strip()) for x in near):
+        return True                     # "Location: Denver" under the title
     return any(JOB_META.search(x) or _ARRANGEMENT.match(x.strip())
                or render_fetch._looks_like_location(x) for x in others + near)
 
@@ -1367,13 +1456,10 @@ def _menu_words_only(page: dict, lines: list, i: int, ln: str, body: str) -> boo
     for s in segs:
         if not s or furniture(s) or not _title_word(s):
             continue
-        if not _department_only(s) or JOB_META.search(s):
+        if not _department_only(s) or _beside_a_job(lines, i, ln, s):
             return False
-        if heading_only(s) and not _beside_a_job(lines, i, ln, s):
-            told = True                 # (C)
-            continue
-        if _link_not_a_job(page, s):
-            told = True                 # (D)
+        if heading_only(s) or _link_not_a_job(page, s):
+            told = True                 # (C), or (D)
             continue
         return False
     return told
@@ -1404,7 +1490,13 @@ def _job_href(u: str) -> bool:
 # the link for it.
 _NOT_A_ROLES_PAGE = re.compile(
     r"/(?:blog|news|stories|story|team|people|about|press|events?|case-stud\w*|"
-    r"customers?|products?|solutions?)/", re.I)
+    r"customers?|products?|solutions?|"
+    # a person's page, by the words sites file their staff under (a blind
+    # review, 2026-12-16: "/our-crew/<name>-field-technician" named a person's
+    # card for a title set over two lines)
+    r"our-(?:team|people|crew|staff|leadership)|crew|staff|leadership|meet-[\w-]*|"
+    r"profiles?|bios?|employees?|"
+    r"testimonials?)/", re.I)
 _SLUG_SPARE = 2                    # words a role's address may carry beside its title
 
 
@@ -1433,13 +1525,28 @@ def _named_for(title: str, address: str) -> bool:
     return any(sw[k:k + len(tw)] == tw for k in range(len(sw) - len(tw) + 1))
 
 
+def _a_boards_page(address: str) -> bool:
+    """An address on a job board's host that is not the board's front page:
+    two path segments or more, or a query (/j?cj=...). A board's front page
+    ("acme.bamboohr.com/careers", "jobs.lever.co/acme") lists every role, and
+    is no one role's own address (a blind review, 2026-12-16)."""
+    if not _on_host(address, _board_hosts()):
+        return False
+    try:
+        p = urllib.parse.urlsplit(address or "")
+    except ValueError:
+        return False
+    return len([x for x in p.path.split("/") if x]) >= 2 or bool(p.query)
+
+
 def _is_job_address(title: str, address: str, texts: list) -> bool:
     """A page's link that a role may carry as ITS address: the link says the
-    role's title, or its address is a job's (render_fetch.JOB_HREF), on a job
-    board's host, or named after the title (_named_for). The Privacy link and
-    a social icon are on the page, and no role's."""
+    role's title, or its address is a job's (render_fetch.JOB_HREF), a job
+    board's page other than its front page (_a_boards_page), or named after
+    the title (_named_for). The Privacy link and a social icon are on the
+    page, and no role's."""
     return any(title in t for t in texts) or _job_href(address) \
-        or _on_host(address, _board_hosts()) or _named_for(title, address)
+        or _a_boards_page(address) or _named_for(title, address)
 
 
 def _job_shaped(t: str, u: str) -> bool:
@@ -1459,7 +1566,7 @@ def job_links(page: dict) -> int:
     page that was drawn whole; a role listed there is still a line of it
     (role_lines)."""
     here = _url_key(page["url"])
-    return sum(1 for t, u in page["links"] if _url_key(u) != here and _job_shaped(t, u))
+    return sum(1 for t, u in page["links"] if not _this_page(u, here) and _job_shaped(t, u))
 
 
 def _whole(quote: str, text: str) -> bool:
@@ -1487,15 +1594,83 @@ FOLLOWING = re.compile(
 FRAMED = "the page has a frame, which is where a board is embedded"
 JOBS_ELEMENT = "an element of the page is named for jobs (a script draws a list into it)"
 ANNOUNCED = "a line of the page announces a list that follows it"
+# AN EMPTY BOARD'S OWN TEMPLATE ANNOUNCES ITS LIST AND SAYS IT IS EMPTY
+# (2026-12-16, after a blind replay of the reads on file). "Currently Hiring
+# for the Following Positions" over "Sorry, there are currently no positions
+# ... at this time", and "Check out our open positions below." over "While we
+# don't have any job openings available at the moment ...": two of the six
+# pages on file as listing nothing are that template, and FOLLOWING refused
+# both. A line that announces a list is answered when it says none itself or
+# one of the next two lines of the page does (says_none): that sentence is
+# the list it announced. A line answered by nothing still refuses.
+_ANSWER_WITHIN = 2
+
+
+def _announced(lines: list) -> bool:
+    """A line of the page announces a list (FOLLOWING), and neither it nor
+    the next _ANSWER_WITHIN lines say that nothing is open."""
+    lines = [ln for ln in lines if ln.strip()]
+    for i, ln in enumerate(lines):
+        if not FOLLOWING.search(ln) or says_none(ln):
+            continue
+        if any(says_none(x) for x in lines[i + 1:i + 1 + _ANSWER_WITHIN]):
+            continue
+        return True
+    return False
+
+
+# A CUSTOM ELEMENT NAMED FOR A LIST OF JOBS (2026-12-16; narrowed after a blind
+# review the same day): a plural noun for openings or careers, or "job" with a
+# list's word ("job-list", "job-board"). Not a bare "scroll", "more", "apply",
+# "role" or "position": <scroll-to-top>, <show-more>, <apply-button>,
+# <role-switcher> and <sticky-position> are a page's controls, and they refused
+# pages that say in their own sentence that nothing is open.
+_JOBS_TAG = re.compile(
+    r"\b(?:openings|jobs|positions|vacancies|postings|listings|careers|opportunities|"
+    r"job\s+(?:list|lists|board|listings?|search|results|feed|widget|openings?))\b", re.I)
 
 
 def _jobs_element(tag: str) -> bool:
-    """A custom element whose name is about jobs (<recruitment-current-openings>)."""
+    """A custom element whose name is about a list of jobs
+    (<recruitment-current-openings>, <job-list>)."""
     words = re.sub(r"[-_.:]+", " ", tag or "")
-    return "-" in (tag or "") and bool(JOBWORD.search(words) or LISTISH.search(words))
+    return "-" in (tag or "") and bool(_JOBS_TAG.search(words))
 
 
-def hidden_list(page: dict) -> str:
+# A LIST'S LINK TO THE PAGE ITSELF IS PASSED OVER ONLY WHERE THE PAGE ANSWERS
+# IT (2026-12-16). "View openings" -> careers#current-openings points at a
+# part of the page, and the page's own sentence saying none is open was meant
+# to be what that part says. A replay planted a stale "There are no open
+# positions at this time." on the 89 drawn pages on file that list roles: two
+# that the base code refused were read as listing nothing, one whose
+# "#jobopenings" section a script never drew and one whose "VIEW POSTING"
+# opens a popup. So a link that names a list and points at the page itself
+# is passed over only when the quoted sentence sits under a heading of the
+# page that names a list ("OPEN ROLES", "Current Openings"; not a link's own
+# words), at most _UNDER_A_HEADING lines below it: the section was drawn, and
+# it says none. The two careers pages this rule was written for have their
+# sentence 3 and 4 lines under such a heading.
+_UNDER_A_HEADING = 5
+
+
+def _answered_under_a_heading(page: dict, quote: str) -> bool:
+    """The quoted sentence is on a line at most _UNDER_A_HEADING lines under a
+    short line that names a list (LISTISH) and is not a link's words."""
+    q = _norm(quote or "")
+    if not q:
+        return False
+    buttons = {_norm(t) for t, _ in page["links"]}
+    lines = [ln.strip() for ln in page["text"].splitlines() if ln.strip()]
+    for i, ln in enumerate(lines):
+        if q not in _norm(ln):
+            continue
+        if any(LISTISH.search(h) and len(h.split()) <= 6 and _norm(h) not in buttons
+               for h in lines[max(0, i - _UNDER_A_HEADING):i]):
+            return True
+    return False
+
+
+def hidden_list(page: dict, quote: str = "") -> str:
     """Why this page may have a list we cannot see, or "". The page's own
     sentence that nothing is open does not outweigh any of these, because
     each one is the page saying "the openings are over there".
@@ -1503,24 +1678,32 @@ def hidden_list(page: dict) -> str:
     A LINK TO THE PAGE ITSELF IS NOT "SOMEWHERE ELSE" (2026-12-16): an in-page
     anchor ("View openings" -> careers#current-openings) points at the page
     that was drawn whole and not cut, and refused two pages whose own
-    sentence says no role is open. A frame on the closed list of chats,
-    videos, forms and trackers is not one that may hold a board
-    (board_frames)."""
+    sentence says no role is open. One that names a list is passed over only
+    when `quote`, the page's own sentence, sits under a list's heading
+    (_answered_under_a_heading); one with only a job's word ("Careers") was
+    always passed over. A frame on the closed list of chats, videos, forms
+    and trackers is not one that may hold a board (board_frames)."""
     if board_frames(page):
         return FRAMED
     if board_on_page(page):
         return "a job board is linked on the page"
     here = _url_key(page["url"])
+    answered = None
     for t, u in page["links"]:
         if DOC_LINK.search(urllib.parse.urlsplit(u).path):
             return "a link leads to a document"
-        if _url_key(u) == here:
-            continue                    # the page itself, or an anchor on it
+        if _this_page(u, here):
+            if not LISTISH.search(t):
+                continue                # the page's own "Careers" in its menu
+            if answered is None:
+                answered = _answered_under_a_heading(page, quote)
+            if answered:
+                continue                # an anchor to the list that says none
         if LISTISH.search(t) or JOBWORD.search(t):
             return "a link is about jobs and leads somewhere else"
     if any(_jobs_element(t) for t in page.get("tags") or []):
         return JOBS_ELEMENT
-    if any(FOLLOWING.search(ln) for ln in page["text"].splitlines()):
+    if _announced(page["text"].splitlines()):
         return ANNOUNCED
     if role_lines(page):
         return "the page has lines that read as job titles"
@@ -1536,8 +1719,8 @@ CUT = ("the page is longer than what was read (its text or its links were cut), 
 # why the unquoted arm did not read a page that passed all its tests
 UNQUOTED_OFF = ("no sentence says nothing is open, and reading a page as empty without one "
                 "is off (PAGE_READER_UNQUOTED=1 turns it on)")
-# why the unquoted arm does not read a page whose link to ITSELF names a list
-# or a job (hidden_list and job_links pass those over for the quoted arm)
+# why the unquoted arm does not read a page whose link to ITSELF is a job's
+# (job_links passes those over for the quoted arm)
 SELF_LINKED = ("a link to the page itself names a list or a job, and only the page's own "
                "sentence reads such a page")
 
@@ -1566,13 +1749,13 @@ def _unquoted(page: dict) -> str:
     if any(LISTISH.search(ln) for ln in text.splitlines()):
         return "a line of the page names a list or a control for one"
     # THE UNQUOTED ARM KEEPS ITS OLD STRICTNESS ABOUT SELF-LINKS (2026-12-16):
-    # hidden_list and job_links now pass over a link to the page itself,
-    # because the page's own sentence then says what the anchor points at.
-    # With no sentence, "Show all positions" -> #all is still a list we may
-    # not be seeing (a section a failed script left empty).
+    # job_links now passes over a job-shaped link to the page itself, because
+    # the page's own sentence then says what it points at. With no sentence, a
+    # job's link to the page itself is still a role we may not be seeing. (A
+    # link naming a list, "Show all positions" -> #all, is refused before
+    # this, by hidden_list: with no sentence there is nothing it is under.)
     here = _url_key(page["url"])
-    if any(_url_key(u) == here and (LISTISH.search(t) or _job_shaped(t, u))
-           for t, u in page["links"]):
+    if any(_this_page(u, here) and _job_shaped(t, u) for t, u in page["links"]):
         return SELF_LINKED
     return ""
 
@@ -1622,10 +1805,13 @@ def none_rule(answer: dict, page: dict) -> tuple[bool, str]:
         return False, "a plain read cannot see a list a script loads"
     if page.get("cut"):
         return False, CUT
-    why = hidden_list(page)
+    said = bool(q) and 8 <= len(q) <= 400 and says_none(q) and _whole(q, page["text"])
+    # (the page's own sentence is handed on only when it is one: an anchor
+    # to the list is passed over only under it, _answered_under_a_heading)
+    why = hidden_list(page, quote if said else "")
     if why:
         return False, why
-    if q and 8 <= len(q) <= 400 and says_none(q) and _whole(q, page["text"]):
+    if said:
         return True, "quoted"
     # on the page, and not a whole sentence about openings: judged as unquoted
     why = _unquoted(page)
@@ -1645,7 +1831,23 @@ def none_rule(answer: dict, page: dict) -> tuple[bool, str]:
 # (a title with its town after a dash, say); and the job word is asked
 # because 8 of the 12,016 titles on the board have this shape and are roles
 # ("Senior Manager, IT", "Account Executive, UK").
-_PLACE_SHAPE = re.compile(r"^[A-Z][a-z]+(?: [A-Z][a-z]+){0,2}, [A-Z]{2}$")
+# WIDENED AFTER A BLIND REVIEW (2026-12-16): "St. Louis, MO", "Winston-Salem,
+# NC", "McAllen, TX", "Coeur d'Alene, ID", "Austin, Texas", "Washington,
+# D.C." and "Fort Worth, TX 76102" are places too. Measured on the 12,022
+# titles on file: 31 have the wider shape, and every one has a job's word, so
+# none is dropped.
+_STATE_NAMES = (
+    "Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|"
+    "Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|"
+    "Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|"
+    "New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|"
+    "Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|"
+    "Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|District of Columbia|"
+    "Ontario|Quebec|British Columbia|Alberta")
+_TOWN_WORD = r"(?:[A-Z][\w.'\u2019-]*|d'[A-Z][\w'\u2019-]*|de|la|del|du|of)"
+_PLACE_SHAPE = re.compile(
+    r"^[A-Z][\w.'\u2019-]*(?: " + _TOWN_WORD + r"){0,3}, "
+    r"(?:[A-Z]{2}|[A-Z]\.[A-Z]\.|" + _STATE_NAMES + r")(?: \d{5}(?:-\d{4})?)?$")
 
 
 # A TITLE THE PAGE WRITES OVER TWO SHORT LINES, NAMED BY THE PAGE'S OWN LINK
@@ -1658,7 +1860,10 @@ _PLACE_SHAPE = re.compile(r"^[A-Z][a-z]+(?: [A-Z][a-z]+){0,2}, [A-Z]{2}$")
 # lines of at most four words each, neither ending a sentence or a label (. !
 # ? :), whose join is the title, and a link of the page named for that title
 # by the tight rule (_named_for: /careers/permit-technician/). A title with a
-# word more ("Senior Permit Technician") or one less is not that join.
+# word more ("Senior Permit Technician") or one less is not that join. The
+# join must carry a job's word (_title_word): "Austin" over "TX" with a link
+# /locations/austin-tx is a place (a blind review, 2026-12-16), and a link
+# filed under a person's page is never one (_NOT_A_ROLES_PAGE).
 _SPLIT_WORDS = 4
 
 
@@ -1673,7 +1878,7 @@ def _split_title(t: str, lines: list, links: list) -> tuple[list, str]:
         if not a or not b or len(a.split()) > _SPLIT_WORDS or len(b.split()) > _SPLIT_WORDS \
                 or a[-1] in ".!?:" or b[-1] in ".!?:":
             continue
-        if _norm(a + " " + b) == t:
+        if _norm(a + " " + b) == t and _title_word(a + " " + b):
             return [(i, a + " " + b), (i + 1, a + " " + b)], a + " " + b
     return [], ""
 

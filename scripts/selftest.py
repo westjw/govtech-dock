@@ -107181,11 +107181,10 @@ def check_page_reader_none_posted_is_what_the_page_says() -> int:
               ("View open positions", "another page", _PR_HOME + "/openings"),
               ("Job Openings", "another page", "https://acmegov.example.invalid/job-openings"),
               ("Employment Opportunities", "another page", "https://acmegov.example.invalid/employment"),
-              ("Apply online", "a host no list knows", ats_))],
-        # (a link to the page itself is passed over when the page's own sentence
-        # says nothing is open, 2026-12-16; with NO sentence it still refuses)
-        ("no sentence, and a link reading 'Show all positions' to this page itself", silent,
-         dr(base, (("Show all positions", _PR_HOME + "#all"),)), rej(pr.SELF_LINKED)),
+              ("Apply online", "a host no list knows", ats_),
+              # (with NO sentence a list's anchor on the page itself still
+              # refuses: there is nothing it is under, 2026-12-16)
+              ("Show all positions", "this page itself", _PR_HOME + "#all"))],
         *[(f"no sentence, and a line reading {line!r}", silent, dr(base + "\n" + line), rej(LISTED))
           for line in ("Open positions", "Current openings", "View open positions",
                        "Show all positions", "Load more jobs", "Scroll to see more openings")],
@@ -111241,6 +111240,16 @@ def check_page_reader_sees_a_board_a_script_loads() -> int:
     Newton are job-board hosts (refresh._ATS_HOSTS); and hidden_list refuses
     a custom element named for jobs and a line announcing a list, in both
     arms. Each only refuses.
+
+    NARROWED AFTER A BLIND REVIEW AND REPLAY (2026-12-16). A line announcing
+    a list that it, or one of the next two lines, answers with the page's own
+    "nothing is open" sentence is an empty board's template, not a hidden
+    list: two of the six pages on file as listing nothing are that template
+    ("Currently Hiring for the Following Positions" over "Sorry, there are
+    currently no positions ..."), and the rule had refused both. An element
+    is named for jobs by a list's noun (openings, jobs, positions, careers
+    ...) or "job" with a list's word, never a bare "scroll", "more", "apply",
+    "role" or "position" (<scroll-to-top>, <apply-button>).
     """
     import page_reader as pr
     import refresh
@@ -111317,6 +111326,29 @@ def check_page_reader_sees_a_board_a_script_loads() -> int:
          dict(tags=["my-widget", "next-route-announcer", "wistia-tag-manager"]), "quoted"),
         ("a line that follows nothing about jobs",
          dict(text=_PR_NONE + "\nWe follow the following principles in all we do."), "quoted"),
+        # an element that is a page's control, not a list (a blind review,
+        # 2026-12-16: bare "scroll", "more", "apply", "role", "position")
+        ("custom elements that are a page's controls",
+         dict(tags=["scroll-to-top", "show-more", "apply-button", "role-switcher",
+                    "sticky-position"]), "quoted"),
+        ("an element named for a job list", dict(tags=["job-list"]), pr.JOBS_ELEMENT),
+        # AN EMPTY BOARD'S OWN TEMPLATE (a blind replay of the reads on file,
+        # 2026-12-16): the line that announces the list, then the sentence
+        # that says it is empty, within two lines - or the line says it itself
+        ("the empty board's template: a list announced, its none right under it",
+         dict(text=_PR_NONE.replace("\nWe have no open",
+                                    "\nCurrently Hiring for the Following Positions\nWe have no open")),
+         "quoted"),
+        ("the empty board's template: 'our open positions below', its none two lines under it",
+         dict(text=_PR_NONE.replace("\nWe have no open",
+                                    "\nCheck out our open positions below.\nOpen positions\nWe have no open")),
+         "quoted"),
+        ("a line that announces a list and says itself that none is listed",
+         dict(text=_PR_NONE + "\nNo positions listed below at this time."), "quoted"),
+        ("a list announced with its none three lines under it",
+         dict(text=_PR_NONE.replace("\nWe have no open",
+                                    "\nSee the openings below.\nOur office\nBenefits\nWe have no open")),
+         pr.ANNOUNCED),
     ]
     for what, kw, want in cases:
         got = verdict(said, **kw)
@@ -111403,6 +111435,24 @@ def check_page_reader_a_link_to_the_page_itself_is_not_elsewhere() -> int:
     is the page's own. A role listed on the page is still a title line
     (role_lines). With NO sentence (the unquoted arm, the owner's switch)
     such a link still refuses the page, as it always did.
+
+    A HASH ROUTE IS NOT AN ANCHOR (a blind review, 2026-12-16): a single-page
+    app draws "careers#/positions" or "careers#!/jobs" as a view of its own,
+    where its list is, so a link to one is somewhere else and a job's link to
+    "careers#/jobs/12" is a job's (page_reader._this_page); so is a script's
+    action ("#elementor-action%3A...popup", a popup that holds a role). Only
+    an element's id is an anchor. Before, both read a page whose own sentence
+    says nothing is open as listing nothing.
+
+    AND A LIST'S ANCHOR IS PASSED OVER ONLY WHERE THE PAGE ANSWERS IT (the
+    same day): with a stale "no open positions" sentence planted on the
+    drawn pages on file that list roles, two the base code refused read as
+    listing nothing - a "#jobopenings" section a script never drew, a popup.
+    A link naming a list that points at the page itself is passed over only
+    when the quoted sentence sits at most five lines under a heading of the
+    page that names a list and is not a button's words
+    (_answered_under_a_heading); a link with only a job's word ("Careers")
+    is passed over as it always was.
     """
     import page_reader as pr
     errors = 0
@@ -111415,11 +111465,27 @@ def check_page_reader_a_link_to_the_page_itself_is_not_elsewhere() -> int:
         got = pr.judge(answer, pr.prepare(_pr_view(text, links, drawn=True)))
         return got.get("kind"), got.get("why")
 
+    # the page's own sentence under the heading of the list the anchor
+    # points at ("Current Openings", 2026-12-16)
+    headed = _PR_NONE.replace("\nWe have no open", "\nCurrent Openings\nWe have no open")
+    far = _PR_NONE.replace("\nWe have no open", "\nCurrent Openings\nWe build software.\n"
+                           "For city halls.\nAnd counties.\nAnd states.\nAnd schools.\nWe have no open")
     for what, text, links, want in (
-            ("'View openings' to an anchor on the page", _PR_NONE,
-             [("View openings", HOME + "#current-openings")], "quoted"),
-            ("'See open roles' to the page with a closing slash and an anchor", _PR_NONE,
+            ("'View openings' to an anchor on the page, its sentence under 'Current Openings'",
+             headed, [("View openings", HOME + "#current-openings")], "quoted"),
+            ("'See open roles' to the page with a closing slash and an anchor", headed,
              [("See open roles", HOME + "/#open-roles")], "quoted"),
+            ("'View openings' to an anchor, the page's sentence under no list's heading", _PR_NONE,
+             [("View openings", HOME + "#current-openings")], LINK),
+            ("'View openings' to an anchor, the sentence six lines under the heading", far,
+             [("View openings", HOME + "#current-openings")], LINK),
+            ("'View openings' to an anchor, the heading only a button's words", headed,
+             [("View openings", HOME + "#current-openings"),
+              ("Current Openings", HOME + "#current-openings")], LINK),
+            ("'VIEW POSTING' to a script's popup action on the page", headed,
+             [("VIEW POSTING", HOME + "#elementor-action%3Aaction%3Dpopup%3Aopen")], LINK),
+            ("'Careers' in the menu, to the page itself", _PR_NONE,
+             [("Careers", HOME)], "quoted"),
             ("'SUPPORT' to the page itself, with its closing slash", _PR_NONE,
              [("SUPPORT", HOME + "/")], "quoted"),
             ("'View openings' to another page", _PR_NONE,
@@ -111429,19 +111495,36 @@ def check_page_reader_a_link_to_the_page_itself_is_not_elsewhere() -> int:
             ("'Field Engineer' to another page that is a job's", _PR_NONE,
              [("Field Engineer", HOME + "/jobs/12")], "the page has a job-shaped link"),
             ("an anchor to a role the page lists as a line", _PR_NONE + "\nAccount Executive",
-             [("Account Executive", HOME + "#ae")], "the page has lines that read as job titles")):
+             [("Account Executive", HOME + "#ae")], "the page has lines that read as job titles"),
+            ("'View all open positions' to a hash route of the page", _PR_NONE,
+             [("View all open positions", HOME + "#/positions")], LINK),
+            ("'See all jobs' to a hashbang route of the page", _PR_NONE,
+             [("See all jobs", HOME + "#!/jobs")], LINK)):
         got = verdict(said, text, links)
         if got[1] != want:
             errors += fail(f"a page saying no role is open, with {what}: read as {got}, want {want}")
     page = pr.prepare(_pr_view(_PR_NONE, [("Field Engineer", HOME + "/"),
                                           ("Field Engineer", HOME + "/jobs/12")], drawn=True))
+    # only the page's own sentence saying none answers a list's anchor: a quote
+    # of the page that says something else, under the same heading, does not
+    other = {"page_kind": "none_posted", "roles": [],
+             "none_quote": "Acme Gov builds software for city halls"}
+    got = verdict(other, headed, [("View openings", HOME + "#current-openings")])
+    if got != ("rejected", LINK):
+        errors += fail(f"a list's anchor on the page, 'answered' by a quote that says nothing about "
+                       f"openings: read as {got}, want {LINK}")
+    routed = pr.prepare(_pr_view(_PR_NONE, [("Field Engineer", HOME + "#/jobs/12")], drawn=True))
+    if pr.job_links(routed) != 1:
+        errors += fail("job_links passed over a job's link to a hash route of the page "
+                       "(careers#/jobs/12): a single-page app's route is another page")
     if pr.job_links(page) != 1:
         errors += fail(f"job_links counted {pr.job_links(page)} of a link to the page itself and a "
                        f"link to a job's own page: the page itself is not a role's link")
     with _pr_unquoted(True):
-        for links in ([("Show all positions", HOME + "#all")], [("Field Engineer", HOME + "/")]):
+        for links, want in (([("Show all positions", HOME + "#all")], LINK),
+                            ([("Field Engineer", HOME + "/")], pr.SELF_LINKED)):
             got = verdict(silent, _PR_MARKETING, links)
-            if got != ("rejected", pr.SELF_LINKED):
+            if got != ("rejected", want):
                 errors += fail(f"with no sentence (the unquoted arm on) and {links}: read as {got}: "
                                f"without the page's own sentence a link to itself that names a list "
                                f"or a job still refuses it")
@@ -111462,7 +111545,8 @@ def check_page_reader_passes_over_a_frame_that_cannot_be_a_board() -> int:
     in the run's list of framed pages; every other frame is still a sign -
     a Google Doc, Sheet or Form, LinkedIn, ADP, Paylocity, any job board,
     any host not on the list, a listed host at another path, a listed path
-    on another host.
+    on another host, and a listed path that climbs out of its folder with
+    "/../" (a blind review, 2026-12-16).
     """
     import page_reader as pr
     errors = 0
@@ -111503,7 +111587,12 @@ def check_page_reader_passes_over_a_frame_that_cannot_be_a_board() -> int:
         "https://www.youtube.com/watch?v=abc", "https://app.hubspot.com/meetings/acme",
         "https://jobs.example.invalid/embed/list", "https://jobs.example.invalid/recaptcha/x",
         "https://jobs.example.invalid/maps/x", "https://vimeo.com/showcase/1",
-        "https://www.avochato.com/jobs", "https://go.acmegov.example.invalid/rs/503-ABC-074/careers.html")
+        "https://www.avochato.com/jobs", "https://go.acmegov.example.invalid/rs/503-ABC-074/careers.html",
+        # a listed path that climbs out of its folder is wherever it lands
+        # (a blind review, 2026-12-16)
+        "https://www.google.com/recaptcha/../forms/d/e/x/viewform",
+        "https://app.hubspot.com/conversations-visitor/../jobs",
+        "https://consentcdn.cookiebot.com/sdk/%2e%2e/%2E%2E/jobs.html")
     for u in passed:
         if verdict([u]) != ("none_posted", "quoted"):
             errors += fail(f"a page saying no role is open, with only the frame {u}: read as "
@@ -111547,6 +111636,18 @@ def check_page_reader_a_department_menu_is_not_a_title_line() -> int:
     cleared hiring sentences, "Inside Sales", "Technical Support", "Support -
     Austin, TX", "Sales (3)" and "Sales Associate - send resume to ...": it
     was refuted, and every one of those is a case below.
+
+    A blind review of this rule (2026-12-16) found two holes, now closed and
+    cases below: (D) asked nothing of what sits beside the line, so a header
+    link "Support" to a support portal cleared a role's row "Support - Austin,
+    TX", a "Customer Support - Full-time - Remote" row and a "Support" / place
+    / kind card; and "beside a job" knew only a place with a comma, so
+    "Support - Denver", "Customer Success | EMEA" and a "Location: Denver"
+    line under the title were passed over though judge() publishes their
+    place. Now (D) too needs nothing of a job's beside the line, and another
+    part of the line that is more than menu words or furniture, or a
+    "Location:" line near it, is beside a job. A stale "no open positions in
+    Engineering" sentence read each of those pages as listing nothing.
     """
     import page_reader as pr
     errors = 0
@@ -111590,6 +111691,27 @@ def check_page_reader_a_department_menu_is_not_a_title_line() -> int:
             errors += fail(f"{text!r}, the words of a link to {href}, no longer reads as a job's "
                            f"title line: a link named after it, a job's, a board's, a file or a "
                            f"Doc may be the role's own, and a person's word or a count is a role's")
+    # a menu link with the row's own words does not make a role's row a menu
+    # (D needs nothing of a job's beside it too), and a place needs no comma
+    portal, contact = "https://support.acmegov.example.invalid/", HOME.replace("/careers", "/contact")
+    for text, links in (("Support - Austin, TX", [("Support", portal)]),
+                        ("Customer Support \u00b7 Full-time \u00b7 Remote",
+                         [("Customer Support", contact)]),
+                        ("Support\nAustin, TX\nFull-time", [("Support", portal)]),
+                        ("Customer Support (Full-time)", [("Customer Support (Full-time)", contact)]),
+                        ("Support - Denver", ()), ("Support - Denver", [("Support", portal)]),
+                        ("Customer Success | EMEA", ()),
+                        ("Customer Success\nLocation: Denver", ()),
+                        ("Customer Success\nLocation: Denver", [("Customer Success", contact)])):
+        if not flagged(text, links):
+            errors += fail(f"{text!r} with the links {list(links)} no longer reads as a job's "
+                           f"title line: another part of the row, a place with or without a comma, "
+                           f"a 'Location:' line or a kind beside it make it a role's row, whatever "
+                           f"a menu link with the same words says")
+    for text in ("Support | Partners | Resources", "Sales \u00b7 Request a Demo \u00b7 Login"):
+        if flagged(text, [("Support", portal), ("Sales", contact)]):
+            errors += fail(f"the menu line {text!r} reads as a job's title: its other parts are "
+                           f"a menu's words or furniture, nothing of a job's")
     two = [("Technical Support", HOME.replace("/careers", "/support-portal")),
            ("Technical Support", HOME.replace("/careers", "/jobs/77"))]
     if not flagged("Technical Support", two):
@@ -111599,8 +111721,10 @@ def check_page_reader_a_department_menu_is_not_a_title_line() -> int:
     said = dict(_PR_NONE_ANSWER)
     for text, want in ((_PR_NONE + "\nSupport\nCustomer Success\nContact Sales", "quoted"),
                        (_PR_NONE + "\nSupport\nInside Sales", "the page has lines that read as job titles"),
-                       (_PR_NONE + "\nCustomer Success\nRemote", "the page has lines that read as job titles")):
-        got = pr.judge(said, pr.prepare(_pr_view(text, drawn=True)))
+                       (_PR_NONE + "\nCustomer Success\nRemote", "the page has lines that read as job titles"),
+                       (_PR_NONE + "\nSupport - Austin, TX", "the page has lines that read as job titles"),
+                       (_PR_NONE + "\nSupport - Denver", "the page has lines that read as job titles")):
+        got = pr.judge(said, pr.prepare(_pr_view(text, [("Support", portal)], drawn=True)))
         if got.get("why") != want:
             errors += fail(f"a page saying no role is open, ending {text.split(chr(10), 3)[-1]!r}: "
                            f"read as {got}, want {want}")
@@ -111636,7 +111760,11 @@ def check_page_reader_takes_a_roles_own_link_named_after_it() -> int:
     diagnosis's first rule (the title anywhere in the segment), which took a
     blog post's and a staff profile's address as a role's; never a story's, a
     person's, a product's or a customer's page (_NOT_A_ROLES_PAGE). The title
-    must still be a line of the page.
+    must still be a line of the page. After a blind review (2026-12-16): a
+    person's page is also one filed under /our-team/, /crew/, /staff/,
+    /leadership/, /meet-.../, /profiles/, /bios/, /employees/ or
+    /testimonials/, and a job board's FRONT page (one path segment, no query:
+    "acme.bamboohr.com/careers") is no one role's own address.
     """
     import page_reader as pr
     errors = 0
@@ -111660,6 +111788,7 @@ def check_page_reader_takes_a_roles_own_link_named_after_it() -> int:
             ("Account Executive", root + "/open-positions/account-executive-austin-tx"),
             ("Project Manager - Public Sector", "https://apply.workable.com/j/AB12CD34EF"),
             ("Project Manager - Public Sector", "https://acmegov.recruitee.com/o/x7"),
+            ("Project Manager - Public Sector", "https://app.jobvite.com/j?cj=oAbCdEf&s=Career_Site"),
             ("Estimator", root + "/roles/estimator/"),
             ("Records Clerk", root + "/roles/Records%20Clerk")):
         if verdict(title, url) != ("listings", [url]):
@@ -111680,7 +111809,17 @@ def check_page_reader_takes_a_roles_own_link_named_after_it() -> int:
             *[("Field Technician", f"{root}/{w}/field-technician", f"a page under /{w}/")
               for w in ("blog", "news", "stories", "story", "team", "people", "about", "press",
                         "events", "event", "case-studies", "customers", "customer", "products",
-                        "product", "solutions", "solution")]):
+                        "product", "solutions", "solution",
+                        # a person's page (a blind review, 2026-12-16)
+                        "our-team", "our-people", "our-crew", "crew", "staff", "leadership",
+                        "meet-the-team", "profiles", "profile", "bios", "bio", "employees",
+                        "testimonials")],
+            # a job board's FRONT page lists every role and is no one role's
+            # own (a blind review, 2026-12-16)
+            ("Project Manager - Public Sector", "https://acmegov.bamboohr.com/careers",
+             "a job board's front page"),
+            ("Project Manager - Public Sector", "https://apply.workable.com/acmegov/",
+             "a job board's front page")):
         if verdict(title, url)[0] != "rejected":
             errors += fail(f"{title!r} with the link {url} ({why}): read as {verdict(title, url)}: "
                            f"a story's, a person's or a product's page is no role's own, and a "
@@ -111711,7 +111850,9 @@ def check_page_reader_grounds_a_title_behind_a_hiring_label_or_an_arrow() -> int
     and that rest's first segment. NOT a bare "Role:" or "Title:", how a staff
     card labels a person's job; not a label in the middle of a row; not
     "Position Summary". A "Location:" label's rest grounds a place, never a
-    title.
+    title. And not a rest that says there is none or that the role is shut
+    ("Now hiring: none at this time", "Position: Account Executive - CLOSED";
+    a blind review, 2026-12-16).
     """
     import page_reader as pr
     errors = 0
@@ -111749,7 +111890,15 @@ def check_page_reader_grounds_a_title_behind_a_hiring_label_or_an_arrow() -> int
             ("Hiring Managers love our software", "Managers love our software", "a bare 'Hiring'"),
             ("Hiring for Permit Technician", "Senior Permit Technician", "a title not on the page"),
             ("Hiring for Permit Technician", "Permit Technician II", "a title not on the page"),
-            ("Locations: Denver and Boulder", "Denver and Boulder", "a place's label")):
+            ("Locations: Denver and Boulder", "Denver and Boulder", "a place's label"),
+            # a label's rest that says there is none, or that the role is shut
+            # (a blind review, 2026-12-16)
+            ("Now hiring: none at this time", "none at this time", "a label that says none"),
+            ("Now hiring: check back soon", "check back soon", "a label that says come back"),
+            ("Now hiring: currently no open positions", "currently no open positions",
+             "a label that says no position is open"),
+            ("Position: Account Executive - CLOSED", "Account Executive", "a role the line shuts"),
+            ("Job Title: Grants Analyst | Filled", "Grants Analyst", "a role the line fills")):
         if verdict(line, title)[0] != "rejected":
             errors += fail(f"the line {line!r} grounded {title!r} ({why}): read as "
                            f"{verdict(line, title)}")
@@ -111822,7 +111971,8 @@ def check_page_reader_keeps_a_tables_cells_apart() -> int:
         errors += fail(f"a drawn table of six roles was read as {judge()}: each row's cells are "
                        f"its title and its place (a title with a job word, or whose last part is "
                        f"not a state's two capitals, is no place)")
-    # ("St. Clair, MO" is not of the town's shape: only the other row's place drops it)
+    # ("St. Clair, MO" is dropped twice over: it has the town's shape, and it is
+    # another row's place)
     for extra in (("Maple Falls, OR", ""), ("Riverton, WY", "Dallas, TX"), ("St. Clair, MO", ""),
                   ("Denver, CO", "")):
         got = judge([extra])
@@ -111834,6 +111984,20 @@ def check_page_reader_keeps_a_tables_cells_apart() -> int:
                         "roles": [{"title": title, "location": "", "url": ""}]}, page)
         if got.get("kind") != "rejected":
             errors += fail(f"an answer listing only the place {title!r} was read as {got}")
+    # the town's shape, wider (a blind review, 2026-12-16): a dotted, hyphened
+    # or "Mc" name, a particle, a state's whole name, "D.C." and a ZIP - each
+    # a row's place cell, listed as a role with no place given for the row
+    for place in ("St. Louis, MO", "Winston-Salem, NC", "McAllen, TX", "Austin, Texas",
+                  "Coeur d'Alene, ID", "Washington, D.C.", "Fort Worth, TX 76102",
+                  "Salt Lake City, Utah"):
+        cell = pr.prepare(_pr_view("Open roles\nRecords Technician | " + place +
+                                   "\nWe build software for city halls.", drawn=True))
+        got = pr.judge({"page_kind": "listings", "none_quote": "",
+                        "roles": [{"title": "Records Technician", "location": "", "url": ""},
+                                  {"title": place, "location": "", "url": ""}]}, cell)
+        if [r["title"] for r in got.get("roles") or []] != ["Records Technician"]:
+            errors += fail(f"the place cell {place!r} listed as a role was read as {got}: a "
+                           f"town and its state is no role")
     return errors
 
 
@@ -111849,7 +112013,11 @@ def check_page_reader_joins_a_title_set_over_two_lines_only_when_its_link_names_
     Executive" read as "Sales Account Executive"), so the join is allowed only
     when the PAGE names it: two CONSECUTIVE lines of at most four words each,
     neither ending in . ! ? or :, and a link of the page whose last segment
-    is the joined title by the tight rule (_named_for).
+    is the joined title by the tight rule (_named_for). After a blind review
+    (2026-12-16): the join must carry a job's word ("Austin" over "TX" with a
+    link /locations/austin-tx is a place), a link filed under a person's page
+    ("/our-crew/<name>-field-technician") names nobody's role, and a line
+    ending in a colon is a label even when the model's title keeps the colon.
     """
     import page_reader as pr
     errors = 0
@@ -111857,7 +112025,7 @@ def check_page_reader_joins_a_title_set_over_two_lines_only_when_its_link_names_
     text = ("All Openings\nPermit\nTechnician\nCedar Bend, KS\nLEARN MORE\nCustomer Support\n"
             "Specialist\nCedar Bend, KS | Elm Ridge, KS\nLEARN MORE\n"
             "Sales\nAccount Executive\nRecords:\nClerk\nRegional Land Planning and Zoning\nAnalyst\n"
-            "Budget\nWe build software for city halls.\nAnalyst\nCustomer\nSuccess\n"
+            "Budget\nWe build software for city halls.\nAnalyst\nCustomer\nSuccess\nGrants:\nAnalyst\n"
             "We build software for city halls, and this line keeps the page a page.")
     links = [("LEARN MORE", _PR_HOME + "/permit-technician/"),
              ("LEARN MORE", root + "/customer-support-specialist/"),
@@ -111892,10 +112060,27 @@ def check_page_reader_joins_a_title_set_over_two_lines_only_when_its_link_names_
             ([("Records Clerk", "", "")], links, "the first line ends in a colon"),
             ([("Regional Land Planning and Zoning Analyst", "", "")], links, "a line of five words"),
             ([("Budget Analyst", "", "")], links, "the lines are not consecutive"),
-            ([("Customer Success", "", "")], links, "a department's words, nothing of a job beside")):
+            ([("Customer Success", "", "")], links, "a department's words, nothing of a job beside"),
+            ([("Records: Clerk", "", "")], links, "the first line ends in a colon, kept in the title"),
+            ([("Grants: Analyst", "", "")], links + [("More", root + "/grants-analyst")],
+             "a label over a job's word, the colon kept in the title")):
         got = verdict(rows, page_links)
         if got[0] != "rejected":
             errors += fail(f"{rows[0][0]!r} ({why}) was read as {got}")
+    crew = ("Meet the crew\nJane Doe\nField Technician\nOur offices\nAustin\nTX\n"
+            "We build software for city halls, and this line keeps the page a page.")
+    for title, link, why in (
+            ("Jane Doe Field Technician", root + "/our-crew/jane-doe-field-technician",
+             "a person's name over her job, named by a link to her page"),
+            ("Jane Doe Field Technician", root + "/staff/jane-doe-field-technician", "a staff page"),
+            ("Jane Doe Field Technician", root + "/meet-the-team/jane-doe-field-technician",
+             "a meet-the-team page"),
+            ("Austin TX", root + "/locations/austin-tx", "a town over its state: no job's word")):
+        page = pr.prepare(_pr_view(crew, [("Read more", link)], drawn=True))
+        got = pr.judge({"page_kind": "listings", "none_quote": "",
+                        "roles": [{"title": title, "location": "", "url": ""}]}, page)
+        if got.get("kind") != "rejected":
+            errors += fail(f"{title!r} ({why}) was read as {got}")
     return errors
 
 
@@ -111906,17 +112091,31 @@ def check_page_reader_hears_a_boards_empty_state_and_a_promise_about_later() -> 
     "No jobs to show." is how a careers page's board says it is empty, and it
     was refused: "show" is no word of availability. "... to be the first to
     know when new roles open up." was refused because "roles open" read as
-    something open now (a page diagnosis, 2026-12-15). Now "to show", "to
-    display" and "found" count only RIGHT AFTER the noun the negator governs
+    something open now (a page diagnosis, 2026-12-15). Now "to show" and "to
+    display" count only RIGHT AFTER the noun the negator governs
     (_SHOWN: not "no role is too small to show"), and a match of _SOME_OPEN
     inside a clause that starts with when, whenever, once, if or as soon as is
     about later - every match asked, so a sentence that also says something
     is open now still refuses.
+
+    NARROWED AFTER A BLIND REVIEW (2026-12-16). "to show" and "to display"
+    say none only at the END of the sentence (a time word may
+    follow): "No jobs found matching your search.", "No positions to display
+    in this category." and "No job found that matches your skills?" are a
+    search's or a filter's empty state or a question. And the later-word must
+    OPEN the clause whose subject the match is (at most two of a noun's own
+    words between): "Once again we are hiring", "We hire once a year so
+    apply now" and "If you love GIS we are hiring" say something is open now.
+    "found" is dropped from the words altogether: "No jobs found." and "0
+    jobs found" are a search's results as often as a board's, and no page
+    this rule was written for says it that way.
     """
     import page_reader as pr
     errors = 0
-    for quote in ("Sorry, no jobs to show.", "No jobs to show", "No jobs found.",
-                  "There are no positions to display.", "No roles found.",
+    for quote in ("Sorry, no jobs to show.", "No jobs to show",
+                  "There are no positions to display.",
+                  "There are no jobs to display at this time.", "No jobs to show right now!",
+                  "No openings right now, but we will tell you when new roles open up.",
                   "We have no openings right now. Sign up for alerts to hear when new roles open up.",
                   "There are no open positions at this time. When positions are open we post them here.",
                   "We have no open positions at this time. Once roles open up, we will post them.",
@@ -111933,7 +112132,16 @@ def check_page_reader_hears_a_boards_empty_state_and_a_promise_about_later() -> 
                   "No openings in sales. When roles open we post them, and positions are open now in Dallas.",
                   "No openings in sales. If you are an engineer, roles are open now in Denver.",
                   "No openings in sales. Positions are open in Denver if you relocate.",
-                  "No openings in sales. Until Friday roles are open in Denver."):
+                  "No openings in sales. Until Friday roles are open in Denver.",
+                  "No jobs found matching your search.", "No positions to display in this category.",
+                  "No job found that matches your skills? Send us your resume.", "No jobs found?",
+                  "No roles found for this filter.", "No jobs found.", "0 jobs found",
+                  "No roles found.",
+                  "No openings in marketing. We hire once a year so apply now.",
+                  "No openings in marketing. Our team grew once again so see open positions on our board.",
+                  "No open positions in sales. Once again we are hiring engineers!",
+                  "There are no open positions in sales. If needed apply now for engineering.",
+                  "We have no open positions at this time. If you love GIS we are hiring."):
         if pr.says_none(quote):
             errors += fail(f"says_none accepted {quote!r}: it does not say nothing is open, or it "
                            f"also says something is open now")
