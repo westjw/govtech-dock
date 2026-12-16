@@ -10381,18 +10381,26 @@ produced nothing", which the board counts as not read.
   BACK (a ninth blind review): a careers page drawn tonight that changed,
   whose call did not come back (the API refusing, the caps reached - a read
   on file is still drawn to confirm), and that no longer leads there by
-  `follow_link`'s plain code loses the roles read one link away that night
-  (`Reader._draw`, `_led_elsewhere`; its own "unclear" on file, nothing
-  followed): carried, they stayed beside its "none" for 13 nights. Not
-  built: a list one link away that answers "unclear" over the roles read off
-  it keeps them and is asked again each night inside the fortnight (`_record`
-  keeps the read on file, and its old `hop_hash` with it).
+  `follow_link`'s plain code - a line the wide test hears, or its link gone
+  or MOVED (another path, the www. host; pinned after a tenth blind review,
+  where dropping only on no link passed every check) - loses the roles read
+  one link away that night (`Reader._draw`, `_led_elsewhere`; its own
+  "unclear" on file, nothing followed): carried, they stayed beside its
+  "none" for 13 nights. Not built: a list one link away that answers
+  "unclear" over the roles read off it keeps them and is asked again each
+  night inside the fortnight (`_record` keeps the read on file, and its old
+  `hop_hash` with it).
 - **One wide test decides every hop and every plain-first ask (a design
   review, 2026-12-16).** "Says nothing is open" is ONE test,
   `says_nothing_open`, over every line of the page's WHOLE text (`all_text`,
   past TEXT_CAP, where the digest does not look): `NONE_SHAPE`;
   `_NONE_STRICT`, the quote test's own net, so EVERY LINE IN WHICH `says_none`
   TAKES A SENTENCE IS HEARD and the wide test is never the narrower of the two
+  (one sentence is enough: a line whose other sentence says something is
+  open, which `says_none` refuses whole, is heard when it takes one of its
+  sentences, as `none_rule`'s `_whole` takes that quote; pinned after a tenth
+  blind review, with typographic and ligature lines only the older nets
+  asked of the `_norm`'d line hear)
   (a ninth blind review: `NONE_SHAPE` allows four words where `_NONE_STRICT`
   allows six, and had neither "presently" nor "recruiting", so "We are not
   currently recruiting." and "We do not currently have any open career

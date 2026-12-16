@@ -113031,7 +113031,17 @@ def check_page_reader_follows_one_link_to_its_list() -> int:
                  "We are fully staffed.", "Open positions\nWe're fully staffed at the moment.",
                  "Nothing open right now.", "We have nothing posted.", "Nothing to see here yet!",
                  "Hiring update: we have paused recruiting.", "Recruiting is on hold.",
-                 "Positions filled", "Our team is complete for now."):
+                 "Positions filled", "Our team is complete for now.",
+                 # AS A PAGE TYPES THEM (a tenth blind review, 2026-12-16): a
+                 # typographic apostrophe or a ligature, which only the older
+                 # nets asked of the line as _norm spells it hear (says_none
+                 # takes none of them); and a none beside a sentence that says
+                 # something is open, whose first sentence none_rule would take
+                 "We aren’t able to offer any positions right now.",
+                 "We aren’t seeking candidates for any roles at this time.",
+                 "We don’t have any full-time positions open at the moment.",
+                 "All positions ﬁlled",
+                 "We are not currently recruiting. Apply now to be considered for future openings."):
         if pick(_pr_hop_careers(text=said)):
             errors += fail(f"a drawn careers page that says {said!r} gives {pick(_pr_hop_careers(text=said))!r} "
                            f"to follow: never hop from a page that says nothing is open, in any "
@@ -114022,7 +114032,18 @@ def check_page_reader_the_wide_test_hears_every_none_the_quote_test_takes() -> i
     the words _NONE_GAP allows between, and the nouns for an opening makes:
     each one says_none takes is heard. And three a page says that neither test
     took ("hiring freeze", "Applications are currently closed.", "no current
-    hiring needs") are heard."""
+    hiring needs") are heard.
+
+    ...ALSO ON A LINE WHOSE OTHER SENTENCE SAYS SOMETHING IS OPEN (a tenth blind
+    review, 2026-12-16). says_none refuses such a WHOLE line ("We are not
+    currently recruiting. Apply now to be considered for future openings."),
+    but none_rule's _whole takes a quote of one sentence of it, so the wide
+    test must hear the line whenever says_none takes any piece _whole would
+    accept. Asking says_none of the line instead of _NONE_STRICT passed every
+    check, and such a page was hopped from (2 roles published, main 0): each
+    sentence of the grid the quote test takes is pinned again beside "Apply
+    now.", "We are hiring!" and "Explore jobs at Acme.", either side, and the
+    page that says the probed line is not followed."""
     import page_reader as pr
     errors = 0
     probed = ("We are not currently recruiting.", "We are not recruiting at this time.",
@@ -114065,7 +114086,8 @@ def check_page_reader_the_wide_test_hears_every_none_the_quote_test_takes() -> i
                for adv in ("", "currently ", "actively ", "presently ")
                for verb in ("hiring", "recruiting")
                for tail in ("", " at this time", " right now", " at the moment")]
-    taken = missed = 0
+    taken = 0
+    missed = 0
     for s in corpus:
         if not pr.says_none(pr._norm(s)):
             continue
@@ -114079,6 +114101,45 @@ def check_page_reader_the_wide_test_hears_every_none_the_quote_test_takes() -> i
                        f"sentences; the grid no longer probes it")
     if missed > 5:
         errors += fail(f"...and {missed - 5} more of the grid's sentences the quote test takes")
+    # each taken sentence beside one that says something IS open, on one line:
+    # says_none refuses the whole line, _whole takes a quote of the sentence
+    # (a tenth blind review, 2026-12-16)
+    lines = 0
+    refused = 0
+    missed = 0
+    for s in corpus:
+        if not pr.says_none(pr._norm(s)):
+            continue
+        for o in ("Apply now.", "We are hiring!", "Explore jobs at Acme."):
+            for ln in (f"{s} {o}", f"{o} {s}"):
+                # the pieces none_rule's _whole accepts a quote of
+                if not any(pr.says_none(pr._norm(p))
+                           for p in [ln] + re.split(r"(?<=[.!?])\s+", ln)):
+                    continue
+                lines += 1
+                refused += not pr.says_none(pr._norm(ln))
+                if not pr.says_nothing_open({"all_text": ln, "text": ln}):
+                    missed += 1
+                    if missed <= 5:
+                        errors += fail(f"the quote test takes a sentence of {ln!r} (none_rule "
+                                       f"accepts a quote of it alone) and the wide test does not "
+                                       f"hear the line: a page that says so would be hopped from")
+    if lines < 1000 or refused < lines // 2:
+        errors += fail(f"setup: of {lines} lines pairing a taken sentence with one that says "
+                       f"something is open, says_none refuses only {refused} whole; the grid no "
+                       f"longer probes a line whose other sentence says something is open")
+    if missed > 5:
+        errors += fail(f"...and {missed - 5} more such lines")
+    index = pr.site_index([_PR_HOP_CO, _PR_HOP_SUB])
+    said = "We are not currently recruiting. Apply now to be considered for future openings."
+    if pr.says_none(pr._norm(said)) or not pr.says_none(pr._norm(said.split(". ")[0] + ".")):
+        errors += fail(f"setup: says_none should refuse {said!r} whole and take its first "
+                       f"sentence alone")
+    to = pr.follow_link(pr.prepare(_pr_hop_careers(text=said)), _PR_HOP_SITE,
+                        asked=_PR_HOP_CAREERS, company=_PR_HOP_CO, index=index)
+    if to:
+        errors += fail(f"a drawn careers page that says {said!r} gives {to!r} to follow: none_rule "
+                       f"would take its first sentence as the page's none")
     for s in ("We are currently under a hiring freeze.", "Applications are currently closed.",
               "Applications have closed.", "We have no current hiring needs."):
         if not pr.says_nothing_open({"all_text": s, "text": s}):
@@ -114450,30 +114511,62 @@ def check_page_reader_a_hop_on_file_is_asked_whatever_its_careers_page_answers()
     # go that night: carried, they stayed on the board beside its "none" until
     # `checked` aged out, 13 nights. Its own "unclear" is what is on file, and
     # nothing is followed. One that changed with no such line, still leading
-    # to its list, carries them as before
-    for said, keep in (("We have no open positions at this time.", False),
-                       ("We are not currently recruiting.", False),
-                       ("Meet the team that builds our permit tools.", True)):
+    # to its list, carries them as before.
+    # ...AND ONE WHOSE LINK MOVED (a tenth blind review, 2026-12-16): its text
+    # changed and its list is linked at another page now - another path, or
+    # the www. host. No call came back, so that page is not followed tonight,
+    # and the roles read off the page it no longer links to go: dropping them
+    # only when there was NO link passed every check, and carried them for up
+    # to 13 nights. (The text must change too: the fixture's list link sits
+    # past LINKS_CAP, so a link that moves alone leaves the digest as it was
+    # and the page is "unchanged", which _hop answers.)
+    moved = _PR_HOP_SITE + "/careers/jobs"
+    www = _PR_HOP_LIST.replace("://", "://www.", 1)
+    for label, careers, keep, elsewhere in (
+            ("says 'We have no open positions at this time.'",
+             _pr_hop_careers(text="We have no open positions at this time."), False, None),
+            ("says 'We are not currently recruiting.'",
+             _pr_hop_careers(text="We are not currently recruiting."), False, None),
+            ("says 'Meet the team that builds our permit tools.'",
+             _pr_hop_careers(text="Meet the team that builds our permit tools."), True, None),
+            ("changed and links its list at another page",
+             _pr_hop_careers(text="Our open roles have a new home.",
+                             links=(("Open positions", moved),)), False, moved),
+            ("changed and links its list on the www. host",
+             _pr_hop_careers(text="Our open roles have a new home.",
+                             links=(("Open positions", www),)), False, www)):
         for how in ("the API refusing", "the call cap reached"):
             cache = {}
             _pr_hop_night(_pr_hop_pages(), {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER,
                                             _PR_HOP_LIST: _PR_HOP_ROLES_ANSWER},
                           cache=cache, today="2026-12-16")
+            pages = _pr_hop_pages(careers=careers)
+            if elsewhere:
+                pages[elsewhere] = {"drawn": _pr_view(_PR_HOP_ROLES, _PR_HOP_ROLE_LINKS,
+                                                      drawn=True, url=elsewhere)}
+                to = pr.follow_link(pr.prepare(careers), _PR_HOP_SITE, asked=_PR_HOP_CAREERS,
+                                    company=_PR_HOP_CO,
+                                    index=pr.site_index([_PR_HOP_CO, _PR_HOP_SUB]))
+                if pr._hop_key(to) != pr._hop_key(elsewhere) \
+                        or pr._hop_key(to) == pr._hop_key(_PR_HOP_LIST):
+                    errors += fail(f"setup: a careers page that {label} gives {to!r} to follow; "
+                                   f"want {elsewhere!r}, another page than its list on file")
             seq = []
             for day in ("2026-12-17", "2026-12-20", "2026-12-29"):
                 o, rd, asked, fetched = _pr_hop_night(
-                    _pr_hop_pages(careers=_pr_hop_careers(text=said)),
-                    (lambda user: None) if how == "the API refusing"
+                    pages, (lambda user: None) if how == "the API refusing"
                     else {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER, _PR_HOP_LIST: _PR_HOP_ROLES_ANSWER},
                     cache=cache, today=day,
                     budget=None if how == "the API refusing" else pr.Budget(max_calls=0))
-                seq.append((len(o.get("roles") or []), ("drawn", _PR_HOP_LIST) in fetched))
+                seq.append((len(o.get("roles") or []),
+                            ("drawn", _PR_HOP_LIST) in fetched
+                            or bool(elsewhere) and ("drawn", elsewhere) in fetched))
             e = cache.get(cid) or {}
             want = ([(2, False)] * 3, "listings", _PR_HOP_LIST) if keep else \
                 ([(0, False)] * 3, "unclear", None)
             if (seq, e.get("kind"), e.get("hop")) != want:
-                errors += fail(f"a careers page whose roles were read one link away now says "
-                               f"{said!r}, with {how}: (roles, list drawn) per night {seq}, on file "
+                errors += fail(f"a careers page whose roles were read one link away {label}, with "
+                               f"{how}: (roles, a list drawn) per night {seq}, on file "
                                f"{e.get('kind')} hop {e.get('hop')!r}; want {want}")
     # ...and one that answered so with NO line the wide test takes still leads
     # to its list, which is drawn and, unchanged, confirmed with no call
@@ -114607,6 +114700,16 @@ def check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_r
                         # wide test did not, and the plain list beside them was kept)
                         ("We are not currently recruiting.", True),
                         ("We do not currently have any open career opportunities.", True),
+                        # (as a page types them: only the older nets asked of the
+                        # line as _norm spells it hear these, and says_none takes
+                        # none; and a none whose other sentence says something is
+                        # open - a tenth blind review, 2026-12-16)
+                        ("We aren’t able to offer any positions right now.", True),
+                        ("We aren’t seeking candidates for any roles at this time.", True),
+                        ("We don’t have any full-time positions open at the moment.", True),
+                        ("All positions ﬁlled", True),
+                        ("We are not currently recruiting. Apply now to be considered for "
+                         "future openings.", True),
                         ("Join our team\nNone", False)):
         pages = {_PR_HOME: {"plain": _pr_view(_PR_LISTING + "\n" + line, _PR_LISTING_LINKS),
                             "drawn": _pr_view(_PR_MARKETING, drawn=True)}}
