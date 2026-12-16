@@ -3,7 +3,7 @@
  "conference": "NLC City Summit",
  "found": true,
  "source_url": "https://s23.a2zinc.net/clients/corcexpo/NLC2026/Public/Exhibitors.aspx",
- "source_note": "Read from https://s23.a2zinc.net/clients/corcexpo/NLC2026/Public/Exhibitors.aspx by scripts/sweep_exhibitors.py. 183 name(s), 4 with a website the page itself linked. Quality: good (31% carry a corporate marker, 0% name a site section, 1% use the words a site names itself with). Names only - nothing here decides whether a company is govtech, and no website was inferred where the page did not give one.",
+ "source_note": "Read from https://s23.a2zinc.net/clients/corcexpo/NLC2026/Public/Exhibitors.aspx by scripts/sweep_exhibitors.py. 183 name(s), 4 with a website the page itself linked. Quality: good (31% carry a corporate marker, 0% name a site section, 1% use the words a site names itself with). Names only - nothing here decides whether a company is govtech, and no website was inferred where the page did not give one. Added 29 name(s) re-swept from https://s23.a2zinc.net/clients/corcexpo/NLC2026/Public/Exhibitors.aspx by scripts/sweep_exhibitors.py on 2026-12-15; 14 a reader had dropped stayed dropped.",
  "exhibitors": [
   {
    "name": "4LEAF, Inc.",
@@ -62,6 +62,10 @@
    "website": null
   },
   {
+   "name": "AmeriPro Health",
+   "website": null
+  },
+  {
    "name": "Amtrak",
    "website": null
   },
@@ -110,6 +114,18 @@
    }
   },
   {
+   "name": "Avela",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: NLC booth page (avela.org, booth 1236, Computer Software): 'gives cities a community hub' where residents find, apply, register and pay for programmes such as Universal Pre-K and recreation: software sold to cities",
+   "read": {
+    "verdict": "vendor",
+    "why": "NLC booth page (avela.org, booth 1236, Computer Software): 'gives cities a community hub' where residents find, apply, register and pay for programmes such as Universal Pre-K and recreation: software sold to cities",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
    "name": "Avila Technologies",
    "website": null
   },
@@ -134,6 +150,18 @@
   {
    "name": "Beacon Design",
    "website": null
+  },
+  {
+   "name": "Bearing Advisors \"Prevent & Protect Program\"",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: NLC booth page (bearingadvisors.net, category Financial Management and Insurance): a wellness-products programme for local government employees and an advisory that introduces businesses to municipal leaders: benefits/advisory services",
+   "read": {
+    "verdict": "supplier",
+    "why": "NLC booth page (bearingadvisors.net, category Financial Management and Insurance): a wellness-products programme for local government employees and an advisory that introduces businesses to municipal leaders: benefits/advisory services",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
   },
   {
    "name": "Berliner Play Equipment Corporation",
@@ -165,12 +193,36 @@
    "website": null
   },
   {
+   "name": "Bloom Housing",
+   "website": null
+  },
+  {
    "name": "Bolton & Menk, Inc.",
    "website": null
   },
   {
    "name": "Brain Co.",
    "website": null
+  },
+  {
+   "name": "Brinc",
+   "website": null
+  },
+  {
+   "name": "BRINC Drones",
+   "website": null
+  },
+  {
+   "name": "Build America Mutual (BAM)",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: a mutual whose site buildamerica.com redirects to bambonds.com (that page answered HTTP 403 to our reader); a bond-related financial firm, not a tech product vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "a mutual whose site buildamerica.com redirects to bambonds.com (that page answered HTTP 403 to our reader); a bond-related financial firm, not a tech product vendor",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
   },
   {
    "name": "Bureau Veritas North America, Inc.",
@@ -252,6 +304,18 @@
    }
   },
   {
+   "name": "Cloudwick Technologies Inc",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: cloudwick.com: 'Data and AI for State and Local Government' - solutions for state agencies (public health, HHS, EMS, education) and cities and counties: software sold to government",
+   "read": {
+    "verdict": "vendor",
+    "why": "cloudwick.com: 'Data and AI for State and Local Government' - solutions for state agencies (public health, HHS, EMS, education) and cities and counties: software sold to government",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
    "name": "Colonial Flag",
    "website": null
   },
@@ -260,6 +324,18 @@
    "website": null,
    "is_govtech": false,
    "is_govtech_why": "nothing in the name either way"
+  },
+  {
+   "name": "Community Leaders of America",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: NLC booth page (strongcommunityleaders.com): a membership forum connecting local elected officials (mayors, councilmembers, county leaders): an association, not a vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "NLC booth page (strongcommunityleaders.com): a membership forum connecting local elected officials (mayors, councilmembers, county leaders): an association, not a vendor",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
   },
   {
    "name": "Council on Foreign Relations",
@@ -276,6 +352,17 @@
   {
    "name": "Crossing Guard Services",
    "website": null
+  },
+  {
+   "name": "CyberAlliance",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "could not read what it sells: the NLC booth page (cyber-alliance.com, booth 603F) has no description, and the site is an empty builder page titled 'Sally AI - One unified cyber intelligence platform' with no text; who buys it is on neither page",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   },
+   "is_govtech": null
   },
   {
    "name": "Cyvl",
@@ -354,6 +441,19 @@
    }
   },
   {
+   "name": "FCC",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: NLC booth page names fcc.gov, Washington DC: the Federal Communications Commission, a federal agency",
+   "read": {
+    "verdict": "agency",
+    "why": "NLC booth page names fcc.gov, Washington DC: the Federal Communications Commission, a federal agency",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   },
+   "not_a_supplier": "reader: NLC booth page names fcc.gov, Washington DC: the Federal Communications Commission, a federal agency"
+  },
+  {
    "name": "FlashVote",
    "website": null
   },
@@ -381,6 +481,10 @@
   },
   {
    "name": "GovAI",
+   "website": null
+  },
+  {
+   "name": "GovPilot",
    "website": null
   },
   {
@@ -416,6 +520,18 @@
    "website": null,
    "is_govtech": false,
    "is_govtech_why": "nothing in the name either way"
+  },
+  {
+   "name": "Harm, Inc.",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: NLC booth page (harm.ai): helps cities respond to non-emergency community needs through an AI-powered platform reaching residents by phone, text or web: software sold to cities",
+   "read": {
+    "verdict": "vendor",
+    "why": "NLC booth page (harm.ai): helps cities respond to non-emergency community needs through an AI-powered platform reaching residents by phone, text or web: software sold to cities",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
   },
   {
    "name": "Harvard University John F. Kennedy School of Government",
@@ -460,6 +576,19 @@
     "by": "agent:reader",
     "on": "2026-10-16"
    }
+  },
+  {
+   "name": "Houston",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: the NLC list's 'Visit Houston' (booth 716, visithouston.com, which is Houston First Corporation's site); Houston First's own about page: 'a local government corporation' the City of Houston established in 2011 to run city convention and arts facilities and promote the city: a public body",
+   "read": {
+    "verdict": "agency",
+    "why": "the NLC list's 'Visit Houston' (booth 716, visithouston.com, which is Houston First Corporation's site); Houston First's own about page: 'a local government corporation' the City of Houston established in 2011 to run city convention and arts facilities and promote the city: a public body",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   },
+   "not_a_supplier": "reader: the NLC list's 'Visit Houston' (booth 716, visithouston.com, which is Houston First Corporation's site); Houston First's own about page: 'a local government corporation' the City of Houston established in 2011 to run city convention and arts facilities and promote the city: a public body"
   },
   {
    "name": "Human Rights Campaign",
@@ -538,6 +667,18 @@
    "is_govtech_why": "nothing in the name either way"
   },
   {
+   "name": "Johns Hopkins SAIS",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: NLC booth page (sais.jhu.edu): Johns Hopkins School of Advanced International Studies, a university school",
+   "read": {
+    "verdict": "supplier",
+    "why": "NLC booth page (sais.jhu.edu): Johns Hopkins School of Advanced International Studies, a university school",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
    "name": "Just Appraised",
    "website": null
   },
@@ -546,7 +687,23 @@
    "website": null
   },
   {
+   "name": "Karpel",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: NLC booth page names karpel.com, the site of the board's Karpel Solutions (Courts & Justice), so this floor name is that company: prosecutor case-management software",
+   "read": {
+    "verdict": "vendor",
+    "why": "NLC booth page names karpel.com, the site of the board's Karpel Solutions (Courts & Justice), so this floor name is that company: prosecutor case-management software",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
    "name": "Landscape Structures Inc.",
+   "website": null
+  },
+  {
+   "name": "Lexipol LLC",
    "website": null
   },
   {
@@ -561,6 +718,10 @@
   },
   {
    "name": "Master Meter",
+   "website": null
+  },
+  {
+   "name": "Mercury Associates",
    "website": null
   },
   {
@@ -620,6 +781,18 @@
    "website": null
   },
   {
+   "name": "NRA Group",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: nragroup.com: NRA Group LLC, National Recovery Agency - first and third party collections, debt purchasing, skip tracing, Government among industries served: collections services",
+   "read": {
+    "verdict": "supplier",
+    "why": "nragroup.com: NRA Group LLC, National Recovery Agency - first and third party collections, debt purchasing, skip tracing, Government among industries served: collections services",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
    "name": "OBIC",
    "website": null,
    "is_govtech": null,
@@ -660,6 +833,10 @@
    "is_govtech_why": "names software, a platform or a govtech function"
   },
   {
+   "name": "Oncourse Home Solutions",
+   "website": null
+  },
+  {
    "name": "OpenAi",
    "website": null
   },
@@ -674,6 +851,10 @@
    "website": null,
    "is_govtech": false,
    "is_govtech_why": "nothing in the name either way"
+  },
+  {
+   "name": "Oracle",
+   "website": null
   },
   {
    "name": "Partake (Partage Club inc.)",
@@ -778,12 +959,71 @@
    "website": null
   },
   {
+   "name": "Smarsh",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: smarsh.com: digital communications governance and archiving platform with a Public Sector line for State and Local Entities ('securely manage public records and meet FOIA compliance'): software sold to government",
+   "read": {
+    "verdict": "vendor",
+    "why": "smarsh.com: digital communications governance and archiving platform with a Public Sector line for State and Local Entities ('securely manage public records and meet FOIA compliance'): software sold to government",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "Spartan Fire Hydrants",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: NLC booth page (spartanfirehydrants.com): fire hydrant maker: hardware",
+   "read": {
+    "verdict": "supplier",
+    "why": "NLC booth page (spartanfirehydrants.com): fire hydrant maker: hardware",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
    "name": "Spohn Ranch Skateparks",
    "website": null
   },
   {
    "name": "Sprung Structures",
    "website": null
+  },
+  {
+   "name": "Starbridge/BRIDGES",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "the booth (945) is Starbridge promoting BRIDGES, its own AI event for city, school and university leaders and the builders selling to them (bridges.starbridge.ai); Starbridge is already on the board as Starbridge (starbridge.ai), so this name should be matched to it, not filed anew. Held because its own site sells to companies' sales teams ('Win more public-sector contracts'), not to government, so vendor/supplier is a person's call",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "Stircor",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: NLC booth page (stircor.com): biosolids processing delivered as a fully managed service for water and wastewater plants: plant/services, not a tech product vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "NLC booth page (stircor.com): biosolids processing delivered as a fully managed service for water and wastewater plants: plant/services, not a tech product vendor",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "Stop the Rail Merger Coalition",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: NLC booth page (stoptherailmerger.com): an advocacy coalition opposing the UP/NS rail merger: an advocacy body, not a vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "NLC booth page (stoptherailmerger.com): an advocacy coalition opposing the UP/NS rail merger: an advocacy body, not a vendor",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
   },
   {
    "name": "Street Dynamics",
@@ -818,6 +1058,30 @@
   {
    "name": "TowerCo",
    "website": null
+  },
+  {
+   "name": "TREEIB",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: NLC booth page (treeib.com; LEDASCO s.r.o., Czech Republic): deep slow-release tree irrigation for city trees, offered as pilots: hardware",
+   "read": {
+    "verdict": "supplier",
+    "why": "NLC booth page (treeib.com; LEDASCO s.r.o., Czech Republic): deep slow-release tree irrigation for city trees, offered as pilots: hardware",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "Tristatz",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: tristatz.com: consulting, marketing and business development services for agencies and businesses: services",
+   "read": {
+    "verdict": "supplier",
+    "why": "tristatz.com: consulting, marketing and business development services for agencies and businesses: services",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
   },
   {
    "name": "Tyler Technologies, Inc",
@@ -941,6 +1205,18 @@
     "why": "Waste Management, waste hauling services",
     "by": "agent:reader",
     "on": "2026-10-16"
+   }
+  },
+  {
+   "name": "Zipline",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: skeptic refutes vendor: zipline.com sells drone delivery of food, groceries and medicine to consumers and businesses; its 'Solutions For Governments' page offers delivery and logistics as a partnership and an investment ('Bring Zipline to your region', 'A single investment in Zipline'), not a product a city buys and runs: a delivery service, not a govtech product vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "skeptic refutes vendor: zipline.com sells drone delivery of food, groceries and medicine to consumers and businesses; its 'Solutions For Governments' page offers delivery and logistics as a partnership and an investment ('Bring Zipline to your region', 'A single investment in Zipline'), not a product a city buys and runs: a delivery service, not a govtech product vendor",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
    }
   },
   {

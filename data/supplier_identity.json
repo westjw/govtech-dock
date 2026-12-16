@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T18:07:49-05:00",
+ "generated": "2026-12-15T18:56:52-05:00",
  "verdicts": {
   "theirs": "the website on file names them",
   "unconfirmed": "the website on file answers but does not state their full name - usually an acronym, brand or parent; likely theirs, not confirmed",
@@ -92305,6 +92305,286 @@
    "says": "Accredited Online Bachelors Degrees & Graduate Programs Drexel University Online Explore the numerous online degree prog",
    "tried": 7,
    "verdict": "found",
+   "checked_on": "2026-12-15",
+   "website_was": null
+  },
+  "cidep": {
+   "url": "https://www.cidepiqc.com/",
+   "final": "https://www.cidepiqc.com",
+   "says": "CIDEP | Trade & Foreign Direct Investment Services CIDEP CIDEP | Trade & Foreign Direct Investment Services CIDEP offers",
+   "present": [
+    "cidep"
+   ],
+   "missing": [],
+   "verdict": "unconfirmed",
+   "page_names": [
+    "CIDEP",
+    "Trade & Foreign Direct Investment Services"
+   ],
+   "why": "the page does not state their full name",
+   "checked_on": "2026-12-15",
+   "website_was": "https://www.cidepiqc.com/"
+  },
+  "pddg": {
+   "url": "https://pddesign.com/",
+   "final": "https://pddesign.com",
+   "says": "PDDG | Award-Winning Marketing Communications Agency",
+   "present": [
+    "pddg"
+   ],
+   "missing": [],
+   "verdict": "unconfirmed",
+   "page_names": [
+    "PDDG Logo",
+    "PDDG"
+   ],
+   "why": "the page does not state their full name",
+   "checked_on": "2026-12-15",
+   "website_was": "https://pddesign.com/"
+  },
+  "revby-llc": {
+   "url": "https://revby.co/",
+   "final": "https://revby.co",
+   "says": "Revby Revby Revby The implementation partner EDOs trust  to deliver successful small business programs",
+   "present": [
+    "revby"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-15",
+   "website_was": "https://revby.co/"
+  },
+  "university-of-oklahoma-s-economic-development-institute": {
+   "url": "https://www.ou.edu/pacs/edi",
+   "final": "https://www.ou.edu/pacs/edi",
+   "says": "Economic Development Institute Discover the OU Economic Development Institute, the nation's leading program with over 50",
+   "present": [
+    "of",
+    "economic",
+    "development",
+    "institute"
+   ],
+   "missing": [
+    "university",
+    "oklahoma"
+   ],
+   "verdict": "unconfirmed",
+   "page_names": [
+    "Economic Development Institute"
+   ],
+   "why": "the page does not state their full name",
+   "checked_on": "2026-12-15",
+   "website_was": "https://www.ou.edu/pacs/edi"
+  },
+  "new-majority-ventures": {
+   "url": "https://www.newmajorityventures.net/",
+   "final": "https://www.newmajorityventures.net",
+   "says": "Home New Majority Ventures New Majority Ventures  Trusted By   This is where New Majority Founders become CEOs.   Meet Y",
+   "present": [
+    "new",
+    "majority",
+    "ventures"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-15",
+   "website_was": "https://www.newmajorityventures.net/"
+  },
+  "butler-snow-llp": {
+   "url": "https://www.butlersnow.com/",
+   "final": "https://www.butlersnow.com",
+   "says": "Butler Snow | Home Search Menu Some law firms promise client service. We deliver on that promise. Butler Snow\u2019s practice",
+   "present": [
+    "butler",
+    "snow"
+   ],
+   "missing": [
+    "llp"
+   ],
+   "verdict": "theirs",
+   "checked_on": "2026-12-15",
+   "website_was": "https://www.butlersnow.com/"
+  },
+  "cornerstone": {
+   "url": "https://cornerstonechemco.com/",
+   "final": "https://www.cornerstoneenergypark.com",
+   "says": "Cornerstone Energy Park Cornerstone Energy Park Cornerstone Energy Park Cornerstone Energy Park | Cornerstone Chemical C",
+   "present": [
+    "cornerstone"
+   ],
+   "missing": [],
+   "moved_to": "cornerstoneenergypark.com",
+   "verdict": "theirs",
+   "checked_on": "2026-12-15",
+   "website_was": "https://cornerstonechemco.com/"
+  },
+  "ddg": {
+   "url": "https://duplantisdesigngroup.com/",
+   "final": "https://duplantisdesigngroup.com",
+   "says": "DDG | Homepage DDG is a multi-disciplinary firm that offers multiple service lines: civil engineering, program managemen",
+   "present": [
+    "ddg"
+   ],
+   "missing": [],
+   "verdict": "unconfirmed",
+   "page_names": [
+    "DDG"
+   ],
+   "why": "the page does not state their full name",
+   "checked_on": "2026-12-15",
+   "website_was": "https://duplantisdesigngroup.com/"
+  },
+  "researchfdi": {
+   "url": "https://researchfdi.com",
+   "final": "https://researchfdi.com",
+   "says": "ResearchFDI - International Investment Attraction Agency ResearchFDI is your partner in investment attraction, strategy,",
+   "present": [
+    "researchfdi"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-15",
+   "website_was": "https://researchfdi.com"
+  },
+  "impact-marketplace": {
+   "url": "http://www.impactmarketplace.com",
+   "final": "https://www.impactmarketplace.com",
+   "says": "Where NMTC Deals Get Done\u2014Faster, Smarter, Together Stories of Impact \u2014 Homepage Carousel Impact Marketplace connects CD",
+   "present": [
+    "impact",
+    "marketplace"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-15",
+   "website_was": "http://www.impactmarketplace.com"
+  },
+  "houston": {
+   "url": "https://houston.com",
+   "says": "Houston, Texas: Things to Do, Places to Eat & Neighborhoods The biggest U.S. city with no citywide zoning, explained: wh",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-15",
+   "website_was": null
+  },
+  "resonance": {
+   "url": "https://resonanceco.com/",
+   "final": "https://resonanceco.com",
+   "says": "Resonance | Destination Development & Placemaking Consultants Resonance is a global place strategy advisory. Our team un",
+   "present": [
+    "resonance"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-15",
+   "website_was": "https://resonanceco.com/"
+  },
+  "violet-pr": {
+   "url": "http://www.violetpr.com",
+   "final": "https://violetpr.com",
+   "says": "Violet PR | Public Relations Agency for Economic Development Violet PR is a New York City and New Jersey PR firm special",
+   "present": [
+    "violet",
+    "pr"
+   ],
+   "missing": [],
+   "verdict": "theirs",
+   "checked_on": "2026-12-15",
+   "website_was": "http://www.violetpr.com"
+  },
+  "nra-group": {
+   "url": "https://nragroup.com",
+   "says": "Home Page - NRA Group, LLC - National Recovery Agency NRA is an accounts receivable management company that has been suc",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-15",
+   "website_was": null
+  },
+  "treeib": {
+   "url": "https://www.treeib.com",
+   "says": "TREEIB: THE IRRIGATION BAG FOR LARGE TREES | THE METHOD | THE MOVEMENT | How to irrigate large trees THE IRRIGATION BAG ",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-15",
+   "website_was": null
+  },
+  "tristatz": {
+   "url": "https://tristatz.com",
+   "says": "Tristatz \"Can Grow Your Business\" We provide specialized Business Consulting, Smartphone Marketing, Text Marketing, Loya",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-15",
+   "website_was": null
+  },
+  "fcc": {
+   "url": "https://fcc.io",
+   "says": "FCC ID Search and Redirection FCC.io",
+   "tried": 2,
+   "verdict": "found_review",
+   "why": "the name is too short to be sure",
+   "checked_on": "2026-12-15",
+   "website_was": null
+  },
+  "tpma": {
+   "url": "http://tpma-inc.com",
+   "final": "https://tpma-inc.com",
+   "says": "TPMA Inc - Bold Solutions. Empowered Communities TPMA Inc. Turning data into action for over 30 years, advancing workfor",
+   "present": [
+    "tpma"
+   ],
+   "missing": [],
+   "verdict": "unconfirmed",
+   "page_names": [
+    "TPMA",
+    "TPMA Workforce Development"
+   ],
+   "why": "the page does not state their full name",
+   "checked_on": "2026-12-15",
+   "website_was": "http://tpma-inc.com"
+  },
+  "zipline": {
+   "url": "https://www.zipline.com",
+   "says": "Drone Delivery for Food, Groceries, and Medicine | Zipline Zipline delivers food, groceries, and medicine in minutes wit",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-15",
+   "website_was": null
+  },
+  "build-america-mutual-bam": {
+   "url": "https://www.bam.com/en",
+   "says": "Royal BAM Group |",
+   "tried": 11,
+   "verdict": "found_review",
+   "matched_on": "BAM",
+   "why": "the page names part of their listed name",
+   "checked_on": "2026-12-15",
+   "website_was": null
+  },
+  "johns-hopkins-sais": {
+   "verdict": "not_found",
+   "tried": 26,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-15",
+   "website_was": null
+  },
+  "community-leaders-of-america": {
+   "verdict": "not_found",
+   "tried": 24,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-15",
+   "website_was": null
+  },
+  "bearing-advisors-prevent-protect-program": {
+   "verdict": "not_found",
+   "tried": 23,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-15",
+   "website_was": null
+  },
+  "stop-the-rail-merger-coalition": {
+   "verdict": "not_found",
+   "tried": 27,
+   "why": "no guessed domain named them",
    "checked_on": "2026-12-15",
    "website_was": null
   }

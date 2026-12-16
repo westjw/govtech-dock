@@ -342,5 +342,185 @@
   "why": "name alone does not say what BeWith sells; no website given",
   "by": "agent:conf-scrub-2026-12-03",
   "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "Avela",
+  "verdict": "vendor",
+  "why": "NLC booth page (avela.org, booth 1236, Computer Software): 'gives cities a community hub' where residents find, apply, register and pay for programmes such as Universal Pre-K and recreation: software sold to cities",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "Bearing Advisors \"Prevent & Protect Program\"",
+  "verdict": "supplier",
+  "why": "NLC booth page (bearingadvisors.net, category Financial Management and Insurance): a wellness-products programme for local government employees and an advisory that introduces businesses to municipal leaders: benefits/advisory services",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "Build America Mutual (BAM)",
+  "verdict": "supplier",
+  "why": "a mutual whose site buildamerica.com redirects to bambonds.com (that page answered HTTP 403 to our reader); a bond-related financial firm, not a tech product vendor",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "Cloudwick Technologies Inc",
+  "verdict": "vendor",
+  "why": "cloudwick.com: 'Data and AI for State and Local Government' - solutions for state agencies (public health, HHS, EMS, education) and cities and counties: software sold to government",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "Community Leaders of America",
+  "verdict": "supplier",
+  "why": "NLC booth page (strongcommunityleaders.com): a membership forum connecting local elected officials (mayors, councilmembers, county leaders): an association, not a vendor",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "CyberAlliance",
+  "verdict": "unsure",
+  "why": "could not read what it sells: the NLC booth page (cyber-alliance.com, booth 603F) has no description, and the site is an empty builder page titled 'Sally AI - One unified cyber intelligence platform' with no text; who buys it is on neither page",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "FCC",
+  "verdict": "agency",
+  "why": "NLC booth page names fcc.gov, Washington DC: the Federal Communications Commission, a federal agency",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "Harm, Inc.",
+  "verdict": "vendor",
+  "why": "NLC booth page (harm.ai): helps cities respond to non-emergency community needs through an AI-powered platform reaching residents by phone, text or web: software sold to cities",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "Houston",
+  "verdict": "agency",
+  "why": "the NLC list's 'Visit Houston' (booth 716, visithouston.com, which is Houston First Corporation's site); Houston First's own about page: 'a local government corporation' the City of Houston established in 2011 to run city convention and arts facilities and promote the city: a public body",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "Johns Hopkins SAIS",
+  "verdict": "supplier",
+  "why": "NLC booth page (sais.jhu.edu): Johns Hopkins School of Advanced International Studies, a university school",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "Karpel",
+  "verdict": "vendor",
+  "why": "NLC booth page names karpel.com, the site of the board's Karpel Solutions (Courts & Justice), so this floor name is that company: prosecutor case-management software",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "NRA Group",
+  "verdict": "supplier",
+  "why": "nragroup.com: NRA Group LLC, National Recovery Agency - first and third party collections, debt purchasing, skip tracing, Government among industries served: collections services",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "Smarsh",
+  "verdict": "vendor",
+  "why": "smarsh.com: digital communications governance and archiving platform with a Public Sector line for State and Local Entities ('securely manage public records and meet FOIA compliance'): software sold to government",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "Spartan Fire Hydrants",
+  "verdict": "supplier",
+  "why": "NLC booth page (spartanfirehydrants.com): fire hydrant maker: hardware",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "Starbridge/BRIDGES",
+  "verdict": "unsure",
+  "why": "the booth (945) is Starbridge promoting BRIDGES, its own AI event for city, school and university leaders and the builders selling to them (bridges.starbridge.ai); Starbridge is already on the board as Starbridge (starbridge.ai), so this name should be matched to it, not filed anew. Held because its own site sells to companies' sales teams ('Win more public-sector contracts'), not to government, so vendor/supplier is a person's call",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "Stircor",
+  "verdict": "supplier",
+  "why": "NLC booth page (stircor.com): biosolids processing delivered as a fully managed service for water and wastewater plants: plant/services, not a tech product vendor",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "Stop the Rail Merger Coalition",
+  "verdict": "supplier",
+  "why": "NLC booth page (stoptherailmerger.com): an advocacy coalition opposing the UP/NS rail merger: an advocacy body, not a vendor",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "TREEIB",
+  "verdict": "supplier",
+  "why": "NLC booth page (treeib.com; LEDASCO s.r.o., Czech Republic): deep slow-release tree irrigation for city trees, offered as pilots: hardware",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "Tristatz",
+  "verdict": "supplier",
+  "why": "tristatz.com: consulting, marketing and business development services for agencies and businesses: services",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "event": "NLC City Summit 2026",
+  "name": "Zipline",
+  "verdict": "supplier",
+  "why": "skeptic refutes vendor: zipline.com sells drone delivery of food, groceries and medicine to consumers and businesses; its 'Solutions For Governments' page offers delivery and logistics as a partnership and an investment ('Bring Zipline to your region', 'A single investment in Zipline'), not a product a city buys and runs: a delivery service, not a govtech product vendor",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
  }
 ]

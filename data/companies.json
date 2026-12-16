@@ -2485,7 +2485,7 @@
     "year_founded": 2017,
     "sector": "Public Safety",
     "category": "Police",
-    "description": "911-response and tactical drones staged on police and fire station rooftops - exhibited at FDIC International 2027",
+    "description": "911-response and tactical drones staged on police and fire station rooftops - exhibited at FDIC International 2027, NLC City Summit 2026",
     "ats": {
       "type": "ashby",
       "ref": "brinc"
@@ -2514,7 +2514,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "IACP 2026; FDIC International 2027",
+    "source": "IACP 2026; FDIC International 2027; NLC City Summit 2026",
     "researched": true,
     "competitors": [
       {
@@ -11002,7 +11002,7 @@
     "year_founded": 1969,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "ArcGIS - the mapping and asset data backbone of most public works departments - exhibited at NLC City Summit 2026, AWWA ACE 2026, IAAO 2026, NASCIO 2026, WEFTEC 2026, IAFC FRI 2026, APCO 2026, APTA 2026, NRPA 2026, IAEM 2026, NCSL Legislative Summit 2026, URISA GIS-Pro 2026, NSGIC 2026, DISTRIBUTECH 2026, FDIC International 2026, FDIC International 2027, TRB 2027, DISTRIBUTECH 2027, APA Texas Chapter 2026",
+    "description": "ArcGIS - the mapping and asset data backbone of most public works departments - exhibited at NLC City Summit 2026, AWWA ACE 2026, IAAO 2026, NASCIO 2026, WEFTEC 2026, IAFC FRI 2026, APCO 2026, APTA 2026, NRPA 2026, IAEM 2026, NCSL Legislative Summit 2026, URISA GIS-Pro 2026, NSGIC 2026, DISTRIBUTECH 2026, FDIC International 2026, FDIC International 2027, TRB 2027, DISTRIBUTECH 2027, APA Texas Chapter 2026, IEDC 2026",
     "ats": {
       "type": "greenhouse",
       "ref": "esri"
@@ -11346,7 +11346,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "APTA 2026; IACP 2026; ICMA 2025; NACo 2026; NRPA 2026; PWX 2026; ICMA 2026; AAAE 2026; NLC City Summit 2026; AWWA ACE 2026; IAAO 2026; NASCIO 2026; WEFTEC 2026; IAFC FRI 2026; APCO 2026; IAEM 2026; NCSL Legislative Summit 2026; URISA GIS-Pro 2026; NSGIC 2026; DISTRIBUTECH 2026; FDIC International 2026; FDIC International 2027; TRB 2027; DISTRIBUTECH 2027; APA Texas Chapter 2026",
+    "source": "APTA 2026; IACP 2026; ICMA 2025; NACo 2026; NRPA 2026; PWX 2026; ICMA 2026; AAAE 2026; NLC City Summit 2026; AWWA ACE 2026; IAAO 2026; NASCIO 2026; WEFTEC 2026; IAFC FRI 2026; APCO 2026; IAEM 2026; NCSL Legislative Summit 2026; URISA GIS-Pro 2026; NSGIC 2026; DISTRIBUTECH 2026; FDIC International 2026; FDIC International 2027; TRB 2027; DISTRIBUTECH 2027; APA Texas Chapter 2026; IEDC 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -31656,7 +31656,7 @@
     "year_founded": 2016,
     "sector": "General Gov",
     "category": "Strategy & Performance",
-    "description": "Location and foot-traffic analytics with an active city/county economic development vertical",
+    "description": "Location and foot-traffic analytics with an active city/county economic development vertical - exhibited at IEDC 2026",
     "ats": {
       "type": "greenhouse",
       "ref": "placerlabs"
@@ -31680,7 +31680,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025",
+    "source": "ICMA 2025; IEDC 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -32130,7 +32130,7 @@
     "year_founded": 2002,
     "sector": "General Gov",
     "category": "Procurement & Payments",
-    "description": "Online grant, scholarship, and application management for agencies and foundations",
+    "description": "Online grant, scholarship, and application management for agencies and foundations - exhibited at IEDC 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -32143,7 +32143,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025",
+    "source": "ICMA 2025; IEDC 2026",
     "researched": true,
     "also": [
       {
@@ -34448,7 +34448,7 @@
     "year_founded": 2014,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "Cloud permitting, licensing, code enforcement, and GIS workflows for local governments - exhibited at GFOA 2026, ICC 2026",
+    "description": "Cloud permitting, licensing, code enforcement, and GIS workflows for local governments - exhibited at GFOA 2026, ICC 2026, NLC City Summit 2026",
     "ats": {
       "type": "rippling",
       "ref": "sdl"
@@ -34467,7 +34467,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "NACo 2026; GFOA 2026; ICC 2026",
+    "source": "NACo 2026; GFOA 2026; ICC 2026; NLC City Summit 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -51121,7 +51121,7 @@
     "year_founded": 2003,
     "sector": "Public Safety",
     "category": "Police",
-    "description": "State-specific policy manuals, training, and wellness content for public safety - exhibited at IAFC FRI 2026, FDIC International 2026, FDIC International 2027",
+    "description": "State-specific policy manuals, training, and wellness content for public safety - exhibited at IAFC FRI 2026, FDIC International 2026, FDIC International 2027, NLC City Summit 2026",
     "ats": {
       "type": "html",
       "ref": "https://join.lexipol.com"
@@ -51134,7 +51134,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "IACP 2026; NSA 2026; IAFC FRI 2026; FDIC International 2026; FDIC International 2027",
+    "source": "IACP 2026; NSA 2026; IAFC FRI 2026; FDIC International 2026; FDIC International 2027; NLC City Summit 2026",
     "researched": true,
     "competitors": [
       {
@@ -84625,7 +84625,7 @@
     "year_founded": 2018,
     "sector": "General Gov",
     "category": "Suppliers & Services",
-    "description": "Economic development ecosystem software platform - exhibited at ICMA 2025",
+    "description": "Economic development ecosystem software platform - exhibited at ICMA 2025, IEDC 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.economicimpactcatalyst.com/careers"
@@ -84638,7 +84638,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025",
+    "source": "ICMA 2025; IEDC 2026",
     "researched": false,
     "profile": {
       "paragraphs": [
@@ -92407,7 +92407,7 @@
     "year_founded": null,
     "sector": "Public Safety",
     "category": "Suppliers & Services",
-    "description": "Enterprise database, cloud and ERP software - exhibited at IACP 2026, NSA 2026, GFOA 2026, PSHRA 2026, NatCon 2026, APTA 2026, ICC 2026, ASBO School Business 2026, DISTRIBUTECH 2026, APA California Chapter 2026",
+    "description": "Enterprise database, cloud and ERP software - exhibited at IACP 2026, NSA 2026, GFOA 2026, PSHRA 2026, NatCon 2026, APTA 2026, ICC 2026, ASBO School Business 2026, DISTRIBUTECH 2026, APA California Chapter 2026, NLC City Summit 2026",
     "ats": {
       "type": "oracle",
       "ref": "eeho.fa.us2.oraclecloud.com|CX_45001"
@@ -92926,7 +92926,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "IACP 2026; NSA 2026; GFOA 2026; PSHRA 2026; NatCon 2026; APTA 2026; ICC 2026; ASBO School Business 2026; DISTRIBUTECH 2026; APA California Chapter 2026",
+    "source": "IACP 2026; NSA 2026; GFOA 2026; PSHRA 2026; NatCon 2026; APTA 2026; ICC 2026; ASBO School Business 2026; DISTRIBUTECH 2026; APA California Chapter 2026; NLC City Summit 2026",
     "researched": false,
     "also_known_as": [
       "Oracle Corporation",
@@ -125971,7 +125971,7 @@
     "year_founded": 1993,
     "sector": "General Gov",
     "category": "HR & Workforce",
-    "description": "Workforce case management and job-matching systems for state workforce agencies - exhibited at NASWA 2025, ACA Congress 2026",
+    "description": "Workforce case management and job-matching systems for state workforce agencies - exhibited at NASWA 2025, ACA Congress 2026, IEDC 2026",
     "ats": {
       "type": "paylocity",
       "ref": "https://recruiting.paylocity.com/recruiting/jobs/All/b080b7e4-b315-4618-b0c7-5214991a9bb4/GEOGRAPHIC-SOLUTIONS-INC"
@@ -125985,7 +125985,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; NASWA 2025; ACA Congress 2026",
+    "source": "competitor sweep; NASWA 2025; ACA Congress 2026; IEDC 2026",
     "profile": {
       "paragraphs": [
         "Geographic Solutions makes online software for agencies in workforce development, economic development, education, corrections, human services, and unemployment insurance. The company frames that work as case management, labor exchange, and service delivery.",
@@ -196804,7 +196804,7 @@
     "year_founded": 1985,
     "sector": "Courts & Justice",
     "category": "Prosecution & Defense",
-    "description": "PROSECUTORbyKarpel case management software for prosecutor offices - exhibited at IMLA 2026",
+    "description": "PROSECUTORbyKarpel case management software for prosecutor offices - exhibited at IMLA 2026, NLC City Summit 2026",
     "ats": {
       "type": "paylocity",
       "ref": "https://recruiting.paylocity.com/recruiting/jobs/All/a786a5bd-4f45-473b-b68a-385f9a5ec0ad/Karpel-Computer-Systems-Inc"
@@ -196824,7 +196824,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; IMLA 2026",
+    "source": "competitor sweep; IMLA 2026; NLC City Summit 2026",
     "profile": {
       "paragraphs": [
         "Karpel Solutions makes criminal case management software for prosecutors and district attorneys. The prosecution product is presented as the work of people from that side of the courtroom. A companion product carries the same tooling over to defense attorneys.",
@@ -262128,7 +262128,7 @@
     "year_founded": null,
     "sector": "Health & Human Services",
     "category": "Workforce & Labor",
-    "description": "Labor market data, analytics software and APIs used by public-sector workforce and economic development agencies, colleges and employers - exhibited at NASWA 2025",
+    "description": "Labor market data, analytics software and APIs used by public-sector workforce and economic development agencies, colleges and employers - exhibited at NASWA 2025, IEDC 2026",
     "ats": {
       "type": "lever",
       "ref": "economicmodeling"
@@ -262177,7 +262177,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: NASWA 2025",
+    "source": "conference sweep: NASWA 2025; IEDC 2026",
     "researched": true,
     "also": [
       {
@@ -281533,7 +281533,7 @@
     "year_founded": null,
     "sector": "Housing & Community Dev",
     "category": "Planning & Economic Development",
-    "description": "Cloud CRM for economic development organizations covering business retention visits, business attraction pipelines, workforce development and impact reporting",
+    "description": "Cloud CRM for economic development organizations covering business retention visits, business attraction pipelines, workforce development and impact reporting - exhibited at IEDC 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -281546,7 +281546,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "research pass: housing research 2026-10-20",
+    "source": "research pass: housing research 2026-10-20; IEDC 2026",
     "researched": true,
     "competitors": [
       {
@@ -284330,7 +284330,7 @@
     "year_founded": null,
     "sector": "Housing & Community Dev",
     "category": "Planning & Economic Development",
-    "description": "JobsEQ labor market data and analytics platform, including a Housing Demand tool, for economic development, workforce development, education and corporate users",
+    "description": "JobsEQ labor market data and analytics platform, including a Housing Demand tool, for economic development, workforce development, education and corporate users - exhibited at IEDC 2026",
     "ats": {
       "type": "paylocity",
       "ref": "https://recruiting.paylocity.com/recruiting/jobs/All/c20c50e7-d8a9-4afb-9ce5-fed1e8d6f570/Chmura-Economics-Analytics"
@@ -284343,7 +284343,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "research pass: housing research 2026-10-20",
+    "source": "research pass: housing research 2026-10-20; IEDC 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -284831,7 +284831,7 @@
     "year_founded": null,
     "sector": "Housing & Community Dev",
     "category": "Planning & Economic Development",
-    "description": "Economic impact modeling software and data used by governments, economic development organizations and other industries",
+    "description": "Economic impact modeling software and data used by governments, economic development organizations and other industries - exhibited at IEDC 2026",
     "ats": {
       "type": "paylocity",
       "ref": "https://recruiting.paylocity.com/recruiting/jobs/All/65558f1a-1e09-498a-a824-375fa57dd268/IMPLAN-Group-LLC"
@@ -284850,7 +284850,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "research pass: housing research 2026-10-20",
+    "source": "research pass: housing research 2026-10-20; IEDC 2026",
     "researched": true,
     "competitors": [
       {

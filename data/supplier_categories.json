@@ -54985,6 +54985,166 @@
    }
   },
   {
+   "supplier_id": "adaptive-security",
+   "name": "Adaptive Security",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "aviz-networks",
+   "name": "Aviz Networks",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "barracuda-networks-inc",
+   "name": "Barracuda Networks Inc.",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "butler-snow-llp",
+   "name": "Butler Snow LLP",
+   "status": "publish",
+   "website": "https://www.butlersnow.com/"
+  },
+  {
+   "supplier_id": "cidep",
+   "name": "CIDEP",
+   "status": "publish",
+   "website": "https://www.cidepiqc.com/"
+  },
+  {
+   "supplier_id": "cornerstone",
+   "name": "Cornerstone",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "ddg",
+   "name": "DDG",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "impact-marketplace",
+   "name": "Impact Marketplace",
+   "status": "publish",
+   "website": "http://www.impactmarketplace.com"
+  },
+  {
+   "supplier_id": "new-majority-ventures",
+   "name": "New Majority Ventures",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "pddg",
+   "name": "PDDG",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "researchfdi",
+   "name": "ResearchFDI",
+   "status": "publish",
+   "website": "https://researchfdi.com"
+  },
+  {
+   "supplier_id": "resonance",
+   "name": "Resonance",
+   "status": "publish",
+   "website": "https://resonanceco.com/"
+  },
+  {
+   "supplier_id": "revby-llc",
+   "name": "Revby LLC",
+   "status": "publish",
+   "website": "https://revby.co/"
+  },
+  {
+   "supplier_id": "tpma",
+   "name": "TPMA",
+   "status": "publish",
+   "website": "http://tpma-inc.com"
+  },
+  {
+   "supplier_id": "university-of-oklahoma-s-economic-development-institute",
+   "name": "University of Oklahoma\u2019s Economic Development Institute",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "violet-pr",
+   "name": "Violet PR",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "bearing-advisors-prevent-protect-program",
+   "name": "Bearing Advisors \"Prevent & Protect Program\"",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "build-america-mutual-bam",
+   "name": "Build America Mutual (BAM)",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "community-leaders-of-america",
+   "name": "Community Leaders of America",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "fcc",
+   "name": "FCC",
+   "status": "not_a_company"
+  },
+  {
+   "supplier_id": "houston",
+   "name": "Houston",
+   "status": "not_a_company"
+  },
+  {
+   "supplier_id": "johns-hopkins-sais",
+   "name": "Johns Hopkins SAIS",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "nra-group",
+   "name": "NRA Group",
+   "status": "publish",
+   "website": "https://nragroup.com"
+  },
+  {
+   "supplier_id": "stop-the-rail-merger-coalition",
+   "name": "Stop the Rail Merger Coalition",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "treeib",
+   "name": "TREEIB",
+   "status": "publish",
+   "website": "https://www.treeib.com"
+  },
+  {
+   "supplier_id": "tristatz",
+   "name": "Tristatz",
+   "status": "publish",
+   "website": "https://tristatz.com"
+  },
+  {
+   "supplier_id": "zipline",
+   "name": "Zipline",
+   "status": "publish",
+   "website": "https://www.zipline.com"
+  },
+  {
    "supplier_id": "telephone-town-hall-meeting",
    "name": "Telephone Town Hall Meeting",
    "status": {
@@ -56180,6 +56340,15 @@
    "basis": "conference",
    "source": {
     "url": "https://theiacpconference.org/",
+    "quote": "AIM, LLC"
+   }
+  },
+  {
+   "supplier_id": "aim-llc",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://neworleans.iedconline.org/exhibitors",
     "quote": "AIM, LLC"
    }
   },
@@ -109122,6 +109291,15 @@
    }
   },
   {
+   "supplier_id": "spartan-fire-hydrants",
+   "industry": "general-gov/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s23.a2zinc.net/clients/corcexpo/NLC2026/Public/Exhibitors.aspx",
+    "quote": "Spartan Fire Hydrants"
+   }
+  },
+  {
    "supplier_id": "spears-manufacturing-company",
    "industry": "public-works/water",
    "basis": "conference",
@@ -109263,6 +109441,15 @@
    "source": {
     "url": "https://stircor.com",
     "quote": "Turn Biosolids Into a Solution \u2014 Not a $200M Problem."
+   }
+  },
+  {
+   "supplier_id": "stircor",
+   "industry": "general-gov/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s23.a2zinc.net/clients/corcexpo/NLC2026/Public/Exhibitors.aspx",
+    "quote": "Stircor"
    }
   },
   {
@@ -139008,6 +139195,231 @@
    "source": {
     "url": "https://www.csgi.com/",
     "quote": "Financial Services Fiber Healthcare Insurance Government Media & Tech Retail Telecommunications Tolling Utilities"
+   }
+  },
+  {
+   "supplier_id": "adaptive-security",
+   "industry": "higher-education/it-and-administration",
+   "basis": "conference",
+   "source": {
+    "url": "https://educause26.smallworldlabs.com/exhibitors",
+    "quote": "Adaptive Security"
+   }
+  },
+  {
+   "supplier_id": "aviz-networks",
+   "industry": "higher-education/it-and-administration",
+   "basis": "conference",
+   "source": {
+    "url": "https://educause26.smallworldlabs.com/exhibitors",
+    "quote": "Aviz Networks"
+   }
+  },
+  {
+   "supplier_id": "barracuda-networks-inc",
+   "industry": "higher-education/it-and-administration",
+   "basis": "conference",
+   "source": {
+    "url": "https://educause26.smallworldlabs.com/exhibitors",
+    "quote": "Barracuda Networks Inc."
+   }
+  },
+  {
+   "supplier_id": "butler-snow-llp",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "own_site",
+   "source": {
+    "url": "https://www.butlersnow.com/services",
+    "quote": "Administrative & Regulatory Law Admiralty & Maritime Alternative Dispute Resolution Antitrust, Competition & Trade Regulation Appellate & Written Advocacy Aviation Banking & Bank Regulatory Bankruptcy & Restructuring Broker-Dealers & Investment Advisers Business Torts & Unfair Competition..."
+   }
+  },
+  {
+   "supplier_id": "cidep",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "own_site",
+   "source": {
+    "url": "https://www.cidepiqc.com/",
+    "quote": "Economic Development Organisations, from Municipalities to Countries, Are Choosing CIDEP."
+   }
+  },
+  {
+   "supplier_id": "cornerstone",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://neworleans.iedconline.org/exhibitors",
+    "quote": "Cornerstone"
+   }
+  },
+  {
+   "supplier_id": "ddg",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://neworleans.iedconline.org/exhibitors",
+    "quote": "DDG"
+   }
+  },
+  {
+   "supplier_id": "impact-marketplace",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "own_site",
+   "source": {
+    "url": "https://www.impactmarketplace.com/about-us/",
+    "quote": "Bringing fifteen years of expertise in banking, finance, economic and community development, Matt Drinen stands as a Co-Founder and Principal of Impact Marketplace."
+   }
+  },
+  {
+   "supplier_id": "new-majority-ventures",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://neworleans.iedconline.org/exhibitors",
+    "quote": "New Majority Ventures"
+   }
+  },
+  {
+   "supplier_id": "pddg",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://neworleans.iedconline.org/exhibitors",
+    "quote": "PDDG"
+   }
+  },
+  {
+   "supplier_id": "researchfdi",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "own_site",
+   "source": {
+    "url": "https://researchfdi.com",
+    "quote": "I had the pleasure of collaborating with ResearchFDI and was thoroughly impressed by their expertise in graphic design for economic development marketing."
+   }
+  },
+  {
+   "supplier_id": "resonance",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://neworleans.iedconline.org/exhibitors",
+    "quote": "Resonance"
+   }
+  },
+  {
+   "supplier_id": "revby-llc",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://neworleans.iedconline.org/exhibitors",
+    "quote": "Revby LLC"
+   }
+  },
+  {
+   "supplier_id": "tpma",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "own_site",
+   "source": {
+    "url": "http://tpma-inc.com",
+    "quote": "TPMA is a nationally recognized consulting firm that partners with communities, organizations, and institutions to navigate complex workforce, education, and economic development challenges."
+   }
+  },
+  {
+   "supplier_id": "university-of-oklahoma-s-economic-development-institute",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://neworleans.iedconline.org/exhibitors",
+    "quote": "University of Oklahoma\u2019s Economic Development Institute"
+   }
+  },
+  {
+   "supplier_id": "violet-pr",
+   "industry": "housing-community-dev/planning-and-economic-development",
+   "basis": "conference",
+   "source": {
+    "url": "https://neworleans.iedconline.org/exhibitors",
+    "quote": "Violet PR"
+   }
+  },
+  {
+   "supplier_id": "bearing-advisors-prevent-protect-program",
+   "industry": "general-gov/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s23.a2zinc.net/clients/corcexpo/NLC2026/Public/Exhibitors.aspx",
+    "quote": "Bearing Advisors \"Prevent & Protect Program\""
+   }
+  },
+  {
+   "supplier_id": "build-america-mutual-bam",
+   "industry": "general-gov/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s23.a2zinc.net/clients/corcexpo/NLC2026/Public/Exhibitors.aspx",
+    "quote": "Build America Mutual (BAM)"
+   }
+  },
+  {
+   "supplier_id": "community-leaders-of-america",
+   "industry": "general-gov/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s23.a2zinc.net/clients/corcexpo/NLC2026/Public/Exhibitors.aspx",
+    "quote": "Community Leaders of America"
+   }
+  },
+  {
+   "supplier_id": "johns-hopkins-sais",
+   "industry": "general-gov/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s23.a2zinc.net/clients/corcexpo/NLC2026/Public/Exhibitors.aspx",
+    "quote": "Johns Hopkins SAIS"
+   }
+  },
+  {
+   "supplier_id": "nra-group",
+   "industry": "public-safety/ems",
+   "basis": "own_site",
+   "source": {
+    "url": "https://nragroup.com/government.html",
+    "quote": "Emergency Medical Services (ALS/EMS)"
+   }
+  },
+  {
+   "supplier_id": "stop-the-rail-merger-coalition",
+   "industry": "general-gov/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s23.a2zinc.net/clients/corcexpo/NLC2026/Public/Exhibitors.aspx",
+    "quote": "Stop the Rail Merger Coalition"
+   }
+  },
+  {
+   "supplier_id": "treeib",
+   "industry": "parks-rec/grounds-irrigation-and-turf",
+   "basis": "own_site",
+   "source": {
+    "url": "https://www.treeib.com",
+    "quote": "THE IRRIGATION BAG FOR LARGE TREES."
+   }
+  },
+  {
+   "supplier_id": "tristatz",
+   "industry": "general-gov/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s23.a2zinc.net/clients/corcexpo/NLC2026/Public/Exhibitors.aspx",
+    "quote": "Tristatz"
+   }
+  },
+  {
+   "supplier_id": "zipline",
+   "industry": "parks-rec/outdoor-rec-and-reservations",
+   "basis": "own_site",
+   "source": {
+    "url": "https://www.zipline.com",
+    "quote": "What's happening at Zipline"
    }
   }
  ]

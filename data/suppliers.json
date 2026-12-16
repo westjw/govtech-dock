@@ -871,7 +871,7 @@
   "year_founded": null,
   "sector": "Public Safety",
   "category": "Suppliers & Services",
-  "description": "Equipment / Components - exhibited at IACP 2026",
+  "description": "Equipment / Components - exhibited at IACP 2026, IEDC 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -884,7 +884,7 @@
   },
   "govtech": false,
   "vendor_type": "Equipment / Components",
-  "source": "IACP 2026",
+  "source": "IACP 2026; IEDC 2026",
   "researched": false
  },
  {
@@ -3344,7 +3344,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Emergency medical services and ambulance operations - exhibited at NACo 2026",
+  "description": "Emergency medical services and ambulance operations - exhibited at NACo 2026, NLC City Summit 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -3357,7 +3357,7 @@
   },
   "govtech": false,
   "vendor_type": "Services (non-tech)",
-  "source": "NACo 2026",
+  "source": "NACo 2026; NLC City Summit 2026",
   "researched": false
  },
  {
@@ -5747,7 +5747,7 @@
   "year_founded": null,
   "sector": "Public Safety",
   "category": "Suppliers & Services",
-  "description": "Equipment / Components - exhibited at NSA 2026, FDIC International 2027",
+  "description": "Equipment / Components - exhibited at NSA 2026, FDIC International 2027, NLC City Summit 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -5760,7 +5760,7 @@
   },
   "govtech": false,
   "vendor_type": "Equipment / Components",
-  "source": "NSA 2026; FDIC International 2027",
+  "source": "NSA 2026; FDIC International 2027; NLC City Summit 2026",
   "researched": false
  },
  {
@@ -32596,7 +32596,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Engineering / Consulting - exhibited at NACo 2026",
+  "description": "Engineering / Consulting - exhibited at NACo 2026, NLC City Summit 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -32609,7 +32609,7 @@
   },
   "govtech": false,
   "vendor_type": "Engineering / Consulting",
-  "source": "NACo 2026",
+  "source": "NACo 2026; NLC City Summit 2026",
   "researched": false
  },
  {
@@ -37651,7 +37651,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Home service line warranty and repair programs - exhibited at ICMA 2025",
+  "description": "Home service line warranty and repair programs - exhibited at ICMA 2025, NLC City Summit 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -37664,7 +37664,7 @@
   },
   "govtech": false,
   "vendor_type": "Services (non-tech)",
-  "source": "ICMA 2025",
+  "source": "ICMA 2025; NLC City Summit 2026",
   "researched": false
  },
  {
@@ -126793,7 +126793,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Security fire hydrants - exhibited at WEFTEC 2026, AWWA ACE 2026",
+  "description": "Security fire hydrants - exhibited at WEFTEC 2026, AWWA ACE 2026, NLC City Summit 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -126804,7 +126804,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: WEFTEC 2026; AWWA ACE 2026",
+  "source": "conference sweep: WEFTEC 2026; AWWA ACE 2026; NLC City Summit 2026",
   "merged_from": [
    {
     "id": "spartan-fire-hydrants-by-sigelock-systems-llc",
@@ -127097,7 +127097,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "exhibited at WEFTEC 2026",
+  "description": "exhibited at WEFTEC 2026, NLC City Summit 2026",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -127108,7 +127108,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: WEFTEC 2026"
+  "source": "conference sweep: WEFTEC 2026; NLC City Summit 2026"
  },
  {
   "id": "stormharvester",
@@ -153494,7 +153494,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Smart Cities Connect 2026"
  },
  {
   "id": "leotek",
@@ -153514,7 +153515,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Smart Cities Connect 2026"
  },
  {
   "id": "national-laboratory-of-the-rockies-nlr",
@@ -153534,7 +153536,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Smart Cities Connect 2026"
  },
  {
   "id": "quarterhorse-technology",
@@ -153554,7 +153557,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Smart Cities Connect 2026"
  },
  {
   "id": "throne-bathrooms",
@@ -153574,7 +153578,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Smart Cities Connect 2026"
  },
  {
   "id": "1687-foundation-the",
@@ -162729,7 +162734,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "absher-construction",
@@ -162749,7 +162755,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "allied-residential",
@@ -162769,7 +162776,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "association-of-washington-housing-authorities",
@@ -162789,7 +162797,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "banner-bank",
@@ -162809,7 +162818,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "beneficial-state-bank",
@@ -162829,7 +162839,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "black-home-initiative",
@@ -162849,7 +162860,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "blue-ridge-cascade",
@@ -162869,7 +162881,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "brawner-company",
@@ -162889,7 +162902,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "bremerton-housing-authority-cms",
@@ -162909,7 +162923,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "churchill-stateside-group",
@@ -162929,7 +162944,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "citi-community-capital",
@@ -162949,7 +162965,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "coin-meter-multi-family-laundry-service-provider",
@@ -162969,7 +162986,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "community-frameworks",
@@ -162989,7 +163007,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "compass-construction",
@@ -163009,7 +163028,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "deacon-construction-llc",
@@ -163029,7 +163049,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "desc",
@@ -163049,7 +163070,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "e-a-team-inc",
@@ -163069,7 +163091,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "eastern-wa-realtist-black-homeownership-spokane",
@@ -163089,7 +163112,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "environmental-works-community-design-center",
@@ -163109,7 +163133,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "federal-home-loan-bank-of-des-moines",
@@ -163129,7 +163154,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "foster-garvey-pc",
@@ -163149,7 +163175,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "gglo",
@@ -163169,7 +163196,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "guild-mortgage",
@@ -163189,7 +163217,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "hainsworth-laundry",
@@ -163209,7 +163238,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "heritage-bank",
@@ -163229,7 +163259,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "homesight",
@@ -163249,7 +163280,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "housing-development-consortium-of-seattle-king-county",
@@ -163269,7 +163301,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "hunt-capital-partners",
@@ -163289,7 +163322,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "imagine-housing",
@@ -163309,7 +163343,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "impact-capital",
@@ -163329,7 +163364,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "ink-built-architecture",
@@ -163349,7 +163385,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "kantor-taylor-pc",
@@ -163369,7 +163406,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "kutak-rock-llp",
@@ -163389,7 +163427,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "lisc-puget-sound",
@@ -163409,7 +163448,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "lotus-development-partners",
@@ -163429,7 +163469,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "merritt-community-capital",
@@ -163449,7 +163490,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "multifamily-affordable-properties-aptfinder-org",
@@ -163469,7 +163511,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "non-profit-insurance-program-npip",
@@ -163489,7 +163532,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "novogradac-company",
@@ -163509,7 +163553,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "office-of-rural-and-farmworker-housing",
@@ -163529,7 +163574,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "pacific-northwest-women-s-affordable-housing-network",
@@ -163549,7 +163595,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "pacifica-law-group-llp",
@@ -163569,7 +163616,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "parkview-services",
@@ -163589,7 +163637,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "pnc",
@@ -163609,7 +163658,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "project-based-compliance-assistance-llc",
@@ -163629,7 +163679,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "r4capital-funding",
@@ -163649,7 +163700,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "rafn-company",
@@ -163669,7 +163721,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "rbc-capital-markets",
@@ -163689,7 +163742,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "stewart-hall-insurance-agency",
@@ -163709,7 +163763,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "walsh-construction-co",
@@ -163729,7 +163784,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "washington-alliance-for-quality-recovery-residences-waqrr",
@@ -163749,7 +163805,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "washington-homeownership-resource-center",
@@ -163769,7 +163826,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "washington-starter-home-plan",
@@ -163789,7 +163847,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "ywca-seattle-king-snohomish",
@@ -163809,7 +163868,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: Housing Washington 2026"
  },
  {
   "id": "kearney-co",
@@ -197148,6 +197208,548 @@
   "sector": "General Gov",
   "category": "Suppliers & Services",
   "description": "exhibited at GFOA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "adaptive-security",
+  "name": "Adaptive Security",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at EDUCAUSE 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "aviz-networks",
+  "name": "Aviz Networks",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at EDUCAUSE 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "barracuda-networks-inc",
+  "name": "Barracuda Networks Inc.",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at EDUCAUSE 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "butler-snow-llp",
+  "name": "Butler Snow LLP",
+  "website": "https://www.butlersnow.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IEDC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "cidep",
+  "name": "CIDEP",
+  "website": "https://www.cidepiqc.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IEDC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "cornerstone",
+  "name": "Cornerstone",
+  "website": "https://cornerstonechemco.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IEDC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "ddg",
+  "name": "DDG",
+  "website": "https://duplantisdesigngroup.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IEDC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "impact-marketplace",
+  "name": "Impact Marketplace",
+  "website": "http://www.impactmarketplace.com",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IEDC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "new-majority-ventures",
+  "name": "New Majority Ventures",
+  "website": "https://www.newmajorityventures.net/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IEDC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "pddg",
+  "name": "PDDG",
+  "website": "https://pddesign.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IEDC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "researchfdi",
+  "name": "ResearchFDI",
+  "website": "https://researchfdi.com",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IEDC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "resonance",
+  "name": "Resonance",
+  "website": "https://resonanceco.com/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IEDC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "revby-llc",
+  "name": "Revby LLC",
+  "website": "https://revby.co/",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IEDC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "tpma",
+  "name": "TPMA",
+  "website": "http://tpma-inc.com",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IEDC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "university-of-oklahoma-s-economic-development-institute",
+  "name": "University of Oklahoma\u2019s Economic Development Institute",
+  "website": "https://www.ou.edu/pacs/edi",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IEDC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "violet-pr",
+  "name": "Violet PR",
+  "website": "http://www.violetpr.com",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at IEDC 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "bearing-advisors-prevent-protect-program",
+  "name": "Bearing Advisors \"Prevent & Protect Program\"",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NLC City Summit 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "build-america-mutual-bam",
+  "name": "Build America Mutual (BAM)",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NLC City Summit 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "community-leaders-of-america",
+  "name": "Community Leaders of America",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NLC City Summit 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "fcc",
+  "name": "FCC",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NLC City Summit 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  },
+  "not_a_supplier": "reader: NLC booth page names fcc.gov, Washington DC: the Federal Communications Commission, a federal agency"
+ },
+ {
+  "id": "houston",
+  "name": "Houston",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NLC City Summit 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  },
+  "not_a_supplier": "reader: the NLC list's 'Visit Houston' (booth 716, visithouston.com, which is Houston First Corporation's site); Houston First's own about page: 'a local government corporation' the City of Houston established in 2011 to run city convention and arts facilities and promote the city: a public body"
+ },
+ {
+  "id": "johns-hopkins-sais",
+  "name": "Johns Hopkins SAIS",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NLC City Summit 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "nra-group",
+  "name": "NRA Group",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NLC City Summit 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "stop-the-rail-merger-coalition",
+  "name": "Stop the Rail Merger Coalition",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NLC City Summit 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "treeib",
+  "name": "TREEIB",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NLC City Summit 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "tristatz",
+  "name": "Tristatz",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NLC City Summit 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "zipline",
+  "name": "Zipline",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NLC City Summit 2026",
   "ats": {
    "type": "unknown",
    "ref": null

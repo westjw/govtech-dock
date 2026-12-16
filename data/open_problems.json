@@ -565,5 +565,40 @@
       "scripts/placements.py",
       "scripts/selftest.py"
     ]
+  },
+  {
+    "id": "conf-recheck-next-edition-page",
+    "area": "conferences",
+    "topic": "floors",
+    "kind": "one",
+    "subject": "A floor re-check can read next year's sponsors into this year's floor",
+    "says": "On 2026-12-15 floor_recheck.py re-read 3CMA 2026's floor from 3cma.org/401/Conference-Sponsors, a page that now shows the 2027 sponsor list (Sept. 8-10, 2027), and merged 5 names into the 3CMA 2026 floor. The second reader caught it against the 2026 page archived on 2026-09-08: ETC Institute is a 2027 sponsor only. None of the 5 landed (all dropped or held), but a 2026 tag on a 2027 name would show the company as 'Went to' a conference it skipped. Pages that are not edition-specific (a sponsors page, imla.org/annual-conference/, fall.smartcitiesconnect.org/expo/) roll over to the next edition after the event.",
+    "next": "floor_recheck should not re-read a floor whose edition has ended from an address that does not name the edition, or should file what it finds there under the next edition's tag; until then the second reader checks the edition of every re-read past floor.",
+    "evidence": [
+      "scripts/floor_recheck.py",
+      "data/exhibitors_3CMA_2026.json"
+    ],
+    "filed_by": "agent:conf-scrub-2026-12-15",
+    "filed_on": "2026-12-15",
+    "status": "open"
+  },
+  {
+    "id": "conf-chrome-filed-as-suppliers",
+    "area": "conferences",
+    "topic": "floors",
+    "kind": "pile",
+    "subject": "Four site-navigation links were filed as suppliers in earlier floor reads",
+    "says": "The 2026-12-15 second reader re-opened the floor pages and found four names that are the association's own site links, not exhibitors, already judged supplier in earlier rounds: 'Sound Strategies' (IMLA 2026, the footer credit 'Built and Optimized by Sound Strategies'), 'Hilton Honors Military Program' (NASWA 2025, NASWA's Resources menu), 'National Association of Counties' (Iowa State Association of Counties 2026, ISAC's About menu) and 'Multistate Data Collaborative' (NASWA 2025, NASWA's Programs menu, which also has a queued govtech candidate and an unresearched supplier row). The 12-15 scrub did not file NASWA 2025 through intake, so no new supplier was made from it.",
+    "next": "A person removes the supplier rows and the queued candidate made from these links, and the four floor verdicts become not_a_company.",
+    "evidence": [
+      "data/exhibitors_NASWA_2025.json",
+      "data/exhibitors_IMLA_2026.json",
+      "data/exhibitors_Iowa_State_Association_of_Counties_2026.json",
+      "data/suppliers.json"
+    ],
+    "filed_by": "agent:conf-scrub-2026-12-15",
+    "filed_on": "2026-12-15",
+    "status": "open",
+    "count": 4
   }
 ]

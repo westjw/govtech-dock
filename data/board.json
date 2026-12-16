@@ -4748,9 +4748,9 @@
    "city": "Houston, TX",
    "state": null,
    "approx_count": 129,
-   "companies": 57,
-   "hiring": 27,
-   "open_roles": 334
+   "companies": 62,
+   "hiring": 30,
+   "open_roles": 371
   },
   {
    "tag": "North Carolina League of Municipalities 2027",
@@ -5250,9 +5250,9 @@
    "city": "Atlanta, GA",
    "state": null,
    "approx_count": 8,
-   "companies": 4,
-   "hiring": 0,
-   "open_roles": 0
+   "companies": 13,
+   "hiring": 4,
+   "open_roles": 22
   },
   {
    "tag": "Election Center 2026",
@@ -10873,7 +10873,7 @@
    "also": null,
    "location": "Seattle, WA",
    "year_founded": 2017,
-   "description": "911-response and tactical drones staged on police and fire station rooftops - exhibited at FDIC International 2027",
+   "description": "911-response and tactical drones staged on police and fire station rooftops - exhibited at FDIC International 2027, NLC City Summit 2026",
    "website": "https://www.brincdrones.com",
    "board_url": "https://jobs.ashbyhq.com/brinc",
    "linkedin": null,
@@ -10919,7 +10919,8 @@
    "competitors_checked_on": "2026-09-02",
    "conferences": [
     "IACP 2026",
-    "FDIC International 2027"
+    "FDIC International 2027",
+    "NLC City Summit 2026"
    ],
    "conference": "IACP 2026",
    "open_roles": 27,
@@ -10948,7 +10949,7 @@
    "scan_lead": null,
    "board_checked_on": null,
    "posts_at": null,
-   "source": "IACP 2026; FDIC International 2027",
+   "source": "IACP 2026; FDIC International 2027; NLC City Summit 2026",
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18"
@@ -15306,7 +15307,7 @@
    "also": null,
    "location": "Redlands, CA",
    "year_founded": 1969,
-   "description": "ArcGIS - the mapping and asset data backbone of most public works departments - exhibited at NLC City Summit 2026, AWWA ACE 2026, IAAO 2026, NASCIO 2026, WEFTEC 2026, IAFC FRI 2026, APCO 2026, APTA 2026, NRPA 2026, IAEM 2026, NCSL Legislative Summit 2026, URISA GIS-Pro 2026, NSGIC 2026, DISTRIBUTECH 2026, FDIC International 2026, FDIC International 2027, TRB 2027, DISTRIBUTECH 2027, APA Texas Chapter 2026",
+   "description": "ArcGIS - the mapping and asset data backbone of most public works departments - exhibited at NLC City Summit 2026, AWWA ACE 2026, IAAO 2026, NASCIO 2026, WEFTEC 2026, IAFC FRI 2026, APCO 2026, APTA 2026, NRPA 2026, IAEM 2026, NCSL Legislative Summit 2026, URISA GIS-Pro 2026, NSGIC 2026, DISTRIBUTECH 2026, FDIC International 2026, FDIC International 2027, TRB 2027, DISTRIBUTECH 2027, APA Texas Chapter 2026, IEDC 2026",
    "website": "https://www.esri.com",
    "board_url": "https://job-boards.greenhouse.io/esri",
    "linkedin": null,
@@ -15361,7 +15362,8 @@
     "FDIC International 2027",
     "TRB 2027",
     "DISTRIBUTECH 2027",
-    "APA Texas Chapter 2026"
+    "APA Texas Chapter 2026",
+    "IEDC 2026"
    ],
    "conference": "APTA 2026",
    "open_roles": 8,
@@ -15386,7 +15388,7 @@
    "scan_lead": null,
    "board_checked_on": null,
    "posts_at": null,
-   "source": "APTA 2026; IACP 2026; ICMA 2025; NACo 2026; NRPA 2026; PWX 2026; ICMA 2026; AAAE 2026; NLC City Summit 2026; AWWA ACE 2026; IAAO 2026; NASCIO 2026; WEFTEC 2026; IAFC FRI 2026; APCO 2026; IAEM 2026; NCSL Legislative Summit 2026; URISA GIS-Pro 2026; NSGIC 2026; DISTRIBUTECH 2026; FDIC International 2026; FDIC International 2027; TRB 2027; DISTRIBUTECH 2027; APA Texas Chapter 2026",
+   "source": "APTA 2026; IACP 2026; ICMA 2025; NACo 2026; NRPA 2026; PWX 2026; ICMA 2026; AAAE 2026; NLC City Summit 2026; AWWA ACE 2026; IAAO 2026; NASCIO 2026; WEFTEC 2026; IAFC FRI 2026; APCO 2026; IAEM 2026; NCSL Legislative Summit 2026; URISA GIS-Pro 2026; NSGIC 2026; DISTRIBUTECH 2026; FDIC International 2026; FDIC International 2027; TRB 2027; DISTRIBUTECH 2027; APA Texas Chapter 2026; IEDC 2026",
    "researched": true,
    "claimed": null,
    "unread_waiting": 4
@@ -27784,7 +27786,7 @@
    ],
    "location": "Los Altos, CA",
    "year_founded": 2016,
-   "description": "Location and foot-traffic analytics with an active city/county economic development vertical",
+   "description": "Location and foot-traffic analytics with an active city/county economic development vertical - exhibited at IEDC 2026",
    "website": "https://www.placer.ai",
    "board_url": "https://job-boards.greenhouse.io/placerlabs",
    "linkedin": null,
@@ -27816,7 +27818,8 @@
    "competitors_none_found": null,
    "competitors_checked_on": "2026-12-01",
    "conferences": [
-    "ICMA 2025"
+    "ICMA 2025",
+    "IEDC 2026"
    ],
    "conference": "ICMA 2025",
    "open_roles": 0,
@@ -27839,7 +27842,7 @@
    "scan_lead": null,
    "board_checked_on": null,
    "posts_at": null,
-   "source": "ICMA 2025",
+   "source": "ICMA 2025; IEDC 2026",
    "researched": true,
    "claimed": null,
    "unread_waiting": 12
@@ -28132,7 +28135,7 @@
    ],
    "location": "Denver, CO",
    "year_founded": 2002,
-   "description": "Online grant, scholarship, and application management for agencies and foundations",
+   "description": "Online grant, scholarship, and application management for agencies and foundations - exhibited at IEDC 2026",
    "website": "https://zoomgrants.com",
    "board_url": "https://zoomgrants.com",
    "linkedin": null,
@@ -28176,7 +28179,8 @@
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
-    "ICMA 2025"
+    "ICMA 2025",
+    "IEDC 2026"
    ],
    "conference": "ICMA 2025",
    "open_roles": 0,
@@ -28199,7 +28203,7 @@
    "scan_lead": null,
    "board_checked_on": "2026-11-22",
    "posts_at": null,
-   "source": "ICMA 2025",
+   "source": "ICMA 2025; IEDC 2026",
    "researched": true,
    "claimed": null
   },
@@ -29402,7 +29406,7 @@
    ],
    "location": "Hoboken, NJ",
    "year_founded": 2014,
-   "description": "Cloud permitting, licensing, code enforcement, and GIS workflows for local governments - exhibited at GFOA 2026, ICC 2026",
+   "description": "Cloud permitting, licensing, code enforcement, and GIS workflows for local governments - exhibited at GFOA 2026, ICC 2026, NLC City Summit 2026",
    "website": "https://www.govpilot.com",
    "board_url": "https://ats.rippling.com/sdl/jobs",
    "linkedin": null,
@@ -29460,7 +29464,8 @@
    "conferences": [
     "NACo 2026",
     "GFOA 2026",
-    "ICC 2026"
+    "ICC 2026",
+    "NLC City Summit 2026"
    ],
    "conference": "NACo 2026",
    "open_roles": 0,
@@ -29483,7 +29488,7 @@
    "scan_lead": null,
    "board_checked_on": null,
    "posts_at": null,
-   "source": "NACo 2026; GFOA 2026; ICC 2026",
+   "source": "NACo 2026; GFOA 2026; ICC 2026; NLC City Summit 2026",
    "researched": true,
    "claimed": null
   },
@@ -38716,7 +38721,7 @@
    "also": null,
    "location": "Frisco, TX",
    "year_founded": 2003,
-   "description": "State-specific policy manuals, training, and wellness content for public safety - exhibited at IAFC FRI 2026, FDIC International 2026, FDIC International 2027",
+   "description": "State-specific policy manuals, training, and wellness content for public safety - exhibited at IAFC FRI 2026, FDIC International 2026, FDIC International 2027, NLC City Summit 2026",
    "website": "https://www.lexipol.com",
    "board_url": "https://join.lexipol.com",
    "linkedin": null,
@@ -38748,7 +38753,8 @@
     "NSA 2026",
     "IAFC FRI 2026",
     "FDIC International 2026",
-    "FDIC International 2027"
+    "FDIC International 2027",
+    "NLC City Summit 2026"
    ],
    "conference": "IACP 2026",
    "open_roles": 0,
@@ -38771,7 +38777,7 @@
    "scan_lead": null,
    "board_checked_on": null,
    "posts_at": null,
-   "source": "IACP 2026; NSA 2026; IAFC FRI 2026; FDIC International 2026; FDIC International 2027",
+   "source": "IACP 2026; NSA 2026; IAFC FRI 2026; FDIC International 2026; FDIC International 2027; NLC City Summit 2026",
    "researched": true,
    "claimed": null
   },
@@ -58753,7 +58759,7 @@
    ],
    "location": null,
    "year_founded": 2018,
-   "description": "Economic development ecosystem software platform - exhibited at ICMA 2025",
+   "description": "Economic development ecosystem software platform - exhibited at ICMA 2025, IEDC 2026",
    "website": "https://www.economicimpactcatalyst.com",
    "board_url": "https://www.economicimpactcatalyst.com/careers",
    "linkedin": null,
@@ -58776,7 +58782,8 @@
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
-    "ICMA 2025"
+    "ICMA 2025",
+    "IEDC 2026"
    ],
    "conference": "ICMA 2025",
    "open_roles": 0,
@@ -58799,7 +58806,7 @@
    "scan_lead": null,
    "board_checked_on": "2026-08-19",
    "posts_at": null,
-   "source": "ICMA 2025",
+   "source": "ICMA 2025; IEDC 2026",
    "researched": null,
    "claimed": null
   },
@@ -63184,7 +63191,7 @@
    ],
    "location": null,
    "year_founded": null,
-   "description": "Enterprise database, cloud and ERP software - exhibited at IACP 2026, NSA 2026, GFOA 2026, PSHRA 2026, NatCon 2026, APTA 2026, ICC 2026, ASBO School Business 2026, DISTRIBUTECH 2026, APA California Chapter 2026",
+   "description": "Enterprise database, cloud and ERP software - exhibited at IACP 2026, NSA 2026, GFOA 2026, PSHRA 2026, NatCon 2026, APTA 2026, ICC 2026, ASBO School Business 2026, DISTRIBUTECH 2026, APA California Chapter 2026, NLC City Summit 2026",
    "website": "https://www.oracle.com/government/state-local/",
    "board_url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001",
    "linkedin": null,
@@ -63261,7 +63268,8 @@
     "ICC 2026",
     "ASBO School Business 2026",
     "DISTRIBUTECH 2026",
-    "APA California Chapter 2026"
+    "APA California Chapter 2026",
+    "NLC City Summit 2026"
    ],
    "conference": "IACP 2026",
    "open_roles": 7,
@@ -63286,7 +63294,7 @@
    "scan_lead": null,
    "board_checked_on": "2026-10-25",
    "posts_at": null,
-   "source": "IACP 2026; NSA 2026; GFOA 2026; PSHRA 2026; NatCon 2026; APTA 2026; ICC 2026; ASBO School Business 2026; DISTRIBUTECH 2026; APA California Chapter 2026",
+   "source": "IACP 2026; NSA 2026; GFOA 2026; PSHRA 2026; NatCon 2026; APTA 2026; ICC 2026; ASBO School Business 2026; DISTRIBUTECH 2026; APA California Chapter 2026; NLC City Summit 2026",
    "researched": null,
    "claimed": null,
    "read_since": "2026-10-25",
@@ -83277,7 +83285,7 @@
    "also": null,
    "location": "Palm Harbor, FL",
    "year_founded": 1993,
-   "description": "Workforce case management and job-matching systems for state workforce agencies - exhibited at NASWA 2025, ACA Congress 2026",
+   "description": "Workforce case management and job-matching systems for state workforce agencies - exhibited at NASWA 2025, ACA Congress 2026, IEDC 2026",
    "website": "https://www.geographicsolutions.com",
    "board_url": "https://recruiting.paylocity.com/recruiting/jobs/All/b080b7e4-b315-4618-b0c7-5214991a9bb4/GEOGRAPHIC-SOLUTIONS-INC",
    "linkedin": null,
@@ -83306,7 +83314,8 @@
    "competitors_checked_on": "2026-10-22",
    "conferences": [
     "NASWA 2025",
-    "ACA Congress 2026"
+    "ACA Congress 2026",
+    "IEDC 2026"
    ],
    "conference": "NASWA 2025",
    "open_roles": 11,
@@ -83334,7 +83343,7 @@
    "scan_lead": null,
    "board_checked_on": "2026-08-19",
    "posts_at": null,
-   "source": "competitor sweep; NASWA 2025; ACA Congress 2026",
+   "source": "competitor sweep; NASWA 2025; ACA Congress 2026; IEDC 2026",
    "researched": null,
    "claimed": null
   },
@@ -128174,7 +128183,7 @@
    "also": null,
    "location": "St. Louis, MO",
    "year_founded": 1985,
-   "description": "PROSECUTORbyKarpel case management software for prosecutor offices - exhibited at IMLA 2026",
+   "description": "PROSECUTORbyKarpel case management software for prosecutor offices - exhibited at IMLA 2026, NLC City Summit 2026",
    "website": "https://www.karpel.com",
    "board_url": "https://recruiting.paylocity.com/recruiting/jobs/All/a786a5bd-4f45-473b-b68a-385f9a5ec0ad/Karpel-Computer-Systems-Inc",
    "linkedin": null,
@@ -128206,7 +128215,8 @@
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
-    "IMLA 2026"
+    "IMLA 2026",
+    "NLC City Summit 2026"
    ],
    "conference": "IMLA 2026",
    "open_roles": 3,
@@ -128231,7 +128241,7 @@
    "scan_lead": null,
    "board_checked_on": "2026-08-19",
    "posts_at": null,
-   "source": "competitor sweep; IMLA 2026",
+   "source": "competitor sweep; IMLA 2026; NLC City Summit 2026",
    "researched": null,
    "claimed": null,
    "read_since": "2026-08-19"
@@ -166465,7 +166475,7 @@
    ],
    "location": null,
    "year_founded": null,
-   "description": "Labor market data, analytics software and APIs used by public-sector workforce and economic development agencies, colleges and employers - exhibited at NASWA 2025",
+   "description": "Labor market data, analytics software and APIs used by public-sector workforce and economic development agencies, colleges and employers - exhibited at NASWA 2025, IEDC 2026",
    "website": "https://lightcast.io/",
    "board_url": "https://jobs.lever.co/economicmodeling",
    "linkedin": null,
@@ -166488,7 +166498,8 @@
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
-    "NASWA 2025"
+    "NASWA 2025",
+    "IEDC 2026"
    ],
    "conference": "NASWA 2025",
    "open_roles": 2,
@@ -166513,7 +166524,7 @@
    "scan_lead": null,
    "board_checked_on": "2026-10-19",
    "posts_at": null,
-   "source": "conference sweep: NASWA 2025",
+   "source": "conference sweep: NASWA 2025; IEDC 2026",
    "researched": true,
    "claimed": null,
    "unread_waiting": 12
@@ -179287,7 +179298,7 @@
    "also": null,
    "location": null,
    "year_founded": null,
-   "description": "Cloud CRM for economic development organizations covering business retention visits, business attraction pipelines, workforce development and impact reporting",
+   "description": "Cloud CRM for economic development organizations covering business retention visits, business attraction pipelines, workforce development and impact reporting - exhibited at IEDC 2026",
    "website": "https://www.executivepulse.com",
    "board_url": "https://www.executivepulse.com",
    "linkedin": null,
@@ -179314,8 +179325,10 @@
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
-   "conferences": [],
-   "conference": null,
+   "conferences": [
+    "IEDC 2026"
+   ],
+   "conference": "IEDC 2026",
    "open_roles": 0,
    "open_postings": 0,
    "quota_roles": 0,
@@ -179336,7 +179349,7 @@
    "scan_lead": null,
    "board_checked_on": "2026-11-29",
    "posts_at": null,
-   "source": "research pass: housing research 2026-10-20",
+   "source": "research pass: housing research 2026-10-20; IEDC 2026",
    "researched": true,
    "claimed": null
   },
@@ -181300,7 +181313,7 @@
    "also": null,
    "location": null,
    "year_founded": null,
-   "description": "JobsEQ labor market data and analytics platform, including a Housing Demand tool, for economic development, workforce development, education and corporate users",
+   "description": "JobsEQ labor market data and analytics platform, including a Housing Demand tool, for economic development, workforce development, education and corporate users - exhibited at IEDC 2026",
    "website": "https://www.chmura.com",
    "board_url": "https://recruiting.paylocity.com/recruiting/jobs/All/c20c50e7-d8a9-4afb-9ce5-fed1e8d6f570/Chmura-Economics-Analytics",
    "linkedin": null,
@@ -181331,8 +181344,10 @@
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-12-01",
-   "conferences": [],
-   "conference": null,
+   "conferences": [
+    "IEDC 2026"
+   ],
+   "conference": "IEDC 2026",
    "open_roles": 0,
    "open_postings": 0,
    "quota_roles": 0,
@@ -181353,7 +181368,7 @@
    "scan_lead": null,
    "board_checked_on": "2026-10-25",
    "posts_at": null,
-   "source": "research pass: housing research 2026-10-20",
+   "source": "research pass: housing research 2026-10-20; IEDC 2026",
    "researched": true,
    "claimed": null,
    "unread_waiting": 1,
@@ -181640,7 +181655,7 @@
    "also": null,
    "location": null,
    "year_founded": null,
-   "description": "Economic impact modeling software and data used by governments, economic development organizations and other industries",
+   "description": "Economic impact modeling software and data used by governments, economic development organizations and other industries - exhibited at IEDC 2026",
    "website": "https://implan.com",
    "board_url": "https://recruiting.paylocity.com/recruiting/jobs/All/65558f1a-1e09-498a-a824-375fa57dd268/IMPLAN-Group-LLC",
    "linkedin": null,
@@ -181669,8 +181684,10 @@
    "news_checked_on": "2026-12-15",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
-   "conferences": [],
-   "conference": null,
+   "conferences": [
+    "IEDC 2026"
+   ],
+   "conference": "IEDC 2026",
    "open_roles": 1,
    "open_postings": 1,
    "quota_roles": 1,
@@ -181693,7 +181710,7 @@
    "scan_lead": null,
    "board_checked_on": "2026-10-25",
    "posts_at": null,
-   "source": "research pass: housing research 2026-10-20",
+   "source": "research pass: housing research 2026-10-20; IEDC 2026",
    "researched": true,
    "claimed": null,
    "read_since": "2026-10-25",
@@ -320522,7 +320539,7 @@
   "unchecked": 114
  },
  "redrawn": {
-  "at": "2026-12-15T23:11:25Z",
-  "inputs": "da294cfdb7d1c0ecd541a7b77cdba36c26952e33e9f7b5ce24ddd240e104a3ea"
+  "at": "2026-12-16T00:00:22Z",
+  "inputs": "92e10070ff8d218b0511dd15e54a24d6364bf706edfa8ded219493c813cdb483"
  }
 }

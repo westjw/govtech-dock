@@ -21,7 +21,10 @@
    "dates_confidence": "high",
    "exhibitor_url": "https://icma2026.smallworldlabs.com/exhibitors",
    "exhibitor_url_source": "directory read 2026-10-10, re-read by the crawler 2026-10-14",
-   "dates_checked_on": "2026-10-19"
+   "dates_checked_on": "2026-10-19",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "41 name(s) read from the address on file"
   },
   {
    "block": "Executive / administration",
@@ -84,7 +87,10 @@
    "next_edition": "2027",
    "dates_source": "https://www.nlc.org/events/city-summit-2027/",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-12-03"
+   "dates_checked_on": "2026-12-03",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "210 name(s) read from the address on file"
   },
   {
    "block": "Executive / administration",
@@ -203,7 +209,10 @@
    "dates_source": "https://fall.smartcitiesconnect.org/",
    "dates_confidence": "high",
    "dates_checked_on": "2026-10-10",
-   "exhibitor_url_source": "read 2026-10-14, confirmed by a second reader: 14 company names visible"
+   "exhibitor_url_source": "read 2026-10-14, confirmed by a second reader: 14 company names visible",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "36 name(s) read from the address on file"
   },
   {
    "block": "Clerk, records, elections, legal",
@@ -296,7 +305,10 @@
    "dates_note": "re-researched 2026-08-25 and independently refuted-tested; the verifier confirmed against https://electionline.org/events/",
    "dates": "August 25-27, 2027",
    "city": "Dallas, TX",
-   "dates_checked_on": "2026-10-15"
+   "dates_checked_on": "2026-10-15",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "1 exhibitor-looking link(s) on the event page, none a list of companies today: https://electionline.org/jobs-marketplace graded menu"
   },
   {
    "block": "Clerk, records, elections, legal",
@@ -360,7 +372,10 @@
    "next_edition": "2026",
    "dates_source": "https://imla.org/annual-conference/",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-10-10"
+   "dates_checked_on": "2026-10-10",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "53 name(s) read from the address on file"
   },
   {
    "block": "Clerk, records, elections, legal",
@@ -410,7 +425,10 @@
    "next_edition": "2026",
    "dates_source": "https://3cma.org/64/Annual-Conference",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-10-10"
+   "dates_checked_on": "2026-10-10",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "32 name(s) read from the address on file"
   },
   {
    "block": "Clerk, records, elections, legal",
@@ -473,7 +491,10 @@
    "dates_source": "https://www.nasbo.org/meetings-trainings/fall-meeting",
    "dates_confidence": "high",
    "dates_checked_on": "2026-10-18",
-   "discovery_notes": "directory read 2026-10-14: a list was seen at https://www.nasbo.org/directories/corporate-sponsors but refused - the association-wide corporate sponsors roster, not the Fall Meeting's; the meeting page shows logos only | directory read 2026-10-16: not_found - Fall Meeting page has rolled to the 2027 Fall Meeting (Oct 6-8, San Francisco): staff contact and fees, no sponsors. Meetings page has no sponsor list. Corporat"
+   "discovery_notes": "directory read 2026-10-14: a list was seen at https://www.nasbo.org/directories/corporate-sponsors but refused - the association-wide corporate sponsors roster, not the Fall Meeting's; the meeting page shows logos only | directory read 2026-10-16: not_found - Fall Meeting page has rolled to the 2027 Fall Meeting (Oct 6-8, San Francisco): staff contact and fees, no sponsors. Meetings page has no sponsor list. Corporat",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "no link to an exhibitor list on https://www.nasbo.org/meetings-trainings/fall-meeting"
   },
   {
    "block": "Finance, procurement, HR, IT",
@@ -493,7 +514,10 @@
    "dates_checked_on": "2026-10-10",
    "discovery_notes": "directory read 2026-10-14: a list was seen at https://nast.org/sponsorships/ but refused - one sponsorship page across NAST's three 2026 conferences; the Annual's own names are two",
    "exhibitor_url_candidate": "https://nast.org/2026annualconference/",
-   "exhibitor_url_candidate_note": "image: custom HTML; 2026 Annual (Detroit, Sept 27-30) page: 'Conference Sponsors - thank our 2026 Annual Conference sponsors' then 39 logo images only, no names (read 2026-10-16)"
+   "exhibitor_url_candidate_note": "image: custom HTML; 2026 Annual (Detroit, Sept 27-30) page: 'Conference Sponsors - thank our 2026 Annual Conference sponsors' then 39 logo images only, no names (read 2026-10-16)",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "1 exhibitor-looking link(s) on the event page, none a list of companies today: https://nast.org/sponsorships/ graded menu"
   },
   {
    "block": "Finance, procurement, HR, IT",
@@ -577,7 +601,10 @@
    "next_edition": "2027",
    "dates_source": "https://www.iaao.org/events/annual-conference/",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-10-18"
+   "dates_checked_on": "2026-10-18",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_a_floor",
+   "floor_check_note": "this url is the association's own site rather than a list of who exhibits at it (4% carry a corporate marker, 13% name a site section, 0% use the words a site names itself with - this reads "
   },
   {
    "block": "Finance, procurement, HR, IT",
@@ -899,7 +926,10 @@
    "dates_source": "https://www.apwa.org/events/pwx-conference/",
    "dates_confidence": "high",
    "discovery_notes": "directory read 2026-10-14: unreadable - apwa.org/events/pwx-conference/, apwa.org/pwx and pwx.apwa.org all answered HTTP 403 to the identified crawler, so no link to an exhibitor host could be seen. A | directory read 2026-10-16: unreadable - apwa.org/events/pwx-conference/ and pwx.apwa.org/exhibit/ HTTP 403 to the identified crawler; www.pwxexpo.org robots.txt no answer. Guessed MapYourShow hosts pw",
-   "dates_checked_on": "2026-10-19"
+   "dates_checked_on": "2026-10-19",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "unreadable",
+   "floor_check_note": "could not read the event page https://www.apwa.org/events/pwx-conference/"
   },
   {
    "block": "Public works and infrastructure",
@@ -1090,7 +1120,10 @@
    "dates_confidence": "high",
    "exhibitor_url_candidate": "https://maps.goeshow.com/ifma/worldworkplace/2026/exhibitor_list",
    "exhibitor_url_candidate_note": "js-walled: goeshow; The Expo page links 'See who's exhibiting' to maps.goeshow.com, which returned zero readable text (JS app). The eShow form at events.ifma.or (read 2026-10-14)",
-   "dates_checked_on": "2026-12-03"
+   "dates_checked_on": "2026-12-03",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "1 exhibitor-looking link(s) on the event page, none a list of companies today: https://worldworkplace.ifma.org/ww27/sponsor-exhibit graded menu"
   },
   {
    "block": "Public works and infrastructure",
@@ -1109,7 +1142,10 @@
    "dates_confidence": "high",
    "dates_checked_on": "2026-10-10",
    "exhibitor_url_candidate": "https://scon26.mapyourshow.com/8_0/explore/exhibitor-gallery.cfm?featured=false",
-   "exhibitor_url_candidate_note": "js-walled: MapYourShow; stormcon.com/2026 '2026 Exhibitor List' links this MYS gallery; it answered but its text is only template placeholders. The /2026/sponsors p (read 2026-10-14)"
+   "exhibitor_url_candidate_note": "js-walled: MapYourShow; stormcon.com/2026 '2026 Exhibitor List' links this MYS gallery; it answered but its text is only template placeholders. The /2026/sponsors p (read 2026-10-14)",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "3 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.stormcon.com/2027/exhibit graded menu; https://scon27.mapyourshow.com/8_0/explore/exhibitor-gallery"
   },
   {
    "block": "Public works and infrastructure",
@@ -1312,7 +1348,10 @@
    "dates_source": "https://www.apta.com/events/future-events/",
    "dates_confidence": "high",
    "exhibitor_url_source": "read 2026-10-14, confirmed by a second reader: 710 company names visible",
-   "dates_checked_on": "2026-10-19"
+   "dates_checked_on": "2026-10-19",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "709 name(s) read from the address on file"
   },
   {
    "block": "Transportation",
@@ -1378,7 +1417,10 @@
    "dates_checked_on": "2026-10-10",
    "exhibitor_url_candidate": "https://maps.goeshow.com/acina/annual/2026/exhibitor_list",
    "exhibitor_url_candidate_note": "js-walled: goeshow; Conference page's 'LIVE FLOOR PLAN AND EXHIBITOR LIST' goes to goeshow; the goeshow event root links 'Exhibitor List' to maps.goeshow.com, w (read 2026-10-14)",
-   "discovery_notes": "directory read 2026-10-16: also https://airportscouncil.org/conference/2026-annual-conference-and-exhibition/ - image: custom HTML; The 2026 page's 'Thank you to our Sponsors' block has 44 logo links (Jacobs, HNTB, WSP...) with no text. The goeshow exhibit_map and maps.go (read 2026-10-16)"
+   "discovery_notes": "directory read 2026-10-16: also https://airportscouncil.org/conference/2026-annual-conference-and-exhibition/ - image: custom HTML; The 2026 page's 'Thank you to our Sponsors' block has 44 logo links (Jacobs, HNTB, WSP...) with no text. The goeshow exhibit_map and maps.go (read 2026-10-16)",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "3 exhibitor-looking link(s) on the event page, none a list of companies today: https://airportscouncil.org/education/sponsorship/ reads as the site's own pages; https://s2.goeshow.com/acina/"
   },
   {
    "block": "Transportation",
@@ -1398,7 +1440,10 @@
    "dates_checked_on": "2026-10-10",
    "exhibitor_url_candidate": "https://aapa.getregistered.net/2026-annual-convention/sponsors",
    "exhibitor_url_candidate_note": "js-walled: custom HTML; getregistered.net sponsors page: tier headings plus 47 sponsor logos linked to company sites; no names in text (images, not JS). Exhibit hal (read 2026-10-14)",
-   "discovery_notes": "directory read 2026-10-16: also https://storage.googleapis.com/greg-production-paperclip-attachments/file_uploads/files/000/015/733/original/AC_FloorPlan_091726.png?1789686427 - image: custom HTML; The getregistered Exhibit Hall page ('floor is sold out') links only a PNG floor plan dated 9/17. The sponsors page has 47 logo links and no (read 2026-10-16)"
+   "discovery_notes": "directory read 2026-10-16: also https://storage.googleapis.com/greg-production-paperclip-attachments/file_uploads/files/000/015/733/original/AC_FloorPlan_091726.png?1789686427 - image: custom HTML; The getregistered Exhibit Hall page ('floor is sold out') links only a PNG floor plan dated 9/17. The sponsors page has 47 logo links and no (read 2026-10-16)",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "2 exhibitor-looking link(s) on the event page, none a list of companies today: http://www.ports.org/advocating/content.cfm?itemnumber=&navItemNumber=20805 did not answer; https://aapa.getreg"
   },
   {
    "block": "Transportation",
@@ -1423,7 +1468,10 @@
    "next_edition": "2026",
    "dates_source": "https://www.aamva.org/events-education/conferences-meetings/conferences/conferences/aics/2027-annual-international-conference",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-10-10"
+   "dates_checked_on": "2026-10-10",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "1 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.aamva.org/events-education/marketing-at-aamva-events reads as the site's own pages"
   },
   {
    "block": "Public safety",
@@ -1576,7 +1624,10 @@
    "exhibitor_url_candidate": "https://www.hmpglobalevents.com/emsworldexpo",
    "exhibitor_url_candidate_note": "js-walled: unknown; hmpglobalevents.com returns a 209-char JS app shell at every path tried (home, /exhibitors, /exhibitor-list, /sitemap.xml); emsworldexpo.com (read 2026-10-14)",
    "discovery_notes": "directory read 2026-10-16: unreadable - emsworldexpo.com and emsworld.com both redirect to HMP hosts that serve a 'Client Challenge' bot wall (209 chars), and so does /emsworldexpo/exhibitor-list. The",
-   "dates_checked_on": "2026-10-19"
+   "dates_checked_on": "2026-10-19",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "no link to an exhibitor list on https://www.hmpglobalevents.com/emsworldexpo"
   },
   {
    "block": "Public safety",
@@ -1669,7 +1720,10 @@
    "dates_source": "https://ecourts.ncsc.org/ctc-2027",
    "dates_confidence": "high",
    "discovery_notes": "directory read 2026-10-14: a list was seen at https://ecourts.ncsc.org/exhibit-sponsor/2026-sponsors but refused - the list is eCourts 2026's, a sibling NCSC event; no CTC list yet | directory read 2026-10-16: not_found - CTC is biennial; next is CTC 2027 (Fort Lauderdale), save-the-date only. ecourts.ncsc.org exhibit pages and ExpoCad ec26 floor plan are eCourts 2026 (sibling). ",
-   "dates_checked_on": "2026-10-15"
+   "dates_checked_on": "2026-10-15",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "2 exhibitor-looking link(s) on the event page, none a list of companies today: https://ecourts.ncsc.org/exhibit-sponsor graded menu; https://ecourts.ncsc.org/exhibit-sponsor/2026-sponsors gr"
   },
   {
    "block": "Courts, corrections, justice",
@@ -2008,7 +2062,10 @@
    "next_edition": "2026",
    "dates_source": "https://www.naswa.org/conferences/save-the-date-naswa-conferences",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-10-10"
+   "dates_checked_on": "2026-10-10",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "41 name(s) read from the address on file"
   },
   {
    "block": "Health and human services",
@@ -2103,7 +2160,10 @@
    "next_edition": "2027",
    "dates_source": "https://www.iedconline.org/pages/conferences/",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-12-03"
+   "dates_checked_on": "2026-12-03",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "54 name(s) read from the address on file"
   },
   {
    "block": "Community development",
@@ -2131,7 +2191,10 @@
    "next_edition": "2027",
    "dates_source": "https://www.nahro.org/events/future-conferences/",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-10-18"
+   "dates_checked_on": "2026-10-18",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "40 name(s) read from the address on file"
   },
   {
    "block": "Community development",
@@ -2150,7 +2213,10 @@
    "dates_confidence": "high",
    "dates_checked_on": "2026-10-10",
    "exhibitor_url_candidate": "https://web.cvent.com/event/c32ddca0-258d-4a00-8adf-c58d845cc8fd/summary",
-   "exhibitor_url_candidate_note": "image: Cvent; ncsha.org/event/2026-annual-conference-showplace and cvent.me/q2MY2N both resolve here; Diamond to Bronze sponsor tiers are logos only, 20 l (read 2026-10-14)"
+   "exhibitor_url_candidate_note": "image: Cvent; ncsha.org/event/2026-annual-conference-showplace and cvent.me/q2MY2N both resolve here; Diamond to Bronze sponsor tiers are logos only, 20 l (read 2026-10-14)",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "1 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.ncsha.org/events/partner-with-us/ reads as the site's own pages"
   },
   {
    "block": "Community development",
@@ -2190,7 +2256,10 @@
    "dates_source": "https://conference.nrpa.org/about/",
    "dates_confidence": "high",
    "dates_checked_on": "2026-10-10",
-   "exhibitor_url_source": "read 2026-10-14, confirmed by a second reader: 539 company names visible"
+   "exhibitor_url_source": "read 2026-10-14, confirmed by a second reader: 539 company names visible",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "539 name(s) read from the address on file"
   },
   {
    "block": "Parks, recreation, libraries",
@@ -2210,7 +2279,10 @@
    "dates_confidence": "high",
    "exhibitor_url_candidate": "https://abshow.expocad.com/Events/abc26/index.html",
    "exhibitor_url_candidate_note": "js-walled: ExpoCad; Site's '2026 Expo Floor' link opens an ExpoCad FX shell (title '3e - Floorplan') that prints no exhibitor names; its exfx.html list URL retu (read 2026-10-14)",
-   "dates_checked_on": "2026-12-03"
+   "dates_checked_on": "2026-12-03",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "3 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.abshow.com/expo graded menu; https://abshow.expocad.com/Events/abm27/index.html reads as the site's"
   },
   {
    "block": "Parks, recreation, libraries",
@@ -2259,7 +2331,10 @@
    "next_edition": "2028",
    "dates_source": "https://www.ala.org/pla/education/conferences",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-10-15"
+   "dates_checked_on": "2026-10-15",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "43 name(s) read from the address on file"
   },
   {
    "block": "Parks, recreation, libraries",
@@ -2350,7 +2425,10 @@
    "sweep_blocked_on": "2026-09-10",
    "dates_checked_on": "2026-10-18",
    "exhibitor_url_candidate": "https://s6.goeshow.com/asbo/annual/2026/exhibitor_list.cfm",
-   "exhibitor_url_candidate_note": "read 2026-10-16: a second reader confirmed 152 company names here. The url on file is https://s6.goeshow.com/asbo/annual/2026/exhibitor_hall_map.cfm - rule which."
+   "exhibitor_url_candidate_note": "read 2026-10-16: a second reader confirmed 152 company names here. The url on file is https://s6.goeshow.com/asbo/annual/2026/exhibitor_hall_map.cfm - rule which.",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "152 name(s) read from the address on file"
   },
   {
    "block": "K-12 education",
@@ -2542,7 +2620,10 @@
    "next_edition": "2027",
    "dates_source": "https://events.educause.edu/annual-conference",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-10-19"
+   "dates_checked_on": "2026-10-19",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "53 name(s) read from the address on file"
   },
   {
    "block": "Higher education",
@@ -2721,7 +2802,10 @@
    "dates_note": "re-researched 2026-08-25 and independently refuted-tested; the verifier confirmed against https://nampi2026.vfairs.com/",
    "dates_checked_on": "2026-10-10",
    "exhibitor_url_candidate": "https://nampi2026.vfairs.com/en/nampi-2026-annual-conference-sponsors",
-   "exhibitor_url_candidate_note": "image: vFairs; vFairs event site's '2026 Sponsors' page prints headings 'NAMPI 2026 Annual Conference Sponsors' but no names; sponsors are logos with 30 'W (read 2026-10-14)"
+   "exhibitor_url_candidate_note": "image: vFairs; vFairs event site's '2026 Sponsors' page prints headings 'NAMPI 2026 Annual Conference Sponsors' but no names; sponsors are logos with 30 'W (read 2026-10-14)",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "2 exhibitor-looking link(s) on the event page, none a list of companies today: https://nampi.net/nampi-2023-annual-conference-sponsors graded menu; https://nampi.net/nampi-2021-sponsors read"
   },
   {
    "block": "Finance, procurement, HR, IT",
@@ -2901,7 +2985,10 @@
     "geo": "New York",
     "parent_national": "NLC"
    },
-   "dates_checked_on": "2026-10-10"
+   "dates_checked_on": "2026-10-10",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_a_floor",
+   "floor_check_note": "a reader ruled this page not a floor; today it reads 33 name(s) graded menu, not a list of companies - the ruling stands"
   },
   {
    "block": "Executive / administration",
@@ -2926,7 +3013,10 @@
    "dates_checked_on": "2026-12-15",
    "held_dates": "June 14-17, 2026",
    "held_dates_source": "https://exhibits.mdmunicipal.org/2026/",
-   "next_edition": "2027"
+   "next_edition": "2027",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "222 name(s) read from the address on file"
   },
   {
    "block": "Executive / administration",
@@ -3076,7 +3166,10 @@
     "geo": "Iowa",
     "parent_national": "NACO"
    },
-   "dates_checked_on": "2026-10-10"
+   "dates_checked_on": "2026-10-10",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "100 name(s) read from the address on file"
   },
   {
    "block": "Parks, recreation, libraries",
@@ -3222,7 +3315,10 @@
     "parent_national": null
    },
    "dates_checked_on": "2026-12-03",
-   "next_edition": "2027"
+   "next_edition": "2027",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "floor_read",
+   "floor_check_note": "79 name(s) read from the address on file"
   },
   {
    "block": "Community development",
@@ -3378,7 +3474,10 @@
    "exhibitor_url_candidate": "https://www.ilapa.org/aws/APAIL/pt/sp/state-conference",
    "fetchability_note": "logos_alt: The State Conference page's Sponsors tab has 25 logos. Each alt reads like '2026-27 Tier I Sponsor: Houseal Lavigne'; two say '2025-26' (Egret + Ox, McKenna). These are the chapter's 2026-27 sponsorsh",
    "dates_checked_on": "2026-12-03",
-   "next_edition": "2027"
+   "next_edition": "2027",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "1 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.ilapa.org/aws/APAIL/pt/sp/sponsor-directory graded menu"
   },
   {
    "block": "Community development",
@@ -3455,7 +3554,10 @@
    "exhibitor_url_candidate": "https://northcarolina.planning.org/conference-and-events/sponsors/",
    "fetchability_note": "text: The sponsors page lists the 2026 Fall Conference sponsors in text by tier. The image only repeats the Diamond (Inspire) and Platinum (Benchmark, Freese and Nichols) logos. One line, 'Conference Recept",
    "dates_checked_on": "2026-12-03",
-   "next_edition": "2027"
+   "next_edition": "2027",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "2 exhibitor-looking link(s) on the event page, none a list of companies today: http://northcarolina.planning.org/conference-and-events/sponsors/ reads as the site's own pages; https://northc"
   },
   {
    "block": "Community development",
@@ -3480,7 +3582,10 @@
    "exhibitor_url_candidate": "https://www.planningmi.org/aws/MAP/pt/sp/michigan-conference",
    "fetchability_note": "logos_alt: The 2026 conference page has a carousel of 19 logos with alt text under 'THANK YOU TO THIS YEAR'S EXHIBITORS AND SPONSORS'. I checked 3 against the images. Two names come from the picture, not the alt",
    "dates_checked_on": "2026-12-03",
-   "next_edition": "2027"
+   "next_edition": "2027",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "3 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.planningmi.org/aws/MAP/asset_manager/get_file/956833?ver=1 reads as the site's own pages; https://w"
   },
   {
    "block": "Community development",
@@ -3533,7 +3638,10 @@
    "exhibitor_url_candidate": "https://apawa.memberclicks.net/2026-apa-wa-conference-sponsor",
    "fetchability_note": "text: The chapter's homepage and its sponsor page both carry 'Thank You to Our Sponsors'. The first 19 names are the Exhibitors, verbatim from the page text; the page prints 'G ovWell' with a stray space, g",
    "dates_checked_on": "2026-12-03",
-   "next_edition": "2027"
+   "next_edition": "2027",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "2 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.washington-apa.org/sponsorship graded menu; https://www.washington-apa.org/unauthorized-vendors gra"
   },
   {
    "block": "Community development",
@@ -3976,7 +4084,10 @@
    "exhibitor_url_candidate": "https://www.nyupstateplanning.org/2026-annual-conference",
    "fetchability_note": "picture: The 2026 conference page shows one picture, 'Sponsor Thank You_10.8', headed 'Upstate Renaissance 2026 Upstate NY Planning Conference / Thank You to Our Sponsors!', and every logo on it was readable.",
    "dates_checked_on": "2026-12-03",
-   "next_edition": "2027"
+   "next_edition": "2027",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "unreadable",
+   "floor_check_note": "could not read the event page https://www.nyupstateplanning.org/2026-annual-conference"
   },
   {
    "block": "Community development",
@@ -4182,7 +4293,10 @@
    "exhibitor_url_candidate": "https://wisconsin.planning.org/conferences-and-events/apa-wi-2026-annual-conference-madison/2026-annual-conference-sponsors/",
    "fetchability_note": "text: Reachable after robots retries (prior org_unreachable was transient). The '2026 Annual Conference Sponsors' page lists names in text by tier (Lake Monona, State Street, Capital Square, Exhibiting Spon",
    "dates_checked_on": "2026-12-03",
-   "next_edition": "2027"
+   "next_edition": "2027",
+   "floor_checked_on": "2026-12-15",
+   "floor_check": "not_found_yet",
+   "floor_check_note": "3 exhibitor-looking link(s) on the event page, none a list of companies today: http://wisconsin.planning.org/connect-apa-wisconsin/support-our-generous-sponsors/ reads as the site's own page"
   },
   {
    "block": "Community development",

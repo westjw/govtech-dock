@@ -289,11 +289,12 @@
  },
  {
   "file": "exhibitors_NASWA_2025.json",
+  "event": "NASWA 2025",
   "name": "Multistate Data Collaborative",
-  "verdict": "unsure",
-  "why": "NASWA programme; collaborative could be an organisation",
-  "by": "agent:reader",
-  "on": "2026-10-10"
+  "verdict": "not_a_company",
+  "why": "NASWA's own 'Programs' menu item linking to naswa.org/partnerships/multi-state-data-collaborative on the 2025 NASWA SUMMIT page, not an exhibitor (the page's sponsors are unnamed logos); left out of the brief because it is a queued candidate by name",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
  },
  {
   "file": "exhibitors_NASWA_2025.json",
@@ -310,5 +311,23 @@
   "why": "NASWA-operated data exchange system, programme item",
   "by": "agent:reader",
   "on": "2026-10-10"
+ },
+ {
+  "file": "exhibitors_NASWA_2025.json",
+  "event": "NASWA 2025",
+  "name": "Behavioral Insights",
+  "verdict": "not_a_company",
+  "why": "NASWA's own 'Partner With Us / Custom Solutions' navigation item (naswa.org/partner-with-us/behavioral-insights), not an exhibitor",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NASWA_2025.json",
+  "event": "NASWA 2025",
+  "name": "UI Support Services",
+  "verdict": "not_a_company",
+  "why": "NASWA's own 'Partner With Us / Custom Solutions' navigation item (naswa.org/partner-with-us/ui-support-services), not an exhibitor",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
  }
 ]

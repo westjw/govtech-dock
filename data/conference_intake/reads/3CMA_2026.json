@@ -294,5 +294,50 @@
   "why": "bare domain, unknown agency",
   "by": "agent:reader+skeptic",
   "on": "2026-10-10"
+ },
+ {
+  "file": "exhibitors_3CMA_2026.json",
+  "event": "3CMA 2026",
+  "name": "Annual Conference Sept. 8 - 10, 2027",
+  "verdict": "not_a_company",
+  "why": "3CMA's own line announcing its next annual conference dates, not an exhibitor",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_3CMA_2026.json",
+  "event": "3CMA 2026",
+  "name": "ETC Institute’s",
+  "verdict": "unsure",
+  "why": "reader said supplier (survey research for cities, same firm as the unresearched supplier row 'ETC Institute'); skeptic: re-swept today from 3cma.org/401/Conference-Sponsors, which is now the '2027 Conference Sponsors' page ('ETC Institute - Welcome Event Sponsor', conference Sept. 8-10, 2027); the 2026 sponsor page as archived on 2026-09-08 (the 2026 conference ran Sept. 9-11, 2026) does not list it, so it is not shown at 3CMA 2026 and a 3CMA 2026 tag would read 'Went to'. Held for a person to file it under 3CMA 2027 and match the possessive to 'ETC Institute'",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_3CMA_2026.json",
+  "event": "3CMA 2026",
+  "name": "orlo.tech.",
+  "verdict": "unsure",
+  "why": "reader said vendor (it is Orlo, orlo.tech, already on the board and already on this floor as 'Orlo'); skeptic: the name is the bare domain from 'Learn more at orlo.tech.' in Orlo's description on 3cma.org's current page, which is now headed '2027 Conference Sponsors' (Sept. 8-10, 2027), not a company name; split, so held. Orlo's own 2026 listing ('Orlo - Session Break Sponsor', archived 2026-09-08) is already carried by the floor name 'Orlo'",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_3CMA_2026.json",
+  "event": "3CMA 2026",
+  "name": "Registration",
+  "verdict": "not_a_company",
+  "why": "3CMA site navigation link (conference registration)",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_3CMA_2026.json",
+  "event": "3CMA 2026",
+  "name": "Sponsorship Sign-Up Form",
+  "verdict": "not_a_company",
+  "why": "3CMA's own sponsorship form link",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
  }
 ]

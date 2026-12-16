@@ -704,5 +704,23 @@
   "why": "vendor directory category heading",
   "by": "agent:reader",
   "on": "2026-10-10"
+ },
+ {
+  "file": "exhibitors_Iowa_State_Association_of_Counties_2026.json",
+  "event": "Iowa State Association of Counties 2026",
+  "name": "Event Calendar",
+  "verdict": "not_a_company",
+  "why": "ISAC site navigation (members.iowacounties.org/events)",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_Iowa_State_Association_of_Counties_2026.json",
+  "event": "Iowa State Association of Counties 2026",
+  "name": "Open Meetings and Open Records",
+  "verdict": "not_a_company",
+  "why": "ISAC member-resources page link, not a vendor",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
  }
 ]

@@ -203,5 +203,14 @@
   "why": "site navigation",
   "by": "agent:reader+skeptic",
   "on": "2026-10-10"
+ },
+ {
+  "file": "exhibitors_EDUCAUSE_2026.json",
+  "event": "EDUCAUSE 2026",
+  "name": "Explore",
+  "verdict": "not_a_company",
+  "why": "navigation word on the EDUCAUSE smallworldlabs exhibitor page",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
  }
 ]

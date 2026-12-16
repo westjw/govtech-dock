@@ -7273,5 +7273,117 @@
   "vertical": null,
   "description": null,
   "source_event": "TRB 2027"
+ },
+ {
+  "name": "ADVAN",
+  "website": "https://advanresearch.com/",
+  "vertical": null,
+  "description": null,
+  "source_event": "IEDC 2026"
+ },
+ {
+  "name": "aLocal Solutions",
+  "website": "https://alocal.ai/",
+  "vertical": null,
+  "description": null,
+  "source_event": "IEDC 2026"
+ },
+ {
+  "name": "CivicServe",
+  "website": "https://www.civicserve.com/",
+  "vertical": null,
+  "description": null,
+  "source_event": "IEDC 2026"
+ },
+ {
+  "name": "CloudOffix",
+  "website": "https://www.cloudoffix.com",
+  "vertical": null,
+  "description": null,
+  "source_event": "IEDC 2026"
+ },
+ {
+  "name": "Dealroom.co",
+  "website": "https://dealroom.co/",
+  "vertical": null,
+  "description": null,
+  "source_event": "IEDC 2026"
+ },
+ {
+  "name": "Findem:",
+  "website": "https://www.findem.ai/solutions/regional-talent",
+  "vertical": null,
+  "description": null,
+  "source_event": "IEDC 2026"
+ },
+ {
+  "name": "Open Rewards",
+  "website": "https://www.openrewards.com/",
+  "vertical": null,
+  "description": null,
+  "source_event": "IEDC 2026"
+ },
+ {
+  "name": "Revelio Labs",
+  "website": "https://www.reveliolabs.com/",
+  "vertical": null,
+  "description": null,
+  "source_event": "IEDC 2026"
+ },
+ {
+  "name": "Rollie",
+  "website": "https://www.rolliejobs.com/",
+  "vertical": null,
+  "description": null,
+  "source_event": "IEDC 2026"
+ },
+ {
+  "name": "Sitehunt",
+  "website": "https://sitehunt.io",
+  "vertical": null,
+  "description": null,
+  "source_event": "IEDC 2026"
+ },
+ {
+  "name": "SourceLink",
+  "website": "https://www.joinsourcelink.com/",
+  "vertical": null,
+  "description": null,
+  "source_event": "IEDC 2026"
+ },
+ {
+  "name": "Vibemap",
+  "website": "https://vibemap.com/",
+  "vertical": null,
+  "description": null,
+  "source_event": "IEDC 2026"
+ },
+ {
+  "name": "Avela",
+  "website": null,
+  "vertical": null,
+  "description": null,
+  "source_event": "NLC City Summit 2026"
+ },
+ {
+  "name": "Cloudwick Technologies Inc",
+  "website": null,
+  "vertical": null,
+  "description": null,
+  "source_event": "NLC City Summit 2026"
+ },
+ {
+  "name": "Harm, Inc.",
+  "website": null,
+  "vertical": null,
+  "description": null,
+  "source_event": "NLC City Summit 2026"
+ },
+ {
+  "name": "Smarsh",
+  "website": null,
+  "vertical": null,
+  "description": null,
+  "source_event": "NLC City Summit 2026"
  }
 ]
