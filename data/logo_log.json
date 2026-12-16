@@ -9957,5 +9957,23 @@
   "url": "https://www.firescape.ai/icons/firescape-logo.png",
   "sha256": "a01da4c872cfaddffe58edfd0c43a92abdecda927d9fac1acd1a920720aab235",
   "review": true
+ },
+ "locususa": {
+  "ok": true,
+  "note": "https://locususa.com/wp-content/uploads/2022/11/cropped-Favicon-192x192.jpg",
+  "site": "https://locususa.com",
+  "on": "2026-12-15",
+  "via": "declared-icon",
+  "url": "https://locususa.com/wp-content/uploads/2022/11/cropped-Favicon-192x192.jpg",
+  "sha256": "4cf04b0c2ee818b38af35ed9d5f697923baf690e66adf83aed4ebed0ac757045"
+ },
+ "hqe-systems": {
+  "ok": true,
+  "note": "https://hqesystems.com/icons/icon-192x192.png",
+  "site": "https://hqesystems.com/",
+  "on": "2026-12-15",
+  "via": "manifest",
+  "url": "https://hqesystems.com/icons/icon-192x192.png",
+  "sha256": "cf0e6aa7b3299f75caf63f9953cdfb109555d763687d7726ef28101c7e2b758b"
  }
 }

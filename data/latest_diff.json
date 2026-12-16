@@ -1,153 +1,265 @@
 {
-  "date": "2026-12-12",
-  "previous": "2026-12-11",
+  "date": "2026-12-15",
+  "previous": "2026-12-12",
   "changes": [
     {
-      "company": "Partage",
-      "id": "partage",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "AE-type role (page scan) [page scan - verify]"
+      "company": "RedZone Robotics",
+      "id": "redzone-robotics",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page scan found no listings"
+    },
+    {
+      "company": "RecDesk",
+      "id": "recdesk",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Accounts Executive only"
+    },
+    {
+      "company": "Vermont Systems",
+      "id": "vermont-systems",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Accounts Executive only"
+    },
+    {
+      "company": "Optibus",
+      "id": "optibus",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.com answered HT"
+    },
+    {
+      "company": "Masabi",
+      "id": "masabi",
+      "from": "Sales (non-AE)",
+      "to": "None found",
+      "note": ""
     },
     {
       "company": "Zencity",
       "id": "zencity",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "robots.txt on www.comeet.co answered HTT"
-    },
-    {
-      "company": "SwiftGov (Swiftbuild.ai)",
-      "id": "swiftgov",
       "from": "Unknown",
-      "to": "Sales (non-AE)",
-      "note": "sales roles, none AE"
+      "to": "None found",
+      "note": ""
     },
     {
       "company": "Cellebrite",
       "id": "cellebrite",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "robots.txt on www.comeet.co answered HTT"
-    },
-    {
-      "company": "Cognyte",
-      "id": "cognyte",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "robots.txt on www.comeet.co answered HTT"
-    },
-    {
-      "company": "Penlink",
-      "id": "penlink",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "robots.txt on www.comeet.co answered HTT"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive, SLG (USA Remote)"
     },
     {
       "company": "Imagry",
       "id": "imagry",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "robots.txt on www.comeet.co answered HTT"
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
     },
     {
-      "company": "Octave",
-      "id": "octave",
+      "company": "GovWorx",
+      "id": "govworx",
       "from": "Unknown",
       "to": "Yes",
-      "note": "Sales Director - CAD (Remote - US) (Remote; Madison, A)"
+      "note": "National Sales Director (Remote, Denver, CO)"
     },
     {
-      "company": "Lytx",
-      "id": "lytx",
+      "company": "Kodex",
+      "id": "kodex",
+      "from": "Sales (non-AE)",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "The Mobility House",
+      "id": "the-mobility-house",
       "from": "None found",
+      "to": "Unknown",
+      "note": "page scan found no listings"
+    },
+    {
+      "company": "EarthDaily",
+      "id": "earthdaily",
+      "from": "Sales (non-AE)",
       "to": "Yes",
-      "note": "Mid-Market Account Executive (Remote - USA)"
+      "note": "Account Executive, MEA"
+    },
+    {
+      "company": "Integrated Biometrics",
+      "id": "integrated-biometrics",
+      "from": "Sales (non-AE)",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Knightscope",
+      "id": "knightscope",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Edlio",
+      "id": "edlio",
+      "from": "Yes",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Bitfocus",
+      "id": "bitfocus",
+      "from": "Sales (non-AE)",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "CaseWorthy",
+      "id": "caseworthy",
+      "from": "Sales (non-AE)",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Qualifacts",
+      "id": "qualifacts",
+      "from": "Yes",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "IDEMIA",
+      "id": "idemia",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Deal Desk Analyst I only"
     },
     {
       "company": "UVeye",
       "id": "uveye",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "robots.txt on www.comeet.co answered HTT"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Area Sales Manager (MN, ND, SD) (Minnesota, MN)"
     },
     {
-      "company": "Bond Sports",
-      "id": "bond-sports",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "robots.txt on www.comeet.co answered HTT"
+      "company": "Overstory",
+      "id": "overstory",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Enterprise Account Executive, Cana (Canada)"
     },
     {
-      "company": "Electro Scan",
-      "id": "electro-scan",
+      "company": "GL Solutions",
+      "id": "gl-solutions",
       "from": "None found",
       "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
+      "note": "page scan found no listings"
     },
     {
       "company": "McNeilus",
       "id": "mcneilus",
-      "from": "Unknown",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Tax Management Associates",
-      "id": "tax-management-associates",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "SuperCom",
-      "id": "supercom",
       "from": "None found",
       "to": "Unknown",
-      "note": "robots.txt on www.comeet.co answered HTT"
+      "note": "page scan found no listings"
     },
     {
-      "company": "GIS WebTech",
-      "id": "gis-webtech",
+      "company": "CyberNut",
+      "id": "cybernut",
+      "from": "Yes",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Collabrios Health",
+      "id": "collabrios-health",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Client Success Manager only"
+    },
+    {
+      "company": "Modern Campus",
+      "id": "modern-campus",
+      "from": "None found",
+      "to": "Sales (non-AE)",
+      "note": "Director, Revenue Marketing only"
+    },
+    {
+      "company": "Argyle",
+      "id": "argyle",
+      "from": "Sales (non-AE)",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Cloudflare",
+      "id": "cloudflare",
       "from": "Unknown",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "Huntress",
-      "id": "huntress",
-      "from": "Sales (non-AE)",
+      "company": "Cribl, Inc",
+      "id": "cribl-inc",
+      "from": "Unknown",
       "to": "Yes",
-      "note": "Account Executive II, Mid-Market (United States of A)"
+      "note": "Regional Sales Manager, Ohio (Stra (US - Ohio)"
+    },
+    {
+      "company": "Zagaran Software",
+      "id": "zagaran-software",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "page scan found no listings"
     },
     {
       "company": "Kaltura Inc",
       "id": "kaltura-inc",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "robots.txt on www.comeet.co answered HTT"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive, Media & Telco (Singapore)"
     },
     {
-      "company": "SysAid",
-      "id": "sysaid",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "robots.txt on www.comeet.co answered HTT"
+      "company": "KEV Group",
+      "id": "kev-group",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive - Pacific Northw (Pacific Northwest)"
+    },
+    {
+      "company": "Playon",
+      "id": "playon",
+      "from": "None found",
+      "to": "Yes",
+      "note": "Strategic Account Manager (Alpharetta, GA)"
     },
     {
       "company": "Claroty",
       "id": "claroty",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "robots.txt on www.comeet.co answered HTT"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Enterprise Account Executive, Cent (United States)"
     },
     {
-      "company": "Exodigo",
-      "id": "exodigo",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "robots.txt on www.comeet.co answered HTT"
+      "company": "4M Analytics",
+      "id": "4m-analytics",
+      "from": "Sales (non-AE)",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Nectir",
+      "id": "nectir",
+      "from": "Sales (non-AE)",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Turnitin",
+      "id": "turnitin",
+      "from": "Sales (non-AE)",
+      "to": "Yes",
+      "note": "Account Manager - Bilingual - Engl (Dubai, Dubai)"
     }
   ]
 }
