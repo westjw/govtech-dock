@@ -86514,8 +86514,8 @@
     "category": "Police",
     "description": "Software for first responder agencies - exhibited at IACP 2026, APCO 2026, Illinois Chapter of APCO 2026",
     "ats": {
-      "type": "ashby",
-      "ref": "govworx"
+      "type": "adp",
+      "ref": "f73c2257-c8a2-4cc5-a4cd-fe8b9295134d|9201623385330_3"
     },
     "hiring": {
       "status": "Unknown",
@@ -86640,7 +86640,8 @@
     "buyer_checked_on": "2026-09-11",
     "scope_note": "Every named customer is public: O'Fallon (MO) Police Department in a case study, Marshall County (IA) Communications in a testimonial, and homepage logos for Monterey County CA, San Mateo County, Boulder County, Santa Cruz Regional 9-1-1 and Somerset County 911. The site names no private or commercial buyer at all. One correction to our record: our category is Police, but the site's own segments are 9-1-1/ECC Professionals first, then Law Enforcement, Fire/EMS and Education Professionals - the dispatcher training and QA product (CommsCoach) looks like the primary line, so Police alone understa",
     "sled_only": false,
-    "sled_only_why": "scope pass 2026-09-11: their own site names no non-government buyer. 9-1-1 and emergency communications centers, law enforcement agencies, and fire/EMS agencies - named customers are county and city public safety agencies."
+    "sled_only_why": "scope pass 2026-09-11: their own site names no non-government buyer. 9-1-1 and emergency communications centers, law enforcement agencies, and fire/EMS agencies - named customers are county and city public safety agencies.",
+    "ats_note": "switched 2026-12-15 on the owner's word: the board on file (ashby/govworx) no longer answers, and the company's own govworx.ai/careers links this one"
   },
   {
     "id": "graph-aware-limited",
@@ -136960,8 +136961,8 @@
     "category": "Park Assets, Forestry & Visitor Data",
     "description": "Autonomous security robots and emergency call boxes for parks and cities",
     "ats": {
-      "type": "bamboohr",
-      "ref": "knightscope"
+      "type": "adp",
+      "ref": "41d2c90a-b6ee-4f29-8213-5dcc31391a6c"
     },
     "hiring": {
       "status": "Unknown",
@@ -137021,7 +137022,8 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-retry-2026-12-09",
       "ruled_on": "2026-12-08"
-    }
+    },
+    "ats_note": "switched 2026-12-15 on the owner's word: the board on file (bamboohr/knightscope) no longer answers, and the company's own knightscope.com/careers (it also links a second ADP career centre, f4da3f48..., 13 armed and unarmed guard postings in KY, OH and TX; the Sunnyvale headquarters board was taken) links this one"
   },
   {
     "id": "trailhead-labs",
@@ -167916,7 +167918,7 @@
     "category": "Fire",
     "description": "Satellite vegetation intelligence for wildfire risk at utilities and agencies - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
-      "type": "greenhouse",
+      "type": "ashby",
       "ref": "overstory"
     },
     "hiring": {
@@ -167929,7 +167931,7 @@
     "researched": false,
     "vendor_type": "GovTech Product",
     "source": "competitor sweep; DISTRIBUTECH 2026; DISTRIBUTECH 2027",
-    "ats_note": "careers page was a JS shell; the real board is greenhouse, found by rendering it 2026-08-28",
+    "ats_note": "switched 2026-12-15 on the owner's word: the board on file (greenhouse/overstory) no longer answers, and the company's own https://www.overstory.com careers page links this one",
     "profile": {
       "paragraphs": [
         "Overstory sells vegetation intelligence to electric utilities, from investor-owned utilities to municipalities and cooperatives. The analysis rests on satellite imagery, which in one European project was used to identify 37 species of vegetation.",
@@ -255225,8 +255227,8 @@
     "category": "IT & AI Platforms",
     "description": "Sells telemetry pipeline and log management software (Cribl Stream, Edge, Search and Lake) to state and local government and higher education IT and security teams - exhibited at EDUCAUSE 2026",
     "ats": {
-      "type": "greenhouse",
-      "ref": "cribl"
+      "type": "ashby",
+      "ref": "93226790-dcd0-4630-98ca-1c079e437a36"
     },
     "hiring": {
       "status": "Unknown",
@@ -255250,7 +255252,7 @@
     ],
     "competitors_checked_on": "2026-10-22",
     "competitors_none_found": false,
-    "ats_note": "wired 2026-11-19: cribl.io/careers loads its jobs from the board; the board names \"Cribl\"; 82 postings read",
+    "ats_note": "switched 2026-12-15 on the owner's word: the board on file (greenhouse/cribl) no longer answers, and the company's own cribl.io careers page links this one",
     "board_owner": "Cribl",
     "profile": {
       "paragraphs": [
@@ -276438,8 +276440,8 @@
     "category": "Operations & SIS",
     "description": "School finance software for K-12 districts that ties fees, payments, activity fund accounting and disbursements to one platform - exhibited at ASBO School Business 2026",
     "ats": {
-      "type": "greenhouse",
-      "ref": "kevgroup"
+      "type": "ashby",
+      "ref": "kev-group"
     },
     "hiring": {
       "status": "Unknown",
@@ -276475,7 +276477,7 @@
     ],
     "competitors_checked_on": "2026-10-22",
     "competitors_none_found": false,
-    "ats_note": "wired 2026-11-19: kevgroup.com/open-positions embeds the board; the board names \"KEV Group\"; 20 postings read",
+    "ats_note": "switched 2026-12-15 on the owner's word: the board on file (greenhouse/kevgroup) no longer answers, and the company's own kevgroup.com careers page links this one",
     "profile": {
       "paragraphs": [
         "KEV Group sells a school finance software platform that brings fees, payments, accounting, and audit reporting together for K-12 districts. The platform connects to existing district systems, letting schools oversee school-generated funds from one solution rather than scattered spreadsheets or cash boxes. It is designed to serve multiple roles within a district, from the finance office to bookkeepers, coaches and principals, each with tailored visibility.",
