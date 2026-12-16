@@ -109661,23 +109661,29 @@ class _SyncPage:
 
     spec["menus"] ({tag: [lines]}) is what innerText adds for the page's
     elements of that tag - Chromium writes every <option> of a <select> out
-    as a line - until a script handed a list of tags removes them
-    (render_fetch._DROP_NOT_TEXT). spec["embeds"] is what the script that
+    as a line. A script that reads innerText handed a list of tags
+    (render_fetch._READ_WITHOUT_MENUS) reads it with those tags hidden, for
+    that read only, and is logged ("innerText", the tags); a script that
+    REMOVES elements (".remove()") takes them out of the page for good and is
+    logged ("removed", the tags). spec["embeds"] is what the script that
     reads the page's script addresses and custom elements gets
     (render_fetch._EMBEDS); what it was handed is logged.
 
     A scroll (render_fetch._SCROLL, 2026-12-16) is logged ("scrolled", its
     argument) and then draws what the page loads when scrolled to: the
     "below" text, "links_below", "frames_below" and "menus_below" are added,
-    the menus come back until they are removed again (new elements were
-    drawn), the script addresses and custom elements are "embeds_after"
-    when the spec names them (a script that took itself out of the page),
-    and the page is at "landed_after" when the spec names one; with
-    "scroll_raises" the scroll raises as a page that navigated mid-scroll
-    does."""
+    removed menus come back (new elements were drawn), the script addresses
+    and custom elements are "embeds_after" when the spec names them (a script
+    that took itself out of the page), and the page is at "landed_after"
+    when the spec names one; with "scroll_raises" the scroll raises as a page
+    that navigated mid-scroll does. With "below_needs_menus", what loads
+    below is drawn by a script that clones the page's <template> or reads
+    its <select>: if any element was REMOVED before the scroll, that script
+    fails and nothing is drawn below (a blind review's page, 2026-12-16)."""
 
     def __init__(self, spec, log):
         self.spec, self.log, self.removed, self.scrolled = spec, log, set(), False
+        self.broken = False
 
     @property
     def url(self):
@@ -109701,7 +109707,7 @@ class _SyncPage:
         pass
 
     def _below(self, key):
-        return list(self.spec.get(key) or []) if self.scrolled else []
+        return list(self.spec.get(key) or []) if self.scrolled and not self.broken else []
 
     def eval_on_selector_all(self, selector, script):
         if selector == "a[href]":
@@ -109715,6 +109721,7 @@ class _SyncPage:
             return None
         if "scrollBy" in script:
             self.log.append(("scrolled", arg))
+            self.broken = bool(self.spec.get("below_needs_menus") and self.removed)
             self.scrolled, self.removed = True, set()
             if self.spec.get("scroll_raises"):
                 raise RuntimeError("Execution context was destroyed")
@@ -109725,12 +109732,15 @@ class _SyncPage:
                 return self.spec["embeds_after"]
             return self.spec.get("embeds") or {}
         if "innerText" in script:
-            self.log.append(("innerText", None))
+            hidden = set(arg) if isinstance(arg, (list, tuple)) else set()
+            self.log.append(("innerText", sorted(hidden)))
             spec = dict(self.spec.get("menus") or {})
-            for tag, lines in ((self.spec.get("menus_below") or {}).items() if self.scrolled else ()):
+            for tag, lines in ((self.spec.get("menus_below") or {}).items()
+                               if self.scrolled and not self.broken else ()):
                 spec[tag] = list(spec.get(tag) or []) + list(lines)
-            menus = [ln for tag, lines in spec.items() if tag not in self.removed for ln in lines]
-            below = self.spec.get("below", "") if self.scrolled else ""
+            menus = [ln for tag, lines in spec.items()
+                     if tag not in self.removed and tag not in hidden for ln in lines]
+            below = self.spec.get("below", "") if self.scrolled and not self.broken else ""
             return self.spec["text"] + below + "".join(ln + "\n" for ln in menus)
         return self.spec["text_content"]
 
@@ -111167,12 +111177,16 @@ def check_the_drawn_page_leaves_out_a_menus_choices() -> int:
     passed every check as seven roles nobody had opened (a page diagnosis,
     2026-12-15). The
     plain reader drops these elements on purpose (page_reader._NOT_SHOWN), so
-    render_fetch._drawn now takes <select>, <option>, <datalist> and
-    <template> out of the page it reads BEFORE innerText reads it. Driven over
-    the stub browser, whose innerText shows each kind of element until the
-    page's elements of that kind are removed: dropping a tag from
-    render_fetch.NOT_TEXT, dropping the removal, or reading innerText first
-    fails this check.
+    render_fetch._drawn reads innerText with <select>, <option>, <datalist>
+    and <template> hidden, and puts each one's style back in the same script
+    (_READ_WITHOUT_MENUS): the page is never left without them, because a
+    page that is then scrolled runs its own scripts, and a list that clones a
+    <template> row or reads a <select> failed to draw when they were removed
+    (a blind review, 2026-12-16; check_the_drawn_page_is_scrolled_when_its_
+    list_may_not_be_drawn holds that). Driven over the stub browser, whose
+    innerText shows each kind of element unless the read hides it: dropping a
+    tag from render_fetch.NOT_TEXT, reading innerText without hiding them, or
+    going back to removing them from the page fails this check.
     """
     import page_reader as pr
     import render_fetch
@@ -111191,10 +111205,10 @@ def check_the_drawn_page_leaves_out_a_menus_choices() -> int:
         errors += fail(f"the drawn page's text holds {shown} from a <select>, <option>, <datalist> "
                        f"or <template>: a menu's choices are not lines of the page, and a title "
                        f"read off them is a role nobody opened")
-    order = [k for k, _ in log if k in ("removed", "innerText")]
-    if order != ["removed", "innerText"]:
-        errors += fail(f"the drawn read asked the page {order}: the menus are taken out once, "
-                       f"before innerText is read")
+    order = [(k, a) for k, a in log if k in ("removed", "innerText")]
+    if order != [("innerText", sorted(render_fetch.NOT_TEXT))]:
+        errors += fail(f"the drawn read asked the page {order}: innerText is read once, with "
+                       f"the menus hidden for that read, and nothing is removed from the page")
     # ...and what that closes: a made-up answer that lists the menu's choices
     answer = {"page_kind": "listings", "none_quote": "", "roles": [
         {"title": t, "location": "", "url": ""}
@@ -111945,8 +111959,12 @@ def check_the_drawn_page_is_scrolled_when_its_list_may_not_be_drawn() -> int:
     THIN characters or whose last line names a list with nothing under it
     (page_reader._unfinished): a scroll costs seconds of the browser's time.
     After the scroll the links, the text, the frames and the script addresses
-    are read again, a menu's choices are taken out again before innerText, and
-    robots.txt and the caller's rule are asked of where the page is.
+    are read again, a menu's choices are left out of innerText again, and
+    robots.txt and the caller's rule are asked of where the page is. NOTHING
+    is removed from the page before the scroll (2026-12-16, a blind review):
+    the page's scripts run during it, and a list that clones a <template> row
+    or reads a <select> filter failed to draw, so the page's own "No jobs to
+    show." read as an empty board - the stub's "below_needs_menus" page.
     """
     import page_reader as pr
     import render_fetch
@@ -111972,9 +111990,18 @@ def check_the_drawn_page_is_scrolled_when_its_list_may_not_be_drawn() -> int:
 
     got, log = draw("Careers\n", lambda t: True)
     order = [k for k, _ in log if k in ("removed", "innerText", "scrolled")]
-    if order != ["removed", "innerText", "scrolled", "removed", "innerText"]:
-        errors += fail(f"a scrolled page was asked {order}: read, scroll, then the menus out "
-                       f"again BEFORE innerText reads it again")
+    if order != ["innerText", "scrolled", "innerText"]:
+        errors += fail(f"a scrolled page was asked {order}: read with the menus hidden, scroll, "
+                       f"read again with them hidden - and never a menu removed from the page")
+    # a list drawn on the scroll by a script that clones the page's <template>
+    # or reads its <select>: nothing may be taken out of the page before the
+    # scroll, or the list never draws and the page's own "No jobs to show."
+    # reads as an empty board (a blind review's page, 2026-12-16)
+    got = draw("Careers\nNo jobs to show.\n", lambda t: True, below_needs_menus=True)[0]
+    if "Field Technician" not in got["text"]:
+        errors += fail(f"a list a script draws on the scroll from the page's own template or "
+                       f"menu was not drawn: {got['text']!r}; a menu or template was taken out "
+                       f"of the page before it was scrolled")
     if "Field Technician" not in got["text"] or "Grants Analyst" in got["text"] \
             or ("Field Technician", base + "field-technician") not in got["links"] \
             or "https://widgets.example.invalid/board" not in got["frames"] \

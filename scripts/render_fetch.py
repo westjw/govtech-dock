@@ -144,12 +144,30 @@ def split_location(text: str) -> tuple[str, str]:
 # its education picker's "Associate's degree" - into the drawn text, and a
 # made-up answer naming six of them and the degree passed every check as seven
 # roles nobody had opened (a page diagnosis, 2026-12-15). The plain reader drops these elements on
-# purpose (page_reader._NOT_SHOWN); the drawn read now does too, by taking them
-# out of the page before innerText is read. The browser is closed right after,
-# so nothing is changed but the copy being read.
+# purpose (page_reader._NOT_SHOWN); the drawn read now does too, by hiding
+# them, reading innerText and putting back each one's own style attribute, in
+# ONE script (_READ_WITHOUT_MENUS): no script of the page runs between the
+# three steps, so the page is never left changed.
+# NOT REMOVED (2026-12-16, after a blind review): the first version took them
+# out of the page before the first read, and a page that is then scrolled
+# (_SCROLL) runs its own scripts for seconds without them - a list that clones
+# a <template> row or reads a <select> filter as it loads failed to draw, the
+# page's "No jobs to show." stayed, and a page that lists roles read as
+# listing none (reproduced on a page served on this machine).
 NOT_TEXT = ("select", "datalist", "template", "option")
-_DROP_NOT_TEXT = ("tags => { for (const e of document.querySelectorAll(tags.join(','))) "
-                  "e.remove(); }")
+_READ_WITHOUT_MENUS = (
+    "tags => { const kept = [];"
+    " for (const e of document.querySelectorAll(tags.join(','))) {"
+    "  kept.push([e, e.getAttribute('style')]);"
+    "  e.style.setProperty('display', 'none', 'important'); }"
+    " const text = document.body ? document.body.innerText : '';"
+    " for (const [e, s] of kept) {"
+    # (Chromium writes a style changed through e.style back to the attribute
+    # lazily: removed at once, an element that had none was left with
+    # style="". Setting the attribute first and then removing it leaves none.)
+    "  e.setAttribute('style', s === null ? '' : s);"
+    "  if (s === null) e.removeAttribute('style'); }"
+    " return text; }")
 # WHAT A SCRIPT WILL LOAD, AND THE ELEMENTS A SCRIPT DRAWS INTO (2026-12-16).
 # A board a script puts on the page leaves no link and no frame when its
 # script has not run: a script delayed until a visitor moves the mouse
@@ -180,8 +198,8 @@ _EMBEDS = ("([attrs, most]) => { const out = [], tags = new Set();"
 # `scroll_when(text)` says the first read looks unfinished, the page is
 # scrolled to the bottom in SCROLL_STEPS steps of a window's height with
 # SCROLL_PAUSE_MS between them, given a short while to load, and read again -
-# links, text, frames, script addresses - with a menu's choices taken out
-# again before innerText. It adds only what a person scrolling would see, and
+# links, text, frames, script addresses - with a menu's choices left out of
+# innerText again. It adds only what a person scrolling would see, and
 # robots.txt and the caller's rule are asked of where the page is after it.
 # Only for a caller that asks, and only when it asks: a scroll costs seconds of
 # the browser's time.
@@ -281,20 +299,17 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
             def read_text(embeds):
                 # what scripts and lazy frames will load, and the custom
                 # elements a script draws into (_EMBEDS), read off the page
-                # as drawn, before anything is taken out of it
-                # (after a scroll, added to what the first read found)
+                # as drawn (after a scroll, added to what the first read found)
                 more = page.evaluate(_EMBEDS, [list(SCRIPT_ADDRESS_ATTRS), MAX_TAGS]) or {}
                 if isinstance(more, dict):
                     for k in ("scripts", "tags"):
                         have = embeds.setdefault(k, [])
                         have += [x for x in more.get(k) or [] if x not in have]
-                # a menu's choices are not lines of the page (NOT_TEXT): out
-                # of the copy being read, BEFORE innerText reads it
-                page.evaluate(_DROP_NOT_TEXT, list(NOT_TEXT))
                 # what a person sees: innerText leaves out scripts, styles
-                # and anything the page hides
-                return embeds, page.evaluate(
-                    "() => document.body ? document.body.innerText : ''") or ""
+                # and anything the page hides - and a menu's choices
+                # (NOT_TEXT), hidden for the read and put back in the same
+                # script, so the page is the same page after it
+                return embeds, page.evaluate(_READ_WITHOUT_MENUS, list(NOT_TEXT)) or ""
 
             links = read_links()
             if want_text:
