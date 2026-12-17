@@ -436,7 +436,7 @@ def hosts(log: list) -> list[dict]:
 
 SECTIONS = ("facts", "dates", "cards", "floors")
 OUTCOMES = ("landed", "held", "read", "nothing", "refused", "thin", "not_html", "unusable",
-            "too_long", "voided", "unread")
+            "too_long", "voided", "unread", "no_website")
 REST_DAYS = 28                 # a refused site, an unchanged page, a conference that gave nothing
 TRIES_NOTE = ("The weekly conference scrub's own bookkeeping (scripts/scrub_common.py): which "
               "conference or company each stage tried, when, with what outcome, which hosts refused "

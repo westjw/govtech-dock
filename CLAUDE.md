@@ -3520,7 +3520,8 @@ no schedule, no workflow_run - and nobody presses it, a dry run included, until 
 has seen it and said go. Until then nothing calls the code below but the selftest's
 fake world (fake pages, fake answers, no key, the real data/ untouched). His answers
 still pending: the dollar cap a run, whether medium agreement lands
-(`FLOOR_MEDIUM`), the per-stage limits, and the go itself.
+(`FLOOR_MEDIUM`), the per-stage limits, the three card calls below
+(`CARD_SUPPLIER`, `CARD_NOT_THIS_BOARD`, `CARD_OTHER_SPELLING`), and the go itself.
 
 Built so far (round 1 of the plan, 2026-12-16):
 
@@ -3589,8 +3590,8 @@ Built in round 2 (2026-12-17), the floor stage only:
   stops at `SCRUB_RECHECK_MINUTES` (20), and a dry run writes too, so the floor
   stage reads what this run staged. A keyed run (`--require-key`: no key fails the
   step, never a green run that read nothing) runs the stages in order - floors
-  (`scrub_floors.run`, then intake); cards, dates and facts say "not built yet" and
-  ask nothing, and hook into `RUNNERS` when they are built. `--reach-only` fetches
+  (`scrub_floors.run`, then intake), then cards (round 3, below); dates and facts
+  say "not built yet" and ask nothing, and hook into `RUNNERS` when they are built. `--reach-only` fetches
   what a run would fetch, reports each host's statuses and seconds, asks no model
   and writes nothing tracked: the first press, before any spend. The clock is asked
   before every fetch as well as every call (`scrub_common.fetches`; asking stops at
@@ -3665,11 +3666,71 @@ Built in round 2 (2026-12-17), the floor stage only:
 - scripts/publish.py's DATA_WORKFLOWS names every workflow in the data group
   (conference-scrub, and role-review, which it had missed).
 
-Still to build, in later rounds: the cards, dates and facts stages (each adds its
-files to the ALLOWED list and `_CS_SCRUB_WRITES` with its own check, and sets
-`queued` and `asked` in its report for the week's stamp) and, when he says go, the
-trigger. **Nothing is pressed and nothing is scheduled until the owner says so.**
+Built in round 3 (2026-12-17), the card stage:
+
+- **`scripts/scrub_cards.py`** - after the floors (whose intake files the
+  candidates), `RUNNERS["cards"]`. At most 15 a run (`--cards-limit`): this stage's
+  own pending cards from a round that did not finish first (its model label,
+  `agent:conf-scrub-ci-cards-<day>`; brief_card never offers a stored key again, so
+  nothing else would finish them), then `agents.brief_card` candidates that HAVE a
+  website. **No website is ever searched for or guessed**: such a candidate is
+  listed as "needs a website", counted, and filed once in the tries file
+  (`no_website`). A resting candidate is skipped. The pages are
+  `sled_review.read_site` (home plus two of its own, every redirect hop kept on its
+  own site), in memory, through the honest crawler; a site that refused us (robots,
+  401, 403, 429), leads off to another site, or has no text costs $0, is listed by
+  host and status, is never tried another way, and rests 28 days.
+- **The script builds every proposal.** A researcher (`conf-card`) answers a
+  verdict, confidence, sector, category, description, a reason CODE, one quoted
+  line and its page, same_company, the site's own spelling and a person flag; the
+  key, name, website and event are the brief's, there is NO id (ingest's rule 0
+  refuses the brief's raw name as one, which would refuse and bury every card),
+  saw.url is a page that was sent on its own site, the quote must be on it word for
+  word (`promote_cards.MIN_QUOTE`), and the reason is a sentence the script wrote.
+  `agents.check_card` is asked first; a refusal gets ONE repair (`conf-card-repair`)
+  carrying the door's own words. After 4 refusals in a row the stage stops asking,
+  writes none of those four (they stay askable) and the run's alarm says so. A
+  quote still tied to no page after its repair is filed unsure, its quote dropped.
+  A card whose quote or description carries an address, a phone number or a person
+  (the reader's flag, or a title beside a name) is never written anywhere.
+- **A blind second reader** (`conf-card-second`): the same pages, never the first
+  card; its quote is checked on its page like the first's (else it is recorded
+  unsure), it may answer other_site, and its sector is kept beside its verdict
+  (`promote_cards.second_read`; agreement is still the verdict alone).
+- **Then the doors, for this round's keys alone**: `agents.ingest`, the store read
+  back, `second_read`, `verify(keys=)` and `gate(keys=)` (printed to the work
+  folder, never the public log), and `promote_cards.land(keys=)`. It LANDS only a
+  card of this run that is govtech, high, verified on the company's own site,
+  agreed by the blind reader on the same sector, whose quote names a city, county,
+  state or school buyer (`sled_review.sled_buyer_problem`), with nothing private in
+  it, and whose name its own site spells as the floor does. HELD, with a reason, by
+  default: medium, a split, unverified, a sector mismatch, a federal-only or
+  business-only quote, and - his calls, not yet made, pinned to "hold" -
+  supplier cards (`CARD_SUPPLIER`), not-this-board cards (`CARD_NOT_THIS_BOARD`)
+  and another spelling (`CARD_OTHER_SPELLING`). The door's shared-word and twin
+  guards are never forced: "only a person can say which" is held. The cards
+  earlier rounds left waiting on him are never touched; the summary gives their
+  count only. The file never says `proposal_rulings.rule`, `save_companies`,
+  `save_decisions`, `write_atomic`, `force=True` or `all_gated` (a source check
+  pins it), and every land call names its keys.
+- **Door changes it needed:** `promote_cards.verify` reads a cited page only on the
+  card's own site (`fetch_profiles.same_site`; a news page cited as saw.url is not
+  read, and the card's evidence_why says so) and asks `sled_review.stay_on` of every
+  redirect hop; `verify(keys=)`, `gate(keys=)` (no `--all-gated` hint when scoped),
+  `pending(keys=)`; `second_read` keeps the second reader's sector and category.
+  The tries file takes a `no_website` outcome. A landed card's event goes on the
+  box check's list (`tags_gained`, now counting only tags the catalogue issued, so
+  a "research pass:" source is provenance, never an event). ALLOWED and
+  `_CS_SCRUB_WRITES` gain `data/agent_proposals.json`, the one new file (found by
+  the fake-answer run); the gate's stamp `data/.cards_read` is ignored by git. A
+  stage's own `alarm` (the breaker) fails the run after what it read is kept.
+
+Still to build, in later rounds: the dates and facts stages (each adds its files to
+the ALLOWED list and `_CS_SCRUB_WRITES` with its own check, and sets `queued` and
+`asked` in its report for the week's stamp) and, when he says go, the trigger.
+**Nothing is pressed and nothing is scheduled until the owner says so.**
 The checks are named `check_the_scrub_*`, `check_the_floor_stage_*`,
+`check_the_card_stage_*`, `check_the_card_door_verifies_only_on_the_companys_own_site`,
 `check_the_conferences_box_check_*`,
 `check_a_scrub_killed_inside_a_stage_is_still_self_tested_and_formatted` and the
 four beside them in selftest.py.

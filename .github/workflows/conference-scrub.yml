@@ -252,11 +252,13 @@ jobs:
           else
             # everything the run changed under data/, then held to the list of what
             # the scrub writes: the floor stage (the recheck, read_floor's door,
-            # intake and its journal), the redraw, the tries file and the spend log.
-            # A later stage adds its own files here with its own check.
+            # intake and its journal), the card stage (the proposal store, through
+            # agents.ingest and the card door; the companies and suppliers it
+            # lands), the redraw, the tries file and the spend log. A later stage
+            # adds its own files here with its own check.
             git add -A -- data
           fi
-          ALLOWED='^data/(companies\.json|suppliers\.json|conferences\.json|conference_scrub_tries\.json|board\.json|held_roles\.json|llm_log\.jsonl|admin_journal\.jsonl|exhibitors_[A-Za-z0-9_]+\.json|conference_intake/govtech_candidates\.json|conference_intake/reads/[A-Za-z0-9_]+\.json|journal_archive/[^/]+|detail/[^/]+)$'
+          ALLOWED='^data/(agent_proposals\.json|companies\.json|suppliers\.json|conferences\.json|conference_scrub_tries\.json|board\.json|held_roles\.json|llm_log\.jsonl|admin_journal\.jsonl|exhibitors_[A-Za-z0-9_]+\.json|conference_intake/govtech_candidates\.json|conference_intake/reads/[A-Za-z0-9_]+\.json|journal_archive/[^/]+|detail/[^/]+)$'
           EXTRA=$(git diff --cached --name-only | grep -Ev "$ALLOWED" || true)
           if [ -n "$EXTRA" ]; then
             echo "refusing to commit what the scrub does not write:"
