@@ -29077,5 +29077,237 @@
   ],
   "read_on": "2026-12-16",
   "by": "agent:role-review-ci-2026-12-16"
+ },
+ "frontline-education": {
+  "does": "Sells a connected K-12 software platform covering HR, hiring/onboarding, payroll, absence and substitute management, professional development, special education/student services documentation, and business/financial operations management to public school districts.",
+  "buyers_why": "The pages explicitly focus on 'school districts,' K-12 administrators, superintendents, business services staff, nurses, and special educators as customers, with testimonials from named public school districts (Fairfax School District, Clear Lake Schools). The company states it 'focus[es] solely on the unique needs of K-12' for over 25 years.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Frontline Education almost certainly sells into K-12 public school districts (education buyers), since the company's entire customer base described on these pages is school districts and their administrators.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "K-12 districts",
+   "School Business",
+   "Student Solutions",
+   "Business Solutions",
+   "People Solutions"
+  ],
+  "gov_markers": [
+   "school district",
+   "K-12",
+   "superintendent",
+   "district administrators",
+   "school nurses",
+   "special educators"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.frontlineeducation.com/",
+    "quote": "One connected platform that helps districts spend less time coordinating work and more time on what matters."
+   },
+   {
+    "url": "https://www.frontlineeducation.com/who-we-serve/",
+    "quote": "we\u2019ve focused on providing technology solutions that support the key needs of educators and administrators in school districts like yours, and focus solely on the unique needs of K-12."
+   }
+  ],
+  "read_on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "mcneilus": {
+  "does": "This site is actually for McNeilus Steel, Inc., a metal distributor selling hot roll bars, cold finish bars, tube & pipe, flooring & grating and other steel/non-ferrous metal products to general industrial and fabrication customers, delivered via its own truck fleet. It is not the refuse-truck/collection-vehicle manufacturer described in the task brief.",
+  "buyers_why": "The pages describe a steel distribution business serving 'valued customers' needing steel and non-ferrous metal products, with no mention of government, municipal, public-sector, or fleet/refuse-vehicle customers anywhere on the provided pages.",
+  "generic_title_rule": "A generic title like 'Account Executive' here would most plausibly refer to a sales role selling steel products (bars, tube, pipe, flooring) to industrial/commercial fabrication and manufacturing customers, not to government buyers.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://mcneilus.com/",
+    "quote": "Serving our valued customers for more than 75 years."
+   },
+   {
+    "url": "https://mcneilus.com/products/",
+    "quote": "We strive to provide our valued customers with the quality products they need, when they need them."
+   }
+  ],
+  "read_on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "quicklaunch": {
+  "does": "Sells an AI-powered identity and access management, identity lifecycle governance, and iPaaS integration platform built exclusively for higher education institutions, serving universities, community colleges, and HBCUs across students, faculty, staff, contractors and alumni.",
+  "buyers_why": "The pages state the platform is 'built only for higher education,' listing 200+ institutions, with customer quotes from university CIOs and IT directors at public and private universities, community colleges and HBCUs. Public higher ed counts as SLED; no business or consumer market is mentioned anywhere.",
+  "generic_title_rule": "A generic title like 'Account Executive' at QuickLaunch almost certainly sells to higher education institutions (universities, community colleges, HBCUs) since that is the company's only stated market - treat it as a SLED (education) seat unless the ad explicitly narrows it otherwise.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Higher Education",
+   "QuickLaunchX iPaaS for higher education",
+   "Identity & Access for higher education"
+  ],
+  "gov_markers": [
+   "higher education",
+   "campus",
+   "university",
+   "community colleges",
+   "HBCU",
+   "institutions",
+   "SIS",
+   "LMS",
+   "Ellucian",
+   "Banner & Colleague"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://quicklaunch.io/",
+    "quote": "QuickLaunch is the AI-powered identity and integration platform built only for higher education securing every campus population, from students and faculty to staff, contractors, and alumni"
+   },
+   {
+    "url": "https://quicklaunch.io/",
+    "quote": "Hundreds of institutions have already improved their student experience, security, and IT capacity with QuickLaunch."
+   },
+   {
+    "url": "https://quicklaunch.io/",
+    "quote": "Colorado Christian University selected QuickLaunch to help manage digital identities for students, staff, and faculty"
+   }
+  ],
+  "read_on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "scylla-ai": {
+  "does": "Sells AI-powered video analytics software (gun/knife detection, perimeter intrusion, face recognition, behavior detection, etc.) that integrates with existing cameras and VMS, marketed across many verticals including schools, retail, healthcare, airports, casinos, data centers, law enforcement, correctional facilities, and defense.",
+  "buyers_why": "The page lists a broad range of industries served, spanning private commercial sectors (retail, healthcare, casinos, data centers, energy) alongside public-sector and government-adjacent uses (schools, law enforcement & public safety, correctional facilities, airport security). No customer logos, case studies, or revenue breakdown are shown to indicate which segment dominates.",
+  "generic_title_rule": "A generic title like 'Account Executive' gives no indication of a government or commercial focus; the pages show no distinct SLED-specific sales titles or org structure, so such a title could sit on any vertical (retail, healthcare, schools, law enforcement, etc.).",
+  "buyers": "mixed",
+  "confidence": "low",
+  "gov_line": [],
+  "gov_markers": [
+   "School Security",
+   "Law Enforcement & Public Safety",
+   "Correctional Facilities"
+  ],
+  "non_gov_markers": [
+   "Retail Security",
+   "Healthcare Security",
+   "Casino Security",
+   "Data Center Security",
+   "Energy - Industrial Security"
+  ],
+  "federal_markers": [
+   "Defense Applications"
+  ],
+  "sources": [
+   {
+    "url": "https://www.scylla.ai/index.html",
+    "quote": "School Security Retail Security Energy - Industrial Security Healthcare Security Sports Venue Security Security Operations Centers Airport Security Casino Security Waste Management Facilities Data Center Security Defense Applications Law Enforcement & Public Safety Correctional Facilities"
+   }
+  ],
+  "read_on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "tcp-software": {
+  "does": "Sells workforce scheduling and time/attendance tracking software (brands including TimeClock Plus, Aladtec, Humanity) to organizations across many sectors - including public safety/government agencies, healthcare, retail, and other businesses - to manage shifts, compliance, and payroll.",
+  "buyers_why": "The homepage markets broadly to 'organizations of any size or sector' and highlights Aladtec for public safety and government agencies, but also has dedicated solution pages for healthcare and retail, and cites '37,000 companies' as customers, showing real commercial lines of business alongside government/public safety use.",
+  "generic_title_rule": "A generic title like 'Account Executive' is not tied to a specific vertical here; it could sell across healthcare, retail, or public safety/government depending on product line (TimeClock Plus, Aladtec, Humanity), so buyer type must be inferred from product or team context, not the title alone.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Aladtec for public safety and government agencies"
+  ],
+  "gov_markers": [
+   "public safety",
+   "government agencies",
+   "union policies",
+   "24/7 rotational scheduling"
+  ],
+  "non_gov_markers": [
+   "retail",
+   "healthcare",
+   "specialty & apparel",
+   "small business",
+   "companies"
+  ],
+  "federal_markers": [
+   "federal labor laws"
+  ],
+  "sources": [
+   {
+    "url": "https://tcpsoftware.com/",
+    "quote": "24/7 automated staff scheduling built for the unique rotation patterns and union policies of public safety and government agencies."
+   },
+   {
+    "url": "https://tcpsoftware.com/solutions/retail/",
+    "quote": "Keep up with local, state, and federal labor laws with retail store scheduling software that automates break tracking, minor worker rules, and overtime compliance."
+   },
+   {
+    "url": "https://tcpsoftware.com/solutions/healthcare/",
+    "quote": "Healthcare teams balance endless scheduling changes, compliance rules, and patient needs, often with limited admin support."
+   }
+  ],
+  "read_on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "vulcan-technologies": {
+  "does": "Sells AI agent software to government: JUSTINIAN is an AI agent for government knowledge workers (legal research, legislative tracking, rulemaking, budgeting, HR, etc.), and TRAJAN is a public-facing AI concierge hosted on government websites that helps residents and businesses complete permits, licenses, and applications. Also has a commercial offering for law firms, in-house counsel, and policy teams.",
+  "buyers_why": "The homepage states the product is built for government agencies, executive offices, and legislative counsel, with named deployments at the NC General Assembly and WV State Auditor. The /government page details 16 agency types (environment, health/Medicaid, education, elections, labor, public safety, revenue, transportation, etc.) and 32 work types purpose-built for government. A smaller commercial line exists for law firms and in-house counsel, but the overwhelming focus and product design is state/local government.",
+  "generic_title_rule": "A generic title like Account Executive almost certainly sells JUSTINIAN or TRAJAN to state/local government agencies (legislatures, executive branch, state auditors, agencies) unless explicitly labeled as a Commercial role targeting law firms or in-house counsel.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Government",
+   "By agency"
+  ],
+  "gov_markers": [
+   "government",
+   "agency",
+   "agencies",
+   "state",
+   "legislative",
+   "executive branch",
+   "public safety",
+   "education agencies",
+   "elections offices",
+   "Medicaid agencies",
+   "licensing and professional boards"
+  ],
+  "non_gov_markers": [
+   "Commercial",
+   "law firms",
+   "in-house counsel",
+   "policy teams"
+  ],
+  "federal_markers": [
+   "FedRAMP 20x Certified",
+   "AWS GovCloud (US)",
+   "federal programs",
+   "federal layer",
+   "federal requirements",
+   "federal money, federal rules"
+  ],
+  "sources": [
+   {
+    "url": "https://vulcan.ai/",
+    "quote": "Government For agencies, executive offices, and legislative counsel. Commercial For law firms, in-house counsel, and policy teams."
+   },
+   {
+    "url": "https://vulcan.ai/",
+    "quote": "Deployed in government\nNC General Assembly\nWV State Auditor"
+   },
+   {
+    "url": "https://vulcan.ai/government",
+    "quote": "AI agents purpose built for government"
+   },
+   {
+    "url": "https://vulcan.ai/government",
+    "quote": "Trajan gives citizens a one-stop-shop AI concierge for permits, registrations, licenses, forms, and regulations."
+   }
+  ],
+  "read_on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
  }
 }

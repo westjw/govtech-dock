@@ -17417,5 +17417,630 @@
   "on": "2026-12-16",
   "by": "agent:role-review-ci-2026-12-16",
   "ad_sha": "3bdb15410f0af1e3"
+ },
+ "frontline-education::Strategic Account Executive - MA": {
+  "verdict": "SLED",
+  "why": "Frontline Education is government-first, with its entire customer base described as K-12 public school districts; no private-buyer language appears to refute this generic title.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "frontline-education::Strategic Account Executive - MN": {
+  "verdict": "SLED",
+  "why": "Frontline Education is government-first, with its entire customer base described as K-12 public school districts; no private-buyer language appears to refute this generic title.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "frontline-education::Strategic Account Executive - TX": {
+  "verdict": "SLED",
+  "why": "Frontline Education is government-first, with its entire customer base described as K-12 public school districts; no private-buyer language appears to refute this generic title.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "frontline-education::Strategic Account Executive - TX or OK": {
+  "verdict": "SLED",
+  "why": "Frontline Education is government-first, with its entire customer base described as K-12 public school districts; no private-buyer language appears to refute this generic title.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "frontline-education::Account Executive II": {
+  "verdict": "SLED",
+  "why": "Frontline Education is government-first, with its entire customer base described as K-12 public school districts; no private-buyer language appears to refute this generic title.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "frontline-education::Regional Sales Director": {
+  "verdict": "SLED",
+  "why": "Frontline Education is government-first, with its entire customer base described as K-12 public school districts; no private-buyer language appears to refute this generic title.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "frontline-education::Regional Sales Manager": {
+  "verdict": "SLED",
+  "why": "Frontline Education is government-first, with its entire customer base described as K-12 public school districts; no private-buyer language appears to refute this generic title.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "frontline-education::Strategic Account Executive": {
+  "verdict": "SLED",
+  "why": "Frontline Education is government-first, with its entire customer base described as K-12 public school districts; no private-buyer language appears to refute this generic title.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "frontline-education::Strategic Account Executive - AL or MI": {
+  "verdict": "SLED",
+  "why": "Frontline Education is government-first, with its entire customer base described as K-12 public school districts; no private-buyer language appears to refute this generic title.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "frontline-education::Strategic Account Executive - PA": {
+  "verdict": "SLED",
+  "why": "Frontline Education is government-first, with its entire customer base described as K-12 public school districts; no private-buyer language appears to refute this generic title.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "frontline-education::Strategic Account Executive - Special Programs - Northern California": {
+  "verdict": "SLED",
+  "why": "The title's 'Special Programs' designation matches Frontline's K-12 special education/student services line, reinforcing the district buyer with no contrary signal.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "frontline-education::Strategic Account Executive - Student-Florida": {
+  "verdict": "SLED",
+  "why": "The title's 'Student' designation matches Frontline's K-12 student services product line, reinforcing the district buyer with no contrary signal.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "frontline-education::Strategic Account Executive - Upstate New York": {
+  "verdict": "SLED",
+  "why": "Frontline Education is a government-first K-12 software vendor and this is not held until read, so a generic Account Executive title follows the company's near-exclusive public school district customer base.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "badger-meter::Account Manager- Wisconsin/Illinois": {
+  "verdict": "UNCLEAR",
+  "why": "Company is held until read and this generic account manager title gives no words tying it to municipal water utilities versus commercial/industrial customers.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "centralsquare-technologies::Senior Account Manager - Public Safety": {
+  "verdict": "SLED",
+  "why": "The role manages existing CentralSquare client accounts in a public safety territory, and the company's buyers are cities, counties, sheriffs and 911 centers, matching the profile's generic-title rule.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "cloudflare::Senior Territory Account Executive (Florida) (opens in a new tab) Sales \u00b7 , Miami, FL Yesterday Date posted:": {
+  "verdict": "UNCLEAR",
+  "why": "This is a mid-market territory sales role with no mention of state, local, or education segments; it reads as commercial territory sales, but lacks an explicit commercial-segment quote naming a private vertical to call it B2B outright, so at this held-until-read company it stays unclear.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "delinea::Enterprise Account Executive, Mid Atlantic": {
+  "verdict": "UNCLEAR",
+  "why": "This is a generic enterprise AE role selling to companies with $1B+ revenue, with no mention of SLED, education, or government buyers; the company is held until read and this role's own words don't name public-sector buyers.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "etap-operation-technology::Strategic Account Executive": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text and only a generic title at a company held until read with mixed, non-SLED-focused buyers; there is no quote placing this role in the public sector.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "fiserv::Sales Executive - Transactional Print": {
+  "verdict": "UNCLEAR",
+  "why": "The ad describes transactional print sales (bills, statements, insurance policies, healthcare ID cards) to corporations and financial institutions generally, with no mention of government, education or utility agency buyers specifically.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "granicus::Enterprise Account Executive - Minneapolis/ St. Paul": {
+  "verdict": "SLED",
+  "why": "The ad explicitly states the role owns and grows a portfolio of strategic local government customers, consistent with Granicus's government-first profile.",
+  "quote": "Enterprise Account Executive to own and grow a portfolio of strategic local government customers",
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "hyland::Specialty Sales Executive, Content Innovation Cloud (CIC) \u2013 Financial Services": {
+  "verdict": "B2B",
+  "why": "The role explicitly targets financial services firms (banks, credit unions, brokerages, investment managers), a named private-sector vertical, with no public-sector buyer mentioned.",
+  "quote": "sell our Content Innovation Cloud (CIC) solutions and services to financial services firms \u2014 including banks, credit unions, brokerages, and investment managers",
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "idemia::Key Account Manager (Manager Sales) - Smart Biometrics": {
+  "verdict": "UNCLEAR",
+  "why": "The ad speaks broadly of government, critical infrastructure, enterprise and commercial markets without naming DMV, state agencies, law enforcement or TSA, so it does not settle whether this seat is SLED or commercial; since IDEMIA is held until read, this stays off the board.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "master-meter::Regional Sales Manager - Territory IN, IL": {
+  "verdict": "SLED",
+  "why": "The ad explicitly targets municipal accounts and municipalities for water utility AMI/meter sales, consistent with the company's government-first profile; no private-sector buyer language appears.",
+  "quote": "play a critical role in expanding our presence within key municipal accounts",
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "master-meter::Regional Sales Manager - Territory NC/SC": {
+  "verdict": "SLED",
+  "why": "Same template role naming municipal accounts and Municipal Market as the target buyers for this territory.",
+  "quote": "play a critical role in expanding our presence within key municipal accounts",
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "master-meter::Regional Sales Manager - Territory Northern Florida": {
+  "verdict": "SLED",
+  "why": "The ad names municipal accounts and Municipal Market as the buyers, matching the company's water-utility public-sector profile.",
+  "quote": "play a critical role in expanding our presence within key municipal accounts",
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "master-meter::Regional Sales Manager - Territory PA/NJ": {
+  "verdict": "SLED",
+  "why": "The ad names municipal accounts and experience selling to Municipalities as core to the role, with no private-buyer language.",
+  "quote": "play a critical role in expanding our presence within key municipal accounts",
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "oracle::Oracle NetSuite - Account Executive - Corporate - Software - East": {
+  "verdict": "B2B",
+  "why": "This is NetSuite's Corporate segment (a commercial segment per the profile), and the ad explicitly describes selling to businesses with no government or SLED marker.",
+  "quote": "Tens of thousands of customers all over the world trust NetSuite to give their businesses the visibility, agility, and control needed to make data-informed decisions quickly.",
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "proofpoint-inc::Named Account Manager-Bay Area": {
+  "verdict": "UNCLEAR",
+  "why": "Proofpoint has no profile here, so it has not been understood yet; the generic title gives no indication of whether this seat sells to government or private buyers.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "rta-fleet-management::Mid-Market Account Executive (Fleet Problem Solver, Master of Discovery, Deal Closer)": {
+  "verdict": "UNCLEAR",
+  "why": "The title 'Mid-Market Account Executive' alone does not specify public or private buyers, and no ad or posting text exists for this opening to confirm which segment it targets; the first reader's quote is drawn from the company profile, not the role's own words.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "sentient-energy::Sales Director": {
+  "verdict": "UNCLEAR",
+  "why": "The ad describes selling to North American electric utility accounts broadly without distinguishing public power/municipal utilities from investor-owned ones, and this company is held until read with no distinguishing quote present.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "verkada::Enterprise Account Executive (San Francisco Bay Area)": {
+  "verdict": "UNCLEAR",
+  "why": "The ad explicitly states this role covers non-government organizations in the corporate market, so it would normally read B2B, but the board holds this company until read and requires a SLED/MIXED quote, which the ad does not provide.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "verkada::Enterprise Sales Development Manager": {
+  "verdict": "UNCLEAR",
+  "why": "This is a people-manager role over Enterprise Development Representatives feeding Mid-Market AEs, with no words naming public-sector buyers, so at this held-until-read company it stays unclear.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "workday::Principal Partner Account Manager, MSPs": {
+  "verdict": "UNCLEAR",
+  "why": "No vertical, segment, or ad text identifies the buyer; a bare partner management title at this held-until-read company cannot be resolved.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "workiva::Account Executive - Corporate Commercial Expansions": {
+  "verdict": "UNCLEAR",
+  "why": "Title explicitly says 'Corporate Commercial' with no government or SLED language, and the company is business-first and held until read, so no quote places it in the public sector.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "workiva::Enterprise Account Executive": {
+  "verdict": "UNCLEAR",
+  "why": "Generic enterprise title with no ad text; Workiva is held until read and its buyers are business-first, so this stays unclear absent public-sector language.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "xylem::Regional Sales Manager - South": {
+  "verdict": "UNCLEAR",
+  "why": "Generic regional sales manager title with no ad text and no mention of utility, municipal, water infrastructure or Sensus markers that would place it in the public sector per the company profile.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "zscaler::Account Executive, Commercial - Chicago": {
+  "verdict": "UNCLEAR",
+  "why": "Title carries 'Commercial' with no SLED marker, which per the company profile marks the commercial tier, but no quote from this ad names the buyer, so this waits as held-until-read.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "zscaler::Account Executive, Commercial - Heartland": {
+  "verdict": "UNCLEAR",
+  "why": "Title is 'Commercial' with no SLED marker per profile, meaning this is likely a business seat, but held-until-read requires a quote naming SLED buyers which this ad lacks.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "zscaler::Account Executive, Commercial - NYC": {
+  "verdict": "UNCLEAR",
+  "why": "Title is 'Commercial' with no SLED marker per profile, indicating a commercial-tier seat, and the ad contains no quote naming public-sector buyers.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17"
+ },
+ "gridware::Senior Director, Full Stack Product": {
+  "verdict": "UNCLEAR",
+  "why": "Describes customer profiles like dispatchers and regulators but does not name municipal, public power, or investor-owned utility types specifically tying to SLED or B2B buyers.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "ba04a589be73e5ac"
+ },
+ "gridware::Senior Manager, Machine Learning": {
+  "verdict": "UNCLEAR",
+  "why": "Focuses on internal ML modeling work with no mention of utility customer types.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "a664561a1412c85d"
+ },
+ "gridware::Senior ML Engineer, Multi-Sensor Modeling": {
+  "verdict": "UNCLEAR",
+  "why": "Purely technical ML role description with no buyer or customer type named.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "ed5cc3bd9e54ef0d"
+ },
+ "gridware::Senior Software Engineer, Grid Communications": {
+  "verdict": "UNCLEAR",
+  "why": "Describes internal device communications system with no named utility customer type.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "a05ff27db541b218"
+ },
+ "gridware::Director of Engineering, Data": {
+  "verdict": "UNCLEAR",
+  "why": "Describes data platform architecture work with no named buyer type.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "833b2cbb4c9a0923"
+ },
+ "gridware::R&D Test Engineer, Instrumentation": {
+  "verdict": "UNCLEAR",
+  "why": "Describes R&D lab and test infrastructure work with no customer or buyer type named.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "a8454163b51124d6"
+ },
+ "gridware::Senior Software Engineer, Field Software": {
+  "verdict": "UNCLEAR",
+  "why": "Mentions utilities generically but does not specify municipal, public power, or investor-owned type, leaving buyer scope unclear.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "cc2254c75a5920c4"
+ },
+ "gridware::Program Manager, Business Operations": {
+  "verdict": "UNCLEAR",
+  "why": "Describes cross-functional internal operations work with no named customer or buyer type.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "7b5f1c47b7c52c81"
+ },
+ "gridware::Assistant General Counsel": {
+  "verdict": "MIXED",
+  "why": "The role's own responsibilities explicitly name negotiating with both investor-owned utilities (private) and public power (government-owned) customers.",
+  "quote": "Lead end-to-end negotiation of master agreements with utility customers, including large investor-owned utilities, public power, and international utilities.",
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "868c30f6014758ab"
+ },
+ "gridware::Customer Success Manager": {
+  "verdict": "UNCLEAR",
+  "why": "References utility customers broadly but does not specify municipal, public power, or investor-owned classification to confirm government ties.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "6495d7b237244b47"
+ },
+ "gridware::Senior Customer Success Manager (Texas)": {
+  "verdict": "UNCLEAR",
+  "why": "References utility customers broadly without naming municipal, public power, or investor-owned type.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "fd2b126e147fbb53"
+ },
+ "gridware::Staff Software Engineer, Full Stack": {
+  "verdict": "UNCLEAR",
+  "why": "Describes building platform tools for utilities generically without naming specific buyer types like municipal or public power.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "b926f8607ad63093"
+ },
+ "gridware::Employee Health & Safety Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Internal EHS role for Gridware's own employees and facilities; no buyer named.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "5b6d64af1d51d914"
+ },
+ "gridware::Senior RF Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Hardware RF engineering role focused on device certification, no customer or utility type named.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "b9e0477bd164e375"
+ },
+ "gridware::Sourcing Manager, Electromechanical": {
+  "verdict": "UNCLEAR",
+  "why": "Internal supply chain and sourcing role for components, no buyer named.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "d83d5d877fd897b6"
+ },
+ "gridware::Machine Learning Platform Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Internal ML infrastructure role; mentions customers generically but names no specific buyer type.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "a8b100c272d39bc1"
+ },
+ "gridware::RF Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Hardware RF validation and certification role, no buyer or utility type named.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "01d8bc34e218fbc9"
+ },
+ "gridware::Software Engineer, Data Platform": {
+  "verdict": "UNCLEAR",
+  "why": "Backend engineering role building alerting and data pipeline services for utilities generically, no specific buyer type (municipal, IOU, etc.) named.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "957549bcda15acc3"
+ },
+ "gridware::Hardware Compliance Manager, Product Regulatory": {
+  "verdict": "UNCLEAR",
+  "why": "Product regulatory and certification role for hardware devices, no buyer named.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "df62f61313849e1f"
+ },
+ "perry-weather::VP of Marketing": {
+  "verdict": "UNCLEAR",
+  "why": "This is a company-wide 'own the category' vertical list describing all segments the company serves, not this job's own specific buyer-facing duties; it mirrors the company's general positioning rather than naming a public-sector line the VP personally owns.",
+  "quote": "Establish Perry Weather as the definitive weather safety standard across every vertical we serve including Education, Local Government, Commercial Construction, Manufacturing, Youth Camps and beyond",
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "1ec6b486e30efde5"
+ },
+ "perry-weather::Manufacturing Technician": {
+  "verdict": "UNCLEAR",
+  "why": "This is an internal production/assembly role with no mention of which customer verticals its output serves.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "10eaff1ecca8d6b0"
+ },
+ "perry-weather::Director, Content Marketing": {
+  "verdict": "UNCLEAR",
+  "why": "The role describes content strategy and storytelling generically without naming specific buyer verticals like schools, cities or parks.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "36393ab0b88e461d"
+ },
+ "perry-weather::Director, Hardware Engineering": {
+  "verdict": "UNCLEAR",
+  "why": "This hardware engineering leadership role describes field reliability and firmware work without naming schools, cities, parks or any specific buyer segment.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "e7529734f0075b01"
+ },
+ "perry-weather::Product Designer": {
+  "verdict": "UNCLEAR",
+  "why": "The role mentions an athletic director and a foreman as example users but does not tie the job itself to school districts, cities or parks as named buyers.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "93548091b4918ccc"
+ },
+ "perry-weather::Senior Data Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "This data platform role describes internal systems and customer-facing data products generically without naming specific public or private buyer segments.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "2602c87dd07d79a2"
+ },
+ "perry-weather::Senior Software Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "This full-stack engineering role describes the product's general systems and technologies without naming schools, cities, parks or other specific buyers.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "6bf97e281f8cbeef"
+ },
+ "perry-weather::VP of People": {
+  "verdict": "UNCLEAR",
+  "why": "This is an internal HR/recruiting leadership role with no mention of customer verticals.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "990e6a959358896d"
+ },
+ "perry-weather::VP of Product": {
+  "verdict": "MIXED",
+  "why": "The role's own responsibilities explicitly tie the data-product strategy to opening new markets across government alongside private sectors like insurance, agriculture and energy.",
+  "quote": "open new revenue and new markets across government, insurance, agriculture, energy, and beyond",
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "7357cbe24edc83f1"
+ },
+ "perry-weather::Talent Acquisition Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "This is an internal recruiting role hiring across departments with no mention of customer verticals.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "55f6af26c5a4a630"
+ },
+ "perry-weather::Hardware Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "This electrical engineering role describes hardware platform work generically without naming schools, cities, parks or other specific buyer segments.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "092f8210c8327b46"
+ },
+ "perry-weather::Staff Software Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "The role mentions a stadium, a school and a job site only as illustrative examples of where the policy engine decides safety, not as named buyer lines.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "a3f353f914ce72f3"
+ },
+ "social-news-desk::Senior Full Stack JavaScript Developer (SSR / Front-End Leaning)": {
+  "verdict": "UNCLEAR",
+  "why": "The role's duties describe general front-end/SSR platform engineering work with no mention of which customer segment (government, education, or newsroom) it serves; only the company-level About Us paragraph names those buyers.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "bebc4989991bd15d"
+ },
+ "tanium::Threat Hunter": {
+  "verdict": "UNCLEAR",
+  "why": "Role serves Tanium customers generally with no naming of government, education, or private business buyers.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "bb7d627063f82092"
+ },
+ "tanium::Director of Strategic Accounts - Bay Area": {
+  "verdict": "UNCLEAR",
+  "why": "Generic enterprise sales territory role with no named buyer segment.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "7d1c0711214b4798"
+ },
+ "tanium::Sales Intern \u2013 Summer 2027": {
+  "verdict": "UNCLEAR",
+  "why": "Generic sales intern role supporting a territory, no named buyer segment.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "0e4e80db7a3d309a"
+ },
+ "tanium::Sales Development Representative": {
+  "verdict": "UNCLEAR",
+  "why": "Generic SDR role, no named buyer segment such as government or education.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "416726195e50b717"
+ },
+ "tanium::Field Marketing Manager (Remote - Pacific/Mountain Time Zone)": {
+  "verdict": "UNCLEAR",
+  "why": "Supports sales teams across Western/Central US regions generally, with B2B enterprise marketing experience mentioned but no named buyer.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "e6cbd8a65a217927"
+ },
+ "tanium::Director of Strategic Accounts - Mid-Market Bay Area": {
+  "verdict": "UNCLEAR",
+  "why": "Generic mid-market sales role, no named public or private buyer segment.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "3de31fb6abfe056b"
+ },
+ "tanium::Director of Strategic Accounts- Mid-Market MS/SC/AL": {
+  "verdict": "UNCLEAR",
+  "why": "Generic mid-market territory sales role with no named buyer segment.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "892a5ef9db132c04"
+ },
+ "tanium::Program Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Internal product development program management role with no named buyer or customer segment.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "999caa6180d55759"
+ },
+ "tanium::Director of Strategic Accounts (U.S. Mid-Atlantic Education)": {
+  "verdict": "SLED",
+  "why": "Role is explicitly on the SLED field sales team selling to Higher Education/K-12 accounts in a named territory.",
+  "quote": "Proven success selling to Higher Education/K-12 accounts in the Mid-Atlantic region (PA, DE, MD, DC, VA)",
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "95cbde03e33cee0f"
+ },
+ "tanium::Applied AI Engineer II": {
+  "verdict": "UNCLEAR",
+  "why": "Internal AI/engineering role building products generally with no named buyer segment.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "3b4df2a0a7a48d96"
+ },
+ "tanium::Software Engineer II, AI Security": {
+  "verdict": "B2B",
+  "why": "The role's own words tie it to building AI security for the world's largest enterprises, naming a private buyer.",
+  "quote": "help build a new AI Security solution that enables the world's largest enterprises to secure AI agents and the endpoints they run on",
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "bc7904f44f4d403d"
+ },
+ "tanium::Value Engineering Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Customer-facing value engineering role with no named buyer segment such as government or specific industries.",
+  "quote": null,
+  "on": "2026-12-17",
+  "by": "agent:role-review-ci-2026-12-17",
+  "ad_sha": "d6b368db2f5b0611"
  }
 }

@@ -11494,5 +11494,29 @@
    "company": "GENESYS",
    "description": "Senior Director, Enterprise Sales \u2013 Healthcare & Life Sciences (Enterprise East)"
   }
+ },
+ "hyland::Specialty Sales Executive, Content Innovation Cloud (CIC) \u2013 Financial Services": {
+  "in_scope": false,
+  "on": "2026-12-17",
+  "at": "2026-12-17T08:38:48-05:00",
+  "by": "agent:role-review-ci-2026-12-17",
+  "why": "B2B: The role explicitly targets financial services firms (banks, credit unions, brokerages, investment managers), a named private-sector vertical, with no public-sector buyer mentioned.",
+  "saw": {
+   "title": "Specialty Sales Executive, Content Innovation Cloud (CIC) \u2013 Financial Services",
+   "company": "Hyland",
+   "description": "sell our Content Innovation Cloud (CIC) solutions and services to financial services firms \u2014 including banks, credit unions, brokerages, and investment managers"
+  }
+ },
+ "oracle::Oracle NetSuite - Account Executive - Corporate - Software - East": {
+  "in_scope": false,
+  "on": "2026-12-17",
+  "at": "2026-12-17T08:38:48-05:00",
+  "by": "agent:role-review-ci-2026-12-17",
+  "why": "B2B: This is NetSuite's Corporate segment (a commercial segment per the profile), and the ad explicitly describes selling to businesses with no government or SLED marker.",
+  "saw": {
+   "title": "Oracle NetSuite - Account Executive - Corporate - Software - East",
+   "company": "Oracle",
+   "description": "Tens of thousands of customers all over the world trust NetSuite to give their businesses the visibility, agility, and control needed to make data-informed decisions quickly."
+  }
  }
 }

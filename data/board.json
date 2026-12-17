@@ -4534,7 +4534,7 @@
    "approx_count": null,
    "companies": 50,
    "hiring": 20,
-   "open_roles": 260
+   "open_roles": 254
   },
   {
    "tag": "Ohio ASBO 2026",
@@ -4976,7 +4976,7 @@
    "approx_count": null,
    "companies": 58,
    "hiring": 14,
-   "open_roles": 209
+   "open_roles": 203
   },
   {
    "tag": "ACCG Advancing Georgia's Counties 2026",
@@ -5722,7 +5722,7 @@
    "approx_count": 221,
    "companies": 83,
    "hiring": 31,
-   "open_roles": 323
+   "open_roles": 317
   },
   {
    "tag": "NASFAA 2026",
@@ -9719,15 +9719,15 @@
  "manual_postings": 113,
  "manual_already_fetched": 5,
  "totals": {
-  "postings": 3479,
-  "quota_carrying_postings": 887,
-  "openings": 3043,
-  "quota_carrying": 750,
-  "us": 1873,
-  "non_us": 487,
+  "postings": 3469,
+  "quota_carrying_postings": 877,
+  "openings": 3036,
+  "quota_carrying": 743,
+  "us": 1870,
+  "non_us": 484,
   "families": {
    "engineering": 542,
-   "gtm": 1137,
+   "gtm": 1130,
    "ops": 75,
    "field": 273,
    "ga": 161,
@@ -9742,11 +9742,11 @@
    "Public Safety": 507,
    "Public Works": 223,
    "Transit & Parking": 352,
-   "General Gov": 809,
+   "General Gov": 803,
    "Housing & Community Dev": 36,
    "Courts & Justice": 29,
    "Parks & Rec": 36,
-   "K-12 Schools": 321,
+   "K-12 Schools": 320,
    "Utilities & Energy": 34,
    "Airports & Aviation": 73,
    "Health & Human Services": 417,
@@ -9759,7 +9759,7 @@
    "text": 514
   },
   "jd_read_postings": 1755,
-  "jd_unread_postings": 1724
+  "jd_unread_postings": 1714
  },
  "claim_at": null,
  "hq_post_at": "https://hq.sledjobs.com/recruit",
@@ -20150,7 +20150,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18",
-   "unread_waiting": 2,
    "phase_unlisted": 2
   },
   {
@@ -21605,7 +21604,7 @@
    "source": "direct add",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 19,
+   "unread_waiting": 18,
    "phase_unlisted": 19
   },
   {
@@ -41009,7 +41008,7 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18",
-   "unread_waiting": 15
+   "unread_waiting": 14
   },
   {
    "id": "productive-parks",
@@ -63505,7 +63504,7 @@
    "researched": null,
    "claimed": null,
    "read_since": "2026-10-25",
-   "unread_waiting": 38,
+   "unread_waiting": 37,
    "unlisted": {
     "abroad": 27
    }
@@ -66560,7 +66559,7 @@
    "researched": null,
    "claimed": null,
    "read_since": "2026-08-19",
-   "unread_waiting": 57,
+   "unread_waiting": 56,
    "unlisted": {
     "abroad": 17
    },
@@ -83972,18 +83971,18 @@
     "FDIC International 2026"
    ],
    "conference": "GFOA 2026",
-   "open_roles": 8,
-   "open_postings": 12,
-   "quota_roles": 8,
-   "quota_postings": 12,
+   "open_roles": 2,
+   "open_postings": 3,
+   "quota_roles": 2,
+   "quota_postings": 3,
    "families": {
-    "gtm": 8
+    "gtm": 2
    },
    "phase": "selling: a go-to-market push",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 9,
+   "offtopic_dropped": 18,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -84008,8 +84007,11 @@
     "kind": "listings",
     "on": "2026-12-17"
    },
-   "unread_waiting": 8,
-   "phase_unlisted": 8
+   "unread_waiting": 14,
+   "unlisted": {
+    "abroad": 3
+   },
+   "phase_unlisted": 14
   },
   {
    "id": "avue-technologies",
@@ -104852,18 +104854,16 @@
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
    "conference": null,
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "building: hiring mostly engineers and product",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 8,
+   "offtopic_dropped": 9,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -104881,8 +104881,8 @@
     "kind": "listings",
     "on": "2026-12-17"
    },
-   "unread_waiting": 8,
-   "phase_unlisted": 8
+   "unread_waiting": 9,
+   "phase_unlisted": 9
   },
   {
    "id": "athena-security",
@@ -126430,6 +126430,9 @@
     "on": "2026-12-16"
    },
    "unread_waiting": 7,
+   "unlisted": {
+    "b2b": 7
+   },
    "phase_unlisted": 7
   },
   {
@@ -157202,7 +157205,6 @@
     "kind": "listings",
     "on": "2026-12-17"
    },
-   "unread_waiting": 8,
    "phase_unlisted": 8
   },
   {
@@ -166414,11 +166416,11 @@
    "source": "conference sweep: EDUCAUSE 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 51,
+   "unread_waiting": 50,
    "unlisted": {
     "abroad": 1
    },
-   "phase_unlisted": 51
+   "phase_unlisted": 50
   },
   {
    "id": "igel",
@@ -178466,7 +178468,6 @@
     "kind": "listings",
     "on": "2026-12-17"
    },
-   "unread_waiting": 21,
    "phase_unlisted": 21
   },
   {
@@ -264096,276 +264097,11 @@
    "opening_locations": 1
   },
   {
-   "id": "tcp-software::Enterprise Growth Account Executive::f8abf1b0",
-   "opening_id": "tcp-software::Enterprise Growth Account Executive",
-   "company": "TCP Software",
-   "company_id": "tcp-software",
-   "title": "Enterprise Growth Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "United States",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://tcpsoftware.com/careers/",
-   "sector": "General Gov",
-   "category": "HR & Workforce",
-   "also": null,
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "tcp-software::Mid-Market Account Executive::f8abf1b0",
-   "opening_id": "tcp-software::Mid-Market Account Executive",
-   "company": "TCP Software",
-   "company_id": "tcp-software",
-   "title": "Mid-Market Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "United States",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://tcpsoftware.com/careers/",
-   "sector": "General Gov",
-   "category": "HR & Workforce",
-   "also": null,
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 2,
-   "opening_locations": 2
-  },
-  {
-   "id": "tcp-software::Growth Account Executive::bbef75e4",
-   "opening_id": "tcp-software::Growth Account Executive",
-   "company": "TCP Software",
-   "company_id": "tcp-software",
-   "title": "Growth Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Plano",
-    "state": "TX"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Plano, Texas, United States",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://tcpsoftware.com/careers/",
-   "sector": "General Gov",
-   "category": "HR & Workforce",
-   "also": null,
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 3,
-   "opening_locations": 3
-  },
-  {
-   "id": "tcp-software::SMB Sales Executive::e6f02f37",
-   "opening_id": "tcp-software::SMB Sales Executive",
-   "company": "TCP Software",
-   "company_id": "tcp-software",
-   "title": "SMB Sales Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Lahore, Punjab, Pakistan",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://tcpsoftware.com/careers/",
-   "sector": "General Gov",
-   "category": "HR & Workforce",
-   "also": null,
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "tcp-software::SMB Sales Executive - Inbound::e6f02f37",
-   "opening_id": "tcp-software::SMB Sales Executive - Inbound",
-   "company": "TCP Software",
-   "company_id": "tcp-software",
-   "title": "SMB Sales Executive - Inbound",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Lahore, Punjab, Pakistan",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://tcpsoftware.com/careers/",
-   "sector": "General Gov",
-   "category": "HR & Workforce",
-   "also": null,
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "tcp-software::Growth Account Executive::1fef4de7",
-   "opening_id": "tcp-software::Growth Account Executive",
-   "company": "TCP Software",
-   "company_id": "tcp-software",
-   "title": "Growth Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "San Angelo",
-    "state": "TX"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "San Angelo, Texas, United States",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://tcpsoftware.com/careers/",
-   "sector": "General Gov",
-   "category": "HR & Workforce",
-   "also": null,
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 3,
-   "opening_locations": 3
-  },
-  {
    "id": "tcp-software::Mid-Market Sales Manager (SLED)::bbef75e4",
    "opening_id": "tcp-software::Mid-Market Sales Manager (SLED)",
    "company": "TCP Software",
    "company_id": "tcp-software",
    "title": "Mid-Market Sales Manager (SLED)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Plano",
-    "state": "TX"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Plano, Texas, United States",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://tcpsoftware.com/careers/",
-   "sector": "General Gov",
-   "category": "HR & Workforce",
-   "also": null,
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 2,
-   "opening_locations": 2
-  },
-  {
-   "id": "tcp-software::Growth Account Executive::f8abf1b0",
-   "opening_id": "tcp-software::Growth Account Executive",
-   "company": "TCP Software",
-   "company_id": "tcp-software",
-   "title": "Growth Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "United States",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://tcpsoftware.com/careers/",
-   "sector": "General Gov",
-   "category": "HR & Workforce",
-   "also": null,
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 3,
-   "opening_locations": 3
-  },
-  {
-   "id": "tcp-software::Mid-Market Account Executive::bbef75e4",
-   "opening_id": "tcp-software::Mid-Market Account Executive",
-   "company": "TCP Software",
-   "company_id": "tcp-software",
-   "title": "Mid-Market Account Executive",
    "family": "gtm",
    "quota_carrying": true,
    "seniority": "mid",
@@ -264426,38 +264162,6 @@
    "read_by": "page-reader",
    "opening_postings": 2,
    "opening_locations": 2
-  },
-  {
-   "id": "tcp-software::Associate Growth Account Executive::e6f02f37",
-   "opening_id": "tcp-software::Associate Growth Account Executive",
-   "company": "TCP Software",
-   "company_id": "tcp-software",
-   "title": "Associate Growth Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "junior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Lahore, Punjab, Pakistan",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://tcpsoftware.com/careers/",
-   "sector": "General Gov",
-   "category": "HR & Workforce",
-   "also": null,
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 1
   },
   {
    "id": "tcp-software::Mid Market Account Executive - SLED::f8abf1b0",
@@ -281235,38 +280939,6 @@
    "also": null,
    "first_seen": "2026-09-05",
    "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "scylla-ai::Account Executive::c3d6b7ba",
-   "opening_id": "scylla-ai::Account Executive",
-   "company": "Scylla AI",
-   "company_id": "scylla-ai",
-   "title": "Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "East Coast (remote)",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://scylla.peopleforce.io/careers/v/231633-account-executive/a/new",
-   "sector": "K-12 Schools",
-   "category": "School Safety",
-   "also": null,
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader",
    "opening_postings": 1,
    "opening_locations": 1
   },
@@ -323652,5 +323324,9 @@
   "page read": 195,
   "blocked": 192,
   "unchecked": 114
+ },
+ "redrawn": {
+  "at": "2026-12-17T13:38:58Z",
+  "inputs": "86cc7a67e19a38d8990e1ddb9a6c462422386f77eced31e86f467a9d1f3fb324"
  }
 }
