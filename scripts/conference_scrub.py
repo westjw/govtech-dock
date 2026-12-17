@@ -499,18 +499,29 @@ def reach(st) -> dict:
     crawler, with no model at all, and nothing tracked written. The recheck's pages,
     then the card stage's (each candidate's own site, scrub_cards.reach) and the dates
     stage's (each row's organiser pages, scrub_dates.reach) and the facts stage's (each
-    conference's organiser pages, scrub_facts.reach) inside the same minutes."""
+    conference's organiser pages, scrub_facts.reach) inside the same minutes. A host
+    that turned the crawler away in one step is not asked by a later one, as in a live
+    run (round-5 review: a host that answered the recheck 429 was asked again by the
+    dates reach and again by the facts reach in one press)."""
     started = time.monotonic()
     rep = recheck(st, write=False)
+    turned = turned_away(st, rep)
+
+    def more(got: dict) -> None:
+        for r in got.get("refused") or []:
+            if isinstance(r, dict) and r.get("status") in TURNED and r.get("host"):
+                turned.setdefault(str(r["host"]).lower().removeprefix("www."), r["status"])
     if "cards" in st.stages:
         rep["cards"] = scards.reach(started + float(st.recheck_minutes) * 60, today=st.today,
-                                    limit=st.limits["cards"])
+                                    limit=st.limits["cards"], turned=dict(turned))
+        more(rep["cards"])
     if "dates" in st.stages:
         rep["dates"] = sdates.reach(started + float(st.recheck_minutes) * 60, today=st.today,
-                                    limit=st.limits["dates"])
+                                    limit=st.limits["dates"], turned=dict(turned))
+        more(rep["dates"])
     if "facts" in st.stages:
         rep["facts"] = sfacts.reach(started + float(st.recheck_minutes) * 60, today=st.today,
-                                    limit=st.limits["facts"])
+                                    limit=st.limits["facts"], turned=dict(turned))
     rep["not_built"] = [s for s in st.stages if s not in RUNNERS]
     return rep
 

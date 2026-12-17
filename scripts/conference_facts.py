@@ -31,11 +31,14 @@ from last year's prospectus never sits beside this year's.
 
 THE WEEKLY SCRUB READS THEM TOO (scripts/scrub_facts.py, round 5 of the move to
 GitHub Actions, 2026-12-17), through apply_reads() - the same door as data, which
-apply() prints as it always printed - with `strict` on: a cost's figure a whole
-number in a quote of a sentence that says what it is for, a deadline's month and day
-in its quote and every year there its own (a quote with no year is held), who attends
-only in the quote's own words. A hand read meets the door it always met until the
-owner rules on G1.4. The brief compares editions as YEARS.
+apply() prints as it always printed - with `strict` on: a cost's every figure a sum
+its quote states WITH ITS CURRENCY MARK (never a booth's 10x10, a date's day, the
+year or a head count), in a quote of a sentence holding every word of what it is
+for; a deadline's month and day in its quote and every year there its own (a quote
+with no year is held); who attends and the organiser only in the quote's own words,
+and attendance only a head count the quote gives (never a year or a date's day). A
+hand read meets the door it always met until the owner rules on G1.4. The brief
+compares editions as YEARS.
 """
 from __future__ import annotations
 
@@ -106,8 +109,17 @@ RULES = INTRO + FETCH + HAND_SHAPE + "Rules: " + READING_RULES + HAND_EDITION + 
 # against "A 10x10 booth is $2,950." by digit substring; a deadline against "Early bird
 # ends soon"; "50,000 attendees" against "Join us in Chicago").
 MIN_COST_QUOTE = 25            # characters: promote_cards.MIN_QUOTE, a sentence and not a bare "$595"
-_NUMBER = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?")
-_YEAR = re.compile(r"(?<![\d$,.])((?:19|20)\d\d)(?![\d,])")
+_NUM = r"\d+(?:,\d{3})*(?:\.\d+)?"
+_NUMBER = re.compile(_NUM)
+# A SUM, as a page states one: a number with a currency mark before it ("$2,950", "US$ 2,950",
+# "EUR 1,200", a pound or euro sign) or a currency's name after it ("2,950 USD"). The 10 of
+# a "10x10" booth, a date's 15, the year 2099 and a head count of 500 are numbers, not sums
+# (round-5 review: "$10" landed against "A 10x10 exhibit booth ... is $2,950").
+_MONEY = re.compile(rf"(?:\$|€|£|\b(?:USD|EUR|GBP|CAD)\b)\s?({_NUM})|({_NUM})\s?(?:USD|EUR|GBP|CAD)\b", re.I)
+# a year: four digits, never part of a sum or a longer number ("$2,099", "12,099"); a
+# comma after it is a sentence's ("March 1, 2099, at noon"), one before a digit is a
+# number's ("2099,500")
+_YEAR = re.compile(r"(?<![\d$,.])((?:19|20)\d\d)(?!\d|,\d)")
 _STOP = {"the", "and", "for", "per", "with", "each", "all", "any", "one", "not", "from", "are", "its", "our",
          "your", "this", "that", "who", "may", "can", "will", "has", "have", "into", "than", "off", "out"}
 _MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september",
@@ -126,16 +138,38 @@ def digits(s: str) -> str:
     return re.sub(r"[^0-9]", "", s or "")
 
 
+def _whole(n: str) -> str:
+    n = n.replace(",", "")
+    if "." in n:
+        n = n.rstrip("0").rstrip(".")
+    return n.lstrip("0") or "0"
+
+
 def numbers(s) -> set:
     """Every number in `s` as a whole number ("$2,950.00" is 2950, "10x10" is 10 twice):
     "$1,010" is not in "A 10x10 booth is $2,950." though its digits are."""
-    out = set()
-    for m in _NUMBER.finditer(str(s or "")):
-        n = m.group(0).replace(",", "")
-        if "." in n:
-            n = n.rstrip("0").rstrip(".")
-        out.add(n.lstrip("0") or "0")
-    return out
+    return {_whole(m.group(0)) for m in _NUMBER.finditer(str(s or ""))}
+
+
+def money(s) -> set:
+    """Every SUM in `s` (_MONEY: a number with its currency mark) as a whole number:
+    "A 10x10 booth is $2,950." states 2950 and no other sum, so "$10" is not in it."""
+    return {_whole(m.group(1) or m.group(2)) for m in _MONEY.finditer(str(s or ""))}
+
+
+def counts(s) -> set:
+    """The numbers in `s` that can be a HEAD COUNT: every number but a sum, a year, a
+    date's day ("March 15", "15 March", "3/15"), a time and a size ("10x10"). "2099
+    attendees" is not in "the 2099 Gamma Expo", nor "15 attendees" in "closes March 15"."""
+    t = _MONEY.sub(" ", str(s or ""))
+    t = re.sub(r"\b\d+\s?[x×]\s?\d+\b", " ", t, flags=re.I)
+    t = _YEAR.sub(" ", t)
+    names = "|".join(sorted({m for full in _MONTHS for m in (full, full[:3])} | {"sept"}, key=len, reverse=True))
+    t = re.sub(rf"\b(?:{names})\.?,?\s+\d{{1,2}}(?:st|nd|rd|th)?(?:\s*[-–]\s*\d{{1,2}})?\b", " ", t, flags=re.I)
+    t = re.sub(rf"\b\d{{1,2}}(?:st|nd|rd|th)?(?:\s*[-–]\s*\d{{1,2}}(?:st|nd|rd|th)?)?\s+(?:of\s+)?(?:{names})\b", " ",
+               t, flags=re.I)
+    t = re.sub(r"\b\d{1,2}[:/]\d{1,2}(?:[:/]\d{2,4})?\b", " ", t)
+    return numbers(t)
 
 
 def _stem(w: str) -> str:
@@ -178,17 +212,32 @@ def date_in(quote, day: dt.date) -> bool:
     return any(re.search(pat, q, re.I) for pat in pats)
 
 
-def strict_cost(c: dict) -> str:
-    """Why a cost does not hold under the scrub's door (whole numbers, a sentence that
-    says what it is for), or ""."""
+def cost_problem(c: dict) -> tuple[str, str]:
+    """(a code, why) a cost does not hold under the scrub's door, or ("", ""): THE ONE RULE
+    the scrub grounds a cost by and its door checks (round-5 review: the two disagreed, and
+    one cost the door refused voided a whole Sunday's facts).
+      figure: a currency mark in the amount, and every number of the amount a SUM its
+        quote states (money(): never a booth's 10x10, a date's day, the year or a count);
+      short_quote: a quote of a sentence (MIN_COST_QUOTE), not a bare "$595";
+      not_what: EVERY word of what it is for in the quote ("Exhibit booth, member" is
+        not "Attendee registration for members is $595").
+    A sum the quote states in another order or beside another ("$2,950 / $3,400" against
+    "$3,400 for non-members and $2,950 for members") holds: a digit substring was never
+    the scrub's test."""
     what, amount, quote = (str(c.get(k) or "").strip() for k in ("what", "amount", "quote"))
+    if not CURRENCY.search(amount) or not money(amount) or not numbers(amount) <= money(quote):
+        return "figure", "its figure is not a sum its quote states with its currency mark"
     if len(quote) < MIN_COST_QUOTE:
-        return f"its quote is under {MIN_COST_QUOTE} characters: a bare figure says nothing of what it is for"
-    if not numbers(amount) or not numbers(amount) <= numbers(quote):
-        return "its figure is not a whole number in its quote"
-    if not says_words(quote, what):
-        return "its quote does not say what it is for"
-    return ""
+        return "short_quote", (f"its quote is under {MIN_COST_QUOTE} characters: a bare figure says nothing of "
+                               f"what it is for")
+    if not all_words_in(what, quote):
+        return "not_what", "its quote does not say what it is for in its own words"
+    return "", ""
+
+
+def strict_cost(c: dict) -> str:
+    """Why a cost does not hold under the scrub's door (cost_problem), or ""."""
+    return cost_problem(c)[1]
 
 
 def strict_deadline(d: dict) -> tuple[str, bool]:
@@ -212,25 +261,24 @@ def strict_deadline(d: dict) -> tuple[str, bool]:
 
 def strict_audience(a: dict) -> tuple[dict, list]:
     """(the audience's fields the scrub's door keeps, why each other was dropped):
-    attendance only with every figure in its quote (or, with none, its words in it);
-    who attends and whether a vendor may come only when the quote says so."""
+    attendance only with every figure a HEAD COUNT its quote gives (counts(): never a
+    year or a date's day), or, with none, its words in it; who attends, whether a vendor
+    may come and the organiser only when the quote says so in their words."""
     quote = str(a.get("quote") or "")
     keep, why = {}, []
     att = str(a.get("attendance") or "").strip()
     if att:
-        if (numbers(att) and numbers(att) <= numbers(quote)) or (not numbers(att) and all_words_in(att, quote)):
+        if (numbers(att) and numbers(att) <= counts(quote)) or (not numbers(att) and all_words_in(att, quote)):
             keep["attendance"] = att
         else:
             why.append("attendance is not in its quote")
-    for k in ("who", "vendors"):
+    for k in ("who", "vendors", "organiser"):
         v = str(a.get(k) or "").strip()
         if v:
             if all_words_in(v, quote):
                 keep[k] = v
             else:
                 why.append(f"{k} is not in its quote")
-    if str(a.get("organiser") or "").strip():
-        keep["organiser"] = str(a["organiser"]).strip()
     return keep, why
 
 
@@ -273,7 +321,9 @@ def check_read(r: dict, on_file: dict | None, strict: bool = False) -> tuple[dic
             bad.append(f"{tag}: cost {what!r} has no http(s) source"); continue
         if not CURRENCY.search(amount) or not digits(amount):
             bad.append(f"{tag}: {amount!r} carries no currency and figure"); continue
-        if digits(amount) not in digits(quote):
+        # the hand door's figure test; the strict door's is cost_problem's sums, which
+        # replace it (a digit substring refused "$2,950 / $3,400" against "$3,400 ... $2,950")
+        if not strict and digits(amount) not in digits(quote):
             bad.append(f"{tag}: {amount!r} is not in its quote"); continue
         why = strict and strict_cost(c)
         if why:
@@ -341,13 +391,14 @@ def size(facts: dict | None) -> int:
 
 def apply_reads(reads: list, write: bool, by: str, *, strict: bool = False,
                 today: dt.date | None = None) -> dict:
-    """THE DOOR, as data: {landed: [tags], refused: [lines], items: {tag: items kept},
-    error: the journal's refusal or None}. `landed` is what lands, or on a look
+    """THE DOOR, as data: {landed: [tags], refused: [lines], refused_by: {tag: how many
+    of its items it refused}, items: {tag: items kept}, error: the journal's refusal or
+    None}. `landed` is what lands, or on a look
     (write False) what would. Writes only with `write` and something to land, through
     admin.save_decisions (the journal first). `strict`: check_read's, the weekly
     scrub's door. apply() prints this as it always printed."""
     import admin
-    out = {"landed": [], "refused": [], "items": {}, "error": None}
+    out = {"landed": [], "refused": [], "refused_by": {}, "items": {}, "error": None}
     if not isinstance(reads, list):
         out["error"] = "the reads must be a JSON list of reads"
         return out
@@ -362,6 +413,8 @@ def apply_reads(reads: list, write: bool, by: str, *, strict: bool = False,
                 out["refused"].append(f"{r.get('tag')!r}: not a conference in the catalogue"); continue
             got, bad = check_read(r, facts.get(r["tag"]), strict=strict)
             out["refused"] += bad
+            if bad:
+                out["refused_by"][r["tag"]] = out["refused_by"].get(r["tag"], 0) + len(bad)
             if got:
                 facts[r["tag"]] = {**got, "read_on": on, "by": by}
                 out["landed"].append(r["tag"])

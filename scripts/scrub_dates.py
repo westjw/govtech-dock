@@ -1390,14 +1390,16 @@ def _door(rep: dict, work: pathlib.Path, today: dt.date, reads: list, write: boo
 
 # ------------------------------------------------------------------ the reach check
 
-def reach(deadline: float, *, today: dt.date | None = None, limit: int | None = None, also=()) -> dict:
+def reach(deadline: float, *, today: dt.date | None = None, limit: int | None = None, also=(),
+          turned: dict | None = None) -> dict:
     """What this stage would fetch, fetched: each row's pages through the same crawler,
-    no model, nothing written. For the orchestrator's reach check."""
+    no model, nothing written. For the orchestrator's reach check. `turned`, as run()'s:
+    the hosts an earlier step of this check was turned away by, never asked."""
     today = today or dt.date.today()
     q = queue(today, sc.read_tries(), _cap(limit), also)
     rep = {"rows": 0, "read": 0, "fetched": 0, "hosts": [], "refused": [], "stopped": ""}
     log: list = []
-    f = Fetcher()
+    f = Fetcher(turned)
     with sc.fetches(deadline, log):
         for it in q["items"]:
             try:

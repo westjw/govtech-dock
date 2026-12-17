@@ -1057,15 +1057,26 @@ def _dry(rep: dict, proposals: list, would: list, spelled_by: dict) -> None:
 
 # ------------------------------------------------------------------ the reach check
 
-def reach(deadline: float, *, today: dt.date | None = None, limit: int | None = None) -> dict:
+def reach(deadline: float, *, today: dt.date | None = None, limit: int | None = None,
+          turned: dict | None = None) -> dict:
     """What this stage would fetch, fetched: each candidate's own site through the same
-    crawler (read_site), no model, nothing written. For the orchestrator's reach check."""
+    crawler (read_site), no model, nothing written. For the orchestrator's reach check.
+    `turned`, as run()'s: the hosts an earlier step of this check was turned away by,
+    listed and never asked."""
+    turned = {str(h).lower().removeprefix("www."): s for h, s in (turned or {}).items() if s in REFUSALS}
     today = today or dt.date.today()
     q = queue(agents.load(), sc.read_tries(), today, _cap(limit))
     rep = {"sites": 0, "read": 0, "fetched": 0, "hosts": [], "refused": [], "stopped": ""}
     log: list = []
     with sc.fetches(deadline, log):
         for it in q["items"]:
+            was = turned.get(sc.host_of(_url(it["website"])).removeprefix("www."))
+            if was:
+                rep["sites"] += 1
+                one = {"host": sc.host_of(_url(it["website"])), "status": was}
+                if one not in rep["refused"]:
+                    rep["refused"].append(one)
+                continue
             mark = len(log)
             try:
                 pages, _m, why = _read(_url(it["website"]))

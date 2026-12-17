@@ -3875,12 +3875,18 @@ Built in round 5 (2026-12-17), the facts stage:
   (two tiers deep) whose words or address name exhibit, sponsor, prospectus, booth,
   floor, registration, rates, fees, attend and the like - never a sign-in, policy,
   cart, search or news page - the strongest first, on the organiser's registered
-  domain or the exhibitor page's host; at most 8 asked and 6 sent a conference, 120 a
-  run, 7,000 characters a page. Never a PDF: a PDF's address is listed to the reader
-  and may land as a LINK. A followed link whose final address left the organiser's
-  site is not read. A host that turned us away is asked once a run (www and the bare
-  name as one), never another way, listed by host and status, and rests with its
-  conference; one an earlier stage was turned away by this run is not asked at all.
+  domain or the exhibitor page's host (on an event platform many organisations share,
+  only under the folder of the catalogue's own page there); at most 8 asked and 6
+  sent a conference, 120 a run, 7,000 characters a page. Never a PDF, nor a link
+  whose words or address name a file ("PDF, 14 MB", a download manager's "?wpdmdl="):
+  its address is listed to the reader and may land as a LINK. Every page but the
+  catalogue's two is fetched with read_page's `keep_to`, so a redirect off the
+  organiser's site is refused before that site is asked anything, its robots.txt
+  included. A host that turned us away is asked once a run (www and the bare name as
+  one), never another way, listed once by host and status, and rests with its
+  conference - the host that REFUSED (read_page's "at": a catalogue page that
+  redirects to a refusing site does not turn the organiser away); one an earlier
+  stage was turned away by this run is not asked at all, in a run or a reach press.
 - **A reader** (`conf-facts`) gets the pages numbered, each with its links, and
   answers costs, links, deadlines, who attends and the edition with the line naming
   it, each fact with its page NUMBER and quote. **A confirmer** (`conf-facts-confirm`)
@@ -3893,36 +3899,49 @@ Built in round 5 (2026-12-17), the facts stage:
 - **The read is built in code** (`ground`, `confirmed_items`, `merge`, `build`), never
   copied from an answer. A fact's page is a number that was sent and its source is
   THAT page's final address; its quote is on that page as whole words (300 characters
-  at most); a cost's every number is a WHOLE number in its quote ("$1,010" is not in
-  "A 10x10 booth ... $2,950"), in a quote of 25 characters or more that says what it
-  is for; a link is an address that page lists, or a sent page's own; a deadline's
-  month and day are in its quote and every year there is the date's own - a quote
-  naming no year is HELD (G2.4); attendance's figures are in its quote, and who
-  attends and whether a vendor may come only in its words; no address, phone or
-  person (an honorific, a name its page prints beside a title or a way to reach them,
-  a mailto: or a person's own page) in any of it. Then the confirmer must keep the
-  same item: keep === true, one entry for the id, its own words on the same page
-  passing the same checks. A silent confirmer is not agreement. The whole read is
+  at most); a cost is `conference_facts.cost_problem`, the door's own rule - every
+  number of its amount a SUM its quote states with its currency mark ($, EUR, USD ...:
+  "$10" is not in "A 10x10 booth ... $2,950", nor "$15" in "closes March 15"), in a
+  quote of 25 characters or more holding EVERY word of what it is for, and a quote
+  naming a year names only the edition's - a cost off a page that never names the
+  edition's year is HELD (`cost_no_year`, under `FACTS_EDITION_UNSTATED`); a link is
+  an address that page lists, or a sent page's own; a deadline's month and day are in
+  its quote and every year there is the date's own - a quote naming no year is HELD
+  (G2.4); attendance is a head count its quote gives (never a year, a date's day or a
+  sum), and who attends, whether a vendor may come and the organiser only in its
+  words; no address, phone or person in any of it - an honorific, a name its page
+  prints beside a title or a way to reach them, a mailto:, or a person's own page by
+  its address (under a staff, team or people folder, or a page whose own name reads
+  as a person's). Then the confirmer must keep the same item: keep === true, one
+  entry for the id, its own words on the same page passing the same checks (who
+  attends: only the fields its words hold). A silent confirmer is not agreement. The
+  whole read is
   HELD with a code when no page states its edition (`FACTS_EDITION_UNSTATED = "hold"`
   until his answer: the hand rule's year on file is never taken), the two editions
   differ, either line naming it is off its page, confirmed is not true, the confirmer
   kept nothing, it is for an edition before the next one on file or older than the
   facts on file, or it is THINNER than the facts on file for the same edition (G2.3:
-  costs, links, deadlines and who attends counted; the file is left byte for byte). A
-  read whose edition no page states, or that could never land, is not sent to the
-  confirmer.
-- **The door is `conference_facts.apply_reads(strict=True)`**: a look, a read it
-  refuses whole dropped and listed, a look again, the facts it keeps compared
-  conference by conference with what was handed over (`size`), then the write through
-  admin.save_decisions (journalled), compared again; any difference writes nothing
-  and the run's alarm says so. A dry run only looks.
+  fewer of any kind - costs, links, deadlines, who attends' fields - or one on file
+  left out, never the total alone; the file is left byte for byte). A read whose
+  edition no page states, or that could never land, is not sent to the confirmer.
+  When the run's minutes or money run out between the two readers, the conference is
+  neither held nor stamped: the next run asks it again.
+- **The door is `conference_facts.apply_reads(strict=True)`**: a look; a read it
+  refuses whole OR IN PART (its `refused_by`) is held for him (`door_refused`) and the
+  rest looked at again; the facts it keeps compared conference by conference with
+  what was handed over (`size`), then the write through admin.save_decisions
+  (journalled), compared again; any difference there writes nothing and the run's
+  alarm says so. The strict door drops the hand door's digit-substring amount test
+  (ground and the door use one rule). A read handed over and not written keeps no
+  digest, so its pages are asked again after its rest. A dry run only looks.
 - **conference_facts, for the scrub and by hand**: `RULES` is now `READING_RULES`
   and the hand-only lines, and the hand brief prints exactly what it printed (the
   selftest pins its hash). `apply_reads()` returns {landed, refused, items, error};
   `apply()` prints it as it always printed, except that a cost missing a field is
   refused without printing its quote (it printed the whole cost) and a JSON object
   where the list belongs is refused (it crashed). The strict checks (`strict_cost`,
-  `strict_deadline`, `strict_audience`) apply only when the scrub asks; a hand read
+  `strict_deadline`, `strict_audience`, `cost_problem`, `money`, `counts`) apply only
+  when the scrub asks; a hand read
   lands as it always did until he rules on G1.4. `brief()` compares editions as
   YEARS: as strings "2027" sorted before "2027 Winter Training Institute", so a
   conference read for its 2027 edition was back in the next day's brief.
@@ -3943,14 +3962,26 @@ Built in round 5 (2026-12-17), the facts stage:
   (`past_edition`, the brief's own rule); an unchanged page set rests without a call,
   as in the dates stage; an unusable answer rests 28 days; links are followed two
   tiers deep inside the 8-page limit; EVERY year in a deadline's quote must be the
-  date's; the claim ids are numbered in code; an organiser is kept only when its page
-  or its quote names it; and the person check reads signals (a title, a way to reach
-  them, an honorific) as the card stage's does, so a bare name with no such signal
-  beside it on any page is not caught.
+  date's; the claim ids are numbered in code; an organiser is kept only when both
+  readers' quotes name it; and the person check reads signals (a title, a way to
+  reach them, an honorific, a person's page by its address) as the card stage's
+  does, so a bare name with no such signal beside it on any page is not caught (that
+  needs a model's flag, critique 3).
+- **Round-5 review fixes (2026-12-17)**, two blind reviewers, 15 findings: amounts as
+  sums with a currency mark, every word of what a cost is for, attendance as a head
+  count, the organiser in the quote's words, the thin hold by kind and item, one
+  amount rule for ground and the door, a door that holds only the conference it
+  refuses, a cost off a yearless page held, the confirmer's half checked item by
+  item, `keep_to` on every followed page, a platform's other organisations and file
+  links never fetched, a person's page by its address, a stopped run's conference
+  not held, the reach press handing on turned-away hosts, and each refusing host
+  listed once. Each has a check case that fails without its fix; the checks gained
+  `check_the_ci_facts_door_holds_only_the_conference_it_refuses` and
+  `check_the_facts_stage_reads_only_the_conferences_own_pages`.
 
 Still to build: only the trigger, when he says go. His answers pending for this stage:
-`FACTS_EDITION_UNSTATED` (a read whose edition no page states: held, as now, or the
-year on file), G1.4 (hold hand reads of conference facts to the scrub's strict door
+`FACTS_EDITION_UNSTATED` (a read whose edition no page states, and a cost read off a
+page that never names the edition's year: held, as now, or the year on file), G1.4 (hold hand reads of conference facts to the scrub's strict door
 too), and G2.3 and G2.4 as built (a thinner re-read held; a deadline whose line names
 no year held) unless he says otherwise.
 **Nothing is pressed and nothing is scheduled until the owner says so.**

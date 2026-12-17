@@ -154,9 +154,12 @@ def read(url: str, max_chars: int = 12000, links: bool = True, keep_to: str = ""
      why}. status is "ok" only for an HTML page with at least THIN characters
      of text; everything else says what happened and carries no text but a
      thin page's (so a caller can say what it drew, and send nothing).
-     `keep_to`: a registered domain every hop must stay on, else off_site."""
+     `keep_to`: a registered domain every hop must stay on, else off_site.
+     "at": the last address a hop came to - for a refusal, the address that
+     refused, which a redirect can make another site's than the one asked
+     (the facts stage blames that host, round-5 review)."""
     out = {"url": url, "title": "", "text": "", "chars": 0, "whole": False, "links": [],
-           "status": "", "retry_after": None, "why": ""}
+           "status": "", "retry_after": None, "why": "", "at": url}
     skip = not_a_page(url)
     if skip:
         out.update(status="not_html", why=skip)
@@ -166,6 +169,7 @@ def read(url: str, max_chars: int = 12000, links: bool = True, keep_to: str = ""
         return out
 
     def may(u: str) -> None:
+        out["at"] = u
         _refuse_files(u)
         if keep_to and not on_domain(u, keep_to):
             raise LeadsOff(f"a redirect to {u[:160]}: not on {keep_to}")

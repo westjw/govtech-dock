@@ -33,16 +33,23 @@ WHAT IT DOES, the local task's Stage A in code:
     unusable or too long rests REST_DAYS, and so does every conference on a host that
     turned the crawler away in a resting try.
   - THE PAGES through read_page.read() (robots.txt at every hop, our crawler's name,
-    never a PDF or a document): the row's url, its exhibitor page and the pages the
-    facts on file were read off, then links on the organiser's own site (or the
-    exhibitor page's host) whose address or words say exhibit, sponsor, prospectus,
-    booth, floor, register, rates, fees, pricing, attend, faq, expo, deadline or hotel,
-    the exhibitor-ish first. At most FETCH_MAX asked and SEND_MAX sent a conference,
-    RUN_FETCHES a run, each page PAGE_CHARS characters. A host that turns us away
-    (robots, 401, 403, 429) is asked once a run - never again by this stage or a later
-    one, and not at all when an earlier stage was turned away by it - listed by host
-    and status, and rests. A PDF is never fetched but stays in its page's links, so a
-    prospectus can land as a LINK.
+    never a PDF or a document): the row's url and its exhibitor page (the catalogue's
+    own two), the pages the facts on file were read off, then links on the organiser's
+    own site (or the exhibitor page's host) whose address or words say exhibit,
+    sponsor, prospectus, booth, floor, register, rates, fees, pricing, attend, faq,
+    expo, deadline or hotel, the exhibitor-ish first. Every page but the catalogue's
+    two is fetched with read()'s keep_to, so a redirect off the organiser's site is
+    refused BEFORE that host is asked anything, and its final address must be one of
+    the conference's own (followable()). On an event platform many organisations
+    share (scrub_dates.PLATFORMS: an a2z sNN host, web.cvent.com) only the pages under
+    the catalogue page's own folder there are followed. A link whose words or address
+    name a file ("PDF", a download) is never fetched. At most FETCH_MAX asked and
+    SEND_MAX sent a conference, RUN_FETCHES a run, each page PAGE_CHARS characters. A
+    host that turns us away (robots, 401, 403, 429) - the host that refused, not the
+    one a redirect began at - is asked once a run, never again by this stage or a
+    later one, and not at all when an earlier stage was turned away by it; listed by
+    host and status, and it rests. A PDF is never fetched but stays in its page's
+    links, so a prospectus can land as a LINK.
   - THE READER (conf-facts): the costs, links, deadlines and who attends, each with the
     NUMBER of the page it is on and the words that state it, and the edition with the
     line that names its year. The facts on file are never sent.
@@ -103,15 +110,36 @@ ROOM_CONFIRM = 4000            # ... and of the confirmer's
 CLAIM_WORST = 700              # characters one claim line can take, for the confirmer's worst case
 REST_DAYS = sc.REST_DAYS
 REFUSALS = sd.REFUSALS
+# a call that came back so because THE RUN stopped (its money or minutes, or the API
+# failed), not because of the conference: one cut there between its two readers is not
+# held for him and not stamped, and the next run asks it again
+STOPS = ("cap", "failed")
 # THE OWNER'S PENDING ANSWER (critique 12, G1.4's companion): a read whose edition no
 # page states. "hold" until he says otherwise; the one other answer offered him is to
 # land it labelled "edition not stated on the page", which is not built.
+# It holds a COST read off a page that names no year as well: the edition another page
+# names is not that page's to claim (round-5 review, critique 12's own case: a yearless
+# exhibit page's prices filed as "the 2099 edition" because the home page said 2099).
 FACTS_EDITION_UNSTATED = "hold"
 
 KEYWORDS = re.compile(r"exhibit|sponsor|prospectus|booth|floor|regist|rates|fees|pricing|attend|faq|expo|"
                       r"deadline|hotel", re.I)
 STRONG = re.compile(r"exhibit|sponsor|prospectus|booth|floor", re.I)
 SKIP = re.compile(r"log-?in|sign-?in|privacy|terms|cookie|cart|sitemap|search|news|blog", re.I)
+# A LINK THAT NAMES A FILE in its words or its address (a WordPress download manager's
+# "/download/exhibitor-prospectus/?wpdmdl=1234", "Prospectus (PDF, 14 MB)"): never fetched,
+# for a PDF is never fetched whatever its address ends in (round-5 review: one was asked for
+# second and downloaded whole before its Content-Type refused it). Still listed to the
+# reader, so it can land as a LINK.
+FILE_WORDS = re.compile(r"\bpdf\b|download|wpdmdl|\.(?:pdf|docx?|xlsx?|pptx?|zip|csv)\b", re.I)
+# A PERSON'S OWN PAGE, by its address: a page under a staff, team or people folder (the
+# folder itself, a directory, is no one's page)
+PEOPLE_DIRS = {"staff", "our-staff", "team", "our-team", "people", "bio", "bios", "directory", "staff-directory",
+               "leadership"}
+# the closed class of short English words a path spells out between others ("become-an-
+# exhibitor"), which are never a name's
+_PATH_SMALL = {"a", "an", "to", "in", "on", "at", "by", "as", "is", "it", "or", "be", "we", "me", "my", "up",
+               "do", "go", "no", "so", "if"}
 
 # WHY A CONFERENCE IS HELD FOR HIM: codes, each with the sentence the summary prints
 HELD = {
@@ -121,18 +149,19 @@ HELD = {
     "edition_off_page": "a reader's line naming the edition is not on the page it names",
     "past_edition": "the pages are for an edition before the next one on file",
     "older_than_on_file": "the pages are for an older edition than the facts on file",
-    "thinner_than_on_file": "a re-read of the same edition found fewer facts than are on file: those are "
-                            "kept (G2.3)",
+    "thinner_than_on_file": "a re-read of the same edition carries fewer costs, links or deadlines than are "
+                            "on file, or leaves out one on file: those are kept (G2.3)",
     "second_dropped_all": "no fact survived the second reader",
-    "second_not_asked": "the second reader was not asked (its share or the run's cap) or its answer was unusable",
+    "second_not_asked": "the second reader's answer was not one this code could read",
     "door_refused": "the door refused it",
 }
 # A FACT HELD FOR HIM inside a read that may land
-ITEM_HELD = {"deadline_no_year": "deadline(s) whose line names no year (G2.4)"}
+ITEM_HELD = {"deadline_no_year": "deadline(s) whose line names no year (G2.4)",
+             "cost_no_year": "cost(s) read off a page that never names the edition's year (FACTS_EDITION_UNSTATED)"}
 # WHY A FACT WAS DROPPED (counted, never listed with its words)
 DROPS = ("page_not_sent", "off_page", "long_quote", "private", "person", "figure", "short_quote", "not_what",
          "bad_kind", "link_not_on_page", "bad_date", "date_not_in_quote", "year_differs", "not_in_quote",
-         "second_silent", "second_no", "second_off_page", "over_cap")
+         "second_silent", "second_no", "second_off_page", "second_field", "over_cap")
 
 # A PERSON, for the repository is public: a run of capitalised words that is not made of
 # the words of a conference, an exhibit hall or a month, printed on a line that names a
@@ -234,28 +263,69 @@ def _cap(limit) -> int:
 
 # ------------------------------------------------------------------ the pages
 
-def on_site(c: dict, url: str) -> bool:
-    """Is `url` on the organiser's own site (sd.organiser: the registered domain of the
-    row's address, or its host alone on an event platform) or the exhibitor page's host?"""
+def _folder(url) -> str:
+    """The folder of an address's path, lower case: "/clients/gamma/expo2099/public/" for
+    ".../Public/Exhibitors.aspx"."""
+    path = (read_page.up.urlsplit(str(url or "")).path or "/").lower()
+    return path[: path.rfind("/") + 1]
+
+
+def followable(c: dict, url: str) -> bool:
+    """Is `url` one of the conference's own pages: on the organiser's site (sd.organiser:
+    the registered domain of the row's address) or the exhibitor page's host - and, on an
+    event platform many organisations share (sd.on_platform: an a2z sNN host, web.cvent.com,
+    a sched.com event), only under the folder of the catalogue's own page on that host
+    ("/clients/<org>/<show>/", "/event/<id>/"), never another organisation's page there
+    (round-5 review). A catalogue page at a platform's root follows nothing there."""
     host = sd._hkey(url)
+    if not host:
+        return False
+    if sd.on_platform({"url": url}):
+        path = (read_page.up.urlsplit(str(url)).path or "/").lower()
+        return any(cf.http(b) and sd._hkey(b) == host and _folder(b) != "/" and path.startswith(_folder(b))
+                   for b in (c.get("url"), c.get("exhibitor_url")))
     ex = sd._hkey(c.get("exhibitor_url"))
-    return bool(host) and (read_page.on_domain(url, sd.organiser(c)) or (bool(ex) and host == ex))
+    return read_page.on_domain(url, sd.organiser(c)) or (bool(ex) and host == ex)
+
+
+def keep_to(c: dict, url: str) -> str:
+    """The domain every redirect hop of a followed page must stay on (read's keep_to): the
+    organiser's, or the host the link is on (the exhibitor page's, a platform's)."""
+    org = sd.organiser(c)
+    return org if read_page.on_domain(url, org) else sd._hkey(url)
+
+
+def catalogue_pages(c: dict) -> list:
+    """The catalogue's own two pages for the conference, its url and its exhibitor page,
+    each once: fetched as they are, wherever they lead."""
+    out = []
+    for u in (c.get("url"), c.get("exhibitor_url")):
+        u = str(u or "")
+        if cf.http(u) and sd._plain(u) not in {sd._plain(x) for x in out}:
+            out.append(u)
+    return out
 
 
 def seeds(c: dict) -> list:
-    """The row's url, its exhibitor page, and the pages the facts on file were read off
-    (on the organiser's site only), each once."""
+    """The catalogue's two pages, then the pages the facts on file were read off that are
+    the conference's own (followable), each once."""
     f = c.get("on_file") or {}
     srcs = [x.get("source") for g in ("costs", "deadlines", "links") for x in f.get(g) or [] if isinstance(x, dict)]
     srcs.append((f.get("audience") or {}).get("source"))
-    out, seen = [], set()
-    for i, u in enumerate([c.get("url"), c.get("exhibitor_url"), *srcs]):
+    out = catalogue_pages(c)
+    seen = {sd._plain(u) for u in out}
+    for u in srcs:
         u = str(u or "")
-        if not cf.http(u) or sd._plain(u) in seen or (i > 1 and not on_site(c, u)):
+        if not cf.http(u) or sd._plain(u) in seen or not followable(c, u):
             continue
         seen.add(sd._plain(u))
         out.append(u)
     return out
+
+
+def names_a_file(link: dict) -> bool:
+    """Does a link's words or address (its query too) name a file (FILE_WORDS)?"""
+    return bool(FILE_WORDS.search(f"{link.get('text') or ''} {link.get('href') or ''}"))
 
 
 def wanted(link: dict) -> bool:
@@ -271,10 +341,13 @@ def strength(link: dict) -> int:
 
 
 class Fetcher:
-    """Pages for this run: each address fetched once; a host that turned us away asked
-    once a run, never again and never another way; `turned`, the hosts that turned the
-    crawler away EARLIER this run (an earlier stage), never asked at all. www and the
-    bare name are one host. At most RUN_FETCHES pages are asked for."""
+    """Pages for this run: each address fetched once (for each keep_to); a host that
+    turned us away asked once a run, never again and never another way; `turned`, the
+    hosts that turned the crawler away EARLIER this run (an earlier stage), never asked
+    at all. www and the bare name are one host. At most RUN_FETCHES pages are asked for.
+    A refusal is the host's that REFUSED (read()'s "at", the last hop it came to), kept
+    in "by": a catalogue page that redirects to another site that refuses us does not
+    turn its own site away (round-5 review)."""
 
     def __init__(self, turned: dict | None = None):
         self.cache: dict = {}
@@ -285,51 +358,67 @@ class Fetcher:
     def full(self) -> bool:
         return self.fetched >= RUN_FETCHES
 
-    def get(self, url: str) -> dict:
-        key = sd._plain(url)
+    def get(self, url: str, keep_to: str = "") -> dict:
+        key = (sd._plain(url), keep_to)
         if key in self.cache:
             return self.cache[key]
         host = sd._hkey(url)
         if host in self.turned:
             pg = {"url": url, "asked": url, "status": self.turned[host], "text": "", "whole": False, "links": [],
-                  "chars": 0, "title": "", "again": True}
+                  "chars": 0, "title": "", "again": True, "by": host}
         else:
             self.fetched += 1
-            got = read_page.read(url, max_chars=PAGE_CHARS, links=True)
-            pg = {**got, "asked": url, "again": False}
+            got = read_page.read(url, max_chars=PAGE_CHARS, links=True, keep_to=keep_to)
+            pg = {**got, "asked": url, "again": False, "by": sd._hkey(got.get("at") or url) or host}
             if pg["status"] in REFUSALS:
-                self.turned[host] = pg["status"]
+                self.turned[pg["by"]] = pg["status"]
         self.cache[key] = pg
         return pg
+
+
+def refused_of(bad: list) -> list:
+    """(host, status) of each page that turned us away, the host that refused, each once."""
+    out = []
+    for g in bad:
+        if g["status"] in REFUSALS:
+            one = (g.get("by") or sd._hkey(g.get("asked") or g["url"]), g["status"])
+            if one not in out:
+                out.append(one)
+    return out
 
 
 def gather(c: dict, f: Fetcher) -> tuple[list, list]:
     """(pages to send, pages that did not read) for one conference: its seeds, then the
     links on them (and, while there is room, on the pages those lead to) that a seller
-    needs, the exhibitor-ish first; at most FETCH_MAX asked, SEND_MAX sent."""
+    needs, the exhibitor-ish first; at most FETCH_MAX asked, SEND_MAX sent. Every page
+    but the catalogue's two is fetched with keep_to, and one whose final address is not
+    the conference's own (followable) is not read."""
     seen: set = set()
     asked: list = []
     got: list = []
     pending: list = []
     own = seeds(c)
+    cat = {sd._plain(u) for u in catalogue_pages(c)}
 
     def ask(u: str) -> dict | None:
         k = sd._plain(u)
-        if k in seen or read_page.not_a_page(u) or len(asked) >= FETCH_MAX or (f.full() and k not in f.cache):
+        mine = k in cat
+        kt = "" if mine else keep_to(c, u)
+        if k in seen or read_page.not_a_page(u) or len(asked) >= FETCH_MAX or (f.full() and (k, kt) not in f.cache):
             return None
         seen.add(k)
         asked.append(u)
-        g = f.get(u)
-        if g["status"] == "ok" and u not in own and not on_site(c, g["url"]):
-            g = {**g, "status": "off_site", "text": "", "links": []}      # it led off the organiser's site
+        g = f.get(u, keep_to=kt)
+        if g["status"] == "ok" and not mine and not followable(c, g["url"]):
+            g = {**g, "status": "off_site", "text": "", "links": []}      # it led off the conference's own pages
         got.append(g)
         return g
 
     def offer(g: dict, tier: int) -> None:
         for ln in g.get("links") or []:
             href = str(ln.get("href") or "")
-            if (sd._plain(href) in seen or read_page.not_a_page(href) or not on_site(c, href)
-                    or not wanted(ln)):
+            if (sd._plain(href) in seen or read_page.not_a_page(href) or names_a_file(ln)
+                    or not followable(c, href) or not wanted(ln)):
                 continue
             pending.append((tier, -strength(ln), len(pending), href))
 
@@ -387,8 +476,9 @@ def _rules() -> str:
   the item names - no ellipsis, nothing added, nothing left out in the middle. A cost's quote is
   the sentence or the table line that holds its figure AND says what the figure is for.
 - page: the NUMBER given after PAGE for the page the item is on.
-- costs: what (who pays, for what: "Exhibit booth, 10x10, member"), and amount exactly as the
-  page writes it, with its currency mark. At most {COSTS_MAX}.
+- costs: what (who pays, for what: "Exhibit booth, 10x10, member") IN THE QUOTE'S OWN WORDS, every
+  word of it in the quote; and amount exactly as the page writes it, with its currency mark. At
+  most {COSTS_MAX}.
 - links: kind, one of {', '.join(cf.LINK_KINDS)}; url copied EXACTLY from that page's LINKS
   list, or a PAGE's own address. At most {LINKS_MAX}.
 - deadlines: what, the date as YYYY-MM-DD, and a quote holding its month, its day and its year.
@@ -532,6 +622,28 @@ def person_in(text, page_text) -> bool:
     return any(r in ppl or any(r in p or p in r for p in ppl) for r in runs)
 
 
+def person_page(url) -> bool:
+    """Is `url` a PERSON'S OWN PAGE by its address: a page under a staff, team or people
+    folder (PEOPLE_DIRS), or a page whose own name reads as a person's ("/about/<first-
+    last>", "/<first>_<last>.html")? The page's name is the path's last part, split at
+    - _ + . and title-cased for _name_runs; the short words a path spells out between
+    others are not a name's. Only the last part: a folder ("/wp-content/", "/san-diego-
+    2099/") names no one. A folder of people itself ("/about/staff") is no one's page
+    (round-5 review: a staff page linked as "Our exhibit sales team" landed as an exhibit
+    contact)."""
+    try:
+        path = read_page.up.unquote(read_page.up.urlsplit(str(url or "")).path or "")
+    except ValueError:
+        return False
+    parts = [s for s in path.lower().split("/") if s]
+    if not parts:
+        return False
+    if any(s in PEOPLE_DIRS for s in parts[:-1]):
+        return True
+    words = [w for w in re.split(r"[-_+.\s]+", re.sub(r"\.[a-z0-9]{2,5}$", "", parts[-1])) if w]
+    return bool(_name_runs(" ".join(w.title() if w not in _PATH_SMALL else "|" for w in words)))
+
+
 def _private(page_text, *texts) -> str:
     """"private" (an address or a phone), "person", or ""."""
     if any(sc.screen_problem(t) for t in texts):
@@ -577,14 +689,17 @@ def ground(kind: str, x: dict, pages: list) -> tuple[dict | None, str]:
         address an answer wrote;
       - a quote is found as whole words on that page as sent, at most QUOTE_CAP long,
         with no address, phone or person in it or in what it is filed with;
-      - a cost: a currency mark, every number of its amount a whole number in its quote,
-        a quote of a sentence (conference_facts.MIN_COST_QUOTE) that says what it is for;
+      - a cost: conference_facts.cost_problem, the door's own rule - every number of its
+        amount a SUM its quote states with its currency mark, a quote of a sentence
+        (MIN_COST_QUOTE), every word of what it is for in the quote;
       - a link: one of the link kinds, an address that page lists (or a sent page's own),
-        filed as the page spells it;
+        filed as the page spells it, and never a person's own page (person_page);
       - a deadline: its month and day in its quote and every year there the date's own;
         a quote with no year is HELD (G2.4);
-      - who attends: the quote on its page; attendance's figures in it; who and whether
-        a vendor may come only in its own words; the organiser only as its page names it."""
+      - who attends: the quote on its page; attendance a head count it gives
+        (conference_facts.counts: never a year or a date's day); who, whether a vendor
+        may come and the organiser only in its own words.
+    A cost's YEAR is dated()'s, once the edition is known."""
     n = _page_no(x.get("page"))
     if not 1 <= n <= len(pages):
         return None, "page_not_sent"
@@ -597,7 +712,7 @@ def ground(kind: str, x: dict, pages: list) -> tuple[dict | None, str]:
         url = _href(x.get("url"), pg, pages)
         if not url or not cf.http(url):
             return None, "link_not_on_page"
-        if _private(text, url, _anchor(url, pg)) or any(
+        if _private(text, url, _anchor(url, pg)) or person_page(url) or any(
                 re.sub(r"\s+", "-", r) in url.lower() or r.replace(" ", "") in url.lower() for r in people(text)):
             return None, "person"
         return {"kind": x["kind"], "url": url, "source": src}, ""
@@ -610,13 +725,13 @@ def ground(kind: str, x: dict, pages: list) -> tuple[dict | None, str]:
         p = _private(text, quote, what, amount)
         if p:
             return None, p
-        if not what or not cf.CURRENCY.search(amount) or not cf.numbers(amount) \
-                or not cf.numbers(amount) <= cf.numbers(quote):
-            return None, "figure"
-        if len(quote) < cf.MIN_COST_QUOTE:
-            return None, "short_quote"
-        if not cf.says_words(quote, what):
+        if not what:
             return None, "not_what"
+        # THE DOOR'S OWN RULE (conference_facts.cost_problem), so nothing is handed over
+        # that the door would refuse
+        code, _why = cf.cost_problem({"what": what, "amount": amount, "quote": quote})
+        if code:
+            return None, code
         return {"what": what, "amount": amount, "quote": quote, "source": src}, ""
     if kind == "deadline":
         what, date = _s(x.get("what"), 120), _s(x.get("date"), 10)
@@ -635,14 +750,12 @@ def ground(kind: str, x: dict, pages: list) -> tuple[dict | None, str]:
         if why:
             return None, "date_not_in_quote" if not cf.date_in(quote, day) else "year_differs"
         return {"what": what, "date": date, "quote": quote, "source": src}, ""
-    # who attends
+    # who attends: the door's own rule (conference_facts.strict_audience), the organiser
+    # too only in the quote's words
     a = {k: _s(x.get(k), 300) for k in ("attendance", "who", "vendors", "organiser")}
     if _private(text, quote):
         return None, _private(text, quote)
     kept, _why = cf.strict_audience({**a, "quote": quote})
-    org = kept.pop("organiser", "")
-    if org and (sc.found(org, text) or cf.all_words_in(org, quote)):
-        kept["organiser"] = org
     kept = {k: v for k, v in kept.items() if not _private(text, v)}
     if not kept:
         return None, "not_in_quote"
@@ -681,6 +794,27 @@ def reader_items(ans, pages: list) -> tuple[list, dict, list]:
     return items, drops, held
 
 
+def dated(items: list, pages: list, edition: str) -> tuple[list, dict, list]:
+    """(the reader's facts that may be the edition's, the drops by code, the facts held
+    for him): a COST whose quote names a year names the edition's alone ("year_differs"
+    otherwise), and one whose quote names none is read off a page whose words or title
+    name the edition's year - else it is HELD (cost_no_year, FACTS_EDITION_UNSTATED): the
+    year another page names is not that page's to claim (critique 12; round-5 review)."""
+    out, drops, held = [], {}, []
+    for it in items:
+        if it["kind"] == "cost":
+            ys = cf.years(it["item"]["quote"])
+            pg = pages[it["page"] - 1]
+            if ys and ys != {int(edition)}:
+                drops["year_differs"] = drops.get("year_differs", 0) + 1
+                continue
+            if not ys and not _year_word(f"{pg.get('title') or ''}\n{pg.get('text') or ''}", edition):
+                held.append("cost_no_year")
+                continue
+        out.append(it)
+    return out, drops, held
+
+
 def edition_of(ans, pages: list, only=None) -> tuple[str, str]:
     """(the edition an answer gives, "" when its line holds) or (edition, a HELD code):
     four digits, and the line naming it found on the page it names (one of `only`, when
@@ -700,11 +834,13 @@ def edition_of(ans, pages: list, only=None) -> tuple[str, str]:
     return ed, "edition_off_page"
 
 
-def confirmed_items(ans, items: list, pages: list) -> tuple[list, dict]:
+def confirmed_items(ans, items: list, pages: list, edition: str = "") -> tuple[list, dict]:
     """(the reader's facts the confirmer KEPT, each with words of its own that hold on
     the same page, as for the reader's; the drops by code). An id it is silent on, gives
     twice, or keeps with anything but true is dropped: a silent second reader is not
-    agreement."""
+    agreement. A cost's words name no year but the edition's; who attends keeps only
+    the fields the confirmer's words hold too (the organiser included), each other one
+    counted ("second_field")."""
     a = ans if isinstance(ans, dict) else {}
     rows = [x for x in (a.get("items") if isinstance(a.get("items"), list) else []) if isinstance(x, dict)]
     out, drops = [], {}
@@ -734,15 +870,19 @@ def confirmed_items(ans, items: list, pages: list) -> tuple[list, dict]:
             continue
         f = it["item"]
         if it["kind"] == "cost":
-            ok = not cf.strict_cost({**f, "quote": q})
+            ys = cf.years(q)
+            ok = not cf.strict_cost({**f, "quote": q}) and (not ys or not edition or ys == {int(edition)})
         elif it["kind"] == "deadline":
             day = dt.date.fromisoformat(f["date"])
             ok = cf.date_in(q, day) and cf.years(q) <= {day.year}
         else:
             kept, _w = cf.strict_audience({**f, "quote": q})
-            f2 = {k: v for k, v in f.items() if k in ("quote", "source") or k in kept or k == "organiser"}
-            ok = any(k in f2 for k in ("attendance", "who", "vendors", "organiser"))
+            fields = [k for k in ("attendance", "who", "vendors", "organiser") if k in f]
+            f2 = {k: v for k, v in f.items() if k in ("quote", "source") or k in kept}
+            ok = any(k in f2 for k in fields)
             if ok:
+                for _k in (k for k in fields if k not in f2):
+                    drop("second_field")
                 it = {**it, "item": f2}
         if not ok:
             drop("second_off_page")
@@ -787,11 +927,34 @@ def merge(c: dict, items: list, first, second, pages: list, today: dt.date) -> t
         return None, "edition_disagrees", drops
     if second.get("confirmed") is not True:
         return None, "not_confirmed", drops
-    kept, drops = confirmed_items(second, items, pages)
+    kept, drops = confirmed_items(second, items, pages, ed1)
     if not kept:
         return None, "second_dropped_all", drops
     read = build(c["tag"], ed1, kept)
     return read, "", drops
+
+
+def _keys(facts: dict | None) -> dict:
+    """What a conference's facts state, kind by kind, as the thin-read hold compares them:
+    each cost's sums, each link's kind and address, each deadline's date, and who
+    attends' fields."""
+    f = facts or {}
+    return {"costs": [frozenset(cf.numbers(x.get("amount"))) for x in f.get("costs") or [] if isinstance(x, dict)],
+            "links": [(x.get("kind"), sd._plain(x.get("url"))) for x in f.get("links") or [] if isinstance(x, dict)],
+            "deadlines": [str(x.get("date")) for x in f.get("deadlines") or [] if isinstance(x, dict)],
+            "audience": [k for k in ("attendance", "who", "vendors", "organiser") if (f.get("audience") or {}).get(k)]}
+
+
+def thinner(read: dict, on: dict) -> bool:
+    """Is a re-read of the SAME edition thinner than the facts on file (G2.3)? Fewer of
+    any kind (costs, links, deadlines, who attends' fields), or any one on file that it
+    leaves out - never the total alone: one cost, a link, a deadline and who attends
+    replaced three costs and a link, four for four (round-5 review)."""
+    new, old = _keys(read), _keys(on)
+    for kind in ("costs", "links", "deadlines", "audience"):
+        if len(new[kind]) < len(old[kind]) or any(k not in new[kind] for k in old[kind]):
+            return True
+    return False
 
 
 def _later_hold(c: dict, edition: str, read: dict | None = None) -> str:
@@ -803,7 +966,7 @@ def _later_hold(c: dict, edition: str, read: dict | None = None) -> str:
     nxt = cf.year_of(c.get("next_edition"))
     if nxt and int(edition) < nxt:
         return "past_edition"
-    if read is not None and on and str(on.get("edition") or "") == edition and cf.size(read) < cf.size(on):
+    if read is not None and on and str(on.get("edition") or "") == edition and thinner(read, on):
         return "thinner_than_on_file"
     return ""
 
@@ -877,7 +1040,7 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
             except sc.TimeUp:
                 budget.stopped = budget.stopped or "the run's minutes were up between two pages"
                 break
-            refused = [(sc.host_of(g.get("asked") or g["url"]), g["status"]) for g in bad if g["status"] in REFUSALS]
+            refused = refused_of(bad)                # each host once, however many pages it refused
             rep["refused_hosts"] += [{"host": h, "status": s} for h, s in refused
                                      if {"host": h, "status": s} not in rep["refused_hosts"]]
             if not pages:
@@ -919,9 +1082,14 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
                 continue
             items, drops, held_items = reader_items(ans, pages)
             drop(drops)
+            ed, why = edition_of(ans, pages)
+            if not why:
+                # A COST off a page that never names the edition's year is held for him
+                items, drops, more = dated(items, pages, ed)
+                drop(drops)
+                held_items += more
             for code in sorted(set(held_items)):
                 rep["item_held"].append({"event": tag, "code": code, "n": held_items.count(code)})
-            ed, why = edition_of(ans, pages)
             if not items:
                 rep["nothing"] += 1
                 stamps[tag] = ("nothing", REST_DAYS, refused, dg)
@@ -937,16 +1105,25 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
                                 confirm_message(c, pages, today, items, ed, _page_no(ans.get("edition_page"))
                                                 if isinstance(ans, dict) else 0),
                                 KIND_CONFIRM, ROOM_CONFIRM)
-            if st2 == "unusable":
-                rep["unusable"] += 1
-            read, why, drops = merge(c, items, ans, ans2 if st2 == "ok" else None, pages, today)
+            if st2 in STOPS:
+                # THE RUN STOPPED, NOT THE CONFERENCE (its minutes or money ran out while the
+                # reader answered, or the API failed): not held for him, not stamped - the
+                # next run asks it again, as for a conference the clock cut between pages
+                # (round-5 review: it was held and rested 28 days)
+                break
+            if st2 in ("unusable", "too_long"):
+                # an answer paid for and unusable, as the reader's: counted, and it rests
+                rep[st2] += 1
+                stamps[tag] = (st2, REST_DAYS, refused, None)
+                if budget.stopped:
+                    break
+                continue
+            read, why, drops = merge(c, items, ans, ans2, pages, today)
             drop(drops)
             why = why or _later_hold(c, ed, read)
             if why:
                 hold(tag, why)
-                # the digest only for an answer that was finished: the next run asks again
-                # about one the second reader never answered
-                stamps[tag] = ("held", REST_DAYS, refused, dg if st2 == "ok" else None)
+                stamps[tag] = ("held", REST_DAYS, refused, dg)
             else:
                 reads[tag] = read
                 stamps[tag] = ("read", 0, refused, dg)
@@ -964,7 +1141,10 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
             if tag in landed:
                 outcome, rest = "landed", 0
             elif outcome == "read":
-                outcome, rest = "held", REST_DAYS        # handed over and not written
+                # HANDED OVER AND NOT WRITTEN: it rests, and its pages are asked again after
+                # (no digest), for nothing on them was ever filed (round-5 review: an
+                # unchanged page set kept a clean read off the file for good)
+                outcome, rest, dg = "held", REST_DAYS, None
             sc.stamp(tries, STAGE, _tkey(tag), today, outcome, rest_days=rest, refused=refused, digest=dg)
         if stamps:
             try:
@@ -979,15 +1159,17 @@ def by_of(today: dt.date) -> str:
 
 
 def _door(rep: dict, today: dt.date, reads: dict, hosts: dict, write: bool) -> None:
-    """THE DOOR: a look; a read it refuses whole is dropped, listed and the rest looked at
-    again; the facts it would keep compared, conference by conference, with what was
-    handed over; then, live, the write, compared again. A dry run looks only."""
+    """THE DOOR: a look; a read it refuses whole OR IN PART is dropped, listed and the rest
+    looked at again (round-5 review: one item the door refused voided every conference's
+    facts that Sunday and raised the alarm); the facts it would keep compared, conference
+    by conference, with what was handed over; then, live, the write, compared again. A
+    dry run looks only. The alarm is for a door that disagrees with itself."""
     if not reads:
         return
     by = by_of(today)
     handed = list(reads.values())
     got = cf.apply_reads(handed, False, by, strict=True, today=today)
-    out = set(reads) - set(got["landed"])
+    out = (set(reads) - set(got["landed"])) | (set(got.get("refused_by") or {}) & set(reads))
     if out:
         for t in sorted(out):
             rep["held"].append({"event": t, "host": hosts.get(t, ""), "code": "door_refused"})
@@ -1022,14 +1204,16 @@ def _door(rep: dict, today: dt.date, reads: dict, hosts: dict, write: bool) -> N
 
 # ------------------------------------------------------------------ the reach check
 
-def reach(deadline: float, *, today: dt.date | None = None, limit: int | None = None) -> dict:
+def reach(deadline: float, *, today: dt.date | None = None, limit: int | None = None,
+          turned: dict | None = None) -> dict:
     """What this stage would fetch, fetched: each conference's pages through the same
-    crawler, no model, nothing written. For the orchestrator's reach check."""
+    crawler, no model, nothing written. For the orchestrator's reach check. `turned`, as
+    run()'s: the hosts an earlier step of this check was turned away by, never asked."""
     today = today or dt.date.today()
     q = queue(today, sc.read_tries(), _cap(limit))
     rep = {"rows": 0, "read": 0, "fetched": 0, "hosts": [], "refused": [], "stopped": ""}
     log: list = []
-    f = Fetcher()
+    f = Fetcher(turned)
     with sc.fetches(deadline, log):
         for c in q["items"]:
             if f.full():
@@ -1043,7 +1227,7 @@ def reach(deadline: float, *, today: dt.date | None = None, limit: int | None = 
             rep["rows"] += 1
             rep["read"] += bool(pages)
             for g in bad:
-                one = {"host": sc.host_of(g.get("asked") or g["url"]), "status": g["status"]}
+                one = {"host": g.get("by") or sd._hkey(g.get("asked") or g["url"]), "status": g["status"]}
                 if one not in rep["refused"]:
                     rep["refused"].append(one)
     rep["fetched"] = len(log)
