@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "More visibility, more control: Introducing the latest enhancements to Maintenance Manager",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://www.brightlysoftware.com/blog/more-visibility-more-control-introducing-the-latest-enhancements-to-maintenance-manager"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.brightlysoftware.com/index%2Ephp/blog/three-key-considerations-for-choosing-an-asset-management-software-partner"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-14",
-   "headline": "From workforce pressure to smarter operations: How technology is changing senior living",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.brightlysoftware.com/blog/from-workforce-pressure-to-smarter-operations-how-technology-is-changing-senior-living"
   }
  ],
  "profile": {

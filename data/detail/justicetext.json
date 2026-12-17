@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Law Office of Joel Chorny: A modern defense practice takes on digital discovery",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://justicetext.com/blog/joel-chorny"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "What we learned in Des Moines from Iowa's public defenders",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://justicetext.com/blog/iowa-public-defenders"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "JusticeText rolls out AI-powered bodycam transcription for Kentucky public defenders",
+   "kind": "product",
+   "kind_rule": "rolls out",
+   "url": "https://justicetext.com/blog/kentucky-dpa"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -64,24 +91,6 @@
    "url": "https://justicetext.com/blog/seed-round-announcement"
   },
   {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "Law Office of Joel Chorny: A modern defense practice takes on digital discovery",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://justicetext.com/blog/joel-chorny"
-  },
-  {
-   "date": "2026-05-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "JusticeText rolls out AI-powered bodycam transcription for Kentucky public defenders",
-   "kind": "product",
-   "kind_rule": "rolls out",
-   "url": "https://justicetext.com/blog/kentucky-dpa"
-  },
-  {
    "date": "2026-05-20",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://justicetext.com/blog/mexico-city-retreat-2023"
-  },
-  {
-   "date": "2026-05-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "DuPage County Public Defender adopts high-tech solution for video evidence review",
-   "kind": "contract",
-   "kind_rule": "adopts",
-   "url": "https://justicetext.com/blog/dupage-county"
   }
  ],
  "profile": {

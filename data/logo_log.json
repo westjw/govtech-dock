@@ -10000,5 +10000,24 @@
   "url": "https://overgrad.com/images/og-default.png",
   "sha256": "d1e87a36b85fd12ad1f862f09309aafc6fffd4e9eec1df2a804b34d5433c691e",
   "review": true
+ },
+ "vulcan-technologies": {
+  "ok": true,
+  "note": "https://vulcan.ai/favicon.png",
+  "site": "https://vulcan.ai",
+  "on": "2026-12-17",
+  "via": "declared-icon",
+  "url": "https://vulcan.ai/favicon.png",
+  "sha256": "07253291ca3173ef916615fa3fe121a0b85c56cedd833e63d4717a5b496fc97a",
+  "review": true
+ },
+ "trueroll": {
+  "ok": true,
+  "note": "https://static.wixstatic.com/media/3c8862_bd69b2cd2c7a4ed195c930879866a121%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_",
+  "site": "https://www.trueroll.io",
+  "on": "2026-12-17",
+  "via": "declared-icon",
+  "url": "https://static.wixstatic.com/media/3c8862_bd69b2cd2c7a4ed195c930879866a121%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/3c8862_bd69b2cd2c7a4ed195c930879866a121%7Emv2.png",
+  "sha256": "87deed01a56c78827b592accec865d72f3afa7cbcdcb7036ea1dfae675204f90"
  }
 }

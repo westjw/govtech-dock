@@ -1,8 +1,17 @@
 {
  "news": [
   {
-   "date": "2026-12-14",
+   "date": "2026-12-16",
    "date_source": "near-h1",
+   "first_seen": "2026-12-16",
+   "headline": "The Long-Term Value of Connected Parking",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hubparking.com/news/the-long-term-value-of-connected-parking/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "index-text",
    "first_seen": "2026-12-14",
    "headline": "5 reasons to visit HUB & FAAC Technologies at Intersec Dubai",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hubparking.com/news/new-caat-torino-case-study-digitalizing-access-management-for-the-agri-food-hub/"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "HUB Parking Technology Broadens Collaboration with TPS Traffic & Parking Systems in Australia",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.hubparking.com/news/hub-parking-broadens-collaboration-with-tps-traffic-and-parking-systems-in-australia/"
   }
  ],
  "profile": {

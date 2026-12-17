@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "card-date",
+   "first_seen": "2026-12-16",
+   "headline": "Clearing the Road Before You Roll Out: The Fire Chief\u2019s Guide to Quicker Station Exits",
+   "kind": "product",
+   "kind_rule": "Roll Out",
+   "url": "https://miovision.com/blog/fire-chiefs-guide-quicker-station-exits/"
+  },
+  {
    "date": "2026-11-07",
    "date_source": "card-date",
    "first_seen": "2026-11-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://miovision.com/blog/intelligent-traffic-management/"
-  },
-  {
-   "date": "2026-04-15",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "Transportation Technology Stack: A Framework for Orchestrated Cities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://miovision.com/blog/transportation-mobility-stack/"
   }
  ],
  "profile": {

@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Requisition Management Software: What It Does and How to Choose",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jaggaer.com/blog/requisition-management-software"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "How to Improve RFP Process: A Step-by-Step Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jaggaer.com/blog/how-to-improve-rfp-process"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jaggaer.com/blog/supply-chain-ai-agents"
-  },
-  {
-   "date": "2026-12-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "AI Direction in Source-to-Pay: Where the Industry Is Actually Heading in 2027",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jaggaer.com/blog/ai-in-source-to-pay"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-08",
-   "headline": "Demand Forecasts Only Work If Your Suppliers Are Ready: Onboard Now, Scale Later",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jaggaer.com/blog/supplier-onboarding-before-demand-upswing"
   }
  ],
  "profile": {

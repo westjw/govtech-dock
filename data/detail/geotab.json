@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "EV range drops in the cold. How do models with heat pumps compare?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geotab.com/blog/ev-heat-pump-range-efficiency/"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.geotab.com/blog/pre-trip-inspection-cdl/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "index-text",
-   "first_seen": "2026-10-29",
-   "headline": "9 best DOT compliance software tools for fleets [2026]",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.geotab.com/blog/best-dot-compliance-software/"
   }
  ],
  "profile": {

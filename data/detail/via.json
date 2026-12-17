@@ -1,8 +1,17 @@
 {
  "news": [
   {
-   "date": "2026-12-10",
+   "date": "2026-12-16",
    "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "2026: A year of moving transit forward.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridewithvia.com/resources/2026-a-year-of-moving-transit-forward"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "time",
    "first_seen": "2026-12-10",
    "headline": "Rethinking public transit in a changing Rochester",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridewithvia.com/resources/via-partners-with-detroit-public-schools-community-district-to-deliver-critical-transportation-for-students-experiencing-housing-instability"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "time",
-   "first_seen": "2026-11-10",
-   "headline": "Designing Service-to-Service Networking - Via's Internal Communication Layer",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ridewithvia.com/resources/designing-service-to-service-networking-vias-internal-communication-layer?hsLang=en"
   }
  ],
  "profile": {

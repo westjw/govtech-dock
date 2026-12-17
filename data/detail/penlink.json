@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Social Media Investigations: Why Public and Private Data Work Better Together",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.penlink.com/blog/social-media-investigations/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.penlink.com/blog/human-machine-teaming/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Seguridad de centros de datos: por qu\u00e9 es ante todo un problema de inteligencia",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.penlink.com/blog/seguridad-centros-datos/"
   }
  ],
  "profile": {

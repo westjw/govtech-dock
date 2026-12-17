@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Connecting the Dots in Elder Fraud: How Flashpoint Supports NEFCC Investigations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://flashpoint.io/blog/connecting-the-dots-in-elder-fraud-how-flashpoint-supports-nefcc-investigations/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/2026-holiday-threat-assessment/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-25",
-   "headline": "How to Evaluate a Threat Intelligence Platform in 2027",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://flashpoint.io/blog/how-to-evaluate-a-threat-intelligence-platform-in-2027/"
   }
  ],
  "profile": {

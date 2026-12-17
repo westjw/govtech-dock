@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "Netchex vs. Complete Payroll: Which HR and Payroll Platform Is Right for Your Business in 2026?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/netchex-vs-complete-payroll/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "5 Best Complete Payroll Alternatives for New York Businesses in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/best-complete-payroll-alternatives/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "Restaurant POS Payroll Integration: Getting Hours, Tips and Pay Rates Out of the Spreadsheet",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/restaurant-pos-payroll-integration-hours-tips/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "index-text",
    "first_seen": "2026-12-15",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://netchex.com/blog/best-abacus-payroll-alternatives/"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "index-text",
-   "first_seen": "2026-12-08",
-   "headline": "5 Best GNSA Alternatives for Healthcare and Hospitality Employers in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/best-gnsa-alternatives/"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "index-text",
-   "first_seen": "2026-12-08",
-   "headline": "Netchex vs. GNSA: Which HR and Payroll Platform Is Right for Your Business in 2026?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/netchex-vs-gnsa/"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "index-text",
-   "first_seen": "2026-12-05",
-   "headline": "10 Best Tip Pool Calculators for Restaurants (2026)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/best-tip-pool-calculators/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "Raptor Report: Student Behavior Is the Top Reason School Staff Use Team Assist",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://raptortech.com/resources/news/student-behavior-is-the-top-reason-school-staff-use-team-assist/"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://raptortech.com/resources/blog/why-schools-need-a-smarter-approach-to-hall-and-bathroom-pass-management/"
-  },
-  {
-   "date": "2026-10-26",
-   "date_source": "index-text",
-   "first_seen": "2026-10-26",
-   "headline": "Private School Unifies Visitor, Volunteer, and Emergency Management",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://raptortech.com/resources/st-agnes-academy-raptor-case-study/"
   }
  ],
  "profile": {

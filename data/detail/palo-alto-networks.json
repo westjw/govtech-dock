@@ -1,17 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Defender\u2019s Guide to Frontier AI: How to Accelerate Your Organization\u2019s Move to Post-Quantum Cryptography",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.paloaltonetworks.com/blog/2026/12/defenders-guide-to-frontier-ai-how-to-accelerate-your-organizations-move-to-post-quantum-cryptography/"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
-   "headline": "Announcing Prisma AIRS in Australia \u2013 AI Security for the Agentic Enterprise",
+   "headline": "Announcing Prisma AIRS in Australia \u2013 AI Security for the Agentic Enterpris...",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.paloaltonetworks.com/blog/2026/12/announcing-prisma-airs-in-australia-ai-security-for-the-agentic-enterprise/"
   },
   {
    "date": "2026-12-14",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "Making AI Governance Enforceable: A 7-Step Roadmap for the Agentic Era",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "UK NCAP: A New Era of Collective Defence",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "When Cyber Shifts at AI Speed: Why Prisma Browser Is a Smart First Step for...",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Built-in Protection: How Australia\u2019s Public Safety Legacy and Proposed New ...",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "The ARTEX Wake-Up Call: Why Response Speed Is Cybersecurity\u2019s New Metric",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Securing Critical National Infrastructure in the Age of Hybrid Warfare",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "The Mythos moment is coming for Cryptography. Get ready for what\u2019s next.",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Why AI Makes Identity Security Urgent",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Real-Time Policy Enforcement: Palo Alto Networks Firewalls Integrate with A...",
    "kind": "press",
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Secure SI by Design Consortium Officially Approved by U.S. Government",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.paloaltonetworks.com/blog/2026/11/secure-si-by-design-consortium-officially-approved-by-u-s-government/"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "index-text",
-   "first_seen": "2026-11-12",
-   "headline": "Europe Is Setting the Global Standard for Sovereignty. Here Is Where We Sta...",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.paloaltonetworks.com/blog/2026/11/europe-is-setting-the-global-standard-for-sovereignty-here-is-where-we-stand/"
   }
  ],
  "profile": {

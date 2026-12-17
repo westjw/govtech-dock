@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Actions and Agents for Long-Horizon Work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Boston Dynamics and Veho Partner to Bring Advanced Robotics to Parcel Delivery",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bostondynamics.com/news/boston-dynamics-and-veho-partner-to-bring-advanced-robotics-to-parcel-delivery/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -89,24 +107,6 @@
    "kind": "leadership",
    "kind_rule": "as Chief",
    "url": "https://bostondynamics.com/news/boston-dynamics-appoints-rohit-prasad-as-chief-executive-officer/"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Spot to the Rescue",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://bostondynamics.com/blog/spot-to-the-rescue/"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Inside the Robotics Race",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://bostondynamics.com/news/inside-the-robotics-race/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "Updating Flock\u2019s LPR and Video Audit Log Retention",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.flocksafety.com/blog/updating-lpr-and-video-audit-log-retention"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "index-text",
    "first_seen": "2026-12-11",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Safety is One of the Strongest Economic Drivers for American Families",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.flocksafety.com/blog/dfr-technology-helps-ofallon-police-apprehend-suspect-in-under-15-minutes"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "How Police Are Using License Plate Readers to Locate Suspects and Bring Missing People Home Safely",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.flocksafety.com/blog/how-police-are-using-license-plate-readers-to-locate-suspects-and-bring-missing-people-home-safely"
   }
  ],
  "profile": {
