@@ -117907,12 +117907,15 @@ def _cs_flat(text) -> str:
 # EVERY FILE UNDER data/ THE SCRUB WRITES, as names and folder/pattern globs (a `*` never
 # crosses a folder): the floor stage (the recheck, read_floor's door, intake and its
 # journal), the card stage (round 3: the proposal store, through agents.ingest and the
-# card door; companies.json and suppliers.json, already here), the redraw, the tries
-# file and the spend log. The workflow's ALLOWED list must refuse every other file git
-# tracks under data/. A later stage that writes a new file adds it here, to ALLOWED,
-# and to sc.WRITES, in the same change.
+# card door; companies.json and suppliers.json, already here), the dates stage (round 4:
+# conferences.json through apply_conference_reads, already here, and the report
+# conference_dates.py --json refreshes after it), the redraw, the tries file and the
+# spend log. The workflow's ALLOWED list must refuse every other file git tracks under
+# data/. A later stage that writes a new file adds it here, to ALLOWED, and to
+# sc.WRITES, in the same change.
 _CS_SCRUB_WRITES = ("agent_proposals.json",
-                    "companies.json", "suppliers.json", "conferences.json", "conference_scrub_tries.json",
+                    "companies.json", "suppliers.json", "conferences.json", "conference_date_report.json",
+                    "conference_scrub_tries.json",
                     "board.json", "held_roles.json", "llm_log.jsonl", "admin_journal.jsonl",
                     "conference_intake/govtech_candidates.json", "exhibitors_*.json",
                     "conference_intake/reads/*.json", "journal_archive/*", "detail/*")
@@ -118148,7 +118151,7 @@ def _cs_workflow_problems(yml: str) -> list:
     m = re.search(r"ALLOWED='([^']+)'", sr)
     allowed = re.compile(m.group(1)) if m else None
     must = ["data/agent_proposals.json", "data/companies.json", "data/suppliers.json", "data/conferences.json",
-            "data/conference_scrub_tries.json", "data/board.json", "data/held_roles.json", "data/llm_log.jsonl",
+            "data/conference_date_report.json", "data/conference_scrub_tries.json", "data/board.json", "data/held_roles.json", "data/llm_log.jsonl",
             "data/admin_journal.jsonl", "data/exhibitors_GFOA_2027.json",
             "data/conference_intake/govtech_candidates.json", "data/conference_intake/reads/GFOA_2027.json",
             "data/journal_archive/2026-12.jsonl", "data/detail/acme.json"]
@@ -118162,8 +118165,8 @@ def _cs_workflow_problems(yml: str) -> list:
              "data/open_problems.json", "data/companies.json.tmp", "data/conference_intake/.landed/x.json"]
     if allowed is None or [p for p in must if not allowed.search(p)] or [p for p in never if allowed.search(p)]:
         out.append(f"the ALLOWED list refuses {[p for p in must if not allowed or not allowed.search(p)]} or takes "
-                   f"{[p for p in never if allowed and allowed.search(p)]}: what the floor and card stages, the "
-                   f"redraw, the journal and the spend log write, and nothing else")
+                   f"{[p for p in never if allowed and allowed.search(p)]}: what the floor, card and dates stages, "
+                   f"the redraw, the journal and the spend log write, and nothing else")
     # AND EVERY OTHER FILE GIT TRACKS UNDER data/ IS REFUSED (round-2 review: the list of
     # refusals named neither supplier file, so a later round widening ALLOWED to take one
     # passed). A stage that writes a new file adds it to _CS_SCRUB_WRITES in the same change.
@@ -118941,11 +118944,14 @@ def _cs_world(answer, *, key: str = "sk-ant-selftest", pages=None, conferences=N
     sandbox (`w.runner`); companies.json in main's own format. `clock`: a fake
     time.monotonic that each fetch moves on by that many seconds."""
     import agents
+    import apply_conference_reads as acr
     import ats
     import build_board
+    import conference_dates as cd
     import conference_intake as ci
     import conference_scrub as cs
     import floor_recheck as fr
+    import open_problems as op
     import promote_candidates as pc
     import promote_cards as pcd
     import scrub_common as sc
@@ -118989,7 +118995,15 @@ def _cs_world(answer, *, key: str = "sk-ant-selftest", pages=None, conferences=N
         # the card door's own folder and gate stamp, and the catalogue the door asks for
         # an issued tag (promote_candidates reads the real one at a fixed path)
         keep_cards = (agents.DATA, agents.STORE, pcd.DATA, pcd.READ, pc._issued_event_tags)
+        # AND THE DATES STAGE'S (round 4): the catalogue and the report conference_dates
+        # reads and writes, its rulings, the door's own folder, and the open-problem
+        # register the queue reads to hold a row. Left real, the dates stage of an
+        # end-to-end check read the REAL catalogue and its door could write it.
+        keep_dates = (cd.DATA, cd.RULED, acr.DATA, op.FILE)
         try:
+            cd.DATA = acr.DATA = tmp
+            cd.RULED = tmp / "conference_date_rulings.json"
+            op.FILE = tmp / "open_problems.json"
             cs.DATA = fr.DATA = sw.DATA = ci.DATA = tmp
             ci.STAGE = tmp / "conference_intake"
             sc.TRIES = tmp / "conference_scrub_tries.json"
@@ -119006,6 +119020,7 @@ def _cs_world(answer, *, key: str = "sk-ant-selftest", pages=None, conferences=N
         finally:
             (cs.DATA, fr.DATA, sw.DATA, sc.TRIES, ci.DATA, ci.STAGE, ats._page, time.monotonic) = keep
             (agents.DATA, agents.STORE, pcd.DATA, pcd.READ, pc._issued_event_tags) = keep_cards
+            (cd.DATA, cd.RULED, acr.DATA, op.FILE) = keep_dates
             shutil.rmtree(work, ignore_errors=True)
             for p in w.out.values():
                 p.unlink(missing_ok=True)
@@ -120842,9 +120857,11 @@ def check_the_scrub_runs_floors_then_cards_end_to_end() -> int:
     return errors
 
 
-def _sc_e2e_problems(settle: bool = True) -> list:
+def _sc_e2e_problems(settle: bool = True, dates: bool = False) -> list:
     """The fake-answer run of floors then cards; `settle` False reads tagged.json as the
-    workflow's settle step (no key) writes it again from main's companies.json."""
+    workflow's settle step (no key) writes it again from main's companies.json. `dates`:
+    a catalogue row whose edition is over and whose next one its organiser's page
+    states, so the dates stage reads it, lands it and refreshes the date report."""
     out = []
     m = re.search(r"ALLOWED='([^']+)'", _CS_WF.read_text()) if _CS_WF.exists() else None
     allowed = re.compile(m.group(1)) if m else None
@@ -120856,12 +120873,20 @@ def _sc_e2e_problems(settle: bool = True) -> list:
     # which the door's shared-word guard would hold, as it should)
     name = "Dune Analytics Corp"
 
+    on_dates = _sd_both()
+
     def answer(system, user, kind):
+        if "next-edition dates" in system or "the next edition's dates of one conference" in system:
+            return on_dates(system, user, kind)
         if "for SLED JOBS, a public job" in system and "one company" in system:
             return _sc_answer(lambda n, u: _sc_card(_sc_buys(n), u[0]))(system, user, kind)
         return floors(system, user, kind)
     pages = dict(_cs_pages(), **{"https://x3.example.com": _sc_site(name)})
-    with _cs_world(answer, pages=pages) as w:
+    confs = None
+    if dates:
+        pages.update(_sd_alpha())
+        confs = _cs_conferences() + [_sd_row()]
+    with _cs_world(answer, pages=pages, conferences=confs) as w:
         before = _cs_bytes(w.tmp)
         _cs_main(w, "--recheck")
         rc, said = _cs_keyed(w)
@@ -120870,6 +120895,8 @@ def _sc_e2e_problems(settle: bool = True) -> list:
         refused = [p for p in moved if not allowed.search(p)]
         want = {"data/agent_proposals.json", "data/companies.json", "data/conference_scrub_tries.json",
                 "data/llm_log.jsonl", "data/admin_journal.jsonl"}
+        if dates:
+            want |= {"data/conferences.json", "data/conference_date_report.json"}
         if rc != 0 or refused or want - set(moved):
             out.append(f"exit {rc}; it changed {moved}; ALLOWED refuses {refused}; it did not write "
                        f"{sorted(want - set(moved))}. {said.strip()[-300:]}")
@@ -120891,15 +120918,20 @@ def _sc_e2e_problems(settle: bool = True) -> list:
             if {"id": cid, "event": "Recheck Expo 2099"} not in tagged:
                 out.append(f"after the settle step tagged.json is {tagged}")
         msg, summ = _cs_read(w.out["msg"]), _cs_read(w.out["summary"])
-        if "1 card(s)" not in msg or "\n" in msg.strip() or name in msg:
-            out.append(f"the commit message is {msg.strip()!r}: counts only, the card counted")
-        for need in ("### Cards", f"landed: 1: {name}", "not built yet"):
+        if "1 card(s)" not in msg or "\n" in msg.strip() or name in msg \
+                or f"{1 if dates else 0} date row(s)" not in msg:
+            out.append(f"the commit message is {msg.strip()!r}: counts only, the card and the date row counted")
+        for need in ("### Cards", f"landed: 1: {name}", "not built yet") + (
+                ("### Dates", f"landed: 1: Alpha Summit 2098 ({_SD_NEXT})") if dates else ()):
             if need not in summ:
                 out.append(f"the summary does not say {need!r}")
         kinds = sorted({json.loads(x).get("kind") for x in _cs_read(w.tmp / "llm_log.jsonl").splitlines() if x})
-        if kinds != ["conf-card", "conf-card-second", "conf-floor", "conf-floor-second"]:
+        if kinds != ["conf-card", "conf-card-second"] + (["conf-dates", "conf-dates-skeptic"] if dates else []) \
+                + ["conf-floor", "conf-floor-second"]:
             out.append(f"the run asked under {kinds}")
-    with _cs_world(answer, pages=pages) as w:
+        if dates and (_sd_rows(w).get("Alpha Summit 2098") or {}).get("dates") != _SD_NEXT:
+            out.append(f"the dates stage did not land Alpha Summit's next edition: {_sd_rows(w).get('Alpha Summit 2098')}")
+    with _cs_world(answer, pages=pages, conferences=confs) as w:
         _cs_main(w, "--recheck", "--dry-run")
         before = _cs_bytes(w.tmp)
         rc, _ = _cs_keyed(w, "--dry-run")
@@ -120924,6 +120956,1091 @@ def _sc_e2e_problems(settle: bool = True) -> list:
             out.append(f"four refusals in a row exited {rc} with the alarm {alarm.strip()!r}: the breaker's "
                        f"alarm is the workflow's to fail the run on")
     return out
+
+
+# ---------------------------------------------------------------------------
+# THE WEEKLY CONFERENCE SCRUB ON GITHUB ACTIONS, ROUND 4 (2026-12-17): the dates stage
+# (scripts/scrub_dates.py), its door (apply_conference_reads under --strict
+# --require-check --unattended) and its place in the orchestrator. Nothing here presses
+# it. Every fixture date is in 2098 or 2099, so nothing here ages.
+
+_SD_TODAY = _CS_TODAY                       # 2099-01-04
+_SD_URL = "https://alpha-assoc.test/summit"
+_SD_NEXT = "October 9-12, 2099"
+
+
+def _sd_filler(n: int = 400) -> str:
+    """Plain words to pad a page past the crawler's thin floor, holding no date."""
+    unit = "The association serves its members across the region with programs and resources. "
+    return (unit * (n // len(unit) + 1))[:n]
+
+
+def _sd_page(title: str, body: str, links=(), pad: int = 400) -> str:
+    """An organiser's page as HTML: its words, padding, and its links ((href, words))."""
+    nav = "".join(f'<a href="{h}">{t}</a>\n' for h, t in links)
+    return (f"<html><head><title>{title}</title></head><body>{body}<p>{_sd_filler(pad)}</p>"
+            f"<nav>{nav}</nav></body></html>")
+
+
+def _sd_row(tag: str = "Alpha Summit 2098", name: str = "Alpha Summit", url: str = _SD_URL,
+            dates: str | None = "October 3-6, 2098", **kw) -> dict:
+    """A catalogue row whose edition is over (2098) and whose next is not on file."""
+    row = {"event_tag": tag, "conference": name, "url": url, "dates": dates,
+           "dates_confidence": "high" if dates else "unannounced", "dates_source": url if dates else None,
+           "city": "Old Town, ST" if dates else None, "next_edition": dates[-4:] if dates else None,
+           "dates_checked_on": "2098-10-01"}
+    row.update(kw)
+    return row
+
+
+def _sd_next(state: str = "dated", dates: str = _SD_NEXT, src: str = _SD_URL, dq: str | None = None,
+             eq: str = "Alpha Summit 2099", conf: str = "high", city=None, cq=None) -> dict:
+    return {"state": state, "dates": dates if state == "dated" else None, "confidence": conf,
+            "dates_quote": (dq if dq is not None else dates) if state == "dated" else "",
+            "event_quote": eq if state == "dated" else "", "source": src, "city": city, "city_quote": cq}
+
+
+def _sd_ans(nx: dict | None = None, *, held=None, other=(), follow=None, why: str = "stated",
+            verdict: str | None = None, held_verdict: str | None = None) -> dict:
+    a = {"next": nx or _sd_next(), "held": held, "other_dates": list(other), "follow": follow, "why": why}
+    if verdict:
+        a["verdict"] = verdict
+    if held_verdict:
+        a["held_verdict"] = held_verdict
+    return a
+
+
+def _sd_answer(read, skep=None):
+    """answer(system, user, kind) for the fake API: `read(user)` the reader's answer,
+    `skep(user)` the skeptic's (each a dict). Every user message is kept on w.asks."""
+    def answer(system, user, kind):
+        if "SECOND READER of one conference's next-edition dates" in system:
+            return skep(user) if skep else {"verdict": "unsure"}
+        if "You read the next edition's dates of one conference" in system:
+            return read(user)
+        return {}
+    return answer
+
+
+def _sd_both(nx: dict | None = None, **kw):
+    """Both readers giving the same answer, the skeptic confirming it."""
+    return _sd_answer(lambda u: _sd_ans(nx, **kw), lambda u: _sd_ans(nx, verdict="confirmed",
+                                                                     held_verdict="confirmed" if kw.get("held")
+                                                                     else None, **kw))
+
+
+def _sd_world(rows: list, pages: dict, answer):
+    """The dates stage in the whole scrub's sandbox (_cs_world): its catalogue, pages
+    and answers, every data path a throwaway folder."""
+    return _cs_world(answer, pages=pages, conferences=rows, companies=[])
+
+
+def _sd_run(w, *, today: dt.date = _SD_TODAY, dry: bool = False, limit=None, also=(), usd: float = 5.0) -> dict:
+    import scrub_common as sc
+    import scrub_dates as sd
+    with contextlib.redirect_stderr(io.StringIO()):
+        return sd.run(sc.Budget(max_usd=usd), w.work, dry_run=dry, today=today, limit=limit, also=also)
+
+
+def _sd_rows(w) -> dict:
+    return {c["event_tag"]: c for c in json.loads((w.tmp / "conferences.json").read_text())["conferences"]}
+
+
+def _sd_kinds(w) -> list:
+    return [json.loads(x).get("kind") for x in _cs_read(w.tmp / "llm_log.jsonl").splitlines() if x]
+
+
+def _sd_alpha(body: str | None = None, links=()) -> dict:
+    """Alpha Summit's page, its 2099 edition stated beside its name."""
+    body = body if body is not None else (f"<h1>Alpha Summit 2099</h1><p>Join us {_SD_NEXT} in Phoenix, AZ "
+                                          f"for the Alpha Summit.</p>")
+    return {_SD_URL: _sd_page("Alpha Summit", body, links)}
+
+
+def _sd_pg(text: str, url: str = _SD_URL, whole: bool = True) -> dict:
+    """A page as scrub_dates sends it (what read_page.read gave, read whole or cut)."""
+    return {"url": url, "asked": url, "text": text, "whole": whole, "links": [], "status": "ok", "chars": len(text)}
+
+
+def _sd_side(nx=None, **kw) -> dict:
+    import scrub_dates as sd
+    return sd.side(_sd_ans(nx, **kw))
+
+
+def _sd_ground_problems() -> list:
+    """The dated cases of scrub_dates.merge, each with what must become of it: [] when
+    every one lands or is held as it should."""
+    import scrub_dates as sd
+    t = f"Alpha Summit 2099\nJoin us {_SD_NEXT} in Phoenix, AZ for the Alpha Summit.\n{_sd_filler()}"
+    row = _sd_row()
+    page = [_sd_pg(t)]
+    far = [_sd_pg(f"Alpha Summit 2099\n{_sd_filler(3000)}\nJoin us {_SD_NEXT} in Phoenix, AZ.\n")]
+    early = [_sd_pg(f"Alpha Summit 2098 spring session\nSeptember 2-4, 2098 in Mesa.\n{_sd_filler()}")]
+    over = [_sd_pg(f"Alpha Summit 2098 winter session\nNovember 2-4, 2098 in Mesa.\n{_sd_filler()}")]
+    short = [_sd_pg(f"Alpha Summit 2099\nJoin us Aug. 9-11, 2099 in Phoenix.\n{_sd_filler()}")]
+    back = [_sd_pg(f"Alpha Summit 2099\nOctober 3 - September 30, 2099 in Phoenix.\n{_sd_filler()}")]
+    # AN ASSOCIATION'S SITE WITH TWO EVENTS (NACo's shape): the legislative meeting's
+    # dates are never the annual one's
+    beta = _sd_row("Beta 2098", "Beta Annual", "https://beta-assoc.test/annual")
+    sib = _sd_row("Beta Legislative 2098", "Beta Legislative", "https://beta-assoc.test/leg")
+    bt = (f"Beta Legislative Conference\nFebruary 21-24, 2099, Washington\n{_sd_filler(200)}\n"
+          f"Beta Annual Conference & Exposition\nJuly 9-12, 2099, Austin\n{_sd_filler(200)}")
+    bpage = [_sd_pg(bt, "https://beta-assoc.test/annual")]
+    bsrc = "https://beta-assoc.test/annual"
+    # A LABELLED EDITION (NASBO's "2027 Fall Meeting"): the spring meeting's dates are not its
+    gamma = _sd_row("Gamma 2098", "Gamma Budget Officers", "https://gamma.test/", next_edition="2098 Fall Meeting")
+    gt = f"Gamma Budget Officers\n2099 Spring Meeting: April 6-8, 2099\n2099 Fall Meeting: October 5-7, 2099\n{_sd_filler()}"
+    gpage = [_sd_pg(gt, "https://gamma.test/")]
+    nx = _sd_next
+    cases = [
+        ("both readers agree on the page", row, [], nx(), nx(), page, ""),
+        ("the skeptic refuted it", row, [], nx(), dict(nx(), verdict="refuted"), page, "refuted"),
+        ("a dates line the page does not hold", row, [], nx(dq=f"{_SD_NEXT} at the Grand Hall"),
+         nx(dq=f"{_SD_NEXT} at the Grand Hall"), page, "quote_not_on_page"),
+        ("the two readers' days differ", row, [], nx(), nx(dates="October 9-11, 2099"), page, "differ"),
+        ("the event's name 3,000 characters from the dates", row, [], nx(), nx(), far, "event_far"),
+        ("a date before the edition on file", row, [], nx(dates="September 2-4, 2098", eq="Alpha Summit 2098"),
+         nx(dates="September 2-4, 2098", eq="Alpha Summit 2098"), early, "not_after_on_file"),
+        ("a date already over", row, [], nx(dates="November 2-4, 2098", eq="Alpha Summit 2098"),
+         nx(dates="November 2-4, 2098", eq="Alpha Summit 2098"), over, "already_over"),
+        ("'Aug. 9-11'", row, [], nx(dates="Aug. 9-11, 2099"), nx(dates="Aug. 9-11, 2099"), short, "not_canonical"),
+        ("a backwards range across two months", row, [], nx(dates="October 3 - September 30, 2099"),
+         nx(dates="October 3 - September 30, 2099"), back, "not_canonical"),
+        ("one reader at medium", row, [], nx(conf="medium"), nx(), page, "medium"),
+        ("one reader at low", row, [], nx(), nx(conf="low"), page, "low_confidence"),
+        ("another event's dates on a shared site", beta, [sib],
+         nx(dates="February 21-24, 2099", dq="February 21-24, 2099, Washington", eq="Beta Legislative Conference",
+            src=bsrc),
+         nx(dates="February 21-24, 2099", dq="February 21-24, 2099, Washington", eq="Beta Legislative Conference",
+            src=bsrc), bpage, "not_this_event"),
+        ("its own dates on a shared site", beta, [sib],
+         nx(dates="July 9-12, 2099", dq="July 9-12, 2099, Austin", eq="Beta Annual Conference", src=bsrc),
+         nx(dates="July 9-12, 2099", dq="July 9-12, 2099, Austin", eq="Beta Annual Conference", src=bsrc),
+         bpage, ""),
+        ("another meeting than the labelled edition", gamma, [],
+         nx(dates="April 6-8, 2099", dq="2099 Spring Meeting: April 6-8, 2099", eq="2099 Spring Meeting",
+            src="https://gamma.test/"),
+         nx(dates="April 6-8, 2099", dq="2099 Spring Meeting: April 6-8, 2099", eq="2099 Spring Meeting",
+            src="https://gamma.test/"), gpage, "not_this_event"),
+        ("the labelled edition itself", gamma, [],
+         nx(dates="October 5-7, 2099", dq="2099 Fall Meeting: October 5-7, 2099", eq="2099 Fall Meeting",
+            src="https://gamma.test/"),
+         nx(dates="October 5-7, 2099", dq="2099 Fall Meeting: October 5-7, 2099", eq="2099 Fall Meeting",
+            src="https://gamma.test/"), gpage, ""),
+    ]
+    out = []
+    for what, c, sibs, a, b, pages, want in cases:
+        verdict = b.pop("verdict", "confirmed")
+        m = sd.merge(c, sibs, _sd_side(a), _sd_side(b, verdict=verdict), pages, _SD_TODAY, bad=[])
+        got = "" if m["next"] else m["code"]
+        if got != want:
+            out.append(f"{what}: {'landed' if not got else 'held as ' + got!r}, not "
+                       f"{'landed' if not want else 'held as ' + want!r}")
+        if not want and m["next"] and m["next"]["dates"] != a["dates"]:
+            out.append(f"{what}: landed {m['next']['dates']!r}, not the dates both read")
+    # NO SECOND READ IS NO LANDING
+    m = sd.merge(row, [], _sd_side(nx()), None, page, _SD_TODAY, bad=[])
+    if m["next"] or m["code"] != "no_second_read":
+        out.append(f"a reader with no second read landed or was held as {m['code']!r}")
+    return out
+
+
+def check_the_dates_stage_lands_only_what_both_readers_ground() -> int:
+    """scrub_dates.merge for a next edition's dates, and a run through the door.
+
+    DATED lands only when the skeptic confirmed, both strings are identical and in
+    the catalogue's form, both readers' lines are on the page each names and hold the
+    month, both days and the year, each event line is within 600 characters of its
+    dates and names THIS row (critique 7: on a site with two events, the row's own
+    words and none of its sibling's; a labelled edition by its label), the edition is
+    after the one on file and not over, and both readers said high (medium waits on
+    the owner, G2.2). Cases: refuted; a line not on the page; days that differ; the
+    name 3,000 characters away; an earlier and a past date; "Aug. 9-11"; a backwards
+    range; medium; low; another event's dates on a shared host and a labelled
+    edition's sibling meeting.
+
+    Broken readers and mutants it catches: a merge that takes the reader's word (the
+    grounding removed), the nearness check removed, the tie to the row removed, the
+    after-and-not-over check removed, the canonical form read leniently, and
+    DATES_MEDIUM set to land."""
+    import conference_dates as cd
+    import scrub_dates as sd
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _sd_ground_problems():
+        errors += fail(f"the dates merge: {p}")
+    if sd.DATES_MEDIUM != "hold":
+        errors += fail(f"DATES_MEDIUM is {sd.DATES_MEDIUM!r}: medium dates wait on the owner's G2.2 answer")
+    lenient = lambda t: (lambda d: (d, d) if d else None)(cd.parsed(t))     # noqa: E731
+    mutants = [("grounded", lambda *a, **k: "", "a merge that takes the reader's word"),
+               ("near", lambda *a, **k: True, "the nearness check removed"),
+               ("tie", lambda *a, **k: "", "the tie to the row removed"),
+               ("after_on_file", lambda *a, **k: "", "the after-and-not-over check removed"),
+               ("span", lenient, "the canonical form read leniently"),
+               ("DATES_MEDIUM", "land", "medium dates landed")]
+    for name, fake, what in mutants:
+        keep = getattr(sd, name)
+        try:
+            setattr(sd, name, fake)
+            if not _sd_ground_problems():
+                errors += fail(f"the dates-grounding check passes {what}")
+        finally:
+            setattr(sd, name, keep)
+    # AND THROUGH THE DOOR: the one that holds lands with its city; the one that does
+    # not leaves its row as it was
+    rows = [_sd_row(), _sd_row("Zeta Forum 2098", "Zeta Forum", "https://zeta.test/")]
+    pages = dict(_sd_alpha(), **{"https://zeta.test/": _sd_page(
+        "Zeta", f"<h1>Zeta Forum 2099</h1><p>Join us Oct. 9-12, 2099 at the Zeta Forum.</p>")})
+
+    def read(user):
+        if "zeta.test" in user:
+            return _sd_ans(_sd_next(dates="Oct. 9-12, 2099", src="https://zeta.test/", eq="Zeta Forum 2099"))
+        return _sd_ans(_sd_next(city="Phoenix, AZ", cq="in Phoenix, AZ for the Alpha Summit"))
+
+    def skep(user):
+        return dict(read(user), verdict="confirmed")
+    with _sd_world(rows, pages, _sd_answer(read, skep)) as w:
+        before = _sd_rows(w)
+        rep = _sd_run(w)
+        got = _sd_rows(w)
+        a, z = got["Alpha Summit 2098"], got["Zeta Forum 2098"]
+        if a.get("dates") != _SD_NEXT or a.get("city") != "Phoenix, AZ" or a.get("dates_source") != _SD_URL \
+                or a.get("next_edition") != "2099":
+            errors += fail(f"a next edition both readers grounded did not land whole through the door: {a}")
+        if z != before["Zeta Forum 2098"]:
+            errors += fail(f"a held row was moved: {z}")
+        if [h["code"] for h in rep["held"]] != ["not_canonical"] or rep.get("door_refused"):
+            errors += fail(f"the run held {rep['held']} ({rep.get('door_refused')!r}): 'Oct. 9-12' held as not "
+                           f"canonical, the door's totals matching")
+        if not (w.tmp / "conference_date_report.json").exists():
+            errors += fail("conference_dates.py --json was not run after the door wrote")
+    errors += _scrub_real_unchanged(real, "the dates-grounding check")
+    return errors
+
+
+def _sd_unannounced_problems() -> list:
+    """The "unannounced" cases of scrub_dates.merge: [] when each lands or is held as it
+    should."""
+    import scrub_dates as sd
+    row = _sd_row()
+    plain = f"Alpha Summit 2098 was held October 3-6, 2098.\nThank you for joining us.\n{_sd_filler()}"
+    later = plain + "\nBoard retreat: March 3-4, 2099\n"
+    saved = plain + "\nSave the date for next year!\n"
+    un = _sd_next("unannounced")
+    ok_other = [{"text": "Board retreat: March 3-4, 2099", "what": "other_event"}]
+    cases = [
+        ("both readers, whole pages, nothing later", [_sd_pg(plain)], {}, {}, [], ""),
+        ("the skeptic unsure", [_sd_pg(plain)], {}, {"verdict": "unsure"}, [], "unsure"),
+        ("one reader finds dates", [_sd_pg(plain)], {}, {"nx": _sd_next()}, [], "split_state"),
+        ("a later date the skeptic did not explain", [_sd_pg(later)], {}, {}, [], "unexplained_date"),
+        ("a later date the skeptic explained", [_sd_pg(later)], {}, {"other": ok_other}, [], ""),
+        ("a save-the-date the skeptic did not explain", [_sd_pg(saved)], {}, {}, [], "unexplained_date"),
+        ("a page cut at the cap", [_sd_pg(plain, whole=False)], {}, {}, [], "cut_page"),
+        ("one page refused", [_sd_pg(plain)], {}, {},
+         [{"url": "https://alpha-assoc.test/dates", "status": "http_403"}], "page_refused"),
+    ]
+    out = []
+    for what, pages, akw, bkw, bad, want in cases:
+        b = _sd_side(bkw.get("nx") or un, other=bkw.get("other", ()), why="only_this_edition",
+                     verdict=bkw.get("verdict", "confirmed"))
+        m = sd.merge(row, [], _sd_side(un, why="only_this_edition"), b, pages, _SD_TODAY, bad=bad)
+        got = "" if m["next"] else m["code"]
+        if got != want:
+            out.append(f"{what}: {'landed' if not got else 'held as ' + got!r}, not "
+                       f"{'landed' if not want else 'held as ' + want!r}")
+        if not want and m["next"] and m["next"].get("note") != sd.UNANNOUNCED_NOTES["only_this_edition"]:
+            out.append(f"{what}: its note is {m['next'].get('note')!r}, not the sentence this file wrote")
+    ahead = _sd_row(dates="March 3-5, 2099")
+    m = sd.merge(ahead, [], _sd_side(un), _sd_side(un, verdict="confirmed"), [_sd_pg(plain)], _SD_TODAY, bad=[])
+    if m["next"]:
+        out.append("'unannounced' landed on a row whose dates are still ahead")
+    return out
+
+
+def check_unannounced_lands_only_whole_and_agreed() -> int:
+    """"Unannounced" lands only when both readers say so, the skeptic confirmed, every
+    page was read WHOLE and none was refused, and every later date or save-the-date
+    code finds on the pages is in the skeptic's other dates; never on a row whose
+    dates are still ahead. Its note is a sentence this file wrote.
+
+    THE APA WISCONSIN CASE (2026-12-03): a 6,000-character cap missed a save-the-date
+    further down the page and "not announced" was nearly written. Here a 50,000-
+    character page whose save-the-date sits past the 40,000 cap is held, whatever the
+    readers say, and a page set whose dates page turned us away is held too.
+
+    Mutants it catches: the skeptic's other dates not asked (explained always true),
+    code's own finds dropped (later_finds empty), the whole-page rule removed."""
+    import ats
+    import scrub_dates as sd
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _sd_unannounced_problems():
+        errors += fail(f"unannounced: {p}")
+    for name, fake, what in (("explained", lambda *a, **k: True, "the skeptic's other dates never asked"),
+                             ("later_finds", lambda *a, **k: [], "code's own finds dropped"),
+                             ("all_whole", lambda *a, **k: True, "the whole-page rule removed")):
+        keep = getattr(sd, name)
+        try:
+            setattr(sd, name, fake)
+            if not _sd_unannounced_problems():
+                errors += fail(f"the unannounced check passes {what}")
+        finally:
+            setattr(sd, name, keep)
+    # THROUGH A RUN: the long page is cut, and a refused dates page holds the row
+    big = _sd_page("Alpha Summit", f"<h1>Alpha Summit 2098</h1><p>Thank you for joining us October 3-6, 2098."
+                                   f"</p><p>{_sd_filler(47_000)}</p><p>Save the date: Alpha Summit 2099, "
+                                   f"{_SD_NEXT}</p>")
+    walled = _sd_row("Walled Summit 2098", "Walled Summit", "https://walled-assoc.test/",
+                     dates_source="https://walled-assoc.test/dates")
+    pages = {_SD_URL: big, "https://walled-assoc.test/": _sd_page("Walled Summit", "<h1>Walled Summit 2098</h1>"),
+             "https://walled-assoc.test/dates": ats.AtsError("HTTP 403 for https://walled-assoc.test/dates")}
+    un = _sd_ans(_sd_next("unannounced"), why="only_this_edition")
+    with _sd_world([_sd_row(), walled], pages, _sd_answer(lambda u: un, lambda u: dict(un, verdict="confirmed"))) as w:
+        before = _sd_rows(w)
+        rep = _sd_run(w)
+        held = {h["event"]: h["code"] for h in rep["held"]}
+        if held != {"Alpha Summit 2098": "cut_page", "Walled Summit 2098": "page_refused"}:
+            errors += fail(f"a cut page and a refused page were held as {held}, not cut_page and page_refused")
+        if _sd_rows(w) != before:
+            errors += fail("a cut or refused page set wrote 'unannounced' to the catalogue")
+        sent = next((u for _k, _s, u in w.asks if "Alpha Summit" in u), "")
+        if "CUT" not in sent:
+            errors += fail("the reader was not told its page was cut at the cap")
+    errors += _scrub_real_unchanged(real, "the unannounced check")
+    return errors
+
+
+def _sd_held_problems() -> list:
+    """The held-edition cases of scrub_dates.merge (critique 6): [] when each lands or
+    is held as it should."""
+    import scrub_dates as sd
+    today = dt.date(2099, 6, 7)
+    row = _sd_row("Delta Expo 2099", "Delta Expo", "https://delta.test/", dates=None)
+    t = f"Delta Expo 2099\nHeld March 3-5, 2099 in Denver. Thank you!\n{_sd_filler()}"
+    far = f"Delta Expo 2099\n{_sd_filler(3000)}\nHeld March 3-5, 2099 in Denver.\n"
+    src = "https://delta.test/"
+    un = _sd_next("unannounced", src=src)
+
+    def held(dates="March 3-5, 2099", dq=None, conf="high"):
+        return {"dates": dates, "confidence": conf, "dates_quote": dq or f"Held {dates} in Denver",
+                "event_quote": "Delta Expo 2099", "source": src}
+    cases = [
+        ("both readers ground it", t, held(), held(), "confirmed", ""),
+        ("the skeptic unsure", t, held(), held(), "unsure", "unsure"),
+        ("the days differ", t, held(), held("March 3-6, 2099"), "confirmed", "differ"),
+        ("a line the page does not hold", t, held(dq="Held March 3-5, 2099 in Boulder"),
+         held(dq="Held March 3-5, 2099 in Boulder"), "confirmed", "quote_not_on_page"),
+        ("the name 3,000 characters away", far, held(), held(), "confirmed", "event_far"),
+        ("an edition not begun", t.replace("March", "August"), held("August 3-5, 2099"), held("August 3-5, 2099"),
+         "confirmed", "not_begun"),
+        ("another year's edition", t.replace("2099\nHeld March 3-5, 2099", "2099\nHeld March 3-5, 2098"),
+         held("March 3-5, 2098"), held("March 3-5, 2098"), "confirmed", "not_the_tags_edition"),
+        ("one reader at medium", t, held(conf="medium"), held(), "confirmed", "medium"),
+        ("'Mar. 3-5'", t.replace("March", "Mar."), held("Mar. 3-5, 2099"), held("Mar. 3-5, 2099"), "confirmed",
+         "not_canonical"),
+    ]
+    out = []
+    for what, text, ha, hb, hv, want in cases:
+        a = sd.side(_sd_ans(un, held=ha, why="only_this_edition"))
+        b = sd.side(_sd_ans(un, held=hb, why="only_this_edition", verdict="confirmed", held_verdict=hv))
+        m = sd.merge(row, [], a, b, [_sd_pg(text, src)], today, bad=[])
+        got = "" if m["held"] else m["held_code"]
+        if got != want:
+            out.append(f"{what}: {'landed' if not got else 'held as ' + got!r}, not "
+                       f"{'landed' if not want else 'held as ' + want!r}")
+    return out
+
+
+def check_held_dates_keep_the_next_editions_rules() -> int:
+    """A held edition's dates (an undated row's, the edition its floor was read at,
+    which decide the company page's "Went to" group) land on the next edition's rules
+    (critique 6): the skeptic's held_verdict confirmed, the same string in the
+    catalogue's form, both lines on the page holding month, days and year, the event
+    named near them, in the tag's year, already begun, both readers high. And the
+    door, under --require-check, refuses held dates no second reader confirmed.
+
+    Mutants it catches: held dates landed on one reader's word (the grounding
+    removed)."""
+    import apply_conference_reads as acr
+    import scrub_dates as sd
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _sd_held_problems():
+        errors += fail(f"held dates: {p}")
+    keep = sd.grounded
+    try:
+        sd.grounded = lambda *a, **k: ""
+        if not _sd_held_problems():
+            errors += fail("the held-dates check passes held dates landed on one reader's word")
+    finally:
+        sd.grounded = keep
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-sd-held-"))
+    saved = acr.DATA
+    try:
+        acr.DATA = tmp
+        (tmp / "conferences.json").write_text(json.dumps({"conferences": [
+            _sd_row("Delta Expo 2099", "Delta Expo", "https://delta.test/", dates=None)]}))
+        r = {"tag": "Delta Expo 2099", "held_dates": "March 3-5, 2099", "held_dates_source": "https://delta.test/",
+             "held_confidence": "high"}
+        for read, want in ((r, None), (dict(r, date_check={"verdict": "confirmed", "held_dates": "March 3-6, 2099"}),
+                                       None),
+                           (dict(r, date_check={"verdict": "confirmed", "held_dates": "March 3-5, 2099"}),
+                            "March 3-5, 2099")):
+            (tmp / "reads.json").write_text(json.dumps([read]))
+            with contextlib.redirect_stdout(io.StringIO()):
+                acr.main(["--in", str(tmp / "reads.json"), "--require-check", "--unattended", "--today",
+                          "2099-06-07", "--write"])
+            got = json.loads((tmp / "conferences.json").read_text())["conferences"][0].get("held_dates")
+            if got != want:
+                errors += fail(f"the door under --require-check wrote held dates {got!r} for a read whose check "
+                               f"was {read.get('date_check')}")
+    finally:
+        acr.DATA = saved
+        shutil.rmtree(tmp, ignore_errors=True)
+    errors += _scrub_real_unchanged(real, "the held-dates check")
+    return errors
+
+
+_SD_BASE = "https://alpha-assoc.test"
+
+
+def _sd_follow_problems() -> list:
+    """The one-hop cases, each through a run: [] when each link is followed, or not,
+    as it should be."""
+    import ats
+    meet_url = f"{_SD_BASE}/meetings"
+    home = _sd_page("Alpha Summit", "<h1>Alpha Summit</h1><p>Our meetings are listed on their own page.</p>",
+                    links=[(meet_url, "Meetings"), ("https://elsewhere.test/alpha-2099", "Alpha on another site"),
+                           (f"{_SD_BASE}/archive", "Archive"), (f"{_SD_BASE}/moved", "Moved")])
+    meet = _sd_page("Meetings", f"<h1>Alpha Summit 2099</h1><p>Join us {_SD_NEXT} in Phoenix, AZ for the "
+                                f"Alpha Summit.</p>")
+    pages = {_SD_URL: home, meet_url: meet, f"{_SD_BASE}/archive": meet, "https://elsewhere.test/alpha-2099": meet,
+             "https://elsewhere.test/landing": meet}
+    skep = (lambda u: _sd_ans(_sd_next(src=meet_url), verdict="confirmed"))
+
+    def reader(follow1, follow2=None):
+        def read(user):
+            if "PAGE 2:" in user:                        # the followed page, added
+                if follow2:
+                    return _sd_ans(_sd_next("unclear"), follow=follow2, why="cannot_tell")
+                return _sd_ans(_sd_next(src=meet_url))
+            return _sd_ans(_sd_next("unclear"), follow=follow1, why="cannot_tell")
+        return read
+    out = []
+    # ONE LINK ON THE ORGANISER'S SITE: fetched, the reader asked again, the dates land
+    with _sd_world([_sd_row()], pages, _sd_answer(reader(meet_url), skep)) as w:
+        rep = _sd_run(w)
+        if meet_url not in w.fetched or rep["hops"] != 1 or not rep["landed"] \
+                or _sd_kinds(w) != ["conf-dates", "conf-dates", "conf-dates-skeptic"]:
+            out.append(f"a link on the organiser's own site was not followed once and read: fetched {w.fetched}, "
+                       f"asked {_sd_kinds(w)}, landed {rep['landed']}")
+    # A LINK OFF IT, asked for by name: never fetched
+    with _sd_world([_sd_row()], pages, _sd_answer(reader("https://elsewhere.test/alpha-2099"), skep)) as w:
+        rep = _sd_run(w)
+        if any("elsewhere.test" in u for u in w.fetched) or rep["landed"]:
+            out.append(f"a link off the organiser's site was fetched: {w.fetched}")
+    # A SECOND LINK, asked for after the first: never fetched, the row held
+    with _sd_world([_sd_row()], pages, _sd_answer(reader(meet_url, f"{_SD_BASE}/archive"), skep)) as w:
+        rep = _sd_run(w)
+        if f"{_SD_BASE}/archive" in w.fetched or [h["code"] for h in rep["held"]] != ["second_hop"]:
+            out.append(f"a second link was fetched ({w.fetched}) or the row was held as {rep['held']}, not "
+                       f"second_hop")
+    # A LINK ON THE SITE THAT REDIRECTS OFF IT: refused before the hop is asked for
+    with _sd_world([_sd_row()], pages, _sd_answer(reader(f"{_SD_BASE}/moved"), skep)) as w:
+        inner = ats._page
+
+        def redirecting(url, **kw):
+            if url == f"{_SD_BASE}/moved":
+                if kw.get("may"):
+                    kw["may"]("https://elsewhere.test/landing")
+                return inner("https://elsewhere.test/landing", **kw)
+            return inner(url, **kw)
+        ats._page = redirecting
+        rep = _sd_run(w)
+        if any("elsewhere.test" in u for u in w.fetched) or rep["landed"]:
+            out.append(f"a link that redirects off the organiser's site was followed there: {w.fetched}")
+    return out
+
+
+def check_the_dates_reader_follows_one_link_on_the_organisers_site() -> int:
+    """ONE HOP (the owner's 12-16 ruling): a link the reader asks for is fetched only
+    when it is one of the links it was sent, on the organiser's registered domain, with
+    every redirect hop kept there (read_page.read's keep_to) and robots.txt asked at
+    each; the reader is asked once more with that page; a second request is never
+    fetched and holds the row. A link off the site is never fetched, even asked for by
+    its address, and one that redirects off it is refused before the hop is asked.
+
+    Mutants it catches: any host allowed (read_page.on_domain always true), a second
+    hop allowed (HOPS = 2)."""
+    import read_page
+    import scrub_dates as sd
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _sd_follow_problems():
+        errors += fail(f"the dates stage's one hop: {p}")
+    for owner, name, fake, what in ((read_page, "on_domain", lambda u, d: True, "any host allowed"),
+                                    (sd, "HOPS", 2, "a second hop allowed")):
+        keep = getattr(owner, name)
+        try:
+            setattr(owner, name, fake)
+            if not _sd_follow_problems():
+                errors += fail(f"the one-hop check passes {what}")
+        finally:
+            setattr(owner, name, keep)
+    errors += _scrub_real_unchanged(real, "the one-hop check")
+    return errors
+
+
+def _sd_queue_rows() -> list:
+    return [
+        _sd_row("Ruled 2098", "Ruled Meet", "https://ruled.test/"),
+        _sd_row("Problem 2098", "Problem Meet", "https://problem.test/"),
+        _sd_row("Owner 2098", "Owner Meet", "https://owner.test/",
+                dates_note="read 2098-12-15: could not read a next-edition date - Held for owner ruling, open "
+                           "problem conf-fixture"),
+        _sd_row("Facts 2098", "Facts Meet", "https://facts.test/"),
+        _sd_row("Recent 2098", "Recent Meet", "https://recent.test/", dates="December 18-20, 2098",
+                dates_checked_on="2098-12-30"),
+        _sd_row("Recent Due 2098", "Recent Due Meet", "https://recentdue.test/", dates="December 18-20, 2098",
+                dates_checked_on="2098-12-27"),
+        _sd_row("Old 2098", "Old Meet", "https://old.test/", dates="March 3-5, 2098", dates_checked_on="2098-12-25"),
+        _sd_row("Old Due 2098", "Old Due Meet", "https://olddue.test/", dates="March 3-5, 2098",
+                dates_checked_on="2098-12-20"),
+        _sd_row("Resting 2098", "Resting Meet", "https://resting.test/"),
+        _sd_row("Tagged 2099", "Tagged Fair", "https://tagged.test/", dates=None, dates_checked_on="2098-12-31"),
+        _sd_row("Undated 2099", "Undated Fair", "https://undated.test/", dates=None, dates_checked_on=None),
+    ]
+
+
+def _sd_queue_problems() -> list:
+    """The dates queue over a fixture catalogue: [] when it reads what it should, in
+    order, and skips what a person holds."""
+    import scrub_common as sc
+    import scrub_dates as sd
+    out = []
+    with _sd_world(_sd_queue_rows(), {}, _sd_answer(lambda u: {})) as w:
+        (w.tmp / "conference_date_rulings.json").write_text(json.dumps(
+            {"Ruled 2098": {"outcome": "unannounced", "on": "2099-01-01", "by": "owner"}}))
+        problem = {"area": "conferences", "subject": "x", "says": "x", "next": "x", "filed_by": "selftest",
+                   "filed_on": "2099-01-01", "status": "open", "kind": "one"}
+        (w.tmp / "open_problems.json").write_text(json.dumps([
+            dict(problem, id="conf-fixture-dates", topic="dates", subject_ids=["Problem 2098"]),
+            dict(problem, id="conf-fixture-facts", topic="facts", subject_ids=["Facts 2098"])]))
+        tries = sc.empty_tries()
+        sc.stamp(tries, "dates", "Resting 2098", dt.date(2099, 1, 1), "refused", rest_days=19)
+        q = sd.queue(_SD_TODAY, tries, 15, also=["Tagged 2099", "Recent 2098", "Nope 2099"])
+        got = [it["row"]["event_tag"] for it in q["items"]]
+        want = ["Tagged 2099", "Undated 2099", "Facts 2098", "Old Due 2098", "Recent Due 2098"]
+        if got != want:
+            out.append(f"the queue read {got}, not {want} (this run's tagged undated rows first, then the rest "
+                       f"on the clock, the longest unread first)")
+        if q["held"] != {"open_problem": ["Problem 2098"], "held_for_owner": ["Owner 2098"]}:
+            out.append(f"the queue held {q['held']}: an open dates problem's subject and a 'Held for owner' note "
+                       f"(a facts problem holds no dates)")
+        if (q["resting"], q["not_due"]) != (1, 2):
+            out.append(f"{q['resting']} resting and {q['not_due']} not due, not 1 and 2")
+        if [it["row"]["event_tag"] for it in sd.queue(_SD_TODAY, tries, 2)["items"]] != ["Undated 2099", "Facts 2098"]:
+            out.append("a limit of 2 did not take the first two")
+    # THE SAME PAGES AS LAST TIME are not asked about again, and rest
+    unclear = _sd_ans(_sd_next("unclear"), why="only_this_edition")
+    with _sd_world([_sd_row()], _sd_alpha("<h1>Alpha Summit 2098</h1><p>Thank you for coming.</p>"),
+                   _sd_answer(lambda u: unclear)) as w:
+        first = _sd_run(w)
+        week = _sd_run(w, today=_SD_TODAY + dt.timedelta(days=7))
+        later = _sd_run(w, today=_SD_TODAY + dt.timedelta(days=14))
+        e = sc.read_tries()["dates"].get("Alpha Summit 2098") or {}
+        if (first["calls"], week["calls"], week["unchanged"], later["selected"], later["resting"]) != (1, 0, 1, 0, 1) \
+                or e.get("rest_until") != (_SD_TODAY + dt.timedelta(days=7 + sd.REST_DAYS)).isoformat():
+            out.append(f"an unchanged page set was asked {first['calls']}, then {week['calls']} time(s) a week "
+                       f"later ({week['unchanged']} unchanged), then picked {later['selected']} time(s); the tries "
+                       f"file says {e}")
+    return out
+
+
+def check_the_dates_queue_skips_held_rows_and_keeps_its_clock() -> int:
+    """The dates queue: this run's tagged undated rows first (the owner's 10-28 box
+    rule, whatever the clock says), then conference_dates.q_calendar()'s passed and
+    undated rows on the clock - weekly for an edition that ended in the last 120 days,
+    every two weeks for older ones and undated rows, 28 days for a refused site or an
+    unchanged page set - the longest unread first, at most the limit. Never a ruled
+    tag, an open dates problem's subject (CJJ 2026), or a row whose note says "Held for
+    owner" anywhere in it (CJJ's sits after a "read ... -" prefix).
+
+    Mutants it catches: the hold rule removed, the clock removed, the --also rows
+    dropped, the page digest never matching (an unchanged page set asked again)."""
+    import os as _os
+    import scrub_dates as sd
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _sd_queue_problems():
+        errors += fail(f"the dates queue: {p}")
+    q_real = sd.queue
+    for name, fake, what in (("hold_of", lambda *a, **k: "", "the hold rule removed"),
+                             ("every", lambda *a, **k: 0, "the clock removed"),
+                             ("queue", lambda today, tries, cap, also=(): q_real(today, tries, cap, ()),
+                              "the --also rows dropped"),
+                             ("digest", lambda pages: _os.urandom(8).hex(), "the page digest never matching")):
+        keep = getattr(sd, name)
+        try:
+            setattr(sd, name, fake)
+            if not _sd_queue_problems():
+                errors += fail(f"the dates-queue check passes {what}")
+        finally:
+            setattr(sd, name, keep)
+    errors += _scrub_real_unchanged(real, "the dates-queue check")
+    return errors
+
+
+def _sd_door(tmp: pathlib.Path, reads, *flags) -> tuple:
+    """apply_conference_reads on `reads` in `tmp`: (exit, its report, the rows after)."""
+    import apply_conference_reads as acr
+    (tmp / "reads.json").write_text(json.dumps(reads))
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc = acr.main(["--in", str(tmp / "reads.json"), "--report", str(tmp / "report.json"), *flags])
+    rows = {c["event_tag"]: c for c in json.loads((tmp / "conferences.json").read_text())["conferences"]}
+    return rc, json.loads((tmp / "report.json").read_text()), rows
+
+
+def _sd_door_problems() -> list:
+    """The door's refusals, --strict, the held-row guard and the unattended rules: []
+    when each is as it should be."""
+    import apply_conference_reads as acr
+    out = []
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-sd-door-"))
+    saved = acr.DATA
+    held_note = "read 2098-12-15: could not read a next-edition date - Held for owner ruling, open problem x"
+    rows = [_sd_row(), _sd_row("Held Meet 2098", "Held Meet", "https://held.test/", dates_note=held_note),
+            _sd_row("Undated Fair 2099", "Undated Fair", "https://undated.test/", dates=None),
+            _sd_row("Future Fair 2099", "Future Fair", "https://future.test/", dates="March 3-5, 2099")]
+    fresh = json.dumps({"conferences": rows})
+    ci = ["--require-check", "--unattended", "--today", _SD_TODAY.isoformat()]
+
+    def dated(dates, tag="Alpha Summit 2098", check=True, **kw):
+        r = {"tag": tag, "dates": dates, "dates_confidence": "high", "dates_source": _SD_URL, **kw}
+        if check and "date_check" not in kw:
+            r["date_check"] = {"verdict": "confirmed", "dates": dates}
+        return r
+    try:
+        acr.DATA = tmp
+        (tmp / "conferences.json").write_text(fresh)
+        # A FILE WITH NO "events" LIST, AND ENTRIES THE DOOR CANNOT USE: counted, never a crash
+        rc, rep, _ = _sd_door(tmp, {"note": "x"})
+        rc2, _r, _ = _sd_door(tmp, {"note": "x"}, "--strict")
+        if rc != 0 or rc2 != 1 or [x["why"] for x in rep["refusals"]] != ["no_events_list"]:
+            out.append(f"a file with no events list: exit {rc} (and {rc2} under --strict), refusals {rep['refusals']}")
+        bad = [5, {"dates": "x"}, {"tag": "Nope 2098"}, dated("October 9-12, 2099", check=False,
+                                                              dates_confidence="low"),
+               dated("October 9-12, 2099", check=False)]
+        before = (tmp / "conferences.json").read_bytes()
+        rc, rep, _ = _sd_door(tmp, bad, "--strict", "--write")
+        whys = sorted(x["why"] for x in rep["refusals"])
+        if rc != 1 or whys != ["low_confidence", "no_tag", "not_a_read", "second_read", "unknown_tag"] \
+                or (tmp / "conferences.json").read_bytes() != before:
+            out.append(f"five unusable reads under --strict --write: exit {rc}, refusals {whys}, and the "
+                       f"catalogue {'unchanged' if (tmp / 'conferences.json').read_bytes() == before else 'WRITTEN'}")
+        # A ROW HELD FOR THE OWNER: nothing a read says moves it, flags or none
+        for read in (dated("October 9-12, 2099", tag="Held Meet 2098", check=False),
+                     {"tag": "Held Meet 2098", "dates_confidence": "unreadable", "note": "x"},
+                     {"tag": "Held Meet 2098", "dates_confidence": "unannounced", "note": "x"}):
+            (tmp / "conferences.json").write_text(fresh)
+            rc, rep, got = _sd_door(tmp, [read], "--write")
+            if got["Held Meet 2098"] != rows[1] or "held_for_owner" not in [x["why"] for x in rep["refusals"]]:
+                out.append(f"a row held for the owner was moved by {read}: {got['Held Meet 2098']}")
+        # --require-check: nothing lands that no second reader confirmed, string for string
+        for read in (dated("October 9-12, 2099", check=False),
+                     dated("October 9-12, 2099", date_check={"verdict": "confirmed", "dates": "October 9-11, 2099"}),
+                     dated("October 9-12, 2099", date_check={"verdict": "unsure", "dates": "October 9-12, 2099"}),
+                     {"tag": "Alpha Summit 2098", "dates_confidence": "unannounced", "note": "x"}):
+            (tmp / "conferences.json").write_text(fresh)
+            rc, rep, got = _sd_door(tmp, [read], "--strict", "--write", *ci)
+            if rc != 1 or got["Alpha Summit 2098"] != rows[0]:
+                out.append(f"--require-check let {read} through (exit {rc})")
+        (tmp / "conferences.json").write_text(fresh)
+        rc, rep, got = _sd_door(tmp, [dated("October 9-12, 2099")], "--strict", "--write", *ci)
+        if rc != 0 or got["Alpha Summit 2098"].get("dates") != "October 9-12, 2099":
+            out.append(f"a confirmed, canonical next edition did not land under the scrub's flags (exit {rc})")
+        # --unattended: the catalogue's form, after the edition on file, not over, never
+        # "unannounced" over dates still ahead, a held edition only once begun
+        for read, tag, why in (
+                (dated("Sept. 12-15, 2099"), "Alpha Summit 2098", "not_canonical"),
+                (dated("October 12 - September 9, 2099"), "Alpha Summit 2098", "not_canonical"),
+                (dated("September 2-4, 2098"), "Alpha Summit 2098", "not_after_on_file"),
+                (dated("November 2-4, 2098"), "Alpha Summit 2098", "already_over"),
+                ({"tag": "Future Fair 2099", "dates_confidence": "unannounced", "note": "x",
+                  "date_check": {"verdict": "confirmed", "dates": "unannounced"}}, "Future Fair 2099", "still_ahead"),
+                ({"tag": "Undated Fair 2099", "held_dates": "June 3-5, 2099", "held_dates_source": "https://u.test/",
+                  "held_confidence": "high", "date_check": {"verdict": "confirmed", "held_dates": "June 3-5, 2099"}},
+                 "Undated Fair 2099", "not_begun")):
+            (tmp / "conferences.json").write_text(fresh)
+            rc, rep, got = _sd_door(tmp, [read], "--strict", "--write", *ci)
+            before_row = next(r for r in rows if r["event_tag"] == tag)
+            if rc != 1 or got[tag] != before_row or why not in [x["why"] for x in rep["refusals"]]:
+                out.append(f"--unattended let {read} through, or refused it as {rep['refusals']} not {why}")
+        # BY HAND, NONE OF THE SCRUB'S FLAGS: the door as it was ("Sept." lands; his G1.4)
+        (tmp / "conferences.json").write_text(fresh)
+        rc, rep, got = _sd_door(tmp, [dated("Sept. 12-15, 2099", check=False)], "--write")
+        if rc != 0 or got["Alpha Summit 2098"].get("dates") != "Sept. 12-15, 2099":
+            out.append("a hand read without the scrub's flags no longer lands as it did")
+    finally:
+        acr.DATA = saved
+        shutil.rmtree(tmp, ignore_errors=True)
+    return out
+
+
+_SD_FORBIDDEN = ("write_atomic", "cd.confirm", "--confirm", "save_conferences", "RULED", "op.add(", "op.resolve(",
+                 "conference_date_rulings")
+
+
+def _sd_source_problems(text: str) -> list:
+    """What scrub_dates.py must never say: a write past the door, a ruling or an open
+    problem of its own; and its one door call carries every unattended flag."""
+    out = [f"it says {w!r}" for w in _SD_FORBIDDEN if w in text]
+    calls = re.findall(r"acr\.main\(([^)]*)\)", text)
+    flags = ("--strict", "--require-check", "--unattended")
+    if calls != ["argv"] or not all(f'"{f}"' in text.split("def door(", 1)[-1].split("def _door(", 1)[0]
+                                    for f in flags):
+        out.append(f"the door is called as {calls}, not once with --strict --require-check --unattended")
+    return out
+
+
+def check_the_dates_door_counts_every_refusal_and_keeps_a_held_row() -> int:
+    """apply_conference_reads, the dates stage's door.
+
+    EVERY REFUSAL IS COUNTED: a file with no "events" list, an entry that is not a
+    read, a read with no tag, a tag the catalogue does not hold, a low confidence and a
+    second read of one tag each print a line and add to the refused count (they used
+    to vanish, or crash the run); --strict exits 1 on any and writes nothing. A row
+    whose dates_note says "Held for owner" anywhere in it is never moved by any read.
+    --require-check lands a date, an "unannounced" or a held date only when date_check
+    confirmed the very string; --unattended refuses a date not in the catalogue's form
+    or running backwards, one not after the edition on file, one already over,
+    "unannounced" over dates still ahead and a held edition not begun. A hand read
+    without the scrub's flags lands as it always did (the owner's G1.4 is unanswered).
+
+    And scrub_dates.py calls the door once, always with --strict, --require-check and
+    --unattended, and never writes a ruling, a confirmation, an open problem or the
+    catalogue itself (a source check).
+
+    Mutants it catches: the held-row guard removed, the check's string not compared, a
+    stage that calls the door without its flags or writes past it."""
+    import apply_conference_reads as acr
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _sd_door_problems():
+        errors += fail(f"the dates door: {p}")
+    # AND THE STAGE CALLS IT ONLY ONE WAY (a source check, as the card stage's is)
+    text = (pathlib.Path(__file__).resolve().parent / "scrub_dates.py").read_text()
+    for p in _sd_source_problems(text):
+        errors += fail(f"scripts/scrub_dates.py: {p}")
+    for what, bad in (("a second door call with no flags", text + '\nacr.main(["--in", "x", "--write"])\n'),
+                      ("a write past the door", text + "\nsc.write_atomic(cd.DATA, rows)\n"),
+                      ("a confirmation of its own", text + "\ncd.confirm(tag)\n"),
+                      ("a door call without --require-check", text.replace('"--require-check", ', ""))):
+        if not _sd_source_problems(bad):
+            errors += fail(f"the dates source check passes {what}")
+    for name, fake, what in (("held_for_owner", lambda c: False, "the held-row guard removed"),
+                             ("_checked", lambda r, f, v: isinstance(r.get("date_check"), dict),
+                              "the check's string not compared")):
+        keep = getattr(acr, name)
+        try:
+            setattr(acr, name, fake)
+            if not _sd_door_problems():
+                errors += fail(f"the dates-door check passes {what}")
+        finally:
+            setattr(acr, name, keep)
+    errors += _scrub_real_unchanged(real, "the dates-door check")
+    return errors
+
+
+_SD_PRIVATE = ("odalys.b" + chr(64) + "brennequin-mail.test", "(602) 555-0187", "Odalys Brennequin",
+               "Quasar Pavilion", "Keynote")
+
+
+def _sd_privacy_problems() -> list:
+    """A live dates run over pages that print a person, an address, a phone number and
+    words of their own: [] when none of them reaches a file the scrub writes, the tries
+    file or the summary."""
+    import scrub_common as sc
+    import scrub_dates as sd
+    who = f"Keynote: {_SD_PRIVATE[2]}, {_SD_PRIVATE[0]}, {_SD_PRIVATE[1]}, at the {_SD_PRIVATE[3]}"
+    line = f"Join us {_SD_NEXT} in Phoenix, AZ for the Alpha Summit. {who}."
+    rows = [_sd_row(), _sd_row("Kappa Forum 2098", "Kappa Forum", "https://kappa.test/"),
+            _sd_row("Lambda Expo 2098", "Lambda Expo", "https://lambda.test/")]
+    pages = dict(_sd_alpha(f"<h1>Alpha Summit 2099</h1><p>{line}</p>"), **{
+        "https://kappa.test/": _sd_page("Kappa", f"<h1>Kappa Forum 2098</h1><p>Thank you. {who}.</p>"),
+        "https://lambda.test/": _sd_page("Lambda", f"<h1>Lambda Expo 2099</h1><p>March 3-5, 2099. {who}.</p>")})
+
+    def read(user):
+        if "kappa.test" in user:
+            return _sd_ans(_sd_next("unannounced", src="https://kappa.test/"),
+                           why=f"{who} will announce the dates later")
+        if "lambda.test" in user:
+            return _sd_ans(_sd_next(dates="March 3-5, 2099", dq=f"March 3-5, 2099. {who}", eq="Lambda Expo 2099",
+                                    src="https://lambda.test/"))
+        return _sd_ans(_sd_next(dq=line, city="Phoenix, AZ", cq=line))
+
+    def skep(user):
+        return dict(read(user), verdict="refuted" if "lambda.test" in user else "confirmed")
+    out = []
+    with _sd_world(rows, pages, _sd_answer(read, skep)) as w:
+        rep = _sd_run(w)
+        public = "\n".join(sd.summary_lines(rep))
+        files = {str(p.relative_to(w.tmp)): p.read_text(errors="replace") for p in sc.written(w.tmp)}
+        files["summary"] = public
+        for name, text in files.items():
+            hit = [x for x in _SD_PRIVATE if x.lower() in text.lower()]
+            if hit:
+                out.append(f"{name} carries {hit}")
+        got = _sd_rows(w)
+        if got["Alpha Summit 2098"].get("dates") != _SD_NEXT:
+            out.append("the fixture's next edition did not land, so the scan proved nothing")
+        note = got["Kappa Forum 2098"].get("dates_note") or ""
+        if not note.endswith(sd.UNANNOUNCED_NOTE):
+            out.append(f"an 'unannounced' row's public note is {note!r}, not the sentence this file wrote")
+        if "conference_date_report.json" not in files:
+            out.append("the report conference_dates.py --json writes is not among the files scanned (sc.WRITES)")
+    return out
+
+
+def check_the_dates_stage_writes_no_page_words_or_people() -> int:
+    """The privacy check, extended to the dates stage. The repository is public: a
+    live dates run over organiser pages that print a speaker's name, an address, a
+    phone number and words of their own - quoted by both readers, given as a reason in
+    the reader's own prose - leaves none of them in any file the scrub writes
+    (scrub_common.WRITES, the date report among them), in the tries file or in the
+    summary. What lands is a dates string, a city and a source address; a note on the
+    public catalogue is a sentence this file wrote.
+
+    Mutants it catches: the "unannounced" note written from the reader's words, a
+    summary that prints a held row's quote."""
+    import scrub_dates as sd
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _sd_privacy_problems():
+        errors += fail(f"the dates stage's public words: {p}")
+    keep_note, keep_lines = sd.UNANNOUNCED_NOTE, sd.summary_lines
+    try:
+        sd.UNANNOUNCED_NOTE = f"{_SD_PRIVATE[2]} will announce the dates later"
+        if not _sd_privacy_problems():
+            errors += fail("the dates privacy check passes a note written from the reader's words")
+    finally:
+        sd.UNANNOUNCED_NOTE = keep_note
+    try:
+        sd.summary_lines = lambda rep: keep_lines(rep) + [f"  held: Keynote: {_SD_PRIVATE[2]}"]
+        if not _sd_privacy_problems():
+            errors += fail("the dates privacy check passes a summary that prints a held row's quote")
+    finally:
+        sd.summary_lines = keep_lines
+    errors += _scrub_real_unchanged(real, "the dates privacy check")
+    return errors
+
+
+def _sd_walled_problems() -> list:
+    """Rows whose pages turn the crawler away: [] when each is listed, noted by code
+    and rested, with no call, and a host that refused is asked once a run."""
+    import ats
+    import scrub_common as sc
+    import scrub_dates as sd
+    rows = [_sd_row("Walled A 2098", "Walled A", "https://walled.test/a"),
+            _sd_row("Walled B 2098", "Walled B", "https://walled.test/b"),
+            _sd_row("Robots Meet 2098", "Robots Meet", "https://robots.test/"),
+            _sd_row("Thin Meet 2098", "Thin Meet", "https://thin.test/")]
+    pages = {"https://walled.test/a": ats.AtsError("HTTP 403 for https://walled.test/a"),
+             "https://walled.test/b": _sd_page("B", "<h1>Walled B 2099</h1>"),
+             "https://robots.test/": ats.RobotsRefused("robots.txt asks crawlers not to read https://robots.test/"),
+             "https://thin.test/": "<html><body><div id='app'></div></body></html>"}
+    out = []
+    with _sd_world(rows, pages, _sd_answer(lambda u: _sd_ans())) as w:
+        rep = _sd_run(w)
+        got = _sd_rows(w)
+        tries = sc.read_tries()["dates"]
+        if _sd_kinds(w):
+            out.append(f"pages that did not read were sent to the model: {_sd_kinds(w)}")
+        if w.fetched.count("https://walled.test/a") != 1 or "https://walled.test/b" in w.fetched:
+            out.append(f"a host that turned us away was asked again this run: {w.fetched}")
+        want = {"Walled A 2098": "walled.test/a answered http_403 to our crawler",
+                "Walled B 2098": "walled.test/b answered http_403 to our crawler",
+                "Robots Meet 2098": "robots.test/ answered robots to our crawler",
+                "Thin Meet 2098": "thin.test/ answered thin to our crawler"}
+        for tag, note in want.items():
+            if not str(got[tag].get("dates_note") or "").endswith(note) or got[tag].get("dates") != rows[0]["dates"]:
+                out.append(f"{tag}: its note is {got[tag].get('dates_note')!r}, not one this code wrote ({note!r}), "
+                           f"or its dates moved")
+            e = tries.get(tag) or {}
+            if e.get("rest_until") != (_SD_TODAY + dt.timedelta(days=sd.REST_DAYS)).isoformat():
+                out.append(f"{tag} does not rest {sd.REST_DAYS} days: {e}")
+        if (tries.get("Walled A 2098") or {}).get("refused") != [{"host": "walled.test", "status": "http_403"}] \
+                or (tries.get("Walled A 2098") or {}).get("outcome") != "refused":
+            out.append(f"the tries file does not keep the refusing host: {tries.get('Walled A 2098')}")
+        public = "\n".join(sd.summary_lines(rep))
+        for need in ("walled.test (http_403)", "robots.test (robots)", "Walled A 2098 on walled.test"):
+            if need not in public:
+                out.append(f"the summary does not list {need!r}")
+    return out
+
+
+def check_the_dates_stage_lists_a_site_that_turns_it_away() -> int:
+    """A dates row whose every page turned the crawler away (403, robots.txt) or drew
+    nothing is never sent to the model: it gets an "unreadable" read whose note THIS
+    CODE writes (host, path, status) through the door, rests 28 days in the tries file
+    with the refusing host, and is listed in the summary by host and status. A host
+    that refused us is asked ONCE a run: a second row on it is noted from that answer,
+    never fetched again, and never another way.
+
+    Mutants it catches: a fetcher that forgets a host's refusal within the run."""
+    import scrub_dates as sd
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _sd_walled_problems():
+        errors += fail(f"the dates stage, turned away: {p}")
+    keep = sd.Fetcher
+
+    class Forgetful(keep):
+        def get(self, url, keep_to=""):
+            self.turned.clear()
+            return super().get(url, keep_to)
+    try:
+        sd.Fetcher = Forgetful
+        if not _sd_walled_problems():
+            errors += fail("the turned-away check passes a fetcher that asks a refusing host again")
+    finally:
+        sd.Fetcher = keep
+    errors += _scrub_real_unchanged(real, "the turned-away check")
+    return errors
+
+
+def _sd_room_problems() -> list:
+    """A row too long to send, and a share with no room for a row's hop: [] when the
+    one is skipped alone and the other is never begun."""
+    import llm
+    import scrub_common as sc
+    out = []
+    long_page = _sd_page("Long", f"<h1>Long Meet 2099</h1><p>{_sd_filler(30_000)}</p>")
+    rows = [_sd_row("Long Meet 2098", "Long Meet", "https://long.test/"), _sd_row()]
+    pages = dict(_sd_alpha(), **{"https://long.test/": long_page})
+    keep = llm.MAX_INPUT_CHARS
+    try:
+        llm.MAX_INPUT_CHARS = 25_000
+        with _sd_world(rows, pages, _sd_both()) as w:
+            rep = _sd_run(w)
+            e = (sc.read_tries()["dates"].get("Long Meet 2098") or {})
+            if rep["too_long"] != 1 or rep["stopped"] or not rep["landed"] or e.get("outcome") != "too_long":
+                out.append(f"a row too long to send: too_long {rep['too_long']}, stopped {rep['stopped']!r}, landed "
+                           f"{rep['landed']}, tries {e}: that row skipped and rested, the next one read")
+    finally:
+        llm.MAX_INPUT_CHARS = keep
+    # THE HOP'S WORST CASE IS RESERVED BEFORE THE FIRST CALL: a share that holds the
+    # reader and the skeptic but not the hop between them begins nothing
+    linked = _sd_alpha("<h1>Alpha Summit</h1><p>Our meetings are listed on their own page.</p>",
+                       links=[(f"{_SD_BASE}/meetings", "Meetings")])
+    seen: list = []
+    real = sc.room_for
+
+    def spy(budget, stage, *calls):
+        seen.append([sc.estimate(*c) for c in calls])
+        return real(budget, stage, *calls)
+    try:
+        sc.room_for = spy
+        with _sd_world([_sd_row()], linked, _sd_both()) as w:
+            _sd_run(w)
+    finally:
+        sc.room_for = real
+    if not seen or len(seen[0]) != 3:
+        return out + [f"the reader, its hop and the skeptic were not all reserved before the first call: {seen}"]
+    est = seen[0]
+    with _sd_world([_sd_row()], linked, _sd_both()) as w:
+        b = sc.Budget(max_usd=5.0)
+        b.shares["dates"] = est[0] + est[2] + (est[1] / 2)
+        import scrub_dates as sd
+        with contextlib.redirect_stderr(io.StringIO()):
+            rep = sd.run(b, w.work, today=_SD_TODAY)
+        if rep["calls"] or "dates stage" not in rep["stopped"]:
+            out.append(f"a share with no room for the hop made {rep['calls']} call(s) (stopped: {rep['stopped']!r})")
+    return out
+
+
+def check_the_dates_stage_skips_a_row_too_long_and_reserves_its_hop() -> int:
+    """Critique items 4 and 16 for the dates stage. A row whose prompt is past what
+    llm.py sends is skipped ALONE (listed, rested) and the next row is read; nothing
+    stops. And before a row's first call the reader's, the hop's and the skeptic's
+    worst cases are reserved together, so a share never runs out between them with
+    the reader paid for and nothing landed.
+
+    Mutants it catches: only the reader's call reserved."""
+    import scrub_common as sc
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _sd_room_problems():
+        errors += fail(f"the dates stage's room: {p}")
+    keep = sc.room_for
+    try:
+        sc.room_for = lambda budget, stage, *calls: keep(budget, stage, calls[0])
+        if not _sd_room_problems():
+            errors += fail("the dates room check passes a stage that reserves only the reader's call")
+    finally:
+        sc.room_for = keep
+    errors += _scrub_real_unchanged(real, "the dates room check")
+    return errors
+
+
+def check_the_scrub_runs_floors_cards_and_dates_end_to_end() -> int:
+    """The floor, card and dates stages through conference_scrub.main, as the workflow
+    runs them, in a sandbox: the fake-answer run that says which files the dates stage
+    writes (conferences.json through the door, and conference_date_report.json, which
+    conference_dates.py --json refreshes), each one the workflow's ALLOWED list takes;
+    the commit message counts the date row, the summary names it under its own
+    heading and in the 5% sample's pool, and a dry run writes nothing but spend lines.
+    And the events this run tagged reach the dates stage as its first rows.
+
+    Broken orchestrators it catches: the dates stage left out of RUNNERS, this run's
+    tagged events not handed to it."""
+    import conference_scrub as cs
+    import scrub_common as sc
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _sc_e2e_problems(dates=True):
+        errors += fail(f"the scrub, floors, cards and dates: {p}")
+    keep = dict(cs.RUNNERS)
+    try:
+        cs.RUNNERS.pop("dates")
+        if not _sc_e2e_problems(dates=True):
+            errors += fail("the end-to-end check passes an orchestrator with no dates stage")
+    finally:
+        cs.RUNNERS.clear()
+        cs.RUNNERS.update(keep)
+
+    def tagged_first(tags_fn) -> str:
+        rows = [_sd_row(), _sd_row("Fresh Fair 2099", "Fresh Fair", "https://fresh.test/", dates=None,
+                                   dates_checked_on="2098-12-31")]
+        pages = dict(_sd_alpha(), **{"https://fresh.test/": _sd_page("Fresh", "<h1>Fresh Fair 2099</h1>")})
+        with _sd_world(rows, pages, _sd_answer(lambda u: _sd_ans(_sd_next("unclear"), why="cannot_tell"))) as w:
+            (w.work / "tagged.json").write_text(json.dumps([{"id": "acme", "event": "Fresh Fair 2099"}]))
+            st = types.SimpleNamespace(work=w.work, dry_run=False, today=_SD_TODAY, limits=dict(cs.LIMITS))
+            keep_tags = cs.this_runs_tags
+            try:
+                cs.this_runs_tags = tags_fn
+                with contextlib.redirect_stderr(io.StringIO()):
+                    rep = cs._stage_dates(sc.Budget(max_usd=5.0), st, {}, None)
+            finally:
+                cs.this_runs_tags = keep_tags
+            first = next((u for _k, _s, u in w.asks), "")
+            return "" if rep.get("tagged_rows") == 1 and "Fresh Fair 2099" in first else \
+                f"the stage read {rep.get('tagged_rows')} tagged row(s) first; its first prompt was not Fresh Fair's"
+    why = tagged_first(cs.this_runs_tags)
+    if why:
+        errors += fail(f"this run's tagged events: {why}")
+    # WHAT LANDED IS IN THE OWNER'S 5% SAMPLE'S POOL (a pool of one: it is the sample)
+    import scrub_dates as sd
+    srep = dict(sd._report(False), read=1, selected=1, landed=[
+        {"event": "Alpha Summit 2098", "dates": _SD_NEXT, "unannounced": False, "held_dates": ""}])
+    st = types.SimpleNamespace(stages=("dates",), dry_run=False, today=_SD_TODAY)
+    text = cs.summary(st, {"stages": {"dates": srep}}, None)
+    if f"- Alpha Summit 2098: next edition {_SD_NEXT} (dates)" not in text or "(1 in all)" not in text:
+        errors += fail(f"a landed date row is not in the summary's sample pool: {text[-400:]!r}")
+    if not tagged_first(lambda st: []):
+        errors += fail("the end-to-end check passes an orchestrator that hands the dates stage no tagged events")
+    errors += _scrub_real_unchanged(real, "the floors-cards-dates check")
+    return errors
 
 
 def main() -> int:
@@ -122000,6 +123117,17 @@ def main() -> int:
     errors += check_the_card_stage_lists_a_site_that_turns_it_away()
     errors += check_the_card_stage_reads_one_company_a_website()
     errors += check_the_scrub_runs_floors_then_cards_end_to_end()
+    # (round 4: the dates stage and its door; nothing pressed)
+    errors += check_the_dates_stage_lands_only_what_both_readers_ground()
+    errors += check_unannounced_lands_only_whole_and_agreed()
+    errors += check_held_dates_keep_the_next_editions_rules()
+    errors += check_the_dates_reader_follows_one_link_on_the_organisers_site()
+    errors += check_the_dates_queue_skips_held_rows_and_keeps_its_clock()
+    errors += check_the_dates_door_counts_every_refusal_and_keeps_a_held_row()
+    errors += check_the_dates_stage_writes_no_page_words_or_people()
+    errors += check_the_dates_stage_lists_a_site_that_turns_it_away()
+    errors += check_the_dates_stage_skips_a_row_too_long_and_reserves_its_hop()
+    errors += check_the_scrub_runs_floors_cards_and_dates_end_to_end()
     errors += check_the_ci_role_review_grounds_every_quote_in_the_roles_own_text()
     errors += check_the_ci_role_review_applies_the_skeptics_verdict()
     errors += check_the_ci_role_review_stops_before_its_caps()

@@ -23,7 +23,9 @@ so a refusal is listed and rested, never tried again another way. It never
 fetches a PDF, a document, a spreadsheet, an archive, a calendar file or an
 image (nothing here can read one, and the model is sent text only) - nor a
 redirect hop to one, refused before it is asked for - and it takes only a page
-served as HTML. The command line above prints exactly what it
+served as HTML. `keep_to` (the dates stage, round 4) keeps every hop on one
+registered domain: a link followed on an organiser's own site that redirects
+anywhere else is refused before it is asked for (status off_site). The command line above prints exactly what it
 printed before read() existed, with the same exit codes, so the hand agents'
 reading is unchanged (check_read_page_answers_with_a_status_and_prints_as_before).
 """
@@ -54,7 +56,8 @@ HTML_TYPES = ("text/html", "application/xhtml+xml")
 # fewer characters than this is a page a script draws, or an empty shell: not
 # sent to the model (it costs money and reads nothing), listed instead
 THIN = 200
-STATUSES = ("ok", "robots", "http_403", "http_429", "network", "thin", "not_html")   # and http_<N>
+STATUSES = ("ok", "robots", "http_403", "http_429", "network", "thin", "not_html",
+            "off_site")                                                  # and http_<N>
 
 
 def title_of(body: str) -> str:
@@ -111,12 +114,28 @@ def _refuse_files(u: str) -> None:
         raise NotAPage(f"a redirect to {u[:160]}: {why}")
 
 
+class LeadsOff(Exception):
+    """A hop off the registered domain a caller keeps to (read's `keep_to`),
+    refused BEFORE anything is sent to it."""
+
+
+def on_domain(url: str, domain: str) -> bool:
+    """Is `url` on the registered domain `domain` (itself or a name under it)?"""
+    try:
+        host = (up.urlsplit(url or "").hostname or "").lower()
+    except ValueError:
+        return False
+    return bool(domain) and (host == domain or host.endswith("." + domain))
+
+
 def _status_of(exc: Exception) -> tuple[str, float | None, str]:
     """(status, retry_after, why) for a fetch that raised. Most specific first:
     RobotsRefused and RateLimited are both AtsErrors."""
     why = f"{type(exc).__name__}: {str(exc)[:200]}"
     if isinstance(exc, NotAPage):
         return "not_html", None, str(exc)[:200]
+    if isinstance(exc, LeadsOff):
+        return "off_site", None, str(exc)[:200]
     if isinstance(exc, ats.RobotsRefused):
         return "robots", None, why
     if isinstance(exc, ats.RateLimited):
@@ -127,23 +146,32 @@ def _status_of(exc: Exception) -> tuple[str, float | None, str]:
     return "network", None, why
 
 
-def read(url: str, max_chars: int = 12000, links: bool = True) -> dict:
+def read(url: str, max_chars: int = 12000, links: bool = True, keep_to: str = "") -> dict:
     """One page through the crawler, as data. Never raises for a page.
 
     {url (where it ended), title, text (at most max_chars), chars (all of it),
      whole (nothing was cut), links [{href, text, onsite}], status, retry_after,
      why}. status is "ok" only for an HTML page with at least THIN characters
      of text; everything else says what happened and carries no text but a
-     thin page's (so a caller can say what it drew, and send nothing)."""
+     thin page's (so a caller can say what it drew, and send nothing).
+     `keep_to`: a registered domain every hop must stay on, else off_site."""
     out = {"url": url, "title": "", "text": "", "chars": 0, "whole": False, "links": [],
            "status": "", "retry_after": None, "why": ""}
     skip = not_a_page(url)
     if skip:
         out.update(status="not_html", why=skip)
         return out
+    if keep_to and not on_domain(url, keep_to):
+        out.update(status="off_site", why=f"not on {keep_to}: never fetched")
+        return out
+
+    def may(u: str) -> None:
+        _refuse_files(u)
+        if keep_to and not on_domain(u, keep_to):
+            raise LeadsOff(f"a redirect to {u[:160]}: not on {keep_to}")
     try:
         # every hop asked BEFORE it is sent: a redirect to a file is never fetched
-        resp = ats._page(url, may=_refuse_files)
+        resp = ats._page(url, may=may)
     except Exception as exc:                                    # noqa: BLE001 - every refusal is a status
         out["status"], out["retry_after"], out["why"] = _status_of(exc)
         return out
@@ -158,6 +186,9 @@ def read(url: str, max_chars: int = 12000, links: bool = True) -> dict:
     kind = ctype.split(";")[0].strip()
     if skip:
         out.update(status="not_html", why=skip)
+        return out
+    if keep_to and not on_domain(final, keep_to):
+        out.update(status="off_site", why=f"it ended off {keep_to}: its body unread")
         return out
     # A PAGE THAT DOES NOT SAY WHAT IT IS counts as HTML only when it begins
     # as markup does; one that says it is something else is that

@@ -24,7 +24,7 @@
                                                       # the tags the data gained listed for the
                                                       # box check; no key, no network
 
-BUILT, NOT PRESSED, NOT SCHEDULED (rounds 2 and 3, 2026-12-17). The owner, asked whether the
+BUILT, NOT PRESSED, NOT SCHEDULED (rounds 2 to 4, 2026-12-17). The owner, asked whether the
 Sunday scrub moves to GitHub Actions or stays a local task that stops at a permission
 prompt nobody answers: "Move to GitHub Actions (Recommended)". He was promised he sees
 it before it runs. .github/workflows/conference-scrub.yml is a button with no schedule,
@@ -43,8 +43,11 @@ THE STAGES, in the plan's order (D11): floors, then cards, dates and facts. Roun
 built floors (scrub_floors.run: two blind readers, read_floor's door, then intake with
 no key); round 3 the company cards (scrub_cards.run: a researcher and a blind second
 reader on each candidate's own site, the card door, and promote_cards.land with this
-round's own keys alone). A stage not built yet is reported "not built yet" and asks
-nothing. RUNNERS is where a later round hooks its stage in.
+round's own keys alone); round 4 the next-edition dates (scrub_dates.run: a reader and
+a skeptic on the organiser's own pages, one link followed at most, the merge in code,
+and apply_conference_reads under --strict --require-check --unattended), which reads
+first the events this run tagged that have no dates. A stage not built yet is reported
+"not built yet" and asks nothing. RUNNERS is where a later round hooks its stage in.
 
 THE RUN'S MINUTES (break-test 9). The budget is asked before every call; the same
 clock is asked before every FETCH (scrub_common.fetches), so a run stops between pages
@@ -72,8 +75,10 @@ the week done, so the automatic run would have read nothing that week (round-2
 review). The summary says why a week was not marked.
 
 WHAT IT WRITES, and nothing else: through the doors the stages call (read_floor,
-conference_intake, floor_recheck's write, sweep_exhibitors.stage_write, and the card
-door: agents.ingest, promote_cards' second_read, verify, gate and land), the tries
+conference_intake, floor_recheck's write, sweep_exhibitors.stage_write, the card
+door: agents.ingest, promote_cards' second_read, verify, gate and land, and the dates
+door: apply_conference_reads into conferences.json, then conference_dates.py --json
+into conference_date_report.json), the tries
 file's last_run stamp (a live run only: the due check reads it), and companies.json
 put back in main's own format after intake (admin.write_atomic writes indent 1, which
 made 570,000-line diffs on 12-03, 12-15 and 12-16). Everything else goes to the work
@@ -105,6 +110,7 @@ import llm                                      # noqa: E402
 import merge_data                               # noqa: E402
 import scrub_cards as scards                    # noqa: E402
 import scrub_common as sc                       # noqa: E402
+import scrub_dates as sdates                    # noqa: E402
 import scrub_floors as sf                       # noqa: E402
 import sweep_exhibitors as sweep                # noqa: E402
 
@@ -126,7 +132,7 @@ OWNER_SAID_GO = ""
 # takes of each queue. Each has a flag and a SCRUB_* twin.
 RECHECK_LIMIT = fr.DEFAULT_LIMIT                # floors the recheck asks about (30, nearest first)
 RECHECK_MINUTES = 20.0                          # its clock, inside the step's 25-minute timeout
-LIMITS = {"floors": sf.NAMES_CAP, "cards": scards.CARDS_CAP, "dates": 15, "facts": 20}
+LIMITS = {"floors": sf.NAMES_CAP, "cards": scards.CARDS_CAP, "dates": sdates.DATES_CAP, "facts": 20}
 # WHICH DAYS A RUN IS DUE ON, in New York: Sunday to Wednesday (Python: Monday is 0).
 # If Sunday's run failed, Monday's tries again, and so on; a week whose early runs all
 # failed waits for the next Sunday rather than running on Saturday and again a day later.
@@ -172,11 +178,33 @@ def _stage_cards(budget: sc.Budget, st, recheck: dict, runner=None) -> dict:
     return rep
 
 
+def this_runs_tags(st) -> list:
+    """The events tagged earlier in this run (the work folder's tagged.json, which the
+    run rewrites after every stage), each once, in order."""
+    try:
+        tagged = json.loads((st.work / "tagged.json").read_text())
+    except (OSError, json.JSONDecodeError):
+        return []
+    return list(dict.fromkeys(str(t["event"]) for t in tagged if isinstance(t, dict) and t.get("event")))
+
+
+def _stage_dates(budget: sc.Budget, st, recheck: dict, runner=None) -> dict:
+    """The dates stage, after the cards: an event tagged this run whose row has no
+    dates is read first (the owner's 2026-10-28 box rule), then the passed and undated
+    rows on the clock. It tags no company; it lands through apply_conference_reads."""
+    also = this_runs_tags(st)
+    rep = sdates.run(budget, st.work, dry_run=st.dry_run, today=st.today, limit=st.limits["dates"], also=also)
+    rep["also"] = len(also)
+    rep["tagged"] = []
+    rep["did_land"] = bool(not st.dry_run and rep.get("did_land"))
+    return rep
+
+
 # THE STAGES BUILT SO FAR, in the order they run. A later round adds its own here; its
 # report carries "queued" (items waiting) and "asked" (calls made), which the week's
 # stamp reads, and "did_land" and "tagged", which the outputs and the box check read
 # (and "alarm", a stage's own reason to fail the run after what it read is kept).
-RUNNERS = {"floors": _stage_floors, "cards": _stage_cards}
+RUNNERS = {"floors": _stage_floors, "cards": _stage_cards, "dates": _stage_dates}
 
 
 # ---------------------------------------------------------------------- the settings
@@ -421,23 +449,41 @@ def recheck_lines(rep: dict) -> list[str]:
 def reach(st) -> dict:
     """PRESS 1 (plan section 5): what a live run would fetch, fetched through the same
     crawler, with no model at all, and nothing tracked written. The recheck's pages,
-    then the card stage's (each candidate's own site, scrub_cards.reach) inside the
-    same minutes; a later stage adds its own pages here."""
+    then the card stage's (each candidate's own site, scrub_cards.reach) and the dates
+    stage's (each row's organiser pages, scrub_dates.reach) inside the same minutes; a
+    later stage adds its own pages here."""
     started = time.monotonic()
     rep = recheck(st, write=False)
     if "cards" in st.stages:
         rep["cards"] = scards.reach(started + float(st.recheck_minutes) * 60, today=st.today,
                                     limit=st.limits["cards"])
+    if "dates" in st.stages:
+        rep["dates"] = sdates.reach(started + float(st.recheck_minutes) * 60, today=st.today,
+                                    limit=st.limits["dates"])
     rep["not_built"] = [s for s in st.stages if s not in RUNNERS]
     return rep
 
 
 def reach_card_lines(rep: dict) -> list[str]:
-    """The card stage's reach in the public summary: sites, hosts and statuses."""
+    """The card and dates stages' reach in the public summary: sites, hosts and
+    statuses."""
+    out = []
+    d = rep.get("dates")
+    if d:
+        out.append(f"- dates rows: {d['rows']} tried, {d['read']} read, {d['fetched']} page(s) fetched")
+        if d.get("refused"):
+            out.append("  - turned away or did not read (listed, never tried another way): "
+                       + ", ".join(f"{r['host']} ({r['status']})" for r in d["refused"][:40]))
+        for h in d.get("hosts") or []:
+            out.append(f"  - {h['host']}: {h['fetches']}, "
+                       + ", ".join(f"{n} {s}" for s, n in sorted(h["statuses"].items()))
+                       + f", {h['seconds']:g}s, {h['slowest']:g}s")
+        if d.get("stopped"):
+            out.append(f"  - stopped: {d['stopped']}")
     c = rep.get("cards")
     if not c:
-        return []
-    out = [f"- company card sites: {c['sites']} tried, {c['read']} read, {c['fetched']} page(s) fetched"]
+        return [sc.screen(x) for x in out]
+    out += [f"- company card sites: {c['sites']} tried, {c['read']} read, {c['fetched']} page(s) fetched"]
     if c.get("refused"):
         out.append("  - turned away or did not read (listed, never tried another way): "
                    + ", ".join(f"{r['host']} ({r['status']})" for r in c["refused"][:40]))
@@ -614,10 +660,12 @@ def commit_message(st, rep: dict, inside: str = "") -> str:
         return f"{COMMIT_TITLE} {day} (dry run): its spend log only, ${usd:.2f}"
     fl = (rep.get("stages") or {}).get("floors") or {}
     cards = len(((rep.get("stages") or {}).get("cards") or {}).get("landed") or [])
+    dates = len(((rep.get("stages") or {}).get("dates") or {}).get("landed") or [])
     tagged = [t for s in (rep.get("stages") or {}).values() for t in ((s or {}).get("tagged") or [])]
     read = sum((fl.get("landed") or {}).values()) + sum((fl.get("held") or {}).values())
     return (f"{COMMIT_TITLE} {day}: {read} floor name(s) read, {len(tagged)} tag(s) on "
-            f"{len({t['id'] for t in tagged})} compan(y/ies), {cards} card(s), 0 facts, 0 dates, ${usd:.2f}"
+            f"{len({t['id'] for t in tagged})} compan(y/ies), {cards} card(s), 0 facts, {dates} date row(s), "
+            f"${usd:.2f}"
             + (f"; stopped inside the {inside} stage, whose reads, tags and spend are not counted here"
                if inside else ""))
 
@@ -651,8 +699,9 @@ def summary(st, rep: dict, recheck_rep: dict | None) -> str:
             lines.append(f"not asked: {srep['skipped']}")
         elif srep.get("crashed"):
             lines.append(f"the stage raised {srep['crashed']}; what it landed before is kept")
-        elif s in ("floors", "cards"):
-            lines += sf.summary_lines(srep) if s == "floors" else scards.summary_lines(srep)
+        elif s in ("floors", "cards", "dates"):
+            lines += {"floors": sf.summary_lines, "cards": scards.summary_lines,
+                      "dates": sdates.summary_lines}[s](srep)
             if srep.get("tagged"):
                 lines.append(f"  {len(srep['tagged'])} event tag(s) filed on {len({t['id'] for t in srep['tagged']})} "
                              f"board compan(y/ies); the box check reads them")
@@ -663,6 +712,11 @@ def summary(st, rep: dict, recheck_rep: dict | None) -> str:
     cs_ = stages.get("cards") or {}
     landed += [f"{x['event'] or 'no event'}: {x['name']} (company card)"
                for x in (cs_.get("would_land") if st.dry_run else cs_.get("landed")) or []]
+    ds_ = stages.get("dates") or {}
+    landed += [f"{x['event']}: " + "; ".join(w for w in (
+                   x["dates"] and f"next edition {x['dates']}", x["unannounced"] and "next edition unannounced",
+                   x["held_dates"] and f"held edition {x['held_dates']}") if w) + " (dates)"
+               for x in (ds_.get("would_land") if st.dry_run else ds_.get("landed")) or []]
     if landed:
         lines += ["", "### " + ("Would have landed" if st.dry_run else "What landed")
                   + f": a 5% sample for you to read ({len(landed)} in all)"]
@@ -839,6 +893,13 @@ def limits(st) -> int:
               f"{q['shared_site']} share a website with one ahead of them")
     except (OSError, ValueError, KeyError) as exc:
         print(f"company cards     : unreadable ({type(exc).__name__})")
+    try:
+        q = sdates.queue(st.today, sc.read_tries(), sdates._cap(st.limits["dates"]))
+        print(f"dates             : {len(q['items'])} row(s) to read this run of {q['waiting']} due; "
+              f"{q['resting']} resting, {q['not_due']} not due on the clock; never read, a person holds them: "
+              + (", ".join(f"{len(v)} {k}" for k, v in sorted(q["held"].items())) or "none"))
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"dates             : unreadable ({type(exc).__name__})")
     ok, why = due(st.today, sc.read_tries())
     print(f"due this week     : {'yes' if ok else 'no'} - {why}")
     print("the key           : handed to the scrub's own step only, so llm.py --check in a step without it "

@@ -210,7 +210,7 @@ def rulings() -> dict:
         return {}
 
 
-def q_calendar(companies=None, board=None) -> list:
+def q_calendar(companies=None, board=None, today: dt.date | None = None) -> list:
     """Conferences whose date needs a person, strongest signal first.
 
     THE CALENDAR IS THE ONE PART OF THIS BOARD THAT ROTS ON A CLOCK. A company
@@ -232,10 +232,13 @@ def q_calendar(companies=None, board=None) -> list:
 
     A ruled event drops out and is never re-asked, the same rule every other
     queue here follows.
+
+    `today` is the day "passed" is judged against; the weekly scrub passes its
+    own, and its checks a day in 2099 so they never age.
     """
     rows = load()
     ruled = rulings()
-    today = dt.date.today()
+    today = today or dt.date.today()
     report = {}
     try:
         rep = json.loads((DATA / "conference_date_report.json").read_text())
@@ -364,7 +367,7 @@ def apply_rulings(rows: list | None = None) -> dict:
     return {"changed": changed, "skipped": skipped, "rows": rows}
 
 
-def main() -> int:
+def main(argv: list | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--confirm", action="store_true",
                     help="also re-read each event page (slow, one fetch each)")
@@ -372,14 +375,15 @@ def main() -> int:
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--apply", action="store_true",
                     help="fold recorded rulings into data/conferences.json")
-    a = ap.parse_args()
+    ap.add_argument("--today", default="", help="YYYY-MM-DD to judge 'passed' against")
+    a = ap.parse_args(argv)
     try:
         sys.stdout.reconfigure(line_buffering=True)
     except (AttributeError, ValueError):              # pragma: no cover
         pass
 
     rows = load()
-    today = dt.date.today()
+    today = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
 
     if a.apply:
         # THE ONE PLACE THE CATALOGUE IS EDITED. The admin appends an opinion

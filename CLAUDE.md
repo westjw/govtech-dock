@@ -3520,7 +3520,7 @@ no schedule, no workflow_run - and nobody presses it, a dry run included, until 
 has seen it and said go. Until then nothing calls the code below but the selftest's
 fake world (fake pages, fake answers, no key, the real data/ untouched). His answers
 still pending: the dollar cap a run, whether medium agreement lands
-(`FLOOR_MEDIUM`), the per-stage limits, the three card calls below
+(`FLOOR_MEDIUM`, `DATES_MEDIUM`), the per-stage limits, the three card calls below
 (`CARD_SUPPLIER`, `CARD_NOT_THIS_BOARD`, `CARD_OTHER_SPELLING`), and the go itself.
 
 Built so far (round 1 of the plan, 2026-12-16):
@@ -3739,13 +3739,99 @@ Built in round 3 (2026-12-17), the card stage:
   the fake-answer run); the gate's stamp `data/.cards_read` is ignored by git. A
   stage's own `alarm` (the breaker) fails the run after what it read is kept.
 
-Still to build, in later rounds: the dates and facts stages (each adds its files to
-the ALLOWED list and `_CS_SCRUB_WRITES` with its own check, and sets `queued` and
-`asked` in its report for the week's stamp) and, when he says go, the trigger.
+Built in round 4 (2026-12-17), the dates stage:
+
+- **`scripts/scrub_dates.py`** - after the cards, `RUNNERS["dates"]`. At most 15 rows
+  a run (`--dates-limit`, never above 30): first the events tagged THIS run whose
+  row has no dates (the orchestrator hands them over from the work folder's
+  tagged.json; his 10-28 box rule), then `conference_dates.q_calendar()`'s passed and
+  undated rows on a clock - weekly for an edition that ended in the last 120 days,
+  every two weeks for older ones and undated rows, 28 days for a site that turned us
+  away or a page set unchanged since its last read (the tries file keeps a digest of
+  the pages, never their words). It never reads a ruled tag, the subject of an open
+  dates or process problem in data/open_problems.json (CJJ 2026), or a row whose
+  dates_note says "Held for owner" anywhere in it (CJJ's says it after a "read ... -"
+  prefix): those are counted and named in the summary, never read.
+- **The pages** are `read_page.read` through the honest crawler: the row's url, its
+  dates_source when that is another page, and at most two links on the ORGANISER'S
+  registered domain (the row url's) whose words or address name a later year or say
+  save the date, upcoming, next or future; never a PDF, document, calendar file or
+  image. Each page at most 40,000 characters; a page cut there is not whole and can
+  never support "unannounced" (the APA Wisconsin case). A host that turned us away is
+  asked once a run, never another way, listed by host and status, and rests 28 days;
+  a row none of whose pages read gets an "unreadable" read whose note this code
+  writes (host, path, status), with no model call.
+- **A reader** (`conf-dates`) answers a state (dated, unannounced, unclear), the
+  dates in the catalogue's form, the line holding them, the line naming the event,
+  the page, a city and its line, the held edition's dates for an undated row, every
+  other date it saw, at most one link to follow, and a reason CODE. **One hop**: the
+  link is fetched only when it was one it was sent, on the organiser's registered
+  domain, with every redirect hop kept there (`read_page.read(keep_to=)`, new; a hop
+  off it is `off_site`); the reader is asked once more with that page; a second
+  request is never fetched and holds the row (`second_hop`). **A skeptic**
+  (`conf-dates-skeptic`) gets the same pages and the reader's answer, answers in the
+  same shape, and confirms, refutes or is unsure of the next edition and the held
+  edition, explaining every later date and save-the-date it sees.
+- **The merge is code** (`merge()`). DATED lands only when the skeptic confirmed,
+  both strings are identical and in the catalogue's form (`acr.span`; "Aug. 9-11" and
+  a backwards range are not), both readers' lines are on the page each names (spaces
+  and case aside) and hold the month, both days and the year, each event line is
+  within 600 characters of its dates and names THIS row (critique 7: on a host two
+  catalogue events share, the row's own words and none of its sibling's; a labelled
+  edition such as "2027 Fall Meeting" by its label), the dates are after the edition
+  on file and not over, and both said high (`DATES_MEDIUM = "hold"` until his G2.2
+  answer). The city rides only when both readers gave the same one and its line is on
+  the page. UNANNOUNCED lands only when both readers say so, the skeptic confirmed,
+  every page was read whole and none refused, every later date or save-the-date code
+  finds on the pages is among the skeptic's explained ones, and the row's dates are
+  not still ahead; its public note is a sentence this file writes. A HELD EDITION's
+  dates (critique 6) keep the same rules (held_verdict confirmed, same string, lines on
+  the page, the event near, the tag's year, already begun). Everything else is held
+  with a code and rests on the clock.
+- **The door is `apply_conference_reads.py`**, with new flags the scrub always
+  passes: `--strict` (exit 1 on any refusal, nothing written), `--require-check` (a
+  date, an "unannounced" or a held date lands only when the read's `date_check` is
+  confirmed with the very string), `--unattended` (the catalogue's form only, never
+  earlier than or equal to the edition on file, never over, never "unannounced" over
+  dates still ahead, a held edition only once begun) and `--report` (its totals and
+  every refusal by code, as JSON). The stage looks first, drops what the door
+  refuses, looks again, compares the door's totals with what it handed over, and
+  writes only when they match (else the run's alarm says so); then
+  `conference_dates.py --json` refreshes `data/conference_date_report.json`. **For
+  every caller, by hand too**: a file with no "events" list, an entry that is not a
+  read, a read with no tag, an unknown tag, a low confidence and a second read of
+  one tag are now COUNTED as refused and printed (they used to vanish or crash), and
+  a row whose dates_note says "Held for owner" is never moved by any read. A hand read
+  without the new flags otherwise lands as it always did ("Sept." included; his G1.4
+  is unanswered). `conference_dates.py` takes `--today` (q_calendar takes `today=`)
+  so a run and its checks name their day.
+- **Wiring**: `LIMITS["dates"]`, the stage's share, its reach line, the commit
+  message's "N date row(s)", a "### Dates" summary (counts, tags landed with their
+  dates string, tags held or refused with a code, hosts that turned us away - never a
+  quote or a page's words), its landed rows in the 5% sample's pool. ALLOWED, `sc.WRITES`
+  and `_CS_SCRUB_WRITES` gain `data/conference_date_report.json`, the one new file
+  (found by the fake-answer run; conferences.json was already allowed).
+- **Departures from the plan, each for a reason**: "Held for owner" is matched
+  anywhere in the note, not only at its start (CJJ's); an open problem holds a row's
+  dates only when its topic is dates or process (a facts problem does not); the
+  organiser's domain is the row url's alone (a dates_source on an events platform is
+  read, but nothing is followed from it); every page that did not read blocks
+  "unannounced", not only a refusal; when the next edition lands dated, the held
+  edition is not handed over in the same read (the door's held_dates applies to
+  undated rows only, so its totals would not match); a door refusal of any field
+  drops the whole row from the write; a dry run only LOOKS at the door; an unchanged
+  page set is not asked again whatever its last outcome; the skeptic is not asked
+  when the reader is unclear and offers no held edition ($0, nothing could land).
+
+Still to build, in later rounds: the facts stage (it adds its files to the ALLOWED
+list and `_CS_SCRUB_WRITES` with its own check, and sets `queued` and `asked` in its
+report for the week's stamp) and, when he says go, the trigger.
 **Nothing is pressed and nothing is scheduled until the owner says so.**
 The checks are named `check_the_scrub_*`, `check_the_floor_stage_*`,
 `check_the_card_stage_*`, `check_the_card_door_verifies_only_on_the_companys_own_site`,
-`check_the_conferences_box_check_*`,
+`check_the_dates_stage_*`, `check_the_dates_door_*`, `check_the_dates_queue_*`,
+`check_the_dates_reader_*`, `check_unannounced_lands_only_whole_and_agreed`,
+`check_held_dates_keep_the_next_editions_rules`, `check_the_conferences_box_check_*`,
 `check_a_scrub_killed_inside_a_stage_is_still_self_tested_and_formatted` and the
 four beside them in selftest.py.
 
