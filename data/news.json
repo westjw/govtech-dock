@@ -144,8 +144,8 @@
   "checked_on": "2026-12-16",
   "items": [
    {
-    "date": "2026-12-01",
-    "date_source": "json-ld",
+    "date": "2026-11-23",
+    "date_source": "index-text",
     "first_seen": "2026-11-23",
     "headline": "LCRI School and Childcare Sampling: A Five-Step Breakdown",
     "kind": "press",
@@ -154,7 +154,7 @@
    },
    {
     "date": "2026-11-17",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-17",
     "headline": "Can Operator Experience Help Classify Service Lines? A Q&A on the EPA's Latest Inventory Guidance",
     "kind": "press",
@@ -163,7 +163,7 @@
    },
    {
     "date": "2026-11-04",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-04",
     "headline": "What City Managers Should Know Before the November 2027 LCRI Deadline",
     "kind": "press",
@@ -172,7 +172,7 @@
    },
    {
     "date": "2026-10-28",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-27",
     "headline": "UCMR 6: What Water Systems Should Know About the EPA's Next Round of Unregulated Contaminant Monitoring",
     "kind": "press",
@@ -180,8 +180,8 @@
     "url": "https://www.120water.com/blog/ucmr-6-what-water-systems-should-know-about-the-epas-next-round-of-unregulated-contaminant-monitoring"
    },
    {
-    "date": "2026-10-26",
-    "date_source": "json-ld",
+    "date": "2026-10-15",
+    "date_source": "index-text",
     "first_seen": "2026-10-26",
     "headline": "LCRR Annual Notification Requirements: Who Gets a Letter, What It Must Say, and When It's Due",
     "kind": "press",
@@ -199,7 +199,7 @@
    },
    {
     "date": "2026-09-29",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-05",
     "headline": "Why Spreadsheets Fail at Scale for Water Utility Compliance",
     "kind": "press",
@@ -207,8 +207,8 @@
     "url": "https://www.120water.com/blog/why-spreadsheets-fail-at-scale-for-water-utility-compliance"
    },
    {
-    "date": "2026-09-28",
-    "date_source": "json-ld",
+    "date": "2026-09-25",
+    "date_source": "index-text",
     "first_seen": "2026-09-28",
     "headline": "Introducing 120Field: Built for the Truck, Not the Office",
     "kind": "product",
@@ -225,8 +225,8 @@
     "url": "https://www.120water.com/news/120water-teamsolve-partner-field-data-compliance"
    },
    {
-    "date": "2026-09-23",
-    "date_source": "json-ld",
+    "date": "2026-09-22",
+    "date_source": "index-text",
     "first_seen": "2026-09-28",
     "headline": "The EPA's New Systemic Issues Checklist: What Water Systems Should Know",
     "kind": "press",
@@ -253,7 +253,7 @@
    },
    {
     "date": "2026-09-02",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "School and Child Care Sampling Waivers: What Qualifies and Who Approves It",
     "kind": "press",
@@ -262,7 +262,7 @@
    },
    {
     "date": "2026-09-02",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Building Your School and Child Care Facility List: What the New EPA Resources Actually Require",
     "kind": "press",
@@ -271,7 +271,7 @@
    },
    {
     "date": "2026-08-18",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Recap: An Operator's Guide to Verifying Unknown Service Lines",
     "kind": "press",
@@ -280,7 +280,7 @@
    },
    {
     "date": "2026-08-04",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Recap: Preparing for LCRI Service Line Inventory Requirements",
     "kind": "press",
@@ -8452,7 +8452,7 @@
     "url": "https://aws.amazon.com/blogs/media/tackling-next-gen-stats-how-aws-is-using-ai-to-advance-sports-analytics-with-the-nfl/"
    }
   ],
-  "state": "none_found"
+  "state": "items"
  },
  "amcs-group": {
   "checked_on": "2026-12-16",
@@ -22949,7 +22949,7 @@
   "items": [
    {
     "date": "2025-12-15",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "BusPatrol, GHSA, and Safe Kids Worldwide Host Inaugural National School Bus Safety Summit, Bringing Together Nation\u2019s Top Safety Leaders to Confront Growing Crisis on America\u2019s Roads",
     "kind": "press",
@@ -22958,7 +22958,7 @@
    },
    {
     "date": "2025-11-20",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "BusPatrol Named to Deloitte Technology Fast 500\u2122 and Inc. 5000 for Advancing School Bus Safety",
     "kind": "press",
@@ -35758,7 +35758,7 @@
   "items": [
    {
     "date": "2026-10-05",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-10-08",
     "headline": "GDRTA Selects ConnXAI to Deliver Unified Customer Communications Platform Powered by ConnXAI Maestro\u2122",
     "kind": "contract",
@@ -35938,7 +35938,7 @@
    },
    {
     "date": "2022-03-21",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "ConnX Demonstrates Partnered Solutions with Kandy at Enterprise Connect 2022",
     "kind": "press",
@@ -47225,7 +47225,7 @@
    },
    {
     "date": "2026-12-08",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-14",
     "headline": "DroneShield Appoints Non-Executive Director",
     "kind": "leadership",
@@ -47234,7 +47234,7 @@
    },
    {
     "date": "2026-12-07",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-07",
     "headline": "DroneShield Expands RfRecon for Dismounted, Vehicle and Expeditionary Operations",
     "kind": "press",
@@ -47243,7 +47243,7 @@
    },
    {
     "date": "2026-11-30",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-01",
     "headline": "DroneShield Secures Multimillion-Dollar Orders Through JIATF-401 C-UAS Marketplace",
     "kind": "press",
@@ -51953,8 +51953,17 @@
   "checked_on": "2026-12-16",
   "items": [
    {
+    "date": "2026-12-16",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-16",
+    "headline": "Palm Beach Gardens Building Department Answers 14,000+ Permit and Inspection Calls With EffiGov AI Assistant",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.effigov.com/news/palm-beach-gardens-fl-building-2026"
+   },
+   {
     "date": "2026-12-03",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-03",
     "headline": "Town of Bethel Partners with EffiGov to Enhance Resident Services and Staff Efficiency with New 24/7 AI Phone Assistant",
     "kind": "contract",
@@ -51963,7 +51972,7 @@
    },
    {
     "date": "2026-11-30",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-11-30",
     "headline": "City of McMinnville Extends City Hall Services to Nights and Weekends, by Call and by Text, With EffiGov",
     "kind": "press",
@@ -51972,7 +51981,7 @@
    },
    {
     "date": "2026-10-28",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-10-28",
     "headline": "City of Weston Goes Live 24/7 With EffiGov Voice AI, Connected to Accela",
     "kind": "press",
@@ -51981,7 +51990,7 @@
    },
    {
     "date": "2026-09-25",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-09-28",
     "headline": "Recording Available: How Sumter County Handles 12,000+ Resident Calls Per Month with Voice AI",
     "kind": "press",
@@ -51999,7 +52008,7 @@
    },
    {
     "date": "2026-07-27",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Real-Time Oversight: How Voice AI Catches a Wrong Answer Mid-Call",
     "kind": "press",
@@ -52017,7 +52026,7 @@
    },
    {
     "date": "2026-07-24",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "One Number, Every Department: What Citywide Voice AI Actually Looks Like",
     "kind": "press",
@@ -52026,7 +52035,7 @@
    },
    {
     "date": "2026-07-22",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "The Self-Improving Phone Line: How Voice AI Closes Its Own Gaps",
     "kind": "press",
@@ -52167,15 +52176,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.effigov.com/blog/voice-ai-call-routing-cities-counties"
-   },
-   {
-    "date": "2026-03-11",
-    "date_source": "card-date",
-    "first_seen": "2026-09-05",
-    "headline": "Voice AI for Permitting: How Local Governments Cut Permit Call Volume",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.effigov.com/blog/voice-ai-permitting-calls-local-government"
    }
   ],
   "state": "items"
@@ -59984,7 +59984,7 @@
     "url": "https://extradutysolutions.com/insights/what-counts-as-extra-duty/"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "eyeride": {
   "checked_on": "2026-12-16",
@@ -66288,7 +66288,7 @@
  "gatekeeper-systems": {
   "checked_on": "2026-12-16",
   "items": [],
-  "state": "none_found"
+  "state": "unread"
  },
  "ge-vernova": {
   "checked_on": "2026-12-16",
@@ -70822,15 +70822,6 @@
     "url": "https://www.govwell.com/resources/perinton-new-york"
    },
    {
-    "date": "2026-12-07",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-28",
-    "headline": "What Is a Certificate of Occupancy?",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.govwell.com/resources/what-is-a-certificate-of-occupancy"
-   },
-   {
     "date": "2026-10-26",
     "date_source": "json-ld",
     "first_seen": "2026-09-28",
@@ -70858,40 +70849,13 @@
     "url": "https://www.govwell.com/resources/what-is-community-development-software"
    },
    {
-    "date": "2026-10-20",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "Four Things Municipal Permitting Software Gets Wrong About Special Districts",
+    "date": "2026-09-22",
+    "date_source": "index-text",
+    "first_seen": "2026-09-28",
+    "headline": "What Is a Certificate of Occupancy?",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.govwell.com/resources/special-district-software"
-   },
-   {
-    "date": "2026-10-20",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "The Government Software Request for Proposal (RFP) Guide for Community Development Departments",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.govwell.com/resources/the-government-software-request-for-proposal-rfp-guide"
-   },
-   {
-    "date": "2026-10-20",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "How Florida HB 803 Changes Building Permits",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.govwell.com/resources/how-florida-hb-803-changes-building-permits"
-   },
-   {
-    "date": "2026-10-20",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "Indiana's New Permit Clock Is Ticking \u2014 What HB 1005 Means for Local Building Departments",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.govwell.com/resources/indiana-hb-1005"
+    "url": "https://www.govwell.com/resources/what-is-a-certificate-of-occupancy"
    },
    {
     "date": "2026-09-09",
@@ -70957,15 +70921,6 @@
     "url": "https://govwell.com/resources/case-study-building-permitting"
    },
    {
-    "date": "2026-09-09",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "AI in Government Permitting",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.govwell.com/resources/ai-in-government-permitting"
-   },
-   {
     "date": "2026-09-04",
     "date_source": "index-text",
     "first_seen": "2026-09-05",
@@ -70973,24 +70928,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.govwell.com/resources/macon-county-case-study"
-   },
-   {
-    "date": "2026-09-04",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "The Permitting and Community Development Software RFP Toolkit",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.govwell.com/resources/the-permitting-and-community-development-software-rfp-toolkit"
-   },
-   {
-    "date": "2026-09-04",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "The Next Era of Community Development: 10 Trends to Watch",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.govwell.com/resources/the-next-era-of-community-development"
    },
    {
     "date": "2026-08-25",
@@ -71002,6 +70939,42 @@
     "url": "https://www.govwell.com/resources/the-road-to-housing-starts-with-local-government"
    },
    {
+    "date": "2026-08-20",
+    "date_source": "index-text",
+    "first_seen": "2026-09-05",
+    "headline": "Four Things Municipal Permitting Software Gets Wrong About Special Districts",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.govwell.com/resources/special-district-software"
+   },
+   {
+    "date": "2026-08-19",
+    "date_source": "index-text",
+    "first_seen": "2026-09-05",
+    "headline": "The Permitting and Community Development Software RFP Toolkit",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.govwell.com/resources/the-permitting-and-community-development-software-rfp-toolkit"
+   },
+   {
+    "date": "2026-07-08",
+    "date_source": "index-text",
+    "first_seen": "2026-09-05",
+    "headline": "The Next Era of Community Development: 10 Trends to Watch",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.govwell.com/resources/the-next-era-of-community-development"
+   },
+   {
+    "date": "2026-07-02",
+    "date_source": "index-text",
+    "first_seen": "2026-09-05",
+    "headline": "AI in Government Permitting",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.govwell.com/resources/ai-in-government-permitting"
+   },
+   {
     "date": "2026-07-02",
     "date_source": "json-ld",
     "first_seen": "2026-09-10",
@@ -71009,6 +70982,33 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://govwell.com/resources/community-development-departments-need-dedicated-software-not-an-erp-module"
+   },
+   {
+    "date": "2026-06-26",
+    "date_source": "index-text",
+    "first_seen": "2026-09-05",
+    "headline": "The Government Software Request for Proposal (RFP) Guide for Community Development Departments",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.govwell.com/resources/the-government-software-request-for-proposal-rfp-guide"
+   },
+   {
+    "date": "2026-05-29",
+    "date_source": "index-text",
+    "first_seen": "2026-09-05",
+    "headline": "How Florida HB 803 Changes Building Permits",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.govwell.com/resources/how-florida-hb-803-changes-building-permits"
+   },
+   {
+    "date": "2026-05-22",
+    "date_source": "index-text",
+    "first_seen": "2026-09-05",
+    "headline": "Indiana's New Permit Clock Is Ticking \u2014 What HB 1005 Means for Local Building Departments",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.govwell.com/resources/indiana-hb-1005"
    },
    {
     "date": "2026-04-23",
@@ -81458,7 +81458,7 @@
    },
    {
     "date": "2026-12-10",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-11",
     "headline": "Why technology flexibility is becoming hospitality's competitive advantage",
     "kind": "press",
@@ -81467,7 +81467,7 @@
    },
    {
     "date": "2026-12-10",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-15",
     "headline": "Growing without limits through Internal Mobility",
     "kind": "press",
@@ -81494,7 +81494,7 @@
    },
    {
     "date": "2026-12-09",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-15",
     "headline": "Moving healthcare interoperability from connection to action",
     "kind": "press",
@@ -81521,7 +81521,7 @@
    },
    {
     "date": "2026-12-07",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-07",
     "headline": "Your most experienced employees are your AI advantage",
     "kind": "press",
@@ -81539,7 +81539,7 @@
    },
    {
     "date": "2026-12-06",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-06",
     "headline": "Multi-entity finance: Why your spreadsheet is doing the job your software should be doing",
     "kind": "press",
@@ -81557,7 +81557,7 @@
    },
    {
     "date": "2026-12-03",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-08",
     "headline": "Improving workplace efficiency in distribution: From customer questions to confident decisions",
     "kind": "press",
@@ -81566,7 +81566,7 @@
    },
    {
     "date": "2026-12-02",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-03",
     "headline": "How global manufacturer Oglaend System is building a standardized, intelligent operation with Infor Velocity Suite",
     "kind": "press",
@@ -81575,7 +81575,7 @@
    },
    {
     "date": "2026-12-02",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-03",
     "headline": "Infor Named a Gartner\u00ae Magic Quadrant\u2122 Leader for the Sixth Year. Here's Why the Core Matters in the Age of ERX.",
     "kind": "press",
@@ -81584,7 +81584,7 @@
    },
    {
     "date": "2026-12-02",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-04",
     "headline": "Rural health transformation funding is moving. Interoperability should come first.",
     "kind": "press",
@@ -86096,6 +86096,24 @@
   "checked_on": "2026-12-16",
   "items": [
    {
+    "date": "2026-12-16",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-16",
+    "headline": "Requisition Management Software: What It Does and How to Choose",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.jaggaer.com/blog/requisition-management-software"
+   },
+   {
+    "date": "2026-12-16",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-16",
+    "headline": "How to Improve RFP Process: A Step-by-Step Guide",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.jaggaer.com/blog/how-to-improve-rfp-process"
+   },
+   {
     "date": "2026-12-14",
     "date_source": "json-ld",
     "first_seen": "2026-12-14",
@@ -86301,24 +86319,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.jaggaer.com/blog/gulf-petrochemical-procurement-priorities"
-   },
-   {
-    "date": "2026-11-23",
-    "date_source": "json-ld",
-    "first_seen": "2026-11-24",
-    "headline": "What Are AI Workers? From AI Assistant to AI Workforce in Procurement",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.jaggaer.com/blog/what-are-ai-workers"
-   },
-   {
-    "date": "2026-11-20",
-    "date_source": "json-ld",
-    "first_seen": "2026-11-21",
-    "headline": "Intake Management in Procurement: Process, Compliance and How to Get Started",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.jaggaer.com/blog/intake-management-in-procurement"
    }
   ],
   "state": "items"
@@ -95618,7 +95618,7 @@
     "url": "https://www.lexipol.com/resources/the-secret-to-more-resilient-first-responders-more-cardio/"
    }
   ],
-  "state": "none_found"
+  "state": "items"
  },
  "liberty-defense": {
   "checked_on": "2026-12-16",
@@ -100101,6 +100101,15 @@
   "checked_on": "2026-12-16",
   "items": [
    {
+    "date": "2026-12-16",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-16",
+    "headline": "Forensic readiness for incident response: Closing the investigative gap before it opens",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.magnetforensics.com/resources/forensic-readiness-for-incident-response-closing-the-investigative-gap-before-it-opens/"
+   },
+   {
     "date": "2026-12-11",
     "date_source": "json-ld",
     "first_seen": "2026-12-11",
@@ -100315,15 +100324,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.magnetforensics.com/resources/todays-investigative-challenges-are-growing-more-complex/"
-   },
-   {
-    "date": "2026-10-08",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-28",
-    "headline": "S2:E5 // Research, reality, and the future o\u2026",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.magnetforensics.com/resources/s2e5-research-reality-and-the-future-of-ai-in-digital-forensics/"
    }
   ],
   "state": "items"
@@ -104405,7 +104405,7 @@
     "url": "https://www.millermendel.com/news/maricopa-county-sheriffs-office-implements-innovative-esoph-background-investigation-software-by-miller-mendel/"
    }
   ],
-  "state": "unread"
+  "state": "none_found"
  },
  "millerbernd-manufacturing": {
   "checked_on": "2026-12-16",
@@ -106267,7 +106267,7 @@
   "items": [
    {
     "date": "2026-12-16",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-16",
     "headline": "Landscaping time tracking software: How to connect crew hours, job types, and fleet activity.",
     "kind": "press",
@@ -106276,7 +106276,7 @@
    },
    {
     "date": "2026-12-15",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-15",
     "headline": "7 strategies to lower fleet operating costs and control spend in 2027.",
     "kind": "press",
@@ -106285,7 +106285,7 @@
    },
    {
     "date": "2026-12-14",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-14",
     "headline": "Trucks idle about 30% more in winter in northern states, while fuel economy falls.",
     "kind": "press",
@@ -106294,7 +106294,7 @@
    },
    {
     "date": "2026-12-11",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-11",
     "headline": "Diesel prices are volatile. Your fuel spend controls shouldn\u2019t be.",
     "kind": "press",
@@ -106303,7 +106303,7 @@
    },
    {
     "date": "2026-12-10",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-10",
     "headline": "How Prashant Jaiswal built Motive Ask AI to turn fleet data into instant answers.",
     "kind": "press",
@@ -106312,7 +106312,7 @@
    },
    {
     "date": "2026-12-09",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-09",
     "headline": "Lost or stolen fleet card? What to do next \u2014 and how to prevent unauthorized purchases.",
     "kind": "press",
@@ -106321,7 +106321,7 @@
    },
    {
     "date": "2026-12-08",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-08",
     "headline": "What 1,000 fleet and operations leaders expect from 2027.",
     "kind": "press",
@@ -106330,7 +106330,7 @@
    },
    {
     "date": "2026-12-08",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-08",
     "headline": "Prevent pedestrian collisions with AI-powered Pedestrian Warning.",
     "kind": "press",
@@ -106348,7 +106348,7 @@
    },
    {
     "date": "2026-12-07",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-07",
     "headline": "Why three organizations switched to Motive from Geotab, Lytx, and Samsara.",
     "kind": "press",
@@ -106357,7 +106357,7 @@
    },
    {
     "date": "2026-12-07",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-07",
     "headline": "How AI shortens to-do lists for fleet safety leaders and their teams.",
     "kind": "press",
@@ -106366,7 +106366,7 @@
    },
    {
     "date": "2026-11-21",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-11-25",
     "headline": "Top 7 AI trends transforming fleet safety in 2027.",
     "kind": "press",
@@ -110475,7 +110475,7 @@
   "items": [
    {
     "date": "2026-12-16",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-16",
     "headline": "Netchex vs. Complete Payroll: Which HR and Payroll Platform Is Right for Your Business in 2026?",
     "kind": "press",
@@ -110484,7 +110484,7 @@
    },
    {
     "date": "2026-12-16",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-16",
     "headline": "5 Best Complete Payroll Alternatives for New York Businesses in 2026",
     "kind": "press",
@@ -110493,7 +110493,7 @@
    },
    {
     "date": "2026-12-16",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-16",
     "headline": "Restaurant POS Payroll Integration: Getting Hours, Tips and Pay Rates Out of the Spreadsheet",
     "kind": "press",
@@ -110502,7 +110502,7 @@
    },
    {
     "date": "2026-12-15",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-15",
     "headline": "Why New Hire Paperwork Fails on a Phone and How to Fix Mobile Onboarding for Hourly Employees",
     "kind": "press",
@@ -110511,7 +110511,7 @@
    },
    {
     "date": "2026-12-15",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-15",
     "headline": "Netchex vs. Compass Payroll Services: Which HR and Payroll Platform Is Right for Your Business in 2026?",
     "kind": "press",
@@ -110520,7 +110520,7 @@
    },
    {
     "date": "2026-12-15",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-15",
     "headline": "5 Best Compass Payroll Services Alternatives for Northeast Ohio Small Businesses",
     "kind": "press",
@@ -110529,7 +110529,7 @@
    },
    {
     "date": "2026-12-14",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-14",
     "headline": "Multi-Entity Payroll: Paying Shared Employees Across Locations, Overtime and Journals",
     "kind": "press",
@@ -110538,7 +110538,7 @@
    },
    {
     "date": "2026-12-14",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-14",
     "headline": "Leaving a PEO: What You Need to Replace for Payroll, Benefits, 401(k) and HR Support",
     "kind": "press",
@@ -119011,7 +119011,7 @@
    },
    {
     "date": "2026-11-11",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-11",
     "headline": "The SASE \u201cTrilemma\u201d: How Regulated Enterprises are Navigating Digital Sover...",
     "kind": "press",
@@ -119020,7 +119020,7 @@
    },
    {
     "date": "2026-11-09",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-11",
     "headline": "Digital Contagion: How AI Is Transforming Supply Chain Cyber Risk",
     "kind": "press",
@@ -122516,7 +122516,7 @@
     "url": "https://www.penlink.com/de/blog/osint-new-playbook-sports-security/"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "peregrine": {
   "checked_on": "2026-12-16",
@@ -127732,7 +127732,7 @@
   "items": [
    {
     "date": "2026-12-16",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-16",
     "headline": "AI 101 for First Responders: What It Is, Where It Helps, and What to Watch Out For",
     "kind": "press",
@@ -127741,7 +127741,7 @@
    },
    {
     "date": "2026-12-15",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-15",
     "headline": "PSTrax and Handtevy Connect Clinical and Controlled Substance Records for Fire and EMS Agencies",
     "kind": "press",
@@ -127750,7 +127750,7 @@
    },
    {
     "date": "2026-11-19",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-11-19",
     "headline": "Why Human Support Still Matters in Public Safety Software",
     "kind": "press",
@@ -127759,7 +127759,7 @@
    },
    {
     "date": "2026-11-17",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-11-17",
     "headline": "PSTrax and ImageTrend Partner to Connect Clinical Documentation and Controlled Substance Tracking for Fire and EMS",
     "kind": "press",
@@ -127768,7 +127768,7 @@
    },
    {
     "date": "2026-10-14",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-10-14",
     "headline": "ON-DEMAND WEBINAR: Daily Inspections to Station Dashboards",
     "kind": "press",
@@ -127815,16 +127815,16 @@
     "date": "2026-06-27",
     "date_source": "json-ld",
     "first_seen": "2026-09-28",
-    "headline": "PPE Accountability Is a Safety Issue. It's Time to Manage It Like One - Part 2.",
+    "headline": "PPE Accountability Is a Safety Issue. It's Time to Manage It Like One - Part 2",
     "kind": "press",
     "kind_rule": null,
     "url": "https://pstrax.com/news/ppe-accountability-is-a-safety-issue-its-time-to-manage-it-like-one-part-2"
    },
    {
     "date": "2026-06-26",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-28",
-    "headline": "PPE Accountability Is a Safety Issue. It's Time to Manage It Like One - Part 1.",
+    "headline": "PSTrax and LION: Where PPE Expertise Meets Operational Accountability",
     "kind": "press",
     "kind_rule": null,
     "url": "https://pstrax.com/news/ppe-accountability-is-a-safety-issue-its-time-to-manage-it-like-one-part-1"
@@ -133755,7 +133755,7 @@
     "url": "https://www.rideco.com/post/rideco-and-septa-launch-north-americas-largest-modernized-paratransit-system-in-less-than-5-months"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "rl-core-technologies": {
   "checked_on": "2026-12-16",
@@ -134295,7 +134295,7 @@
    },
    {
     "date": "2026-12-04",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-07",
     "headline": "Food Waste Collection Rounds Only Pay Off When the Caddies Come Out",
     "kind": "press",
@@ -136888,7 +136888,7 @@
     "url": "https://www.samsara.com/blog/commercial-navigation-safe-routing-liability"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "sandata-technologies": {
   "checked_on": "2026-12-16",
@@ -155754,7 +155754,7 @@
   "items": [
    {
     "date": "2026-12-14",
-    "date_source": "json-ld",
+    "date_source": "card-date",
     "first_seen": "2026-12-14",
     "headline": "A Record Year for Crypto Hacks, With Nearly USD 9 Billion Stolen",
     "kind": "press",
@@ -155763,7 +155763,7 @@
    },
    {
     "date": "2026-12-14",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-14",
     "headline": "TRM Labs Gives Institutions Risk-Based Visibility Into Native USDC on the Canton Network",
     "kind": "press",
@@ -155772,7 +155772,7 @@
    },
    {
     "date": "2026-12-14",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-14",
     "headline": "TRM Labs Introduces Ardence for Cyber Defense",
     "kind": "product",
@@ -156982,7 +156982,7 @@
    },
    {
     "date": "2025-09-10",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Air Force Invests in Biometric-Driven Technology for Air Traffic Control Training",
     "kind": "press",
@@ -164464,7 +164464,7 @@
   "items": [
    {
     "date": "2026-12-16",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-16",
     "headline": "What Makes a DVIR App Easy for Drivers? How to Test One in Your Own Yard",
     "kind": "press",
@@ -164473,7 +164473,7 @@
    },
    {
     "date": "2026-12-14",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-14",
     "headline": "Multi-Location DOT Compliance: How to Keep Inspection Records Audit-Ready at Every Site",
     "kind": "press",
