@@ -8,7 +8,8 @@ read by two readers who never see each other's answer, landed through read_floor
 
 BUILT, NOT RUNNING (2026-12-16). The owner moved the Sunday scrub to GitHub Actions
 ("Move to GitHub Actions (Recommended)") and was promised he sees it before it runs.
-Until the orchestrator (scripts/conference_scrub.py) and its workflow exist and he
+The orchestrator (scripts/conference_scrub.py) calls run(), and its workflow
+(.github/workflows/conference-scrub.yml) is a button nobody has pressed: until he
 says go, nothing calls run() but the selftest's fake world.
 
 WHAT IT DOES, the local task's Stage C in code (CLAUDE.md, "The weekly conference
@@ -259,9 +260,11 @@ def group(rows: list) -> list[dict]:
     return list(items.values())
 
 
-def queue(staged_now=(), today: dt.date | None = None) -> list[dict]:
-    """What this stage would ask about now, in order, deduped, capped."""
-    return group(order(rf.brief(), staged_now, today))[:NAMES_CAP]
+def queue(staged_now=(), today: dt.date | None = None, cap: int | None = None) -> list[dict]:
+    """What this stage would ask about now, in order, deduped, capped (NAMES_CAP, or the
+    run's own lower limit: SCRUB_FLOORS_LIMIT)."""
+    cap = NAMES_CAP if cap is None else max(0, min(int(cap), NAMES_CAP))
+    return group(order(rf.brief(), staged_now, today))[:cap]
 
 
 def chunks(items: list) -> list[list]:
@@ -468,15 +471,17 @@ def tripwire(pairs: list) -> bool:
 def _report() -> dict:
     return {"stage": STAGE, "no_key": False, "names": 0, "floors": 0, "calls": 0, "chunks": 0,
             "voided": 0, "unusable": 0, "too_long": 0, "unanswered": 0, "landed": {}, "held": {},
-            "held_names": [], "dropped": 0, "persons": 0, "persons_held": 0, "left": 0, "door": None,
+            "held_names": [], "landed_names": [], "dropped": 0, "persons": 0, "persons_held": 0, "left": 0,
+            "door": None,
             "door_refused": "", "intake": [], "touched": [], "stopped": "", "failed": "", "spent": 0.0}
 
 
 def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, staged_now=(),
-        write: bool = True, today: dt.date | None = None, runner=None) -> dict:
+        write: bool = True, today: dt.date | None = None, runner=None, names_cap: int | None = None) -> dict:
     """Read this run's floor names, land what two blind readers agree on, intake the
     floors touched. Returns the stage's report (counts, codes and company names only:
-    never a dropped name, never a person's)."""
+    never a dropped name, never a person's). `names_cap`: the run's own limit on names
+    (the orchestrator's --floors-limit), never above NAMES_CAP."""
     today = today or dt.date.today()
     work = pathlib.Path(work)
     budget.dry_run = budget.dry_run or dry_run
@@ -492,7 +497,7 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, staged_
         rep["stopped"] = rep["failed"] = budget.failed = budget.stopped = sc.unpriced()
         return rep
     work.mkdir(parents=True, exist_ok=True)
-    items = queue(staged_now, today)
+    items = queue(staged_now, today, cap=names_cap)
     rep["names"] = len(items)
     rep["floors"] = len({p["file"] for it in items for p in it["pairs"]})
     merged: dict = {}                     # item key -> merged verdict
@@ -583,6 +588,14 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, staged_
                 and all(x in rf.COMPANY_VERDICTS for x in said):
             it = by_key[k]
             rep["held_names"].append({"event": it["pairs"][0].get("event"), "name": it["name"], "code": m["code"]})
+    # WHAT LANDED, FOR THE OWNER'S 5% SAMPLE: a name that landed as a company (vendor,
+    # supplier, agency) and neither reader took for a person. A drop is never listed -
+    # it may be a person's name - only counted.
+    for k, m in merged.items():
+        if m["verdict"] in rf.COMPANY_VERDICTS and not m.get("person"):
+            it = by_key[k]
+            rep["landed_names"].append({"event": it["pairs"][0].get("event"), "name": it["name"],
+                                        "verdict": m["verdict"]})
     rep["touched"] = sorted({v["file"] for v in verdicts})
     rep["intake"] = intake(rep["touched"], work, write=write, runner=runner)
     return rep

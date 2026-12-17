@@ -40083,7 +40083,9 @@ def check_data_writers_are_serialised() -> int:
             continue
         # a push naming a branch variable is a pull-request flow, not main
         to_branch = _re.search(r"git push[^\n]*origin\s+[\"']?\$", src)
-        m = _re.search(r"^concurrency:\n(?:\s+#[^\n]*\n)*\s+group:\s*(\S+)",
+        # AT WORKFLOW LEVEL OR ON THE JOB: conference-scrub.yml (2026-12-17) sets it on
+        # its job, so the due check designed for its later trigger can stand outside it
+        m = _re.search(r"^[ \t]*concurrency:\n(?:\s+#[^\n]*\n)*\s+group:\s*(\S+)",
                        src, _re.M)
         if to_branch:
             exempt.append(f.name)
@@ -117837,6 +117839,1284 @@ def check_an_unattended_floor_recheck_files_its_find_as_a_candidate() -> int:
     return errors
 
 
+# ---------------------------------------------------------------------------
+# THE WEEKLY CONFERENCE SCRUB ON GITHUB ACTIONS, ROUND 2 (2026-12-17): the orchestrator
+# (scripts/conference_scrub.py) and its workflow (conference-scrub.yml), the floor stage
+# only. Nothing here presses it: the owner sees it before it runs.
+
+_CS_WF = ROOT / ".github" / "workflows" / "conference-scrub.yml"
+
+
+def _cs_flat(text) -> str:
+    return re.sub(r"\s+", "", str(text or ""))
+
+
+def _cs_workflow_problems(yml: str) -> list:
+    """Everything conference-scrub.yml must be, each rule once: [] when it is all of it.
+    Read as the structure it is (_mini_yaml), the conditions compared whole."""
+    import conference_scrub as cs
+    import scrub_common as sc
+    out = []
+    wf = _mini_yaml(yml)
+    code = "\n".join(ln for ln in yml.splitlines() if not ln.lstrip().startswith("#"))
+    on = wf.get("on") or {}
+    on = on if isinstance(on, dict) else {str(on): None}
+    # NOTHING AUTOMATIC UNTIL HE SAYS GO: a button and nothing else while OWNER_SAID_GO is empty
+    if not cs.OWNER_SAID_GO:
+        if set(on) != {"workflow_dispatch"}:
+            out.append(f"it runs on {sorted(on)} while conference_scrub.OWNER_SAID_GO is empty: by hand only "
+                       f"until the owner says go")
+        if "NOT ON A SCHEDULE until the owner says go" not in yml:
+            out.append("its header does not say it is NOT ON A SCHEDULE until the owner says go")
+    elif not set(on) <= {"workflow_dispatch", "workflow_run"} or "workflow_dispatch" not in on:
+        out.append(f"it runs on {sorted(on)}: by hand, and after the role review once he said go")
+    # THE LATER TRIGGER, DESIGNED NOW (break-test 14): its own due job outside the data group,
+    # a guard on the upstream's own event, the due check off the tries file
+    for need in ("NO concurrency group", "github.event.workflow_run.event == 'workflow_run'",
+                 "python scripts/conference_scrub.py --due", "SCRUB_PER_WEEK true"):
+        if need not in yml:
+            out.append(f"the header's design for the automatic run does not say {need!r}")
+    if wf.get("name") != "conference-scrub":
+        out.append(f"its name is {wf.get('name')!r}, not conference-scrub (publish.py pauses on that name)")
+    inputs = (on.get("workflow_dispatch") or {}).get("inputs") or {}
+    want = {"max_usd": "5.00", "dry_run": "true", "reach_only": "false", "stages": ",".join(sc.STAGES),
+            "recheck_limit": str(cs.RECHECK_LIMIT), **{f"{s}_limit": str(cs.LIMITS[s]) for s in sc.STAGES}}
+    got = {k: str((v or {}).get("default")) for k, v in inputs.items()}
+    if got != want:
+        out.append(f"its inputs default to {got}, not {want}: a press is a dry run with a $5.00 box")
+    for k in ("dry_run", "reach_only"):
+        if (inputs.get(k) or {}).get("type") != "boolean":
+            out.append(f"the {k} input is not a boolean box")
+    if wf.get("permissions") != {"contents": "write"}:
+        out.append(f"its permissions are {wf.get('permissions')}: contents: write and nothing else")
+    if wf.get("concurrency") is not None:
+        out.append("it has a workflow-level concurrency group: the group is the job's, so a due check can "
+                   "stand outside it")
+    jobs = wf.get("jobs") or {}
+    job = jobs.get("scrub") or {}
+    if list(jobs) != ["scrub"] or job.get("if") or job.get("permissions") is not None:
+        out.append(f"its jobs are {list(jobs)}: one job, scrub, with no condition or permissions of its own")
+    if job.get("concurrency") != {"group": "govtech-dock-data", "cancel-in-progress": "false"}:
+        out.append(f"the job's concurrency is {job.get('concurrency')}: govtech-dock-data, never cancelled")
+    if (job.get("env") or {}).get("TZ") != "America/New_York":
+        out.append("the job does not run on the owner's clock (TZ America/New_York)")
+    steps = job.get("steps") or []
+    if any("${{" in str(st.get("run") or "") for st in steps):
+        out.append("an input is pasted into a command: every `${{ }}` belongs in env")
+    if "continue-on-error" in code:
+        out.append("a step may fail without stopping the job (continue-on-error)")
+    for bad in ("supplier_refresh", "--all-gated", "sweep_exhibitors.py --all", "render_floor", "gh issue",
+                "gh workflow", "refresh.py", "promote_cards"):
+        if bad in code:
+            out.append(f"it runs {bad!r}, which the scrub never runs")
+    # THE KEY: one reference, on the scrub's own step, which requires it
+    keyed = [st for st in steps if "ANTHROPIC_API_KEY" in (st.get("env") or {})]
+    k = keyed[0] if len(keyed) == 1 else {}
+    krun = _cs_flat(k.get("run"))
+    if yml.count("secrets.") != 1 or k.get("id") != "scrub" \
+            or (k.get("env") or {}).get("ANTHROPIC_API_KEY") != "${{ secrets.ANTHROPIC_API_KEY }}" \
+            or not all(_cs_flat(x) in krun for x in (
+                "python scripts/conference_scrub.py --require-key", '--work "$RUNNER_TEMP/scrub"',
+                '--summary "$GITHUB_STEP_SUMMARY"', '--commit-message "$RUNNER_TEMP/commit.txt"',
+                '--alarm "$RUNNER_TEMP/alarm.txt"', '--github-output "$GITHUB_OUTPUT"')):
+        out.append(f"the key reaches {[st.get('name') for st in keyed]}: one step, the scrub (id scrub, "
+                   f"--require-key, its outputs, message and alarm where the steps after it read them), "
+                   f"and no other secret in the file")
+    if _cs_flat(k.get("if")) != "${{inputs.reach_only!=true}}":
+        out.append(f"the scrub step runs when {k.get('if')!r}: never on a reach check")
+    # EVERY SETTING REACHES THE SCRIPT THROUGH ENV, EACH FROM ITS OWN BOX
+    boxes = {"SCRUB_MAX_USD": "max_usd", "SCRUB_DRY_RUN": "dry_run", "SCRUB_REACH_ONLY": "reach_only",
+             "SCRUB_STAGES": "stages", "SCRUB_RECHECK_LIMIT": "recheck_limit",
+             **{f"SCRUB_{s.upper()}_LIMIT": f"{s}_limit" for s in sc.STAGES}}
+    week = "${{ github.event_name == 'workflow_run' }}"
+    for st in steps:
+        for name, v in (st.get("env") or {}).items():
+            if name in boxes and v != "${{ inputs.%s }}" % boxes[name]:
+                out.append(f"{st.get('name')!r} sets {name} to {v!r}, not its own box")
+            if name == "SCRUB_PER_WEEK" and v != week:
+                out.append(f"{st.get('name')!r} sets SCRUB_PER_WEEK to {v!r}: only an automatic run is weekly")
+    need = {"SCRUB_MAX_USD", "SCRUB_DRY_RUN", "SCRUB_STAGES", "SCRUB_PER_WEEK",
+            *(f"SCRUB_{s.upper()}_LIMIT" for s in sc.STAGES)}
+    if need - set(k.get("env") or {}):
+        out.append(f"the scrub step is not handed {sorted(need - set(k.get('env') or {}))}: a dry-run press "
+                   f"or a box he set would not reach the run")
+
+    def at(i_want):
+        return next((i for i, st in enumerate(steps) if i_want(st)), -1)
+    tests = [i for i, st in enumerate(steps) if str(st.get("run") or "").strip() == "python scripts/selftest.py"]
+    lim = at(lambda st: "conference_scrub.py --limits" in str(st.get("run") or "")
+             and "llm.py --check" in str(st.get("run") or ""))
+    rck = at(lambda st: st.get("id") == "recheck")
+    scr = at(lambda st: st.get("id") == "scrub")
+    cost = at(lambda st: "llm.py --spend" in str(st.get("run") or ""))
+    red = at(lambda st: st.get("id") == "redraw")
+    box = at(lambda st: st.get("id") == "box")
+    stg = at(lambda st: st.get("id") == "stage")
+    aft = at(lambda st: st.get("id") == "after")
+    com = at(lambda st: st.get("id") == "commit")
+    alarm = at(lambda st: '"$RUNNER_TEMP/alarm.txt"' in str(st.get("run") or "") and st.get("id") != "scrub")
+    order = [tests[0] if tests else -1, lim, rck, scr, cost, red, box, stg, aft, com, alarm, len(steps) - 1]
+    if len(tests) != 2 or -1 in order or order != sorted(order) or len(set(order)) != len(order) \
+            or tests[1] != aft:
+        out.append(f"its steps are not: self-test, say what may be spent, recheck, scrub, cost, redraw, box "
+                   f"check, stage, self-test again, commit, alarm, keep the bill - in that order ({order})")
+    if tests and any(i < tests[0] for i in (lim, rck, scr)):
+        out.append("something runs before the self-test that comes before any spend")
+
+    def cond(i):
+        return _cs_flat(steps[i].get("if")) if 0 <= i < len(steps) else "<missing>"
+    conds = {
+        "the recheck": (rck, ""),
+        "what it cost": (cost, "${{!cancelled()}}"),
+        "the redraw": (red, "${{!cancelled()&&steps.scrub.outputs.landed=='true'}}"),
+        "the box check": (box, "${{!cancelled()&&steps.scrub.outputs.landed=='true'&&"
+                               "steps.redraw.outcome=='success'}}"),
+        "the stage step": (stg, "${{!cancelled()&&steps.scrub.outcome!='skipped'&&steps.redraw.outcome!='failure'"
+                                "&&steps.box.outcome!='failure'}}"),
+        "the second self-test": (aft, "${{!cancelled()&&steps.stage.outcome=='success'&&"
+                                      "steps.scrub.outputs.changed!='false'}}"),
+        "the commit": (com, "${{!cancelled()&&steps.stage.outcome=='success'&&steps.after.outcome!='failure'}}"),
+        "the alarm": (alarm, "${{!cancelled()}}"),
+        "keeping the bill": (len(steps) - 1, "${{always()&&steps.commit.outcome!='success'}}"),
+    }
+    for what, (i, want_if) in conds.items():
+        if cond(i) != want_if:
+            out.append(f"{what} runs when {cond(i)!r}, not {want_if!r}")
+    for what, i in (("the self-test before spending", tests[0] if tests else -1), ("the limits", lim)):
+        if 0 <= i < len(steps) and steps[i].get("if"):
+            out.append(f"{what} runs under a condition of its own")
+    # THE CLOCKS: the recheck's ~25, the scrub's inside the job's with room for what follows
+    try:
+        jt, rt, kt = (int(x) for x in (job.get("timeout-minutes"), steps[rck].get("timeout-minutes"),
+                                       steps[scr].get("timeout-minutes")))
+        ok = (jt == 150 and 20 <= rt <= 30 and rt * 60 > cs.RECHECK_MINUTES * 60
+              and kt * 60 >= sc.MAX_MINUTES * 60 + 3 * 600 and rt + kt + 20 <= jt)
+    except (TypeError, ValueError, IndexError):
+        ok = False
+    if not ok:
+        out.append("the timeouts are not: job 150, the recheck about 25 (past its own 20-minute clock), the "
+                   "scrub past its 60 minutes plus one slow call, both inside the job's with room after")
+    if rck >= 0 and ("--recheck" not in str(steps[rck].get("run") or "")
+                     or "ANTHROPIC_API_KEY" in (steps[rck].get("env") or {})):
+        out.append("the recheck step does not run conference_scrub.py --recheck with no key")
+    if box >= 0 and '--expect "$RUNNER_TEMP/scrub/tagged.json"' not in str(steps[box].get("run") or ""):
+        out.append("the box check does not read the list of what this run tagged")
+    if red >= 0 and str(steps[red].get("run") or "").strip() != "python scripts/quick_rebuild.py --write":
+        out.append("the redraw is not quick_rebuild.py --write")
+    # WHAT IS STAGED: a dry run's spend log alone; a live run's data/, held to ALLOWED
+    sr = str(steps[stg].get("run") or "") if stg >= 0 else ""
+    if (steps[stg].get("env") or {}).get("DRY_RUN") != "${{ inputs.dry_run }}" \
+            or not re.search(r'if \[ "\$DRY_RUN" = "true" \]; then\s+(#[^\n]*\n\s*)*git add -- data/llm_log\.jsonl\s+'
+                             r'else\s+(#[^\n]*\n\s*)*git add -A -- data\s+fi', sr) \
+            or not all(x in sr for x in ('grep -Ev "$ALLOWED"', "git reset -q", "exit 1")):
+        out.append("the stage step does not add the spend log alone on a dry run, data/ on a live one, and "
+                   "refuse (exit 1, nothing staged) whatever the ALLOWED list does not hold")
+    m = re.search(r"ALLOWED='([^']+)'", sr)
+    allowed = re.compile(m.group(1)) if m else None
+    must = ["data/companies.json", "data/suppliers.json", "data/conferences.json",
+            "data/conference_scrub_tries.json", "data/board.json", "data/held_roles.json", "data/llm_log.jsonl",
+            "data/admin_journal.jsonl", "data/exhibitors_GFOA_2027.json",
+            "data/conference_intake/govtech_candidates.json", "data/conference_intake/reads/GFOA_2027.json",
+            "data/journal_archive/2026-12.jsonl", "data/detail/acme.json"]
+    never = ["data/schema.json", "data/agent_proposals.json", "data/scope_decisions.json",
+             "data/scope_reviews.json", "data/subscribers.json", "data/exhibitors_GFOA_2027.json.tmp",
+             "data/exhibitors_../x.json", "data/conference_intake/reads/sub/x.json", "data/companies.json.bak",
+             "data/http_cache/x.json", "data/conference_facts.json", "xdata/companies.json",
+             "scripts/conference_scrub.py", ".github/workflows/conference-scrub.yml", "data/detail/sub/x.json"]
+    if allowed is None or [p for p in must if not allowed.search(p)] or [p for p in never if allowed.search(p)]:
+        out.append(f"the ALLOWED list refuses {[p for p in must if not allowed or not allowed.search(p)]} or takes "
+                   f"{[p for p in never if allowed and allowed.search(p)]}: what the floor stage, the redraw, "
+                   f"the journal and the spend log write, and nothing else")
+    # THE COMMIT: no add of its own, the $0 rule, the message, a clean tree, the rebase
+    cr = re.sub(r"\\\n\s*", " ", str(steps[com].get("run") or "")) if com >= 0 else ""
+    flat = re.sub(r"\s+", " ", cr)
+    for need in ('git config user.name "govtech-dock-bot"', "git diff --cached --quiet -- . "
+                 "':(exclude)data/llm_log.jsonl' && [ \"$(python scripts/llm.py --billed-since HEAD)\" = \"0\" ]",
+                 'git commit -q -F "$RUNNER_TEMP/commit.txt"', "git checkout -q -- data",
+                 "git clean -fdq -- data",
+                 "git pull --rebase origin main || (python scripts/merge_decisions.py --resolve", "git push"):
+        if need not in flat:
+            out.append(f"the commit step does not say {need!r}")
+    if "git add" in cr:
+        out.append("the commit step adds files of its own: only the stage step, behind the ALLOWED list, does")
+    if "git checkout -q -- data" in flat and "git pull --rebase" in flat \
+            and not flat.index('git commit -q -F') < flat.index("git checkout -q -- data") < flat.index("git pull"):
+        out.append("the commit step does not throw away what it did not commit between the commit and the rebase")
+    last = str(steps[-1].get("run") or "") if steps else ""
+    if re.findall(r"git add [^\n]*", last) != ["git add -- data/llm_log.jsonl"] \
+            or not all(x in last for x in ("git rebase --abort", "git reset -q --hard origin/main",
+                                           "grep -vxF -f data/llm_log.jsonl", "llm.py --billed-since HEAD",
+                                           "git push")) \
+            or last.find("git reset -q --hard origin/main") > last.find("git add -- data/llm_log.jsonl"):
+        out.append("the last step does not keep the bill alone: main put back, this run's new spend lines "
+                   "added, data/llm_log.jsonl committed by itself, nothing when nothing billed")
+    if wf and (((steps[0] if steps else {}).get("with") or {}).get("ref") != "main"):
+        out.append("the checkout is not main's")
+    return out
+
+
+# (label, text in conference-scrub.yml, what it becomes): one broken workflow each
+_CS_WF_MUTANTS = [
+    ("a schedule", "on:\n  workflow_dispatch:\n", 'on:\n  schedule:\n    - cron: "0 13 * * 0"\n  workflow_dispatch:\n'),
+    ("a workflow_run trigger", "on:\n  workflow_dispatch:\n",
+     "on:\n  workflow_run:\n    workflows: [role-review]\n    types: [completed]\n  workflow_dispatch:\n"),
+    ("a push trigger", "on:\n  workflow_dispatch:\n", "on:\n  push:\n    branches: [main]\n  workflow_dispatch:\n"),
+    ("a press that is live unless ticked", "        type: boolean\n        default: true\n",
+     "        type: boolean\n        default: false\n"),
+    ("a $25 box", 'default: "5.00"', 'default: "25.00"'),
+    ("an input pasted into a command", "python scripts/conference_scrub.py --limits",
+     'python scripts/conference_scrub.py --limits --max-usd "${{ inputs.max_usd }}"'),
+    ("a second permission", "permissions:\n  contents: write\n", "permissions:\n  contents: write\n  issues: write\n"),
+    ("a run cancelled mid-way", "cancel-in-progress: false", "cancel-in-progress: true"),
+    ("another concurrency group", "group: govtech-dock-data", "group: govtech-dock-scrub"),
+    ("the key on the recheck too", "          SCRUB_RECHECK_LIMIT: ${{ inputs.recheck_limit }}\n        run: |\n"
+                                   "          python scripts/conference_scrub.py --recheck",
+     "          SCRUB_RECHECK_LIMIT: ${{ inputs.recheck_limit }}\n          ANTHROPIC_API_KEY: "
+     "${{ secrets.ANTHROPIC_API_KEY }}\n        run: |\n          python scripts/conference_scrub.py --recheck"),
+    ("no --require-key", "python scripts/conference_scrub.py --require-key", "python scripts/conference_scrub.py"),
+    ("the dry-run box not handed to the scrub",
+     "ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}\n          SCRUB_MAX_USD: ${{ inputs.max_usd }}\n"
+     "          SCRUB_DRY_RUN: ${{ inputs.dry_run }}\n",
+     "ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}\n          SCRUB_MAX_USD: ${{ inputs.max_usd }}\n"),
+    ("the scrub on a reach check", "        if: ${{ inputs.reach_only != true }}\n", ""),
+    ("no self-test before spending", "      - name: Self-test BEFORE spending anything\n        run: python "
+                                     "scripts/selftest.py\n\n", ""),
+    ("a step that may fail", "        timeout-minutes: 100\n", "        timeout-minutes: 100\n        continue-on-error: true\n"),
+    ("the scrub's timeout past the job's", "        timeout-minutes: 100\n", "        timeout-minutes: 200\n"),
+    ("no recheck timeout", "        timeout-minutes: 25\n", ""),
+    ("a 10-hour job", "    timeout-minutes: 150\n", "    timeout-minutes: 600\n"),
+    ("a redraw on a dry run", "        if: ${{ !cancelled() && steps.scrub.outputs.landed == 'true' }}\n"
+                              "        run: python scripts/quick_rebuild.py --write",
+     "        if: ${{ !cancelled() }}\n        run: python scripts/quick_rebuild.py --write"),
+    ("no box check", '--expect "$RUNNER_TEMP/scrub/tagged.json"', '"$RUNNER_TEMP/scrub/tagged.json"'),
+    ("an ALLOWED list that takes anything", "ALLOWED='^data/(", "ALLOWED='^data/(.*|"),
+    ("a dry run that stages everything", 'if [ "$DRY_RUN" = "true" ]; then', 'if [ "$DRY_RUN" = "never" ]; then'),
+    ("a $0 week committed", '&& [ "$(python scripts/llm.py --billed-since HEAD)" = "0" ]; then', "; then"),
+    ("a commit that adds what it finds", '          if git diff --cached --quiet; then\n',
+     '          git add -A -- data\n          if git diff --cached --quiet; then\n'),
+    ("a dry run's writes left for the rebase", "          git checkout -q -- data\n          git clean -fdq -- data\n", ""),
+    ("the bill kept only on failure()", "if: ${{ always() && steps.commit.outcome != 'success' }}",
+     "if: ${{ failure() }}"),
+    ("the bill step keeping everything", "          git add -- data/llm_log.jsonl\n          git commit -q -m",
+     "          git add -A -- data\n          git commit -q -m"),
+    ("a supplier refresh", "        run: python scripts/llm.py --spend\n",
+     "        run: |\n          python scripts/llm.py --spend\n          python scripts/supplier_refresh.py\n"),
+    ("an issue filed", '            cat "$RUNNER_TEMP/alarm.txt"\n',
+     '            cat "$RUNNER_TEMP/alarm.txt"\n            gh issue create --title scrub\n'),
+    ("no header saying it waits", "NOT ON A SCHEDULE until the owner says go", "Not scheduled yet"),
+    ("a later trigger with no guard on its upstream's event",
+     "github.event.workflow_run.event == 'workflow_run'", "github.event.workflow_run.conclusion == 'success'"),
+    ("no second self-test", "      - name: Self-test what the scrub wrote\n        id: after\n",
+     "      - name: Self-test what the scrub wrote\n        id: later\n"),
+    ("a commit after a failed self-test", "steps.stage.outcome == 'success' && steps.after.outcome != 'failure' }}",
+     "steps.stage.outcome == 'success' }}"),
+    ("a commit after a box check that failed", "steps.redraw.outcome != 'failure' && steps.box.outcome != 'failure' }}",
+     "steps.redraw.outcome != 'failure' }}"),
+    ("an alarm that never sounds after a failure", "      - name: Sound the alarm if the model stopped answering\n"
+                                                    "        # AFTER the push, so what was read is kept; a failed run "
+                                                    "emails the owner.\n        if: ${{ !cancelled() }}",
+     "      - name: Sound the alarm if the model stopped answering\n        # AFTER the push, so what was read is "
+     "kept; a failed run emails the owner.\n        if: ${{ success() }}"),
+    ("no limits said first", "          python scripts/conference_scrub.py --limits\n", "          true\n"),
+    ("the data group at workflow level too", "jobs:\n  scrub:\n    runs-on: ubuntu-latest\n",
+     "concurrency:\n  group: govtech-dock-data\n  cancel-in-progress: false\n\njobs:\n  scrub:\n"
+     "    runs-on: ubuntu-latest\n"),
+]
+
+
+def check_the_scrub_workflow_waits_for_the_owner_and_holds_the_key() -> int:
+    """conference-scrub.yml: a button the owner has not pressed, holding the key once.
+
+    The owner moved the Sunday scrub to GitHub Actions (2026-12-16) on the promise he
+    sees it before it runs. So: by hand only while conference_scrub.OWNER_SAID_GO is
+    empty (no schedule, no workflow_run, no push), the header saying so and holding the
+    design for the automatic run (break-test 14); a press is a DRY RUN with a $5.00 box
+    unless he says otherwise; every box reaches the script through env, never pasted
+    into a command; contents: write only; the data group at job level, never cancelled;
+    ONE `secrets.` reference, on the scrub's own step, which requires the key and never
+    runs on a reach check; a self-test before any spend and another before the commit;
+    the recheck's 25 minutes and the scrub's 100 inside the job's 150; the redraw and the
+    box check only when something landed; a dry run stages its spend log alone and a
+    live run whatever it changed under data/, behind the ALLOWED list; the $0 rule; the
+    bill kept whatever failed; no continue-on-error, no supplier refresh, no issue.
+
+    The real file must pass, and each of the broken copies in _CS_WF_MUTANTS must fail:
+    a schedule, a workflow_run or a push trigger; a press that is live unless ticked; a
+    $25 box; an input pasted into a command; a second permission; a run cancelled
+    mid-way; another group; the key on a second step; no --require-key; the dry-run box
+    not handed to the scrub; the scrub on a reach check; no self-test before spending; a
+    step that may fail; the timeouts out of line; a redraw on a dry run; no box check; an
+    ALLOWED list that takes anything; a dry run that stages everything; a $0 week
+    committed; a commit that adds what it finds or leaves a dry run's writes for the
+    rebase; the bill kept only on failure() or with everything else; a supplier refresh;
+    an issue filed; the header or the later trigger's guard gone; the second self-test
+    gone or ignored; an alarm that never sounds after a failure; the limits unsaid; the
+    group at workflow level."""
+    import conference_scrub as cs
+    errors = 0
+    if not _CS_WF.exists():
+        return fail("no .github/workflows/conference-scrub.yml: the weekly scrub has no workflow")
+    if cs.OWNER_SAID_GO != "":
+        errors += fail(f"conference_scrub.OWNER_SAID_GO is {cs.OWNER_SAID_GO!r}: the owner has not said go "
+                       f"(2026-12-17); it changes only with his dated words, with the trigger")
+    yml = _CS_WF.read_text()
+    for p in _cs_workflow_problems(yml):
+        errors += fail(f"conference-scrub.yml: {p}")
+    for label, old, new in _CS_WF_MUTANTS:
+        if yml.count(old) < 1:
+            errors += fail(f"the workflow mutant {label!r} no longer applies: {old[:60]!r} is not in the file")
+            continue
+        if not _cs_workflow_problems(yml.replace(old, new, 1)):
+            errors += fail(f"a conference-scrub.yml with {label} passes the workflow check")
+    return errors
+
+
+def _cs_commit_try(steps: list, *, new: list, writes: dict, dry: bool, run_stage: bool = True) -> dict:
+    """conference-scrub.yml's own stage, commit and keep-bill steps, read out of the file,
+    run under bash -eo pipefail in a throwaway clone of a throwaway origin as GitHub would
+    run them: the stage; the commit when the stage succeeded; the keep-bill when the
+    commit did not run or did not succeed (`run_stage=False`: an earlier step failed, so
+    neither ran). The run appended `new` to data/llm_log.jsonl and wrote `writes` ({path
+    under data/: text}). Returns the exit codes, the files that reached main, the spend
+    lines that did, and main's last message."""
+    import llm
+    by = {st.get("id"): st for st in steps}
+    paid = {"at": "2026-12-13T14:00:00+00:00", "kind": "conf-floor", "model": llm.DEFAULT_MODEL, "in": 3000,
+            "out": 300, "usd": 0.0123, "ok": True, "stop": "end_turn"}
+    res = {"stage": None, "commit": None, "keep": None, "pushed": [], "spend": [], "message": "", "said": ""}
+    with tempfile.TemporaryDirectory(prefix="selftest-cs-commit-") as t:
+        tmp = pathlib.Path(t)
+        origin, seed, work, runner, bin_ = (tmp / n for n in ("origin.git", "seed", "work", "runner", "bin"))
+        for d in (seed / "data" / "conference_intake", seed / "scripts", runner, bin_, tmp / "home"):
+            d.mkdir(parents=True)
+        (bin_ / "python").symlink_to(sys.executable)
+        env = {"PATH": f"{bin_}{os.pathsep}{os.environ.get('PATH', '')}", "HOME": str(tmp / "home"),
+               "GIT_CONFIG_NOSYSTEM": "1", "GIT_TERMINAL_PROMPT": "0", "RUNNER_TEMP": str(runner)}
+
+        def git(*a, cwd=tmp):
+            return subprocess.run(["git", "-c", "user.name=selftest", "-c", "user.email=selftest", *a], cwd=cwd,
+                                  env=env, capture_output=True, text=True)
+        (seed / "data" / "llm_log.jsonl").write_text(json.dumps(paid, sort_keys=True) + "\n")
+        for name, text in (("companies.json", "[]\n"), ("conferences.json", '{"conferences": []}\n'),
+                           ("conference_scrub_tries.json", "{}\n"), ("schema.json", "{}\n"),
+                           ("suppliers.json", "[]\n"), ("conference_intake/govtech_candidates.json", "[]\n")):
+            (seed / "data" / name).write_text(text)
+        shutil.copy(ROOT / "scripts" / "llm.py", seed / "scripts" / "llm.py")
+        git("init", "-q", "--bare", str(origin))
+        git("init", "-q", str(seed))
+        git("checkout", "-q", "-b", "main", cwd=seed)
+        git("add", "-A", cwd=seed)
+        git("commit", "-q", "-m", "seed", cwd=seed)
+        git("push", "-q", str(origin), "main:main", cwd=seed)
+        git("--git-dir", str(origin), "symbolic-ref", "HEAD", "refs/heads/main")
+        git("clone", "-q", "-b", "main", str(origin), str(work))
+        before = git("rev-parse", "main", cwd=origin).stdout.strip()
+        with (work / "data" / "llm_log.jsonl").open("a") as fh:
+            fh.write("".join(ln + "\n" for ln in new))
+        for name, text in writes.items():
+            (work / "data" / name).parent.mkdir(parents=True, exist_ok=True)
+            (work / "data" / name).write_text(text)
+        (runner / "commit.txt").write_text("Weekly conference scrub 2026-12-13: selftest\n")
+
+        def step(sid):
+            st = by.get(sid) or {}
+            e = dict(env)
+            for k, v in (st.get("env") or {}).items():
+                e[k] = ("true" if dry else "false") if "inputs.dry_run" in v else ""
+            r = subprocess.run(["bash", "-eo", "pipefail", "-c", st.get("run") or "exit 99"], cwd=work, env=e,
+                               capture_output=True, text=True)
+            res["said"] += r.stdout + r.stderr
+            return r.returncode
+        if run_stage:
+            res["stage"] = step("stage")
+            if res["stage"] == 0:
+                res["commit"] = step("commit")
+        if res["commit"] != 0:
+            keep = steps[-1] if steps else {}
+            r = subprocess.run(["bash", "-eo", "pipefail", "-c", keep.get("run") or "exit 99"], cwd=work, env=env,
+                               capture_output=True, text=True)
+            res["keep"] = r.returncode
+            res["said"] += r.stdout + r.stderr
+        after = git("rev-parse", "main", cwd=origin).stdout.strip()
+        if after != before:
+            res["pushed"] = sorted(git("diff", "--name-only", before, after, cwd=origin).stdout.split())
+            res["spend"] = [ln for ln in git("diff", "-U0", before, after, "--", "data/llm_log.jsonl",
+                                             cwd=origin).stdout.splitlines()
+                            if ln.startswith("+") and not ln.startswith("+++")]
+            res["message"] = git("log", "-1", "--format=%s", "main", cwd=origin).stdout.strip()
+    return res
+
+
+def check_the_scrub_commits_what_changed_and_keeps_only_a_bill() -> int:
+    """What conference-scrub.yml pushes, run in a throwaway origin (break-test 1).
+
+    The plan's first draft committed only when something LANDED, so a run that only
+    stamped the recheck's rows, rotated the tries file or held a verdict threw that
+    work away and asked the same pages and names again next week. Now a live run
+    commits whatever it changed under data/ (behind the ALLOWED list); `landed` decides
+    only the message, the redraw and the box check; a run that changed nothing but
+    spend lines billing $0 commits nothing; a dry run commits its spend log alone and
+    throws the rest away; a path outside the ALLOWED list fails the stage step and
+    pushes nothing of the run's; and when the commit did not happen, the last step
+    keeps only lines that billed more than $0.
+
+    The workflow's own stage, commit and keep-bill shell (_cs_commit_try), case by
+    case: a $0 week that changed nothing; a billed week that changed nothing; a week
+    that landed; a $0 week that only stamped rows; a dry run whose doors wrote (only
+    the spend log reaches main); a $0 dry run (nothing); a path outside the list, $0
+    (nothing) and billed (the spend log alone, by the last step); a run whose box check
+    failed (the bill alone, or nothing at $0). And the alarm step fails the run on the
+    alarm file and passes without it."""
+    import llm
+    errors = 0
+    if not _CS_WF.exists() or not shutil.which("bash") or not shutil.which("git"):
+        return fail("no conference-scrub.yml, or bash or git is missing here: its commit cannot be tried")
+    wf = _mini_yaml(_CS_WF.read_text())
+    steps = (((wf.get("jobs") or {}).get("scrub") or {}).get("steps")) or []
+    free = json.dumps({"at": "2026-12-13T14:00:00+00:00", "kind": "conf-floor", "model": llm.DEFAULT_MODEL,
+                       "in": 0, "out": 0, "usd": 0.0, "ok": False, "stop": "failed: http 400: usage limit"},
+                      sort_keys=True)
+    paid = json.dumps({"at": "2026-12-13T14:05:00+00:00", "kind": "conf-floor-second", "model": llm.DEFAULT_MODEL,
+                       "in": 3000, "out": 300, "usd": 0.0123, "ok": True, "stop": "end_turn"}, sort_keys=True)
+    dry_paid = paid.replace("conf-floor-second", "conf-floor-dry-run")
+    landed = {"companies.json": '[\n  {\n    "id": "alder"\n  }\n]\n',
+              "exhibitors_Fixture_Expo_2099.json": '{"event_tag": "Fixture Expo 2099"}\n',
+              "conferences.json": '{"conferences": [{"event_tag": "Fixture Expo 2099"}]}\n',
+              "conference_scrub_tries.json": '{"last_run": {"on": "2026-12-13", "dry_run": false}}\n',
+              "conference_intake/reads/Fixture_Expo_2099.json": "[]\n"}
+    stamped = {"conferences.json": '{"conferences": [{"floor_checked_on": "2026-12-13"}]}\n',
+               "conference_scrub_tries.json": '{"last_run": {"on": "2026-12-13", "dry_run": false}}\n'}
+    log = "data/llm_log.jsonl"
+    # (label, lines appended, files written, dry run, stage run, pushed, spend lines, rc's (stage, commit, keep))
+    cases = [
+        ("a $0 week that changed nothing", [free], {}, False, True, [], 0, (0, 0, None)),
+        ("a billed week that changed nothing", [paid], {}, False, True, [log], 1, (0, 0, None)),
+        ("a week that landed", [paid], landed, False, True, sorted(["data/" + k for k in landed] + [log]), 1,
+         (0, 0, None)),
+        ("a $0 week that only stamped rows", [free], stamped, False, True,
+         sorted(["data/" + k for k in stamped] + [log]), 1, (0, 0, None)),
+        ("a dry run whose doors wrote", [dry_paid], dict(landed, **{"exhibitors_New_Expo_2099.json": "{}\n"}), True,
+         True, [log], 1, (0, 0, None)),
+        ("a $0 dry run", [free], stamped, True, True, [], 0, (0, 0, None)),
+        ("a $0 run that wrote outside the list", [free], dict(stamped, **{"schema.json": '{"x": 1}\n'}), False, True,
+         [], 0, (1, None, 0)),
+        ("a billed run that wrote outside the list", [paid], dict(stamped, **{"schema.json": '{"x": 1}\n'}), False,
+         True, [log], 1, (1, None, 0)),
+        ("a billed run whose box check failed", [paid], landed, False, False, [log], 1, (None, None, 0)),
+        ("a $0 run whose box check failed", [free], landed, False, False, [], 0, (None, None, 0)),
+    ]
+    for label, new, writes, dry, run_stage, want, nspend, rcs in cases:
+        r = _cs_commit_try(steps, new=new, writes=writes, dry=dry, run_stage=run_stage)
+        got = (r["stage"], r["commit"], r["keep"])
+        if got != rcs or r["pushed"] != want or len(r["spend"]) != nspend:
+            errors += fail(f"conference-scrub.yml on {label}: exits {got} (stage, commit, keep the bill), pushed "
+                           f"{r['pushed']} with {len(r['spend'])} spend line(s); wanted {rcs} and {want or 'nothing'} "
+                           f"with {nspend}. {r['said'].strip()[-300:]}")
+        elif want and not run_stage and "its spend log only" not in r["message"]:
+            errors += fail(f"the bill kept on {label} went to main as {r['message']!r}")
+        elif want and run_stage and r["stage"] == 0 and r["message"] != "Weekly conference scrub 2026-12-13: selftest":
+            errors += fail(f"conference-scrub.yml committed {label} as {r['message']!r}, not the run's message")
+    # THE ALARM: after the push, failing the run on the alarm file, passing without it
+    alarm = next((st for st in steps if '"$RUNNER_TEMP/alarm.txt"' in str(st.get("run") or "")
+                  and st.get("id") != "scrub"), {})
+    rcs = []
+    for ring in (True, False):
+        with tempfile.TemporaryDirectory(prefix="selftest-cs-alarm-") as t:
+            if ring:
+                (pathlib.Path(t) / "alarm.txt").write_text("conference scrub: the model did not answer\n")
+            rcs.append(subprocess.run(["bash", "-eo", "pipefail", "-c", alarm.get("run") or "exit 1"], cwd=t,
+                                      env={"PATH": os.environ.get("PATH", ""), "RUNNER_TEMP": t},
+                                      capture_output=True, text=True).returncode)
+    if rcs[0] == 0 or rcs[1] != 0:
+        errors += fail(f"conference-scrub.yml's alarm step exited {rcs} with and without the alarm file")
+    return errors
+
+def _cs_due_problems(due) -> list:
+    """What is wrong with `due(today, tries) -> (bool, why)`, case by case."""
+    D = dt.date
+    live = lambda on: {"last_run": {"on": on, "dry_run": False}}             # noqa: E731
+    cases = [
+        ("a Sunday with no run on file", D(2026, 12, 20), {}, True),
+        ("a Thursday", D(2026, 12, 17), {}, False),
+        ("a Saturday", D(2026, 12, 26), {}, False),
+        ("the Sunday of this week's run", D(2026, 12, 20), live("2026-12-20"), False),
+        ("the Monday after this week's Sunday run", D(2026, 12, 21), live("2026-12-20"), False),
+        ("the Wednesday after this week's Sunday run", D(2026, 12, 23), live("2026-12-20"), False),
+        ("the Sunday after a Tuesday run (five days on: a new week)", D(2026, 12, 27), live("2026-12-22"), True),
+        ("a Monday after last Saturday's run", D(2026, 12, 21), live("2026-12-19"), True),
+        ("a Tuesday after this Sunday's DRY run", D(2026, 12, 22), {"last_run": {"on": "2026-12-20",
+                                                                               "dry_run": True}}, True),
+        ("a stamp that does not say it was live", D(2026, 12, 21), {"last_run": {"on": "2026-12-20"}}, True),
+        ("a stamp that is not a day", D(2026, 12, 21), {"last_run": {"on": "soon", "dry_run": False}}, True),
+        ("a Wednesday whose week's run failed (never stamped)", D(2026, 12, 23), live("2026-12-13"), True),
+    ]
+    out = []
+    for label, today, tries, want in cases:
+        try:
+            got = due(today, tries)
+        except Exception as exc:                                    # noqa: BLE001 - a broken reader, said
+            out.append(f"{label}: raised {type(exc).__name__}")
+            continue
+        if not isinstance(got, tuple) or got[0] is not want or not str(got[1]).strip():
+            out.append(f"{label} ({today:%a %Y-%m-%d}): {got!r}, wanted {want} with a reason")
+    return out
+
+
+def check_the_scrub_due_check_reads_the_tree_not_git() -> int:
+    """`conference_scrub.py --due`: this New York week's live run still to do, read off the
+    tries file - never git history (break-test 2).
+
+    The plan's first draft read "no scrub commit in the last 6 days" from git log, and
+    actions/checkout is one commit deep: the history it sees is HEAD alone, so every
+    role review from Sunday to Wednesday would have started a live scrub. The due
+    check reads data/conference_scrub_tries.json's last_run (stamped by every live run
+    that did not fail, committed with it, never by a dry run), keyed on the New York
+    calendar week, Sunday to Saturday, due Sunday to Wednesday.
+
+    The rule case by case, against the real due() and three broken ones it must catch:
+    a rolling six days (one Tuesday run makes the next Sunday "not due", and the run
+    stays on Tuesdays); a dry run's stamp counted (a press of the button would cost the
+    week its live run); no weekday window (a week whose runs failed runs on Saturday
+    and again on Sunday). The day is New York's on a UTC machine. Then through main()
+    with every way of starting a process taken away (git included): --due prints its
+    answer and writes due=true|false for the workflow, with the tries file present,
+    stamped this week, or missing, and writes nothing in data/."""
+    import conference_scrub as cs
+    import scrub_common as sc
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _cs_due_problems(cs.due):
+        errors += fail(f"conference_scrub.due: {p}")
+
+    def rolling(today, tries):
+        last = (tries.get("last_run") or {})
+        try:
+            on = dt.date.fromisoformat(str(last.get("on")))
+        except ValueError:
+            on = None
+        if today.weekday() not in cs.DUE_WEEKDAYS:
+            return False, "not a run day"
+        return (False, "ran") if on and last.get("dry_run") is False and (today - on).days < 6 else (True, "due")
+
+    def counts_dry(today, tries):
+        t = json.loads(json.dumps(tries))
+        if isinstance(t.get("last_run"), dict) and "dry_run" in t["last_run"]:
+            t["last_run"]["dry_run"] = False
+        return cs.due(today, t)
+
+    def any_day(today, tries):
+        keep = cs.DUE_WEEKDAYS
+        try:
+            cs.DUE_WEEKDAYS = tuple(range(7))
+            return cs.due(today, tries)
+        finally:
+            cs.DUE_WEEKDAYS = keep
+    for label, fn in (("a rolling six days", rolling), ("a dry run's stamp counted", counts_dry),
+                      ("no weekday window", any_day)):
+        if not _cs_due_problems(fn):
+            errors += fail(f"the due check's cases pass a broken rule: {label}")
+    for d in (dt.date(2026, 12, 20), dt.date(2026, 12, 23), dt.date(2026, 12, 26)):
+        if cs.week_of(d) != dt.date(2026, 12, 20):
+            errors += fail(f"week_of({d}) = {cs.week_of(d)}: the week runs Sunday to Saturday")
+    utc = dt.timezone.utc
+    if cs.today_ny(dt.datetime(2026, 12, 20, 3, 0, tzinfo=utc)) != dt.date(2026, 12, 19) \
+            or cs.today_ny(dt.datetime(2026, 12, 20, 15, 0, tzinfo=utc)) != dt.date(2026, 12, 20):
+        errors += fail("conference_scrub.today_ny is not New York's day on a machine on UTC")
+    # THROUGH main(): no git, no process at all, the tries file in a sandbox
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-scrub-due-"))
+    keep = (sc.TRIES, subprocess.run, subprocess.Popen, subprocess.check_output, subprocess.call, os.system)
+
+    def no_process(*a, **k):
+        raise AssertionError("the due check started a process")
+    try:
+        sc.TRIES = tmp / "conference_scrub_tries.json"
+        subprocess.run = subprocess.Popen = subprocess.check_output = subprocess.call = os.system = no_process
+        gh = tmp / "out.txt"
+        for label, tries, today, want in (
+                ("no tries file", None, "2026-12-20", "due=true"),
+                ("a live run this Sunday", {"on": "2026-12-20", "dry_run": False}, "2026-12-22", "due=false"),
+                ("a live run last week", {"on": "2026-12-13", "dry_run": False}, "2026-12-21", "due=true"),
+                ("a Thursday", None, "2026-12-24", "due=false")):
+            sc.TRIES.unlink(missing_ok=True)
+            if tries is not None:
+                sc.TRIES.write_text(json.dumps({"last_run": tries}))
+            before = sc.TRIES.read_bytes() if sc.TRIES.exists() else None
+            out = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(out):
+                    rc = cs.main(["--due", "--today", today, "--github-output", str(gh)])
+            except AssertionError as exc:
+                rc = str(exc)
+            said = gh.read_text() if gh.exists() else ""
+            gh.unlink(missing_ok=True)
+            now = sc.TRIES.read_bytes() if sc.TRIES.exists() else None
+            if rc != 0 or said != want + "\n" or now != before or not out.getvalue().strip():
+                errors += fail(f"--due with {label} on {today}: exit {rc!r}, wrote {said!r}, wanted {want!r}; it "
+                               f"reads the tries file alone, prints why, and changes nothing")
+    finally:
+        sc.TRIES, subprocess.run, subprocess.Popen, subprocess.check_output, subprocess.call, os.system = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+    errors += _scrub_real_unchanged(real, "the due check")
+    return errors
+
+
+def check_the_scrub_keeps_companies_json_in_mains_format() -> int:
+    """After intake writes data/companies.json, the run puts it back in main's format.
+
+    admin.write_atomic writes indent 1 and main keeps companies.json at indent 2 in
+    ASCII with a trailing newline, so a scrub that committed intake's write as it was
+    turned a few tags into a 570,000-line diff (12-03, 12-15, 12-16). The orchestrator
+    re-dumps it with merge_data.dumps_like against the file as the run found it, and
+    only when the parsed records come back the same.
+
+    On the real file: dumps_like reproduces main's companies.json byte for byte (or
+    every scrub would rewrite it whole). In a sandbox: an admin-style write (indent 1,
+    a non-ASCII letter, one tag added) comes back at indent 2, ASCII, with its trailing
+    newline and the same records; an untouched file is not rewritten; a file that does
+    not parse, and a re-dump that would lose a record (merge_data.dumps_like broken), are
+    said and left as they are."""
+    import admin
+    import conference_scrub as cs
+    import merge_data
+    errors = 0
+    real = _scrub_real_bytes()
+    text = (DATA / "companies.json").read_text()
+    if merge_data.dumps_like(json.loads(text), text) != text:
+        errors += fail("merge_data.dumps_like does not reproduce data/companies.json as main keeps it: every "
+                       "scrub would rewrite the whole file")
+    recs = [{"id": "zq-alder", "name": "Zq Alder", "description": "Permits."},
+            {"id": "zq-birch", "name": "Zq Birch", "description": "Meters."}]
+    like = json.dumps(recs, indent=2, ensure_ascii=True) + "\n"
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-scrub-fmt-"))
+    keep = (cs.DATA, merge_data.dumps_like)
+    try:
+        cs.DATA = tmp
+        path = tmp / "companies.json"
+        changed = json.loads(like)
+        changed[0]["description"] = "Permits for Montréal - exhibited at Fixture Expo 2099"
+        admin.write_atomic(path, changed)
+        if path.read_text().startswith("[\n  {"):
+            errors += fail("admin.write_atomic writes indent 2 now: this check no longer tries a rewrite")
+        why = cs.keep_main_format(like)
+        now = path.read_text()
+        if why or json.loads(now) != changed or now != merge_data.dumps_like(changed, like) \
+                or not now.isascii() or not now.endswith("]\n") or not now.startswith("[\n  {\n    \"id\""):
+            errors += fail(f"an indent-1 write did not come back in main's format ({why!r}): {now[:40]!r}")
+        stamp = path.stat().st_mtime_ns
+        if cs.keep_main_format(now) or path.stat().st_mtime_ns != stamp:
+            errors += fail("a companies.json the run did not change was rewritten")
+        path.write_text("[{not json")
+        if "does not parse" not in cs.keep_main_format(like) or path.read_text() != "[{not json":
+            errors += fail("a companies.json that does not parse was not said, or was touched")
+        admin.write_atomic(path, changed)
+        before = path.read_bytes()
+        merge_data.dumps_like = lambda obj, lk: keep[1](obj[:-1], lk)
+        if "would not come back the same" not in cs.keep_main_format(like) or path.read_bytes() != before:
+            errors += fail("a re-dump that loses a record was written over companies.json")
+        merge_data.dumps_like = keep[1]
+        path.unlink()
+        if cs.keep_main_format(like) or cs.keep_main_format(None):
+            errors += fail("no companies.json (or none when the run began) is a problem said")
+    finally:
+        cs.DATA, merge_data.dumps_like = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+    errors += _scrub_real_unchanged(real, "the companies.json format check")
+    return errors
+
+
+def _cs_box_board() -> dict:
+    """A board for the box check: its own day, five events in five groups, one company."""
+    return {"generated": "2099-06-15T12:00:00+00:00",
+            "conferences": [
+                {"tag": "Ahead Expo 2099", "name": "Ahead Expo", "dates": "September 1-3, 2099"},
+                {"tag": "Behind Expo 2099", "name": "Behind Expo", "dates": "March 1-3, 2099"},
+                {"tag": "Now Expo 2099", "name": "Now Expo", "dates": "June 14-16, 2099"},
+                {"tag": "Someday Expo 2100", "name": "Someday Expo", "dates": ""},
+                {"tag": "Rolled Expo 2100", "name": "Rolled Expo", "dates": "May 1-3, 2100",
+                 "prior_tags": ["Rolled Expo 2099"]}],
+            "organizations": [{"id": "zq-alder", "name": "Zq Alder",
+                               "conferences": ["Ahead Expo 2099", "Behind Expo 2099", "Now Expo 2099",
+                                               "Someday Expo 2100", "Rolled Expo 2099"]}]}
+
+
+def check_the_conferences_box_check_fails_a_missing_or_misplaced_event() -> int:
+    """`show_conferences_box.py --expect FILE`: every event a run tagged, in its
+    company's Conferences box, under the group its dates say - or exit 1.
+
+    The owner (2026-10-28): every conference scrub leaves each company page's box
+    current, what it went to and is going to. On his Mac a session looked at two
+    companies; on GitHub nobody looks, so the workflow runs this after the redraw and
+    commits nothing the run landed when it fails. The group is worked out from the
+    catalogue's dates against the board's day (show_conferences_box.expected_group),
+    never read off the box it checks.
+
+    On a fixture board: five events in their five groups (going to, went to, on now,
+    date not announced, and a tag the catalogue rolled on) pass; a company not on the
+    board is noted, not failed. And each broken thing fails it: the box drawing nothing
+    (build_site.co_conferences broken), the box filing an upcoming event under "Went
+    to", the tag missing from the company's board record, an event the catalogue does
+    not carry, no list of what the run tagged, a list that is not one."""
+    import build_site as bs
+    import show_conferences_box as scb
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-scrub-box-"))
+    keep = (scb.DATA, bs.co_conferences)
+    real_box = bs.co_conferences
+    tagged = [{"id": "zq-alder", "event": t} for t in ("Ahead Expo 2099", "Behind Expo 2099", "Now Expo 2099",
+                                                       "Someday Expo 2100", "Rolled Expo 2099")]
+
+    def run(rows, board=None, raw=None):
+        (tmp / "board.json").write_text(json.dumps(board or _cs_box_board()))
+        f = tmp / "tagged.json"
+        f.unlink(missing_ok=True)
+        if raw is not None:
+            f.write_text(raw)
+        elif rows is not None:
+            f.write_text(json.dumps(rows))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = scb.main(["--expect", str(f)])
+        return rc, out.getvalue()
+    try:
+        scb.DATA = tmp
+        want = {"Ahead Expo 2099": "Going to", "Behind Expo 2099": "Went to", "Now Expo 2099": "On now",
+                "Someday Expo 2100": "Date not announced", "Rolled Expo 2099": "Went to"}
+        got = {t: scb.expected_group(t, _cs_box_board())[0] for t in want}
+        if got != want:
+            errors += fail(f"show_conferences_box.expected_group: {got}, wanted {want}")
+        rc, said = run(tagged + [{"id": "zq-not-on-board", "event": "Ahead Expo 2099"}])
+        if rc != 0 or "5 tagged event(s) in the right group" not in said or "not on the board yet" not in said:
+            errors += fail(f"--expect on five events in their groups exited {rc}: {said.strip()[-200:]}")
+        broken = []
+        bs.co_conferences = lambda o, board: ""
+        broken.append(("a box that draws nothing", run(tagged)))
+        bs.co_conferences = lambda o, board: real_box(o, board).replace(">Going to<", ">Went to<")
+        broken.append(("a box that files an upcoming event under Went to", run(tagged)))
+        bs.co_conferences = real_box
+        b = _cs_box_board()
+        b["organizations"][0]["conferences"].remove("Ahead Expo 2099")
+        broken.append(("a tag missing from the company's board record", run(tagged, board=b)))
+        broken.append(("an event the catalogue does not carry",
+                       run([{"id": "zq-alder", "event": "Nowhere Expo 2099"}])))
+        broken.append(("no list of what the run tagged", run(None)))
+        broken.append(("a list that is not one", run(None, raw='{"tagged": "Ahead Expo 2099"}')))
+        for label, (rc, said) in broken:
+            if rc != 1 or "FAIL" not in said and "nothing can be checked" not in said:
+                errors += fail(f"show_conferences_box.py --expect passed {label} (exit {rc}): {said.strip()[-160:]}")
+    finally:
+        scb.DATA, bs.co_conferences = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def _publish_pause_problems(names) -> list:
+    """Which workflows in the govtech-dock-data group `names` misses, and which names in
+    it are no workflow in the group."""
+    group = set()
+    for f in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
+        wf = _mini_yaml(f.read_text())
+        concs = [wf.get("concurrency")] + [(j or {}).get("concurrency") for j in (wf.get("jobs") or {}).values()]
+        if any((c.get("group") if isinstance(c, dict) else c) == "govtech-dock-data" for c in concs if c):
+            group.add(str(wf.get("name")))
+    out = [f"{n} is in the data group and the desk publisher does not pause for it" for n in sorted(group - set(names))]
+    out += [f"{n} is in DATA_WORKFLOWS and is no workflow in the data group" for n in sorted(set(names) - group)]
+    return out
+
+
+def check_the_desk_publisher_pauses_for_every_data_workflow() -> int:
+    """scripts/publish.py's DATA_WORKFLOWS is every workflow in the govtech-dock-data group.
+
+    The desk publisher waits while a workflow that commits data/ is queued or running
+    (gh run list, by the workflow's name), so its push never races one. The list was
+    written by hand and missed role-review (which commits scope files and redraws the
+    board every night since 2026-12-08); the conference scrub (2026-12-17) joins the
+    group at job level. Now the list is held to the workflows themselves - a group set
+    at workflow level or on a job, its `name:` the one gh reports - both ways: a
+    workflow in the group missing from the list, and a name on the list that is no
+    workflow in the group (a rename), each fail."""
+    import publish
+    errors = 0
+    for p in _publish_pause_problems(publish.DATA_WORKFLOWS):
+        errors += fail(f"publish.DATA_WORKFLOWS: {p}")
+    for label, names in (("without the conference scrub", [n for n in publish.DATA_WORKFLOWS
+                                                           if n != "conference-scrub"]),
+                         ("without the role review", [n for n in publish.DATA_WORKFLOWS if n != "role-review"]),
+                         ("with a renamed workflow", [*publish.DATA_WORKFLOWS, "refresh"])):
+        if not _publish_pause_problems(names):
+            errors += fail(f"the publisher's pause list passes {label}")
+    return errors
+
+_CS_TODAY = dt.date(2099, 1, 4)                  # a Sunday
+_CS_LIST = ["Alder Permit Cloud", "Birch Paving Co", "Cedar Fleet Solutions Inc", "Dune Analytics Corp",
+            "Elm Traffic Systems Inc", "Fir Permitting Software LLC", "Gum Records Inc",
+            "Hazel Utility Billing Corp", "Ivy Paving Co", "Juniper GIS Inc", "Kauri Courts Software LLC",
+            "Larch Transit Systems Inc", "Maple Telematics Inc", "Neem Waste Technologies LLC", "Oak Radio Corp",
+            "Pine Parking Solutions Inc", "Quince Assessors Inc", "Rowan Permit Systems LLC",
+            "Spruce 911 Technologies Inc", "Zq Fixture Permit Cloud"]
+
+
+def _cs_good(names) -> str:
+    return "<h1>Exhibitors</h1>" + "".join(f'<a href="https://x{i}.example.com">{n}</a>' for i, n in enumerate(names))
+
+
+def _cs_company() -> dict:
+    """A board company the recheck's list names, in a shape admin.validate takes: the
+    fields that decide placement copied from the first real record, the rest invented."""
+    first = json.loads((DATA / "companies.json").read_text())[0]
+    c = {k: first[k] for k in ("sector", "category", "govtech", "vendor_type", "sells_to_gov", "ats", "hiring",
+                               "location", "year_founded") if k in first}
+    c.update(id="zq-fixture-permit-cloud", name="Zq Fixture Permit Cloud", website="https://zq-fixture.example",
+             description="Permit software for cities.", source="selftest fixture")
+    return c
+
+
+def _cs_conferences() -> list:
+    return [{"conference": "Recheck Expo", "event_tag": "Recheck Expo 2099", "dates": "February 1, 2099",
+             "url": "https://recheck-fixture.test/2099"},
+            {"conference": "Walled Expo", "event_tag": "Walled Expo 2099", "dates": "February 8, 2099",
+             "url": "https://walled-fixture.test/2099"}]
+
+
+def _cs_pages() -> dict:
+    import ats
+    return {"https://recheck-fixture.test/2099": '<a href="/exhibitor-list-2099">Exhibitor List 2099</a>',
+            "https://recheck-fixture.test/exhibitor-list-2099": _cs_good(_CS_LIST),
+            "https://walled-fixture.test/2099": ats.AtsError("HTTP 403 for https://walled-fixture.test/2099")}
+
+
+@contextlib.contextmanager
+def _cs_world(answer, *, key: str = "sk-ant-selftest", pages=None, conferences=None, companies=None,
+              floors=None, clock=None):
+    """The whole scrub in a sandbox: _scrub_world (read_floor, admin, the journal, the
+    model over a fake API) plus every other data path the orchestrator, the recheck,
+    the sweep, intake and the tries file use; pages from `pages` ({url: html, or an
+    exception to raise}) in place of the crawler; intake run in this process on the
+    sandbox (`w.runner`); companies.json in main's own format. `clock`: a fake
+    time.monotonic that each fetch moves on by that many seconds."""
+    import ats
+    import conference_intake as ci
+    import conference_scrub as cs
+    import floor_recheck as fr
+    import scrub_common as sc
+    import sweep_exhibitors as sw
+    comps = [_cs_company()] if companies is None else companies
+    with _scrub_world(floors or {}, answer, key=key, companies=comps,
+                      conferences=_cs_conferences() if conferences is None else conferences, wire=True) as w:
+        tmp = w.tmp
+        shutil.copy(DATA / "schema.json", tmp / "schema.json")
+        (tmp / "companies.json").write_text(json.dumps(comps, indent=2, ensure_ascii=True) + "\n")
+        pages = _cs_pages() if pages is None else pages
+        w.fetched, w.now = [], [0.0]
+
+        def fake_page(url, **kw):
+            w.fetched.append(url)
+            if clock:
+                w.now[0] += clock
+            got = pages.get(url)
+            if got is None:
+                raise ats.AtsError(f"HTTP 404 for {url}")
+            if isinstance(got, BaseException):
+                raise got
+            return types.SimpleNamespace(text=got, url=url, status_code=200, headers={})
+
+        def runner(argv, log):
+            saved, out = sys.argv, io.StringIO()
+            try:
+                sys.argv = ["conference_intake.py", *argv[2:]]
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+                    rc = ci.main()
+            except SystemExit as exc:
+                rc = exc.code if isinstance(exc.code, int) else 1
+            finally:
+                sys.argv = saved
+            with log.open("a") as fh:
+                fh.write(out.getvalue())
+            return rc or 0
+        work = pathlib.Path(tempfile.mkdtemp(prefix="gtd-scrub-work-"))
+        keep = (cs.DATA, fr.DATA, sw.DATA, sc.TRIES, ci.DATA, ci.STAGE, ats._page, time.monotonic)
+        try:
+            cs.DATA = fr.DATA = sw.DATA = ci.DATA = tmp
+            ci.STAGE = tmp / "conference_intake"
+            sc.TRIES = tmp / "conference_scrub_tries.json"
+            ats._page = fake_page
+            if clock:
+                time.monotonic = lambda: w.now[0]
+            w.work, w.runner = work, runner
+            w.out = {n: work.parent / f"{work.name}-{n}" for n in ("gh", "msg", "alarm", "summary")}
+            yield w
+        finally:
+            (cs.DATA, fr.DATA, sw.DATA, sc.TRIES, ci.DATA, ci.STAGE, ats._page, time.monotonic) = keep
+            shutil.rmtree(work, ignore_errors=True)
+            for p in w.out.values():
+                p.unlink(missing_ok=True)
+
+
+def _cs_bytes(tmp: pathlib.Path) -> dict:
+    return {str(p.relative_to(tmp)): p.read_bytes() for p in sorted(tmp.rglob("*")) if p.is_file()}
+
+
+def _cs_changed(before: dict, after: dict) -> list:
+    return sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
+
+
+def _cs_unignored(paths: list) -> list:
+    """`paths` (as data/...) less those the repository's .gitignore keeps out of git (the
+    journal's lock, a .tmp): what `git add -A -- data` would stage. All of them when git
+    cannot say."""
+    try:
+        r = subprocess.run(["git", "check-ignore", "--stdin"], cwd=ROOT, input="\n".join(paths) + "\n",
+                           capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.TimeoutExpired):
+        return list(paths)
+    ignored = set(r.stdout.split()) if r.returncode in (0, 1) else set()
+    return [p for p in paths if p not in ignored]
+
+
+def _cs_main(w, *flags, runner=None) -> tuple:
+    """conference_scrub.main in the world, its words captured: (exit, printed)."""
+    import conference_scrub as cs
+    out = io.StringIO()
+    argv = [*flags, "--work", str(w.work), "--today", _CS_TODAY.isoformat()]
+    with contextlib.redirect_stdout(out):
+        rc = cs.main(argv, runner=runner)
+    return rc, out.getvalue()
+
+
+def _cs_keyed(w, *more, runner="world") -> tuple:
+    o = w.out
+    return _cs_main(w, "--require-key", "--summary", str(o["summary"]), "--commit-message", str(o["msg"]),
+                    "--alarm", str(o["alarm"]), "--github-output", str(o["gh"]), *more,
+                    runner=w.runner if runner == "world" else runner)
+
+
+def _cs_read(p: pathlib.Path) -> str:
+    return p.read_text() if p.exists() else ""
+
+
+def check_the_scrub_runs_end_to_end_on_fake_pages_and_answers() -> int:
+    """The whole floor stage through conference_scrub.main, as the workflow runs it, in a
+    sandbox: fake pages, fake answers over a fake API, intake in this process, the real
+    data/ untouched.
+
+    No key: nothing asked, nothing written, exit 0 (by hand) or exit 1 and the alarm
+    with --require-key (the workflow's: never a green run that read nothing). A dry
+    run: the recheck stages and stamps (the floor stage reads what it staged); the
+    scrub asks under the -dry-run kinds, its own step writes nothing but spend lines,
+    changed=false and landed=false (its commit is the spend log alone), no week's
+    stamp, the dry run's message. A live run: the recheck finds and stages a floor, its
+    names asked of two readers, landed through the door, intake tags the board company
+    the list names; landed=true and changed=true; the week stamped live; companies.json
+    back in main's format; tagged.json names the company and event for the box check;
+    and EVERY file it changed that git would stage (not the journal's lock, which
+    .gitignore keeps out) is one the workflow's ALLOWED list takes, so the stage step
+    never refuses an honest run. A later stage that raises: the outputs and message
+    were written after floors, before it ran, and the run exits 1 without the week's
+    stamp.
+
+    Broken orchestrators it catches (tried by hand, 2026-12-17): companies.json left in
+    intake's format; outputs written only at the end; tagged.json never filled; a dry
+    run, or a run whose stage raised, stamping the week; no key a green run; a dry-run
+    recheck that writes nothing."""
+    import conference_scrub as cs
+    import scrub_common as sc
+    errors = 0
+    real = _scrub_real_bytes()
+    m = re.search(r"ALLOWED='([^']+)'", _CS_WF.read_text()) if _CS_WF.exists() else None
+    allowed = re.compile(m.group(1)) if m else None
+    if allowed is None:
+        return fail("conference-scrub.yml has no ALLOWED list to hold the run's writes to")
+    vendor = _sf_answer(lambda n, second: ("supplier", "high") if "Paving" in n else ("vendor", "high"))
+    # ---- no key
+    with _cs_world(vendor, key="") as w:
+        before = _cs_bytes(w.tmp)
+        rc0, _ = _cs_keyed(w)
+        out0 = _cs_read(w.out["gh"])
+        w.out["gh"].unlink(missing_ok=True)
+        rc1, _ = _cs_main(w, "--alarm", str(w.out["alarm"]), "--github-output", str(w.out["gh"]))
+        moved = _cs_changed(before, _cs_bytes(w.tmp))
+        alarm = _cs_read(w.out["alarm"])
+        if rc0 != 1 or "repository secret is not set" not in alarm or out0 != "changed=false\nlanded=false\n" \
+                or rc1 != 0 or moved or w.asks:
+            errors += fail(f"with no key: --require-key exited {rc0} (alarm {alarm.strip()!r}, outputs {out0!r}), "
+                           f"without it {rc1}; changed {moved}, asked {len(w.asks)}: nothing asked or written, "
+                           f"and the workflow's step fails")
+    # ---- a dry run
+    with _cs_world(vendor) as w:
+        rc_r, said_r = _cs_main(w, "--recheck", "--dry-run")
+        after_recheck = _cs_bytes(w.tmp)
+        rc, _ = _cs_keyed(w, "--dry-run")
+        moved = _cs_changed(after_recheck, _cs_bytes(w.tmp))
+        kinds = sorted({json.loads(ln).get("kind") for ln in _cs_read(w.tmp / "llm_log.jsonl").splitlines()
+                        if ln.strip()})
+        tries = sc.read_tries(w.tmp / "conference_scrub_tries.json")
+        gh, msg = _cs_read(w.out["gh"]), _cs_read(w.out["msg"])
+        staged = (w.tmp / "exhibitors_Recheck_Expo_2099.json").exists()
+        if rc_r != 0 or not staged or rc != 0 or moved != ["llm_log.jsonl"] \
+                or kinds != ["conf-floor-dry-run", "conf-floor-second-dry-run"] or tries.get("last_run") \
+                or gh != "changed=false\nlanded=false\n" or "(dry run): its spend log only" not in msg:
+            errors += fail(f"a dry run: recheck exit {rc_r} (staged {staged}), scrub exit {rc}, the scrub's own "
+                           f"writes {moved}, kinds {kinds}, stamp {tries.get('last_run')}, outputs {gh!r}, "
+                           f"message {msg.strip()!r}: the recheck stages, the scrub asks under the dry-run kinds "
+                           f"and writes only spend lines, no stamp, landed=false")
+    # ---- a live run
+    with _cs_world(vendor) as w:
+        before = _cs_bytes(w.tmp)
+        like = (w.tmp / "companies.json").read_text()
+        rc_r, said_r = _cs_main(w, "--recheck", "--summary", str(w.out["summary"]))
+        rc, said = _cs_keyed(w)
+        after = _cs_bytes(w.tmp)
+        moved = _cs_unignored(["data/" + k for k in _cs_changed(before, after)])
+        refused = [p for p in moved if not allowed.search(p)]
+        want_moved = {"data/conferences.json", "data/exhibitors_Recheck_Expo_2099.json", "data/companies.json",
+                      "data/conference_scrub_tries.json", "data/llm_log.jsonl", "data/admin_journal.jsonl",
+                      "data/conference_intake/reads/Recheck_Expo_2099.json"}
+        if rc_r != 0 or rc != 0 or refused or want_moved - set(moved):
+            errors += fail(f"a live run: recheck exit {rc_r}, scrub exit {rc}; it changed {moved}; the workflow's "
+                           f"ALLOWED list refuses {refused}; it did not write {sorted(want_moved - set(moved))}. "
+                           f"{said.strip()[-300:]}")
+        now = (w.tmp / "companies.json").read_text()
+        co = next((c for c in json.loads(now) if c.get("id") == "zq-fixture-permit-cloud"), {})
+        import merge_data
+        if now != merge_data.dumps_like(json.loads(now), like) or not now.startswith("[\n  {") \
+                or "Recheck Expo 2099" not in json.dumps(co):
+            errors += fail(f"after intake companies.json is not in main's format, or the board company the "
+                           f"list names was not tagged: {now[:30]!r}")
+        tagged = json.loads(_cs_read(w.work / "tagged.json") or "null")
+        if tagged != [{"id": "zq-fixture-permit-cloud", "event": "Recheck Expo 2099"}]:
+            errors += fail(f"tagged.json is {tagged}: the company and event intake tagged, for the box check")
+        tries = sc.read_tries(w.tmp / "conference_scrub_tries.json")
+        gh, msg, summ = _cs_read(w.out["gh"]), _cs_read(w.out["msg"]), _cs_read(w.out["summary"])
+        if tries.get("last_run") != {"on": _CS_TODAY.isoformat(), "dry_run": False} \
+                or gh != "changed=true\nlanded=true\n" \
+                or not msg.startswith(f"Weekly conference scrub {_CS_TODAY.isoformat()}: ") \
+                or "1 tag(s) on 1 compan" not in msg or "\n" in msg.strip():
+            errors += fail(f"a live run: stamp {tries.get('last_run')}, outputs {gh!r}, message {msg.strip()!r}")
+        for need in ("Floor recheck (no model)", "### Floors", "### Cards", "not built yet",
+                     "What landed: a 5% sample", "Spend: $"):
+            if need not in summ:
+                errors += fail(f"the live run's summary does not say {need!r}")
+        if not all(sc.screen_problem(ln) == "" for ln in summ.splitlines()):
+            errors += fail("a line of the run's public summary carries an address or a phone number")
+        kinds = sorted({json.loads(ln).get("kind") for ln in _cs_read(w.tmp / "llm_log.jsonl").splitlines()
+                        if ln.strip()})
+        if kinds != ["conf-floor", "conf-floor-second"]:
+            errors += fail(f"a live run asked under {kinds}")
+    # ---- outputs after EACH stage: a later stage that raises keeps what floors landed
+    with _cs_world(vendor) as w:
+        _cs_main(w, "--recheck")
+        seen = {}
+
+        def cards(budget, st, recheck, runner):
+            seen["gh"], seen["msg"] = _cs_read(w.out["gh"]), _cs_read(w.out["msg"])
+            raise RuntimeError("a broken stage")
+        keep = dict(cs.RUNNERS)
+        try:
+            cs.RUNNERS["cards"] = cards
+            rc, said = _cs_keyed(w, "--stages", "floors,cards")
+        finally:
+            cs.RUNNERS.clear()
+            cs.RUNNERS.update(keep)
+        tries = sc.read_tries(w.tmp / "conference_scrub_tries.json")
+        if seen.get("gh") != "changed=true\nlanded=true\n" or "tag(s) on 1 compan" not in seen.get("msg", "") \
+                or rc != 1 or tries.get("last_run") or "the stage raised RuntimeError" not in said:
+            errors += fail(f"a stage that raised after floors: the outputs it found {seen.get('gh')!r}, the "
+                           f"message {seen.get('msg', '').strip()!r}, exit {rc}, stamp {tries.get('last_run')}: "
+                           f"written after floors, the run fails, and the week is not stamped")
+    errors += _scrub_real_unchanged(real, "the end-to-end scrub check")
+    return errors
+
+
+def _cs_reach_problems(reach=None, fetches=None) -> list:
+    """What a reach check got wrong, on the fixture world: `reach` and `fetches` stand
+    in for conference_scrub.reach and scrub_common.fetches (a broken one, to be caught)."""
+    import conference_scrub as cs
+    import scrub_common as sc
+    out = []
+    asked = _sf_answer(lambda n, s: ("vendor", "high"))
+    keep = (cs.reach, sc.fetches)
+    with _cs_world(asked) as w:
+        before = _cs_bytes(w.tmp)
+        try:
+            cs.reach = reach or cs.reach
+            sc.fetches = fetches or sc.fetches
+            rc, said = _cs_main(w, "--reach-only", "--summary", str(w.out["summary"]), "--github-output",
+                                str(w.out["gh"]))
+            keep_env = os.environ.get("SCRUB_REACH_ONLY")
+            os.environ["SCRUB_REACH_ONLY"] = "true"
+            try:
+                rc2, _ = _cs_main(w, "--recheck")
+            finally:
+                if keep_env is None:
+                    os.environ.pop("SCRUB_REACH_ONLY", None)
+                else:
+                    os.environ["SCRUB_REACH_ONLY"] = keep_env
+        finally:
+            cs.reach, sc.fetches = keep
+        moved = _cs_changed(before, _cs_bytes(w.tmp))
+        rep = json.loads(_cs_read(w.work / "reach.json") or "{}")
+        hosts = {h["host"]: h["statuses"] for h in rep.get("hosts") or []}
+        summ = _cs_read(w.out["summary"])
+        if rc != 0 or rc2 != 0:
+            out.append(f"exit {rc} and {rc2}")
+        if moved:
+            out.append(f"it wrote {moved}")
+        if w.asks:
+            out.append(f"it asked the model {len(w.asks)} time(s)")
+        # a floor found costs three fetches: the event page, the list, and the list again as
+        # the sweep stages it
+        if hosts != {"recheck-fixture.test": {"ok": 3}, "walled-fixture.test": {"http_403": 1}}:
+            out.append(f"it reported hosts {hosts}")
+        if _cs_read(w.out["gh"]) != "changed=false\nlanded=false\n":
+            out.append(f"it told the workflow {_cs_read(w.out['gh'])!r}")
+        if "walled-fixture.test (http_403)" not in summ or "recheck-fixture.test: 3" not in summ:
+            out.append("its summary does not list each host's statuses and times")
+    return out
+
+
+def check_the_scrub_reach_check_asks_no_model_and_writes_nothing() -> int:
+    """`--reach-only` (SCRUB_REACH_ONLY): the first press, before any spend (plan,
+    section 5). It fetches what a live run would fetch through the same crawler, says
+    for each host how many pages, what each answered and how long it took, and asks
+    no model and writes nothing tracked; the workflow skips the keyed step on it.
+
+    On fixture pages (a host that answers, one that answers 403): exit 0, the real
+    data/ and the sandbox untouched byte for byte, no call, changed=false and
+    landed=false, both hosts with their statuses in reach.json and the summary; and the
+    env twin wins over --recheck (a reach check never stages). Broken readers it must
+    catch: a reach check that stages and stamps (the recheck's write), and a fetch
+    wrapper that keeps no record of what it fetched."""
+    import conference_scrub as cs
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _cs_reach_problems():
+        errors += fail(f"conference_scrub.py --reach-only: {p}")
+
+    @contextlib.contextmanager
+    def blind(deadline, log):
+        yield log
+    for label, kw in (("a reach check that writes", {"reach": lambda st: cs.recheck(st, write=True)}),
+                      ("a fetch wrapper that records nothing", {"fetches": blind})):
+        if not _cs_reach_problems(**kw):
+            errors += fail(f"the reach check passes {label}")
+    errors += _scrub_real_unchanged(real, "the reach check")
+    return errors
+
+
+def _cs_clock_problems(fetches=None) -> list:
+    """Two due floors, each three fetches (the event page, the list, the list again as the
+    sweep stages it), each fetch 100 s on a fake clock. With 1.5 minutes the first floor
+    is cut after its first page: nothing stamped, nothing staged. With 4.5 the first is
+    done and stamped and the second never begun."""
+    import ats
+    import conference_scrub as cs
+    import scrub_common as sc
+    out = []
+    pages = {"https://recheck-fixture.test/2099": '<a href="/exhibitor-list-2099">Exhibitor List 2099</a>',
+             "https://recheck-fixture.test/exhibitor-list-2099": _cs_good(_CS_LIST),
+             "https://second-fixture.test/2099": '<a href="/exhibitor-list-2099">Exhibitor List 2099</a>',
+             "https://second-fixture.test/exhibitor-list-2099": _cs_good(_CS_LIST[:12])}
+    confs = [dict(_cs_conferences()[0]), {"conference": "Second Expo", "event_tag": "Second Expo 2099",
+                                          "dates": "February 2, 2099", "url": "https://second-fixture.test/2099"}]
+    keep = sc.fetches
+    for minutes, want, sent in ((1.5, "inside", 1), (4.5, "after", 3)):
+        with _cs_world(_sf_answer(lambda n, s: None), pages=pages, conferences=confs, clock=100.0) as w:
+            before = _cs_bytes(w.tmp)
+            try:
+                sc.fetches = fetches or keep
+                rc, said = _cs_main(w, "--recheck", "--recheck-minutes", str(minutes))
+            finally:
+                sc.fetches = keep
+            moved = _cs_changed(before, _cs_bytes(w.tmp))
+            rep = json.loads(_cs_read(w.work / "recheck.json") or "{}")
+            rows = {r["event_tag"]: r for r in json.loads((w.tmp / "conferences.json").read_text())["conferences"]}
+            if want == "inside":
+                if moved or rep.get("checked") != 0 or "ran out inside a floor" not in rep.get("stopped", "") \
+                        or len(w.fetched) != sent:
+                    out.append(f"{minutes} minute(s): wrote {moved}, checked {rep.get('checked')}, fetched "
+                               f"{len(w.fetched)}, stopped {rep.get('stopped')!r}")
+            elif sorted(moved) != ["conferences.json", "exhibitors_Recheck_Expo_2099.json"] \
+                    or not rows["Recheck Expo 2099"].get("floor_checked_on") \
+                    or rows["Second Expo 2099"].get("floor_checked_on") or len(w.fetched) != sent \
+                    or "were up after 1 of 2" not in rep.get("stopped", ""):
+                out.append(f"{minutes} minute(s): wrote {moved}, fetched {len(w.fetched)}, stopped "
+                           f"{rep.get('stopped')!r}")
+            if rc != 0:
+                out.append(f"{minutes} minute(s): exit {rc}")
+    return out
+
+
+def check_the_scrub_asks_the_clock_before_every_fetch() -> int:
+    """The run's minutes are asked before every FETCH, not only before every call
+    (break-test 9).
+
+    A run that meets its step's timeout skips every step after it, the commit
+    included, and keeps nothing. So scrub_common.fetches puts the clock in front of the
+    crawler (ats._page, which every fetch in the floor recheck and the sweep goes
+    through): past the deadline it raises TimeUp before anything is sent. TimeUp is a
+    BaseException on purpose - fr._text and sweep.sweep catch Exception, and a deadline
+    read as "the page did not answer" would stamp the floor unreadable and rest it. The
+    floor it cut is dropped unstamped; the floors before it are kept.
+
+    On a fake clock (each fetch 100 s): 1.5 minutes cuts the first floor between its
+    pages - one fetch, nothing staged, nothing stamped; 4.5 minutes keeps the first
+    floor (three fetches) and never begins the second. A past deadline sends nothing, and the
+    crawler is put back after the block, an exception included. Broken readers it must
+    catch: a wrapper that never asks the clock; TimeUp made an ordinary Exception (the
+    cut floor is stamped as if its page had not answered)."""
+    import ats
+    import floor_recheck as fr
+    import scrub_common as sc
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _cs_clock_problems():
+        errors += fail(f"the recheck's clock: {p}")
+
+    @contextlib.contextmanager
+    def no_clock(deadline, log):
+        yield log
+    if not _cs_clock_problems(fetches=no_clock):
+        errors += fail("the clock check passes a fetch wrapper that never asks the clock")
+    if not issubclass(sc.TimeUp, BaseException) or issubclass(sc.TimeUp, Exception):
+        errors += fail("scrub_common.TimeUp is an Exception: floor_recheck and the sweep would catch it and "
+                       "call the page unreadable")
+    real_timeup = sc.TimeUp
+    try:
+        sc.TimeUp = type("TimeUp", (Exception,), {})
+        if not _cs_clock_problems():
+            errors += fail("the clock check passes a TimeUp that is an ordinary Exception")
+    finally:
+        sc.TimeUp = real_timeup
+    sent, keep = [], ats._page
+
+    def fake(url, **k):
+        sent.append(url)
+    try:
+        ats._page = fake
+        log = []
+        caught = None
+        try:
+            with sc.fetches(time.monotonic() - 1, log):
+                fr.check({"conference": "X", "event_tag": "X 2099", "dates": "February 1, 2099",
+                          "url": "https://recheck-fixture.test/2099"}, _CS_TODAY)
+        except sc.TimeUp as exc:
+            caught = exc
+        if caught is None or sent or log or ats._page is not fake:
+            errors += fail(f"a past deadline: the check was not stopped ({caught!r}), or {len(sent)} page(s) were "
+                           f"sent, or the crawler was not put back")
+        try:
+            with sc.fetches(time.monotonic() + 600, log):
+                raise ValueError("a stage that raised")
+        except ValueError:
+            pass
+        if ats._page is not fake:
+            errors += fail("the crawler was not put back after a block that raised")
+    finally:
+        ats._page = keep
+    errors += _scrub_real_unchanged(real, "the clock check")
+    return errors
+
+
+
 def main() -> int:
     errors = 0
     # THE SUITE MUST NOT WRITE TO WHAT IT CHECKS. Two checks stub write_atomic
@@ -118886,6 +120166,16 @@ def main() -> int:
     errors += check_the_scrub_writes_no_page_words_or_people()
     errors += check_floor_recheck_reports_a_refusal_never_not_a_floor()
     errors += check_an_unattended_floor_recheck_files_its_find_as_a_candidate()
+    # (round 2: the orchestrator and its workflow, the floor stage only; nothing pressed)
+    errors += check_the_scrub_workflow_waits_for_the_owner_and_holds_the_key()
+    errors += check_the_scrub_commits_what_changed_and_keeps_only_a_bill()
+    errors += check_the_scrub_due_check_reads_the_tree_not_git()
+    errors += check_the_scrub_keeps_companies_json_in_mains_format()
+    errors += check_the_conferences_box_check_fails_a_missing_or_misplaced_event()
+    errors += check_the_desk_publisher_pauses_for_every_data_workflow()
+    errors += check_the_scrub_runs_end_to_end_on_fake_pages_and_answers()
+    errors += check_the_scrub_reach_check_asks_no_model_and_writes_nothing()
+    errors += check_the_scrub_asks_the_clock_before_every_fetch()
     errors += check_the_ci_role_review_grounds_every_quote_in_the_roles_own_text()
     errors += check_the_ci_role_review_applies_the_skeptics_verdict()
     errors += check_the_ci_role_review_stops_before_its_caps()

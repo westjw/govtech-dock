@@ -1,0 +1,306 @@
+name: conference-scrub
+
+# THE WEEKLY CONFERENCE SCRUB, MOVED OFF THE OWNER'S MAC (owner, 2026-12-16, asked
+# whether the Sunday scrub moves to GitHub Actions or stays a local scheduled task
+# that stops at a permission prompt nobody answers: "Move to GitHub Actions
+# (Recommended)"). scripts/conference_scrub.py says how it runs; CLAUDE.md, "The
+# weekly conference scrub on GitHub Actions", says why.
+#
+# NOT ON A SCHEDULE until the owner says go, deliberately, and NOT PRESSED until he
+# says so either: he was promised he sees it before it runs. A button and nothing
+# else (no schedule, no workflow_run, no push). The selftest fails while
+# conference_scrub.OWNER_SAID_GO is empty and this file has any other trigger.
+#
+# IT SPENDS THE OWNER'S API BALANCE when it is not a dry run or a reach check: at
+# most max_usd a run (default $5.00, checked before every call, split into stage
+# shares that scale with it). A press is a DRY RUN unless he unticks the box: it
+# asks under the -dry-run kinds, lands nothing, and commits its spend log alone.
+# reach_only fetches what a run would fetch, asks no model and commits nothing.
+# The key reaches ONE step, the scrub itself, which requires it (--require-key: a
+# missing key fails the job, never a green run that read nothing).
+#
+# THE LOGS AND THE SUMMARY ARE PUBLIC. They carry counts, codes, event tags,
+# company names and hosts, never a page's words or a person's name.
+#
+# WHAT IS COMMITTED (break-test 1). A live run commits whatever it changed under
+# data/ (landed or not: the recheck's stamps, the tries file's rotation and rests,
+# a held verdict), held to the ALLOWED list of what the scrub writes; only a run
+# that changed nothing but spend lines billing $0 commits nothing. A dry run
+# commits data/llm_log.jsonl alone and throws the rest away. Whatever fails after
+# a call, the last step keeps the spend lines that billed more than $0.
+#
+# WHEN HE SAYS GO - the design for the automatic run (break-test 14), not built:
+#   on: workflow_run of role-review, types [completed] (the nightly chain is refresh,
+#       then role review, then this: three levels, GitHub's limit, never competing
+#       with the nightly for the data group's one pending slot)
+#   jobs:
+#     due:   its OWN job with NO concurrency group, so a night with nothing to do
+#            never queues in govtech-dock-data and never costs news or a hand-started
+#            refresh its pending slot; if: the role review succeeded, on this
+#            repository's main, AND github.event.workflow_run.event == 'workflow_run'
+#            (a review the nightly started: a hand-pressed role review, its dry run
+#            included, starts no live scrub, since a workflow_run's inputs are empty
+#            and empty reads as live); it runs
+#            python scripts/conference_scrub.py --due --github-output "$GITHUB_OUTPUT"
+#            (the tries file's last_run against the New York week: no git history,
+#            which a one-commit checkout does not have)
+#     scrub: needs due, if needs.due.outputs.due == 'true' (or a button press); the
+#            job below, with SCRUB_PER_WEEK true on the automatic run (this week's
+#            earlier spend comes off the caps)
+#   and OWNER_SAID_GO set to his dated words, in the same change.
+on:
+  workflow_dispatch:
+    inputs:
+      max_usd:
+        description: "dollars this run may spend (default 5.00; shares: floors 0.75, cards 1.25, dates 1.50, facts 1.50, scaled to it)"
+        required: false
+        default: "5.00"
+      dry_run:
+        description: "ask, land nothing, commit the spend log alone (untick for a live run)"
+        type: boolean
+        default: true
+      reach_only:
+        description: "no model: fetch what a run would fetch and report each host's status and time; commits nothing"
+        type: boolean
+        default: false
+      stages:
+        description: "which stages (floors,cards,dates,facts; a stage not built yet says so and asks nothing)"
+        required: false
+        default: "floors,cards,dates,facts"
+      recheck_limit:
+        description: "floors the recheck asks about, nearest first (default 30)"
+        required: false
+        default: "30"
+      floors_limit:
+        description: "floor names this run reads (default 1000)"
+        required: false
+        default: "1000"
+      cards_limit:
+        description: "company cards this run writes (default 15)"
+        required: false
+        default: "15"
+      dates_limit:
+        description: "date rows this run reads (default 15)"
+        required: false
+        default: "15"
+      facts_limit:
+        description: "conferences this run reads facts for (default 20)"
+        required: false
+        default: "20"
+
+permissions:
+  contents: write
+
+jobs:
+  scrub:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    concurrency:
+      # The same group as refresh, news, role-review and write-profiles: every job
+      # that commits into data/ queues behind the others, and the push below merges
+      # decision files record by record (merge_decisions.py), never -X theirs. At JOB
+      # level, so the due check designed above can sit outside it.
+      group: govtech-dock-data
+      cancel-in-progress: false
+    env:
+      # journal ids and the run's date on the owner's clock
+      TZ: America/New_York
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Self-test BEFORE spending anything
+        run: python scripts/selftest.py
+
+      - name: What this run may spend
+        # No key in this step, on purpose: llm.py --check says "nowhere" here,
+        # and the scrub step below is the only one handed it.
+        env:
+          SCRUB_MAX_USD: ${{ inputs.max_usd }}
+          SCRUB_DRY_RUN: ${{ inputs.dry_run }}
+          SCRUB_REACH_ONLY: ${{ inputs.reach_only }}
+          SCRUB_STAGES: ${{ inputs.stages }}
+          SCRUB_RECHECK_LIMIT: ${{ inputs.recheck_limit }}
+          SCRUB_FLOORS_LIMIT: ${{ inputs.floors_limit }}
+          SCRUB_CARDS_LIMIT: ${{ inputs.cards_limit }}
+          SCRUB_DATES_LIMIT: ${{ inputs.dates_limit }}
+          SCRUB_FACTS_LIMIT: ${{ inputs.facts_limit }}
+          SCRUB_PER_WEEK: ${{ github.event_name == 'workflow_run' }}
+        run: |
+          python scripts/llm.py --check
+          python scripts/conference_scrub.py --limits
+
+      - name: Look for the floors that are due (no model)
+        id: recheck
+        # Organisers' pages through the crawler (robots.txt at every hop, our
+        # crawler's name; a refusal is listed, never tried another way). It stops
+        # fetching at SCRUB_RECHECK_MINUTES (20) and stamps what it read; this
+        # timeout is the backstop. A dry run stages and stamps too, so the floor
+        # stage reads what this run staged; the commit step throws it away. On a
+        # reach check it fetches the same pages and writes nothing.
+        timeout-minutes: 25
+        env:
+          SCRUB_DRY_RUN: ${{ inputs.dry_run }}
+          SCRUB_REACH_ONLY: ${{ inputs.reach_only }}
+          SCRUB_STAGES: ${{ inputs.stages }}
+          SCRUB_RECHECK_LIMIT: ${{ inputs.recheck_limit }}
+        run: |
+          python scripts/conference_scrub.py --recheck --work "$RUNNER_TEMP/scrub" \
+            --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Read what the scrub reads
+        id: scrub
+        # Not on a reach check (no model, so no key). The scrub stops asking and
+        # fetching at SCRUB_MAX_MINUTES (60) and lands what it read; one call can
+        # take 30 minutes more (llm.py's 600 s, three tries), so this timeout sits
+        # at 100, inside the job's. Its outputs (changed, landed) and the commit
+        # message are written after EVERY stage, so a step this timeout kills
+        # still keeps what landed: the steps below run unless the run is cancelled.
+        if: ${{ inputs.reach_only != true }}
+        timeout-minutes: 100
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SCRUB_MAX_USD: ${{ inputs.max_usd }}
+          SCRUB_DRY_RUN: ${{ inputs.dry_run }}
+          SCRUB_STAGES: ${{ inputs.stages }}
+          SCRUB_FLOORS_LIMIT: ${{ inputs.floors_limit }}
+          SCRUB_CARDS_LIMIT: ${{ inputs.cards_limit }}
+          SCRUB_DATES_LIMIT: ${{ inputs.dates_limit }}
+          SCRUB_FACTS_LIMIT: ${{ inputs.facts_limit }}
+          SCRUB_PER_WEEK: ${{ github.event_name == 'workflow_run' }}
+        run: |
+          python scripts/conference_scrub.py --require-key --work "$RUNNER_TEMP/scrub" \
+            --summary "$GITHUB_STEP_SUMMARY" \
+            --commit-message "$RUNNER_TEMP/commit.txt" \
+            --alarm "$RUNNER_TEMP/alarm.txt" \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: What it cost
+        if: ${{ !cancelled() }}
+        run: python scripts/llm.py --spend
+
+      - name: Redraw the board
+        id: redraw
+        # ONLY WHEN SOMETHING LANDED (never on a dry run, which lands nothing): a run
+        # that only stamped rows or held names files nothing the board shows.
+        if: ${{ !cancelled() && steps.scrub.outputs.landed == 'true' }}
+        run: python scripts/quick_rebuild.py --write
+
+      - name: Check each tagged company's Conferences box
+        id: box
+        # Every event this run tagged, in its company's box, in the group its dates
+        # say (owner, 2026-10-28). A miss stops the commit: nothing landed is pushed,
+        # and the last step keeps the bill.
+        if: ${{ !cancelled() && steps.scrub.outputs.landed == 'true' && steps.redraw.outcome == 'success' }}
+        run: python scripts/show_conferences_box.py --expect "$RUNNER_TEMP/scrub/tagged.json"
+
+      - name: Stage what the scrub wrote
+        id: stage
+        # BEFORE the second self-test, so its scan of what git tracks
+        # (check_no_person_in_the_repo) reads the new floor files too.
+        if: ${{ !cancelled() && steps.scrub.outcome != 'skipped' && steps.redraw.outcome != 'failure' && steps.box.outcome != 'failure' }}
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            # a dry run keeps the bill and nothing else
+            git add -- data/llm_log.jsonl
+          else
+            # everything the run changed under data/, then held to the list of what
+            # the scrub writes: the floor stage (the recheck, read_floor's door,
+            # intake and its journal), the redraw, the tries file and the spend log.
+            # A later stage adds its own files here with its own check.
+            git add -A -- data
+          fi
+          ALLOWED='^data/(companies\.json|suppliers\.json|conferences\.json|conference_scrub_tries\.json|board\.json|held_roles\.json|llm_log\.jsonl|admin_journal\.jsonl|exhibitors_[A-Za-z0-9_]+\.json|conference_intake/govtech_candidates\.json|conference_intake/reads/[A-Za-z0-9_]+\.json|journal_archive/[^/]+|detail/[^/]+)$'
+          EXTRA=$(git diff --cached --name-only | grep -Ev "$ALLOWED" || true)
+          if [ -n "$EXTRA" ]; then
+            echo "refusing to commit what the scrub does not write:"
+            echo "$EXTRA"
+            git reset -q
+            exit 1
+          fi
+          git diff --cached --stat
+
+      - name: Self-test what the scrub wrote
+        id: after
+        # A FAILURE HERE PUSHES NOTHING the scrub wrote: the commit step below does
+        # not run, and the last step keeps the spend lines alone.
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' && steps.scrub.outputs.changed != 'false' }}
+        run: python scripts/selftest.py
+
+      - name: Commit the scrub
+        id: commit
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' && steps.after.outcome != 'failure' }}
+        run: |
+          git config user.name "govtech-dock-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if git diff --cached --quiet; then
+            echo "nothing new to commit"
+            exit 0
+          fi
+          # A RUN THAT CHANGED NOTHING BUT SPEND LINES BILLING $0 COMMITS NOTHING (the
+          # role review's rule of 2026-12-08: with the Console's limit reached every
+          # call comes back http 400 at $0, and a "$0.00" commit on the public main
+          # every week is noise). The alarm step still fails the run.
+          if git diff --cached --quiet -- . ':(exclude)data/llm_log.jsonl' \
+              && [ "$(python scripts/llm.py --billed-since HEAD)" = "0" ]; then
+            git reset -q
+            echo "nothing changed but spend lines that bill \$0: nothing committed"
+            exit 0
+          fi
+          if [ ! -s "$RUNNER_TEMP/commit.txt" ]; then
+            echo "Weekly conference scrub $(date +%F): stopped before it wrote its message" > "$RUNNER_TEMP/commit.txt"
+          fi
+          git commit -q -F "$RUNNER_TEMP/commit.txt"
+          # WHAT THE COMMIT DID NOT TAKE IS THROWN AWAY: on a dry run, everything the
+          # recheck and the doors wrote. Put back, so the rebase runs on a clean tree.
+          git checkout -q -- data
+          git clean -fdq -- data
+          git pull --rebase origin main \
+            || (python scripts/merge_decisions.py --resolve && GIT_EDITOR=true git rebase --continue)
+          git push
+
+      - name: Sound the alarm if the model stopped answering
+        # AFTER the push, so what was read is kept; a failed run emails the owner.
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -f "$RUNNER_TEMP/alarm.txt" ]; then
+            cat "$RUNNER_TEMP/alarm.txt"
+            exit 1
+          fi
+
+      - name: Keep the bill when the scrub was not committed
+        # THE SPEND IS KEPT WHATEVER FAILED (the scrub, the box check, the second
+        # self-test, a timeout, a rebase only a person can settle): the lines this run
+        # appended to data/llm_log.jsonl go to main alone, on main as it is now. Only
+        # a BILL is kept: lines that all bill $0 commit nothing (break-test 1).
+        if: ${{ always() && steps.commit.outcome != 'success' }}
+        run: |
+          git config user.name "govtech-dock-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git rebase --abort 2>/dev/null || true
+          cp data/llm_log.jsonl "$RUNNER_TEMP/spend.mine"
+          git fetch -q origin main
+          git reset -q --hard origin/main
+          # the lines this run added: the ones main does not have
+          grep -vxF -f data/llm_log.jsonl "$RUNNER_TEMP/spend.mine" > "$RUNNER_TEMP/spend.new" || true
+          cat "$RUNNER_TEMP/spend.new" >> data/llm_log.jsonl
+          if [ "$(python scripts/llm.py --billed-since HEAD)" = "0" ]; then
+            git checkout -q -- data/llm_log.jsonl
+            echo "nothing billed more than \$0 that main does not already record: nothing kept"
+            exit 0
+          fi
+          git add -- data/llm_log.jsonl
+          git commit -q -m "Weekly conference scrub $(date +%F): not committed; its spend log only ($(wc -l < "$RUNNER_TEMP/spend.new" | tr -d ' ') line(s))"
+          git pull --rebase origin main \
+            || (python scripts/merge_decisions.py --resolve && GIT_EDITOR=true git rebase --continue)
+          git push

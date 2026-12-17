@@ -1856,11 +1856,12 @@ on his word; each says what to look for.
      ago, or the last push was under 30 minutes ago (`"why"` says which). Run
      step 3 again after that.
    - `"paused"`, and `"why"` says which: a data workflow (daily-refresh,
-     discovery, news, write-profiles, links) is queued or running on GitHub,
-     or `gh` cannot see GitHub Actions (`gh auth status`) - run step 3 again
-     when it is clear; `could not reach GitHub` (the fetch failed: no network)
-     - step 3 again once it is back; `a rebase or merge is in progress in the
-     checkout` - someone ran git by hand there (the NEVER list below): his
+     discovery, news, write-profiles, links, role-review, conference-scrub) is
+     queued or running on GitHub, or `gh` cannot see GitHub Actions
+     (`gh auth status`) - run step 3 again when it is clear;
+     `could not reach GitHub` (the fetch failed: no network) - step 3 again
+     once it is back; `a rebase or merge is in progress in the checkout` -
+     someone ran git by hand there (the NEVER list below): his
      call, nothing is continued or aborted without him, and step 3 again
      after.
    - `"conflict"`: the desk and main set one field of one record differently
@@ -3508,14 +3509,18 @@ Since 2026-12-16 a site that refused our crawler (robots.txt) or answered 429 is
 floor_recheck's own words (never the organiser's link words), and writes no note or
 address that carries an e-mail address or a phone number.
 
-## The weekly conference scrub on GitHub Actions (owner, 2026-12-16) - BEING BUILT, NOTHING RUNS YET
+## The weekly conference scrub on GitHub Actions (owner, 2026-12-16) - BUILT, NOT PRESSED, NOT SCHEDULED
 
 The owner, asked where the Sunday scrub should run: "Move to GitHub Actions
 (Recommended)". The local task had not completed a run (permission prompts), and
-the promise was to build it, test it, and **show it to him before it runs**. Until
-he has seen it and said go there is no workflow, nothing is scheduled, and nothing
-calls the code below but the selftest's fake world (fake pages, fake answers, no
-key, the real data/ untouched).
+the promise was to build it, test it, and **show it to him before it runs**.
+**Nothing is pressed and nothing is scheduled until he says so.** The workflow
+(`.github/workflows/conference-scrub.yml`, round 2) is a button and nothing else -
+no schedule, no workflow_run - and nobody presses it, a dry run included, until he
+has seen it and said go. Until then nothing calls the code below but the selftest's
+fake world (fake pages, fake answers, no key, the real data/ untouched). His answers
+still pending: the dollar cap a run, whether medium agreement lands
+(`FLOOR_MEDIUM`), the per-stage limits, and the go itself.
 
 Built so far (round 1 of the plan, 2026-12-16):
 
@@ -3527,7 +3532,7 @@ Built so far (round 1 of the plan, 2026-12-16):
   a redirect hop to one is refused before it is sent - and accepts XHTML. A refusal is a fact to record and rest, never retried another
   way. The command line prints exactly what it printed before.
 - **`scripts/scrub_common.py`** - what every stage shares. The budget: $5 a run
-  (`SCRUB_MAX_USD`, never above llm.py's cap), 200 calls, 75 minutes, and per-stage
+  (`SCRUB_MAX_USD`, never above llm.py's cap), 200 calls, 60 minutes, and per-stage
   shares (floors $0.75, cards $1.25, dates $1.50, facts $1.50) that scale with the
   cap and never roll over; an automatic run takes the last 6 days' spend off (a dry
   run's never counts). One model door, `call()`, from review_roles': the caps asked
@@ -3571,9 +3576,66 @@ Built so far (round 1 of the plan, 2026-12-16):
   the name rule's govtech is still listed as a research candidate, since no reader
   is asked about it), `--report-json` and `--quiet`.
 
-Still to build, in later rounds: the orchestrator, the workflow, the cards, dates
-and facts stages. The checks are named `check_the_scrub_*`, `check_the_floor_stage_*`
-and the four beside them in selftest.py.
+Built in round 2 (2026-12-17), the floor stage only:
+
+- **`scripts/conference_scrub.py`** - the one command the workflow runs. Every flag
+  has a `SCRUB_*` twin (the workflow hands inputs over through env, never pasted into
+  a command). `--limits` says what a run may spend and read and what each queue
+  holds (no key, no network, no writes). `--recheck` is floor_recheck's due floors
+  (`--recheck-limit`, 30, nearest first) through the crawler with no model, staged
+  and stamped UNATTENDED (a found list's address filed as a held candidate); it
+  stops at `SCRUB_RECHECK_MINUTES` (20), and a dry run writes too, so the floor
+  stage reads what this run staged. A keyed run (`--require-key`: no key fails the
+  step, never a green run that read nothing) runs the stages in order - floors
+  (`scrub_floors.run`, then intake); cards, dates and facts say "not built yet" and
+  ask nothing, and hook into `RUNNERS` when they are built. `--reach-only` fetches
+  what a run would fetch, reports each host's statuses and seconds, asks no model
+  and writes nothing tracked: the first press, before any spend. The clock is asked
+  before every fetch as well as every call (`scrub_common.fetches`; asking stops at
+  60 minutes, the step's timeout is 100 because one call can take 30 more), and
+  after EACH stage the run writes again its outputs (`changed`, `landed`), its
+  commit message and the list of events it tagged (`tagged.json` in the work
+  folder), so a step killed later still keeps what landed. After intake,
+  data/companies.json is put back in main's format (indent 2, ASCII, a trailing
+  newline: `merge_data.dumps_like`, the parsed records asserted unchanged), since
+  admin.write_atomic's indent 1 made 570,000-line diffs on 12-03, 12-15 and 12-16.
+- **The due rule** (`--due`, for the automatic trigger he has not said yes to): a
+  run is due Sunday to Wednesday, New York time, when the tries file's `last_run`
+  (stamped by every LIVE run that did not fail, never a dry run, committed with
+  it) is not in this calendar week (Sunday to Saturday). Never from git history:
+  the workflow's checkout is one commit deep, so "no scrub commit in 6 days" would
+  start a live scrub after every role review.
+- **The workflow** (`conference-scrub.yml`): by hand only; a press is a DRY RUN
+  unless the box is unticked; inputs max_usd (5.00), dry_run, reach_only, stages
+  and the per-stage limits; contents: write only; the data group at job level,
+  never cancelled; ONE `secrets.` reference, on the keyed step; self-test before
+  spending; recheck (25 minutes, no key), the scrub (100), job 150; no
+  continue-on-error. Then, only when something landed: the redraw
+  (`quick_rebuild.py --write`) and `show_conferences_box.py --expect tagged.json`
+  (every event tagged this run in its company's Conferences box, under the group its
+  dates say; a miss commits nothing the run landed). Then stage, a second self-test,
+  commit and push. The header holds, as a comment, the design for the automatic
+  trigger (a `due` job of its own outside the data group, guarded on
+  `workflow_run.event`, so a hand-pressed role review never starts a live scrub);
+  `conference_scrub.OWNER_SAID_GO` is empty, and the selftest fails if the workflow
+  has any other trigger while it is.
+- **What is committed** (break-test 1): a live run commits whatever it changed under
+  data/, landed or not - the recheck's stamps, the tries file, a held verdict -
+  held to the stage step's ALLOWED list (a path outside it fails the step and
+  pushes nothing). "Landed" decides only the commit message, the redraw and the box
+  check. A run that changed nothing but spend lines billing $0 commits nothing. A
+  dry run commits data/llm_log.jsonl alone, everything else thrown away. When the
+  commit did not happen and something billed more than $0, the last step keeps the
+  spend lines alone, on main as it is then. A rebase conflict goes through
+  merge_decisions.py, as in the role review. Never run from it: supplier_refresh,
+  `--all-gated`, `sweep_exhibitors --all`, render_floor, anything on GitHub issues.
+- scripts/publish.py's DATA_WORKFLOWS names every workflow in the data group
+  (conference-scrub, and role-review, which it had missed).
+
+Still to build, in later rounds: the cards, dates and facts stages (each adds its
+files to the ALLOWED list with its own check) and, when he says go, the trigger.
+The checks are named `check_the_scrub_*`, `check_the_floor_stage_*`,
+`check_the_conferences_box_check_*` and the four beside them in selftest.py.
 
 ## For exhibitors: what a seller needs to get on a floor (owner, 2026-10-27)
 
@@ -11288,6 +11350,11 @@ wait above, the takeover and the companies left off, across two redraws.
   government body that buys is `agency`, one that sells to government is a
   supplier) → `python3 scripts/read_floor.py apply verdicts.json --write` →
   `conference_intake.py`.
+- **The weekly conference scrub (GitHub Actions):** `python3
+  scripts/conference_scrub.py --limits` says what a run may spend and read, and
+  `--due` whether this week's run is still to do; neither needs a key or writes
+  anything. The workflow, conference-scrub.yml, is **not pressed and not scheduled
+  until the owner says go**. See "The weekly conference scrub on GitHub Actions".
 - **Fold supplier rows that are board companies:** `python3 scripts/merge_supplier_twins.py`
   lists twins (a supplier whose name or alias, by intake's norm(), is a board
   company's) and `--write` moves their exhibited-at tags onto the company,

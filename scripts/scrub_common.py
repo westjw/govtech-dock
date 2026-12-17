@@ -47,6 +47,7 @@ person's name. write_tries refuses anything outside that shape.
 """
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
 import json
 import math
@@ -56,10 +57,12 @@ import random
 import re
 import sys
 import time
+import urllib.parse as up
 
 HERE = pathlib.Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
+import ats                                      # noqa: E402
 import llm                                      # noqa: E402
 import page_reader                              # noqa: E402
 import privacy                                  # noqa: E402
@@ -73,7 +76,8 @@ TRIES = DATA / "conference_scrub_tries.json"
 MODEL = llm.DEFAULT_MODEL
 MAX_USD = 5.00                 # dollars a run (SCRUB_MAX_USD), never above llm.MAX_SPEND
 MAX_CALLS = 200                # calls a run (SCRUB_MAX_CALLS): a loop guard; the dollars bind first
-MAX_MINUTES = 75.0             # minutes a run asks for (SCRUB_MAX_MINUTES), inside the step's timeout
+MAX_MINUTES = 60.0             # minutes a run asks and fetches for (SCRUB_MAX_MINUTES): one call can
+                               # take 30 more (llm.py: 600 s x 3 tries), inside the step's 100
 WEEK_DAYS = 6                  # an automatic run's spend window: a Monday re-run is the same week
 # THE STAGES IN THE ORDER THEY RUN (plan D11) AND THEIR SHARES OF A $5.00 RUN (D1).
 # A lower cap scales every share down in proportion; nothing rolls over.
@@ -335,6 +339,70 @@ def call(budget: Budget, stage: str, system: str, user: str, kind: str, max_toke
             return None, "failed"
         return None, "unusable"
     return answer, "ok"
+
+
+# ---------------------------------------------------------------- the clock, before every fetch
+
+class TimeUp(BaseException):
+    """The run's minutes are up, asked before a fetch. A BaseException on purpose: the
+    sweep and the recheck turn every Exception a fetch raises into a finding about the
+    page ("RobotsRefused: ...", "unreadable"), and running out of minutes is a fact about
+    this run, never about a page. Whoever began the item drops it unstamped."""
+
+
+def host_of(url) -> str:
+    try:
+        return (up.urlsplit(str(url or "")).hostname or "").lower()
+    except ValueError:
+        return ""
+
+
+@contextlib.contextmanager
+def fetches(deadline: float, log: list):
+    """Every page fetched inside this block goes through ats._page as before, with two
+    things added (break-test 9: the minutes cap covered only asking, so a step timeout
+    could kill a run in the middle of its fetches and lose what it had landed):
+
+      - BEFORE each fetch, the clock: past `deadline` (time.monotonic()) nothing is sent
+        and TimeUp is raised, so the stage stops between pages and lands what it read;
+      - AFTER each, one line in `log`: {host, status, seconds} - the host only, never the
+        page or its words - which is what the reach check reports, and how the summary
+        says which hosts turned GitHub's network away.
+
+    The fetch itself is the crawler's own: robots.txt at every hop, our crawler's name,
+    a refusal raised as it always was. Nothing here retries or goes round anything."""
+    real = ats._page
+
+    def guarded(url, *a, **kw):
+        if time.monotonic() >= deadline:
+            raise TimeUp(f"the run's minutes were up before {host_of(url) or 'a page'} was asked")
+        t0, status = time.monotonic(), "ok"
+        try:
+            return real(url, *a, **kw)
+        except Exception as exc:                            # noqa: BLE001 - said, and raised as it was
+            status = read_page._status_of(exc)[0]
+            raise
+        finally:
+            log.append({"host": host_of(url), "status": status, "seconds": round(time.monotonic() - t0, 2)})
+    ats._page = guarded
+    try:
+        yield log
+    finally:
+        ats._page = real
+
+
+def hosts(log: list) -> list[dict]:
+    """The fetch log by host: fetches, each status's count, seconds in all and the
+    slowest, the refused first, then the slowest."""
+    by: dict = {}
+    for f in log:
+        h = by.setdefault(f.get("host") or "(no host)", {"host": f.get("host") or "(no host)", "fetches": 0,
+                                                          "statuses": {}, "seconds": 0.0, "slowest": 0.0})
+        h["fetches"] += 1
+        h["statuses"][f["status"]] = h["statuses"].get(f["status"], 0) + 1
+        h["seconds"] = round(h["seconds"] + float(f.get("seconds") or 0), 2)
+        h["slowest"] = max(h["slowest"], float(f.get("seconds") or 0))
+    return sorted(by.values(), key=lambda h: (set(h["statuses"]) <= {"ok"}, -h["slowest"], h["host"]))
 
 
 # ---------------------------------------------------------------- the tries file

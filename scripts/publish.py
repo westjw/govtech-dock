@@ -102,8 +102,12 @@ REMOTE, BRANCH = "origin", "main"
 REPO_SLUG = "westjw/govtech-dock"
 AUTHOR = ("westjw", "67345260+westjw@users.noreply.github.com")
 # The workflows in the govtech-dock-data concurrency group: each commits data
-# files this publisher also commits.
-DATA_WORKFLOWS = ("daily-refresh", "discovery", "news", "write-profiles", "links")
+# files this publisher also commits. role-review was missing (it commits the scope
+# files and redraws the board), and conference-scrub (2026-12-17) commits
+# companies.json, suppliers.json, conferences.json and the floors; the selftest
+# holds this list to every workflow in the group.
+DATA_WORKFLOWS = ("daily-refresh", "discovery", "news", "write-profiles", "links", "role-review",
+                  "conference-scrub")
 BUSY = ("queued", "in_progress", "waiting", "pending", "requested")
 # Written by the desk the way a crawl writes, so not journalled - and merged
 # by record (merge_data: the later read of a company stands). discovery_log
