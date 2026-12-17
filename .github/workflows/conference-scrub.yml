@@ -116,6 +116,11 @@ jobs:
       # that commits into data/ queues behind the others, and the push below merges
       # decision files record by record (merge_decisions.py), never -X theirs. At JOB
       # level, so the due check designed above can sit outside it.
+      # BEFORE A PRESS (whole-scrub review, 2026-12-17): GitHub keeps ONE pending run
+      # per group, so a press while refresh, news, role-review, discovery, links or
+      # write-profiles is queued behind a running one cancels that queued run (or is
+      # cancelled by the next). Press only when none of them is queued or running
+      # (gh run list --status queued / --status in_progress). CLAUDE.md says so too.
       group: govtech-dock-data
       cancel-in-progress: false
     env:
@@ -161,13 +166,19 @@ jobs:
         # fetching at SCRUB_RECHECK_MINUTES (20) and stamps what it read; this
         # timeout is the backstop. A dry run stages and stamps too, so the floor
         # stage reads what this run staged; the commit step throws it away. On a
-        # reach check it fetches the same pages and writes nothing.
+        # reach check it fetches the same pages and writes nothing - each stage's
+        # queue cut at the limit in its box, so this step is handed every limit
+        # (whole-scrub review: a reach press read the defaults, not his boxes).
         timeout-minutes: 25
         env:
           SCRUB_DRY_RUN: ${{ inputs.dry_run }}
           SCRUB_REACH_ONLY: ${{ inputs.reach_only }}
           SCRUB_STAGES: ${{ inputs.stages }}
           SCRUB_RECHECK_LIMIT: ${{ inputs.recheck_limit }}
+          SCRUB_FLOORS_LIMIT: ${{ inputs.floors_limit }}
+          SCRUB_CARDS_LIMIT: ${{ inputs.cards_limit }}
+          SCRUB_DATES_LIMIT: ${{ inputs.dates_limit }}
+          SCRUB_FACTS_LIMIT: ${{ inputs.facts_limit }}
         run: |
           python scripts/conference_scrub.py --recheck --work "$RUNNER_TEMP/scrub" \
             --summary "$GITHUB_STEP_SUMMARY"

@@ -57,6 +57,7 @@ DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import ats                                              # noqa: E402
+import privacy                                          # noqa: E402
 
 # ANCHORED. A substring match here deletes real companies: "register" would
 # take out Registration Systems, "contact" would take out Contact Technologies.
@@ -231,6 +232,12 @@ def looks_like_a_name(s: str, host: str | None = None) -> bool:
     # capture files - and caught a second time when this very comment quoted
     # two of them as examples.
     if "@" in s and re.search(r"[\w.+-]+@[\w-]+\.[A-Za-z]{2,}", s):
+        return False
+    # NOR A NAME WITH A PHONE NUMBER IN IT (whole-scrub review, 2026-12-17): "<a sign
+    # company> (602) 555-0187" off an exhibitor list reached the reads trail, the staged
+    # floor and suppliers.json, all tracked. The name is not cut down to its words: which
+    # of them are the company's is a guess.
+    if privacy.phone_in(s):
         return False
     # A name has letters. A price, a booth number and a date do not qualify.
     if not re.search(r"[A-Za-z]{2}", s):

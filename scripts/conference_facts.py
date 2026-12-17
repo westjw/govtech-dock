@@ -212,6 +212,22 @@ def date_in(quote, day: dt.date) -> bool:
     return any(re.search(pat, q, re.I) for pat in pats)
 
 
+_SPACES = re.compile(r"\s+")
+# what may stand between two sums in an amount: a separator, and nothing a reader wrote
+_BETWEEN = re.compile(r"(?:[\s/,;&+\u2013\u2014-]|\b(?:to|or|and|US|USD|CAD|EUR|GBP)\b)*", re.I)
+
+
+def amount_is_the_pages(amount, quote) -> bool:
+    """Is `amount` made of the sums its quote states, each as the quote writes it
+    (_MONEY's span, spaces aside), with only separators between them (_BETWEEN)?"""
+    a, q = _SPACES.sub(" ", str(amount or "")).strip(), _SPACES.sub(" ", str(quote or ""))
+    spans = [m.group(0) for m in _MONEY.finditer(a)]
+    if not spans or any(sp not in q for sp in spans):
+        return False
+    rest = _MONEY.sub(" ", a)
+    return bool(_BETWEEN.fullmatch(rest))
+
+
 def cost_problem(c: dict) -> tuple[str, str]:
     """(a code, why) a cost does not hold under the scrub's door, or ("", ""): THE ONE RULE
     the scrub grounds a cost by and its door checks (round-5 review: the two disagreed, and
@@ -223,10 +239,16 @@ def cost_problem(c: dict) -> tuple[str, str]:
         not "Attendee registration for members is $595").
     A sum the quote states in another order or beside another ("$2,950 / $3,400" against
     "$3,400 for non-members and $2,950 for members") holds: a digit substring was never
-    the scrub's test."""
+    the scrub's test.
+      amount_words: the AMOUNT IS THE PAGE'S SUMS AND NOTHING ELSE (whole-scrub review,
+        2026-12-17): each sum in it copied as its quote writes it, with only a separator
+        between them ("/", "-", "to", "or"); "$2,950 (my guess)" and "$2,950 via <a
+        name>" are a reader's words, never filed."""
     what, amount, quote = (str(c.get(k) or "").strip() for k in ("what", "amount", "quote"))
     if not CURRENCY.search(amount) or not money(amount) or not numbers(amount) <= money(quote):
         return "figure", "its figure is not a sum its quote states with its currency mark"
+    if not amount_is_the_pages(amount, quote):
+        return "amount_words", "its amount carries words of its own beside the sums its quote states"
     if len(quote) < MIN_COST_QUOTE:
         return "short_quote", (f"its quote is under {MIN_COST_QUOTE} characters: a bare figure says nothing of "
                                f"what it is for")
@@ -243,7 +265,10 @@ def strict_cost(c: dict) -> str:
 def strict_deadline(d: dict) -> tuple[str, bool]:
     """(why a deadline does not hold under the scrub's door, or ""; whether it is HELD
     for the owner rather than refused): its month and day in its quote, every year in it
-    the date's own. A quote with no year at all is held (G2.4)."""
+    the date's own, and (whole-scrub review, 2026-12-17) every word of what it is for in
+    it, as a cost's (a "what" given and none of whose words the quote says is a reader's
+    own; one left out is check_read's to refuse). A quote with no year at all is held
+    (G2.4)."""
     try:
         day = dt.date.fromisoformat(str(d.get("date") or ""))
     except ValueError:
@@ -251,6 +276,9 @@ def strict_deadline(d: dict) -> tuple[str, bool]:
     quote = str(d.get("quote") or "")
     if not date_in(quote, day):
         return "its quote does not hold its month and day", False
+    what = str(d.get("what") or "").strip()
+    if what and not all_words_in(what, quote):
+        return "its quote does not say what it is for in its own words", False
     ys = years(quote)
     if not ys:
         return "its quote names no year: held for the owner (G2.4)", True
@@ -262,13 +290,15 @@ def strict_deadline(d: dict) -> tuple[str, bool]:
 def strict_audience(a: dict) -> tuple[dict, list]:
     """(the audience's fields the scrub's door keeps, why each other was dropped):
     attendance only with every figure a HEAD COUNT its quote gives (counts(): never a
-    year or a date's day), or, with none, its words in it; who attends, whether a vendor
-    may come and the organiser only when the quote says so in their words."""
+    year or a date's day) AND every word of it in the quote (whole-scrub review,
+    2026-12-17: "6,000 attendees, counted by <a name>" kept its figure and filed the
+    rest); who attends, whether a vendor may come and the organiser only when the quote
+    says so in their words."""
     quote = str(a.get("quote") or "")
     keep, why = {}, []
     att = str(a.get("attendance") or "").strip()
     if att:
-        if (numbers(att) and numbers(att) <= counts(quote)) or (not numbers(att) and all_words_in(att, quote)):
+        if (not numbers(att) or numbers(att) <= counts(quote)) and all_words_in(att, quote):
             keep["attendance"] = att
         else:
             why.append("attendance is not in its quote")
@@ -381,6 +411,34 @@ def catalogue() -> list:
     return cat.get("conferences", []) if isinstance(cat, dict) else cat
 
 
+# CONFERENCES A PERSON HOLDS (whole-scrub review, 2026-12-17), which the scrub's facts
+# stage never reads and its strict door never lands: a tag the owner ruled on
+# (conference_date_rulings.json: MESC 2026 "ended"), the subject of an OPEN conferences
+# problem in the register, whatever its topic (CJJ 2026: whether its tag follows the
+# 2027 Annual Conference is his to say, and filing that event's prices under CJJ 2026
+# would answer it in public), and a row whose dates_note says "Held for owner". The
+# dates stage holds the same rows (scrub_dates.hold_of); a hand read is not asked.
+RULED = "conference_date_rulings.json"
+
+
+def held_by_person(rows: list | None = None) -> dict:
+    """{tag: code}: "ruled", "open_problem" or "held_for_owner", for every conference a
+    person holds. The register is read for this alone, never as an instruction."""
+    import open_problems as op
+    out: dict = {}
+    ruled = read_json(RULED, {})
+    for t in (ruled if isinstance(ruled, dict) else {}):
+        out[str(t)] = "ruled"
+    for r in op.load(op.FILE):
+        if isinstance(r, dict) and r.get("area") == "conferences" and r.get("status") == "open":
+            for t in r.get("subject_ids") or []:
+                out.setdefault(str(t), "open_problem")
+    for c in rows if rows is not None else catalogue():
+        if isinstance(c, dict) and c.get("event_tag") and "held for owner" in str(c.get("dates_note") or "").lower():
+            out.setdefault(c["event_tag"], "held_for_owner")
+    return out
+
+
 def size(facts: dict | None) -> int:
     """How many items a conference's facts hold: each cost, link and deadline, and who
     attends as one. The thin-read hold compares these."""
@@ -402,7 +460,11 @@ def apply_reads(reads: list, write: bool, by: str, *, strict: bool = False,
     if not isinstance(reads, list):
         out["error"] = "the reads must be a JSON list of reads"
         return out
-    tags = {c.get("event_tag") for c in catalogue()}
+    rows = catalogue()
+    tags = {c.get("event_tag") for c in rows}
+    # the scrub's door never lands what a person holds (held_by_person); a hand read is
+    # not asked
+    held = held_by_person(rows) if strict else {}
     with admin.desk_lock():
         facts = read_json(FILE, {})
         on = (today or dt.date.today()).isoformat()
@@ -411,6 +473,11 @@ def apply_reads(reads: list, write: bool, by: str, *, strict: bool = False,
                 out["refused"].append("a read that is not a JSON object"); continue
             if r.get("tag") not in tags:
                 out["refused"].append(f"{r.get('tag')!r}: not a conference in the catalogue"); continue
+            if r.get("tag") in held:
+                out["refused"].append(f"{r['tag']}: a person holds this conference ({held[r['tag']]}): never "
+                                      f"landed by the scrub")
+                out["refused_by"][r["tag"]] = out["refused_by"].get(r["tag"], 0) + 1
+                continue
             got, bad = check_read(r, facts.get(r["tag"]), strict=strict)
             out["refused"] += bad
             if bad:

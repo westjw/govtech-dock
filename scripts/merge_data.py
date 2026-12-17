@@ -152,6 +152,107 @@ def merge_dict(base: dict, ours: dict, theirs: dict, name: str) -> tuple[dict, l
     return merged, conflicts
 
 
+def merge_keyed_list(base: list, ours: list, theirs: list, keyf, name: str,
+                     hide: bool = False) -> tuple[list, list]:
+    """A list of records with no id field, keyed by `keyf(record)` (None: no key, and a
+    list holding one that changed on both sides is a conflict). Field by field, as
+    merge_list_by_id; upstream's order, then ours' new records where they sit. `hide`:
+    the key is a name off a web page (maybe a person's), so a conflict names it by the
+    first 12 hex of its sha-256 alone - the resolver prints conflicts to a public log."""
+    import hashlib
+    raw = keyf
+
+    def keyf(r):                                   # noqa: F811 - the hidden key, when asked
+        k = raw(r)
+        return None if k is None else (hashlib.sha256(repr(k).encode()).hexdigest()[:12] if hide else k)
+
+    def keyed(rows):
+        out = {}
+        for r in rows or []:
+            k = keyf(r) if isinstance(r, dict) else None
+            if k is None or k in out:
+                return None
+            out[k] = r
+        return out
+    B, O, T = keyed(base), keyed(ours), keyed(theirs)
+    if O is None or T is None or B is None:
+        return list(theirs), [f"{name}: a record with no key, or a key twice: not merged record by record"]
+    merged, conflicts = merge_records(B, O, T, key=name, deletable=())
+    order = [keyf(r) for r in theirs if keyf(r) in merged]
+    seen = set(order)
+    order += [keyf(r) for r in ours if keyf(r) in merged and keyf(r) not in seen]
+    return [merged[k] for k in order], conflicts
+
+
+def merge_with_lists(base: dict, ours: dict, theirs: dict, lists: dict, name: str,
+                     drawn: tuple = (), hide: tuple = ()) -> tuple[dict, list]:
+    """A dict whose named lists are merged record by record (`lists`: {key: keyf}); its
+    other keys by the dict rule, except `drawn` ones (a count or a stamp a program draws
+    from the rest), which take ours when both sides changed them: the carried commit's
+    program drew them last."""
+    out, conflicts = {}, []
+    for k in list(dict.fromkeys(list(theirs) + list(ours) + list(base))):
+        b, o, t = base.get(k, _ABSENT), ours.get(k, _ABSENT), theirs.get(k, _ABSENT)
+        if k in lists and all(isinstance(x, list) or x is _ABSENT for x in (b, o, t)) \
+                and o is not _ABSENT and t is not _ABSENT:
+            out[k], c = merge_keyed_list(b if isinstance(b, list) else [], o, t, lists[k], f"{name}:{k}",
+                                         hide=k in hide)
+            conflicts += c
+            continue
+        if o == t or o == b:
+            if t is not _ABSENT:
+                out[k] = t
+        elif t == b or k in drawn:
+            if o is not _ABSENT:
+                out[k] = o
+        else:
+            conflicts.append(f"{name}:{k} changed differently on both sides")
+            if t is not _ABSENT:
+                out[k] = t
+    return out, conflicts
+
+
+def _norm_name(r: dict):
+    n = r.get("name")
+    return " ".join(str(n).lower().split()) if n else None
+
+
+def _read_key(r: dict):
+    """A reads-trail record: its floor file and its name, or its name's code (a person's
+    record keeps only the code)."""
+    who = r.get("name") or r.get("name_sha")
+    return (r.get("file"), " ".join(str(who).lower().split())) if who else None
+
+
+# THE WEEKLY CONFERENCE SCRUB'S FILES, record by record (whole-scrub review,
+# 2026-12-17): a live run that took hours lost every write it paid for when the desk
+# had committed one conference row, one floor or one read meanwhile, since each of
+# these files is one list in a dict, or a list with no ids, and so "changed on both
+# sides and not a shape that merges by record". The catalogue by event tag, a staged
+# floor by exhibitor name, the reads trail by (floor, name or code), the research
+# candidates by name; the date report's confirmations by conference, its drawn counts
+# from the carried commit.
+def _scrub_shape(path: str, name: str, b, o, t):
+    """(merged, conflicts) for a scrub file of a shape it knows, or None."""
+    if name == "conferences.json" and isinstance(o, dict) and isinstance(t, dict):
+        return merge_with_lists(b if isinstance(b, dict) else {}, o, t,
+                                {"conferences": lambda r: r.get("event_tag") or None}, name)
+    if name.startswith("exhibitors_") and isinstance(o, dict) and isinstance(t, dict):
+        return merge_with_lists(b if isinstance(b, dict) else {}, o, t, {"exhibitors": _norm_name}, name,
+                                hide=("exhibitors",))
+    if name == "conference_date_report.json" and isinstance(o, dict) and isinstance(t, dict):
+        return merge_with_lists(b if isinstance(b, dict) else {}, o, t,
+                                {"confirmed": lambda r: r.get("conference") or None,
+                                 "stale": lambda r: r.get("conference") or None,
+                                 "undated": lambda r: r.get("conference") or None},
+                                name, drawn=("generated", "total"))
+    if path.startswith("data/conference_intake/reads/") and isinstance(o, list) and isinstance(t, list):
+        return merge_keyed_list(b if isinstance(b, list) else [], o, t, _read_key, name, hide=True)
+    if name == "govtech_candidates.json" and isinstance(o, list) and isinstance(t, list):
+        return merge_keyed_list(b if isinstance(b, list) else [], o, t, _norm_name, name, hide=True)
+    return None
+
+
 def merge_lines(base: list[str], ours: list[str], theirs: list[str]) -> list[str]:
     """An append-only JSONL file (the journal, identity labels): every line
     either side has, once, ordered by the entry's `at` where it has one.
@@ -265,7 +366,10 @@ def merge_text(path: str, base: str | None, ours: str | None,
         b, o, t = _loads(base), _loads(ours), _loads(theirs)
     except Conflict as exc:
         return theirs, [f"{path}: {exc}"]
-    if name in FRESHEST and isinstance(o, dict) and isinstance(t, dict):
+    scrub = _scrub_shape(path, name, b, o, t)
+    if scrub is not None:
+        merged, conflicts = scrub
+    elif name in FRESHEST and isinstance(o, dict) and isinstance(t, dict):
         merged, conflicts = merge_freshest(b if isinstance(b, dict) else {}, o, t,
                                            FRESHEST[name]), []
     elif path == "data/companies.json" and isinstance(o, list) and isinstance(t, list):

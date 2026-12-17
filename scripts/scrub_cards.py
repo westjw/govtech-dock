@@ -186,6 +186,17 @@ _HONORIFIC = re.compile(r"\b(?:Mr|Mrs|Ms|Mx|Dr|Prof)\.?\s+[A-Z][a-z]+")
 _ROLE = re.compile(r"\b(?:ceo|cto|cfo|coo|cio|cro|co-?founder|founder|president|chief [a-z]+ officer)\b", re.I)
 _BY_PERSON = re.compile(r"\b(?i:co-?founded|founded|led|owned|run|headed|started) by\s+[A-Z][a-z]+")
 _SAID = re.compile(r"\b(?:meet|says|said)\b", re.I)
+# (whole-scrub review, 2026-12-17) "built by <First Last>": a maker's verb and a run of two
+# or three capitalised words with no word of a company's in it. "built by Alpine Software",
+# "developed by Exygy" (one word) and "built by MobileTouch EMS" are companies; the three
+# real cards whose lines say "built by" (2026-12-17) are all one of those
+_BY_MAKER = re.compile(r"\b(?i:built|created|designed|developed|launched|managed|maintained|written) by\s+"
+                       r"([A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,2})\b(?!\s+(?:[A-Z]|&))")
+_COMPANY_WORDS = {"software", "systems", "system", "solutions", "technologies", "technology", "tech", "labs", "lab",
+                  "group", "inc", "llc", "ltd", "corp", "corporation", "company", "co", "partners", "consulting",
+                  "services", "digital", "data", "cloud", "networks", "network", "media", "studios", "studio",
+                  "works", "industries", "holdings", "ventures", "associates", "enterprises", "international",
+                  "global", "analytics", "health", "government", "gov", "city", "county", "state", "university"}
 # a name's shape: two or more capitalised words in a row (a person has at least two)
 _NAME_RUN = re.compile(r"\b[A-Z][a-z]+(?:['’]s)?(?:\s+[A-Z][a-z]+(?:['’]s)?)+")
 
@@ -278,10 +289,14 @@ SECTORS AND CATEGORIES (govtech only; copy both exactly):
 ANSWER WITH ONE JSON OBJECT AND NOTHING ELSE:
 {{"verdict": "govtech" | "supplier" | "not_this_board" | "unsure" | "other_site",
   "sector": "..." | null, "category": "..." | null, "why": "<one code>",
-  "quote": "...", "quote_url": "..."}}
+  "quote": "...", "quote_url": "...", "person": true | false}}
 - quote: ONE line copied EXACTLY from ONE page's lines, at least {QUOTE_ASK} characters, that
   decides your verdict; quote_url the address of its page, exactly as given after PAGE.
   Never a line that names a person, an e-mail address or a phone number.
+- person: true when the company's pages, as you read them, tie it to a named private
+  individual in a way a short public card about it would repeat (a founder, an owner, the
+  person who built or runs it: "built by <a name>", "<a name>'s company"), else false. When
+  unsure, true: a company it is true of is never written.
 - why: ONE CODE from this list, the one that goes with your verdict:
 {codes}"""
 
@@ -419,6 +434,8 @@ def private_problem(p: dict, answer=None, pages=None) -> str:
         t = str(p.get(f) or "")
         if _HONORIFIC.search(t) or _ROLE.search(t) or _BY_PERSON.search(t):
             return "a person named by title"
+        if any(not {w.lower() for w in m.group(1).split()} & _COMPANY_WORDS for m in _BY_MAKER.finditer(t)):
+            return "a person named as its maker"
     if pages is not None:
         for f in ("description", "evidence"):
             got = named_problem(p.get(f), pages, p.get("name"))
@@ -520,6 +537,14 @@ def tripped(streak: list) -> list:
     """What the breaker ingests of the answers that tripped it: nothing. They stay
     askable (brief_card never re-asks a key in the store)."""
     return []
+
+
+def second_says_person(answer) -> bool:
+    """Does the blind second reader's answer say the card would name a person? Unless its
+    "person" is exactly false (whole-scrub review, 2026-12-17: only the researcher was
+    asked, so a researcher that missed a bare name filed it): a missing or odd flag counts
+    as a person, as the facts stage's readers' does."""
+    return not isinstance(answer, dict) or answer.get("person") is not False
 
 
 def second(item: dict, answer, pages: list, site: str) -> dict:
@@ -832,7 +857,14 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
                 if status != "ok":
                     break
                 ans2, st2 = sc.call(budget, STAGE, second_sys, user, KIND_SECOND, ROOM_SECOND)
-                if st2 == "ok":
+                if st2 == "ok" and second_says_person(ans2):
+                    # (whole-scrub review) the second reader's person flag: no second read is
+                    # recorded, so the card never lands; it rests, held
+                    rep["withheld"] += 1
+                    rep["held"].append({"name": it["name"], "code": "private"})
+                    stamps[key] = ("held", REST_DAYS, [])
+                    settled.add(key)
+                elif st2 == "ok":
                     seconds[key] = second(it, ans2, pages, site)
                     settled.add(key)
                 elif st2 == "unusable":
@@ -918,6 +950,17 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
             if not p.get("verdict"):
                 continue
             ans2, st2 = sc.call(budget, STAGE, second_sys, user, KIND_SECOND, ROOM_SECOND)
+            if st2 == "ok" and second_says_person(ans2):
+                # THE SECOND READER'S PERSON FLAG (whole-scrub review, 2026-12-17): the card
+                # is taken back before anything is written - not ingested, not shown - and
+                # rests, held, as one the researcher flagged would
+                proposals = [x for x in proposals if x is not p]
+                rep["withheld"] += 1
+                rep["held"].append({"name": it["name"], "code": "private"})
+                stamps[key] = ("held", REST_DAYS, [])
+                if budget.stopped:
+                    break
+                continue
             if st2 == "ok":
                 seconds[key] = second(it, ans2, pages, site)
             elif st2 == "unusable":
@@ -989,6 +1032,9 @@ def _land(rep: dict, work: pathlib.Path, today: dt.date, label: str, items: list
         landing = [k for k in landing if k not in twins]
         reached = True
         if landing:
+            # a card an earlier run held and this run's filters pass is no longer held
+            for k in landing:
+                store[k].pop("held_by_scrub", None)
             with _quiet(work, "cards_doors.txt"):
                 res = pcd.land(store, label, keys=set(landing))
             refused_at_land = {k: _refusal_code(why) for k, why in res["refused"]}
@@ -999,6 +1045,7 @@ def _land(rep: dict, work: pathlib.Path, today: dt.date, label: str, items: list
         (work / "cards_door_refusal.txt").write_text(str(exc) + "\n")
         rep["door_refused"] = "a door refused this run's cards; nothing more was written (see the work folder)"
     store = agents.load()
+    held_marks: dict = {}
     for k in keys:
         p = store.get(k) or {}
         name = p.get("name") or names.get(k) or ""
@@ -1018,6 +1065,20 @@ def _land(rep: dict, work: pathlib.Path, today: dt.date, label: str, items: list
             else:
                 rep["held"].append({"name": name, "code": code})
                 stamps[k] = ("held", 0, [])
+                held_marks[k] = code
+    # HELD IS WRITTEN ON THE CARD (whole-scrub review, 2026-12-17): a card these filters
+    # held still "passes" promote_cards' own test (high, verified, agreed), so next week's
+    # count put it in the owner's held pile and a bare --land with no keys would land it.
+    # `held_by_scrub` {code, day} makes it an exception there too (promote_cards.passes).
+    marks = {k: c for k, c in held_marks.items() if isinstance(store.get(k), dict)
+             and (store[k].get("held_by_scrub") or {}).get("code") != c}
+    if marks:
+        for k, c in marks.items():
+            store[k]["held_by_scrub"] = {"code": c, "day": today.isoformat()}
+        with _quiet(work, "cards_doors.txt"):
+            bad = agents.save(store, "card-held-by-scrub", why=json.dumps(sorted(marks)), by=label)
+        if bad:
+            rep["door_refused"] = rep["door_refused"] or "the store would not take the held marks (the journal refused)"
     mine = set(keys)
     # THE OWNER'S HELD PILE: counted, never touched
     rep["waiting_on_owner"] = sum(1 for k, p in pcd.pending(store) if pcd.passes(p) and k not in mine)

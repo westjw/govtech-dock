@@ -207,9 +207,16 @@ def second_read(store: dict, reads: list[dict], by: str) -> dict:
 # ---------------------------------------------------------------- gate --
 
 def passes(p: dict) -> bool:
+    """A pending card that may land: high confidence, its quote on its page, the second
+    reader agreeing - and NOT HELD BY THE WEEKLY SCRUB (whole-scrub review, 2026-12-17):
+    a card its filters held (a quote naming no SLED buyer, the readers' sectors split, a
+    name spelled differently, not this board) carries `held_by_scrub` {code, day}, and is
+    an exception for a person, never one --land takes, nor one the scrub counts as his
+    held pile."""
     return (p.get("status") == "pending" and p.get("confidence") == "high"
             and p.get("evidence_verified") is True
-            and (p.get("second_read") or {}).get("agree") is True)
+            and (p.get("second_read") or {}).get("agree") is True
+            and not p.get("held_by_scrub"))
 
 
 def gate(store: dict, seed: int = 0, keys=None) -> dict:
@@ -226,6 +233,7 @@ def gate(store: dict, seed: int = 0, keys=None) -> dict:
              and p.get("evidence_verified") is True
              and (p.get("second_read") or {}).get("agree") is not True]
     landing = [(k, p) for k, p in pend if passes(p)]
+    held_by_scrub = [(k, p) for k, p in pend if p.get("held_by_scrub")]
     rng = random.Random(seed or dt.date.today().toordinal())
     sample = rng.sample(landing, max(1, int(len(landing) * SAMPLE))) if landing else []
 
@@ -240,6 +248,15 @@ def gate(store: dict, seed: int = 0, keys=None) -> dict:
             print(f"       second reader: {sr.get('verdict')} - {(sr.get('why') or '')[:100]}")
 
     print(f"GATE REVIEW: research cards  ({len(rows)} on file, {len(pend)} pending)")
+    if held_by_scrub:
+        by_code: dict[str, int] = {}
+        for _, p in held_by_scrub:
+            c = str((p.get("held_by_scrub") or {}).get("code") or "held")
+            by_code[c] = by_code.get(c, 0) + 1
+        print(f"\n== 0. Held by the weekly scrub's filters (exceptions, never landed by --land): "
+              f"{len(held_by_scrub)} ==")
+        for c, n in sorted(by_code.items()):
+            print(f"   {n:4}  {c}")
     print(f"\n== 1. Refused by the door: {len(refused)} ==")
     by_rule: dict[str, int] = {}
     for _, p in refused:

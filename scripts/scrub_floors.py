@@ -597,7 +597,14 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, staged_
             rep["landed_names"].append({"event": it["pairs"][0].get("event"), "name": it["name"],
                                         "verdict": m["verdict"]})
     rep["touched"] = sorted({v["file"] for v in verdicts})
-    rep["intake"] = intake(rep["touched"], work, write=write, runner=runner)
+    # each floor's names THIS run's readers called a company: intake files a new supplier
+    # off these alone (whole-scrub review, 2026-12-17: an older verdict on a floor it
+    # touched was filed as well)
+    judged: dict = {}
+    for v in verdicts:
+        if v["verdict"] in rf.COMPANY_VERDICTS:
+            judged.setdefault(v["file"], []).append(v["name"])
+    rep["intake"] = intake(rep["touched"], work, write=write, runner=runner, judged=judged)
     return rep
 
 
@@ -668,12 +675,14 @@ def _run(argv: list, log: pathlib.Path) -> int:
                               timeout=600).returncode
 
 
-def intake(files: list, work: pathlib.Path, *, write: bool, runner=None) -> list[dict]:
+def intake(files: list, work: pathlib.Path, *, write: bool, runner=None, judged: dict | None = None) -> list[dict]:
     """conference_intake.py for each floor this run touched: a look (--dry-run) and,
     unless it would file more than INTAKE_HOLD new supplier rows, the real run. Always
-    --no-hq-export --only-read --quiet --report-json. `runner(argv, log)` is the
-    subprocess (a test's stand-in); the real one runs only on the repository's own
-    data folder, since the subprocess can write no other."""
+    --no-hq-export --only-read --quiet --report-json, and --only-names: the names THIS
+    run's readers called a company on that floor (`judged`, {file: [names]}), written to
+    the work folder (untracked), so an older verdict on the floor files nothing.
+    `runner(argv, log)` is the subprocess (a test's stand-in); the real one runs only on
+    the repository's own data folder, since the subprocess can write no other."""
     if runner is None:
         if _data().resolve() != (ROOT / "data").resolve():
             return [{"file": f, "status": "skipped: the data folder is not the repository's"} for f in files]
@@ -693,15 +702,19 @@ def intake(files: list, work: pathlib.Path, *, write: bool, runner=None) -> list
             continue
         log = work / f"intake_{f.replace('.json', '')}.log"
         report = work / f"intake_{f.replace('.json', '')}.json"
+        names = work / f"intake_{f.replace('.json', '')}.names.json"
+        names.write_text(json.dumps(sorted((judged or {}).get(f) or [])) + "\n")
         base = [sys.executable, str(HERE / "conference_intake.py"), str(_data() / f), "--event-tag", tag,
-                "--no-hq-export", "--only-read", "--quiet", "--report-json", str(report)]
+                "--no-hq-export", "--only-read", "--quiet", "--report-json", str(report),
+                "--only-names", str(names)]
         rc = runner(base + ["--dry-run"], log)
         try:
             counts = json.loads(report.read_text())
         except (OSError, ValueError):
             counts = {}
         row["counts"] = {k: counts.get(k) for k in ("tagged", "new_suppliers", "candidates", "unread",
-                                                    "no_verdict", "marked", "disputed")}
+                                                    "no_verdict", "older_verdict", "contact", "marked",
+                                                    "disputed")}
         if rc != 0:
             row["status"] = f"intake refused (exit {rc}); its words are in the work folder"
         elif (counts.get("new_suppliers") or 0) > INTAKE_HOLD:

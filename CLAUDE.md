@@ -3965,8 +3965,9 @@ Built in round 5 (2026-12-17), the facts stage:
   date's; the claim ids are numbered in code; an organiser is kept only when both
   readers' quotes name it; and the person check reads signals (a title, a way to
   reach them, an honorific, a person's page by its address) as the card stage's
-  does, so a bare name with no such signal beside it on any page is not caught (that
-  needs a model's flag, critique 3).
+  does; since the whole-scrub review a bare name behind a word that introduces a
+  person ("invoiced by", "go to", "ask") is caught too, and both readers answer a
+  person flag, which holds what code cannot see.
 - **Round-5 review fixes (2026-12-17)**, two blind reviewers, 15 findings: amounts as
   sums with a currency mark, every word of what a cost is for, attendance as a head
   count, the organiser in the quote's words, the thin hold by kind and item, one
@@ -3979,11 +3980,70 @@ Built in round 5 (2026-12-17), the facts stage:
   `check_the_ci_facts_door_holds_only_the_conference_it_refuses` and
   `check_the_facts_stage_reads_only_the_conferences_own_pages`.
 
+- **Whole-scrub review fixes (2026-12-17)**, three blind reviewers over the whole
+  scrub, 15 findings, each reproduced in a sandbox first:
+  - a press box that is not a plain number ("1,00", "one", "nan", a figure past
+    `llm.MAX_SPEND`) exits 2 before anything is fetched; it fell back to its default,
+    so "1,00" typed for a $1 practice run read as $5.00 (`plain_number`);
+  - a reach press's recheck is handed his limit boxes (it read the defaults);
+  - the facts stage: a bare name behind a word that introduces a person
+    (`bare_person`, 0 of the 624 stored fact texts flagged), BOTH readers' person
+    flag (an item whose flag is not exactly false is dropped), a fact read off a
+    person's own page dropped (`person_source`; a page in a folder of contacts never
+    fetched), a booth link whose query names its rep, a deadline's what in its
+    quote's words, an amount made of its quote's sums and nothing else, a head
+    count's words in its quote - in the stage and at the strict door;
+  - the facts stage never reads, and its strict door never lands, a conference a
+    person holds (`conference_facts.held_by_person`: a ruled tag, an open
+    conferences problem's subject, a "Held for owner" row), counted in the summary;
+  - a floor name carrying a phone number is never harvested (`privacy.phone_in`, the
+    role reviewer's patterns) nor filed by intake; a gate check reads every name
+    field of the files the scrub writes (0 of 36,210 on 2026-12-17);
+  - the settle step of a live run takes off every name the recheck staged that no
+    reader got to this run and gives the floor's row its stamp back, so it is due and
+    read next week (`unread_new_off`; codes only in the work folder);
+  - the card second reader answers a person flag, and "built by <two capitalised
+    words with no company word>" is a person named as its maker (0 real cards);
+  - a card the scrub's filters hold carries `held_by_scrub` {code, day}: never
+    "passing" in promote_cards, never in his held pile's count, never taken by a
+    bare --land; the gate prints them first;
+  - intake files a new supplier off THIS run's verdicts alone (`--only-names`): an
+    older hand verdict on a touched floor is held and counted (NASWA 2026's hotel
+    loyalty scheme, read "vendor" by hand, would have been filed);
+  - the catalogue, a staged floor, the reads trail, the research candidates and the
+    date report merge record by record when the desk committed meanwhile (a conflict
+    line names a floor's record by a code); a live run's work was thrown away;
+  - `check_no_person_in_the_repo` names an address it finds by its kind and a short
+    sha-256, never the address (its lines go to a public log).
+  New checks: `check_the_scrub_refuses_a_box_that_is_not_a_plain_number`,
+  `check_the_facts_stage_files_no_bare_name_and_only_the_pages_words`,
+  `check_the_facts_stage_never_reads_what_a_person_holds`,
+  `check_the_scrub_commits_no_unread_name_and_no_phone`,
+  `check_no_name_the_scrub_files_carries_a_contact`,
+  `check_the_card_second_reader_can_hold_a_person`,
+  `check_a_card_the_scrub_holds_is_never_landed_by_hand`,
+  `check_the_scrub_files_merge_record_by_record`.
+- **Before every press (whole-scrub review)**: the job shares the concurrency group
+  `govtech-dock-data` with refresh, news, role-review, discovery, links and
+  write-profiles, and GitHub keeps one PENDING run per group: a press while one of them is
+  queued behind a running one cancels the queued one (or is itself cancelled by the
+  next). So look first (`gh run list --status queued` and `--status in_progress`) and
+  press only when none of those is queued or running. Not reproducible here (it is
+  GitHub's behaviour), so written down rather than coded.
+
 Still to build: only the trigger, when he says go. His answers pending for this stage:
 `FACTS_EDITION_UNSTATED` (a read whose edition no page states, and a cost read off a
 page that never names the edition's year: held, as now, or the year on file), G1.4 (hold hand reads of conference facts to the scrub's strict door
 too), and G2.3 and G2.4 as built (a thinner re-read held; a deadline whose line names
-no year held) unless he says otherwise.
+no year held) unless he says otherwise. From the whole-scrub review, held as built
+until he says otherwise: (1) the 7 tags under the open problem `conf-facts-no-prices`
+(3CMA, AAMVA, ACA Congress, APA Planning, Animal Care Expo, ITS America, NACE, all
+2026) are never read by the facts stage while that problem is open, as every open
+conferences problem's subjects are; (2) the open problem
+`floor-queued-name-never-gets-event` (a name already in the research queue from one
+show is never filed under the next, so its card's Conferences box misses that show):
+whether intake records the new show on the queued row or the brief offers queued
+names to the readers again is his rule to make; the scrub does neither meanwhile.
 **Nothing is pressed and nothing is scheduled until the owner says so.**
 The checks are named `check_the_scrub_*`, `check_the_floor_stage_*`,
 `check_the_card_stage_*`, `check_the_card_door_verifies_only_on_the_companys_own_site`,
@@ -3992,8 +4052,10 @@ The checks are named `check_the_scrub_*`, `check_the_floor_stage_*`,
 `check_held_dates_keep_the_next_editions_rules`, `check_the_conferences_box_check_*`,
 `check_a_scrub_killed_inside_a_stage_is_still_self_tested_and_formatted` and the
 four beside them, `check_the_ci_facts_*`, `check_the_facts_stage_*`,
-`check_hand_use_of_conference_facts_is_unchanged` and
-`check_watchdog_waits_for_the_scrubs_trigger` in selftest.py.
+`check_hand_use_of_conference_facts_is_unchanged`,
+`check_watchdog_waits_for_the_scrubs_trigger`, the whole-scrub review's eight above, and
+`check_the_floor_stage_files_intake_only_on_a_readers_verdict_without_the_key` in
+selftest.py.
 
 ## For exhibitors: what a seller needs to get on a floor (owner, 2026-10-27)
 

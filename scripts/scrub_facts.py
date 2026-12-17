@@ -136,6 +136,28 @@ FILE_WORDS = re.compile(r"\bpdf\b|download|wpdmdl|\.(?:pdf|docx?|xlsx?|pptx?|zip
 # folder itself, a directory, is no one's page)
 PEOPLE_DIRS = {"staff", "our-staff", "team", "our-team", "people", "bio", "bios", "directory", "staff-directory",
                "leadership"}
+# folders of contacts: a page under one is a person's (/expo/contacts/<first-last>)
+CONTACT_DIRS = {"contacts", "contact", "our-contacts", "speakers", "speaker", "profiles", "profile", "bios",
+                "members", "author", "authors", "about-us-staff", "meet-the-team", "our-people"}
+# a query key that names a person ("?rep=<first>-<last>")
+_PERSON_KEYS = {"rep", "salesrep", "contact", "name", "staff", "person", "owner", "agent", "author", "user",
+                "member", "bio", "profile", "who", "attn"}
+# words an address spells that are never a person's, for a page that writes none of
+# them in lower case (a PDF's first page, a form): person_source
+_ADDRESS_WORDS = {
+    "exhibit", "exhibits", "exhibitor", "exhibitors", "exhibiting", "expo", "prospectus", "floorplan", "floorplans",
+    "floor", "plan", "plans", "map", "register", "registration", "fees", "fee", "terms", "conditions", "faq",
+    "faqs", "frequently", "asked", "questions", "marketing", "kit", "engagement", "corporate", "fact", "sheet",
+    "budget", "planner", "contract", "contracts", "packages", "package", "fillable", "pricing", "price", "prices",
+    "form", "forms", "web", "updated", "already", "annual", "conference", "sponsor", "sponsors", "sponsorship",
+    "sponsorships", "advertising", "opportunities", "opportunity", "booth", "booths", "hall", "sales", "rates",
+    "brochure", "guide", "manual", "services", "service", "housing", "hotel", "hotels", "travel", "attend",
+    "attendee", "attendees", "schedule", "agenda", "program", "about", "overview", "info", "information",
+    "details", "final", "draft", "rev", "online", "application", "apply", "order", "show", "event", "events",
+    "partner", "partners", "partnership", "partnerships", "vendor", "vendors", "become", "why", "who", "what",
+    "how", "where", "when", "general", "full", "early", "bird", "late", "rate", "deadline", "deadlines", "dates",
+    "key", "important", "new", "learn", "more", "home", "index", "default", "page", "media", "press", "news",
+    "summit", "meeting", "convention", "forum", "symposium", "congress", "workshop", "training", "academy"}
 # the closed class of short English words a path spells out between others ("become-an-
 # exhibitor"), which are never a name's
 _PATH_SMALL = {"a", "an", "to", "in", "on", "at", "by", "as", "is", "it", "or", "be", "we", "me", "my", "up",
@@ -159,7 +181,7 @@ HELD = {
 ITEM_HELD = {"deadline_no_year": "deadline(s) whose line names no year (G2.4)",
              "cost_no_year": "cost(s) read off a page that never names the edition's year (FACTS_EDITION_UNSTATED)"}
 # WHY A FACT WAS DROPPED (counted, never listed with its words)
-DROPS = ("page_not_sent", "off_page", "long_quote", "private", "person", "figure", "short_quote", "not_what",
+DROPS = ("page_not_sent", "off_page", "long_quote", "private", "person", "figure", "amount_words", "short_quote", "not_what",
          "bad_kind", "link_not_on_page", "bad_date", "date_not_in_quote", "year_differs", "not_in_quote",
          "second_silent", "second_no", "second_off_page", "second_field", "over_cap")
 
@@ -176,6 +198,33 @@ _NOT_A_NAME = (sd.GENERIC | sd.KIND_WORDS | set(cf._MONTHS) | {m[:3] for m in cf
     "coordinator", "representative", "staff", "executive", "vice", "president", "chief", "officer", "booking",
     "price", "pricing", "rate", "fee", "deadline", "attendee", "vendor", "partner", "monday", "tuesday",
     "wednesday", "thursday", "friday", "saturday", "sunday", "convention", "visitor", "bureau"})
+# A BARE NAME BEHIND A WORD THAT INTRODUCES A PERSON (whole-scrub review, 2026-12-17): a
+# quote such as "... $2,950 per booth, invoiced by <First Last>", "Booth forms go to
+# <First Last>", "payable to", "ask", "hosted by" carries a person with no title, contact
+# word or honorific beside it, and conference_facts.json stores quotes publicly. Two to
+# four capitalised words right after such a word are a person's name unless one of them
+# is an organisation's, a venue's or an event's word ("Hilton Garden Inn", "Gamma League
+# of Cities", "Welcome Reception") or the run is the conference's own words. Measured on
+# the 216 quotes on file (2026-12-17): a screen on EVERY capitalised run would drop a
+# fifth of them (table headings: "Small Utility Full", "Day Pass Not Available"); this
+# one reads only what follows such a word. A name as a sentence's subject ("<First Last>
+# assigns every booth") is not in its net: that is the readers' person flag, which is
+# required (reader_items, confirmed_items).
+_INTRO = re.compile(r"\b(?i:by|to|with|from|ask|contact|call|e-?mail|reach|hosted|invoiced|payable|attn|attention|"
+                    r"c/o)\b\.?[:,]?\s+((?:[A-Z][a-z][A-Za-z'’-]*\.?\s+){1,3}[A-Z][a-z][A-Za-z'’-]*)")
+_ORG_WORDS = {
+    "inc", "llc", "ltd", "co", "corp", "corporation", "company", "group", "league", "association", "council",
+    "institute", "society", "foundation", "department", "agency", "authority", "commission", "university",
+    "college", "school", "services", "service", "systems", "solutions", "technologies", "bureau", "office",
+    "board", "network", "alliance", "coalition", "partners", "federation", "club", "union", "chamber",
+    "committee", "county", "city", "state", "government", "municipal", "municipalities", "cities", "counties",
+    "hotel", "hotels", "inn", "resort", "suites", "suite", "center", "centre", "hall", "pavilion", "arena",
+    "stadium", "plaza", "tower", "lodge", "marriott", "hilton", "hyatt", "sheraton", "westin", "omni",
+    "reception", "dinner", "lunch", "luncheon", "breakfast", "session", "sessions", "keynote", "speaker",
+    "speakers", "workshop", "tour", "pass", "passes", "ticket", "tickets", "night", "party", "gala", "hours",
+    "portal", "form", "forms", "page", "website", "site", "desk", "sales", "team", "staff", "registration",
+    "housing", "travel", "events", "event", "program", "programs", "awards", "award", "foundation", "fund",
+    "sponsors", "sponsor", "exhibitors", "exhibitor", "attendees", "members", "member", "nonmembers"}
 
 
 # ------------------------------------------------------------------ small things
@@ -234,15 +283,23 @@ def resting_hosts(tries: dict, today: dt.date) -> set:
 
 
 def queue(today: dt.date, tries: dict, cap: int) -> dict:
-    """{items, waiting, resting}: the brief's conferences in the tries file's order -
-    never tried first (in the brief's own order), then the longest since tried - less
-    the resting ones."""
+    """{items, waiting, resting, held {code: [tag]}}: the brief's conferences in the tries
+    file's order - never tried first (in the brief's own order), then the longest since
+    tried - less the resting ones, and less every conference A PERSON HOLDS
+    (conference_facts.held_by_person: a ruled tag, an open conferences problem's subject,
+    a "Held for owner" row), which is counted and named, never read (whole-scrub review,
+    2026-12-17: MESC 2026, ruled ended, was ninth on the first Sunday's list, and CJJ
+    2026, whose open problem asks him which event its tag follows, about the fourth)."""
     brief = cf.brief(None, today=today)["conferences"]
     walled = resting_hosts(tries, today)
-    fresh, tried, resting = [], [], 0
+    by_person = cf.held_by_person()
+    fresh, tried, resting, held = [], [], 0, {}
     for i, c in enumerate(brief):
         tag = c.get("tag")
         if not tag:
+            continue
+        if tag in by_person:
+            held.setdefault(by_person[tag], []).append(tag)
             continue
         if sc.resting(tries, STAGE, _tkey(tag), today) or sd._hkey(c.get("url")) in walled:
             resting += 1
@@ -254,7 +311,7 @@ def queue(today: dt.date, tries: dict, cap: int) -> dict:
             fresh.append(c)
     tried.sort(key=lambda x: (x[0], x[1]))
     items = fresh + [c for _, _, c in tried]
-    return {"items": items[:cap], "waiting": len(items), "resting": resting}
+    return {"items": items[:cap], "waiting": len(items), "resting": resting, "held": held}
 
 
 def _cap(limit) -> int:
@@ -392,7 +449,12 @@ def gather(c: dict, f: Fetcher) -> tuple[list, list]:
     links on them (and, while there is room, on the pages those lead to) that a seller
     needs, the exhibitor-ish first; at most FETCH_MAX asked, SEND_MAX sent. Every page
     but the catalogue's two is fetched with keep_to, and one whose final address is not
-    the conference's own (followable) is not read."""
+    the conference's own (followable) is not read. A page in a FOLDER OF PEOPLE
+    (in_people_folder: a staff bio linked as "Exhibit sales", /about/staff/<first-last>)
+    is never asked, and one a link redirects to is never sent (whole-scrub review,
+    2026-12-17): what it says would be filed with its address, which spells the person,
+    as its source. Any other page whose address reads as a person's is ground's to drop
+    (person_source), which sees the page's words."""
     seen: set = set()
     asked: list = []
     got: list = []
@@ -406,11 +468,16 @@ def gather(c: dict, f: Fetcher) -> tuple[list, list]:
         kt = "" if mine else keep_to(c, u)
         if k in seen or read_page.not_a_page(u) or len(asked) >= FETCH_MAX or (f.full() and (k, kt) not in f.cache):
             return None
+        if not mine and in_people_folder(u):
+            seen.add(k)
+            return None                                                     # a person's own page: never asked
         seen.add(k)
         asked.append(u)
         g = f.get(u, keep_to=kt)
         if g["status"] == "ok" and not mine and not followable(c, g["url"]):
             g = {**g, "status": "off_site", "text": "", "links": []}      # it led off the conference's own pages
+        elif g["status"] == "ok" and not mine and in_people_folder(g["url"]):
+            g = {**g, "status": "off_site", "text": "", "links": []}      # it led to a person's own page
         got.append(g)
         return g
 
@@ -418,7 +485,7 @@ def gather(c: dict, f: Fetcher) -> tuple[list, list]:
         for ln in g.get("links") or []:
             href = str(ln.get("href") or "")
             if (sd._plain(href) in seen or read_page.not_a_page(href) or names_a_file(ln)
-                    or not followable(c, href) or not wanted(ln)):
+                    or not followable(c, href) or not wanted(ln) or in_people_folder(href)):
                 continue
             pending.append((tier, -strength(ln), len(pending), href))
 
@@ -455,16 +522,18 @@ def page_links(p: dict) -> list:
 # ------------------------------------------------------------------ the prompts
 
 READER_SHAPE = """{"edition": "2099" | "", "edition_page": <page number> | 0, "edition_quote": "...",
- "costs": [{"what": "...", "amount": "$2,950", "quote": "...", "page": <page number>}],
+ "costs": [{"what": "...", "amount": "$2,950", "quote": "...", "page": <page number>, "person": true | false}],
  "links": [{"kind": "prospectus" | "booth" | "floor_plan" | "exhibit_contact" | "registration",
-            "url": "...", "page": <page number>}],
- "deadlines": [{"what": "...", "date": "YYYY-MM-DD", "quote": "...", "page": <page number>}],
+            "url": "...", "page": <page number>, "person": true | false}],
+ "deadlines": [{"what": "...", "date": "YYYY-MM-DD", "quote": "...", "page": <page number>,
+                "person": true | false}],
  "audience": {"attendance": "...", "who": "...", "vendors": "...", "organiser": "...", "quote": "...",
-              "page": <page number>} | null,
+              "page": <page number>, "person": true | false} | null,
  "unread": "no_facts" | "wall" | "not_this_event" | ""}"""
 
 CONFIRM_SHAPE = """{"edition": "2099" | "", "edition_page": <page number> | 0, "edition_quote": "...",
- "items": [{"id": "<a claim's id>", "keep": true | false, "quote": "...", "why": "<a few words when keep is false>"}],
+ "items": [{"id": "<a claim's id>", "keep": true | false, "quote": "...", "person": true | false,
+            "why": "<a few words when keep is false>"}],
  "confirmed": true | false}"""
 
 
@@ -490,6 +559,10 @@ def _rules() -> str:
   on that page that names the year. When no page names it, edition is "" - never the year on file.
 - No person's name, e-mail address or phone number in any field. An exhibit sales contact is a
   link to the organiser's page, never a person.
+- person: on EVERY item, true when its quote, any of its words or its address names or points to a
+  private individual (a name with or without a title beside it, a staff member's own page, a link
+  that spells a name), else false. A name that is a company's, a hotel's or the organiser's is not a
+  person. When unsure, true: an item marked true is never published.
 - unread: a code when the pages carry nothing a seller needs, else ""."""
 
 
@@ -622,6 +695,30 @@ def person_in(text, page_text) -> bool:
     return any(r in ppl or any(r in p or p in r for p in ppl) for r in runs)
 
 
+def bare_person(text, own: str = "") -> bool:
+    """Does `text` carry a bare name right after a word that introduces a person ("invoiced
+    by", "go to", "payable to", "ask", "hosted by": _INTRO)? Not when a word of the run is
+    an organisation's, a venue's or an event's (_ORG_WORDS), nor when the run is made of
+    the conference's own words (`own`)."""
+    own_w = set(re.findall(r"[a-z]+", str(own or "").lower()))
+    for m in _INTRO.finditer(str(text or "")):
+        words = re.sub(r"['’]s\b", "", m.group(1)).split()
+        if any(w.lower().strip(".,") in _ORG_WORDS or cf._stem(w.lower().strip(".,")) in _ORG_WORDS for w in words):
+            continue
+        if any(not set(r.split()) <= own_w for r in _name_runs(" ".join(words))):
+            return True
+    return False
+
+
+def _path_reads_as_a_name(part: str) -> bool:
+    """Does one part of an address (a path's last part, a query value, a fragment) read
+    as a person's name ("<first-last>", "<first>_<last>.html")? Split at - _ + . and
+    spaces and title-cased for _name_runs; the short words a path spells out between
+    others are not a name's."""
+    words = [w for w in re.split(r"[-_+.\s]+", re.sub(r"\.[a-z0-9]{2,5}$", "", part.lower())) if w]
+    return bool(_name_runs(" ".join(w.title() if w not in _PATH_SMALL else "|" for w in words)))
+
+
 def person_page(url) -> bool:
     """Is `url` a PERSON'S OWN PAGE by its address: a page under a staff, team or people
     folder (PEOPLE_DIRS), or a page whose own name reads as a person's ("/about/<first-
@@ -632,23 +729,66 @@ def person_page(url) -> bool:
     (round-5 review: a staff page linked as "Our exhibit sales team" landed as an exhibit
     contact)."""
     try:
+        u = read_page.up.urlsplit(str(url or ""))
+        path = read_page.up.unquote(u.path or "")
+        # AND A QUERY VALUE UNDER A PERSON'S KEY (whole-scrub review, 2026-12-17): a "Book
+        # a booth" link to /expo/booth-desk?rep=<first>-<last> files a person's name in its
+        # address as surely as /about/<first-last> does. Only such a key's: a tracking
+        # value ("?RefId=direct_none") names no one.
+        values = [v for k, v in read_page.up.parse_qsl(u.query or "", keep_blank_values=False)
+                  if k.lower().replace("_", "").replace("-", "") in _PERSON_KEYS]
+    except ValueError:
+        return False
+    parts = [s for s in path.lower().split("/") if s]
+    if parts and any(s in PEOPLE_DIRS for s in parts[:-1]):
+        return True
+    return any(_path_reads_as_a_name(p) for p in [*parts[-1:], *values] if p)
+
+
+def in_people_folder(url) -> bool:
+    """Is `url` under a folder of people (PEOPLE_DIRS, CONTACT_DIRS) with a last part
+    that is not the folder's own page (/about/staff/<x>, /expo/contacts/<x>)? A page the
+    facts stage never asks for (gather) and never files a fact from (person_source)."""
+    try:
         path = read_page.up.unquote(read_page.up.urlsplit(str(url or "")).path or "")
     except ValueError:
         return False
     parts = [s for s in path.lower().split("/") if s]
-    if not parts:
-        return False
-    if any(s in PEOPLE_DIRS for s in parts[:-1]):
+    return len(parts) >= 2 and any(s in PEOPLE_DIRS | CONTACT_DIRS for s in parts[:-1])
+
+
+def person_source(url, page_text) -> bool:
+    """Is a fact's SOURCE a person's own page (whole-scrub review, 2026-12-17: a staff bio
+    linked as "Exhibit sales" was read and its address, which spells the person, filed
+    as the source)? Under a folder of people (in_people_folder); or its last part reads
+    as a name (_path_reads_as_a_name) whose every word is one the page itself never
+    writes in lower case and no common word of an address (_ADDRESS_WORDS) - a page
+    about "advertising-opportunities" writes "advertising" somewhere, a person's own
+    page writes their name capitalised or not at all; or a name the page prints beside a
+    title or a way to reach them is spelled in it (people)."""
+    if in_people_folder(url):
         return True
-    words = [w for w in re.split(r"[-_+.\s]+", re.sub(r"\.[a-z0-9]{2,5}$", "", parts[-1])) if w]
-    return bool(_name_runs(" ".join(w.title() if w not in _PATH_SMALL else "|" for w in words)))
+    try:
+        last = [s for s in read_page.up.unquote(read_page.up.urlsplit(str(url or "")).path or "").lower().split("/")
+                if s][-1:]
+    except ValueError:
+        return False
+    low = set(re.findall(r"(?<![A-Za-z])[a-z]+", str(page_text or "")))
+    for part in last:
+        words = [w for w in re.split(r"[-_+.\s]+", re.sub(r"\.[a-z0-9]{2,5}$", "", part)) if w]
+        if _path_reads_as_a_name(part) and words and all(
+                w.isalpha() and w not in low and w not in _ADDRESS_WORDS and w not in _PATH_SMALL for w in words):
+            return True
+    u = str(url or "").lower()
+    return any(re.sub(r"\s+", "-", r).lower() in u or r.replace(" ", "").lower() in u for r in people(page_text))
 
 
-def _private(page_text, *texts) -> str:
-    """"private" (an address or a phone), "person", or ""."""
+def _private(page_text, *texts, own: str = "") -> str:
+    """"private" (an address or a phone), "person" (person_in's signals, or a bare name
+    behind a word that introduces a person: bare_person), or ""."""
     if any(sc.screen_problem(t) for t in texts):
         return "private"
-    if any(person_in(t, page_text) for t in texts if t):
+    if any(person_in(t, page_text) or bare_person(t, own) for t in texts if t):
         return "person"
     return ""
 
@@ -681,7 +821,7 @@ def _anchor(url: str, page: dict) -> str:
     return " ".join(str(ln.get("text") or "") for ln in page.get("links") or [] if ln.get("href") == url)
 
 
-def ground(kind: str, x: dict, pages: list) -> tuple[dict | None, str]:
+def ground(kind: str, x: dict, pages: list, own: str = "") -> tuple[dict | None, str]:
     """ONE OF THE READER'S FACTS, grounded in code: (the fact as it would be filed, "")
     or (None, a DROPS code) or (None, an ITEM_HELD code).
 
@@ -697,22 +837,31 @@ def ground(kind: str, x: dict, pages: list) -> tuple[dict | None, str]:
       - a deadline: its month and day in its quote and every year there the date's own;
         a quote with no year is HELD (G2.4);
       - who attends: the quote on its page; attendance a head count it gives
-        (conference_facts.counts: never a year or a date's day); who, whether a vendor
-        may come and the organiser only in its own words.
-    A cost's YEAR is dated()'s, once the edition is known."""
+        (conference_facts.counts: never a year or a date's day) in the quote's own words;
+        who, whether a vendor may come and the organiser only in its own words.
+    A cost's YEAR is dated()'s, once the edition is known. EVERY STORED WORD IS THE
+    PAGE'S (whole-scrub review, 2026-12-17): a deadline's `what` every word of it in its
+    quote, a cost's amount sums copied from its quote and nothing else, attendance's
+    words in its quote - never a reader's own prose, nor a name on no page. A fact read
+    off a PERSON'S OWN PAGE (person_page of its source: a staff bio linked as "Exhibit
+    sales": person_source) is dropped as "person", for its source address spells the
+    person.
+    `own`: the conference's own words, which bare_person never takes for a name."""
     n = _page_no(x.get("page"))
     if not 1 <= n <= len(pages):
         return None, "page_not_sent"
     pg = pages[n - 1]
     text = pg.get("text") or ""
     src = pg["url"]
+    if person_source(src, text):
+        return None, "person"
     if kind == "link":
         if x.get("kind") not in cf.LINK_KINDS:
             return None, "bad_kind"
         url = _href(x.get("url"), pg, pages)
         if not url or not cf.http(url):
             return None, "link_not_on_page"
-        if _private(text, url, _anchor(url, pg)) or person_page(url) or any(
+        if _private(text, url, _anchor(url, pg), own=own) or person_page(url) or any(
                 re.sub(r"\s+", "-", r) in url.lower() or r.replace(" ", "") in url.lower() for r in people(text)):
             return None, "person"
         return {"kind": x["kind"], "url": url, "source": src}, ""
@@ -722,7 +871,7 @@ def ground(kind: str, x: dict, pages: list) -> tuple[dict | None, str]:
         return None, why
     if kind == "cost":
         what, amount = _s(x.get("what"), 120), _s(x.get("amount"), 60)
-        p = _private(text, quote, what, amount)
+        p = _private(text, quote, what, amount, own=own)
         if p:
             return None, p
         if not what:
@@ -735,7 +884,7 @@ def ground(kind: str, x: dict, pages: list) -> tuple[dict | None, str]:
         return {"what": what, "amount": amount, "quote": quote, "source": src}, ""
     if kind == "deadline":
         what, date = _s(x.get("what"), 120), _s(x.get("date"), 10)
-        p = _private(text, quote, what)
+        p = _private(text, quote, what, own=own)
         if p:
             return None, p
         try:
@@ -744,6 +893,10 @@ def ground(kind: str, x: dict, pages: list) -> tuple[dict | None, str]:
             return None, "bad_date"
         if not what:
             return None, "bad_date"
+        if not cf.all_words_in(what, quote):
+            # its WHAT in the quote's own words, as a cost's is (whole-scrub review: a
+            # "what" of the reader's prose, or a name printed on no page, was filed)
+            return None, "not_what"
         why, held = cf.strict_deadline({"date": date, "quote": quote})
         if held:
             return None, "deadline_no_year"
@@ -753,20 +906,29 @@ def ground(kind: str, x: dict, pages: list) -> tuple[dict | None, str]:
     # who attends: the door's own rule (conference_facts.strict_audience), the organiser
     # too only in the quote's words
     a = {k: _s(x.get(k), 300) for k in ("attendance", "who", "vendors", "organiser")}
-    if _private(text, quote):
-        return None, _private(text, quote)
+    if _private(text, quote, own=own):
+        return None, _private(text, quote, own=own)
     kept, _why = cf.strict_audience({**a, "quote": quote})
-    kept = {k: v for k, v in kept.items() if not _private(text, v)}
+    kept = {k: v for k, v in kept.items() if not _private(text, v, own=own)}
     if not kept:
         return None, "not_in_quote"
     return {**kept, "quote": quote, "source": src}, ""
 
 
-def reader_items(ans, pages: list) -> tuple[list, dict, list]:
+def reader_items(ans, pages: list, own: str = "") -> tuple[list, dict, list]:
     """(the reader's facts that hold, each {id, kind, page, item}; the drops by code; the
-    facts held for him, each a code). Ids are numbered here, never the answer's."""
+    facts held for him, each a code). Ids are numbered here, never the answer's.
+
+    THE READER'S PERSON FLAG (whole-scrub review, 2026-12-17): every fact carries
+    "person": true|false, and one whose flag is not exactly false is dropped ("person")
+    however well it grounds - a missing or odd flag counts as a person, since code sees
+    only a name it can tell by what stands beside it ("<First Last> assigns every
+    booth" has nothing beside it)."""
     a = ans if isinstance(ans, dict) else {}
     items, drops, held = [], {}, []
+
+    def flagged(x: dict) -> bool:
+        return x.get("person") is not False
     groups = (("cost", "costs", COSTS_MAX, "c"), ("link", "links", LINKS_MAX, "l"),
               ("deadline", "deadlines", DEADLINES_MAX, "d"))
     for kind, key, cap, pre in groups:
@@ -776,7 +938,9 @@ def reader_items(ans, pages: list) -> tuple[list, dict, list]:
         for x in rows[:cap]:
             if not isinstance(x, dict):
                 continue
-            got, why = ground(kind, x, pages)
+            got, why = ground(kind, x, pages, own)
+            if got and flagged(x):
+                got, why = None, "person"
             if got:
                 items.append({"id": f"{pre}{sum(1 for i in items if i['kind'] == kind) + 1}", "kind": kind,
                               "page": _page_no(x.get("page")), "item": got})
@@ -786,7 +950,9 @@ def reader_items(ans, pages: list) -> tuple[list, dict, list]:
                 drops[why] = drops.get(why, 0) + 1
     au = a.get("audience")
     if isinstance(au, dict):
-        got, why = ground("audience", au, pages)
+        got, why = ground("audience", au, pages, own)
+        if got and flagged(au):
+            got, why = None, "person"
         if got:
             items.append({"id": "a1", "kind": "audience", "page": _page_no(au.get("page")), "item": got})
         else:
@@ -834,13 +1000,15 @@ def edition_of(ans, pages: list, only=None) -> tuple[str, str]:
     return ed, "edition_off_page"
 
 
-def confirmed_items(ans, items: list, pages: list, edition: str = "") -> tuple[list, dict]:
+def confirmed_items(ans, items: list, pages: list, edition: str = "", own: str = "") -> tuple[list, dict]:
     """(the reader's facts the confirmer KEPT, each with words of its own that hold on
     the same page, as for the reader's; the drops by code). An id it is silent on, gives
     twice, or keeps with anything but true is dropped: a silent second reader is not
-    agreement. A cost's words name no year but the edition's; who attends keeps only
-    the fields the confirmer's words hold too (the organiser included), each other one
-    counted ("second_field")."""
+    agreement. A cost's words name no year but the edition's; a deadline's words hold its
+    what as well as its date; who attends keeps only the fields the confirmer's words hold
+    too (the organiser included), each other one counted ("second_field"). The
+    confirmer's own person flag drops an item ("person") unless it is exactly false:
+    either reader's flag is enough (whole-scrub review)."""
     a = ans if isinstance(ans, dict) else {}
     rows = [x for x in (a.get("items") if isinstance(a.get("items"), list) else []) if isinstance(x, dict)]
     out, drops = [], {}
@@ -856,6 +1024,9 @@ def confirmed_items(ans, items: list, pages: list, edition: str = "") -> tuple[l
         if x.get("keep") is not True:
             drop("second_no")
             continue
+        if x.get("person") is not False:
+            drop("person")
+            continue
         pg = pages[it["page"] - 1]
         if it["kind"] == "link":
             # a link is the page's own address list, read again in code
@@ -865,7 +1036,7 @@ def confirmed_items(ans, items: list, pages: list, edition: str = "") -> tuple[l
             out.append(it)
             continue
         q = _s(x.get("quote"), 4000)
-        if _on_page(q, pg) or _private(pg.get("text") or "", q):
+        if _on_page(q, pg) or _private(pg.get("text") or "", q, own=own):
             drop("second_off_page")
             continue
         f = it["item"]
@@ -874,7 +1045,7 @@ def confirmed_items(ans, items: list, pages: list, edition: str = "") -> tuple[l
             ok = not cf.strict_cost({**f, "quote": q}) and (not ys or not edition or ys == {int(edition)})
         elif it["kind"] == "deadline":
             day = dt.date.fromisoformat(f["date"])
-            ok = cf.date_in(q, day) and cf.years(q) <= {day.year}
+            ok = cf.date_in(q, day) and cf.years(q) <= {day.year} and cf.all_words_in(f["what"], q)
         else:
             kept, _w = cf.strict_audience({**f, "quote": q})
             fields = [k for k in ("attendance", "who", "vendors", "organiser") if k in f]
@@ -909,7 +1080,7 @@ def build(tag: str, edition: str, items: list) -> dict:
     return r
 
 
-def merge(c: dict, items: list, first, second, pages: list, today: dt.date) -> tuple[dict | None, str, dict]:
+def merge(c: dict, items: list, first, second, pages: list, today: dt.date, own: str = "") -> tuple[dict | None, str, dict]:
     """(the read, "", drops) or (None, a HELD code, drops). The read is handed over only
     when the confirmer said confirmed === true, both readers gave the same four-digit
     edition, each one's line naming it is on its page, and at least one fact survives
@@ -927,7 +1098,7 @@ def merge(c: dict, items: list, first, second, pages: list, today: dt.date) -> t
         return None, "edition_disagrees", drops
     if second.get("confirmed") is not True:
         return None, "not_confirmed", drops
-    kept, drops = confirmed_items(second, items, pages, ed1)
+    kept, drops = confirmed_items(second, items, pages, ed1, own)
     if not kept:
         return None, "second_dropped_all", drops
     read = build(c["tag"], ed1, kept)
@@ -978,7 +1149,7 @@ def _report(dry: bool) -> dict:
             "read": 0, "queued": 0, "asked": 0, "calls": 0, "unusable": 0, "too_long": 0, "unchanged": 0,
             "nothing": 0, "fetched": 0, "landed": [], "would_land": [], "held": [], "item_held": [],
             "unreadable": [], "refused_hosts": [], "dropped": {}, "door": {}, "door_refused": "", "alarm": "",
-            "stopped": "", "failed": "", "spent": 0.0, "did_land": False, "tagged": []}
+            "stopped": "", "failed": "", "spent": 0.0, "did_land": False, "tagged": [], "held_by_person": {}}
 
 
 def _counts(read: dict) -> dict:
@@ -1009,7 +1180,7 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
     work.mkdir(parents=True, exist_ok=True)
     tries = sc.read_tries()
     q = queue(today, tries, _cap(limit))
-    rep.update(selected=len(q["items"]), waiting=q["waiting"], resting=q["resting"])
+    rep.update(selected=len(q["items"]), waiting=q["waiting"], resting=q["resting"], held_by_person=q["held"])
     read_sys, conf_sys = reader_system(), confirm_system()
     calls_before = budget.calls
     deadline = budget.started + budget.max_minutes * 60
@@ -1080,7 +1251,8 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
                 if budget.stopped:
                     break
                 continue
-            items, drops, held_items = reader_items(ans, pages)
+            own = f"{c.get('name') or ''} {tag}"
+            items, drops, held_items = reader_items(ans, pages, own)
             drop(drops)
             ed, why = edition_of(ans, pages)
             if not why:
@@ -1118,7 +1290,7 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
                 if budget.stopped:
                     break
                 continue
-            read, why, drops = merge(c, items, ans, ans2, pages, today)
+            read, why, drops = merge(c, items, ans, ans2, pages, today, own)
             drop(drops)
             why = why or _later_hold(c, ed, read)
             if why:
@@ -1282,6 +1454,10 @@ def summary_lines(rep: dict) -> list[str]:
     if rep["refused_hosts"]:
         out.append("  hosts that turned GitHub's network away: "
                    + ", ".join(f"{h['host']} ({h['status']})" for h in rep["refused_hosts"][:40]))
+    if rep.get("held_by_person"):
+        out.append("  never read, a person holds them: " + "; ".join(
+            f"{len(v)} {({'ruled': 'ruled', 'open_problem': 'open problem', 'held_for_owner': 'held for owner'}).get(k, k)}"
+            f" ({', '.join(v[:12])})" for k, v in sorted(rep["held_by_person"].items())))
     for k, what in (("unchanged", "conference(s) whose pages had not changed since they were last read (resting)"),
                     ("resting", "conference(s) resting after a recent try"),
                     ("nothing", "conference(s) whose pages carried nothing both readers could show (resting)"),

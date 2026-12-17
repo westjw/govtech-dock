@@ -5166,6 +5166,15 @@ def _tracked_text(rel: str, blob: bytes) -> str | None:
     return blob.decode("utf-8", "ignore")
 
 
+def _hidden_address(addr: str) -> str:
+    """An address as a public log may show it: its kind (free-mail or other) and the
+    first 12 hex of its sha-256, never the address (whole-scrub review, 2026-12-17)."""
+    a = str(addr or "").strip().lower()
+    free = a.rsplit("@", 1)[-1] in {"gmail.com", "googlemail.com", "yahoo.com", "hotmail.com", "outlook.com",
+                                    "icloud.com", "aol.com", "proton.me", "protonmail.com"}
+    return f"an address ({'free-mail' if free else 'other'}, sha256 {hashlib.sha256(a.encode()).hexdigest()[:12]})"
+
+
 def check_no_person_in_the_repo() -> int:
     """No private individual's address in a file git actually tracks.
 
@@ -5242,6 +5251,12 @@ def check_no_person_in_the_repo() -> int:
     if privacy.redact_deep({"a": [other, {"b": someone}], "n": 1}) != \
             {"a": ["[address removed]", {"b": "[address removed]"}], "n": 1}:
         return fail("privacy.redact_deep does not reach every string")
+    # THE CHECK'S OWN WORDS NEVER CARRY THE ADDRESS IT FOUND (whole-scrub review,
+    # 2026-12-17): its failure lines go to a public Actions log, so an address is named
+    # by its kind and a short sha-256, which a person with the tree can match
+    shown = _hidden_address(someone)
+    if someone in shown or "@" in shown or "acme" in shown or "jane" in shown:
+        return fail("check_no_person_in_the_repo would print the address it found")
     # A SEALED MONTH OF THE JOURNAL ARCHIVE IS READ, decompressed - not
     # passed over as binary the day its rows are sealed
     sealed = gzip.compress(json.dumps({"by": "owner", "why": f"mail {someone}"}).encode() + b"\n")
@@ -5281,13 +5296,13 @@ def check_no_person_in_the_repo() -> int:
             for addr in privacy.addresses(text):
                 if addr.split("@")[-1] in FREEMAIL:
                     errors += fail(
-                        f"{rel} carries {addr}, a personal mailbox, in a PUBLIC "
+                        f"{rel} carries {_hidden_address(addr)}, a personal mailbox, in a PUBLIC "
                         f"repository - raw.githubusercontent serves that file to "
                         f"anyone. Page text belongs in data/site_pages/, which is "
                         f"gitignored for exactly this")
                 else:
                     errors += fail(
-                        f"{rel} carries the address {addr}. No tracked file holds "
+                        f"{rel} carries {_hidden_address(addr)}. No tracked file holds "
                         f"one: a name that is an address is not a company, and a "
                         f"quote that carries one is redacted by privacy.redact "
                         f"before it is written")
@@ -5297,7 +5312,7 @@ def check_no_person_in_the_repo() -> int:
                 text):
             if privacy.is_address(m.group(1)) and rel not in FIXTURES:
                 errors += fail(
-                    f"{rel} attributes a write to {m.group(1)!r}. Authorship "
+                    f"{rel} attributes a write to {_hidden_address(m.group(1))}. Authorship "
                     f"here is a handle: users.json holds email_sha256 and "
                     f"whoami.js resolves it. An address publishes who someone "
                     f"is, in a public repo, on every row they ever ruled")
@@ -103097,6 +103112,181 @@ def check_the_company_page_keeps_itself() -> int:
         errors += fail("closing the extension panel does not forget the scrub target")
     return errors
 
+def _cs_box_problems() -> list:
+    """conference_scrub.parse over the boxes the owner types into the press form (and
+    the environment the workflow hands them in): [] when a plain number is read as
+    itself, an empty box as its default, and anything else - a comma for a point, a
+    word, a sign, an exponent, nan, inf, a figure past the most a run may take, a whole
+    box with a fraction - is refused with exit 2, never read as the default."""
+    import conference_scrub as cs
+    import llm
+    out = []
+
+    def parse(env: dict, *argv):
+        keep = {k: os.environ.get(k) for k in env}
+        os.environ.update(env)
+        err = io.StringIO()
+        try:
+            with contextlib.redirect_stderr(err):
+                return cs.parse(list(argv) + ["--work", tempfile.gettempdir()]), 0
+        except SystemExit as exc:
+            return None, exc.code
+        finally:
+            for k, v in keep.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+    for raw, want in (("1.00", 1.0), (" 1 ", 1.0), ("$1.00", 1.0), ("0", 0.0), (".5", 0.5),
+                      (f"{llm.MAX_SPEND:g}", float(llm.MAX_SPEND))):
+        st, rc = parse({"SCRUB_MAX_USD": raw})
+        if rc or st is None or st.max_usd != want:
+            out.append(f"max_usd {raw!r} was not read as {want} (exit {rc})")
+    st, rc = parse({"SCRUB_MAX_USD": ""})
+    if rc or st is None or st.max_usd != cs.parse(["--work", tempfile.gettempdir()]).max_usd:
+        out.append("an empty max_usd box is not the default")
+    for raw in ("1,00", "one", "-1", "1e9", "nan", "inf", f"{llm.MAX_SPEND + 0.01:g}"):
+        st, rc = parse({"SCRUB_MAX_USD": raw})
+        if rc != 2:
+            out.append(f"max_usd {raw!r} was not refused (exit {rc}, read as {getattr(st, 'max_usd', None)})")
+    for env, label in (({"SCRUB_CARDS_LIMIT": "3x"}, "a stage's limit"), ({"SCRUB_MAX_CALLS": "2.5"}, "max_calls"),
+                       ({"SCRUB_RECHECK_LIMIT": "ten"}, "the recheck's limit")):
+        st, rc = parse(env)
+        if rc != 2:
+            out.append(f"{label} {list(env.values())[0]!r} was not refused (exit {rc})")
+    st, rc = parse({}, "--max-usd", "1,00")
+    if rc != 2:
+        out.append(f"--max-usd 1,00 on the command line was not refused (exit {rc})")
+    return out
+
+
+def check_the_scrub_refuses_a_box_that_is_not_a_plain_number() -> int:
+    """WHOLE-SCRUB REVIEW (2026-12-17). The press form's boxes reach the scrub as text,
+    and a box that did not read as a number fell back to its default: "1,00" (a comma
+    for a point), typed to cap a practice run at a dollar, was read as $5.00, the
+    default - the wrong way for a cap. Now every box (max_usd, max_calls, max_minutes,
+    the recheck's limit and minutes, each stage's limit) is a plain number or empty, or
+    the run exits 2 before anything is fetched; a dollar sign is allowed, a figure past
+    llm.MAX_SPEND is refused. Mutants it catches: a box read leniently again."""
+    import conference_scrub as cs
+    errors = 0
+    for p in _cs_box_problems():
+        errors += fail(f"the scrub's boxes: {p}")
+    keep = cs.plain_number
+
+    def lenient(raw, what, *, whole=False, money=False, ceiling=None):
+        try:
+            return keep(raw, what, whole=whole, money=money, ceiling=ceiling)
+        except ValueError:
+            return None
+    try:
+        cs.plain_number = lenient
+        if not _cs_box_problems():
+            errors += fail("the box check passes a scrub that reads a bad box as its default")
+    finally:
+        cs.plain_number = keep
+    return errors
+
+
+def _scrub_merge_problems() -> list:
+    """merge_data.merge_text on each file the weekly scrub commits that is not keyed by
+    id, with the scrub's commit carried ("ours") onto a desk commit made meanwhile
+    ("theirs"): [] when each side's own change is kept with no conflict, a change both
+    made differently is a conflict, a person's read replaced by its code stays replaced,
+    and no conflict line carries a floor's name."""
+    import merge_data as md
+    name = _SD_PRIVATE[2]
+    out = []
+
+    def run(path, b, o, t):
+        text, conflicts = md.merge_text(path, json.dumps(b, indent=1), json.dumps(o, indent=1),
+                                        json.dumps(t, indent=1))
+        return (json.loads(text) if text else None), conflicts
+    # the catalogue: the scrub stamps one row, the desk dates another and adds a third
+    rows = [{"event_tag": "A 2099", "dates": "May 1, 2099"}, {"event_tag": "B 2099", "dates": "June 1, 2099"}]
+    base = {"note": "n", "conferences": rows}
+    ours = {"note": "n", "conferences": [dict(rows[0], floor_checked_on="2099-01-03"), rows[1]]}
+    theirs = {"note": "n", "conferences": [rows[0], dict(rows[1], dates="June 2-4, 2099"),
+                                           {"event_tag": "C 2099", "dates": "July 1, 2099"}]}
+    got, c = run("data/conferences.json", base, ours, theirs)
+    want = [dict(rows[0], floor_checked_on="2099-01-03"), dict(rows[1], dates="June 2-4, 2099"),
+            {"event_tag": "C 2099", "dates": "July 1, 2099"}]
+    if c or not got or got["conferences"] != want:
+        out.append(f"conferences.json did not merge row by row: {c} {got}")
+    _, c = run("data/conferences.json", base, ours,
+               {"note": "n", "conferences": [dict(rows[0], floor_checked_on="2099-01-04"), rows[1]]})
+    if not c:
+        out.append("conferences.json: one field changed differently on both sides is not a conflict")
+    # a staged floor: each side adds a name; the scrub took a person's name off
+    floor = {"event_tag": "A 2099", "found": True, "exhibitors": [{"name": "Zq One"}, {"name": name}]}
+    got, c = run("data/exhibitors_A_2099.json", floor,
+                 dict(floor, exhibitors=[{"name": "Zq One"}, {"name": "Zq Two"}]),
+                 dict(floor, exhibitors=[{"name": "Zq One"}, {"name": name}, {"name": "Zq Three"}]))
+    if c or not got or [e["name"] for e in got["exhibitors"]] != ["Zq One", "Zq Three", "Zq Two"]:
+        out.append(f"a staged floor did not merge name by name, or kept a name the scrub took off "
+                   f"({len(c)} conflict(s), {len((got or {}).get('exhibitors') or [])} name(s))")
+    _, c = run("data/exhibitors_A_2099.json", floor,
+               dict(floor, exhibitors=[{"name": "Zq One", "is_govtech": True}, {"name": name, "read": {"v": 1}}]),
+               dict(floor, exhibitors=[{"name": "Zq One"}, {"name": name, "read": {"v": 2}}]))
+    if not c or any(name.lower() in x.lower() for x in c):
+        out.append("a staged floor's conflict is not one, or its line carries the name")
+    # the reads trail: the scrub replaced a person's read by its code, the desk added one
+    code = "0123456789abcdef"
+    base_r = [{"file": "exhibitors_A_2099.json", "name": name, "verdict": "unsure"}]
+    got, c = run("data/conference_intake/reads/A_2099.json", base_r,
+                 [{"file": "exhibitors_A_2099.json", "name_sha": code, "verdict": "not_a_company"}],
+                 base_r + [{"file": "exhibitors_A_2099.json", "name": "Zq Four", "verdict": "vendor"}])
+    if c or not got or name in json.dumps(got) or len(got) != 2:
+        out.append(f"the reads trail did not merge read by read, or kept a person's read the scrub replaced: {c}")
+    _, c = run("data/conference_intake/reads/A_2099.json", base_r,
+               [dict(base_r[0], verdict="vendor")], [dict(base_r[0], verdict="supplier")])
+    if not c or any(name.lower() in x.lower() for x in c):
+        out.append("the reads trail's conflict is not one, or its line carries the name")
+    # the date report: confirmations by conference; the drawn counts from the scrub's commit
+    rb = {"generated": "2099-01-01", "total": 2, "stale": [], "undated": [],
+          "confirmed": [{"conference": "A", "state": "confirmed"}]}
+    got, c = run("data/conference_date_report.json", rb,
+                 dict(rb, generated="2099-01-03", total=3, confirmed=rb["confirmed"] + [{"conference": "B",
+                                                                                       "state": "not found"}]),
+                 dict(rb, generated="2099-01-02", confirmed=rb["confirmed"] + [{"conference": "C",
+                                                                                "state": "confirmed"}]))
+    if c or not got or got["generated"] != "2099-01-03" or [r["conference"] for r in got["confirmed"]] != ["A", "C", "B"]:
+        out.append(f"the date report did not merge its confirmations, or its drawn stamp: {c} {got}")
+    # the research candidates: a name each side
+    got, c = run("data/conference_intake/govtech_candidates.json", [{"name": "Zq One"}],
+                 [{"name": "Zq One"}, {"name": "Zq Two"}], [{"name": "Zq One"}, {"name": "Zq Three"}])
+    if c or not got or [r["name"] for r in got] != ["Zq One", "Zq Three", "Zq Two"]:
+        out.append(f"the research candidates did not merge name by name: {c}")
+    return out
+
+
+def check_the_scrub_files_merge_record_by_record() -> int:
+    """WHOLE-SCRUB REVIEW (2026-12-17). The weekly scrub runs for hours and then rebases
+    onto main; merge_decisions.py --resolve settles a conflicted data file through
+    merge_data.merge_text. Its catalogue (a dict holding one list), a staged floor (the
+    same), the reads trail and the research candidates (lists with no ids) and the date
+    report were "changed on both sides and not a shape that merges by record": one row,
+    floor or read the desk committed meanwhile, and the paid run's writes were thrown
+    away for the spend line alone. Now each merges record by record - the catalogue by
+    event tag, a floor by name, a read by (floor, name or code), a candidate by name, the
+    report's lists by conference and its drawn stamp and count from the scrub's commit -
+    and a record both sides changed differently is still a conflict for a person, whose
+    line names a floor's record by a code, never by its name. Mutants it catches: the
+    scrub's shapes not merged by record."""
+    import merge_data as md
+    errors = 0
+    for p in _scrub_merge_problems():
+        errors += fail(f"the scrub's merge: {p}")
+    keep = md._scrub_shape
+    try:
+        md._scrub_shape = lambda *a: None
+        if not _scrub_merge_problems():
+            errors += fail("the scrub merge check passes a merge that knows none of the scrub's shapes")
+    finally:
+        md._scrub_shape = keep
+    return errors
+
+
 def check_the_merge_keeps_both_sides_record_by_record() -> int:
     """merge_data.merge_text, the ONE merge rule the desk publisher and the
     workflows' rebase resolver share (2026-09-28). The admin writes
@@ -117419,11 +117609,17 @@ def check_the_floor_stage_files_intake_only_on_a_readers_verdict_without_the_key
         work.mkdir()
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            got = {r["file"]: r for r in sf.intake([fname, big, menu], work, write=True, runner=runner)}
+            got = {r["file"]: r for r in sf.intake([fname, big, menu], work, write=True, runner=runner,
+                                                   judged={fname: ["Alder Permit Cloud"]})}
         for argv in calls:
-            for flag in ("--no-hq-export", "--only-read", "--quiet", "--report-json"):
+            for flag in ("--no-hq-export", "--only-read", "--quiet", "--report-json", "--only-names"):
                 if flag not in argv:
                     errors += fail(f"intake ran without {flag}: {argv[3:]}")
+        # (whole-scrub review) the names THIS run's readers judged on each floor, and no others
+        named = {pathlib.Path(a[2]).name: json.loads(pathlib.Path(a[a.index("--only-names") + 1]).read_text())
+                 for a in calls if "--only-names" in a}
+        if named.get(fname) != ["Alder Permit Cloud"] or named.get(big) != []:
+            errors += fail(f"intake was not handed this run's judged names alone: {named}")
         if [("--dry-run" in a, pathlib.Path(a[2]).name) for a in calls] != [(True, fname), (False, fname), (True, big)]:
             errors += fail(f"intake did not look first, file the small floor and hold the giant one: "
                            f"{[(('--dry-run' in a), pathlib.Path(a[2]).name) for a in calls]}")
@@ -117489,9 +117685,28 @@ def check_the_floor_stage_files_intake_only_on_a_readers_verdict_without_the_key
         if "Zq" in out or "1 with no reader's verdict (held back)" not in out:
             errors += fail(f"--quiet printed a name, or the held count was not said: {out[-300:]}")
         if set(rep) != {"event", "dry_run", "staged", "tagged", "new_suppliers", "candidates", "unread",
-                        "no_verdict", "marked", "disputed", "tagged_ids"} or rep.get("dry_run") is not True \
-                or "Zq" in json.dumps(rep):
+                        "no_verdict", "older_verdict", "contact", "marked", "disputed", "tagged_ids"} \
+                or rep.get("dry_run") is not True or "Zq" in json.dumps(rep):
             errors += fail(f"--report-json is not counts and ids only: {rep}")
+        # WHOLE-SCRUB REVIEW (2026-12-17): --only-names files a new supplier off THIS run's
+        # verdicts alone - an older one on the same floor (NASWA's hotel loyalty scheme,
+        # read "vendor" by hand and never filed) is held and counted - and a name carrying
+        # a phone number is never filed, whatever was said of it; the name rule's govtech
+        # is still a candidate
+        names = tmp / "names.json"
+        names.write_text(json.dumps(["Zq Read Supplier Nine", "Zq Signs Nine (602) 555-0187"]))
+        nine = floor.read_text()
+        floor.write_text(json.dumps({"event_tag": "GFOA 2026", "found": True, "quality": "read", "exhibitors": [
+            {"name": "Zq Read Supplier Nine", "is_govtech": False, "read": {"verdict": "supplier"}},
+            {"name": "Zq Older Hotel Nine", "is_govtech": False, "read": {"verdict": "vendor"}},
+            {"name": "Zq Signs Nine (602) 555-0187", "is_govtech": False, "read": {"verdict": "supplier"}},
+            {"name": "Zq Guessed Vendor Nine", "is_govtech": True, "is_govtech_why": "name rule"}]}))
+        rc, out, rep = intake("--only-read", "--quiet", "--only-names", str(names))
+        if rc != 0 or (rep.get("new_suppliers"), rep.get("older_verdict"), rep.get("contact"), rep.get("candidates")) \
+                != (1, 1, 1, 1) or "Zq" in out or "555" in out:
+            errors += fail(f"--only-names filed an older verdict or a name with a phone number, or printed one "
+                           f"(rc {rc}): {rep} {out[-200:]}")
+        floor.write_text(nine)
         rc, out, rep = intake()
         if rc != 0 or (rep.get("new_suppliers"), rep.get("candidates"), rep.get("unread")) != (2, 2, 1) \
                 or "Zq Unread Nine" not in out:
@@ -117499,6 +117714,166 @@ def check_the_floor_stage_files_intake_only_on_a_readers_verdict_without_the_key
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     errors += _scrub_real_unchanged(real, "the intake check")
+    return errors
+
+
+def _cs_unread_problems() -> list:
+    """The recheck stages a floor that lists a bare name (a person's, which only a reader
+    tells) and a company name carrying a phone number; then the floor stage runs live
+    (a) with money to read every name, (b) with too little for one call, and the settle
+    step. [] when: no phone reaches any file (the harvest refuses such a name); in (b) the
+    bare name, unread, is in no file the run leaves, the floor's row has its stamp back
+    (due again) and the settle printed counts only; in (a) the names the readers read
+    stay and the row stays stamped."""
+    import conference_scrub as cs
+    name, phone = _SD_PRIVATE[2], _SD_PRIVATE[1]
+    last = name.split()[-1]
+    names = list(_CS_LIST) + [name, f"Kestrel Signs {phone}"]
+    pages = dict(_cs_pages(), **{"https://recheck-fixture.test/exhibitor-list-2099": _cs_good(names)})
+
+    def rule(n, second):
+        if last in n:
+            return ("not_a_company", "high", "person", True)
+        return ("supplier", "high") if "Paving" in n or "Signs" in n else ("vendor", "high")
+    out = []
+    for label, more in (("money to read every name", ()), ("too little money for one call", ("--max-usd", "0.001"))):
+        with _cs_world(_sf_answer(rule), pages=pages) as w:
+            like = (w.tmp / "companies.json").read_text()
+            row0 = next(c for c in json.loads((w.tmp / "conferences.json").read_text())["conferences"]
+                        if c["event_tag"] == "Recheck Expo 2099")
+            _cs_main(w, "--recheck")
+            _cs_keyed(w, "--stages", "floors", *more)
+            main_copy = w.work.parent / f"{w.work.name}-main.json"
+            main_copy.write_text(like)
+            rc, said = _cs_main(w, "--settle", "--like", str(main_copy))
+            main_copy.unlink(missing_ok=True)
+            if rc != 0:
+                out.append(f"{label}: the settle step exited {rc}")
+            hits = {}
+            for f in sorted(w.tmp.rglob("*")):
+                if f.is_file() and f.suffix in (".json", ".jsonl") and "work" not in f.parts:
+                    t = f.read_text(errors="replace")
+                    k = [x for x, v in (("person", last), ("phone", phone)) if v in t]
+                    if k:
+                        hits[str(f.relative_to(w.tmp))] = k
+            if last in said or phone in said:
+                out.append(f"{label}: the settle step printed a name or a phone number")
+            row = next(c for c in json.loads((w.tmp / "conferences.json").read_text())["conferences"]
+                       if c["event_tag"] == "Recheck Expo 2099")
+            floor = w.tmp / "exhibitors_Recheck_Expo_2099.json"
+            kept = [e["name"] for e in json.loads(floor.read_text())["exhibitors"]] if floor.exists() else []
+            if any("phone" in k for k in hits.values()):
+                out.append(f"{label}: a phone number reached {sorted(f for f, k in hits.items() if 'phone' in k)}")
+            if more:
+                if hits:
+                    out.append(f"{label}: an unread name or a phone number was left in {hits}")
+                # (the board's own company is no unread name: read_floor's brief never offers it)
+                if set(kept) - {"Zq Fixture Permit Cloud"} or row.get("floor_checked_on") != row0.get("floor_checked_on"):
+                    out.append(f"{label}: the unread floor kept {len(kept)} name(s) and its row's stamp is "
+                               f"{row.get('floor_checked_on')!r}, not {row0.get('floor_checked_on')!r}: not due again")
+                if "taken off again" not in said:
+                    out.append(f"{label}: the settle step did not say what it took off")
+            else:
+                if any("person" in k for f, k in hits.items() if not f.startswith("conference_intake/reads")):
+                    out.append(f"{label}: the person reached {hits}")
+                if "Alder Permit Cloud" not in kept or row.get("floor_checked_on") != _CS_TODAY.isoformat():
+                    out.append(f"{label}: the names the readers read were taken off, or the row was unstamped "
+                               f"({len(kept)} kept, stamp {row.get('floor_checked_on')!r})")
+    return out
+
+
+def check_the_scrub_commits_no_unread_name_and_no_phone() -> int:
+    """WHOLE-SCRUB REVIEW (2026-12-17). The recheck stages a floor's names, and the floor
+    stage's readers are what tell a person's name from a company's. When the readers did
+    not get to a name this run (the cap, the clock, the money), the staged floor was
+    committed with that name raw - a person's among them, in a public file. And a name
+    carrying a phone number ("<a sign company> (602) 555-0187") reached the reads trail,
+    the floor and suppliers.json. Now the harvest refuses a name with a phone number
+    (sweep_exhibitors.looks_like_a_name, privacy.phone_in, which matches review_roles'
+    patterns), intake never files one (privacy.contact_in), and the settle step of a live
+    run takes off every name the recheck added that no reader got to and gives the row
+    its stamp back, so it is due, staged and read next week (unread_new_off, from the
+    recheck's codes-only pre-image in the work folder). Mutants it catches: no settle
+    take-off; the harvest taking a phone; privacy's phone patterns drifting from
+    review_roles'."""
+    import conference_scrub as cs
+    import privacy
+    import review_roles as rr
+    import sweep_exhibitors as sweep
+    errors = 0
+    real = _scrub_real_bytes()
+    if (privacy.PHONE.pattern, privacy.INTL_PHONE.pattern) != (rr._PHONE.pattern, rr._INTL_PHONE.pattern):
+        errors += fail("privacy's phone patterns are not review_roles' own")
+    for p in _cs_unread_problems():
+        errors += fail(f"the recheck's unread names: {p}")
+    keep_off, keep_phone = cs.unread_new_off, privacy.phone_in
+    for label, owner, name, mutant in (("no settle take-off", cs, "unread_new_off", lambda st: (0, 0)),
+                                       ("the harvest taking a phone", privacy, "phone_in", lambda t: False)):
+        try:
+            setattr(owner, name, mutant)
+            if not _cs_unread_problems():
+                errors += fail(f"the unread-name check passes {label}")
+        finally:
+            cs.unread_new_off, privacy.phone_in = keep_off, keep_phone
+    if sweep.looks_like_a_name(f"Kestrel Signs {_SD_PRIVATE[1]}") or not sweep.looks_like_a_name("Kestrel Signs"):
+        errors += fail("the harvest's name rule takes a name with a phone number, or refuses one without")
+    errors += _scrub_real_unchanged(real, "the unread-name check")
+    return errors
+
+
+# THE NAME FIELDS OF THE FILES THE SCRUB WRITES (whole-scrub review): a phone number
+# reached three of them through a name; none may carry an address or a phone number
+_CONTACT_NAME_KEYS = {"name", "names", "also_known_as", "company", "exhibitor", "supplier"}
+
+
+def _contact_names(data: pathlib.Path) -> dict:
+    """{file: how many name fields carry an address or a phone number}, over the staged
+    floors, the reads trail, the candidates, suppliers.json and companies.json under
+    `data`. Counts only: a hit is never printed."""
+    import privacy
+    files = [*sorted(data.glob("exhibitors_*.json")), *sorted((data / "conference_intake" / "reads").glob("*.json")),
+             data / "conference_intake" / "govtech_candidates.json", data / "suppliers.json", data / "companies.json"]
+    out: dict = {}
+
+    def walk(x, key, f):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                walk(v, k, f)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v, key, f)
+        elif isinstance(x, str) and key in _CONTACT_NAME_KEYS and privacy.contact_in(x):
+            out[f] = out.get(f, 0) + 1
+    for f in files:
+        try:
+            doc = json.loads(f.read_text())
+        except (OSError, ValueError):
+            continue
+        walk(doc, None, str(f.relative_to(data)))
+    return out
+
+
+def check_no_name_the_scrub_files_carries_a_contact() -> int:
+    """THE GATE, on the repository's own data (whole-scrub review, 2026-12-17): no name
+    field in a file the scrub writes - a staged floor, the reads trail, the research
+    candidates, suppliers.json, companies.json - carries somebody's e-mail address or a
+    phone number. Measured 2026-12-17: 0 of 36,210 name fields. A failure prints the file
+    and a count, never the name. Proved on a planted copy, which must be counted."""
+    errors = 0
+    for f, n in sorted(_contact_names(DATA).items()):
+        errors += fail(f"{f}: {n} name field(s) carry an address or a phone number (not printed)")
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-contact-names-"))
+    try:
+        (tmp / "conference_intake" / "reads").mkdir(parents=True)
+        (tmp / "exhibitors_Zq_2099.json").write_text(json.dumps({"exhibitors": [
+            {"name": f"Kestrel Signs {_SD_PRIVATE[1]}"}, {"name": "Kestrel Signs"}]}))
+        (tmp / "suppliers.json").write_text(json.dumps([{"name": "Zq Fixture", "also_known_as": ["Zq +44 20 7946 0958"]},
+                                                       {"name": "Zq", "website": "https://x.test/5550187602"}]))
+        got = _contact_names(tmp)
+        if got != {"exhibitors_Zq_2099.json": 1, "suppliers.json": 1}:
+            errors += fail(f"the gate does not count a planted phone in a name (or counts a site): {got}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     return errors
 
 
@@ -118055,6 +118430,15 @@ def _cs_workflow_problems(yml: str) -> list:
     if need - set(k.get("env") or {}):
         out.append(f"the scrub step is not handed {sorted(need - set(k.get('env') or {}))}: a dry-run press "
                    f"or a box he set would not reach the run")
+    # THE REACH PRESS RUNS IN THE RECHECK STEP (whole-scrub review): its stages' queues are
+    # cut at the limits in his boxes, so that step is handed every one of them
+    rstep = next((st for st in steps if st.get("id") == "recheck"), {})
+    rneed = {"SCRUB_DRY_RUN", "SCRUB_REACH_ONLY", "SCRUB_STAGES", "SCRUB_RECHECK_LIMIT",
+             *(f"SCRUB_{s.upper()}_LIMIT" for s in sc.STAGES)}
+    if rneed - set(rstep.get("env") or {}):
+        out.append(f"the recheck step, where a reach press fetches, is not handed "
+                   f"{sorted(rneed - set(rstep.get('env') or {}))}: the press would fetch the default queues, "
+                   f"not the ones his boxes set")
 
     def at(i_want):
         return next((i for i, st in enumerate(steps) if i_want(st)), -1)
@@ -118219,10 +118603,17 @@ _CS_WF_MUTANTS = [
     ("a second permission", "permissions:\n  contents: write\n", "permissions:\n  contents: write\n  issues: write\n"),
     ("a run cancelled mid-way", "cancel-in-progress: false", "cancel-in-progress: true"),
     ("another concurrency group", "group: govtech-dock-data", "group: govtech-dock-scrub"),
-    ("the key on the recheck too", "          SCRUB_RECHECK_LIMIT: ${{ inputs.recheck_limit }}\n        run: |\n"
+    ("the key on the recheck too", "          SCRUB_FACTS_LIMIT: ${{ inputs.facts_limit }}\n        run: |\n"
                                    "          python scripts/conference_scrub.py --recheck",
-     "          SCRUB_RECHECK_LIMIT: ${{ inputs.recheck_limit }}\n          ANTHROPIC_API_KEY: "
+     "          SCRUB_FACTS_LIMIT: ${{ inputs.facts_limit }}\n          ANTHROPIC_API_KEY: "
      "${{ secrets.ANTHROPIC_API_KEY }}\n        run: |\n          python scripts/conference_scrub.py --recheck"),
+    # (whole-scrub review) a reach press that fetches the default queues, not his boxes
+    ("the recheck step not handed the limits a reach press reads",
+     "          SCRUB_RECHECK_LIMIT: ${{ inputs.recheck_limit }}\n          SCRUB_FLOORS_LIMIT: ${{ inputs.floors_limit }}\n"
+     "          SCRUB_CARDS_LIMIT: ${{ inputs.cards_limit }}\n          SCRUB_DATES_LIMIT: ${{ inputs.dates_limit }}\n"
+     "          SCRUB_FACTS_LIMIT: ${{ inputs.facts_limit }}\n        run: |\n          python scripts/conference_scrub.py --recheck",
+     "          SCRUB_RECHECK_LIMIT: ${{ inputs.recheck_limit }}\n        run: |\n"
+     "          python scripts/conference_scrub.py --recheck"),
     ("no --require-key", "python scripts/conference_scrub.py --require-key", "python scripts/conference_scrub.py"),
     ("the dry-run box not handed to the scrub",
      "ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}\n          SCRUB_MAX_USD: ${{ inputs.max_usd }}\n"
@@ -118283,9 +118674,9 @@ _CS_WF_MUTANTS = [
     ("the key handed to every step at job level, in bracket form", "      TZ: America/New_York\n",
      "      TZ: America/New_York\n      ANTHROPIC_API_KEY: ${{ secrets['ANTHROPIC_API_KEY'] }}\n"),
     ("every secret handed to the recheck step",
-     "          SCRUB_RECHECK_LIMIT: ${{ inputs.recheck_limit }}\n        run: |\n"
+     "          SCRUB_FACTS_LIMIT: ${{ inputs.facts_limit }}\n        run: |\n"
      "          python scripts/conference_scrub.py --recheck",
-     "          SCRUB_RECHECK_LIMIT: ${{ inputs.recheck_limit }}\n          ALL: ${{ toJSON(secrets) }}\n"
+     "          SCRUB_FACTS_LIMIT: ${{ inputs.facts_limit }}\n          ALL: ${{ toJSON(secrets) }}\n"
      "        run: |\n          python scripts/conference_scrub.py --recheck"),
     ("a box set for every step at job level", "      TZ: America/New_York\n",
      "      TZ: America/New_York\n      SCRUB_DRY_RUN: \"false\"\n"),
@@ -119716,16 +120107,19 @@ def _sc_second_of(a: dict) -> dict:
             "why": a.get("why"), "quote": a.get("evidence"), "quote_url": a.get("evidence_url")}
 
 
-def _sc_answer(first, second=None, repair=None):
+def _sc_answer(first, second=None, repair=None, *, flags: bool = True):
     """A stub model for the card stage, told apart by its prompts (the fake API passes
     no kind): `first(name, urls)` the researcher's answer, `repair(name, urls, user)`
     the repair's (default: first's), `second(name, urls)` the blind second reader's
     (default: agreeing with what `first` gives for the same page, never read off the
-    first answer the stage got)."""
+    first answer the stage got). `flags`: a second reader's answer that leaves out its
+    person flag says "person": false (whole-scrub review: a flag not exactly false holds
+    the card; these fixtures' second readers saw no person)."""
     def answer(system, user, kind):
         name, urls = _SC_NAME.search(user).group(1), _SC_PAGE.findall(user)
         if "SECOND READER of one company" in system:
-            return second(name, urls) if second else _sc_second_of(first(name, urls))
+            got = second(name, urls) if second else _sc_second_of(first(name, urls))
+            return dict(got, person=got.get("person", False)) if flags and isinstance(got, dict) else got
         if "YOUR FIRST ANSWER WAS REFUSED" in user:
             return repair(name, urls, user) if repair else first(name, urls)
         return first(name, urls)
@@ -119822,6 +120216,147 @@ def _sc_run(w, **kw) -> dict:
     w.printed = io.StringIO()
     with contextlib.redirect_stdout(w.printed), contextlib.redirect_stderr(w.printed):
         return scc.run(sc.Budget(5.0), w.work, today=_CS_TODAY, **kw)
+
+
+def _sc_person_problems() -> list:
+    """Live card runs of one candidate whose own pages tie it to a named person the
+    researcher did not flag: [] when the card is never written (not in the proposal
+    store, the board, the journal or what the run printed) and is counted withheld - by
+    the maker rule ("built by <a name>"), by the second reader's person flag, and when the
+    second reader gives no flag at all - while the same company's clean card lands."""
+    name = _SD_PRIVATE[2]
+    last = name.split()[-1]
+    co = "Permitly Cloud"
+    maker = f"{co}, built by {name}, sells permit and licensing software to cities and counties across Ohio."
+    subject = f"{name} and a small team sell {co} permit and licensing software to cities and counties in Ohio."
+    clean = _sc_buys(co)
+    out = []
+    for label, line, over, lands in (("a maker's name the researcher did not flag", maker, {}, False),
+                                     ("a name as its line's subject, which the second reader flags", subject,
+                                      {"person": True}, False),
+                                     ("a second reader that gives no person flag", clean, {"person": None}, False),
+                                     ("the clean card, the second reader seeing no person", clean, {}, True)):
+        cand = _sc_candidate(co)
+        url = cand["website"]
+
+        def first(n, urls, line=line):
+            return _sc_card(line, urls[0], person=False)
+
+        def second(n, urls, over=over):
+            got = dict(_sc_second_of(first(n, urls)), **over)
+            return {k: v for k, v in got.items() if v is not None or k != "person"}
+        with _sc_world([cand], {url: _sc_site(co, lines=[line])}, _sc_answer(first, second,
+                                                                            flags="person" not in over)) as w:
+            rep = _sc_run(w)
+            store = json.dumps(_sc_store(w))
+            board = (w.tmp / "companies.json").read_text()
+            journal = (w.tmp / "admin_journal.jsonl").read_text() if (w.tmp / "admin_journal.jsonl").exists() else ""
+            where = [x for x, t in (("the store", store), ("the board", board), ("the journal", journal),
+                                    ("what it printed", w.printed.getvalue())) if last in t]
+            if lands:
+                if not rep.get("landed") or rep.get("withheld"):
+                    out.append(f"{label}: it did not land ({rep.get('landed')}, withheld {rep.get('withheld')})")
+            else:
+                if where:
+                    out.append(f"{label}: the person reached {where}")
+                if rep.get("landed") or not rep.get("withheld"):
+                    out.append(f"{label}: landed {rep.get('landed')}, withheld {rep.get('withheld')}")
+    return out
+
+
+def check_the_card_second_reader_can_hold_a_person() -> int:
+    """WHOLE-SCRUB REVIEW (2026-12-17). Only the card researcher answered a person flag;
+    the blind second reader was never asked, and code reads a name only beside a title, an
+    honorific or "founded by". So "<a company>, built by <a name>, sells ..." - a researcher
+    that missed the name - was written to agent_proposals.json and the journal, both
+    public. Now the second reader answers "person" and a card whose flag is not exactly
+    false is taken back before anything is written and rests, held; and a maker's verb
+    ("built by", "developed by" ...) before two or three capitalised words with no word of
+    a company's in them is a person named as its maker (0 of the real cards' lines).
+    Mutants it catches: the second reader's flag ignored; no maker rule."""
+    import scrub_cards as scc
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _sc_person_problems():
+        errors += fail(f"the card stage's person: {p}")
+    keep_says, keep_maker = scc.second_says_person, scc._BY_MAKER
+    for label, name, mutant in (("the second reader's flag ignored", "second_says_person", lambda a: False),
+                                ("no maker rule", "_BY_MAKER", re.compile(r"(?!x)x"))):
+        try:
+            setattr(scc, name, mutant)
+            if not _sc_person_problems():
+                errors += fail(f"the card person check passes {label}")
+        finally:
+            scc.second_says_person, scc._BY_MAKER = keep_says, keep_maker
+    for ok in ("Fire RMS built by Alpine Software for fire departments.", "The product is built by Exygy.",
+               "Reporting built by MobileTouch EMS and MobileTouch Fire."):
+        if scc.private_problem({"evidence": ok, "name": "Zq"}):
+            errors += fail(f"the maker rule takes a company for a person: {ok!r}")
+    errors += _scrub_real_unchanged(real, "the card person check")
+    return errors
+
+
+def _sc_held_problems() -> list:
+    """A live card run whose card the scrub's filters hold (the readers' sectors split):
+    [] when the card in the store carries held_by_scrub with its code and day, does not
+    pass promote_cards' test, is in no count of the owner's held pile, and a bare --land
+    (keys=None) after a gate leaves it pending; and the gate prints it as an exception."""
+    import promote_cards as pcd
+    co = "Heldly Permits"
+    other = next(x["name"] for x in json.loads((DATA / "schema.json").read_text())["sectors"]
+                 if x["name"] != _SC_SECTOR)
+    cand = _sc_candidate(co)
+    first = (lambda n, urls: _sc_card(_sc_buys(co), urls[0], person=False))
+    second = (lambda n, urls: dict(_sc_second_of(first(n, urls)), sector=other))
+    out = []
+    with _sc_world([cand], {cand["website"]: _sc_site(co)}, _sc_answer(first, second)) as w:
+        rep = _sc_run(w)
+        store = _sc_store(w)
+        k, p = next(((k, p) for k, p in store.items() if isinstance(p, dict) and p.get("name") == co), (None, {}))
+        if [h.get("code") for h in rep.get("held") or []] != ["sector_split"]:
+            out.append(f"the fixture's card was not held as sector_split ({rep.get('held')}), so this proves nothing")
+        mark = p.get("held_by_scrub") or {}
+        if mark.get("code") != "sector_split" or mark.get("day") != _CS_TODAY.isoformat():
+            out.append(f"the held card carries no held_by_scrub mark: {mark}")
+        if pcd.passes(p):
+            out.append("a card the scrub held passes promote_cards' test")
+        if sum(1 for _k, q in pcd.pending(store) if pcd.passes(q)):
+            out.append("a card the scrub held is counted in the owner's held pile")
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            pcd.gate(store)
+            res = pcd.land(store, "agent:selftest")
+        if res["landed"] or _sc_store(w).get(k, {}).get("status") != "pending":
+            out.append(f"a bare --land took a card the scrub held ({res['landed']} landed)")
+        if "Held by the weekly scrub" not in printed.getvalue():
+            out.append("the gate does not show the scrub's held cards as exceptions")
+    return out
+
+
+def check_a_card_the_scrub_holds_is_never_landed_by_hand() -> int:
+    """WHOLE-SCRUB REVIEW (2026-12-17). A card the scrub's own filters held (a quote that
+    names no SLED buyer, the readers' sectors split, a name spelled differently, not this
+    board) was left pending as it stood - high, verified, agreed - so promote_cards.passes
+    said yes: next week's run counted it in the owner's held pile, and a bare --land
+    --all-gated would have landed it. Now the stage writes `held_by_scrub` {code, day} on
+    it (through the journal), passes() refuses it, the gate prints it first as an
+    exception, and a later run whose filters pass it takes the mark off before it lands.
+    Mutants it catches: passes() blind to the mark."""
+    import promote_cards as pcd
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _sc_held_problems():
+        errors += fail(f"a card the scrub held: {p}")
+    keep = pcd.passes
+    try:
+        pcd.passes = lambda p: dict.get(p, "status") == "pending" and p.get("confidence") == "high" \
+            and p.get("evidence_verified") is True and (p.get("second_read") or {}).get("agree") is True
+        if not _sc_held_problems():
+            errors += fail("the held-card check passes a passes() blind to the scrub's mark")
+    finally:
+        pcd.passes = keep
+    errors += _scrub_real_unchanged(real, "the held-card check")
+    return errors
 
 
 def _sc_store(w) -> dict:
@@ -122693,6 +123228,9 @@ _FX_CLOSES = "Exhibit booth registration closes March 15, 2099 for all exhibitor
 _FX_TWICE = "Early bird exhibitor registration ends March 1, 2099 (it ended March 1, 2098 last year)."
 _FX_OLDRATE = "The 2098 exhibit booth rate was $2,800 per booth."
 _FX_ORGLINE = "More than 6,000 attendees join the Gamma League of Cities each year."
+# (whole-scrub review) a deadline's words with no date, and a date with other words
+_FX_SOON = "Early bird exhibitor registration ends when the hall is full."
+_FX_HOTEL = "Hotel rooms at the Gamma Inn are held until March 1, 2099."
 # the hand brief's RULES as they were before round 5 split them (sha-256): a hand agent's
 # prompt must print exactly as before
 _FX_RULES_SHA = "ba0aa650b9b6e6060e3f8c2d03a80599cc4658abd5a04095e3e8c35e6508311b"
@@ -122772,14 +123310,33 @@ def _fx_confirm(user: str, *, keep=True, confirmed=True, edition: str = "2099", 
             "edition_quote": edition_quote, "items": items, "confirmed": confirmed}
 
 
-def _fx_answer(read=None, confirm=None):
+def _fx_flags(ans):
+    """`ans` with "person": false on every item that does not say (whole-scrub review: a
+    reader answers the flag on every item, and an item whose flag is not exactly false is
+    dropped). The fixtures' readers are readers that saw no person; a check of the flag
+    itself asks with flags=False."""
+    if not isinstance(ans, dict):
+        return ans
+    ans = dict(ans)
+    for g in ("costs", "links", "deadlines", "items"):
+        if isinstance(ans.get(g), list):
+            ans[g] = [dict(x, person=x.get("person", False)) if isinstance(x, dict) else x for x in ans[g]]
+    if isinstance(ans.get("audience"), dict):
+        ans["audience"] = dict(ans["audience"], person=ans["audience"].get("person", False))
+    return ans
+
+
+def _fx_answer(read=None, confirm=None, *, flags: bool = True):
     """answer(system, user, kind) for the fake API: the facts reader's and confirmer's,
-    each a function of the user message; {} to every other reader."""
+    each a function of the user message; {} to every other reader. `flags`: every item
+    the answer leaves unflagged says "person": false (_fx_flags)."""
     def answer(system, user, kind):
         if "SECOND READER of one conference's facts" in system:
-            return confirm(user) if confirm else _fx_confirm(user)
+            got = confirm(user) if confirm else _fx_confirm(user)
+            return _fx_flags(got) if flags else got
         if "You read one conference's OWN pages" in system:
-            return read(user) if read else _fx_read(user)
+            got = read(user) if read else _fx_read(user)
+            return _fx_flags(got) if flags else got
         return {}
     return answer
 
@@ -122951,8 +123508,8 @@ def check_the_ci_facts_read_lands_only_what_both_readers_show_on_the_page() -> i
         d = re.sub(r"\D", "", str(s or ""))
         return {d[i:j] for i in range(len(d)) for j in range(i + 1, len(d) + 1)}
 
-    def model_source(kind, x, pages):
-        got, why = keep_ground(kind, x, pages)
+    def model_source(kind, x, pages, own=""):
+        got, why = keep_ground(kind, x, pages, own)
         return (dict(got, source=x["source"]) if got and x.get("source") else got), why
 
     def one_word(c):
@@ -123043,8 +123600,14 @@ def _fx_confirm_problems() -> list:
             "quote": home_line}), None, _fx_pages(home_extra=f"<p>{home_line}</p>"), lambda f: not f.get("costs")),
         ("keeps the booth's price with a line of the page naming last year", lambda u: with_(u, c1={
             "quote": last_year}), None, _fx_pages(extra=f"<p>{last_year}</p>"), lambda f: not f.get("costs")),
+        # (whole-scrub review: a line that holds what the deadline is for and no date, so
+        # what is checked is the date alone)
         ("keeps the deadline with a line of the page that holds no date", lambda u: with_(u, d1={
-            "quote": _FX_BOOTH}), None, None, lambda f: not f.get("deadlines")),
+            "quote": _FX_SOON}), None, _fx_pages(extra=f"<p>{_FX_SOON}</p>"), lambda f: not f.get("deadlines")),
+        # (whole-scrub review) ... and a line that holds the date and not what it is for
+        ("keeps the deadline with a line of the page that holds its date and not what it is for",
+         lambda u: with_(u, d1={"quote": _FX_HOTEL}), None, _fx_pages(extra=f"<p>{_FX_HOTEL}</p>"),
+         lambda f: not f.get("deadlines")),
         ("keeps who attends with a line of the page that holds no head count", lambda u: with_(u, a1={
             "quote": _FX_BOOTH}), None, None, lambda f: not f.get("audience")),
         ("says keep: false on the prospectus link", lambda u: with_(u, l1={"keep": False}), None, None,
@@ -123095,37 +123658,38 @@ def check_the_ci_facts_read_never_lands_on_the_readers_word() -> int:
         errors += fail(f"the facts stage's second reader: {p}")
     keep_merge, keep_items = sfx.merge, sfx.confirmed_items
 
-    def flag_through(c, items, first, second, pages, today):
+    def flag_through(c, items, first, second, pages, today, own=""):
         if isinstance(second, dict) and second.get("confirmed") is not True and (first or {}).get("confirmed") is True:
             second = dict(second, confirmed=True)
-        return keep_merge(c, items, first, second, pages, today)
+        return keep_merge(c, items, first, second, pages, today, own)
 
-    def silent_agrees(ans, items, pages, edition=""):
+    def silent_agrees(ans, items, pages, edition="", own=""):
         a = dict(ans) if isinstance(ans, dict) else {}
         ids = {x.get("id") for x in a.get("items") or [] if isinstance(x, dict)}
-        a["items"] = list(a.get("items") or []) + [{"id": it["id"], "keep": True, "quote": it["item"].get("quote", "")}
+        a["items"] = list(a.get("items") or []) + [{"id": it["id"], "keep": True, "person": False,
+                                                    "quote": it["item"].get("quote", "")}
                                                    for it in items if it["id"] not in ids]
-        return keep_items(a, items, pages, edition)
+        return keep_items(a, items, pages, edition, own)
 
     def loosened(owner, name, value):
-        def items_(ans, items, pages, edition=""):
+        def items_(ans, items, pages, edition="", own=""):
             was = getattr(owner, name)
             setattr(owner, name, value)
             try:
-                return keep_items(ans, items, pages, edition)
+                return keep_items(ans, items, pages, edition, own)
             finally:
                 setattr(owner, name, was)
         return items_
 
-    def any_page(ans, items, pages, edition=""):
+    def any_page(ans, items, pages, edition="", own=""):
         every = "\n".join(p.get("text") or "" for p in pages)
-        return keep_items(ans, items, [dict(p, text=every) for p in pages], edition)
+        return keep_items(ans, items, [dict(p, text=every) for p in pages], edition, own)
 
-    def link_kept(ans, items, pages, edition=""):
+    def link_kept(ans, items, pages, edition="", own=""):
         a = dict(ans) if isinstance(ans, dict) else {}
         a["items"] = [dict(x, keep=True) if isinstance(x, dict) and str(x.get("id", "")).startswith("l") else x
                       for x in a.get("items") or []]
-        return keep_items(a, items, pages, edition)
+        return keep_items(a, items, pages, edition, own)
     all_fields = (lambda a: ({k: a[k] for k in ("attendance", "who", "vendors", "organiser") if a.get(k)}, []))
     for label, name, mutant in (("the reader's own confirmed copied through", "merge", flag_through),
                                 ("a silent confirmer taken as agreement", "confirmed_items", silent_agrees),
@@ -123778,16 +124342,20 @@ def check_the_facts_stage_writes_no_page_words_or_people() -> int:
     real = _scrub_real_bytes()
     for p in _fx_private_problems():
         errors += fail(f"the facts stage's public words: {p}")
-    keep_person, keep_page, keep_lines = sfx.person_in, sfx.person_page, sfx.summary_lines
-    for label, name, mutant in (("a stage with no person check", "person_in", lambda text, page_text: False),
-                                ("a person's own page by its address taken for a contact link", "person_page",
-                                 lambda url: False)):
+    keep_person, keep_page, keep_lines, keep_bare = sfx.person_in, sfx.person_page, sfx.summary_lines, sfx.bare_person
+    # (whole-scrub review: "no person check" is neither person_in's signals nor the bare
+    # name behind a word that introduces a person, which catches "ask <name>" too)
+    for label, mutants in (("a stage with no person check", (("person_in", lambda text, page_text: False),
+                                                              ("bare_person", lambda text, own="": False))),
+                           ("a person's own page by its address taken for a contact link",
+                            (("person_page", lambda url: False),))):
         try:
-            setattr(sfx, name, mutant)
+            for name, mutant in mutants:
+                setattr(sfx, name, mutant)
             if not _fx_private_problems():
                 errors += fail(f"the facts privacy check passes {label}")
         finally:
-            sfx.person_in, sfx.person_page = keep_person, keep_page
+            sfx.person_in, sfx.person_page, sfx.bare_person = keep_person, keep_page, keep_bare
     try:
         sfx.summary_lines = lambda rep: keep_lines(rep) + [f"  held: For a booth ask {_SD_PRIVATE[2]}"]
         if not _fx_private_problems():
@@ -123795,6 +124363,318 @@ def check_the_facts_stage_writes_no_page_words_or_people() -> int:
     finally:
         sfx.summary_lines = keep_lines
     errors += _scrub_real_unchanged(real, "the facts privacy check")
+    return errors
+
+
+def _fx_whole_scrub_cases() -> list:
+    """(label, read, confirm, pages, flags, want) for _fx_bare_name_problems: each a live
+    facts run that offers ONE fact the whole-scrub review (2026-12-17) found filed; `want`
+    is (the kind that must be gone, the drop code it must be counted under), and the rest
+    of the read lands."""
+    name = _SD_PRIVATE[2]
+    slug = name.lower().replace(" ", "-")
+    invoiced = f"A 10x10 exhibit booth for members is $2,950 per booth, invoiced by {name}."
+    goes_to = f"Booth forms go to {name} and early bird exhibitor registration ends March 1, 2099."
+    subject = f"{name} assigns every $2,950 booth in the order paid."
+    counted = f"More than 6,000 attendees attend each year, hosted by {name}."
+
+    def cost(line, **kw):
+        def read(u):
+            return _fx_read(u, costs=[dict({"what": "Exhibit booth, 10x10, member", "amount": "$2,950", "quote": line,
+                                            "page": _fx_pno(u, _FX_EX)}, **kw)])
+        return read
+
+    def on_page(page_url):
+        def read(u):
+            n = _fx_pno(u, page_url)
+            a = _fx_read(u)
+            if n:
+                a["costs"] = [dict(a["costs"][0], page=n)]
+            return a
+        return read
+    bio = f"{_FX_SITE}/expo/{slug}"
+    bio_page = _sd_page("Exhibit sales", f"<h1>Exhibit sales 2099</h1><p>{_FX_BOOTH}</p><p>{_FX_EARLY}</p>")
+    folder = f"{_FX_SITE}/expo/contacts/{slug}"
+    rep_link = f"{_FX_SITE}/expo/booth-desk?rep={slug}"
+
+    def confirm_flags(u):
+        c = _fx_confirm(u)
+        c["items"] = [dict(x, person=True) if x["id"] == "c1" else x for x in c["items"]]
+        return c
+    return [
+        ("a price whose quote says who invoices it", cost(invoiced), None, _fx_pages(extra=f"<p>{invoiced}</p>"), True,
+         ("costs", "person")),
+        ("a deadline whose quote says who the forms go to",
+         lambda u: _fx_read(u, deadlines=[{"what": "Early bird exhibitor registration ends", "date": "2099-03-01",
+                                           "quote": goes_to, "page": _fx_pno(u, _FX_EX)}]),
+         lambda u: dict(_fx_confirm(u), items=[dict(x, quote=goes_to) if x["id"] == "d1" else x
+                                               for x in _fx_confirm(u)["items"]]),
+         _fx_pages(extra=f"<p>{goes_to}</p>"), True, ("deadlines", "person")),
+        ("who attends whose quote says who hosts it",
+         lambda u: _fx_read(u, audience={"attendance": "6,000 attendees", "quote": counted, "page": _fx_pno(u, _FX_EX)}),
+         None, _fx_pages(extra=f"<p>{counted}</p>"), True, ("audience", "person")),
+        ("a price whose quote names a person as its subject, which the reader flags",
+         cost(subject, what="booth", person=True), None,
+         _fx_pages(extra=f"<p>{subject}</p>"), True, ("costs", "person")),
+        ("a price the confirmer flags as a person's", None, confirm_flags, _fx_pages(), True, ("costs", "person")),
+        ("a price whose reader answers no person flag at all", cost(_FX_BOOTH, person=None), None, _fx_pages(), True,
+         ("costs", "person")),
+        ("a booth link whose address names its rep",
+         lambda u: _fx_read(u, links=[{"kind": "booth", "url": rep_link, "page": _fx_pno(u, _FX_URL)}]), None,
+         _fx_pages(home_links=((rep_link.replace(_FX_SITE, ""), "Book a booth"),)), True, ("links", "person")),
+        ("a price read off a person's own page linked as exhibit sales", on_page(bio), None,
+         dict(_fx_pages(home_links=((bio.replace(_FX_SITE, ""), "Exhibit sales"),)), **{bio: bio_page}), True,
+         ("costs", "person")),
+        ("a page in a folder of contacts, linked as exhibit sales", on_page(folder), None,
+         dict(_fx_pages(home_links=((folder.replace(_FX_SITE, ""), "Exhibit sales"),)), **{folder: bio_page}), True,
+         (folder, "never_asked")),
+        ("a deadline whose what is the reader's own prose",
+         lambda u: _fx_read(u, deadlines=[{"what": "Early bird ends; the model thinks it may move", "date": "2099-03-01",
+                                           "quote": _FX_EARLY, "page": _fx_pno(u, _FX_EX)}]), None, _fx_pages(), True,
+         ("deadlines", "not_what")),
+        ("a deadline whose what names a person no page prints",
+         lambda u: _fx_read(u, deadlines=[{"what": f"Early bird ends ({name} assigns booths)", "date": "2099-03-01",
+                                           "quote": _FX_EARLY, "page": _fx_pno(u, _FX_EX)}]), None, _fx_pages(), True,
+         ("deadlines", "not_what")),
+        ("a price whose amount carries the reader's words", cost(_FX_BOOTH, amount="$2,950 (my guess)"), None,
+         _fx_pages(), True, ("costs", "amount_words")),
+        ("a price whose amount names a person no page prints", cost(_FX_BOOTH, amount=f"$2,950 via {name}"), None,
+         _fx_pages(), True, ("costs", "amount_words")),
+        ("a head count whose words name a person no page prints",
+         lambda u: _fx_read(u, audience={"attendance": f"6,000 attendees, counted by {name}", "quote": _FX_ATTEND,
+                                         "page": _fx_pno(u, _FX_EX)}), None, _fx_pages(), True, ("audience", None)),
+    ]
+
+
+def _fx_bare_name_problems() -> list:
+    """Each _fx_whole_scrub_cases run: [] when the one fact is gone from the facts file,
+    counted under its code, the name and its address-spelling are in no file the scrub
+    writes nor the journal nor the summary, and the rest of the read still lands - and
+    the plain fixture (a "6,000+ attendees" head count, a "$2,950 / $3,400" amount) still
+    lands whole, so the cases prove something. And the strict door refuses the same
+    words handed to it as a read (conference_facts.check_read(strict=True))."""
+    import conference_facts as cf
+    import scrub_common as sc
+    import scrub_facts as sfx
+    name = _SD_PRIVATE[2]
+    slug = name.lower().replace(" ", "-")
+    out = []
+    with _fx_world([_fx_row()], _fx_pages(), _fx_answer()) as w:
+        _fx_run(w)
+        good = _fx_facts(w).get("Gamma Expo 2099") or {}
+    if cf.size(good) != 4 or (good.get("audience") or {}).get("attendance") != "6,000+ attendees":
+        return [f"the plain fixture did not land whole ({cf.size(good)} facts), so the cases prove nothing"]
+    if not cf.amount_is_the_pages("$2,950 / $3,400", f"{_FX_BOOTH} {_FX_NONMEM}"):
+        out.append("an amount of two sums its quote states, with a slash between, is refused")
+    for label, read, confirm, pages, flags, (gone, code) in _fx_whole_scrub_cases():
+        with _fx_world([_fx_row()], pages, _fx_answer(read, confirm, flags=flags)) as w:
+            rep = _fx_run(w)
+            got = _fx_facts(w).get("Gamma Expo 2099") or {}
+            texts = {str(p.relative_to(w.tmp)): p.read_text(errors="replace")
+                     for p in [*sc.written(w.tmp), w.tmp / "admin_journal.jsonl"] if p.exists()}
+            texts["the stage's summary"] = "\n".join(sfx.summary_lines(rep))
+            if code == "never_asked":
+                if gone in w.fetched:
+                    out.append(f"{label}: it was fetched")
+                gone, code = "", None
+            if gone == "audience":
+                kept = (got.get("audience") or {}).get("attendance")
+                if kept and kept != "6,000+ attendees":
+                    out.append(f"{label}: its head count was filed: {kept!r}")
+            elif got.get(gone):
+                out.append(f"{label}: filed {got.get(gone)}")
+            if code and not rep["dropped"].get(code):
+                out.append(f"{label}: not counted dropped as {code!r} ({rep['dropped']})")
+            others = [k for k in ("costs", "links", "deadlines") if k != gone and not got.get(k)]
+            if others or not got:
+                out.append(f"{label}: the rest of the read did not land ({others or 'nothing landed'})")
+            for where, text in texts.items():
+                if name.lower() in text.lower() or slug in text.lower():
+                    out.append(f"{label}: {where} carries the person")
+    # the strict door, as a hand-built read reaches it
+    for label, item, kind in (
+            ("an amount with the reader's words", {"what": "Exhibit booth, member", "amount": "$2,950 (my guess)",
+                                                   "quote": _FX_BOOTH, "source": _FX_EX}, "costs"),
+            ("a deadline whose what is not its quote's", {"what": f"Booths assigned by {name}", "date": "2099-03-01",
+                                                          "quote": _FX_EARLY, "source": _FX_EX}, "deadlines"),
+            ("a head count with words of its own", {"attendance": f"6,000 attendees, counted by {name}",
+                                                    "quote": _FX_ATTEND, "source": _FX_EX}, "audience")):
+        read = {"tag": "Gamma Expo 2099", "edition": "2099", "by": "agent:selftest", "confirmed": True,
+                "costs": [], "deadlines": [], "links": [], "audience": None}
+        read[kind] = item if kind == "audience" else [item]
+        clean, _why = cf.check_read(read, None, strict=True)
+        if clean and (clean.get(kind) if kind != "audience" else (clean.get("audience") or {}).get("attendance")):
+            out.append(f"the strict door keeps {label}")
+    return out
+
+
+def check_the_facts_stage_files_no_bare_name_and_only_the_pages_words() -> int:
+    """WHOLE-SCRUB REVIEW (2026-12-17). conference_facts.json is a tracked file of a
+    public repository, and the facts stage's person check read only a name with a title,
+    an honorific or a way to reach them beside it. So "... invoiced by <a name>", "Booth
+    forms go to <a name>", "hosted by <a name>" landed with the name in a public quote; a
+    fact read off a staff bio linked as "Exhibit sales" filed the bio's address, which
+    spells the person, as its source; and a deadline's what, a cost's amount and a head
+    count were the reader's own words, never held to the page ("$2,950 via <a name>",
+    "6,000 attendees, counted by <a name>"). Now: a bare name behind a word that
+    introduces a person (bare_person) is "person"; BOTH readers answer a person flag on
+    every item and one not exactly false drops it; a source that is a person's own page
+    (person_source) is "person", and a page in a folder of contacts is never asked; a
+    booth link whose query names its rep is a person's; a deadline's what is its quote's
+    words, an amount is its quote's sums and nothing else, a head count's words are its
+    quote's - in the stage and at the strict door. Mutants it catches: no bare-name
+    screen; a reader's missing flag taken as no person; the confirmer's flag ignored; a
+    person's own page taken as a source; an amount's words never checked; a deadline's
+    what never checked; a head count's words never checked."""
+    import conference_facts as cf
+    import scrub_facts as sfx
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _fx_bare_name_problems():
+        errors += fail(f"the facts stage's whole-scrub privacy and words: {p}")
+    keep = {n: getattr(sfx, n) for n in ("bare_person", "reader_items", "confirmed_items", "person_source",
+                                         "in_people_folder")}
+    keep_cf = {n: getattr(cf, n) for n in ("amount_is_the_pages", "strict_deadline", "strict_audience")}
+
+    def unflagged_reader(ans, pages, own=""):
+        a = _fx_flags(ans) if isinstance(ans, dict) else ans
+        if isinstance(a, dict):
+            for g in ("costs", "links", "deadlines"):
+                a[g] = [dict(x, person=False) if isinstance(x, dict) else x for x in a.get(g) or []]
+            if isinstance(a.get("audience"), dict):
+                a["audience"] = dict(a["audience"], person=False)
+        return keep["reader_items"](a, pages, own)
+
+    def unflagged_confirmer(ans, items, pages, edition="", own=""):
+        a = dict(ans) if isinstance(ans, dict) else ans
+        if isinstance(a, dict):
+            a["items"] = [dict(x, person=False) if isinstance(x, dict) else x for x in a.get("items") or []]
+        return keep["confirmed_items"](a, items, pages, edition, own)
+
+    def old_deadline(d):
+        return keep_cf["strict_deadline"](dict(d, what=""))
+
+    def old_audience(a):
+        att = str(a.get("attendance") or "")
+        kept, why = keep_cf["strict_audience"](dict(a, attendance=""))
+        if att and cf.numbers(att) and cf.numbers(att) <= cf.counts(str(a.get("quote") or "")):
+            kept = dict(kept, attendance=att)
+        return kept, why
+    for label, owner, name, mutant in (
+            ("no bare-name screen", sfx, "bare_person", lambda text, own="": False),
+            ("a reader's person flag ignored", sfx, "reader_items", unflagged_reader),
+            ("the confirmer's person flag ignored", sfx, "confirmed_items", unflagged_confirmer),
+            ("a person's own page taken as a source", sfx, "person_source", lambda url, text: False),
+            ("a page in a folder of contacts asked for", sfx, "in_people_folder", lambda url: False),
+            ("an amount's words never checked", cf, "amount_is_the_pages", lambda a, q: True),
+            ("a deadline's what never checked", cf, "strict_deadline", old_deadline),
+            ("a head count's words never checked", cf, "strict_audience", old_audience)):
+        try:
+            setattr(owner, name, mutant)
+            if not _fx_bare_name_problems():
+                errors += fail(f"the facts whole-scrub check passes {label}")
+        finally:
+            for n, v in keep.items():
+                setattr(sfx, n, v)
+            for n, v in keep_cf.items():
+                setattr(cf, n, v)
+    errors += _scrub_real_unchanged(real, "the facts whole-scrub check")
+    return errors
+
+
+def _fx_held_problems() -> list:
+    """A live facts run over four conferences: one free, one the owner RULED on
+    (conference_date_rulings.json), one the subject of an OPEN conferences problem in the
+    register (whatever its topic), one whose dates_note says "Held for owner": [] when
+    only the free one is read, the other three are counted by their code in the report,
+    the summary and the --limits line, none of their pages is fetched, and the strict door
+    refuses a read of any of them while a hand read is not asked."""
+    import conference_facts as cf
+    import open_problems as op
+    import scrub_facts as sfx
+    held = {"Ruled Expo 2099": "ruled", "Problem Expo 2099": "open_problem", "Owner Expo 2099": "held_for_owner"}
+    sites = {t: f"https://{t.split()[0].lower()}-expo.test/" for t in held}
+    rows = [_fx_row(), *(_fx_row(t, t[:-5], sites[t]) for t in held)]
+    rows[-1]["dates_note"] = "Held for owner: which edition its tag follows is his to say."
+    pages = dict(_fx_pages(), **{u: _sd_page(t, f"<h1>Exhibit at the {t}</h1><p>{_FX_BOOTH}</p>")
+                                for t, u in sites.items()})
+    out = []
+    with _fx_world(rows, pages, _fx_answer()) as w:
+        (w.tmp / "conference_date_rulings.json").write_text(json.dumps(
+            {"Ruled Expo 2099": {"outcome": "ended", "by": "owner", "on": "2099-01-01"}}))
+        op.save([{"id": "conf-fixture-open", "area": "conferences", "status": "open", "topic": "facts",
+                  "subject_ids": ["Problem Expo 2099"]},
+                 {"id": "conf-fixture-closed", "area": "conferences", "status": "resolved", "topic": "facts",
+                  "subject_ids": ["Gamma Expo 2099"]}], op.FILE)
+        got = cf.held_by_person()
+        if got != held:
+            out.append(f"held_by_person gives {got}, not {held}")
+        rep = _fx_run(w)
+        if rep.get("held_by_person") != {v: [k] for k, v in held.items()}:
+            out.append(f"the report counts {rep.get('held_by_person')}")
+        lines = "\n".join(sfx.summary_lines(rep))
+        if not all(t in lines for t in held):
+            out.append("the summary does not name the conferences a person holds")
+        asked = [t for t, u in sites.items() if any(str(f).startswith(u) for f in w.fetched)]
+        if asked:
+            out.append(f"pages of conferences a person holds were fetched: {asked}")
+        facts = _fx_facts(w)
+        if sorted(facts) != ["Gamma Expo 2099"]:
+            out.append(f"the facts filed are for {sorted(facts)}, not only the free conference")
+        for t in held:
+            read = {"tag": t, "edition": "2099", "confirmed": True, "costs": [
+                {"what": "Exhibit booth, 10x10, member", "amount": "$2,950", "quote": _FX_BOOTH, "source": sites[t]}],
+                    "deadlines": [], "links": [], "audience": None}
+            strict = cf.apply_reads([read], False, "agent:selftest", strict=True, today=_FX_TODAY)
+            hand = cf.apply_reads([read], False, "agent:selftest", strict=False, today=_FX_TODAY)
+            if strict["landed"]:
+                out.append(f"the scrub's strict door would land a read of {t} ({held[t]})")
+            if not hand["landed"]:
+                out.append(f"a hand read of {t} is refused as well: the hold is the scrub's alone ({hand['refused']})")
+    return out
+
+
+def check_the_facts_stage_never_reads_what_a_person_holds() -> int:
+    """WHOLE-SCRUB REVIEW (2026-12-17). The dates stage never reads a conference a person
+    holds (scrub_dates.hold_of: a ruling, an open problem, "Held for owner"), but the
+    facts stage read every conference in the brief: MESC 2026, ruled "ended", was ninth
+    on the first Sunday's list, and CJJ 2026 - whose open problem asks the owner which
+    event its tag follows - about fourth, so its prices would answer his question in
+    public. Now conference_facts.held_by_person names them (a ruled tag, every subject of
+    an open conferences problem, a "Held for owner" row); the stage skips and counts them
+    (report, summary, --limits) and the scrub's strict door refuses them, while a hand
+    read is not asked. Mutants it catches: no holds at all; the stage's queue reading
+    them; the door landing them."""
+    import conference_facts as cf
+    import scrub_facts as sfx
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _fx_held_problems():
+        errors += fail(f"the facts stage and what a person holds: {p}")
+    keep_held, keep_queue = cf.held_by_person, sfx.queue
+
+    def queue_reads_all(today, tries, cap):
+        was = cf.held_by_person
+        cf.held_by_person = lambda rows=None: {}
+        try:
+            return keep_queue(today, tries, cap)
+        finally:
+            cf.held_by_person = was
+
+    def door_lands_all(rows=None):
+        import inspect
+        caller = inspect.stack()[1].function
+        return {} if caller == "apply_reads" else keep_held(rows)
+    for label, owner, name, mutant in (("no holds at all", cf, "held_by_person", lambda rows=None: {}),
+                                       ("the stage's queue reading them", sfx, "queue", queue_reads_all),
+                                       ("the door landing them", cf, "held_by_person", door_lands_all)):
+        try:
+            setattr(owner, name, mutant)
+            if not _fx_held_problems():
+                errors += fail(f"the facts held check passes {label}")
+        finally:
+            cf.held_by_person, sfx.queue = keep_held, keep_queue
+    errors += _scrub_real_unchanged(real, "the facts held check")
     return errors
 
 
@@ -125458,6 +126338,15 @@ def main() -> int:
     errors += check_the_facts_stage_skips_a_conference_too_long_and_reserves_its_confirmer()
     errors += check_watchdog_waits_for_the_scrubs_trigger()
     errors += check_the_scrub_runs_all_four_stages_end_to_end()
+    # (the whole-scrub review, 2026-12-17: nothing pressed)
+    errors += check_the_scrub_refuses_a_box_that_is_not_a_plain_number()
+    errors += check_the_facts_stage_files_no_bare_name_and_only_the_pages_words()
+    errors += check_the_facts_stage_never_reads_what_a_person_holds()
+    errors += check_the_scrub_commits_no_unread_name_and_no_phone()
+    errors += check_no_name_the_scrub_files_carries_a_contact()
+    errors += check_the_card_second_reader_can_hold_a_person()
+    errors += check_a_card_the_scrub_holds_is_never_landed_by_hand()
+    errors += check_the_scrub_files_merge_record_by_record()
     errors += check_the_ci_role_review_grounds_every_quote_in_the_roles_own_text()
     errors += check_the_ci_role_review_applies_the_skeptics_verdict()
     errors += check_the_ci_role_review_stops_before_its_caps()

@@ -112,6 +112,7 @@ import conference_dates as cd                   # noqa: E402
 import floor_recheck as fr                      # noqa: E402
 import llm                                      # noqa: E402
 import merge_data                               # noqa: E402
+import read_floor as rf                         # noqa: E402
 import scrub_cards as scards                    # noqa: E402
 import scrub_common as sc                       # noqa: E402
 import scrub_dates as sdates                    # noqa: E402
@@ -276,6 +277,36 @@ def stages_from(raw) -> tuple:
     return tuple(s for s in sc.STAGES if not names or s in names)
 
 
+# A BOX THAT IS NOT A PLAIN NUMBER IS A TYPO, REFUSED (whole-scrub review, 2026-12-17): a
+# money cap of "$1.00", "1,00" or "one" used to become the $5.00 default (scrub_common's
+# _pick, which keeps that rule for its own callers), so a press he capped at $1 could
+# spend $5, and "1e9" was taken as llm.py's $25. A leading "$" and spaces around it are
+# read; anything else, a negative or a sum past llm.py's own cap is refused before
+# anything is fetched or asked, as a typo in the stages is.
+_PLAIN = re.compile(r"\d+(?:\.\d+)?|\.\d+")
+_WHOLE = re.compile(r"\d+")
+
+
+def plain_number(raw, what: str, *, whole: bool = False, money: bool = False, ceiling: float | None = None):
+    """A box's value: None when it is empty (the default), else a plain number from 0 up
+    to `ceiling` (an int when `whole`). Anything else raises ValueError, whose words say
+    which box and why, never falling back to a default."""
+    if raw is None:
+        return None
+    s = str(raw).strip()
+    if s == "":
+        return None
+    if money and s.startswith("$"):
+        s = s[1:].strip()
+    if not (_WHOLE if whole else _PLAIN).fullmatch(s):
+        raise ValueError(f"{what} {str(raw)[:40]!r} is not a plain {'whole ' if whole else ''}number"
+                         + (" of dollars, such as 1.00" if money else "") + ": refused, never read as the default")
+    v = int(s) if whole else float(s)
+    if ceiling is not None and v > ceiling:
+        raise ValueError(f"{what} {str(raw)[:40]!r} is past the most a run may take ({ceiling:g}): refused")
+    return v
+
+
 def parse(argv: list | None = None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--limits", action="store_true", help="say what a run may spend and read, and stop")
@@ -334,7 +365,21 @@ def parse(argv: list | None = None):
         stages = stages_from(a.stages if a.stages not in (None, "") else os.environ.get("SCRUB_STAGES", ""))
     except ValueError as exc:
         ap.error(str(exc))                      # exit 2, before anything is fetched or asked
-    limits = {s: sc._pick(getattr(a, f"{s}_limit"), f"SCRUB_{s.upper()}_LIMIT", LIMITS[s], int) for s in sc.STAGES}
+    def box(flag, env: str, what: str, **kw):
+        raw = flag if flag not in (None, "") else os.environ.get(env, "")
+        try:
+            return plain_number(raw, f"{what} / {env}", **kw)
+        except ValueError as exc:
+            ap.error(str(exc))                  # exit 2, before anything is fetched or asked
+    max_usd = box(a.max_usd, "SCRUB_MAX_USD", "--max-usd", money=True, ceiling=llm.MAX_SPEND)
+    max_calls = box(a.max_calls, "SCRUB_MAX_CALLS", "--max-calls", whole=True)
+    max_minutes = box(a.max_minutes, "SCRUB_MAX_MINUTES", "--max-minutes")
+    recheck_limit = box(a.recheck_limit, "SCRUB_RECHECK_LIMIT", "--recheck-limit", whole=True)
+    recheck_minutes = box(a.recheck_minutes, "SCRUB_RECHECK_MINUTES", "--recheck-minutes")
+    limits = {}
+    for s in sc.STAGES:
+        got = box(getattr(a, f"{s}_limit"), f"SCRUB_{s.upper()}_LIMIT", f"--{s}-limit", whole=True)
+        limits[s] = LIMITS[s] if got is None else got
     work = _path(a.work, "SCRUB_WORK") or pathlib.Path(tempfile.gettempdir()) / "conference-scrub"
     return argparse.Namespace(
         limits_only=a.limits, due=a.due, recheck=a.recheck, settle=a.settle,
@@ -342,10 +387,10 @@ def parse(argv: list | None = None):
         reach_only=_yes(a.reach_only, "SCRUB_REACH_ONLY"), dry_run=_yes(a.dry_run, "SCRUB_DRY_RUN"),
         require_key=_yes(a.require_key, "SCRUB_REQUIRE_KEY"),
         stages=stages,
-        max_usd=a.max_usd, max_calls=a.max_calls, max_minutes=a.max_minutes,
+        max_usd=max_usd, max_calls=max_calls, max_minutes=max_minutes,
         per_week=_yes(a.per_week, "SCRUB_PER_WEEK"),
-        recheck_limit=sc._pick(a.recheck_limit, "SCRUB_RECHECK_LIMIT", RECHECK_LIMIT, int),
-        recheck_minutes=sc._pick(a.recheck_minutes, "SCRUB_RECHECK_MINUTES", RECHECK_MINUTES, float),
+        recheck_limit=RECHECK_LIMIT if recheck_limit is None else recheck_limit,
+        recheck_minutes=RECHECK_MINUTES if recheck_minutes is None else recheck_minutes,
         limits=limits, work=work.resolve(), summary=_path(a.summary, "SCRUB_SUMMARY"),
         commit_message=_path(a.commit_message, "SCRUB_COMMIT_MESSAGE"), alarm=_path(a.alarm, "SCRUB_ALARM"),
         github_output=_path(a.github_output, "SCRUB_GITHUB_OUTPUT"), today=today)
@@ -444,6 +489,30 @@ def recheck(st, *, write: bool) -> dict:
     rep["refused"] = [{"host": h["host"], "status": s} for h in rep["hosts"] for s in sorted(h["statuses"])
                       if s != "ok"]
     if write and outcomes:
+        # WHAT EACH FLOOR AND ITS ROW WERE BEFORE (whole-scrub review, 2026-12-17), for the
+        # settle step: a name this recheck staged that no reader got to this run (the cap,
+        # the clock, a dry floor stage) would be committed raw - and a bare name can be a
+        # person's, which only a reader tells. Codes only, in the work folder.
+        before = {"files": {}, "rows": {}}
+        by_key = {fr.key(c): c for c in conf}
+        for k, o in outcomes.items():
+            st_ = o.get("staged")
+            tag = (st_ or {}).get("event_tag") or (st_ or {}).get("conference")
+            if not (st_ and tag):
+                continue
+            path = sweep.DATA / floor_file(tag)
+            try:
+                d = json.loads(path.read_text())
+            except (OSError, ValueError):
+                d = {}
+            before["files"][floor_file(tag)] = {
+                "row": k, "existed": path.exists(),
+                "codes": sorted({rf.name_sha(e.get("name")) for e in (d.get("exhibitors") or [])
+                                 if isinstance(e, dict) and e.get("name")})}
+            row = by_key.get(k) or {}
+            before["rows"][k] = {f: row[f] for f in RESTAMP if f in row}
+        st.work.mkdir(parents=True, exist_ok=True)
+        _write_whole(st.work / "recheck_before.json", json.dumps(before, indent=1) + "\n")
         for o in outcomes.values():
             st_ = o.get("staged")
             tag = (st_ or {}).get("event_tag") or (st_ or {}).get("conference")
@@ -640,6 +709,70 @@ def tags_gained(like: str | None, now: str | None, issued: set | None = None) ->
     return out
 
 
+# the fields floor_recheck stamps on a row it checked (apply_outcomes, unattended)
+RESTAMP = ("floor_checked_on", "floor_check", "floor_check_note", "exhibitor_url_candidate",
+           "exhibitor_url_candidate_note")
+
+
+def unread_new_off(st) -> tuple[int, int]:
+    """(names taken off, rows left due): THE RECHECK'S UNREAD NEW NAMES, on a live run.
+    Each floor the recheck staged this run (recheck_before.json, its codes before): a
+    name it added that is still in read_floor's brief - no reader got to it this run, so
+    nothing says it is not a person's - is taken off the floor again, and the floor's row
+    gets back the stamp it had, so the recheck finds it due next week and stages the
+    names again for that week's readers. A floor the recheck made new and left with no
+    name is removed. Counts only, never a name (whole-scrub review, 2026-12-17: a person
+    on a floor, with the floor stage out of money, was committed raw)."""
+    try:
+        pre = json.loads((st.work / "recheck_before.json").read_text())
+    except (OSError, ValueError):
+        return 0, 0
+    files = pre.get("files") if isinstance(pre, dict) else None
+    if not isinstance(files, dict) or not files:
+        return 0, 0
+    paths = [sweep.DATA / n for n in files if (sweep.DATA / n).exists()]
+    unread: dict = {}
+    for b in rf.brief(paths):
+        unread.setdefault(b["file"], set()).add(rf.ci.norm(b["name"]))
+    off, rows = 0, set()
+    for n, info in files.items():
+        path = sweep.DATA / n
+        if n not in unread or not path.exists() or not isinstance(info, dict):
+            continue
+        d = json.loads(path.read_text())
+        old = set(info.get("codes") or [])
+        keep, gone = [], 0
+        for e in d.get("exhibitors") or []:
+            name = e.get("name") if isinstance(e, dict) else None
+            if name and rf.ci.norm(name) in unread[n] and rf.name_sha(name) not in old:
+                gone += 1
+                continue
+            keep.append(e)
+        if not gone:
+            continue
+        if not info.get("existed") and not keep:
+            path.unlink()
+        else:
+            d["exhibitors"] = keep
+            _write_whole(path, json.dumps(d, indent=1) + "\n")
+        off += gone
+        rows.add(info.get("row"))
+    if rows:
+        cpath = fr.DATA / "conferences.json"
+        doc = json.loads(cpath.read_text())
+        for c in doc["conferences"] if isinstance(doc, dict) else doc:
+            k = fr.key(c)
+            if k in rows:
+                was = (pre.get("rows") or {}).get(k) or {}
+                for f in RESTAMP:
+                    if f in was:
+                        c[f] = was[f]
+                    else:
+                        c.pop(f, None)
+        _write_whole(cpath, fr._dump(doc))
+    return off, len(rows)
+
+
 def settle_after(st) -> int:
     """THE SETTLE STEP: no key, no model, no network, after the keyed step WHATEVER
     BECAME OF IT (round-2 review). That step settles each stage itself, but a step its
@@ -668,6 +801,11 @@ def settle_after(st) -> int:
     if why or (now is not None and now != merge_data.dumps_like(json.loads(now), like)):
         print(f"companies.json is not in main's format after the run: {why or 'it would not re-dump the same'}")
         return 1
+    if not st.dry_run:
+        off, back = unread_new_off(st)
+        if off:
+            print(f"{off} name(s) the recheck staged that no reader got to this run were taken off again; "
+                  f"{back} floor(s) left due, to be staged and read next week")
     gained = [] if st.dry_run else tags_gained(like, now)
     st.work.mkdir(parents=True, exist_ok=True)
     tagged_file = st.work / "tagged.json"
@@ -972,7 +1110,8 @@ def limits(st) -> int:
     try:
         q = sfacts.queue(st.today, sc.read_tries(), sfacts._cap(st.limits["facts"]))
         print(f"exhibitor facts   : {len(q['items'])} conference(s) to read this run of {q['waiting']} waiting; "
-              f"{q['resting']} resting")
+              f"{q['resting']} resting; never read, a person holds them: "
+              + (", ".join(f"{len(v)} {k}" for k, v in sorted(q["held"].items())) or "none"))
     except (OSError, ValueError, KeyError) as exc:
         print(f"exhibitor facts   : unreadable ({type(exc).__name__})")
     ok, why = due(st.today, sc.read_tries())

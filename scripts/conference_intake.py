@@ -40,6 +40,7 @@ SUFFIX = re.compile(r"\b(inc|llc|corp(oration)?|co|company|ltd|lp|group|"
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import admin                                            # noqa: E402
+import privacy                                          # noqa: E402
 import sweep_exhibitors as sweep                        # noqa: E402
 
 def norm(name: str) -> str:
@@ -157,6 +158,16 @@ def main() -> int:
                          "rule did not call govtech. A name the rule called govtech is still "
                          "listed as a research candidate, and a name already on file is "
                          "tagged as before. Outranks --allow-unread")
+    # AND ONLY THIS RUN'S (whole-scrub review, 2026-12-17). The scrub runs intake on each
+    # floor its door touched, and intake filed EVERY name on it that carries a verdict:
+    # older hand verdicts never filed among them (NASWA 2026: "Hilton Honors Military
+    # Program", a hotel's loyalty scheme read "vendor" in an earlier hand session and
+    # left unfiled, would be filed as a supplier the first Sunday a reader judged any
+    # other NASWA name).
+    ap.add_argument("--only-names", metavar="FILE",
+                    help="a JSON list of names (as norm() reads them): file a NEW supplier row only "
+                         "for these, the names a reader judged THIS run; an older verdict's name is "
+                         "held and counted (older_verdict). A name already on file is tagged as before")
     ap.add_argument("--report-json", metavar="FILE",
                     help="write the counts, and the ids of the records tagged, to FILE "
                          "(no names): what a caller reads instead of parsing the lines below")
@@ -165,6 +176,12 @@ def main() -> int:
     a = ap.parse_args()
 
     staged = json.loads(pathlib.Path(a.file).read_text())
+    only_names = None
+    if a.only_names:
+        got = json.loads(pathlib.Path(a.only_names).read_text())
+        if not isinstance(got, list):
+            raise SystemExit(f"--only-names {a.only_names}: not a JSON list")
+        only_names = {norm(x) for x in got if isinstance(x, str)}
     # THE LAST GATE BEFORE THE BOARD. sweep_exhibitors grades a capture `menu`
     # when its names read as the association's own navigation rather than a
     # floor. Twenty files on disk are one, holding site sections, "EXPO HALL
@@ -234,6 +251,8 @@ def main() -> int:
     candidates = []
     unread: list[str] = []
     no_verdict: list[str] = []
+    older_verdict: list[str] = []
+    contact: list[str] = []
     tagged_ids: list[dict] = []
     seen_in_file: set[str] = set()
     for ex in staged["exhibitors"]:
@@ -254,6 +273,17 @@ def main() -> int:
         if not hit and a.only_read and ex.get("is_govtech") is not True \
                 and (ex.get("read") or {}).get("verdict") not in ("vendor", "supplier", "agency"):
             no_verdict.append(ex["name"])
+            continue
+        # A VERDICT FROM ANOTHER RUN (--only-names): held, counted, never filed here. A name
+        # the name rule called govtech is a research candidate, as before (no reader's verdict
+        # files it)
+        if not hit and only_names is not None and key not in only_names and not ex.get("is_govtech"):
+            older_verdict.append(ex["name"])
+            continue
+        # A NAME THAT CARRIES AN ADDRESS OR A PHONE NUMBER is no supplier's (whole-scrub
+        # review): never filed, whatever was said of it
+        if not hit and privacy.contact_in(ex["name"]):
+            contact.append(ex["name"])
             continue
         if hit:
             kind, row = hit
@@ -312,7 +342,9 @@ def main() -> int:
           f"file (note extended), {new_suppliers} new suppliers, "
           f"{len(candidates)} govtech candidates for research"
           + (f", {len(unread)} unread (held back)" if unread else "")
-          + (f", {len(no_verdict)} with no reader's verdict (held back)" if no_verdict else ""))
+          + (f", {len(no_verdict)} with no reader's verdict (held back)" if no_verdict else "")
+          + (f", {len(older_verdict)} read in another run (held back)" if older_verdict else "")
+          + (f", {len(contact)} carrying an address or a phone number (never filed)" if contact else ""))
     # NAMES ONLY WHEN SOMEBODY IS READING THIS: --quiet prints the counts above and
     # nothing else, since an unread floor name can be a person's (IMLA's gave a
     # staff member) and the scrub's output may reach a public log
@@ -330,7 +362,8 @@ def main() -> int:
         pathlib.Path(a.report_json).write_text(json.dumps({
             "event": event, "dry_run": bool(a.dry_run), "staged": len(staged["exhibitors"]),
             "tagged": tagged, "new_suppliers": new_suppliers, "candidates": len(candidates),
-            "unread": len(unread), "no_verdict": len(no_verdict), "marked": len(marked),
+            "unread": len(unread), "no_verdict": len(no_verdict), "older_verdict": len(older_verdict),
+            "contact": len(contact), "marked": len(marked),
             "disputed": len(disputed), "tagged_ids": tagged_ids}, indent=1) + "\n")
     if a.dry_run:
         return 0
