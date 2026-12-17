@@ -28,9 +28,13 @@ second reader) asks room_for() before the first: both prompts' LENGTH first (one
 long skips that item and stops nothing), then both worst cases RESERVED, so a share
 never runs out between them with the reader paid for and nothing landed (break-test
 16).
-On an automatic run (SCRUB_PER_WEEK) what each stage spent in the last 6 days comes
-off its share, and the scrub's whole spend off the cap, so a re-run cannot buy a
-second week. A dry run's calls are logged under "<kind>-dry-run" and never counted.
+On an automatic run (SCRUB_PER_WEEK) what each stage spent earlier THIS WEEK comes off
+its share, and the scrub's whole spend off the cap, so a re-run cannot buy a second
+week. The week is the one the due check keys on (conference_scrub.due): the New York
+calendar week, Sunday 00:00 to Saturday midnight. It was a rolling 6 days, so a
+Wednesday run that spent $4.90 left a due Sunday 10 cents, and that Sunday, asking
+nothing, still marked its week done (round-2 review, 2026-12-17). A dry run's calls
+are logged under "<kind>-dry-run" and never counted.
 
 WHAT STOPS THE RUN, AND WHAT STOPS ONE ITEM. A cap, a request that came back with
 nothing and billed nothing (no credit, a bad key: asking again would only ask
@@ -58,6 +62,7 @@ import re
 import sys
 import time
 import urllib.parse as up
+from zoneinfo import ZoneInfo
 
 HERE = pathlib.Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
@@ -78,14 +83,14 @@ MAX_USD = 5.00                 # dollars a run (SCRUB_MAX_USD), never above llm.
 MAX_CALLS = 200                # calls a run (SCRUB_MAX_CALLS): a loop guard; the dollars bind first
 MAX_MINUTES = 60.0             # minutes a run asks and fetches for (SCRUB_MAX_MINUTES): one call can
                                # take 30 more (llm.py: 600 s x 3 tries), inside the step's 100
-WEEK_DAYS = 6                  # an automatic run's spend window: a Monday re-run is the same week
+NY = ZoneInfo("America/New_York")   # the owner's clock: the week, the due check and the stamp are his
 # THE STAGES IN THE ORDER THEY RUN (plan D11) AND THEIR SHARES OF A $5.00 RUN (D1).
 # A lower cap scales every share down in proportion; nothing rolls over.
 STAGES = ("floors", "cards", "dates", "facts")
 SHARES = {"floors": 0.75, "cards": 1.25, "dates": 1.50, "facts": 1.50}
 # THE KINDS EACH STAGE LOGS (plan D9; the floor stage's second reader is blind since
-# break-test 5, so it is a second reader, not a skeptic). Its own spend in the
-# last WEEK_DAYS is what comes off its share on an automatic run.
+# break-test 5, so it is a second reader, not a skeptic). Its own spend earlier
+# this week is what comes off its share on an automatic run.
 KINDS = {"floors": ("conf-floor", "conf-floor-second"),
          "cards": ("conf-card", "conf-card-repair", "conf-card-second"),
          "dates": ("conf-dates", "conf-dates-skeptic"),
@@ -231,12 +236,31 @@ def _when(raw) -> dt.datetime | None:
     return at if at.tzinfo else at.replace(tzinfo=dt.timezone.utc)
 
 
-def spent_since(kinds, days: float = WEEK_DAYS, now: dt.datetime | None = None) -> float:
-    """Dollars the spend log (data/llm_log.jsonl) shows under `kinds` in the last `days`.
-    NEVER a dry run's: a kind ending "-dry-run" is not counted whatever `kinds` says, since
-    a dry run lands nothing and must not take the week's reading with it."""
-    now = now or dt.datetime.now(dt.timezone.utc)
-    since = now - dt.timedelta(days=days)
+def today_ny(now: dt.datetime | None = None) -> dt.date:
+    """Today on the owner's clock, whatever the machine's (the runner is in UTC)."""
+    return (now or dt.datetime.now(dt.timezone.utc)).astimezone(NY).date()
+
+
+def week_of(day: dt.date) -> dt.date:
+    """The Sunday that begins `day`'s calendar week (Sunday to Saturday)."""
+    return day - dt.timedelta(days=(day.weekday() + 1) % 7)
+
+
+def week_window(day: dt.date) -> tuple[dt.datetime, dt.datetime]:
+    """`day`'s New York calendar week as instants: Sunday 00:00 in New York up to the
+    next Sunday 00:00 (an hour more or less across a clock change, which is New York's)."""
+    sunday = week_of(day)
+    start = dt.datetime.combine(sunday, dt.time(0), tzinfo=NY)
+    return start, dt.datetime.combine(sunday + dt.timedelta(days=7), dt.time(0), tzinfo=NY)
+
+
+def spent_this_week(kinds, today: dt.date | None = None) -> float:
+    """Dollars the spend log (data/llm_log.jsonl) shows under `kinds` in `today`'s New
+    York calendar week (default: this one), the SAME week the due check keys on, so a
+    run last Wednesday takes nothing off this Sunday's caps. NEVER a dry run's: a kind
+    ending "-dry-run" is not counted whatever `kinds` says, since a dry run lands nothing
+    and must not take the week's reading with it."""
+    start, end = week_window(today or today_ny())
     want = {k for k in kinds if not str(k).endswith(DRY_RUN_KIND)}
     total = 0.0
     for r in llm.read_log():
@@ -248,7 +272,7 @@ def spent_since(kinds, days: float = WEEK_DAYS, now: dt.datetime | None = None) 
             usd = float(r.get("usd") or 0)
         except (TypeError, ValueError):
             continue
-        if at is not None and since <= at <= now + dt.timedelta(minutes=5) and math.isfinite(usd) and usd > 0:
+        if at is not None and start <= at < end and math.isfinite(usd) and usd > 0:
             total += usd
     return total
 
@@ -269,24 +293,27 @@ def _pick(flag, env: str, default, cast):
     return default if got < 0 else got
 
 
-def caps_from(usd=None, calls=None, minutes=None, per_week=None) -> Budget:
+def caps_from(usd=None, calls=None, minutes=None, per_week=None, today: dt.date | None = None) -> Budget:
     """Flags first, then SCRUB_MAX_USD / SCRUB_MAX_CALLS / SCRUB_MAX_MINUTES, then the
     defaults; the dollar cap is never past llm.py's own. On an automatic run (per_week,
-    or SCRUB_PER_WEEK=true) each stage's last-6-days spend comes off its share and the
-    scrub's whole spend off the cap; a run pressed by hand is the owner's dollar box."""
+    or SCRUB_PER_WEEK=true) what each stage spent earlier in `today`'s New York week
+    comes off its share and the scrub's whole spend off the cap; a run pressed by hand
+    is the owner's dollar box."""
     b = Budget(min(_pick(usd, "SCRUB_MAX_USD", MAX_USD, float), llm.MAX_SPEND),
                _pick(calls, "SCRUB_MAX_CALLS", MAX_CALLS, int),
                _pick(minutes, "SCRUB_MAX_MINUTES", MAX_MINUTES, float))
     if per_week is None:
         per_week = os.environ.get("SCRUB_PER_WEEK", "").strip().lower() in ("true", "1", "yes")
     if per_week:
-        before = spent_since(ALL_KINDS)
+        today = today or today_ny()
+        before = spent_this_week(ALL_KINDS, today)
         if before > 0:
-            b.week_note = (f"${before:.2f} of this week's ${b.max_usd:.2f} was spent by an earlier run in the "
-                           f"last {WEEK_DAYS} days; this run may spend the rest")
+            b.week_note = (f"${before:.2f} of this week's ${b.max_usd:.2f} was spent by an earlier run this week "
+                           f"(the New York week that began Sunday {week_of(today).isoformat()}); this run may "
+                           f"spend the rest")
             b.max_usd = max(0.0, b.max_usd - before)
         for s in STAGES:
-            b.shares[s] = max(0.0, b.shares[s] - spent_since(KINDS[s]))
+            b.shares[s] = max(0.0, b.shares[s] - spent_this_week(KINDS[s], today))
     return b
 
 

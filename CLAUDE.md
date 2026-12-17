@@ -3534,8 +3534,10 @@ Built so far (round 1 of the plan, 2026-12-16):
 - **`scripts/scrub_common.py`** - what every stage shares. The budget: $5 a run
   (`SCRUB_MAX_USD`, never above llm.py's cap), 200 calls, 60 minutes, and per-stage
   shares (floors $0.75, cards $1.25, dates $1.50, facts $1.50) that scale with the
-  cap and never roll over; an automatic run takes the last 6 days' spend off (a dry
-  run's never counts). One model door, `call()`, from review_roles': the caps asked
+  cap and never roll over; an automatic run takes off what this New York calendar
+  week (Sunday 00:00 to Saturday midnight, the week the due check keys on) already
+  spent, so last Wednesday's run takes nothing off this Sunday's caps (a dry run's
+  never counts). One model door, `call()`, from review_roles': the caps asked
   BEFORE the call, a $0 empty answer stops the run, a prompt too long to send skips
   that one item only, a model with no price asks nothing. Before an item's first call
   a stage asks `room_for()`: every prompt's length first (one too long skips the item,
@@ -3592,38 +3594,69 @@ Built in round 2 (2026-12-17), the floor stage only:
   what a run would fetch, reports each host's statuses and seconds, asks no model
   and writes nothing tracked: the first press, before any spend. The clock is asked
   before every fetch as well as every call (`scrub_common.fetches`; asking stops at
-  60 minutes, the step's timeout is 100 because one call can take 30 more), and
-  after EACH stage the run writes again its outputs (`changed`, `landed`), its
-  commit message and the list of events it tagged (`tagged.json` in the work
-  folder), so a step killed later still keeps what landed. After intake,
-  data/companies.json is put back in main's format (indent 2, ASCII, a trailing
-  newline: `merge_data.dumps_like`, the parsed records asserted unchanged), since
+  60 minutes, the step's timeout is 100 because one call can take 30 more). Its
+  outputs (`changed`, `landed`) and commit message are written BEFORE each stage as
+  if it landed (a live run: changed=true, landed=true, "stopped inside the floors
+  stage") and again after it with what it did, along with the list of events it
+  tagged (`tagged.json` in the work folder). After intake, data/companies.json is put
+  back in main's format (indent 2, ASCII, a trailing newline:
+  `merge_data.dumps_like`, the parsed records asserted unchanged), since
   admin.write_atomic's indent 1 made 570,000-line diffs on 12-03, 12-15 and 12-16.
+- **A step killed inside a stage** (round-2 review, 2026-12-17). A runner's step
+  timeout sends SIGINT, which no `except Exception` sees, so the step never settles.
+  The first draft wrote its outputs only after a stage, so a kill inside the floor
+  stage left changed=false: the second self-test (the privacy scan of the new floor
+  files) was skipped, and the commit pushed the floor anyway with companies.json at
+  indent 1. Now nothing the scrub wrote vouches for itself: the outputs say "it may
+  have landed" before each stage; `--settle` is a step of its own (no key, no
+  network) after the keyed step whatever became of it, which puts companies.json
+  back against main's own copy (`git show HEAD:data/companies.json`, then `--like`
+  it; a file it cannot put back fails the step and nothing is staged) and adds every
+  event tag the data gained since main to `tagged.json` for the box check
+  (`tagged=true` redraws even when the keyed step never said it landed); and the
+  stage step says itself whether it staged anything but the spend log
+  (`data=true|false`), which alone decides the second self-test. The commit needs
+  that self-test passed, or nothing for it to read.
 - **The due rule** (`--due`, for the automatic trigger he has not said yes to): a
   run is due Sunday to Wednesday, New York time, when the tries file's `last_run`
-  (stamped by every LIVE run that did not fail, never a dry run, committed with
-  it) is not in this calendar week (Sunday to Saturday). Never from git history:
-  the workflow's checkout is one commit deep, so "no scrub commit in 6 days" would
-  start a live scrub after every role review.
+  is not in this calendar week (Sunday to Saturday). Never from git history: the
+  workflow's checkout is one commit deep, so "no scrub commit in 6 days" would start
+  a live scrub after every role review. `last_run` is stamped (and committed) only
+  by a LIVE run that read every stage built so far - each one of its stages,
+  reached, and either asked at least once or had nothing waiting - never by a dry
+  run, a failed run, or one that asked nothing with names waiting: a live press of
+  the unbuilt "cards" stage, or a run whose cap left no room, once marked the week
+  done and the week's floors went unread (round-2 review). The summary says why a
+  week was not marked.
 - **The workflow** (`conference-scrub.yml`): by hand only; a press is a DRY RUN
   unless the box is unticked; inputs max_usd (5.00), dry_run, reach_only, stages
   and the per-stage limits; contents: write only; the data group at job level,
-  never cancelled; ONE `secrets.` reference, on the keyed step; self-test before
-  spending; recheck (25 minutes, no key), the scrub (100), job 150; no
-  continue-on-error. Then, only when something landed: the redraw
-  (`quick_rebuild.py --write`) and `show_conferences_box.py --expect tagged.json`
-  (every event tagged this run in its company's Conferences box, under the group its
-  dates say; a miss commits nothing the run landed). Then stage, a second self-test,
-  commit and push. The header holds, as a comment, the design for the automatic
-  trigger (a `due` job of its own outside the data group, guarded on
-  `workflow_run.event`, so a hand-pressed role review never starts a live scrub);
-  `conference_scrub.OWNER_SAID_GO` is empty, and the selftest fails if the workflow
-  has any other trigger while it is.
+  never cancelled; `secrets` once in any form (`secrets.X`, `secrets['X']`,
+  `toJSON(secrets)`), on the keyed step, and no env at workflow or job level but
+  TZ (it would reach every step); self-test before spending; recheck (25 minutes,
+  no key), the scrub (100), job 150; no continue-on-error. Then the settle step (no
+  key). Then, only when something landed (the scrub's word, or a tag the settle step
+  found in the data): the redraw (`quick_rebuild.py --write`) and
+  `show_conferences_box.py --expect tagged.json` (every event tagged this run in its
+  company's Conferences box, under the group its dates say; a miss commits nothing
+  the run landed). Then stage, a second self-test whenever the stage step staged
+  anything but the spend log, commit and push. The header holds, as a comment, the
+  design for the automatic trigger: a `due` job of its own outside the data group,
+  guarded on `workflow_run.event` (a hand-pressed role review never starts a live
+  scrub), and, inside the group, the scrub job's first step running `--due` again
+  with every later step gated on it (the role review can complete twice in a night;
+  the second scrub, queued behind the first, must find the week stamped and spend
+  nothing). `conference_scrub.OWNER_SAID_GO` is empty, and the selftest fails if the
+  workflow has any other trigger while it is.
 - **What is committed** (break-test 1): a live run commits whatever it changed under
   data/, landed or not - the recheck's stamps, the tries file, a held verdict -
   held to the stage step's ALLOWED list (a path outside it fails the step and
-  pushes nothing). "Landed" decides only the commit message, the redraw and the box
-  check. A run that changed nothing but spend lines billing $0 commits nothing. A
+  pushes nothing). The selftest holds ALLOWED to `_CS_SCRUB_WRITES`, the files the
+  scrub writes: every other file git tracks under data/ must be refused, the HQ
+  export's supplier_identity.json and supplier_categories.json among them; a stage
+  that writes a new file adds it to both in the same change. "Landed" decides only
+  the commit message, the redraw and the box check. A run that changed nothing but
+  spend lines billing $0 commits nothing. A
   dry run commits data/llm_log.jsonl alone, everything else thrown away. When the
   commit did not happen and something billed more than $0, the last step keeps the
   spend lines alone, on main as it is then. A rebase conflict goes through
@@ -3633,9 +3666,13 @@ Built in round 2 (2026-12-17), the floor stage only:
   (conference-scrub, and role-review, which it had missed).
 
 Still to build, in later rounds: the cards, dates and facts stages (each adds its
-files to the ALLOWED list with its own check) and, when he says go, the trigger.
+files to the ALLOWED list and `_CS_SCRUB_WRITES` with its own check, and sets
+`queued` and `asked` in its report for the week's stamp) and, when he says go, the
+trigger. **Nothing is pressed and nothing is scheduled until the owner says so.**
 The checks are named `check_the_scrub_*`, `check_the_floor_stage_*`,
-`check_the_conferences_box_check_*` and the four beside them in selftest.py.
+`check_the_conferences_box_check_*`,
+`check_a_scrub_killed_inside_a_stage_is_still_self_tested_and_formatted` and the
+four beside them in selftest.py.
 
 ## For exhibitors: what a seller needs to get on a floor (owner, 2026-10-27)
 

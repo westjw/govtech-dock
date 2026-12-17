@@ -116515,6 +116515,45 @@ def check_read_page_answers_with_a_status_and_prints_as_before() -> int:
     return errors
 
 
+# THE OWNER'S WEEK FOR THE SPEND WINDOW (round-2 review): the week that began Sunday
+# 2099-01-04 in New York (EST, five hours behind UTC in January).
+_SC_SUNDAY, _SC_WEDNESDAY = dt.date(2099, 1, 4), dt.date(2099, 1, 7)
+_SC_WEEK_ROWS = [
+    {"at": "2099-01-05T15:00:00+00:00", "kind": "conf-floor", "usd": 0.30},          # Monday: counted
+    {"at": "2099-01-05T15:00:00+00:00", "kind": "conf-floor-dry-run", "usd": 1.0},   # a dry run: never
+    {"at": "2099-01-04T05:30:00+00:00", "kind": "conf-card", "usd": 0.20},           # Sunday 00:30 NY: counted
+    {"at": "2099-01-04T04:30:00+00:00", "kind": "conf-floor", "usd": 0.5},           # Saturday 23:30 NY: last week
+    {"at": "2099-01-05T15:00:00+00:00", "kind": "role-review", "usd": 3.0},          # another job: never
+    {"at": "2099-01-05T15:00:00+00:00", "kind": "conf-floor", "usd": "nan"}]         # not a number: never
+# the reviewer's case: last week's Wednesday run spent $4.90; this Sunday is a new week
+_SC_LAST_WEEK_ROWS = [{"at": "2098-12-31T23:00:00+00:00", "kind": "conf-floor", "usd": 4.90},
+                      {"at": "2099-01-04T03:00:00+00:00", "kind": "conf-card", "usd": 0.05}]   # Sat 22:00 NY
+
+
+def _sc_week_rows(rows: list) -> None:
+    import llm
+    llm.LOG.write_text("".join(json.dumps(r) + "\n" for r in rows))
+
+
+def _sc_week_problems(spent) -> list:
+    """What `spent(kinds, today)` gets wrong about the owner's week (llm.LOG sandboxed by
+    the caller): Wednesday's week holds Monday and Sunday 00:30 in New York, never
+    Saturday 23:30 (Sunday already in UTC), a dry run, another job or a non-number; and
+    on Sunday last Wednesday's $4.90 is last week's."""
+    import scrub_common as sc
+    out = []
+    _sc_week_rows(_SC_WEEK_ROWS)
+    for kinds, want in ((None, 0.50), (("conf-floor", "conf-floor-dry-run"), 0.30)):
+        got = spent(kinds or sc.ALL_KINDS, _SC_WEDNESDAY)
+        if abs(got - want) > 1e-9:
+            out.append(f"Wednesday's week under {kinds or 'every scrub kind'}: ${got:.2f}, wanted ${want:.2f}")
+    _sc_week_rows(_SC_LAST_WEEK_ROWS)
+    got = spent(sc.ALL_KINDS, _SC_SUNDAY)
+    if got != 0:
+        out.append(f"a due Sunday counts ${got:.2f} from last week's runs")
+    return out
+
+
 def check_the_scrub_stops_before_its_caps_and_says_so() -> int:
     """scrub_common's budget: every cap is asked BEFORE the call, against its worst case.
 
@@ -116523,7 +116562,8 @@ def check_the_scrub_stops_before_its_caps_and_says_so() -> int:
     stops that stage and only that stage; the run's dollars, calls and minutes stop the
     run; the cap is never above llm.py's own; a value that is not a number, or is below
     zero, is the default (a "nan" compares false and would switch a cap off); on an
-    automatic run this week's earlier spend comes off, and a dry run's never does; a
+    automatic run this week's earlier spend comes off - the New York calendar week the
+    due check keys on, Sunday 00:00 to Saturday midnight - and a dry run's never does; a
     request that came back with nothing at $0 (the Console limit's answer) STOPS the run
     rather than asking again in a loop; a model with no price asks nothing; and ONE
     prompt too long to send skips that one item, never the run.
@@ -116533,7 +116573,9 @@ def check_the_scrub_stops_before_its_caps_and_says_so() -> int:
     too-long prompt read as a cap (it would stop the week's run on one giant floor) -
     in call() or in room_for(), which a stage asks before an item's first call (the
     round-1 review: reserve() asked before the length stopped the dates stage of a
-    $1.00 dry run on one long page); a dry run eating the week's dollars;
+    $1.00 dry run on one long page); a dry run eating the week's dollars; a rolling six
+    days for the week (round-2 review: last Wednesday's $4.90 came off a due Sunday's
+    $5.00, and that Sunday, asking nothing, marked its week done);
     SCRUB_MAX_USD=nan or 999 switching the cap off."""
     import llm
     import scrub_common as sc
@@ -116681,21 +116723,32 @@ def check_the_scrub_stops_before_its_caps_and_says_so() -> int:
         if sc.caps_from().max_calls != sc.MAX_CALLS:
             errors += fail("a negative SCRUB_MAX_CALLS was taken")
         os.environ.pop("SCRUB_MAX_CALLS")
-        # ---- this week's spend comes off an automatic run; a dry run's never does
-        now = dt.datetime.now(dt.timezone.utc)
-        at = lambda d: (now - dt.timedelta(days=d)).isoformat(timespec="seconds")
-        rows = [{"at": at(1), "kind": "conf-floor", "usd": 0.30}, {"at": at(1), "kind": "conf-floor-dry-run", "usd": 1.0},
-                {"at": at(2), "kind": "conf-card", "usd": 0.20}, {"at": at(10), "kind": "conf-floor", "usd": 0.5},
-                {"at": at(1), "kind": "role-review", "usd": 3.0}, {"at": at(1), "kind": "conf-floor", "usd": "nan"}]
-        llm.LOG.write_text("".join(json.dumps(r) + "\n" for r in rows))
-        if abs(sc.spent_since(sc.ALL_KINDS) - 0.50) > 1e-9 \
-                or abs(sc.spent_since(("conf-floor", "conf-floor-dry-run")) - 0.30) > 1e-9:
-            errors += fail(f"spent_since counted a dry run, another job's spend, an old week or a "
-                           f"non-number: {sc.spent_since(sc.ALL_KINDS)}")
-        b = sc.caps_from(per_week=True)
+        # ---- this week's spend comes off an automatic run; a dry run's never does. THE
+        # WEEK IS THE NEW YORK CALENDAR WEEK the due check keys on (round-2 review: a
+        # rolling 6 days took last Wednesday's spend off a due Sunday's caps)
+        for p in _sc_week_problems(sc.spent_this_week):
+            errors += fail(f"scrub_common.spent_this_week: {p}")
+        keep_window = sc.week_window
+        try:
+            # a rolling six days back from the end of the day, the first draft's window
+            sc.week_window = lambda day: (
+                dt.datetime.combine(day + dt.timedelta(days=1), dt.time(0), tzinfo=sc.NY) - dt.timedelta(days=6),
+                dt.datetime.combine(day + dt.timedelta(days=1), dt.time(0), tzinfo=sc.NY))
+            if not _sc_week_problems(sc.spent_this_week):
+                errors += fail("the week's spend check passes a rolling six days")
+        finally:
+            sc.week_window = keep_window
+        _sc_week_rows(_SC_WEEK_ROWS)
+        b = sc.caps_from(per_week=True, today=_SC_WEDNESDAY)
         if abs(b.max_usd - 4.50) > 1e-9 or abs(b.shares["floors"] - 0.45) > 1e-9 \
-                or abs(b.shares["cards"] - 1.05) > 1e-9 or not b.week_note:
-            errors += fail(f"an automatic run did not take this week's spend off: ${b.max_usd} {b.shares}")
+                or abs(b.shares["cards"] - 1.05) > 1e-9 or "began Sunday 2099-01-04" not in b.week_note:
+            errors += fail(f"an automatic run did not take this week's spend off: ${b.max_usd} {b.shares} "
+                           f"{b.week_note!r}")
+        _sc_week_rows(_SC_LAST_WEEK_ROWS)
+        b = sc.caps_from(per_week=True, today=_SC_SUNDAY)
+        if b.max_usd != sc.MAX_USD or b.shares != sc.shares_for(sc.MAX_USD) or b.week_note:
+            errors += fail(f"last Wednesday's $4.90 came off this Sunday's caps: ${b.max_usd} {b.shares}")
+        _sc_week_rows(_SC_WEEK_ROWS)
         if sc.caps_from(per_week=False).max_usd != sc.MAX_USD:
             errors += fail("a run pressed by hand had this week's spend taken off its dollar box")
         # ---- a dry run's calls go under their own kind
@@ -117851,6 +117904,47 @@ def _cs_flat(text) -> str:
     return re.sub(r"\s+", "", str(text or ""))
 
 
+# EVERY FILE UNDER data/ THE SCRUB WRITES, as names and folder/pattern globs (a `*` never
+# crosses a folder): the floor stage (the recheck, read_floor's door, intake and its
+# journal), the redraw, the tries file and the spend log. The workflow's ALLOWED list
+# must refuse every other file git tracks under data/. A later stage that writes a new
+# file adds it here, to ALLOWED, and to sc.WRITES, in the same change.
+_CS_SCRUB_WRITES = ("companies.json", "suppliers.json", "conferences.json", "conference_scrub_tries.json",
+                    "board.json", "held_roles.json", "llm_log.jsonl", "admin_journal.jsonl",
+                    "conference_intake/govtech_candidates.json", "exhibitors_*.json",
+                    "conference_intake/reads/*.json", "journal_archive/*", "detail/*")
+
+
+def _cs_scrub_writes(path: str) -> bool:
+    """Whether `path` (data/...) is one the scrub writes, by _CS_SCRUB_WRITES."""
+    import fnmatch
+    if not path.startswith("data/"):
+        return False
+    folder, _, name = path[len("data/"):].rpartition("/")
+    return any(folder == gf and fnmatch.fnmatchcase(name, gn)
+               for gf, _, gn in (g.rpartition("/") for g in _CS_SCRUB_WRITES))
+
+
+_CS_TRACKED: list = []
+
+
+def _cs_tracked_data() -> list:
+    """Every file git tracks under data/ (data/...), or, where git cannot say, every file
+    on disk there but the page cache. Asked once a process (the workflow check runs it
+    once for the real file and once for each mutant)."""
+    if not _CS_TRACKED:
+        got = []
+        try:
+            r = subprocess.run(["git", "ls-files", "-z", "--", "data"], cwd=ROOT, capture_output=True, timeout=60)
+            if r.returncode == 0:
+                got = [x.decode() for x in r.stdout.split(b"\0") if x]
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+        _CS_TRACKED.extend(sorted(got) or sorted(f"data/{q.relative_to(DATA).as_posix()}" for q in DATA.rglob("*")
+                                                 if q.is_file() and "http_cache" not in q.parts))
+    return _CS_TRACKED
+
+
 def _cs_workflow_problems(yml: str) -> list:
     """Everything conference-scrub.yml must be, each rule once: [] when it is all of it.
     Read as the structure it is (_mini_yaml), the conditions compared whole."""
@@ -117859,6 +117953,7 @@ def _cs_workflow_problems(yml: str) -> list:
     out = []
     wf = _mini_yaml(yml)
     code = "\n".join(ln for ln in yml.splitlines() if not ln.lstrip().startswith("#"))
+    said = re.sub(r"\s+", " ", re.sub(r"(?m)^\s*#", " ", yml))       # the comments, read as prose
     on = wf.get("on") or {}
     on = on if isinstance(on, dict) else {str(on): None}
     # NOTHING AUTOMATIC UNTIL HE SAYS GO: a button and nothing else while OWNER_SAID_GO is empty
@@ -117872,9 +117967,13 @@ def _cs_workflow_problems(yml: str) -> list:
         out.append(f"it runs on {sorted(on)}: by hand, and after the role review once he said go")
     # THE LATER TRIGGER, DESIGNED NOW (break-test 14): its own due job outside the data group,
     # a guard on the upstream's own event, the due check off the tries file
+    # ... and, inside the group, a second look at --due before anything is spent: two role
+    # reviews in one night queue two scrubs, both let in by a due job that read main
+    # before either stamped the week (round-2 review)
     for need in ("NO concurrency group", "github.event.workflow_run.event == 'workflow_run'",
-                 "python scripts/conference_scrub.py --due", "SCRUB_PER_WEEK true"):
-        if need not in yml:
+                 "python scripts/conference_scrub.py --due", "SCRUB_PER_WEEK true",
+                 "runs --due again, and every later step is gated on that answer"):
+        if need not in said:
             out.append(f"the header's design for the automatic run does not say {need!r}")
     if wf.get("name") != "conference-scrub":
         out.append(f"its name is {wf.get('name')!r}, not conference-scrub (publish.py pauses on that name)")
@@ -117898,8 +117997,13 @@ def _cs_workflow_problems(yml: str) -> list:
         out.append(f"its jobs are {list(jobs)}: one job, scrub, with no condition or permissions of its own")
     if job.get("concurrency") != {"group": "govtech-dock-data", "cancel-in-progress": "false"}:
         out.append(f"the job's concurrency is {job.get('concurrency')}: govtech-dock-data, never cancelled")
-    if (job.get("env") or {}).get("TZ") != "America/New_York":
-        out.append("the job does not run on the owner's clock (TZ America/New_York)")
+    # NOTHING HANDED TO EVERY STEP but the owner's clock: an env at workflow or job level
+    # reaches every step, the self-tests, the redraw and the commit included
+    if wf.get("env") is not None:
+        out.append(f"the workflow sets env for every job: {sorted(wf.get('env') or {})}")
+    if (job.get("env") or {}) != {"TZ": "America/New_York"}:
+        out.append(f"the job's env is {sorted(job.get('env') or {})}: the owner's clock (TZ America/New_York) "
+                   f"and nothing else, since it reaches every step")
     steps = job.get("steps") or []
     if any("${{" in str(st.get("run") or "") for st in steps):
         out.append("an input is pasted into a command: every `${{ }}` belongs in env")
@@ -117913,7 +118017,10 @@ def _cs_workflow_problems(yml: str) -> list:
     keyed = [st for st in steps if "ANTHROPIC_API_KEY" in (st.get("env") or {})]
     k = keyed[0] if len(keyed) == 1 else {}
     krun = _cs_flat(k.get("run"))
-    if yml.count("secrets.") != 1 or k.get("id") != "scrub" \
+    # `secrets` IN ANY FORM (secrets.X, secrets['X'], toJSON(secrets)) on a line that is
+    # not a comment: once, and that once the scrub step's key (round-2 review: the count
+    # of "secrets." alone passed a key handed to every step in bracket form)
+    if len(re.findall(r"\bsecrets\b", code)) != 1 or k.get("id") != "scrub" \
             or (k.get("env") or {}).get("ANTHROPIC_API_KEY") != "${{ secrets.ANTHROPIC_API_KEY }}" \
             or not all(_cs_flat(x) in krun for x in (
                 "python scripts/conference_scrub.py --require-key", '--work "$RUNNER_TEMP/scrub"',
@@ -117948,6 +118055,7 @@ def _cs_workflow_problems(yml: str) -> list:
              and "llm.py --check" in str(st.get("run") or ""))
     rck = at(lambda st: st.get("id") == "recheck")
     scr = at(lambda st: st.get("id") == "scrub")
+    stl = at(lambda st: st.get("id") == "settle")
     cost = at(lambda st: "llm.py --spend" in str(st.get("run") or ""))
     red = at(lambda st: st.get("id") == "redraw")
     box = at(lambda st: st.get("id") == "box")
@@ -117955,11 +118063,11 @@ def _cs_workflow_problems(yml: str) -> list:
     aft = at(lambda st: st.get("id") == "after")
     com = at(lambda st: st.get("id") == "commit")
     alarm = at(lambda st: '"$RUNNER_TEMP/alarm.txt"' in str(st.get("run") or "") and st.get("id") != "scrub")
-    order = [tests[0] if tests else -1, lim, rck, scr, cost, red, box, stg, aft, com, alarm, len(steps) - 1]
+    order = [tests[0] if tests else -1, lim, rck, scr, stl, cost, red, box, stg, aft, com, alarm, len(steps) - 1]
     if len(tests) != 2 or -1 in order or order != sorted(order) or len(set(order)) != len(order) \
             or tests[1] != aft:
-        out.append(f"its steps are not: self-test, say what may be spent, recheck, scrub, cost, redraw, box "
-                   f"check, stage, self-test again, commit, alarm, keep the bill - in that order ({order})")
+        out.append(f"its steps are not: self-test, say what may be spent, recheck, scrub, settle, cost, redraw, "
+                   f"box check, stage, self-test again, commit, alarm, keep the bill - in that order ({order})")
     if tests and any(i < tests[0] for i in (lim, rck, scr)):
         out.append("something runs before the self-test that comes before any spend")
 
@@ -117968,14 +118076,21 @@ def _cs_workflow_problems(yml: str) -> list:
     conds = {
         "the recheck": (rck, ""),
         "what it cost": (cost, "${{!cancelled()}}"),
-        "the redraw": (red, "${{!cancelled()&&steps.scrub.outputs.landed=='true'}}"),
-        "the box check": (box, "${{!cancelled()&&steps.scrub.outputs.landed=='true'&&"
-                               "steps.redraw.outcome=='success'}}"),
-        "the stage step": (stg, "${{!cancelled()&&steps.scrub.outcome!='skipped'&&steps.redraw.outcome!='failure'"
+        # whatever became of the scrub step, its timeout included
+        "the settle step": (stl, "${{!cancelled()&&steps.scrub.outcome!='skipped'}}"),
+        # the scrub's word that it landed, or a tag the settle step found in the data
+        "the redraw": (red, "${{!cancelled()&&steps.settle.outcome=='success'&&(steps.scrub.outputs.landed=="
+                            "'true'||steps.settle.outputs.tagged=='true')}}"),
+        "the box check": (box, "${{!cancelled()&&steps.redraw.outcome=='success'}}"),
+        "the stage step": (stg, "${{!cancelled()&&steps.settle.outcome=='success'&&steps.redraw.outcome!='failure'"
                                 "&&steps.box.outcome!='failure'}}"),
+        # ON WHAT THE STAGE STEP STAGED, never on the scrub's own outputs (round-2 review:
+        # a scrub killed in its floor stage said changed=false and this was skipped)
         "the second self-test": (aft, "${{!cancelled()&&steps.stage.outcome=='success'&&"
-                                      "steps.scrub.outputs.changed!='false'}}"),
-        "the commit": (com, "${{!cancelled()&&steps.stage.outcome=='success'&&steps.after.outcome!='failure'}}"),
+                                      "steps.stage.outputs.data=='true'}}"),
+        # the self-test PASSED, or the stage step staged nothing for it to read
+        "the commit": (com, "${{!cancelled()&&steps.stage.outcome=='success'&&(steps.after.outcome=='success'||"
+                            "steps.stage.outputs.data=='false')}}"),
         "the alarm": (alarm, "${{!cancelled()}}"),
         "keeping the bill": (len(steps) - 1, "${{always()&&steps.commit.outcome!='success'}}"),
     }
@@ -117999,6 +118114,17 @@ def _cs_workflow_problems(yml: str) -> list:
     if rck >= 0 and ("--recheck" not in str(steps[rck].get("run") or "")
                      or "ANTHROPIC_API_KEY" in (steps[rck].get("env") or {})):
         out.append("the recheck step does not run conference_scrub.py --recheck with no key")
+    srun = _cs_flat(steps[stl].get("run")) if stl >= 0 else ""
+    if stl >= 0 and (not all(_cs_flat(x) in srun for x in (
+            'git show HEAD:data/companies.json > "$RUNNER_TEMP/companies.main.json"',
+            'python scripts/conference_scrub.py --settle --like "$RUNNER_TEMP/companies.main.json"',
+            '--work "$RUNNER_TEMP/scrub"', '--github-output "$GITHUB_OUTPUT"'))
+            or srun.index(_cs_flat("git show HEAD:")) > srun.index(_cs_flat("--settle"))
+            or "ANTHROPIC_API_KEY" in (steps[stl].get("env") or {})
+            or (steps[stl].get("env") or {}).get("SCRUB_DRY_RUN") != "${{ inputs.dry_run }}"):
+        out.append("the settle step does not put companies.json back against main's own copy (git show "
+                   "HEAD:data/companies.json, then --settle --like it) and list the tags the data gained, with "
+                   "no key and the dry-run box")
     if box >= 0 and '--expect "$RUNNER_TEMP/scrub/tagged.json"' not in str(steps[box].get("run") or ""):
         out.append("the box check does not read the list of what this run tagged")
     if red >= 0 and str(steps[red].get("run") or "").strip() != "python scripts/quick_rebuild.py --write":
@@ -118011,6 +118137,11 @@ def _cs_workflow_problems(yml: str) -> list:
             or not all(x in sr for x in ('grep -Ev "$ALLOWED"', "git reset -q", "exit 1")):
         out.append("the stage step does not add the spend log alone on a dry run, data/ on a live one, and "
                    "refuse (exit 1, nothing staged) whatever the ALLOWED list does not hold")
+    if not re.search(r"if git diff --cached --quiet -- \. ':\(exclude\)data/llm_log\.jsonl'; then\s+"
+                     r'echo "data=false" >> "\$GITHUB_OUTPUT"\s+else\s+echo "data=true" >> "\$GITHUB_OUTPUT"\s+fi',
+                     sr) or sr.find("data=false") < sr.find("git reset -q"):
+        out.append("the stage step does not say, after the ALLOWED list, whether it staged anything but the "
+                   "spend log (data=true|false): the second self-test and the commit read that")
     m = re.search(r"ALLOWED='([^']+)'", sr)
     allowed = re.compile(m.group(1)) if m else None
     must = ["data/companies.json", "data/suppliers.json", "data/conferences.json",
@@ -118022,11 +118153,21 @@ def _cs_workflow_problems(yml: str) -> list:
              "data/scope_reviews.json", "data/subscribers.json", "data/exhibitors_GFOA_2027.json.tmp",
              "data/exhibitors_../x.json", "data/conference_intake/reads/sub/x.json", "data/companies.json.bak",
              "data/http_cache/x.json", "data/conference_facts.json", "xdata/companies.json",
-             "scripts/conference_scrub.py", ".github/workflows/conference-scrub.yml", "data/detail/sub/x.json"]
+             "scripts/conference_scrub.py", ".github/workflows/conference-scrub.yml", "data/detail/sub/x.json",
+             # the plan's own refusals (section 5): the HQ export's inputs, the cards' mark, a temp file
+             "data/supplier_identity.json", "data/supplier_categories.json", "data/.cards_read",
+             "data/open_problems.json", "data/companies.json.tmp", "data/conference_intake/.landed/x.json"]
     if allowed is None or [p for p in must if not allowed.search(p)] or [p for p in never if allowed.search(p)]:
         out.append(f"the ALLOWED list refuses {[p for p in must if not allowed or not allowed.search(p)]} or takes "
                    f"{[p for p in never if allowed and allowed.search(p)]}: what the floor stage, the redraw, "
                    f"the journal and the spend log write, and nothing else")
+    # AND EVERY OTHER FILE GIT TRACKS UNDER data/ IS REFUSED (round-2 review: the list of
+    # refusals named neither supplier file, so a later round widening ALLOWED to take one
+    # passed). A stage that writes a new file adds it to _CS_SCRUB_WRITES in the same change.
+    taken = [p for p in _cs_tracked_data() if allowed and not _cs_scrub_writes(p) and allowed.search(p)]
+    if taken:
+        out.append(f"the ALLOWED list takes {len(taken)} tracked file(s) the scrub does not write, "
+                   f"{taken[:6]}: only _CS_SCRUB_WRITES")
     # THE COMMIT: no add of its own, the $0 rule, the message, a clean tree, the rebase
     cr = re.sub(r"\\\n\s*", " ", str(steps[com].get("run") or "")) if com >= 0 else ""
     flat = re.sub(r"\s+", " ", cr)
@@ -118085,9 +118226,13 @@ _CS_WF_MUTANTS = [
     ("the scrub's timeout past the job's", "        timeout-minutes: 100\n", "        timeout-minutes: 200\n"),
     ("no recheck timeout", "        timeout-minutes: 25\n", ""),
     ("a 10-hour job", "    timeout-minutes: 150\n", "    timeout-minutes: 600\n"),
-    ("a redraw on a dry run", "        if: ${{ !cancelled() && steps.scrub.outputs.landed == 'true' }}\n"
+    ("a redraw on a dry run", "        if: ${{ !cancelled() && steps.settle.outcome == 'success' && "
+                              "(steps.scrub.outputs.landed == 'true' || steps.settle.outputs.tagged == 'true') }}\n"
                               "        run: python scripts/quick_rebuild.py --write",
      "        if: ${{ !cancelled() }}\n        run: python scripts/quick_rebuild.py --write"),
+    ("a redraw only on the scrub's word",
+     "(steps.scrub.outputs.landed == 'true' || steps.settle.outputs.tagged == 'true')",
+     "steps.scrub.outputs.landed == 'true'"),
     ("no box check", '--expect "$RUNNER_TEMP/scrub/tagged.json"', '"$RUNNER_TEMP/scrub/tagged.json"'),
     ("an ALLOWED list that takes anything", "ALLOWED='^data/(", "ALLOWED='^data/(.*|"),
     ("a dry run that stages everything", 'if [ "$DRY_RUN" = "true" ]; then', 'if [ "$DRY_RUN" = "never" ]; then'),
@@ -118108,8 +118253,39 @@ _CS_WF_MUTANTS = [
      "github.event.workflow_run.event == 'workflow_run'", "github.event.workflow_run.conclusion == 'success'"),
     ("no second self-test", "      - name: Self-test what the scrub wrote\n        id: after\n",
      "      - name: Self-test what the scrub wrote\n        id: later\n"),
-    ("a commit after a failed self-test", "steps.stage.outcome == 'success' && steps.after.outcome != 'failure' }}",
+    ("a commit after a failed self-test",
+     "steps.stage.outcome == 'success' && (steps.after.outcome == 'success' || steps.stage.outputs.data == 'false') }}",
      "steps.stage.outcome == 'success' }}"),
+    ("a commit after a second self-test skipped over staged data",
+     "(steps.after.outcome == 'success' || steps.stage.outputs.data == 'false') }}",
+     "steps.after.outcome != 'failure' }}"),
+    ("a second self-test on the scrub's word", "steps.stage.outcome == 'success' && steps.stage.outputs.data == 'true' }}",
+     "steps.stage.outcome == 'success' && steps.scrub.outputs.changed != 'false' }}"),
+    ("a stage step that does not say what it staged", 'echo "data=true" >> "$GITHUB_OUTPUT"', "true"),
+    ("no settle step", "        id: settle\n", "        id: tidy\n"),
+    ("a settle step with no copy of main's companies.json",
+     '          git show HEAD:data/companies.json > "$RUNNER_TEMP/companies.main.json"\n', ""),
+    ("a settle step only after a scrub that succeeded",
+     "        if: ${{ !cancelled() && steps.scrub.outcome != 'skipped' }}\n        env:\n          SCRUB_DRY_RUN",
+     "        if: ${{ success() }}\n        env:\n          SCRUB_DRY_RUN"),
+    ("a stage step after a settle step that failed",
+     "if: ${{ !cancelled() && steps.settle.outcome == 'success' && steps.redraw.outcome != 'failure'",
+     "if: ${{ !cancelled() && steps.redraw.outcome != 'failure'"),
+    ("the key handed to every step at job level, in bracket form", "      TZ: America/New_York\n",
+     "      TZ: America/New_York\n      ANTHROPIC_API_KEY: ${{ secrets['ANTHROPIC_API_KEY'] }}\n"),
+    ("every secret handed to the recheck step",
+     "          SCRUB_RECHECK_LIMIT: ${{ inputs.recheck_limit }}\n        run: |\n"
+     "          python scripts/conference_scrub.py --recheck",
+     "          SCRUB_RECHECK_LIMIT: ${{ inputs.recheck_limit }}\n          ALL: ${{ toJSON(secrets) }}\n"
+     "        run: |\n          python scripts/conference_scrub.py --recheck"),
+    ("a box set for every step at job level", "      TZ: America/New_York\n",
+     "      TZ: America/New_York\n      SCRUB_DRY_RUN: \"false\"\n"),
+    ("an env for every job", "permissions:\n  contents: write\n",
+     "env:\n  SCRUB_MAX_USD: \"25.00\"\n\npermissions:\n  contents: write\n"),
+    ("a later trigger with no second look at --due inside the group",
+     "runs --due again, and every later step", "trusts the due job, and every later step"),
+    ("an ALLOWED list that takes a supplier file", "ALLOWED='^data/(", "ALLOWED='^data/(supplier_identity\\.json|"),
+    ("an ALLOWED list that takes another tracked file", "ALLOWED='^data/(", "ALLOWED='^data/(scope_profiles\\.json|"),
     ("a commit after a box check that failed", "steps.redraw.outcome != 'failure' && steps.box.outcome != 'failure' }}",
      "steps.redraw.outcome != 'failure' }}"),
     ("an alarm that never sounds after a failure", "      - name: Sound the alarm if the model stopped answering\n"
@@ -118133,12 +118309,21 @@ def check_the_scrub_workflow_waits_for_the_owner_and_holds_the_key() -> int:
     design for the automatic run (break-test 14); a press is a DRY RUN with a $5.00 box
     unless he says otherwise; every box reaches the script through env, never pasted
     into a command; contents: write only; the data group at job level, never cancelled;
-    ONE `secrets.` reference, on the scrub's own step, which requires the key and never
-    runs on a reach check; a self-test before any spend and another before the commit;
-    the recheck's 25 minutes and the scrub's 100 inside the job's 150; the redraw and the
-    box check only when something landed; a dry run stages its spend log alone and a
-    live run whatever it changed under data/, behind the ALLOWED list; the $0 rule; the
-    bill kept whatever failed; no continue-on-error, no supplier refresh, no issue.
+    `secrets` ONCE IN ANY FORM (secrets.X, secrets['X'], toJSON(secrets)), on the
+    scrub's own step, which requires the key and never runs on a reach check, and no env
+    at workflow or job level but the owner's clock (it would reach every step); a
+    self-test before any spend and another before the commit; the recheck's 25 minutes
+    and the scrub's 100 inside the job's 150; the settle step (no key) after the scrub
+    whatever became of it, putting companies.json back against main's own copy; the
+    redraw only when the scrub said it landed or the settle step found a tag in the data,
+    and the box check after it; a dry run stages its spend log alone and a live run
+    whatever it changed under data/, behind the ALLOWED list, which refuses every other
+    file git tracks under data/ (_CS_SCRUB_WRITES); the stage step saying itself whether
+    it staged anything but the spend log, which - never the scrub's word - decides the
+    second self-test, and the commit only after that self-test passed or had nothing to
+    read; the $0 rule; the bill kept whatever failed; no continue-on-error, no supplier
+    refresh, no issue; and the header's design for the automatic run looking at --due
+    again inside the group.
 
     The real file must pass, and each of the broken copies in _CS_WF_MUTANTS must fail:
     a schedule, a workflow_run or a push trigger; a press that is live unless ticked; a
@@ -118151,7 +118336,14 @@ def check_the_scrub_workflow_waits_for_the_owner_and_holds_the_key() -> int:
     rebase; the bill kept only on failure() or with everything else; a supplier refresh;
     an issue filed; the header or the later trigger's guard gone; the second self-test
     gone or ignored; an alarm that never sounds after a failure; the limits unsaid; the
-    group at workflow level."""
+    group at workflow level. And the round-2 review's: the key handed to every step at
+    job level in bracket form; every secret handed to the recheck step (toJSON); a box
+    or an env set for every step; no settle step, one with no copy of main's
+    companies.json, one only after a scrub that succeeded, a stage step after a settle
+    step that failed; a redraw on the scrub's word alone; a second self-test on the
+    scrub's word; a stage step that does not say what it staged; a commit after a
+    self-test skipped over staged data; an ALLOWED list that takes a supplier file or
+    any other tracked file; a later trigger with no second look at --due."""
     import conference_scrub as cs
     errors = 0
     if not _CS_WF.exists():
@@ -118171,19 +118363,25 @@ def check_the_scrub_workflow_waits_for_the_owner_and_holds_the_key() -> int:
     return errors
 
 
-def _cs_commit_try(steps: list, *, new: list, writes: dict, dry: bool, run_stage: bool = True) -> dict:
+def _cs_commit_try(steps: list, *, new: list, writes: dict, dry: bool, run_stage: bool = True,
+                   after_ok: bool = True) -> dict:
     """conference-scrub.yml's own stage, commit and keep-bill steps, read out of the file,
     run under bash -eo pipefail in a throwaway clone of a throwaway origin as GitHub would
-    run them: the stage; the commit when the stage succeeded; the keep-bill when the
-    commit did not run or did not succeed (`run_stage=False`: an earlier step failed, so
-    neither ran). The run appended `new` to data/llm_log.jsonl and wrote `writes` ({path
-    under data/: text}). Returns the exit codes, the files that reached main, the spend
-    lines that did, and main's last message."""
+    run them: the stage, which says in $GITHUB_OUTPUT whether it staged anything but the
+    spend log (data=true|false); the second self-test when it said data=true (its `if`),
+    passing or failing as `after_ok` says (the suite itself is not run here); the commit
+    when the stage succeeded and the self-test passed or had nothing to read (data=false);
+    the keep-bill when the commit did not run or did not succeed (`run_stage=False`: an
+    earlier step failed, so neither ran). The run appended `new` to data/llm_log.jsonl
+    and wrote `writes` ({path under data/: text}). Returns the exit codes, what the stage
+    step said, whether the self-test ran, the files that reached main, the spend lines
+    that did, and main's last message."""
     import llm
     by = {st.get("id"): st for st in steps}
     paid = {"at": "2026-12-13T14:00:00+00:00", "kind": "conf-floor", "model": llm.DEFAULT_MODEL, "in": 3000,
             "out": 300, "usd": 0.0123, "ok": True, "stop": "end_turn"}
-    res = {"stage": None, "commit": None, "keep": None, "pushed": [], "spend": [], "message": "", "said": ""}
+    res = {"stage": None, "data": None, "after": None, "commit": None, "keep": None, "pushed": [], "spend": [],
+           "message": "", "said": ""}
     with tempfile.TemporaryDirectory(prefix="selftest-cs-commit-") as t:
         tmp = pathlib.Path(t)
         origin, seed, work, runner, bin_ = (tmp / n for n in ("origin.git", "seed", "work", "runner", "bin"))
@@ -118191,7 +118389,8 @@ def _cs_commit_try(steps: list, *, new: list, writes: dict, dry: bool, run_stage
             d.mkdir(parents=True)
         (bin_ / "python").symlink_to(sys.executable)
         env = {"PATH": f"{bin_}{os.pathsep}{os.environ.get('PATH', '')}", "HOME": str(tmp / "home"),
-               "GIT_CONFIG_NOSYSTEM": "1", "GIT_TERMINAL_PROMPT": "0", "RUNNER_TEMP": str(runner)}
+               "GIT_CONFIG_NOSYSTEM": "1", "GIT_TERMINAL_PROMPT": "0", "RUNNER_TEMP": str(runner),
+               "GITHUB_OUTPUT": str(runner / "github_output")}
 
         def git(*a, cwd=tmp):
             return subprocess.run(["git", "-c", "user.name=selftest", "-c", "user.email=selftest", *a], cwd=cwd,
@@ -118229,8 +118428,13 @@ def _cs_commit_try(steps: list, *, new: list, writes: dict, dry: bool, run_stage
             return r.returncode
         if run_stage:
             res["stage"] = step("stage")
+            said = (runner / "github_output").read_text() if (runner / "github_output").exists() else ""
+            res["data"] = next((ln.split("=", 1)[1] for ln in said.splitlines() if ln.startswith("data=")), None)
             if res["stage"] == 0:
-                res["commit"] = step("commit")
+                if res["data"] == "true":
+                    res["after"] = 0 if after_ok else 1
+                if res["after"] == 0 or res["data"] == "false":
+                    res["commit"] = step("commit")
         if res["commit"] != 0:
             keep = steps[-1] if steps else {}
             r = subprocess.run(["bash", "-eo", "pipefail", "-c", keep.get("run") or "exit 99"], cwd=work, env=env,
@@ -118258,15 +118462,21 @@ def check_the_scrub_commits_what_changed_and_keeps_only_a_bill() -> int:
     spend lines billing $0 commits nothing; a dry run commits its spend log alone and
     throws the rest away; a path outside the ALLOWED list fails the stage step and
     pushes nothing of the run's; and when the commit did not happen, the last step
-    keeps only lines that billed more than $0.
+    keeps only lines that billed more than $0. The stage step says itself whether it
+    staged anything but the spend log, and that alone decides the second self-test: a
+    scrub step killed inside its floor stage once left changed=false, the self-test was
+    skipped, and the commit pushed the new floor file unscreened (round-2 review).
 
     The workflow's own stage, commit and keep-bill shell (_cs_commit_try), case by
     case: a $0 week that changed nothing; a billed week that changed nothing; a week
     that landed; a $0 week that only stamped rows; a dry run whose doors wrote (only
     the spend log reaches main); a $0 dry run (nothing); a path outside the list, $0
     (nothing) and billed (the spend log alone, by the last step); a run whose box check
-    failed (the bill alone, or nothing at $0). And the alarm step fails the run on the
-    alarm file and passes without it."""
+    failed (the bill alone, or nothing at $0); a run killed inside its floor stage, a new
+    floor and a stamp and no spend line (data=true, so the second self-test runs, and
+    when it passes both reach main), the same whose self-test failed (nothing), and a
+    billed week whose self-test failed (the bill alone). And the alarm step fails the
+    run on the alarm file and passes without it."""
     import llm
     errors = 0
     if not _CS_WF.exists() or not shutil.which("bash") or not shutil.which("git"):
@@ -118286,35 +118496,52 @@ def check_the_scrub_commits_what_changed_and_keeps_only_a_bill() -> int:
               "conference_intake/reads/Fixture_Expo_2099.json": "[]\n"}
     stamped = {"conferences.json": '{"conferences": [{"floor_checked_on": "2026-12-13"}]}\n',
                "conference_scrub_tries.json": '{"last_run": {"on": "2026-12-13", "dry_run": false}}\n'}
+    # A SCRUB STEP KILLED INSIDE ITS FLOOR STAGE (round-2 review): the recheck's new floor
+    # file and its stamp on disk, no spend line, and the scrub's own outputs never written
+    # after the stage - the stage step's own word decides the second self-test
+    killed = {"exhibitors_Fresh_Expo_2099.json": '{"event_tag": "Fresh Expo 2099", "exhibitors": []}\n',
+              "conferences.json": '{"conferences": [{"floor_checked_on": "2026-12-13"}]}\n'}
     log = "data/llm_log.jsonl"
-    # (label, lines appended, files written, dry run, stage run, pushed, spend lines, rc's (stage, commit, keep))
+    # (label, lines appended, files written, dry run, stage run, the second self-test passes,
+    #  pushed, spend lines, rc's (stage, commit, keep), what the stage step said, the self-test ran)
     cases = [
-        ("a $0 week that changed nothing", [free], {}, False, True, [], 0, (0, 0, None)),
-        ("a billed week that changed nothing", [paid], {}, False, True, [log], 1, (0, 0, None)),
-        ("a week that landed", [paid], landed, False, True, sorted(["data/" + k for k in landed] + [log]), 1,
-         (0, 0, None)),
-        ("a $0 week that only stamped rows", [free], stamped, False, True,
-         sorted(["data/" + k for k in stamped] + [log]), 1, (0, 0, None)),
+        ("a $0 week that changed nothing", [free], {}, False, True, True, [], 0, (0, 0, None), "false", False),
+        ("a billed week that changed nothing", [paid], {}, False, True, True, [log], 1, (0, 0, None), "false", False),
+        ("a week that landed", [paid], landed, False, True, True, sorted(["data/" + k for k in landed] + [log]), 1,
+         (0, 0, None), "true", True),
+        ("a $0 week that only stamped rows", [free], stamped, False, True, True,
+         sorted(["data/" + k for k in stamped] + [log]), 1, (0, 0, None), "true", True),
         ("a dry run whose doors wrote", [dry_paid], dict(landed, **{"exhibitors_New_Expo_2099.json": "{}\n"}), True,
-         True, [log], 1, (0, 0, None)),
-        ("a $0 dry run", [free], stamped, True, True, [], 0, (0, 0, None)),
+         True, True, [log], 1, (0, 0, None), "false", False),
+        ("a $0 dry run", [free], stamped, True, True, True, [], 0, (0, 0, None), "false", False),
         ("a $0 run that wrote outside the list", [free], dict(stamped, **{"schema.json": '{"x": 1}\n'}), False, True,
-         [], 0, (1, None, 0)),
+         True, [], 0, (1, None, 0), None, False),
         ("a billed run that wrote outside the list", [paid], dict(stamped, **{"schema.json": '{"x": 1}\n'}), False,
-         True, [log], 1, (1, None, 0)),
-        ("a billed run whose box check failed", [paid], landed, False, False, [log], 1, (None, None, 0)),
-        ("a $0 run whose box check failed", [free], landed, False, False, [], 0, (None, None, 0)),
+         True, True, [log], 1, (1, None, 0), None, False),
+        ("a billed run whose box check failed", [paid], landed, False, False, True, [log], 1, (None, None, 0), None,
+         False),
+        ("a $0 run whose box check failed", [free], landed, False, False, True, [], 0, (None, None, 0), None, False),
+        ("a run killed inside its floor stage", [], killed, False, True, True, sorted("data/" + k for k in killed), 0,
+         (0, 0, None), "true", True),
+        ("a run killed inside its floor stage whose second self-test failed", [], killed, False, True, False, [], 0,
+         (0, None, 0), "true", True),
+        ("a billed week whose second self-test failed", [paid], landed, False, True, False, [log], 1, (0, None, 0),
+         "true", True),
     ]
-    for label, new, writes, dry, run_stage, want, nspend, rcs in cases:
-        r = _cs_commit_try(steps, new=new, writes=writes, dry=dry, run_stage=run_stage)
+    for label, new, writes, dry, run_stage, after_ok, want, nspend, rcs, data, tested in cases:
+        r = _cs_commit_try(steps, new=new, writes=writes, dry=dry, run_stage=run_stage, after_ok=after_ok)
         got = (r["stage"], r["commit"], r["keep"])
         if got != rcs or r["pushed"] != want or len(r["spend"]) != nspend:
             errors += fail(f"conference-scrub.yml on {label}: exits {got} (stage, commit, keep the bill), pushed "
                            f"{r['pushed']} with {len(r['spend'])} spend line(s); wanted {rcs} and {want or 'nothing'} "
                            f"with {nspend}. {r['said'].strip()[-300:]}")
-        elif want and not run_stage and "its spend log only" not in r["message"]:
+        elif r["data"] != data or (r["after"] is not None) != tested:
+            errors += fail(f"conference-scrub.yml on {label}: the stage step said data={r['data']} (wanted {data}) "
+                           f"and the second self-test {'ran' if r['after'] is not None else 'did not run'}: it reads "
+                           f"what was staged besides the spend log, never the scrub's own word")
+        elif want and r["commit"] is None and "its spend log only" not in r["message"]:
             errors += fail(f"the bill kept on {label} went to main as {r['message']!r}")
-        elif want and run_stage and r["stage"] == 0 and r["message"] != "Weekly conference scrub 2026-12-13: selftest":
+        elif want and r["commit"] == 0 and r["message"] != "Weekly conference scrub 2026-12-13: selftest":
             errors += fail(f"conference-scrub.yml committed {label} as {r['message']!r}, not the run's message")
     # THE ALARM: after the push, failing the run on the alarm file, passing without it
     alarm = next((st for st in steps if '"$RUNNER_TEMP/alarm.txt"' in str(st.get("run") or "")
@@ -118474,12 +118701,22 @@ def check_the_scrub_keeps_companies_json_in_mains_format() -> int:
     a non-ASCII letter, one tag added) comes back at indent 2, ASCII, with its trailing
     newline and the same records; an untouched file is not rewritten; a file that does
     not parse, and a re-dump that would lose a record (merge_data.dumps_like broken), are
-    said and left as they are."""
+    said and left as they are. And the check itself makes no file in the REAL data/: its
+    admin-style writes go through admin.write_atomic, whose temporary file is made in
+    admin.DATA, so admin.DATA is the sandbox too (round-2 review: it was not, and each
+    run made and renamed two temporary files in the real data/ folder)."""
     import admin
     import conference_scrub as cs
     import merge_data
     errors = 0
     real = _scrub_real_bytes()
+    made: list = []
+    real_mkstemp = tempfile.mkstemp
+
+    def watched(*a, **k):
+        fd, name = real_mkstemp(*a, **k)
+        made.append(name)
+        return fd, name
     text = (DATA / "companies.json").read_text()
     if merge_data.dumps_like(json.loads(text), text) != text:
         errors += fail("merge_data.dumps_like does not reproduce data/companies.json as main keeps it: every "
@@ -118488,9 +118725,10 @@ def check_the_scrub_keeps_companies_json_in_mains_format() -> int:
             {"id": "zq-birch", "name": "Zq Birch", "description": "Meters."}]
     like = json.dumps(recs, indent=2, ensure_ascii=True) + "\n"
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-scrub-fmt-"))
-    keep = (cs.DATA, merge_data.dumps_like)
+    keep = (cs.DATA, merge_data.dumps_like, admin.DATA)
     try:
-        cs.DATA = tmp
+        cs.DATA = admin.DATA = tmp
+        tempfile.mkstemp = watched
         path = tmp / "companies.json"
         changed = json.loads(like)
         changed[0]["description"] = "Permits for Montréal - exhibited at Fixture Expo 2099"
@@ -118518,8 +118756,14 @@ def check_the_scrub_keeps_companies_json_in_mains_format() -> int:
         if cs.keep_main_format(like) or cs.keep_main_format(None):
             errors += fail("no companies.json (or none when the run began) is a problem said")
     finally:
-        cs.DATA, merge_data.dumps_like = keep
+        cs.DATA, merge_data.dumps_like, admin.DATA = keep
+        tempfile.mkstemp = real_mkstemp
         shutil.rmtree(tmp, ignore_errors=True)
+    inside = [n for n in made if pathlib.Path(n).resolve().is_relative_to(DATA.resolve())]
+    if inside or not made:
+        errors += fail(f"the format check made {len(inside)} temporary file(s) in the REAL data/ "
+                       f"({[pathlib.Path(n).name for n in inside][:3]}), or none at all to watch: its admin-style "
+                       f"writes belong in the sandbox")
     errors += _scrub_real_unchanged(real, "the companies.json format check")
     return errors
 
@@ -118810,8 +119054,9 @@ def check_the_scrub_runs_end_to_end_on_fake_pages_and_answers() -> int:
     and EVERY file it changed that git would stage (not the journal's lock, which
     .gitignore keeps out) is one the workflow's ALLOWED list takes, so the stage step
     never refuses an honest run. A later stage that raises: the outputs and message
-    were written after floors, before it ran, and the run exits 1 without the week's
-    stamp.
+    were written after floors (its tags listed, companies.json in main's format) and
+    again as the next stage began ("stopped inside the cards stage"), and the run exits
+    1 without the week's stamp.
 
     Broken orchestrators it catches (tried by hand, 2026-12-17): companies.json left in
     intake's format; outputs written only at the end; tagged.json never filled; a dry
@@ -118908,6 +119153,10 @@ def check_the_scrub_runs_end_to_end_on_fake_pages_and_answers() -> int:
 
         def cards(budget, st, recheck, runner):
             seen["gh"], seen["msg"] = _cs_read(w.out["gh"]), _cs_read(w.out["msg"])
+            # what floors settled before this stage began: the box check's list, and
+            # companies.json in main's format
+            seen["tagged"] = json.loads(_cs_read(w.work / "tagged.json") or "null")
+            seen["fmt"] = (w.tmp / "companies.json").read_text().startswith("[\n  {")
             raise RuntimeError("a broken stage")
         keep = dict(cs.RUNNERS)
         try:
@@ -118918,11 +119167,233 @@ def check_the_scrub_runs_end_to_end_on_fake_pages_and_answers() -> int:
             cs.RUNNERS.update(keep)
         tries = sc.read_tries(w.tmp / "conference_scrub_tries.json")
         if seen.get("gh") != "changed=true\nlanded=true\n" or "tag(s) on 1 compan" not in seen.get("msg", "") \
+                or "stopped inside the cards stage" not in seen.get("msg", "") \
+                or seen.get("tagged") != [{"id": "zq-fixture-permit-cloud", "event": "Recheck Expo 2099"}] \
+                or not seen.get("fmt") \
                 or rc != 1 or tries.get("last_run") or "the stage raised RuntimeError" not in said:
             errors += fail(f"a stage that raised after floors: the outputs it found {seen.get('gh')!r}, the "
-                           f"message {seen.get('msg', '').strip()!r}, exit {rc}, stamp {tries.get('last_run')}: "
-                           f"written after floors, the run fails, and the week is not stamped")
+                           f"message {seen.get('msg', '').strip()!r}, the list {seen.get('tagged')}, companies.json "
+                           f"in main's format {seen.get('fmt')}, exit {rc}, stamp {tries.get('last_run')}: floors "
+                           f"settled before the next stage began, the run fails, and the week is not stamped")
     errors += _scrub_real_unchanged(real, "the end-to-end scrub check")
+    return errors
+
+
+def _cs_kill_problems(outputs=None, keep_format=None, gained=None) -> list:
+    """A scrub step killed inside its floor stage the way a runner's step timeout kills
+    it (SIGINT: a KeyboardInterrupt, which no `except Exception` catches, so the step
+    never settles), then the settle step. `outputs`, `keep_format` and `gained` stand in
+    for conference_scrub's own (broken ones, to be caught)."""
+    import conference_scrub as cs
+    import merge_data
+    out = []
+    vendor = _sf_answer(lambda n, second: ("vendor", "high"))
+    keep = (cs.outputs, cs.keep_main_format, cs.tags_gained, dict(cs.RUNNERS))
+
+    def settle(w, like):
+        main_copy = w.work.parent / f"{w.work.name}-main.json"
+        said_to = w.work.parent / f"{w.work.name}-settle"
+        main_copy.write_text(like)
+        try:
+            rc, _ = _cs_main(w, "--settle", "--like", str(main_copy), "--github-output", str(said_to))
+            return rc, _cs_read(said_to)
+        finally:
+            main_copy.unlink(missing_ok=True)
+            said_to.unlink(missing_ok=True)
+
+    def killed(budget, st, recheck, runner):
+        raise KeyboardInterrupt
+    try:
+        cs.outputs = outputs or cs.outputs
+        cs.keep_main_format = keep_format or cs.keep_main_format
+        cs.tags_gained = gained or cs.tags_gained
+        # (1) KILLED JUST AFTER INTAKE FILED: the recheck staged a floor, both readers read
+        # it, intake tagged the board company the list names and wrote companies.json at
+        # admin's indent 1 - and the step never settled
+        with _cs_world(vendor) as w:
+            like = (w.tmp / "companies.json").read_text()
+            _cs_main(w, "--recheck")
+
+            def kill_after_intake(argv, log):
+                rc = w.runner(argv, log)
+                if "--dry-run" not in argv:
+                    raise KeyboardInterrupt
+                return rc
+            try:
+                _cs_keyed(w, runner=kill_after_intake)
+                out.append("the step was not killed: the fixture no longer reaches intake")
+            except KeyboardInterrupt:
+                pass
+            gh, msg = _cs_read(w.out["gh"]), _cs_read(w.out["msg"])
+            if gh != "changed=true\nlanded=true\n" or "stopped inside the floors stage" not in msg:
+                out.append(f"killed after intake, the step left {gh!r} and {msg.strip()!r}: wanted 'it may have "
+                           f"landed', so the redraw, the box check and the second self-test run")
+            raw = (w.tmp / "companies.json").read_text()
+            if raw.startswith("[\n  {"):
+                out.append("intake no longer leaves companies.json at indent 1: this no longer tries the settle step")
+            rc, said = settle(w, like)
+            now = (w.tmp / "companies.json").read_text()
+            tagged = json.loads(_cs_read(w.work / "tagged.json") or "null")
+            if rc != 0 or now != merge_data.dumps_like(json.loads(now), like) or not now.startswith("[\n  {") \
+                    or json.loads(now) != json.loads(raw):
+                out.append(f"after the kill the settle step exited {rc} and left companies.json starting "
+                           f"{now[:12]!r}: main's format and the same records, whatever became of the scrub step")
+            if {"id": "zq-fixture-permit-cloud", "event": "Recheck Expo 2099"} not in (tagged or []) \
+                    or said != "tagged=true\n":
+                out.append(f"after the kill the settle step listed {tagged} and said {said!r}: the tag the killed "
+                           f"intake filed, read off the data, is the box check's to read")
+        # (2) KILLED AS THE FLOOR STAGE BEGAN, nothing from the recheck: still "it may have
+        # landed"; the settle step finds nothing gained and leaves companies.json alone
+        with _cs_world(vendor) as w:
+            like = (w.tmp / "companies.json").read_text()
+            cs.RUNNERS["floors"] = killed
+            try:
+                _cs_keyed(w)
+            except KeyboardInterrupt:
+                pass
+            finally:
+                cs.RUNNERS.update(keep[3])
+            gh = _cs_read(w.out["gh"])
+            if gh != "changed=true\nlanded=true\n":
+                out.append(f"killed as the floor stage began, the step left {gh!r}: the first draft's "
+                           f"changed=false skipped the second self-test over whatever the stage wrote")
+            rc, said = settle(w, like)
+            if rc != 0 or (w.tmp / "companies.json").read_text() != like or said != "tagged=false\n" \
+                    or json.loads(_cs_read(w.work / "tagged.json") or "null") != []:
+                out.append(f"with nothing gained the settle step exited {rc}, said {said!r}, or touched "
+                           f"companies.json")
+        # (3) A DRY RUN KILLED INSIDE A STAGE claims nothing: its commit is the spend log
+        with _cs_world(vendor) as w:
+            cs.RUNNERS["floors"] = killed
+            try:
+                _cs_keyed(w, "--dry-run")
+            except KeyboardInterrupt:
+                pass
+            finally:
+                cs.RUNNERS.update(keep[3])
+            if _cs_read(w.out["gh"]) != "changed=false\nlanded=false\n":
+                out.append(f"a dry run killed inside a stage left {_cs_read(w.out['gh'])!r}")
+    finally:
+        cs.outputs, cs.keep_main_format, cs.tags_gained = keep[:3]
+        cs.RUNNERS.clear()
+        cs.RUNNERS.update(keep[3])
+    return out
+
+
+def check_a_scrub_killed_inside_a_stage_is_still_self_tested_and_formatted() -> int:
+    """A scrub step its timeout kills inside a stage leaves the workflow everything it
+    needs to check what the stage wrote (round-2 review, 2026-12-17).
+
+    The first draft wrote its outputs only after a stage: killed inside the floor stage
+    (a runner's timeout sends SIGINT, which `except Exception` never sees, so the step
+    never settles), GITHUB_OUTPUT still said changed=false and landed=false. The second
+    self-test - the privacy scan of the new floor files - was skipped, the redraw and
+    the box check were skipped, and the commit pushed the floor anyway, with
+    companies.json at admin.write_atomic's indent 1 (the 570,000-line diff). Now the
+    outputs say "it may have landed" BEFORE each stage, the settle step (no key, a step
+    of its own) puts companies.json back against main's own copy and lists every tag
+    the data gained for the box check, and the workflow gates the second self-test on
+    what its own stage step staged (check_the_scrub_commits_what_changed_and_keeps_only_a_bill
+    runs that shell: a killed run's new floor is self-tested, and a failed self-test
+    pushes nothing of it).
+
+    In the fake world: killed just after intake filed (changed=true, landed=true, a
+    message saying which stage; the settle step back at indent 2 with the same records,
+    the tag the interrupted intake filed listed, tagged=true); killed as the stage began
+    (still changed=true, landed=true; the settle step touches nothing and lists
+    nothing); a dry run killed inside a stage claims nothing. Broken ones it catches:
+    outputs written only when a stage is over; a settle step that leaves companies.json
+    as the run left it; a settle step that trusts the keyed step's list alone."""
+    import conference_scrub as cs
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _cs_kill_problems():
+        errors += fail(f"a scrub killed inside a stage: {p}")
+    real_outputs = cs.outputs
+    for label, kw in (("outputs written only when a stage is over",
+                       {"outputs": lambda st, rep, inside="": real_outputs(st, rep)}),
+                      ("a settle step that leaves companies.json as the run left it",
+                       {"keep_format": lambda like: ""}),
+                      ("a settle step that trusts the keyed step's list alone",
+                       {"gained": lambda like, now: []})):
+        if not _cs_kill_problems(**kw):
+            errors += fail(f"the killed-step check passes {label}")
+    errors += _scrub_real_unchanged(real, "the killed-step check")
+    return errors
+
+
+def _cs_stamp_problems(unstamped=None) -> list:
+    """Which runs mark the week done, in the fake world, with `unstamped` standing in
+    for conference_scrub's own (a broken one, to be caught)."""
+    import conference_scrub as cs
+    import llm
+    import scrub_common as sc
+    out = []
+    vendor = _sf_answer(lambda n, second: ("vendor", "high"))
+    keep = cs.unstamped
+
+    def case(label, *flags, recheck=True, spent=(), stamp, why=""):
+        with _cs_world(vendor) as w:
+            if spent:
+                with llm.LOG.open("a") as fh:
+                    for at, usd in spent:
+                        fh.write(json.dumps({"at": at, "kind": "conf-floor", "model": llm.DEFAULT_MODEL, "in": 1000,
+                                             "out": 100, "usd": usd, "ok": True, "stop": "end_turn"}) + "\n")
+            if recheck:
+                _cs_main(w, "--recheck")
+            rc, _ = _cs_keyed(w, *flags)
+            last = sc.read_tries(w.tmp / "conference_scrub_tries.json").get("last_run")
+            got = last == {"on": _CS_TODAY.isoformat(), "dry_run": False}
+            summ = _cs_read(w.out["summary"])
+            if rc != 0 or got != stamp or (why and why not in summ) or (not stamp and "NOT marked done" not in summ):
+                out.append(f"{label}: exit {rc}, the week {'marked done' if got else 'not marked'} (wanted "
+                           f"{'marked' if stamp else 'not marked'}), the summary "
+                           f"{'says' if why in summ else 'does not say'} {why!r}")
+    try:
+        cs.unstamped = unstamped or keep
+        case("a live press of the cards stage alone, which is not built", "--stages", "cards", stamp=False,
+             why="the floors stage was not one of this run's stages")
+        case("a live run whose cap left no room", "--max-usd", "0", stamp=False, why="asked nothing of the 19 waiting")
+        # _CS_TODAY is Sunday 2099-01-04: 13:00 UTC is 08:00 that Sunday in New York
+        case("an automatic run whose week an earlier run already spent", "--per-week",
+             spent=[("2099-01-04T13:00:00+00:00", 5.00)], stamp=False, why="asked nothing of the 19 waiting")
+        case("an automatic run after last Wednesday's run spent $4.90", "--per-week",
+             spent=[("2098-12-31T23:00:00+00:00", 4.90)], stamp=True)
+        case("a live run that read its floors", stamp=True)
+        case("a live run with no floor names waiting", recheck=False, stamp=True)
+    finally:
+        cs.unstamped = keep
+    return out
+
+
+def check_the_scrub_marks_the_week_done_only_when_it_read_every_built_stage() -> int:
+    """A live run marks its New York week done (the tries file's last_run, which the due
+    check reads) only when it read every stage built so far (round-2 review).
+
+    The first draft stamped any live run that did not fail. So a live press of a stage
+    not built yet ("cards"), or a run whose cap left no room, asked nothing, committed
+    the stamp to main, and the due check then called that week's run done: the floors
+    (and, in later rounds, the cards, dates and facts) were not read that week, and a
+    test press of one stage would cancel the week's automatic run. Now each built stage
+    must be one of the run's stages, be reached, and either ask at least once or have
+    nothing waiting; a stage its share stopped part-way has read its week.
+
+    In the fake world (Sunday 2099-01-04): not marked - a live press of "cards" alone; a
+    $0 cap with 19 names waiting; an automatic run whose week an earlier run already
+    spent; each says why in the summary. Marked - an automatic run after last
+    Wednesday's $4.90 (last week's spend is last week's: the same New York week the due
+    check keys on); a run that read its floors; a run with nothing waiting. The broken
+    rule it catches: the first draft's (any live run that did not fail)."""
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _cs_stamp_problems():
+        errors += fail(f"the week's stamp: {p}")
+
+    def first_draft(st, rep, budget):
+        return "" if not st.dry_run and not budget.failed and not rep.get("rc") else "not stamped"
+    if not _cs_stamp_problems(unstamped=first_draft):
+        errors += fail("the stamp check passes the first draft's rule: any live run that did not fail")
+    errors += _scrub_real_unchanged(real, "the week's stamp check")
     return errors
 
 
@@ -120174,6 +120645,8 @@ def main() -> int:
     errors += check_the_conferences_box_check_fails_a_missing_or_misplaced_event()
     errors += check_the_desk_publisher_pauses_for_every_data_workflow()
     errors += check_the_scrub_runs_end_to_end_on_fake_pages_and_answers()
+    errors += check_a_scrub_killed_inside_a_stage_is_still_self_tested_and_formatted()
+    errors += check_the_scrub_marks_the_week_done_only_when_it_read_every_built_stage()
     errors += check_the_scrub_reach_check_asks_no_model_and_writes_nothing()
     errors += check_the_scrub_asks_the_clock_before_every_fetch()
     errors += check_the_ci_role_review_grounds_every_quote_in_the_roles_own_text()

@@ -29,6 +29,14 @@ name: conference-scrub
 # commits data/llm_log.jsonl alone and throws the rest away. Whatever fails after
 # a call, the last step keeps the spend lines that billed more than $0.
 #
+# NOTHING THE SCRUB WROTE VOUCHES FOR ITSELF (round-2 review, 2026-12-17). A scrub
+# step its timeout kills inside a stage never finishes its own bookkeeping, so: it
+# writes "it may have landed" before each stage; the settle step after it (no key)
+# puts companies.json back in main's format and lists every tag the data gained
+# for the box check, whatever became of the scrub step; and the second self-test
+# runs whenever the stage step itself staged anything but the spend log, never on
+# the scrub's word. The commit needs that self-test to have passed.
+#
 # WHEN HE SAYS GO - the design for the automatic run (break-test 14), not built:
 #   on: workflow_run of role-review, types [completed] (the nightly chain is refresh,
 #       then role review, then this: three levels, GitHub's limit, never competing
@@ -45,8 +53,16 @@ name: conference-scrub
 #            (the tries file's last_run against the New York week: no git history,
 #            which a one-commit checkout does not have)
 #     scrub: needs due, if needs.due.outputs.due == 'true' (or a button press); the
-#            job below, with SCRUB_PER_WEEK true on the automatic run (this week's
-#            earlier spend comes off the caps)
+#            job below, with SCRUB_PER_WEEK true on the automatic run (what this New
+#            York week, Sunday to Saturday, already spent comes off the caps: the same
+#            week the due check reads). On a workflow_run its FIRST STEP, inside the
+#            group after the checkout of main, runs --due again, and every later step
+#            is gated on that answer: the role review can complete twice in a night
+#            (it did on 12-16), both due jobs read main before either scrub stamped
+#            the week, and the second scrub, queued behind the first in the group,
+#            would otherwise run live and spend the week's remainder. With the second
+#            look it ends green having spent nothing. The outer due job stays as the
+#            cheap filter that keeps a night with nothing to do out of the group.
 #   and OWNER_SAID_GO set to his dated words, in the same change.
 on:
   workflow_dispatch:
@@ -162,8 +178,10 @@ jobs:
         # fetching at SCRUB_MAX_MINUTES (60) and lands what it read; one call can
         # take 30 minutes more (llm.py's 600 s, three tries), so this timeout sits
         # at 100, inside the job's. Its outputs (changed, landed) and the commit
-        # message are written after EVERY stage, so a step this timeout kills
-        # still keeps what landed: the steps below run unless the run is cancelled.
+        # message are written BEFORE each stage as if it landed and again after it,
+        # so a step this timeout kills inside a stage reads "it may have landed":
+        # the steps below redraw, check and self-test it, unless the run is
+        # cancelled.
         if: ${{ inputs.reach_only != true }}
         timeout-minutes: 100
         env:
@@ -183,6 +201,21 @@ jobs:
             --alarm "$RUNNER_TEMP/alarm.txt" \
             --github-output "$GITHUB_OUTPUT"
 
+      - name: Settle what the scrub wrote (no key)
+        id: settle
+        # WHATEVER BECAME OF THE SCRUB STEP, a timeout included: companies.json
+        # back in main's format (admin's writes are indent 1: a 570,000-line diff)
+        # against main's own copy, and every event tag the data gained since main
+        # added to the list the box check reads. A file it cannot put back fails
+        # this step, and nothing the run wrote is staged.
+        if: ${{ !cancelled() && steps.scrub.outcome != 'skipped' }}
+        env:
+          SCRUB_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          git show HEAD:data/companies.json > "$RUNNER_TEMP/companies.main.json"
+          python scripts/conference_scrub.py --settle --like "$RUNNER_TEMP/companies.main.json" \
+            --work "$RUNNER_TEMP/scrub" --github-output "$GITHUB_OUTPUT"
+
       - name: What it cost
         if: ${{ !cancelled() }}
         run: python scripts/llm.py --spend
@@ -190,8 +223,9 @@ jobs:
       - name: Redraw the board
         id: redraw
         # ONLY WHEN SOMETHING LANDED (never on a dry run, which lands nothing): a run
-        # that only stamped rows or held names files nothing the board shows.
-        if: ${{ !cancelled() && steps.scrub.outputs.landed == 'true' }}
+        # that only stamped rows or held names files nothing the board shows. The
+        # scrub's word, or a tag the settle step found in the data itself.
+        if: ${{ !cancelled() && steps.settle.outcome == 'success' && (steps.scrub.outputs.landed == 'true' || steps.settle.outputs.tagged == 'true') }}
         run: python scripts/quick_rebuild.py --write
 
       - name: Check each tagged company's Conferences box
@@ -199,14 +233,16 @@ jobs:
         # Every event this run tagged, in its company's box, in the group its dates
         # say (owner, 2026-10-28). A miss stops the commit: nothing landed is pushed,
         # and the last step keeps the bill.
-        if: ${{ !cancelled() && steps.scrub.outputs.landed == 'true' && steps.redraw.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.redraw.outcome == 'success' }}
         run: python scripts/show_conferences_box.py --expect "$RUNNER_TEMP/scrub/tagged.json"
 
       - name: Stage what the scrub wrote
         id: stage
         # BEFORE the second self-test, so its scan of what git tracks
-        # (check_no_person_in_the_repo) reads the new floor files too.
-        if: ${{ !cancelled() && steps.scrub.outcome != 'skipped' && steps.redraw.outcome != 'failure' && steps.box.outcome != 'failure' }}
+        # (check_no_person_in_the_repo) reads the new floor files too. It says
+        # itself whether it staged anything but the spend log (data=true|false):
+        # that, never the scrub's own outputs, decides the second self-test.
+        if: ${{ !cancelled() && steps.settle.outcome == 'success' && steps.redraw.outcome != 'failure' && steps.box.outcome != 'failure' }}
         env:
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
@@ -229,17 +265,30 @@ jobs:
             exit 1
           fi
           git diff --cached --stat
+          # anything staged but the spend log (git itself says; an error reads as
+          # "yes", so the self-test runs)
+          if git diff --cached --quiet -- . ':(exclude)data/llm_log.jsonl'; then
+            echo "data=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "data=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Self-test what the scrub wrote
         id: after
-        # A FAILURE HERE PUSHES NOTHING the scrub wrote: the commit step below does
-        # not run, and the last step keeps the spend lines alone.
-        if: ${{ !cancelled() && steps.stage.outcome == 'success' && steps.scrub.outputs.changed != 'false' }}
+        # WHENEVER ANYTHING BUT THE SPEND LOG IS STAGED, by the stage step's own
+        # count: a scrub step killed inside a stage once said changed=false and this
+        # was skipped over a new floor file. A FAILURE HERE PUSHES NOTHING the scrub
+        # wrote: the commit step below does not run, and the last step keeps the
+        # spend lines alone.
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' && steps.stage.outputs.data == 'true' }}
         run: python scripts/selftest.py
 
       - name: Commit the scrub
         id: commit
-        if: ${{ !cancelled() && steps.stage.outcome == 'success' && steps.after.outcome != 'failure' }}
+        # The self-test above PASSED, or there was nothing for it to read (the spend
+        # log alone, which the stage step says): a skipped self-test over staged
+        # data never commits.
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' && (steps.after.outcome == 'success' || steps.stage.outputs.data == 'false') }}
         run: |
           git config user.name "govtech-dock-bot"
           git config user.email "actions@users.noreply.github.com"

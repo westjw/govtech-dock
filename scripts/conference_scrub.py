@@ -18,6 +18,11 @@
     python3 scripts/conference_scrub.py --require-key --work W --summary S \\
         --commit-message M --alarm A --github-output O
                                                       # the stages, with the model: SPENDS
+    python3 scripts/conference_scrub.py --settle --like MAIN --work W --github-output O
+                                                      # after the keyed step, whatever became
+                                                      # of it: companies.json in main's format,
+                                                      # the tags the data gained listed for the
+                                                      # box check; no key, no network
 
 BUILT, NOT PRESSED, NOT SCHEDULED (round 2, 2026-12-17). The owner, asked whether the
 Sunday scrub moves to GitHub Actions or stays a local task that stops at a permission
@@ -42,9 +47,27 @@ RUNNERS is where a later round hooks its stage in.
 THE RUN'S MINUTES (break-test 9). The budget is asked before every call; the same
 clock is asked before every FETCH (scrub_common.fetches), so a run stops between pages
 and lands what it read instead of meeting the step's timeout. The recheck has its own
-clock (SCRUB_RECHECK_MINUTES, inside its step's 25). And after EACH stage the outputs
-the workflow reads (changed, landed) and the commit message are written again, so a
-step killed later still keeps what landed.
+clock (SCRUB_RECHECK_MINUTES, inside its step's 25).
+
+A STEP KILLED INSIDE A STAGE (round-2 review, 2026-12-17). The outputs the workflow
+reads (changed, landed) and the commit message are written BEFORE each stage as if it
+landed (changed=true, landed=true on a live run, and a message that says which stage
+it stopped inside), and again after it with what it did. The first draft wrote them
+only after: a step its timeout killed inside the floor stage left changed=false, so
+the second self-test (the privacy scan of the new floor files) was skipped and the
+commit pushed them anyway, with companies.json still at intake's indent 1. Now a kill
+leaves "it may have landed", which redraws and checks; the workflow gates the second
+self-test on what its own stage step staged, never on this script's word; and
+--settle, a step of its own with no key, puts companies.json back in main's format
+and lists every event tag the data gained since main for the box check, whatever
+became of this step.
+
+THE WEEK'S STAMP. A live run marks its New York week done (the tries file's last_run,
+which the due check reads) only when it read every stage built so far: each one of
+this run's stages, reached, and either asked at least once or had nothing waiting. A
+live press of one stage, or one whose cap left no room, asked nothing and once marked
+the week done, so the automatic run would have read nothing that week (round-2
+review). The summary says why a week was not marked.
 
 WHAT IT WRITES, and nothing else: through the doors the stages call (read_floor,
 conference_intake, floor_recheck's write, sweep_exhibitors.stage_write), the tries
@@ -68,7 +91,6 @@ import re
 import sys
 import tempfile
 import time
-from zoneinfo import ZoneInfo
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -83,7 +105,11 @@ import scrub_floors as sf                       # noqa: E402
 import sweep_exhibitors as sweep                # noqa: E402
 
 DATA = ROOT / "data"
-NY = ZoneInfo("America/New_York")
+NY = sc.NY
+# THE OWNER'S WEEK, one spelling for the due check, the stamp and the spend window
+# (scrub_common: an automatic run's caps count the same Sunday-to-Saturday week)
+today_ny = sc.today_ny
+week_of = sc.week_of
 
 # THE OWNER'S GO, IN HIS DATED WORDS. Empty: he has not said go, so the workflow is a
 # button and nothing else (check_the_scrub_workflow_waits_for_the_owner_and_holds_the_key
@@ -119,10 +145,15 @@ def _stage_floors(budget: sc.Budget, st, recheck: dict, runner=None) -> dict:
     rep["tagged"] = tagged
     rep["did_land"] = bool(not st.dry_run and (sum((rep.get("landed") or {}).values())
                                                or any(r.get("status") == "filed" for r in rep.get("intake") or [])))
+    # what the week's stamp asks of every stage (unstamped): how many items waited, and
+    # how many calls it made on them
+    rep["queued"], rep["asked"] = rep.get("names", 0), rep.get("calls", 0)
     return rep
 
 
-# THE STAGES BUILT SO FAR, in the order they run. A later round adds its own here.
+# THE STAGES BUILT SO FAR, in the order they run. A later round adds its own here; its
+# report carries "queued" (items waiting) and "asked" (calls made), which the week's
+# stamp reads, and "did_land" and "tagged", which the outputs and the box check read.
 RUNNERS = {"floors": _stage_floors}
 
 
@@ -135,11 +166,6 @@ def _yes(flag: bool, env: str) -> bool:
 def _path(flag, env: str) -> pathlib.Path | None:
     raw = flag if flag not in (None, "") else os.environ.get(env, "").strip()
     return pathlib.Path(raw) if raw else None
-
-
-def today_ny(now: dt.datetime | None = None) -> dt.date:
-    """Today on the owner's clock, whatever the machine's (the runner is in UTC)."""
-    return (now or dt.datetime.now(dt.timezone.utc)).astimezone(NY).date()
 
 
 def stages_from(raw) -> tuple:
@@ -195,6 +221,11 @@ def parse(argv: list | None = None):
     ap.add_argument("--github-output", dest="github_output",
                     help="write changed=true|false and landed=true|false here, after every stage "
                          "(env SCRUB_GITHUB_OUTPUT)")
+    ap.add_argument("--settle", action="store_true",
+                    help="after the keyed step, whatever became of it: put companies.json back in the format "
+                         "of --like and list every event tag the data gained since it in the work folder's "
+                         "tagged.json; no key, no network (env SCRUB_DRY_RUN: on a dry run nothing is landed)")
+    ap.add_argument("--like", help="main's data/companies.json as checked out (git show HEAD:...), for --settle")
     ap.add_argument("--today", help="YYYY-MM-DD, for a look at another day (never in the workflow)")
     a = ap.parse_args(argv)
     try:
@@ -208,7 +239,8 @@ def parse(argv: list | None = None):
     limits = {s: sc._pick(getattr(a, f"{s}_limit"), f"SCRUB_{s.upper()}_LIMIT", LIMITS[s], int) for s in sc.STAGES}
     work = _path(a.work, "SCRUB_WORK") or pathlib.Path(tempfile.gettempdir()) / "conference-scrub"
     return argparse.Namespace(
-        limits_only=a.limits, due=a.due, recheck=a.recheck,
+        limits_only=a.limits, due=a.due, recheck=a.recheck, settle=a.settle,
+        like=pathlib.Path(a.like) if a.like else None,
         reach_only=_yes(a.reach_only, "SCRUB_REACH_ONLY"), dry_run=_yes(a.dry_run, "SCRUB_DRY_RUN"),
         require_key=_yes(a.require_key, "SCRUB_REQUIRE_KEY"),
         stages=stages,
@@ -222,17 +254,13 @@ def parse(argv: list | None = None):
 
 
 def budget_of(st) -> sc.Budget:
-    b = sc.caps_from(st.max_usd, st.max_calls, st.max_minutes, per_week=st.per_week)
+    # the run's own day, so an automatic run's caps count the week its due check read
+    b = sc.caps_from(st.max_usd, st.max_calls, st.max_minutes, per_week=st.per_week, today=st.today)
     b.dry_run = st.dry_run
     return b
 
 
 # ---------------------------------------------------------------------- is it due?
-
-def week_of(day: dt.date) -> dt.date:
-    """The Sunday that begins `day`'s calendar week (Sunday to Saturday)."""
-    return day - dt.timedelta(days=(day.weekday() + 1) % 7)
-
 
 def due(today: dt.date, tries: dict) -> tuple[bool, str]:
     """(due, why), from the tries file's last_run alone (break-test 2).
@@ -427,6 +455,73 @@ def keep_main_format(like: str | None) -> str:
     return ""
 
 
+def tags_gained(like: str | None, now: str | None) -> list[dict]:
+    """Every event tag a board company carries in `now` (companies.json's text) and did
+    not in `like` (main's), as {id, event}: what intake tagged, read off the data itself
+    rather than off a report the keyed step may never have finished writing. A tag is
+    what the board counts (build_board._event_tags of `source`, the field intake adds
+    the event to)."""
+    import build_board
+    try:
+        was = {c.get("id"): c for c in json.loads(like or "[]") if isinstance(c, dict)}
+        is_ = [c for c in json.loads(now or "[]") if isinstance(c, dict)]
+    except ValueError:
+        return []
+    out: list[dict] = []
+    for c in is_:
+        old = set(build_board._event_tags((was.get(c.get("id")) or {}).get("source")))
+        for t in build_board._event_tags(c.get("source")):
+            one = {"id": c.get("id"), "event": t}
+            if t not in old and c.get("id") and one not in out:
+                out.append(one)
+    return out
+
+
+def settle_after(st) -> int:
+    """THE SETTLE STEP: no key, no model, no network, after the keyed step WHATEVER
+    BECAME OF IT (round-2 review). That step settles each stage itself, but a step its
+    timeout kills inside a stage never gets there: companies.json stays at intake's
+    indent 1 (admin.write_atomic), and the tags the interrupted intake filed are on no
+    list the box check reads. So, against main's companies.json as checked out (`--like`,
+    which `git show HEAD:data/companies.json` writes):
+
+      - companies.json is put back in main's format (keep_main_format), and must then BE
+        in it, or this exits 1 and the workflow stages nothing the run wrote;
+      - every event tag the data gained since main (tags_gained) is added to the work
+        folder's tagged.json, beside what the keyed step listed, for the box check;
+      - `tagged=true` goes to the workflow when any was gained on a live run, which
+        redraws and checks the boxes even when the keyed step never said it landed."""
+    like_path = st.like
+    try:
+        like = like_path.read_text() if like_path else None
+    except OSError:
+        like = None
+    if like is None:
+        print("--settle needs --like, main's companies.json as checked out: nothing can be settled")
+        return 1
+    path = DATA / "companies.json"
+    why = keep_main_format(like)
+    now = path.read_text() if path.exists() else None
+    if why or (now is not None and now != merge_data.dumps_like(json.loads(now), like)):
+        print(f"companies.json is not in main's format after the run: {why or 'it would not re-dump the same'}")
+        return 1
+    gained = [] if st.dry_run else tags_gained(like, now)
+    st.work.mkdir(parents=True, exist_ok=True)
+    tagged_file = st.work / "tagged.json"
+    try:
+        listed = json.loads(tagged_file.read_text())
+    except (OSError, ValueError):
+        listed = []
+    listed = [t for t in listed if isinstance(t, dict)] if isinstance(listed, list) else []
+    both = listed + [t for t in gained if t not in listed]
+    _write_whole(tagged_file, json.dumps(both, indent=1) + "\n")
+    print(sc.screen(f"companies.json in main's format; {len(gained)} event tag(s) gained since main on "
+                    f"{len({t['id'] for t in gained})} compan(y/ies), {len(both)} for the box check"))
+    if st.github_output:
+        _write_whole(st.github_output, f"tagged={'true' if gained else 'false'}\n")
+    return 0
+
+
 # ---------------------------------------------------------------------- the outputs
 
 def _write_whole(path: pathlib.Path, text: str) -> None:
@@ -438,19 +533,28 @@ def _write_whole(path: pathlib.Path, text: str) -> None:
     tmp.replace(path)
 
 
-def outputs(st, rep: dict) -> None:
-    """changed / landed for the workflow, and the commit message, written again after
-    every stage (break-test 9: a step its timeout kills keeps what it wrote last).
-    `landed` is never true on a dry run."""
+def outputs(st, rep: dict, inside: str = "") -> None:
+    """changed / landed for the workflow, and the commit message.
+
+    Written BEFORE each stage with `inside` set to it, as if it landed: on a live run
+    changed=true and landed=true, and a message saying the step stopped inside that
+    stage. Then again after the stage with what it did. So whatever stops the step - a
+    timeout's SIGINT, a SIGTERM, a kill no handler sees - the workflow reads "it may
+    have landed" and redraws, checks the boxes and self-tests, never "nothing changed"
+    over writes it did not see (round-2 review). `landed` is never true on a dry run."""
+    live = not st.dry_run
+    changed = bool(rep["changed"]) or (live and bool(inside))
+    landed = live and (bool(rep["landed"]) or bool(inside))
     if st.github_output:
-        _write_whole(st.github_output, f"changed={'true' if rep['changed'] else 'false'}\n"
-                                       f"landed={'true' if rep['landed'] and not st.dry_run else 'false'}\n")
+        _write_whole(st.github_output, f"changed={'true' if changed else 'false'}\n"
+                                       f"landed={'true' if landed else 'false'}\n")
     if st.commit_message:
-        _write_whole(st.commit_message, commit_message(st, rep) + "\n")
+        _write_whole(st.commit_message, commit_message(st, rep, inside) + "\n")
 
 
-def commit_message(st, rep: dict) -> str:
-    """One line, counts only (the repository is public): never a name."""
+def commit_message(st, rep: dict, inside: str = "") -> str:
+    """One line, counts only (the repository is public): never a name. `inside`: the
+    stage the step was in when this was written, whose counts it does not have."""
     day = st.today.isoformat()
     usd = rep.get("usd", 0.0)
     if st.dry_run:
@@ -459,7 +563,9 @@ def commit_message(st, rep: dict) -> str:
     tagged = fl.get("tagged") or []
     read = sum((fl.get("landed") or {}).values()) + sum((fl.get("held") or {}).values())
     return (f"{COMMIT_TITLE} {day}: {read} floor name(s) read, {len(tagged)} tag(s) on "
-            f"{len({t['id'] for t in tagged})} compan(y/ies), 0 facts, 0 dates, 0 cards, ${usd:.2f}")
+            f"{len({t['id'] for t in tagged})} compan(y/ies), 0 facts, 0 dates, 0 cards, ${usd:.2f}"
+            + (f"; stopped inside the {inside} stage, whose reads, tags and spend are not counted here"
+               if inside else ""))
 
 
 def summary(st, rep: dict, recheck_rep: dict | None) -> str:
@@ -508,6 +614,8 @@ def summary(st, rep: dict, recheck_rep: dict | None) -> str:
               + (" (dry run: logged under the -dry-run kinds, never counted against the week)" if st.dry_run else "")]
     if rep.get("stopped"):
         lines.append(f"Stopped: {rep['stopped']}")
+    if not st.dry_run and rep.get("unstamped") and not rep.get("no_key"):
+        lines.append(f"This week is NOT marked done ({rep['unstamped']}): the next due day runs it again.")
     if rep.get("failed"):
         lines.append(f"ALARM: {rep['failed']}")
     for why in rep.get("format_problems") or []:
@@ -548,6 +656,9 @@ def run(st, *, runner=None) -> dict:
         _write_whole(tagged_file, json.dumps(tagged, indent=1) + "\n")
         outputs(st, rep)
 
+    # BEFORE ANY STAGE: what the recheck step wrote is already a change (a live run's
+    # commit keeps its stamps and staged floors), so the first outputs say so
+    rep["changed"] = not st.dry_run and bool(recheck_rep.get("wrote"))
     outputs(st, rep)
     if sc.unpriced():
         # A RUN NO DOLLAR CAP CAN BIND IS NOT STARTED: nothing asked, nothing fetched
@@ -574,6 +685,8 @@ def run(st, *, runner=None) -> dict:
             if budget.stopped:
                 rep["stages"][stage] = {"skipped": budget.stopped}
                 continue
+            # AS IF IT LANDED until it is over: a step killed inside it leaves this
+            outputs(st, rep, inside=stage)
             try:
                 rep["stages"][stage] = RUNNERS[stage](budget, st, recheck_rep, runner)
             except sc.TimeUp:
@@ -584,15 +697,47 @@ def run(st, *, runner=None) -> dict:
                 rep["rc"] = 1
             settle()
     rep["stopped"], rep["failed"] = budget.stopped, budget.failed
-    # THE WEEK'S STAMP (the due check reads it): a LIVE run that did not fail stamps
-    # last_run; a dry run never does, and a run the model stopped answering, or one a
-    # stage of which raised, is tried again the next day
-    if not st.dry_run and not budget.failed and not rep["rc"]:
+    # THE WEEK'S STAMP (the due check reads it): only a live run that read every stage
+    # built so far marks its week done; anything else is tried again the next due day
+    rep["unstamped"] = unstamped(st, rep, budget)
+    if not rep["unstamped"]:
         doc = sc.read_tries()
         sc.stamp_run(doc, st.today, False)
         sc.write_tries(doc)
     settle()
     return rep
+
+
+def unstamped(st, rep: dict, budget: sc.Budget) -> str:
+    """"" when this run may mark its New York week done, else why not.
+
+    A dry run never does (it lands nothing), nor a run the model stopped answering, nor
+    one a stage of which raised. And a live run does only when it READ EVERY STAGE BUILT
+    SO FAR: each is one of this run's stages, was reached, and either asked at least
+    once or had nothing waiting. A stage its share or the run's cap stopped part-way
+    has read its week (a big hall finishes next Sunday); one stopped before its first
+    item has not. The first draft stamped any live run that did not fail, so a press of
+    the unbuilt "cards" stage, or a run whose cap left no room, asked nothing and still
+    marked the week done: the automatic run would then read nothing that week, and a
+    test press of one stage would cancel the whole week's run (round-2 review)."""
+    if st.dry_run:
+        return "a dry run never marks the week"
+    if budget.failed:
+        return "the model stopped answering"
+    if rep.get("rc"):
+        return "a stage raised, or companies.json could not be put back in main's format"
+    for s in (x for x in sc.STAGES if x in RUNNERS):
+        srep = (rep.get("stages") or {}).get(s)
+        if s not in st.stages:
+            return f"the {s} stage was not one of this run's stages"
+        if not srep or srep.get("skipped") or srep.get("crashed") or srep.get("not_built"):
+            return f"the {s} stage was not read" + (f" ({srep['skipped']})" if (srep or {}).get("skipped") else "")
+        if "queued" not in srep or "asked" not in srep:
+            return f"the {s} stage did not say what waited and what it asked"
+        if srep["queued"] and not srep["asked"]:
+            return (f"the {s} stage asked nothing of the {srep['queued']} waiting"
+                    + (f" ({srep['stopped']})" if srep.get("stopped") else ""))
+    return ""
 
 
 # ---------------------------------------------------------------------- --limits
@@ -642,6 +787,8 @@ def main(argv: list | None = None, *, runner=None) -> int:
     st = parse(argv)
     if st.limits_only:
         return limits(st)
+    if st.settle:
+        return settle_after(st)
     if st.due:
         ok, why = due(st.today, sc.read_tries())
         print(f"{'DUE' if ok else 'NOT DUE'}: {why}")
