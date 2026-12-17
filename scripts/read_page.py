@@ -21,8 +21,9 @@ function, answering with a STATUS instead of printing - ok, robots, http_403,
 http_429 (with the server's retry_after), http_<N>, network, thin or not_html -
 so a refusal is listed and rested, never tried again another way. It never
 fetches a PDF, a document, a spreadsheet, an archive, a calendar file or an
-image (nothing here can read one, and the model is sent text only), and it
-takes only a page served as HTML. The command line above prints exactly what it
+image (nothing here can read one, and the model is sent text only) - nor a
+redirect hop to one, refused before it is asked for - and it takes only a page
+served as HTML. The command line above prints exactly what it
 printed before read() existed, with the same exit codes, so the hand agents'
 reading is unchanged (check_read_page_answers_with_a_status_and_prints_as_before).
 """
@@ -95,10 +96,27 @@ def not_a_page(url: str) -> str:
     return ""
 
 
+class NotAPage(Exception):
+    """A redirect hop to an address that names a file (not_a_page), refused BEFORE
+    anything is sent to it."""
+
+
+def _refuse_files(u: str) -> None:
+    """ats.follow's `may` for read(): asked of every hop before its robots.txt and
+    before the request. Checking only the first address let a link to
+    /prospectus that redirects to /files/prospectus.pdf fetch the whole PDF and
+    refuse it afterwards (round-1 review of the weekly scrub, 2026-12-16)."""
+    why = not_a_page(u)
+    if why:
+        raise NotAPage(f"a redirect to {u[:160]}: {why}")
+
+
 def _status_of(exc: Exception) -> tuple[str, float | None, str]:
     """(status, retry_after, why) for a fetch that raised. Most specific first:
     RobotsRefused and RateLimited are both AtsErrors."""
     why = f"{type(exc).__name__}: {str(exc)[:200]}"
+    if isinstance(exc, NotAPage):
+        return "not_html", None, str(exc)[:200]
     if isinstance(exc, ats.RobotsRefused):
         return "robots", None, why
     if isinstance(exc, ats.RateLimited):
@@ -124,15 +142,16 @@ def read(url: str, max_chars: int = 12000, links: bool = True) -> dict:
         out.update(status="not_html", why=skip)
         return out
     try:
-        resp = ats._page(url)
+        # every hop asked BEFORE it is sent: a redirect to a file is never fetched
+        resp = ats._page(url, may=_refuse_files)
     except Exception as exc:                                    # noqa: BLE001 - every refusal is a status
         out["status"], out["retry_after"], out["why"] = _status_of(exc)
         return out
     final = str(getattr(resp, "url", "") or url)
     out["url"] = final
     body = getattr(resp, "text", "") or ""
-    # A REDIRECT TO A FILE is the file: its address says so even when the
-    # first one did not
+    # A FILE'S ADDRESS ON WHAT CAME BACK is a file too (a crawler stand-in that
+    # reports where it ended without its hops): refused, its body unread
     skip = not_a_page(final)
     ctype = str((getattr(resp, "headers", None) or {}).get("Content-Type")
                 or (getattr(resp, "headers", None) or {}).get("content-type") or "").lower()

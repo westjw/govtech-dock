@@ -3504,7 +3504,9 @@ scrub's task file (outside the repo) is to call it in Stage C in place of
 Since 2026-12-16 a site that refused our crawler (robots.txt) or answered 429 is
 `unreadable`, never `not_a_floor` (it told us nothing about the page), and
 `--unattended` - for the scrub on GitHub Actions, below - files a found address as
-`exhibitor_url_candidate`, held, never as the row's `exhibitor_url`.
+`exhibitor_url_candidate`, held, never as the row's `exhibitor_url`, with a note in
+floor_recheck's own words (never the organiser's link words), and writes no note or
+address that carries an e-mail address or a phone number.
 
 ## The weekly conference scrub on GitHub Actions (owner, 2026-12-16) - BEING BUILT, NOTHING RUNS YET
 
@@ -3521,8 +3523,8 @@ Built so far (round 1 of the plan, 2026-12-16):
   crawler (ats._page: robots.txt at every hop, our crawler's name) as data, with a
   status: `ok`, `robots`, `http_403`, `http_429` (and the server's `retry_after`),
   `http_<N>`, `network`, `thin` (a page a script draws) or `not_html`. It never
-  fetches a PDF, a document, a spreadsheet, an archive, a calendar file or an image,
-  and accepts XHTML. A refusal is a fact to record and rest, never retried another
+  fetches a PDF, a document, a spreadsheet, an archive, a calendar file or an image -
+  a redirect hop to one is refused before it is sent - and accepts XHTML. A refusal is a fact to record and rest, never retried another
   way. The command line prints exactly what it printed before.
 - **`scripts/scrub_common.py`** - what every stage shares. The budget: $5 a run
   (`SCRUB_MAX_USD`, never above llm.py's cap), 200 calls, 75 minutes, and per-stage
@@ -3530,7 +3532,9 @@ Built so far (round 1 of the plan, 2026-12-16):
   cap and never roll over; an automatic run takes the last 6 days' spend off (a dry
   run's never counts). One model door, `call()`, from review_roles': the caps asked
   BEFORE the call, a $0 empty answer stops the run, a prompt too long to send skips
-  that one item only, a model with no price asks nothing. The tries file
+  that one item only, a model with no price asks nothing. Before an item's first call
+  a stage asks `room_for()`: every prompt's length first (one too long skips the item,
+  never the stage), then the reader's and second reader's worst cases reserved. The tries file
   (`data/conference_scrub_tries.json`, not created yet): tags, days, outcomes,
   refused hosts, digests and counts, an allow-list, never page text or a name. The
   summary's 5% sample (seeded by the date) and its screen (no line with an address
@@ -3542,18 +3546,30 @@ Built so far (round 1 of the plan, 2026-12-16):
   call). The merge, in code: both HIGH and the same lands; the reader's vendor
   against the second reader's supplier lands as supplier, the dispute kept; any
   other split, or agreement below high (`FLOOR_MEDIUM = "hold"`, his call pending),
-  is held as unsure. A person's name is not_a_company and kept in the reads trail
-  only as a code (`read_floor.name_sha`), which is also what keeps them off the
-  floor at the next sweep. Reasons are codes with sentences written here, never the
-  model's words. Held for a person: a full chunk on which the readers agree on
-  every name, more than half of a `good` floor dropped, drops that would purge more
-  than 25 supplier rows, and a drop of a name with a website of its own. Then
-  intake per floor touched, as a subprocess with no secret in its environment:
-  `--no-hq-export --only-read --quiet --report-json`, a look first, held past 200
-  new supplier rows.
+  is held as unsure. A name either reader takes for a PERSON's never stays on the
+  public floor and is never printed: it is kept in the reads trail only as a code
+  (`read_floor.name_sha`), which is also what keeps it off the floor at the next
+  sweep. It is dropped for good (not_a_company, its website-less supplier row
+  purged) only when both readers would drop it at high; a lone person flag, or
+  agreement below high, is HELD - off the floor, a code, its supplier row kept -
+  for a person. Every drop the stage makes is kept in the trail as a code
+  (`read_floor.apply(..., unattended=True)`): a speaker dropped as a programme item
+  with no person flag is still a person. By hand a drop keeps its name, as before.
+  Reasons are codes with sentences written here, never the model's words. Held for a
+  person: the drops, people and government-buyer calls of a full chunk on which the
+  readers agree on every name both answered (its vendors and suppliers land; one row
+  left out does not switch it off), more than half of a `good` floor dropped, drops
+  that would purge more than 25 supplier rows, and a drop of a name with a website of
+  its own. A person a hold catches still leaves the floor. Then intake per floor
+  touched, as a subprocess with no secret in its environment: `--no-hq-export
+  --only-read --quiet --report-json`, a look first, held past 200 new supplier rows.
 - **Door changes it needed:** read_floor.apply checks every floor exists before it
-  writes any, and refuses a person called a company; conference_intake has
-  `--only-read`, `--report-json` and `--quiet`.
+  writes any, refuses a person called a company, and takes a held person (`unsure`
+  with `person`) off the floor as a code with no supplier row purged;
+  sweep_exhibitors.add_new keeps a coded person off, dropped or held;
+  conference_intake has `--only-read` (a new SUPPLIER only on a reader's verdict;
+  the name rule's govtech is still listed as a research candidate, since no reader
+  is asked about it), `--report-json` and `--quiet`.
 
 Still to build, in later rounds: the orchestrator, the workflow, the cards, dates
 and facts stages. The checks are named `check_the_scrub_*`, `check_the_floor_stage_*`

@@ -146,12 +146,17 @@ def main() -> int:
     # watching. The name rule's False files a name as a supplier with no reader
     # ever having seen it (break-test 10: 4 such names sat on 3 floors intake would
     # take), and a run the cap stopped half-way leaves names like that on floors it
-    # touched. So the scrub files a NEW name only on a reader's verdict.
+    # touched. So the scrub files a NEW SUPPLIER only on a reader's verdict. The
+    # name rule's True still lists a research candidate: read_floor's brief never
+    # offers such a name to a reader, so holding it too ended the floors' feed of
+    # candidates (99 on file came that way), and a candidate is only a research
+    # queue whose card lands through its own two-reader gate (round-1 review).
     ap.add_argument("--only-read", action="store_true",
-                    help="file a NEW name only when a reader gave it a verdict (vendor, "
-                         "supplier or agency); hold every other new name, whatever the "
-                         "name rule guessed. A name already on file is tagged as before. "
-                         "Outranks --allow-unread")
+                    help="file a NEW supplier only when a reader gave the name a verdict "
+                         "(vendor, supplier or agency); hold every other new name the name "
+                         "rule did not call govtech. A name the rule called govtech is still "
+                         "listed as a research candidate, and a name already on file is "
+                         "tagged as before. Outranks --allow-unread")
     ap.add_argument("--report-json", metavar="FILE",
                     help="write the counts, and the ids of the records tagged, to FILE "
                          "(no names): what a caller reads instead of parsing the lines below")
@@ -244,8 +249,10 @@ def main() -> int:
         if not hit and ex.get("is_govtech") is None and (a.only_read or not a.allow_unread):
             unread.append(ex["name"])
             continue
-        # NO READER'S VERDICT, ONLY THE NAME RULE'S (--only-read): held the same way
-        if not hit and a.only_read and (ex.get("read") or {}).get("verdict") not in ("vendor", "supplier", "agency"):
+        # NO READER'S VERDICT, ONLY THE NAME RULE'S (--only-read): held the same way,
+        # unless the rule called it govtech - a candidate, below, files no supplier row
+        if not hit and a.only_read and ex.get("is_govtech") is not True \
+                and (ex.get("read") or {}).get("verdict") not in ("vendor", "supplier", "agency"):
             no_verdict.append(ex["name"])
             continue
         if hit:

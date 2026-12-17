@@ -74,6 +74,15 @@ COMPANY_VERDICTS = ("vendor", "supplier", "agency")
 # whatever the reader wrote; the sweep's add_new matches a re-read name against the
 # same digest, so a dropped person never comes back to be read and billed again.
 PERSON_WHY = "a private individual's name (kept as a code, never the name)"
+# A NAME A READER TOOK FOR A PERSON'S BUT NOBODY DROPPED FOR GOOD (`unsure` with
+# `person`: one reader said so, or not at high confidence, or a hold caught it) still
+# LEAVES THE PUBLIC FLOOR, and is kept in the trail as a code beside this sentence. It
+# kept its place on the floor, labelled a private individual's, until the round-1
+# review of the weekly scrub (2026-12-16): the label marked the name for anyone
+# reading the file, and the brief never offered it again. No supplier row is purged
+# for it - that waits for a person - and the sweep keeps it off the floor as well.
+PERSON_HELD_WHY = ("a reader took it for a private individual's name: held for a person "
+                   "(kept as a code, never the name)")
 # a floor file is a staged exhibitor list in data/, named by its tag, and nothing else
 FLOOR_FILE = re.compile(r"^exhibitors_[A-Za-z0-9_]+\.json$")
 
@@ -180,8 +189,16 @@ def purge_suppliers(dropped: list[tuple[str, str | None]], by: str, why: str) ->
     return n, bad
 
 
-def apply(verdicts: list[dict], by: str, write: bool) -> dict:
-    """Stamp verdicts into the staged files. Returns a report."""
+def apply(verdicts: list[dict], by: str, write: bool, unattended: bool = False) -> dict:
+    """Stamp verdicts into the staged files. Returns a report.
+
+    `unattended` (the weekly scrub on GitHub Actions): EVERY not_a_company is kept in
+    the public reads trail as a code (name_sha), not only a name marked a person. A
+    speaker both readers drop as a programme item without the person flag is still a
+    person, the repository has no name detector to catch it, and a dropped name is
+    never needed in words: the sweep and this door match records on the code (round-1
+    review, 2026-12-16). By hand, a drop that is not a person keeps its name as before.
+    """
     by_file: dict[str, dict[str, dict]] = {}
     for i, v in enumerate(verdicts):
         # (a refusal names a person's verdict by its place in the list, never by
@@ -205,7 +222,7 @@ def apply(verdicts: list[dict], by: str, write: bool) -> dict:
                              f"(exhibitors_<tag>.json): nothing was written")
     on = dt.date.today().isoformat()
     report = {"files": 0, "vendor": 0, "supplier": 0, "agency": 0, "dropped": 0, "unsure": 0,
-              "now_read": [], "dropped_names": [], "not_a_floor": [],
+              "persons_held": 0, "now_read": [], "dropped_names": [], "not_a_floor": [],
               "suppliers_purged": 0, "purge_refused": None}
     # A NAME THE BOARD ALREADY HOLDS IS JUDGED. The brief leaves it out, so no
     # verdict arrives for it; counting it unread kept 3CMA graded `menu` with
@@ -229,11 +246,15 @@ def apply(verdicts: list[dict], by: str, write: bool) -> dict:
             if v["verdict"] == "not_a_company":
                 dropped.append(e["name"]); report["dropped"] += 1
                 continue
+            if v["verdict"] == "unsure" and _person(v):
+                # OFF THE PUBLIC FLOOR, HELD: kept in the trail below as a code, and
+                # never in `dropped`, so no supplier row is purged for it
+                report["persons_held"] += 1
+                continue
             if v["verdict"] == "unsure":
                 # a reading, recorded as one: the name stays null and intake
                 # holds it, but the floor is not unread because of it
-                e["read"] = {"verdict": "unsure", "why": PERSON_WHY if _person(v) else (v.get("why") or "").strip(),
-                             "by": by, "on": on}
+                e["read"] = {"verdict": "unsure", "why": (v.get("why") or "").strip(), "by": by, "on": on}
                 # the name rule's earlier False would file it as a supplier;
                 # a reader's "unsure" outranks that and holds the name
                 e["is_govtech"] = None
@@ -288,10 +309,16 @@ def apply(verdicts: list[dict], by: str, write: bool) -> dict:
             latest = {record_key(r): r for r in prior}
             for v in verd.values():
                 r = {**v, "by": by, "on": on}
-                if _person(v):
-                    r = {k2: r[k2] for k2 in ("file", "event", "verdict", "confidence", "by", "on")
+                if _person(v) or (unattended and v["verdict"] == "not_a_company"):
+                    # THE CODE, NEVER THE NAME: the file, the verdict, the day, a hold's
+                    # verdict, and a reason this repository wrote
+                    r = {k2: r[k2] for k2 in ("file", "event", "verdict", "confidence", "held", "by", "on")
                          if k2 in r}
-                    r.update(name_sha=name_sha(v.get("name")), why=PERSON_WHY, person=True)
+                    r["name_sha"] = name_sha(v.get("name"))
+                    if _person(v):
+                        r.update(why=PERSON_HELD_WHY if v["verdict"] == "unsure" else PERSON_WHY, person=True)
+                    else:
+                        r["why"] = (v.get("why") or "").strip()
                 latest[record_key(r)] = r
             rec.write_text(json.dumps(list(latest.values()), indent=1, ensure_ascii=False) + "\n")
     if write and report["dropped_names"]:

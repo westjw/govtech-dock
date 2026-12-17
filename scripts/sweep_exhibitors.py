@@ -728,7 +728,9 @@ def add_new(old: dict, fresh: dict, out: pathlib.Path, how: str) -> dict | None:
         if not k or pc.same_company(k, known):
             continue
         r = reads.get(k) or (coded.get(rf.name_sha(e.get("name"))) if coded else None)
-        if r and r.get("verdict") == "not_a_company":
+        # A NAME A READER TOOK FOR A PERSON'S stays off the floor even while it is held
+        # (`unsure`): put back, it is on a public file again, labelled or not
+        if r and (r.get("verdict") == "not_a_company" or r.get("person")):
             skipped += 1
             continue
         e = dict(e)

@@ -31,14 +31,24 @@ scrub on GitHub Actions"):
     the reader's vendor against the second reader's supplier, at high, lands as
     supplier with the dispute kept; any other split is unsure (held for a person); agreement below high is HELD
     (FLOOR_MEDIUM, the owner's call pending); a missing or unusable row from either
-    reader lands nothing and the name is asked again next run. A PERSON's name
-    (either reader's person flag) is always not_a_company, kept in the reads trail
-    only as a code (read_floor.name_sha) and never printed.
+    reader lands nothing and the name is asked again next run.
+  - A PERSON's NAME (either reader's person flag) NEVER STAYS ON THE PUBLIC FLOOR and
+    is never printed: it is kept in the reads trail only as a code
+    (read_floor.name_sha). It is DROPPED for good (not_a_company: its website-less
+    supplier row purged, kept off every later sweep) only when BOTH readers would
+    drop it (person or not_a_company) at HIGH confidence; a lone person flag, or
+    agreement below high, is HELD - off the floor, a code, no supplier row removed -
+    for a person to rule. Every other drop this stage makes is kept in the trail as
+    a code too: a speaker dropped as a programme item with no person flag is still a
+    person (round-1 review, 2026-12-16).
   - THE TRIPWIRES, each a hold for a person, never a silent landing: a full chunk
-    (TRIPWIRE_MIN names) on which the two readers agree on EVERY name (an
-    always-agreeing second reader is no second reader); more than half of a floor graded `good` called not_a_company; a run's
-    drops that would purge more than PURGE_HOLD supplier rows; and a not_a_company
-    on a name whose own website is on another site than the floor's.
+    (TRIPWIRE_MIN names) on which the two readers agree on every name both answered
+    and which holds a costly call (a drop, a person, a government buyer) - an
+    always-agreeing second reader is no second reader, and its costly calls are held
+    while its vendor and supplier calls land; more than half of a floor graded `good`
+    called not_a_company; a run's drops that would purge more than PURGE_HOLD
+    supplier rows; and a not_a_company on a name whose own website is on another site
+    than the floor's. A held drop of a person still leaves the floor.
   - REASONS ARE CODES (WHYS), never the model's prose: what lands on a floor and in
     the public reading record is a sentence this file wrote.
   - THE DOOR, read_floor.apply, in-process; it never raises mid-run here (every
@@ -46,7 +56,9 @@ scrub on GitHub Actions"):
     floor file exists before it writes anything.
   - THEN INTAKE for each floor it touched, as a subprocess with no secret in its
     environment, always --no-hq-export (the HQ export needs the Mac's page cache),
-    --only-read (a new name is filed only on a reader's verdict: break-test 10),
+    --only-read (a new SUPPLIER is filed only on a reader's verdict: break-test 10;
+    the name rule's govtech still goes to the research candidates, which no reader
+    is asked about here),
     --quiet, and --report-json: a look first, and a floor that would file more than
     INTAKE_HOLD new supplier rows is held. Its output goes to the work folder only.
 """
@@ -89,6 +101,10 @@ PURGE_HOLD = 25                # supplier rows one run's drops may purge before 
 INTAKE_HOLD = 200              # new supplier rows one floor's intake may file before it is held
 MAJORITY_HOLD = 0.5            # of a `good` floor's names called not_a_company, past which they are held
 TRIPWIRE_MIN = 40              # names in a chunk before total agreement is a tripwire
+# THE CALLS THAT COST MOST WHEN WRONG: a drop purges supplier rows and keeps the name off
+# every later sweep; a buyer call takes a supplier out of the HQ export (156 agencies
+# came out of it on 10-28). What a tripped chunk holds.
+COSTLY = ("not_a_company", "agency")
 
 # THE REASONS A READER MAY GIVE: a code, and the sentence this file writes for it. A
 # code given with another verdict's verdict is "unlisted"; nothing a model writes in
@@ -111,7 +127,10 @@ HELD = {
     "unlisted": "the reader's reason was not one on the list",
     "held_medium": "both readers agreed, but not at high confidence: held for a person",
     "readers_split": "the two readers disagreed: held for a person",
-    "held_all_agreed": "the two readers agreed on every name of a full batch, drops included: held for a person",
+    "held_all_agreed": ("the two readers agreed on every name of a full batch, a drop or a government buyer "
+                        "among them: its drops and buyer calls are held for a person"),
+    "held_person": ("one reader took it for a private individual's name and the other did not agree, or "
+                    "not at high confidence: off the floor, kept only as a code, held for a person"),
     "held_floor_majority": "more than half of a floor graded good was called not a company: held for a person",
     "held_purge": "this run's drops would remove more supplier rows than one run may: held for a person",
     "held_has_site": "called not a company, but the name links to a website of its own: held for a person",
@@ -377,8 +396,19 @@ def merge(a: dict | None, b: dict | None) -> dict | None:
     conf = _lower(a["confidence"], b["confidence"])
     said = f"{a['verdict']}|{b['verdict']}"
     if a["person"] or b["person"]:
-        return {"verdict": "not_a_company", "code": "person", "person": True, "confidence": conf,
-                "readers": said}
+        # A NAME EITHER READER TOOK FOR A PERSON'S leaves the public floor whatever the
+        # other said (read_floor.apply takes a held person off it too). It is DROPPED
+        # FOR GOOD - its supplier row purged, a coded not_a_company that keeps it off
+        # every later sweep - only when BOTH readers would drop it, at HIGH: one
+        # reader's low "person" against the other's high "vendor" deleted a real
+        # company and its supplier row in round 1 ("<Surname> & Associates" is where
+        # readers will split). Anything less is HELD, as a code, for a person.
+        drop = all(r["person"] or r["verdict"] == "not_a_company" for r in (a, b))
+        if drop and conf == "high":
+            return {"verdict": "not_a_company", "code": "person", "person": True, "confidence": conf,
+                    "readers": said}
+        return {"verdict": "unsure", "code": "held_person", "person": True, "held": "not_a_company",
+                "confidence": conf, "readers": said}
     if a["verdict"] == b["verdict"]:
         v = a["verdict"]
         if v == "unsure":
@@ -401,24 +431,36 @@ def merge(a: dict | None, b: dict | None) -> dict | None:
 
 
 def _hold(m: dict, code: str) -> dict:
-    """A merged verdict held for a person: unsure, with what the readers said kept."""
-    if m.get("verdict") == "unsure" and m.get("code") != "person":
+    """A merged verdict held for a person: unsure, with what the readers said kept. A
+    person stays marked one, so a held person still leaves the public floor (the door
+    takes an unsure person off it, as a code) and no supplier row is purged for it."""
+    if m.get("verdict") == "unsure":
         return m
-    out = {**m, "verdict": "unsure", "code": code, "held": m.get("held") or m["verdict"]}
-    return out
+    return {**m, "verdict": "unsure", "code": code, "held": m.get("held") or m["verdict"]}
 
 
 def tripwire(pairs: list) -> bool:
     """[(reader row, second row)] of one chunk: True when it is a full chunk
-    (TRIPWIRE_MIN names or more), both readers answered every name usably, and they
-    agree on EVERY verdict. Two honest blind reads of 40 floor names, one of them told
-    to be hard to convince, disagree somewhere; a second reader that always agrees is
-    no second reader (a prompt that leaks the first answer, a stub, a model echoing a
-    pattern), and what it passed is held for a person, never landed."""
-    both = [(a, b) for a, b in pairs if a is not None and b is not None]
-    if len(both) < TRIPWIRE_MIN or len(both) != len(pairs):
+    (TRIPWIRE_MIN names or more), the two readers agree on EVERY name both answered,
+    and among those agreed calls is a costly one (COSTLY, or a person). Two honest
+    blind reads of 40 floor names, one of them told to be hard to convince, disagree
+    somewhere; a second reader that always agrees is no second reader (a prompt that
+    leaks the first answer, a stub, a model echoing a pattern), and its costly calls
+    are held for a person, never landed.
+
+    Decided on the CHUNK's size and the pairs both answered, never on every name being
+    answered: a copying second reader that leaves out one row of forty is still a
+    copying second reader (round-1 review: one omitted row switched this off and 39
+    rubber-stamped verdicts landed, three drops among them). And a full chunk of
+    agreed vendor and supplier calls trips nothing: two honest readers can agree on 40
+    clear companies, and holding them all for ever worked against "high confidence
+    lands without him" (round-1 review)."""
+    if len(pairs) < TRIPWIRE_MIN:
         return False
-    return all(a["verdict"] == b["verdict"] for a, b in both)
+    both = [(a, b) for a, b in pairs if a is not None and b is not None]
+    if not both or any(a["verdict"] != b["verdict"] for a, b in both):
+        return False
+    return any(a["verdict"] in COSTLY or a["person"] or b["person"] for a, b in both)
 
 
 # ------------------------------------------------------------------ the run
@@ -426,8 +468,8 @@ def tripwire(pairs: list) -> bool:
 def _report() -> dict:
     return {"stage": STAGE, "no_key": False, "names": 0, "floors": 0, "calls": 0, "chunks": 0,
             "voided": 0, "unusable": 0, "too_long": 0, "unanswered": 0, "landed": {}, "held": {},
-            "held_names": [], "dropped": 0, "persons": 0, "left": 0, "door": None, "door_refused": "",
-            "intake": [], "touched": [], "stopped": "", "failed": "", "spent": 0.0}
+            "held_names": [], "dropped": 0, "persons": 0, "persons_held": 0, "left": 0, "door": None,
+            "door_refused": "", "intake": [], "touched": [], "stopped": "", "failed": "", "spent": 0.0}
 
 
 def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, staged_now=(),
@@ -458,7 +500,13 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, staged_
     for chunk in chunks(items):
         user = message(chunk)
         mt = room(len(chunk))
-        if budget.reserve(STAGE, sc.estimate(READER_SYSTEM, user, mt), sc.estimate(SECOND_SYSTEM, user, mt)):
+        # each prompt's LENGTH first (one too long skips this chunk, never the stage),
+        # then both readers' worst cases reserved before the first is asked
+        status, _why = sc.room_for(budget, STAGE, (READER_SYSTEM, user, mt), (SECOND_SYSTEM, user, mt))
+        if status == "too_long":
+            rep["too_long"] += 1
+            continue
+        if status != "ok":
             break
         rep["chunks"] += 1
         got = []
@@ -486,7 +534,10 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, staged_
             if m is None:
                 rep["unanswered"] += 1
                 continue
-            merged[it["key"]] = _hold(m, "held_all_agreed") if tripped else m
+            # a tripped chunk holds its COSTLY calls; its agreed vendors and suppliers land
+            if tripped and (m["verdict"] in COSTLY or m.get("person")):
+                m = _hold(m, "held_all_agreed")
+            merged[it["key"]] = m
         if budget.stopped:
             break
     rep["calls"] = budget.calls - calls_before
@@ -501,7 +552,8 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, staged_
         return rep
     by = f"agent:conf-scrub-ci-{today.isoformat()}"
     try:
-        door = rf.apply(verdicts, by, write)
+        # unattended: every drop is kept in the public reads trail as a code
+        door = rf.apply(verdicts, by, write, unattended=True)
     except SystemExit as exc:
         # never expected (every verdict and reason here is one the door takes); said,
         # and its words kept in the work folder only, since they may carry a name
@@ -509,7 +561,7 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, staged_
         rep["door_refused"] = "the door refused this run's verdicts; nothing was written (see the work folder)"
         return rep
     rep["door"] = {k: door[k] for k in ("files", "vendor", "supplier", "agency", "dropped", "unsure",
-                                        "suppliers_purged")}
+                                        "persons_held", "suppliers_purged")}
     rep["door"]["purge_refused"] = bool(door.get("purge_refused"))
     # AN UNSURE IS HELD FOR A PERSON whatever made it one (the brief never offers it
     # again), so it is counted as held, by its code
@@ -519,6 +571,7 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, staged_
         else:
             rep["landed"][m["verdict"]] = rep["landed"].get(m["verdict"], 0) + 1
     rep["persons"] = sum(1 for m in merged.values() if m.get("person") and m["verdict"] == "not_a_company")
+    rep["persons_held"] = sum(1 for m in merged.values() if m.get("person") and m["verdict"] == "unsure")
     rep["dropped"] = sum(1 for m in merged.values() if m["verdict"] == "not_a_company")
     # THE HELD NAMES THE SUMMARY MAY SHOW: only one BOTH readers called a company
     # (vendor, supplier or agency), so neither thought it a person, a heading or a
@@ -668,6 +721,10 @@ def summary_lines(rep: dict) -> list[str]:
     if rep["persons"]:
         out.append(f"  {rep['persons']} were people's names: dropped, kept in the reading record only as "
                    f"a code, never shown")
+    if rep.get("persons_held"):
+        out.append(f"  {rep['persons_held']} may be people's names (a reader said so, not both at high "
+                   f"confidence, or a hold caught it): taken off the floor, kept only as a code, no "
+                   f"supplier row removed, never shown; held for you")
     if rep["held"]:
         out.append("  held for you: " + ", ".join(f"{n} ({why_sentence(c)})" for c, n in sorted(rep["held"].items())))
     for h in rep["held_names"][:60]:

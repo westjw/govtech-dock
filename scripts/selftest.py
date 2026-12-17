@@ -116342,13 +116342,15 @@ def check_read_page_answers_with_a_status_and_prints_as_before() -> int:
     retry_after), http_<N>, network, thin (a page a script draws) or not_html. A PDF,
     a document, a spreadsheet, an archive, a calendar file or an image is NEVER
     fetched (nothing here reads one, and the model is sent text only), whether its
-    address says so or the address it redirects to does; a page served as XHTML is a
-    page (break-test 16). And the command line the research agents use prints
+    address says so or a redirect hop to it does - that hop refused before anything is
+    sent, driven through the real ats._page and ats.follow; a page served as XHTML is
+    a page (break-test 16). And the command line the research agents use prints
     EXACTLY what it printed before read() existed, with the same exit codes.
 
     Broken readers this catches: one that fetches a PDF to find out what it is; one
-    that calls a 429 a network error (which is retried); one that refuses XHTML; a
-    command line whose output drifted in the factoring-out."""
+    that follows a redirect to a PDF and refuses it only after the download (read()
+    without its `may` hook); one that calls a 429 a network error (which is retried);
+    one that refuses XHTML; a command line whose output drifted in the factoring-out."""
     import read_page as rp
     errors = 0
     body = ('<html><head><title>  Fixture   Expo &amp; Summit 2099 </title></head>\n'
@@ -116414,7 +116416,7 @@ def check_read_page_answers_with_a_status_and_prints_as_before() -> int:
         (["https://slow.test/x"], 2, '',
          'UNREAD: RateLimited: HTTP 429 rate limited for https://slow.test/x, asked for 30s\n'),
     ]
-    keep = (ats._page, sys.argv)
+    keep = (ats._page, sys.argv, ats._get, ats.ask_robots)
     try:
         ats._page = page
         for args, rc_want, out_want, err_want in golden:
@@ -116471,8 +116473,43 @@ def check_read_page_answers_with_a_status_and_prints_as_before() -> int:
         for r in got.values():
             if r["status"] not in ("ok", "thin") and r["text"]:
                 errors += fail(f"a {r['status']} page carried text: only a page that was read has any")
+        # ---- A REDIRECT HOP TO A FILE IS REFUSED BEFORE IT IS SENT, through the REAL
+        # ats._page and ats.follow with only the request and robots.txt stood in for (a
+        # stand-in for ats._page never sees the hops: the round-1 review's case, a link
+        # to /prospectus that redirects to /files/prospectus.pdf, fetched the PDF and
+        # refused it afterwards)
+        sent = []
+
+        class Hop:
+            def __init__(self, code, url, headers, text=""):
+                self.status_code, self.url, self.headers, self.text = code, url, headers, text
+
+            def close(self):
+                pass
+
+        def get(u, **k):
+            sent.append(u)
+            if u.endswith("/prospectus"):
+                return Hop(302, u, {"Location": "/files/prospectus.pdf"})
+            if u.endswith("/moved"):
+                return Hop(301, u, {"Location": "/exhibitors-2099"})
+            if u.endswith(".pdf"):
+                return Hop(200, u, {"Content-Type": "application/pdf"}, "%PDF-1.4 " + "x" * 5000)
+            return Hop(200, u, {"Content-Type": "text/html"}, long_body)
+        ats._page = keep[0]
+        ats._get, ats.ask_robots = get, (lambda u: None)
+        r = rp.read("https://expo-fixture.test/prospectus")
+        if r["status"] != "not_html" or sent != ["https://expo-fixture.test/prospectus"]:
+            errors += fail(f"a link that redirects to a PDF read as {r['status']!r} after sending {sent}: the "
+                           f"hop to the file is refused before anything is sent to it")
+        sent.clear()
+        r = rp.read("https://expo-fixture.test/moved")
+        if r["status"] != "ok" or sent != ["https://expo-fixture.test/moved",
+                                           "https://expo-fixture.test/exhibitors-2099"]:
+            errors += fail(f"a redirect to a page read as {r['status']!r} after {sent}: only a hop to a file "
+                           f"is refused")
     finally:
-        ats._page, sys.argv = keep
+        ats._page, sys.argv, ats._get, ats.ask_robots = keep
     return errors
 
 
@@ -116491,10 +116528,14 @@ def check_the_scrub_stops_before_its_caps_and_says_so() -> int:
 
     Broken readers this catches: a cap checked after the call; a stage share that stops
     the whole run (or none); a $0 failure read as "unusable" and retried 200 times; a
-    too-long prompt read as a cap (it would stop the week's run on one giant floor); a
-    dry run eating the week's dollars; SCRUB_MAX_USD=nan or 999 switching the cap off."""
+    too-long prompt read as a cap (it would stop the week's run on one giant floor) -
+    in call() or in room_for(), which a stage asks before an item's first call (the
+    round-1 review: reserve() asked before the length stopped the dates stage of a
+    $1.00 dry run on one long page); a dry run eating the week's dollars;
+    SCRUB_MAX_USD=nan or 999 switching the cap off."""
     import llm
     import scrub_common as sc
+    import scrub_floors as sf
     errors = 0
     real = _scrub_real_bytes()
     asked = []
@@ -116582,6 +116623,38 @@ def check_the_scrub_stops_before_its_caps_and_says_so() -> int:
         got, status = sc.call(sc.Budget(5.0), "cards", "s", "u", "conf-card", llm.MAX_OUTPUT + 1)
         if status != "too_long":
             errors += fail("an answer room past llm.MAX_OUTPUT was not skipped as too long")
+        # ---- ...and asked FIRST in room_for, before both calls' worst cases are reserved:
+        # under the $1.00 dry run a 250,000-character dates page is priced past the dates
+        # share, and asked as a cap it stopped the whole stage (round-1 review)
+        b = sc.Budget(1.0)
+        asked.clear()
+        big = ("s", "x" * 250_000, 1200)
+        status, why = sc.room_for(b, "dates", big, big)
+        if status != "too_long" or b.stage_stopped or b.stopped or len(b.skipped) != 1:
+            errors += fail(f"room_for read one item too long to send as {status!r} (stage stopped: "
+                           f"{b.stage_stopped}, run stopped: {b.stopped!r}): it skips that item and nothing else")
+        got, status = sc.call(b, "dates", "s", "u", "conf-dates", 300)
+        if status != "ok" or asked != ["conf-dates"]:
+            errors += fail(f"the dates stage did not go on after one item too long to send: {status}")
+        if sc.room_for(b, "dates", ("s", "u", 300), ("s", "u", 300)) != ("ok", ""):
+            errors += fail("room_for refused two small calls that fit the share")
+        b.spent["dates"] = b.shares["dates"] - 0.0001
+        status, why = sc.room_for(b, "dates", ("s", "u", 300), ("s", "u", 300))
+        if status != "cap" or "dates" not in b.stage_stopped or b.stopped:
+            errors += fail(f"room_for let an item begin past its share, or stopped the run for a stage: {status}")
+        # ---- and in the floor stage itself: a chunk too long to send is skipped, the next is read
+        giant = "Fixture Giant " + "Name " * 50_000
+        fa, da = _sf_floor("Giant Expo 2099", [giant] + [f"Fixture Vendor {i:02d} Software" for i in range(39)])
+        fb, db = _sf_floor("After Expo 2099", ["Alder Permit Cloud", "Birch Paving Co", "Cedar Works"])
+        with _scrub_world({fa: da, fb: db}, _sf_answer(lambda n, second: ("vendor", "high"))) as w:
+            b = sc.Budget(1.0)
+            rep = sf.run(b, w.tmp / "work", staged_now={fa}, today=dt.date(2099, 1, 4))
+            asked_names = [n for _k, _s, u in w.asks for _i, n in _sf_names(u)]
+            if rep["too_long"] != 1 or b.stage_stopped or b.stopped or len(w.asks) != 2 \
+                    or "Alder Permit Cloud" not in asked_names or rep["landed"] != {"vendor": 3}:
+                errors += fail(f"one floor chunk too long to send stopped the floor stage at a $1.00 cap: "
+                               f"too_long {rep['too_long']}, stage stopped {b.stage_stopped}, "
+                               f"{len(w.asks)} call(s) after it, landed {rep['landed']}")
         # ---- a model with no price asks nothing
         sc.MODEL = "claude-selftest-unpriced"
         asked.clear()
@@ -116839,15 +116912,19 @@ def check_the_floor_stage_lands_only_what_two_blind_readers_agree_on() -> int:
     second reader's supplier lands as supplier with the dispute kept; any other split
     is unsure (held for a person). Agreement below high is HELD (FLOOR_MEDIUM, pinned
     to "hold" until the owner rules otherwise). A row missing or unusable from either
-    reader lands nothing, and the name is asked again next run. A person's name, by
-    either reader, is not_a_company whatever the other said. What lands carries the
-    reason this file wrote for the reader's CODE - never the model's own words - so the
-    door never refuses a run half-way for an empty or prose reason.
+    reader lands nothing, and the name is asked again next run. A name either reader
+    took for a person's leaves the public floor whatever the other said; it is
+    DROPPED for good (its supplier row purged) only when both readers would drop it at
+    high, and otherwise HELD - off the floor, a code, its supplier row kept. What lands
+    carries the reason this file wrote for the reader's CODE - never the model's own
+    words - so the door never refuses a run half-way for an empty or prose reason.
 
     Broken readers this catches: a merge that takes the first reader's word (a lone
     vendor call lands a research card); a medium agreement landed; a supplier-vendor
     split landed as vendor; a person kept as a company because the other reader said
-    vendor; the model's prose `why` written onto a public floor."""
+    vendor; ONE reader's low "person" deleting a name the other called a vendor at
+    high, with its supplier row (the round-1 review's "Morgan Fixture Associates"); the
+    model's prose `why` written onto a public floor."""
     import read_floor as rf
     import scrub_common as sc
     import scrub_floors as sf
@@ -116871,8 +116948,11 @@ def check_the_floor_stage_lands_only_what_two_blind_readers_agree_on() -> int:
         (R("vendor"), R("vendor", "medium"), ("unsure", None)),
         (R("not_a_company", "low"), R("not_a_company"), ("unsure", None)),
         (R("unsure"), R("unsure"), ("unsure", None)),
-        (R("vendor"), R("not_a_company", "low", person=True), ("not_a_company", None)),
-        (R("unsure", person=True), R("vendor"), ("not_a_company", None)),
+        (R("not_a_company", person=True), R("not_a_company", person=True), ("not_a_company", None)),
+        (R("not_a_company", person=True), R("not_a_company"), ("not_a_company", None)),
+        (R("vendor"), R("not_a_company", "low", person=True), ("unsure", None)),
+        (R("unsure", "low", person=True), R("vendor"), ("unsure", None)),
+        (R("not_a_company", person=True), R("not_a_company", "medium", person=True), ("unsure", None)),
     ]
     for a, b, (want, disputed) in table:
         m = sf.merge(a, b)
@@ -116885,6 +116965,9 @@ def check_the_floor_stage_lands_only_what_two_blind_readers_agree_on() -> int:
     if (sf.merge(R("vendor"), R("vendor", "medium")) or {}).get("code") != "held_medium" \
             or not (sf.merge(R("vendor", person=True), R("vendor")) or {}).get("person"):
         errors += fail("a held agreement or a person is not marked as such")
+    lone = sf.merge(R("unsure", "low", person=True), R("vendor")) or {}
+    if (lone.get("code"), lone.get("person"), lone.get("held")) != ("held_person", True, "not_a_company"):
+        errors += fail(f"a lone person flag is not held as a person: {lone}")
 
     # ---- the run: one floor, one name per row of the table, through the door
     names = {"Alder Permit Cloud": (("vendor", "high"), ("vendor", "high")),
@@ -116895,11 +116978,15 @@ def check_the_floor_stage_lands_only_what_two_blind_readers_agree_on() -> int:
              "Elm Analytics": (("supplier", "high"), ("vendor", "high")),
              "Fir Data Works": (("vendor", "high"), ("vendor", "medium")),
              "Ginkgo Answers": (("vendor", "high"), None),
-             "Hazel Quennbury": (("unsure", "low", "person", True), ("not_a_company", "high", "person", True)),
+             "Hazel Quennbury": (("not_a_company", "high", "person", True), ("not_a_company", "high", "person", True)),
+             # ONE reader, at low, takes a company for a person; the other calls it a vendor
+             "Morgan Fixture Associates": (("unsure", "low", "cannot_tell", True), ("vendor", "high")),
              "Ivy Prose Systems": (("vendor", "high", "SELFTEST-PROSE: it says so on its page"),
                                    ("vendor", "high", "")),
              "Juniper Mismatch": (("vendor", "high", "buyer"), ("vendor", "high", "buyer"))}
     fname, doc = _sf_floor("Fixture Expo 2099", list(names))
+    morgan = [{"id": "morgan-fixture-associates", "name": "Morgan Fixture Associates", "website": None,
+               "description": "exhibited at Fixture Expo 2099", "source": "conference sweep: Fixture Expo 2099"}]
 
     def rule(n, second):
         return names.get(n, (None, None))[1 if second else 0]
@@ -116913,19 +117000,27 @@ def check_the_floor_stage_lands_only_what_two_blind_readers_agree_on() -> int:
                 or not rep["door"]:
             errors += fail(f"a dry run wrote a file, or asked under the week's kinds: "
                            f"{[k for k, _s, _u in w.asks]} {sorted(set(after) ^ set(before))}")
-    with _scrub_world({fname: doc}, _sf_answer(rule)) as w:
+    with _scrub_world({fname: doc}, _sf_answer(rule), suppliers=morgan) as w:
         rep = sf.run(sc.Budget(5.0), w.tmp / "work", today=dt.date(2099, 1, 4))
         ex = _sf_exhibitors(w.tmp, fname)
         reads = json.loads((w.tmp / "conference_intake" / "reads" / "Fixture_Expo_2099.json").read_text())
         rd = {r.get("name"): r for r in reads}
+        coded = {r.get("name_sha"): r for r in reads if r.get("name_sha")}
         want = {"Alder Permit Cloud": "vendor", "Birch Paving Co": "supplier", "Cedar County Clerk": "agency",
                 "Dogwood Meters": "supplier", "Elm Analytics": "unsure", "Fir Data Works": "unsure",
                 "Ivy Prose Systems": "vendor", "Juniper Mismatch": "vendor"}
         for n, v in want.items():
             if ((ex.get(n) or {}).get("read") or {}).get("verdict") != v:
                 errors += fail(f"{n}: the floor reads {(ex.get(n) or {}).get('read')}, expected {v}")
-        if "Member Login" in ex or "Hazel Quennbury" in ex:
-            errors += fail("a name both readers dropped, or a person's name, stayed on the floor")
+        if "Member Login" in ex or "Hazel Quennbury" in ex or "Morgan Fixture Associates" in ex:
+            errors += fail("a name both readers dropped, or a name a reader took for a person's, stayed on the floor")
+        held = coded.get(rf.name_sha("Morgan Fixture Associates")) or {}
+        left = json.loads((w.tmp / "suppliers.json").read_text())
+        if (held.get("verdict"), held.get("held"), held.get("person")) != ("unsure", "not_a_company", True) \
+                or "name" in held or [r["name"] for r in left] != ["Morgan Fixture Associates"] \
+                or (rep["door"] or {}).get("suppliers_purged") or rep["persons_held"] != 1:
+            errors += fail(f"one reader's low 'person' against a high 'vendor' was not HELD as a code with its "
+                           f"supplier row kept: {held} {len(left)} row(s) left {rep['door']}")
         if (ex.get("Ginkgo Answers") or {}).get("read"):
             errors += fail("a name the second reader did not answer was given a verdict")
         if (rd.get("Dogwood Meters") or {}).get("disputed") != "vendor":
@@ -117116,41 +117211,86 @@ def check_the_floor_stage_fences_a_name_that_gives_orders() -> int:
 def check_the_floor_stage_holds_what_an_always_agreeing_second_reader_passes() -> int:
     """THE TRIPWIRES: what looks too good, or costs too much when wrong, is held.
 
-    A full chunk (40) on which the second reader agrees with every verdict is held for
-    a person: an always-agreeing second reader is no second reader. More than half of
-    a floor graded `good` called not a company is held (a reader calling a real hall
-    navigation). A run whose drops would purge more than 25 supplier rows is held. A
-    name called not a company that links to a website of its own is held. Each holds
-    as unsure, so nothing lands silently - and a held person's name stays a code.
+    A full chunk (40) on which the second reader agrees with every verdict both gave,
+    with a drop, a person or a government buyer among them, has those COSTLY calls
+    held for a person: an always-agreeing second reader is no second reader. One row
+    the copying reader leaves out does not switch that off, and a full chunk of 40
+    agreed vendors - two honest readers can agree on 40 clear companies - lands. More
+    than half of a floor graded `good` called not a company is held (a reader calling a
+    real hall navigation). A run whose drops would purge more than 25 supplier rows is
+    held. A name called not a company that links to a website of its own is held. Each
+    holds as unsure, so nothing lands silently - and a person a hold catches still
+    LEAVES THE PUBLIC FLOOR, kept only as a code, never as a name labelled a private
+    individual's (the round-1 review found it left on the floor in all three holds).
 
     Broken readers this catches: a second reader that copies the first (or a leak of
-    the first answer into its prompt), passed as agreement; a reader that drops a real
-    floor; a run that deletes the supplier file's rows wholesale."""
+    the first answer into its prompt), passed as agreement - also when it omits one
+    row; a tripwire that holds 40 honest vendors for ever; a reader that drops a real
+    floor; a run that deletes the supplier file's rows wholesale; a hold that keeps a
+    person's name on the floor."""
     import read_floor as rf
     import scrub_common as sc
     import scrub_floors as sf
     errors = 0
     real = _scrub_real_bytes()
     today = dt.date(2099, 1, 4)
-    copycat = _sf_answer(lambda n, second: ("not_a_company", "high") if n.startswith("Nav") else ("vendor", "high"))
-    # ---- 40 names, the second reader agreeing with all of them: held
+    person = "Hazel Quennbury"
+
+    def copycat_rule(n, second):
+        if person in n:
+            return ("not_a_company", "high", "person", True)
+        return ("not_a_company", "high") if n.startswith("Nav") else ("vendor", "high")
+    copycat = _sf_answer(copycat_rule)
+
+    def off_the_floor(w, fname, what):
+        if person in (w.tmp / fname).read_text():
+            return fail(f"{what}: a person a hold caught is still on the public floor file")
+        rec = (w.tmp / "conference_intake" / "reads" / fname.replace("exhibitors_", "")).read_text()
+        if person in rec or rf.name_sha(person) not in rec:
+            return fail(f"{what}: a held person is not in the reading record as a code alone")
+        return 0
+    # ---- 40 names, the second reader agreeing with all of them: the drops held, the vendors land
     names = [f"Fixture Vendor {i:02d} Software" for i in range(38)] + ["Nav Login", "Nav Hotel"]
     fname, doc = _sf_floor("Agree Expo 2099", names)
     with _scrub_world({fname: doc}, copycat) as w:
         rep = sf.run(sc.Budget(5.0), w.tmp / "work", today=today)
         ex = _sf_exhibitors(w.tmp, fname)
-        if rep["held"].get("held_all_agreed") != 40 or any(
-                (e.get("read") or {}).get("verdict") != "unsure" for e in ex.values()) or len(ex) != 40:
-            errors += fail(f"a chunk of 40 on which the second reader agreed with everything was not held: "
-                           f"{rep['held']} {rep['landed']}")
+        if rep["held"] != {"held_all_agreed": 2} or rep["landed"] != {"vendor": 38} or rep["dropped"] \
+                or any((ex.get(n, {}).get("read") or {}).get("verdict") != "unsure" for n in names[38:]):
+            errors += fail(f"a chunk of 40 on which the second reader agreed with everything did not hold its "
+                           f"drops (and land its vendors): {rep['held']} {rep['landed']}")
+    # ---- the copying reader leaves out ONE row: still a copying reader
+    names2 = names[:36] + ["Nav Login", "Nav Hotel", "Nav Agenda", "Fixture Skip Co"]
+    fname, doc = _sf_floor("Agree Expo 2099", names2)
+    with _scrub_world({fname: doc}, _sf_answer(lambda n, second: None if second and n == "Fixture Skip Co"
+                                               else copycat_rule(n, second))) as w:
+        rep = sf.run(sc.Budget(5.0), w.tmp / "work", today=today)
+        if rep["held"] != {"held_all_agreed": 3} or rep["dropped"] or rep["unanswered"] != 1:
+            errors += fail(f"a copying second reader that left out one row of 40 landed its drops: "
+                           f"held {rep['held']}, dropped {rep['dropped']}")
+    # ---- 40 vendors both readers agree on, no drop or buyer among them: lands
+    fname, doc = _sf_floor("Clean Expo 2099", [f"Fixture Vendor {i:02d} Software" for i in range(40)])
+    with _scrub_world({fname: doc}, copycat) as w:
+        rep = sf.run(sc.Budget(5.0), w.tmp / "work", today=today)
+        if rep["held"] or rep["landed"] != {"vendor": 40}:
+            errors += fail(f"40 clear vendors two readers agreed on were held: {rep['held']} {rep['landed']}")
     # ---- 39 names: below the tripwire, lands
     fname, doc = _sf_floor("Agree Expo 2099", names[1:])
     with _scrub_world({fname: doc}, copycat) as w:
         rep = sf.run(sc.Budget(5.0), w.tmp / "work", today=today)
         if rep["held"] or rep["landed"].get("vendor") != 37 or rep["dropped"] != 2:
             errors += fail(f"agreement on a chunk under {sf.TRIPWIRE_MIN} names was held: {rep['held']}")
+    # ---- a person in a full chunk the readers agree on: held, and OFF the floor
+    fname, doc = _sf_floor("Agree Expo 2099", names[:39] + [person])
+    with _scrub_world({fname: doc}, copycat) as w:
+        rep = sf.run(sc.Budget(5.0), w.tmp / "work", today=today)
+        if rep["held"] != {"held_all_agreed": 2} or rep["persons_held"] != 1:
+            errors += fail(f"a full agreed chunk with a person and a drop in it did not hold them: {rep['held']}")
+        errors += off_the_floor(w, fname, "the tripwire")
+        if person in "\n".join(sf.summary_lines(rep)):
+            errors += fail("a held person's name reached the summary")
     # ---- more than half of a good floor dropped: held; on a menu floor it is not
-    half = [f"Nav Item {i}" for i in range(6)] + [f"Fixture Vendor {i} Software" for i in range(4)]
+    half = [f"Nav Item {i}" for i in range(5)] + [person] + [f"Fixture Vendor {i} Software" for i in range(4)]
     for quality, held in (("good", True), ("menu", False)):
         fname, doc = _sf_floor("Half Expo 2099", half, quality=quality)
         with _scrub_world({fname: doc}, copycat) as w:
@@ -117158,21 +117298,23 @@ def check_the_floor_stage_holds_what_an_always_agreeing_second_reader_passes() -
             if (rep["held"].get("held_floor_majority") == 6) != held or (rep["dropped"] == 6) == held:
                 errors += fail(f"six of ten names dropped on a `{quality}` floor: held {rep['held']}, "
                                f"dropped {rep['dropped']}")
+            errors += off_the_floor(w, fname, f"the majority hold ({quality} floor)")
     # ---- a run whose drops would purge more than 25 supplier rows: held
     for n, held in ((26, True), (25, False)):
         navs = [f"Nav Row {i:02d}" for i in range(n)]
-        fname, doc = _sf_floor("Purge Expo 2099", navs + ["Fixture Vendor Software"])
+        fname, doc = _sf_floor("Purge Expo 2099", navs + [person, "Fixture Vendor Software"])
         sup = [{"id": f"nav-row-{i:02d}", "name": f"Nav Row {i:02d}", "website": None,
                 "description": "exhibited at Purge Expo 2099", "source": "conference sweep: Purge Expo 2099"}
                for i in range(n)]
         with _scrub_world({fname: doc}, copycat, suppliers=sup) as w:
             rep = sf.run(sc.Budget(5.0), w.tmp / "work", today=today)
             left = json.loads((w.tmp / "suppliers.json").read_text())
-            if held and (rep["held"].get("held_purge") != n or len(left) != n):
+            if held and (rep["held"].get("held_purge") != n + 1 or len(left) != n):
                 errors += fail(f"drops that would purge {n} supplier rows were not held: {rep['held']}, "
                                f"{len(left)} rows left")
             if not held and (rep["held"] or left or (rep["door"] or {}).get("suppliers_purged") != n):
                 errors += fail(f"drops purging {n} supplier rows were held or not purged: {rep['held']}")
+            errors += off_the_floor(w, fname, f"the purge hold ({n} rows)")
     # ---- a drop of a name with a site of its own: held
     fname, doc = _sf_floor("Site Expo 2099", [{"name": "Nav Odd Name", "is_govtech": None,
                                                "website": "https://oddname-fixture.test"}])
@@ -117180,17 +117322,6 @@ def check_the_floor_stage_holds_what_an_always_agreeing_second_reader_passes() -
         rep = sf.run(sc.Budget(5.0), w.tmp / "work", today=today)
         if rep["held"].get("held_has_site") != 1:
             errors += fail(f"a name with its own website was dropped: {rep}")
-    # ---- a person held by a tripwire stays a code in the reading record
-    pnames = names[:39] + ["Hazel Quennbury"]
-    fname, doc = _sf_floor("Agree Expo 2099", pnames)
-    with _scrub_world({fname: doc}, _sf_answer(
-            lambda n, second: ("not_a_company", "high", "person", True) if "Hazel" in n else ("vendor", "high"))) as w:
-        rep = sf.run(sc.Budget(5.0), w.tmp / "work", today=today)
-        rec = (w.tmp / "conference_intake" / "reads" / "Agree_Expo_2099.json").read_text()
-        if "Hazel" in rec or rf.name_sha("Hazel Quennbury") not in rec or rep["held"].get("held_all_agreed") != 40:
-            errors += fail("a person held by the tripwire was kept by name in the reading record")
-        if "Hazel" in "\n".join(sf.summary_lines(rep)):
-            errors += fail("a held person's name reached the summary")
     errors += _scrub_real_unchanged(real, "the tripwire check")
     return errors
 
@@ -117201,7 +117332,7 @@ def check_the_floor_stage_files_intake_only_on_a_readers_verdict_without_the_key
 
     scrub_floors.intake runs conference_intake.py as a subprocess with the environment
     minus every secret (render_fetch.browser_env), always --no-hq-export (the export
-    needs the Mac's page cache), --only-read (a NEW name is filed only on a reader's
+    needs the Mac's page cache), --only-read (a NEW supplier is filed only on a reader's
     verdict, never the name rule's guess: break-test 10), --quiet and --report-json; a
     look first, and a floor that would file more than INTAKE_HOLD new supplier rows is
     held. Its words go to the work folder. And conference_intake's three new flags do
@@ -117209,7 +117340,9 @@ def check_the_floor_stage_files_intake_only_on_a_readers_verdict_without_the_key
 
     Broken readers this catches: intake run bare (it rebuilds the HQ export, files the
     name rule's guesses, prints unread names to a public log); the key handed to a
-    subprocess that needs none; a giant floor filed in one go."""
+    subprocess that needs none; a giant floor filed in one go; --only-read holding the
+    name rule's govtech names, which no reader is ever asked about, so the floors' feed
+    of research candidates stops."""
     import render_fetch
     import scrub_floors as sf
     errors = 0
@@ -117290,12 +117423,15 @@ def check_the_floor_stage_files_intake_only_on_a_readers_verdict_without_the_key
                                cwd=str(ROOT), capture_output=True, text=True, timeout=180,
                                env=render_fetch.browser_env())
             return r.returncode, r.stdout + r.stderr, (json.loads(rep.read_text()) if rep.exists() else {})
+        # the name rule's govtech is still a research candidate (the brief never offers it
+        # to a reader, so holding it ended the floors' feed of candidates: round-1 review);
+        # the name rule's not-govtech, which would be a supplier row, is held
         rc, out, rep = intake("--only-read", "--quiet", "--allow-unread")
         if rc != 0 or (rep.get("new_suppliers"), rep.get("candidates"), rep.get("no_verdict"), rep.get("unread")) \
-                != (1, 1, 2, 1):
-            errors += fail(f"--only-read filed a name no reader judged, or held one a reader did (rc {rc}): "
-                           f"{rep} {out[-200:]}")
-        if "Zq" in out or "2 with no reader's verdict (held back)" not in out:
+                != (1, 2, 1, 1):
+            errors += fail(f"--only-read filed a supplier no reader judged, held one a reader did, or held a "
+                           f"name-rule govtech candidate (rc {rc}): {rep} {out[-200:]}")
+        if "Zq" in out or "1 with no reader's verdict (held back)" not in out:
             errors += fail(f"--quiet printed a name, or the held count was not said: {out[-300:]}")
         if set(rep) != {"event", "dry_run", "staged", "tagged", "new_suppliers", "candidates", "unread",
                         "no_verdict", "marked", "disputed", "tagged_ids"} or rep.get("dry_run") is not True \
@@ -117313,25 +117449,33 @@ def check_the_floor_stage_files_intake_only_on_a_readers_verdict_without_the_key
 
 def check_a_persons_name_is_kept_only_as_a_code() -> int:
     """A name a reader says is a PERSON'S never reaches the reading record, a refusal
-    message or the summary - only a code (read_floor.name_sha) - and the code is what
-    keeps them dropped.
+    message, the summary or - dropped or held - the public floor: only a code
+    (read_floor.name_sha), and the code is what keeps them off.
 
     The repository is public. A floor page can list a speaker or a staff member (IMLA's
     did); the reads trail (conference_intake/reads/*.json) kept every verdict by name.
     Now a person's record keeps the file, the verdict, the day and the name's code, and
-    replaces an earlier record that still carried the name; the door refuses a person
-    called a company and its refusal names the verdict by its place, not the name; and
-    sweep_exhibitors.add_new, re-reading the page next week, matches the code and keeps
-    the person off the floor (never staged, read and billed again).
+    replaces an earlier record that still carried the name; a person HELD (`unsure`,
+    one reader's word) leaves the floor too, its reason a sentence this repository
+    wrote, where it used to stay on the floor labelled a private individual's; the door
+    refuses a person called a company and its refusal names the verdict by its place,
+    not the name; sweep_exhibitors.add_new, re-reading the page next week, matches the
+    code and keeps the person - dropped or held - off the floor. A reader that gives
+    the `person` reason with no person flag has named a person all the same. By hand a
+    drop that is not a person keeps its name, as before.
 
     Broken readers this catches: a person kept by name in the trail; a person landed as
-    a vendor; a re-sweep that puts a dropped person back for another paid read."""
+    a vendor; a held person left on the floor; a re-sweep that puts a dropped or held
+    person back for another paid read; the `person` reason without the flag read as an
+    ordinary drop (rows_of's `or code == "person"` taken out)."""
     import read_floor as rf
+    import scrub_common as sc
+    import scrub_floors as sf
     import sweep_exhibitors as sw
     errors = 0
     real = _scrub_real_bytes()
     person = "Hazel Quennbury"
-    fname, doc = _sf_floor("Person Expo 2099", [person, "Hollis Varga-Penn", "Alder Permit Cloud"])
+    fname, doc = _sf_floor("Person Expo 2099", [person, "Hollis Varga-Penn", "Alder Permit Cloud", "Member Login"])
     with _scrub_world({fname: doc}, _sf_answer(lambda n, s: None)) as w:
         rec = w.tmp / "conference_intake" / "reads" / "Person_Expo_2099.json"
         rec.parent.mkdir(parents=True)
@@ -117345,30 +117489,47 @@ def check_a_persons_name_is_kept_only_as_a_code() -> int:
             if person in str(exc):
                 errors += fail("the door's refusal named the person")
         rf.apply([V(person, "not_a_company", person=True), V("Hollis Varga-Penn", "unsure", person="true"),
-                  V("Alder Permit Cloud", "vendor")], "agent:selftest", write=True)
+                  V("Alder Permit Cloud", "vendor"), V("Member Login", "not_a_company")],
+                 "agent:selftest", write=True)
         trail = rec.read_text()
         rows = json.loads(trail)
         if person in trail or "Hollis" in trail:
             errors += fail("a person's name is in the reading record")
         coded = {r.get("name_sha"): r for r in rows if r.get("person")}
-        if set(coded) != {rf.name_sha(person), rf.name_sha("Hollis Varga-Penn")} or len(rows) != 3 \
-                or any(r.get("why") != rf.PERSON_WHY or "name" in r for r in coded.values()):
+        whys = {rf.name_sha(person): rf.PERSON_WHY, rf.name_sha("Hollis Varga-Penn"): rf.PERSON_HELD_WHY}
+        if set(coded) != set(whys) or len(rows) != 4 \
+                or any(r.get("why") != whys[k] or "name" in r for k, r in coded.items()):
             errors += fail(f"a person's record is not the code alone, or the old named record survived: {rows}")
+        if not any(r.get("name") == "Member Login" for r in rows):
+            errors += fail("by hand, a drop that is not a person no longer keeps its name in the trail")
         ex = _sf_exhibitors(w.tmp, fname)
-        if person in ex or (ex.get("Hollis Varga-Penn") or {}).get("read", {}).get("why") != rf.PERSON_WHY:
-            errors += fail("a dropped person stayed on the floor, or a held one carries a reason in words")
-        # ---- next week's sweep of the same page: the coded person stays off
+        if person in ex or "Hollis Varga-Penn" in ex or "Hollis" in (w.tmp / fname).read_text():
+            errors += fail("a dropped or a held person stayed on the public floor")
+        # ---- next week's sweep of the same page: the coded persons stay off, dropped and held
         keep = sw.DATA
         try:
             sw.DATA = w.tmp
             got = sw.add_new(json.loads((w.tmp / fname).read_text()),
-                             {"found": True, "exhibitors": [{"name": person}, {"name": "Juniper Newco"}]},
+                             {"found": True, "exhibitors": [{"name": person}, {"name": "Hollis Varga-Penn"},
+                                                            {"name": "Juniper Newco"}]},
                              w.tmp / fname, "by the selftest")
         finally:
             sw.DATA = keep
         names = {e["name"] for e in (got or {}).get("exhibitors") or []}
-        if person in names or "Juniper Newco" not in names:
-            errors += fail(f"a re-sweep put a dropped person back on the floor: {sorted(names)}")
+        if person in names or "Hollis Varga-Penn" in names or "Juniper Newco" not in names:
+            errors += fail(f"a re-sweep put a dropped or held person back on the floor: {sorted(names)}")
+    # ---- a reader that gives the `person` reason with no person flag has named a person
+    speaker = "Quillon Ashgrave"
+    fname, doc = _sf_floor("Reason Expo 2099", [speaker, "Alder Permit Cloud"])
+    rule = lambda n, second: ("not_a_company", "high", "person", False) if n == speaker else ("vendor", "high")
+    with _scrub_world({fname: doc}, _sf_answer(rule)) as w:
+        rep = sf.run(sc.Budget(5.0), w.tmp / "work", today=dt.date(2099, 1, 4))
+        trail = (w.tmp / "conference_intake" / "reads" / "Reason_Expo_2099.json").read_text()
+        rec = next((r for r in json.loads(trail) if r.get("name_sha") == rf.name_sha(speaker)), {})
+        if rep["persons"] != 1 or (rec.get("person"), rec.get("why")) != (True, rf.PERSON_WHY) or speaker in trail:
+            errors += fail(f"the `person` reason without the flag was not read as a person: {rec} {rep['persons']}")
+        if speaker in "\n".join(sf.summary_lines(rep)) or speaker in json.dumps(rep):
+            errors += fail("a person named by the `person` reason reached the summary or the report")
     errors += _scrub_real_unchanged(real, "the person-code check")
     return errors
 
@@ -117451,17 +117612,27 @@ def check_the_scrub_writes_no_page_words_or_people() -> int:
 
     The repository is public, and the scrub commits what it writes. A fixture floor
     carries a person's name, an e-mail address, a phone number and a page's words (a
-    sentinel in a floor's description and in the model's own reasons); the floor stage
+    sentinel in a floor's description and in the model's own reasons), and a speaker
+    both readers drop as a programme item WITHOUT the person flag; the floor stage
     runs over it through the REAL llm.py (a fake API, never the network), so llm.py's
-    spend log is written as it would be. Afterwards none of the four may be in any file
-    scrub_common.WRITES names (agent_proposals.json, exhibitors_*.json, the reads trail,
-    suppliers.json, companies.json, conference_facts.json, conferences.json, the tries
-    file, llm_log.jsonl), in the journal, in the summary or the would-be commit message,
-    or in what the stage printed - stdout and stderr both.
+    spend log is written as it would be, and the unattended floor recheck files a find
+    whose link words carry the person, the address and the phone into conferences.json.
+    Afterwards none of them may be in any file scrub_common.WRITES names
+    (agent_proposals.json, exhibitors_*.json, the reads trail, suppliers.json,
+    companies.json, conference_facts.json, conferences.json, the tries file,
+    llm_log.jsonl), in the journal, in the summary or the would-be commit message, or in
+    what the stage printed - stdout and stderr both. And every one of those places is
+    SCREENED for any address or phone shape at all, not only the fixture's own: the
+    screen sat inside the sentinel's branch and never ran (round-1 review), so a door
+    that wrote "contact front.desk<at>... or 312-555-0199" into the trail passed.
 
-    Broken readers this catches: a reads trail that keeps a person by name; the model's
-    prose reason written to a floor; a summary listing a held name that was a person; a
-    log line carrying the prompt; a stage that prints a refusal with a name in it."""
+    Broken readers this catches: a reads trail that keeps a person by name, flagged or
+    not (an unflagged speaker kept by name in the public trail); the model's prose
+    reason written to a floor; a summary listing a held name that was a person; a log
+    line carrying the prompt; a stage that prints a refusal with a name in it; the
+    leaky door (a reason with another address and phone appended, through read_floor);
+    the unattended recheck's note copying the organiser's link words."""
+    import floor_recheck as fr
     import read_floor as rf
     import scrub_common as sc
     import scrub_floors as sf
@@ -117470,18 +117641,29 @@ def check_the_scrub_writes_no_page_words_or_people() -> int:
     mail = "hazel.q" + chr(64) + "quennbury-mail.com"
     phone = "(614) 555-0142"
     person = "Hazel Quennbury"
+    speaker = "Quinlan Ashbury-Toft"                 # a person no reader flagged as one
     sentinel = "SELFTEST-PAGE-WORDS-7Q"           # a floor's own words, where the sweep staged them
     prose = "SELFTEST-MODEL-PROSE-3K"             # the model's own words, which land nowhere
     fname, doc = _sf_floor("Privacy Expo 2099", [
         {"name": person, "is_govtech": None, "description": f"Speaker. {mail} {phone}"},
+        {"name": speaker, "is_govtech": None, "description": "Keynote, Tuesday"},
         {"name": "Alder Permit Cloud", "is_govtech": None, "description": f"{sentinel} permits"},
         {"name": "Birch Paving Co", "is_govtech": None},
         {"name": "Cedar Odd Name", "is_govtech": None},
         {"name": "Member Login", "is_govtech": None}])
+    conf = {"conference": "Privacy Expo", "event_tag": "Privacy Expo 2099", "url": "https://expo-fixture.test/"}
+    found = {"Privacy Expo 2099": {
+        "kind": "floor_found", "note": "12 name(s) at https://expo-fixture.test/list", "staged": None,
+        "exhibitor_url": "https://expo-fixture.test/list",
+        "exhibitor_url_source": (f"found 2099-01-04 by scripts/floor_recheck.py: a link 'Questions? {person} "
+                                 f"{mail} {phone}' on the event's own page https://expo-fixture.test/; 12 "
+                                 f"company names, graded good")}}
 
     def rule(n, second):
         if person in n:
             return ("not_a_company", "high", "person", True)
+        if speaker in n:
+            return ("not_a_company", "high", "programme_item", False)
         if "Alder" in n:
             return ("vendor", "high", f"{prose} {mail} {phone}")
         if "Birch" in n:
@@ -117489,14 +117671,19 @@ def check_the_scrub_writes_no_page_words_or_people() -> int:
         if "Cedar" in n:
             return ("unsure", "low") if second else ("vendor", "medium")
         return ("not_a_company", "high")
-    with _scrub_world({fname: doc}, _sf_answer(rule), wire=True) as w:
+    with _scrub_world({fname: doc}, _sf_answer(rule), wire=True, conferences=[conf]) as w:
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            fr.write(found, dt.date(2099, 1, 4), w.tmp / "conferences.json", unattended=True)
             rep = sf.run(sc.Budget(5.0), w.tmp / "work", today=dt.date(2099, 1, 4))
             lines = sf.summary_lines(rep)
             commit = sc.screen("Conference scrub 2099-01-04: floors\n\n" + "\n".join(lines))
         if rep["calls"] != 2 or rep["door"] is None:
             errors += fail(f"the privacy check's run did not reach the door: {rep}")
+        row = json.loads((w.tmp / "conferences.json").read_text())["conferences"][0]
+        if row.get("exhibitor_url_candidate") != "https://expo-fixture.test/list" \
+                or "HELD" not in row.get("exhibitor_url_candidate_note", ""):
+            errors += fail(f"the unattended recheck did not file its find as a held candidate: {row}")
         log = (w.tmp / "llm_log.jsonl").read_text() if (w.tmp / "llm_log.jsonl").exists() else ""
         if log.count("\n") != 2 or any(set(json.loads(x)) != {"at", "kind", "model", "in", "out", "usd", "ok", "stop"}
                                        for x in log.splitlines()):
@@ -117505,23 +117692,26 @@ def check_the_scrub_writes_no_page_words_or_people() -> int:
         places.update({str(p.relative_to(w.tmp)): p.read_text() for p in w.tmp.rglob("*.jsonl")})
         places.update({"the summary": "\n".join(lines), "the commit message": commit,
                        "stdout": out.getvalue(), "stderr": err.getvalue(), "the report": json.dumps(rep)})
-        if not any(p.startswith("conference_intake/reads/") for p in places) or "llm_log.jsonl" not in places:
+        if not any(p.startswith("conference_intake/reads/") for p in places) or "llm_log.jsonl" not in places \
+                or "conferences.json" not in places:
             errors += fail(f"the privacy check did not see the files the stage writes: {sorted(places)}")
         for where, text in sorted(places.items()):
-            for what, needle in (("a person's name", person), ("an e-mail address", mail),
-                                 ("a phone number", phone), ("the model's own words", prose),
-                                 ("a page's words", sentinel)):
+            for what, needle in (("a person's name", person), ("an unflagged person's name", speaker),
+                                 ("an e-mail address", mail), ("a phone number", phone),
+                                 ("the model's own words", prose), ("a page's words", sentinel)):
                 # (a floor's words stay on the floor the sweep staged them on, and go
                 # nowhere else: not the trail, the log, the summary or the output)
                 if needle in text and not (needle == sentinel and where == fname):
                     errors += fail(f"{what} reached {where}")
+        # EVERY PLACE SCREENED for any address or phone shape, not the fixture's alone
+        for where, text in sorted(places.items()):
+            if sc.screen_problem(text):
+                errors += fail(f"{where} carries {sc.screen_problem(text)}")
         if sentinel not in places.get(fname, ""):
             errors += fail("the floor's own words were taken off the floor they were staged on")
-            if sc.screen_problem(text) and where not in ("stdout", "stderr"):
-                errors += fail(f"{where} carries {sc.screen_problem(text)}")
         trail = places.get("conference_intake/reads/Privacy_Expo_2099.json", "")
-        if rf.name_sha(person) not in trail:
-            errors += fail("the person's drop was not kept as a code in the reading record")
+        if rf.name_sha(person) not in trail or rf.name_sha(speaker) not in trail:
+            errors += fail("a drop was not kept as a code in the reading record")
         if "Birch Paving Co" not in "\n".join(lines):
             errors += fail(f"a held company both readers called a company is not shown to the owner: {lines}")
         if "Cedar Odd Name" in "\n".join(lines):
@@ -117584,11 +117774,14 @@ def check_an_unattended_floor_recheck_files_its_find_as_a_candidate() -> int:
     strength of the heuristic grade `good` alone. On the Mac a person reads the staged
     floor before anything follows; on GitHub's machines nobody does, so --unattended
     files it as exhibitor_url_candidate with a note saying it is held, keeps a
-    candidate already on file, and never touches an exhibitor_url. By hand nothing
-    changes.
+    candidate already on file, and never touches an exhibitor_url. Its note is in
+    floor_recheck's own words, never the organiser's link words (a link is picked by
+    its address alone, so its words can be a contact's address), and nothing it writes
+    carries an e-mail address or a phone number. By hand nothing changes.
 
     Broken readers this catches: the unattended run promoting a guessed address to the
-    row's floor (the next week's sweep would read it as settled)."""
+    row's floor (the next week's sweep would read it as settled); its note copying the
+    link's words into public conferences.json (round-1 review)."""
     import floor_recheck as fr
     errors = 0
     real = _scrub_real_bytes()
@@ -117610,8 +117803,23 @@ def check_an_unattended_floor_recheck_files_its_find_as_a_candidate() -> int:
         errors += fail("an unattended find touched a row with an address on file")
     hand = [{"conference": "A", "event_tag": "A 2027"}]
     fr.apply_outcomes(hand, {"A 2027": o}, today)
-    if hand[0].get("exhibitor_url") != "https://new.test/x" or "exhibitor_url_candidate" in hand[0]:
+    if hand[0].get("exhibitor_url") != "https://new.test/x" or "exhibitor_url_candidate" in hand[0] \
+            or hand[0].get("exhibitor_url_source") != "found by floor_recheck":
         errors += fail("by hand, a found address is no longer filed as it was")
+    # ---- the organiser's link words never reach the note; an address or phone is never written
+    mail = "tamsin.q" + chr(64) + "quillworth-mail.com"
+    words = {**o, "exhibitor_url_source": f"found by floor_recheck: a link 'Ask Tamsin Quillworth {mail}' on the page",
+             "staged": {"exhibitors": [{"name": "x"}] * 12}}
+    tainted = {**o, "exhibitor_url": f"https://new.test/x?contact={mail}", "note": f"12 name(s) at x?c={mail}"}
+    rows = [{"conference": "D", "event_tag": "D 2027"}, {"conference": "E", "event_tag": "E 2027"}]
+    fr.apply_outcomes(rows, {"D 2027": words, "E 2027": tainted}, today, unattended=True)
+    d, e = rows
+    note = d.get("exhibitor_url_candidate_note", "")
+    if "Quillworth" in note or mail in note or "new.test/x" not in note or "12 names" not in note \
+            or "HELD" not in note:
+        errors += fail(f"the unattended note is not in floor_recheck's own words (where, how many, held): {note!r}")
+    if mail in json.dumps(e) or "exhibitor_url_candidate" in e:
+        errors += fail(f"an unattended find carrying an e-mail address was written: {e}")
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-scrub-unattended-"))
     try:
         f = tmp / "conferences.json"

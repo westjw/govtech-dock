@@ -24,8 +24,10 @@ and never roll over: a stage that runs away cannot starve the next one. Every ca
 is asked against its OWN worst case (the prompt at 3 characters a token, plus a
 full answer) BEFORE it is made, against the stage's share, the run cap, the call
 cap and the minutes. A stage that must make two calls for one item (a reader and a
-second reader) RESERVES both worst cases before the first, so a share never runs
-out between them with the reader paid for and nothing landed (break-test 16).
+second reader) asks room_for() before the first: both prompts' LENGTH first (one too
+long skips that item and stops nothing), then both worst cases RESERVED, so a share
+never runs out between them with the reader paid for and nothing landed (break-test
+16).
 On an automatic run (SCRUB_PER_WEEK) what each stage spent in the last 6 days comes
 off its share, and the scrub's whole spend off the cap, so a re-run cannot buy a
 second week. A dry run's calls are logged under "<kind>-dry-run" and never counted.
@@ -159,7 +161,8 @@ class Budget:
         """Room for EVERY call one item will make (a reader's and its second reader's worst
         cases), asked before the first of them. "" when they all fit; otherwise why not,
         and the stage (or, for a run-wide cap, the run) stops asking: an item whose second
-        call cannot be paid for is not begun."""
+        call cannot be paid for is not begun. A stage asks room_for(), which asks each
+        prompt's length before this, never this alone."""
         why, whole = self._why(stage, sum(worst), len(worst))
         if why:
             if whole:
@@ -175,6 +178,36 @@ class Budget:
 def estimate(system: str, user: str, max_tokens: int) -> float:
     """The most one call can cost: its prompt at CHARS_PER_TOKEN and a full answer."""
     return llm.price(MODEL, int((len(system) + len(user)) / CHARS_PER_TOKEN) + 1, max_tokens)
+
+
+def too_long(system: str, user: str, max_tokens: int) -> bool:
+    """Whether llm.py would refuse to send this call: a prompt past llm.MAX_INPUT_CHARS,
+    or more answer room than llm.MAX_OUTPUT."""
+    return len(system) + len(user) > llm.MAX_INPUT_CHARS or max_tokens > llm.MAX_OUTPUT
+
+
+def room_for(budget: "Budget", stage: str, *calls) -> tuple[str, str]:
+    """Asked before an item's FIRST call, for EVERY call it will make, each given as
+    (system, user, max_tokens). ("ok", "") when they can all be sent and paid for.
+
+    ("too_long", why) when one of them is too long to send: LENGTH IS ASKED FIRST, so
+    that ONE item is skipped and nothing stops. Asked after the caps, an over-long
+    item's worst case reads as a cap: under the $1.00 dry run a 250,000-character
+    dates page is priced at $0.36 against the stage's $0.30 and stopped the whole
+    stage, or near the run's cap the whole run (round-1 review of the weekly scrub,
+    2026-12-16; break-test 4 is the same rule for one call).
+
+    ("cap", why) when their worst cases together do not fit: Budget.reserve, so the
+    stage (or, for a run-wide cap, the run) stops asking and no item is begun whose
+    second call could not be paid for."""
+    for system, user, max_tokens in calls:
+        if too_long(system, user, max_tokens):
+            chars = len(system) + len(user)
+            budget.skipped.append((stage, "item", chars))
+            return "too_long", (f"one item's prompt is {chars:,} characters (llm.py sends at most "
+                                f"{llm.MAX_INPUT_CHARS:,}): skipped, and the run goes on")
+    why = budget.reserve(stage, *(estimate(s, u, m) for s, u, m in calls))
+    return ("cap", why) if why else ("ok", "")
 
 
 def unpriced() -> str:
@@ -267,9 +300,8 @@ def call(budget: Budget, stage: str, system: str, user: str, kind: str, max_toke
     if unpriced():
         budget.stopped = budget.failed = unpriced()
         return None, "failed"
-    chars = len(system) + len(user)
-    if chars > llm.MAX_INPUT_CHARS or max_tokens > llm.MAX_OUTPUT:
-        budget.skipped.append((stage, kind, chars))
+    if too_long(system, user, max_tokens):
+        budget.skipped.append((stage, kind, len(system) + len(user)))
         return None, "too_long"
     why, whole = budget._why(stage, estimate(system, user, max_tokens), 1)
     if why:

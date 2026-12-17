@@ -380,28 +380,57 @@ def apply_outcomes(rows: list, outcomes: dict, today: dt.date, unattended: bool 
     the row's (break-test 15; apply_conference_reads asks a second reader's
     "confirmed" for the same field). A candidate already on file is kept. By
     hand, on the Mac, the address is filed as it always was.
+
+    AND UNATTENDED, WHAT IS WRITTEN IS SCREENED, since conferences.json is public
+    and nobody reads the run before its commit. The candidate's note is in this
+    file's own words (where, how many names, held), never the organiser's link
+    words: a link is picked by its address alone, so its words can be anything,
+    a contact's address among them (round-1 review, 2026-12-16). A note or an
+    address carrying an e-mail address or a phone number is not written.
     """
+    if unattended:
+        import scrub_common as sc                   # the scrub's own screen, only when it runs
     changed = []
     for c in rows:
         o = outcomes.get(key(c))
         if not o:
             continue
+        note = o["note"]
+        if unattended and sc.screen_problem(note):
+            note = f"{o['kind']}: this note was not written (it carried {sc.screen_problem(note)})"
         c["floor_checked_on"] = today.isoformat()
         c["floor_check"] = o["kind"]
-        c["floor_check_note"] = o["note"]
-        line = f"{o['kind']:13} {key(c)[:34]:34} {o['note'][:70]}"
+        c["floor_check_note"] = note
+        line = f"{o['kind']:13} {key(c)[:34]:34} {note[:70]}"
         if o["kind"] == "floor_found" and not c.get("exhibitor_url"):
             if unattended:
-                if not c.get("exhibitor_url_candidate"):
+                if not c.get("exhibitor_url_candidate") and not sc.screen_problem(o["exhibitor_url"]):
                     c["exhibitor_url_candidate"] = o["exhibitor_url"]
-                    c["exhibitor_url_candidate_note"] = (
-                        f"{o['exhibitor_url_source']} - HELD: filed by an unattended run, so it waits "
-                        f"until its names are read before it is the row's exhibitor_url")[:400]
+                    c["exhibitor_url_candidate_note"] = _held_note(o, today)
             else:
                 c["exhibitor_url"] = o["exhibitor_url"]
                 c["exhibitor_url_source"] = o["exhibitor_url_source"]
         changed.append(line)
     return changed
+
+
+def _held_note(o: dict, today: dt.date) -> str:
+    """An unattended find's note, in this file's words only: the day, the list's host
+    and path, how many names it staged, and that it is held."""
+    try:
+        u = up.urlsplit(o["exhibitor_url"])
+        where = f"{(u.hostname or '').lower()}{u.path}"[:160]
+    except ValueError:
+        where = "an address on the event's own page"
+    n = len(((o.get("staged") or {}).get("exhibitors")) or [])
+    note = (f"found {today.isoformat()} by scripts/floor_recheck.py, a link on the event's own page to "
+            f"{where}" + (f" ({n} names, graded good)" if n else "") + " - HELD: filed by an unattended "
+            f"run, so it waits until its names are read before it is the row's exhibitor_url")
+    import scrub_common as sc
+    if sc.screen_problem(note):
+        note = (f"found {today.isoformat()} by scripts/floor_recheck.py on the event's own page - HELD: "
+                f"filed by an unattended run, so it waits until its names are read")
+    return note[:400]
 
 
 def _dump(doc) -> str:
