@@ -28,6 +28,14 @@ THE DOOR REFUSES, item by item, saying why:
   - a read for an older edition than the one on file.
 A read REPLACES the conference's facts as a whole when it lands, so a price
 from last year's prospectus never sits beside this year's.
+
+THE WEEKLY SCRUB READS THEM TOO (scripts/scrub_facts.py, round 5 of the move to
+GitHub Actions, 2026-12-17), through apply_reads() - the same door as data, which
+apply() prints as it always printed - with `strict` on: a cost's figure a whole
+number in a quote of a sentence that says what it is for, a deadline's month and day
+in its quote and every year there its own (a quote with no year is held), who attends
+only in the quote's own words. A hand read meets the door it always met until the
+owner rules on G1.4. The brief compares editions as YEARS.
 """
 from __future__ import annotations
 
@@ -54,11 +62,20 @@ LINK_KINDS = {
 CURRENCY = re.compile(r"\$|\bUSD\b|\bEUR\b|€|£|\bGBP\b|\bCAD\b", re.I)
 STALE_DAYS = 120
 
-RULES = """You are reading a government-sector conference's OWN website for what a seller
-needs to get on its floor. Read only the organiser's pages (the event site, its
+# THE RULES A READER IS HELD TO, split in two (the weekly scrub on GitHub Actions,
+# round 5, 2026-12-17). READING_RULES is what every reader of these pages is told, a
+# hand agent and the scrub's two readers alike. The FETCH line is the hand agent's
+# alone: the scrub fetches the pages itself (scripts/scrub_facts.py) and sends them.
+# HAND_EDITION is the hand agent's alone too: the scrub never takes an edition from the
+# catalogue when a page gives no year (critique 12: "nothing guessed", the edition
+# included), it holds the read. RULES is the hand brief's text exactly as it was.
+INTRO = """You are reading a government-sector conference's OWN website for what a seller
+needs to get on its floor. """
+FETCH = """Read only the organiser's pages (the event site, its
 exhibitor/sponsor pages, its registration page, a prospectus PDF it links), using
 `python3 scripts/read_page.py <url>` from the repo (it honours robots.txt; at most 12
-pages per conference; never any other way of fetching). For each conference return:
+pages per conference; never any other way of fetching). """
+HAND_SHAPE = """For each conference return:
   {"tag", "edition": "<the year the facts are for>",
    "costs": [{"what": "Attendee registration, member, early-bird", "amount": "$595",
               "quote": "<the words on the page that state it>", "source": "<url>"}],
@@ -72,11 +89,29 @@ pages per conference; never any other way of fetching). For each conference retu
                 "organiser": "<the organising association>",
                 "quote": "...", "source": "<url>"},
    "unread": "<why, if the site would not answer or says nothing>"}
-Rules: copy amounts and dates exactly as the page states them; a figure must appear in
-its quote; no estimates, no ranges you built, no prices from a third-party site; if the
-page gives no year, the edition is the conference's next date on file. Leave a field
+"""
+READING_RULES = """copy amounts and dates exactly as the page states them; a figure must appear in
+its quote; no estimates, no ranges you built, no prices from a third-party site"""
+HAND_EDITION = """; if the
+page gives no year, the edition is the conference's next date on file"""
+HAND_CLOSE = """. Leave a field
 out rather than guess. A second reader then checks every item against the page and
 marks the read "confirmed": true only if all of it holds."""
+RULES = INTRO + FETCH + HAND_SHAPE + "Rules: " + READING_RULES + HAND_EDITION + HAND_CLOSE
+
+# THE SCRUB'S STRICTER DOOR (check_read's `strict`, round 5). The owner has not ruled on
+# G1.4 (whether hand reads are held to it too), so only the unattended scrub passes it;
+# a hand agent's read meets the door it always met. What the confirming agent was the
+# only guard against, code now refuses (the facts map, 2026-12-16: "$1,010" landed
+# against "A 10x10 booth is $2,950." by digit substring; a deadline against "Early bird
+# ends soon"; "50,000 attendees" against "Join us in Chicago").
+MIN_COST_QUOTE = 25            # characters: promote_cards.MIN_QUOTE, a sentence and not a bare "$595"
+_NUMBER = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?")
+_YEAR = re.compile(r"(?<![\d$,.])((?:19|20)\d\d)(?![\d,])")
+_STOP = {"the", "and", "for", "per", "with", "each", "all", "any", "one", "not", "from", "are", "its", "our",
+         "your", "this", "that", "who", "may", "can", "will", "has", "have", "into", "than", "off", "out"}
+_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september",
+           "october", "november", "december")
 
 
 def http(url) -> bool:
@@ -91,13 +126,125 @@ def digits(s: str) -> str:
     return re.sub(r"[^0-9]", "", s or "")
 
 
-def check_read(r: dict, on_file: dict | None) -> tuple[dict | None, list]:
+def numbers(s) -> set:
+    """Every number in `s` as a whole number ("$2,950.00" is 2950, "10x10" is 10 twice):
+    "$1,010" is not in "A 10x10 booth is $2,950." though its digits are."""
+    out = set()
+    for m in _NUMBER.finditer(str(s or "")):
+        n = m.group(0).replace(",", "")
+        if "." in n:
+            n = n.rstrip("0").rstrip(".")
+        out.add(n.lstrip("0") or "0")
+    return out
+
+
+def _stem(w: str) -> str:
+    return w[:-1] if len(w) > 3 and w.endswith("s") else w
+
+
+def content_words(s) -> set:
+    """The words of `s` that say something (three letters or more, not a stop word),
+    folded and singular."""
+    return {_stem(w) for w in re.findall(r"[a-z0-9]+", str(s or "").lower()) if len(w) >= 3 and w not in _STOP}
+
+
+def says_words(quote, s) -> bool:
+    """Does `quote` carry a content word of `s`?"""
+    return bool(content_words(s) & content_words(quote))
+
+
+def all_words_in(s, quote) -> bool:
+    """Is every content word of `s` in `quote`? (A field with none is not.)"""
+    want = content_words(s)
+    return bool(want) and want <= content_words(quote)
+
+
+def years(quote) -> set:
+    """The four-digit years `quote` names (never a price such as "$2025")."""
+    return {int(y) for y in _YEAR.findall(str(quote or ""))}
+
+
+def date_in(quote, day: dt.date) -> bool:
+    """Does `quote` hold `day`'s month AND day: "March 1", "Mar. 1st", "1 March", "3/1",
+    "2027-03-01"? (The year is years()'s to say.)"""
+    q = str(quote or "")
+    full = _MONTHS[day.month - 1]
+    names = "|".join(dict.fromkeys([full, full[:3]] + (["sept"] if day.month == 9 else [])))
+    d = rf"0?{day.day}(?:st|nd|rd|th)?"
+    pats = (rf"\b(?:{names})\.?,?\s+{d}(?!\d)\b",
+            rf"(?<![\d/.-]){d}\s+(?:of\s+)?(?:{names})\b",
+            rf"(?<![\d/.-])0?{day.month}/0?{day.day}(?:/(?:\d{{4}}|\d{{2}}))?(?![\d/])",
+            rf"(?<!\d){day.year}-{day.month:02d}-{day.day:02d}(?!\d)")
+    return any(re.search(pat, q, re.I) for pat in pats)
+
+
+def strict_cost(c: dict) -> str:
+    """Why a cost does not hold under the scrub's door (whole numbers, a sentence that
+    says what it is for), or ""."""
+    what, amount, quote = (str(c.get(k) or "").strip() for k in ("what", "amount", "quote"))
+    if len(quote) < MIN_COST_QUOTE:
+        return f"its quote is under {MIN_COST_QUOTE} characters: a bare figure says nothing of what it is for"
+    if not numbers(amount) or not numbers(amount) <= numbers(quote):
+        return "its figure is not a whole number in its quote"
+    if not says_words(quote, what):
+        return "its quote does not say what it is for"
+    return ""
+
+
+def strict_deadline(d: dict) -> tuple[str, bool]:
+    """(why a deadline does not hold under the scrub's door, or ""; whether it is HELD
+    for the owner rather than refused): its month and day in its quote, every year in it
+    the date's own. A quote with no year at all is held (G2.4)."""
+    try:
+        day = dt.date.fromisoformat(str(d.get("date") or ""))
+    except ValueError:
+        return "its date is not YYYY-MM-DD", False
+    quote = str(d.get("quote") or "")
+    if not date_in(quote, day):
+        return "its quote does not hold its month and day", False
+    ys = years(quote)
+    if not ys:
+        return "its quote names no year: held for the owner (G2.4)", True
+    if ys != {day.year}:
+        return "its quote names another year than its date's", False
+    return "", False
+
+
+def strict_audience(a: dict) -> tuple[dict, list]:
+    """(the audience's fields the scrub's door keeps, why each other was dropped):
+    attendance only with every figure in its quote (or, with none, its words in it);
+    who attends and whether a vendor may come only when the quote says so."""
+    quote = str(a.get("quote") or "")
+    keep, why = {}, []
+    att = str(a.get("attendance") or "").strip()
+    if att:
+        if (numbers(att) and numbers(att) <= numbers(quote)) or (not numbers(att) and all_words_in(att, quote)):
+            keep["attendance"] = att
+        else:
+            why.append("attendance is not in its quote")
+    for k in ("who", "vendors"):
+        v = str(a.get(k) or "").strip()
+        if v:
+            if all_words_in(v, quote):
+                keep[k] = v
+            else:
+                why.append(f"{k} is not in its quote")
+    if str(a.get("organiser") or "").strip():
+        keep["organiser"] = str(a["organiser"]).strip()
+    return keep, why
+
+
+def check_read(r: dict, on_file: dict | None, strict: bool = False) -> tuple[dict | None, list]:
     """(the facts to store, or None) and the refusals, item by item.
 
     THE REPOSITORY IS PUBLIC: every text field passes privacy.redact before
     it is kept, as proposal ingest does, so an exhibit-sales mailbox read off
     a page never lands in a tracked file (and a mailto: link is refused as
-    not http(s)). An address is unescaped once: a page's "&amp;" is "&"."""
+    not http(s)). An address is unescaped once: a page's "&amp;" is "&".
+
+    `strict`: the weekly scrub's door (strict_cost, strict_deadline,
+    strict_audience), which the scrub always asks for and a hand read does not
+    until the owner rules on G1.4. A refusal never prints an item's quote."""
     import privacy
     r = privacy.redact_deep(r)
     for group in ("costs", "links", "deadlines"):
@@ -120,13 +267,17 @@ def check_read(r: dict, on_file: dict | None) -> tuple[dict | None, list]:
     for c in r.get("costs") or []:
         what, amount, quote, src = (str(c.get(k) or "").strip() for k in ("what", "amount", "quote", "source"))
         if not (what and amount and quote):
-            bad.append(f"{tag}: a cost needs what, amount and quote: {c}"); continue
+            missing = ", ".join(k for k, v in (("what", what), ("amount", amount), ("quote", quote)) if not v)
+            bad.append(f"{tag}: a cost needs what, amount and quote (it has no {missing})"); continue
         if not http(src):
             bad.append(f"{tag}: cost {what!r} has no http(s) source"); continue
         if not CURRENCY.search(amount) or not digits(amount):
             bad.append(f"{tag}: {amount!r} carries no currency and figure"); continue
         if digits(amount) not in digits(quote):
             bad.append(f"{tag}: {amount!r} is not in its quote"); continue
+        why = strict and strict_cost(c)
+        if why:
+            bad.append(f"{tag}: cost {amount!r}: {why}"); continue
         out["costs"].append({"what": what[:120], "amount": amount[:60], "quote": quote[:300], "source": src})
     seen = set()
     for ln in r.get("links") or []:
@@ -147,10 +298,17 @@ def check_read(r: dict, on_file: dict | None) -> tuple[dict | None, list]:
             bad.append(f"{tag}: deadline {what!r} date {date!r} is not YYYY-MM-DD"); continue
         if not (what and quote) or not http(src):
             bad.append(f"{tag}: deadline {what!r} needs what, quote and an http(s) source"); continue
+        why = strict and strict_deadline(d)[0]
+        if why:
+            bad.append(f"{tag}: deadline {date}: {why}"); continue
         out["deadlines"].append({"what": what[:120], "date": date, "quote": quote[:300], "source": src})
     out["deadlines"].sort(key=lambda d: d["date"])
     a = r.get("audience") or {}
     fields = {k: str(a.get(k) or "").strip()[:300] for k in ("attendance", "who", "vendors", "organiser")}
+    if strict and any(fields.values()):
+        kept, why = strict_audience(a)
+        bad += [f"{tag}: who attends: {w}" for w in why]
+        fields = {k: (v if k in kept else "") for k, v in fields.items()}
     if any(fields.values()):
         if not str(a.get("quote") or "").strip() or not http(a.get("source")):
             bad.append(f"{tag}: who attends needs a quote and an http(s) source")
@@ -173,47 +331,89 @@ def catalogue() -> list:
     return cat.get("conferences", []) if isinstance(cat, dict) else cat
 
 
-def apply(reads: list, write: bool, by: str) -> int:
+def size(facts: dict | None) -> int:
+    """How many items a conference's facts hold: each cost, link and deadline, and who
+    attends as one. The thin-read hold compares these."""
+    f = facts or {}
+    return (len(f.get("costs") or []) + len(f.get("links") or []) + len(f.get("deadlines") or [])
+            + (1 if f.get("audience") else 0))
+
+
+def apply_reads(reads: list, write: bool, by: str, *, strict: bool = False,
+                today: dt.date | None = None) -> dict:
+    """THE DOOR, as data: {landed: [tags], refused: [lines], items: {tag: items kept},
+    error: the journal's refusal or None}. `landed` is what lands, or on a look
+    (write False) what would. Writes only with `write` and something to land, through
+    admin.save_decisions (the journal first). `strict`: check_read's, the weekly
+    scrub's door. apply() prints this as it always printed."""
     import admin
+    out = {"landed": [], "refused": [], "items": {}, "error": None}
+    if not isinstance(reads, list):
+        out["error"] = "the reads must be a JSON list of reads"
+        return out
     tags = {c.get("event_tag") for c in catalogue()}
     with admin.desk_lock():
         facts = read_json(FILE, {})
-        landed, refused = 0, []
-        today = dt.date.today().isoformat()
+        on = (today or dt.date.today()).isoformat()
         for r in reads:
+            if not isinstance(r, dict):
+                out["refused"].append("a read that is not a JSON object"); continue
             if r.get("tag") not in tags:
-                refused.append(f"{r.get('tag')!r}: not a conference in the catalogue"); continue
-            got, bad = check_read(r, facts.get(r["tag"]))
-            refused += bad
+                out["refused"].append(f"{r.get('tag')!r}: not a conference in the catalogue"); continue
+            got, bad = check_read(r, facts.get(r["tag"]), strict=strict)
+            out["refused"] += bad
             if got:
-                facts[r["tag"]] = {**got, "read_on": today, "by": by}
-                landed += 1
-        print(f"{landed} conference(s) would land" if not write else f"{landed} conference(s) landed")
-        for b in refused:
-            print(f"  refused {b}")
-        if write and landed:
-            err = admin.save_decisions(FILE, facts, "conference-facts",
-                                       why=f"conference facts read off organisers' pages ({landed}): "
-                                           f"costs, exhibitor links, deadlines, who attends; owner, 2026-10-27",
-                                       by=by, force=True)
-            if err:
-                print(f"refused by the journal: {err}")
-                return 2
+                facts[r["tag"]] = {**got, "read_on": on, "by": by}
+                out["landed"].append(r["tag"])
+                out["items"][r["tag"]] = size(got)
+        if write and out["landed"]:
+            n = len(out["landed"])
+            out["error"] = admin.save_decisions(FILE, facts, "conference-facts",
+                                                why=f"conference facts read off organisers' pages ({n}): "
+                                                    f"costs, exhibitor links, deadlines, who attends; owner, "
+                                                    f"2026-10-27", by=by, force=True)
+    return out
+
+
+def apply(reads: list, write: bool, by: str) -> int:
+    got = apply_reads(reads, write, by)
+    if got["error"] and not got["landed"] and not got["refused"]:
+        print(f"refused: {got['error']}")
+        return 2
+    landed = len(got["landed"])
+    print(f"{landed} conference(s) would land" if not write else f"{landed} conference(s) landed")
+    for b in got["refused"]:
+        print(f"  refused {b}")
+    if got["error"]:
+        print(f"refused by the journal: {got['error']}")
+        return 2
     return 0
 
 
-def brief(limit: int | None = None) -> dict:
+def year_of(s) -> int:
+    """The first year a label names ("2027 Winter Training Institute", "95th Winter
+    Meeting (2027)"), or 0."""
+    m = re.search(r"(?<!\d)(20\d\d)(?!\d)", str(s or ""))
+    return int(m.group(1)) if m else 0
+
+
+def brief(limit: int | None = None, today: dt.date | None = None) -> dict:
     """Conferences whose facts are missing, stale, or for an edition before
-    the next one on file - the next edition first, the flagship floors first."""
+    the next one on file - the next edition first, the flagship floors first.
+
+    The edition is compared as a YEAR (round 5): as strings, "2027" sorted before
+    "2027 Winter Training Institute", so a conference read for its 2027 edition on
+    12-15 was back in the next day's brief, and so were "2027 Fall Meeting", "2027
+    Winter Conference" and "95th Winter Meeting (2027)"."""
     facts = read_json(FILE, {})
-    today = dt.date.today()
+    today = today or dt.date.today()
     todo = []
     for c in catalogue():
         if c.get("sled") is False or not http(c.get("url")):
             continue
         tag, f = c.get("event_tag"), facts.get(c.get("event_tag")) or {}
         nxt = str(c.get("next_edition") or c.get("event_year") or "")
-        stale = (not f or (nxt and str(f.get("edition") or "") < nxt)
+        stale = (not f or (year_of(nxt) and year_of(f.get("edition")) < year_of(nxt))
                  or (today - dt.date.fromisoformat(f.get("read_on") or "2000-01-01")).days > STALE_DAYS)
         if stale:
             todo.append({"tag": tag, "name": c.get("conference"), "url": c.get("url"),

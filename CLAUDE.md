@@ -3521,7 +3521,9 @@ has seen it and said go. Until then nothing calls the code below but the selftes
 fake world (fake pages, fake answers, no key, the real data/ untouched). His answers
 still pending: the dollar cap a run, whether medium agreement lands
 (`FLOOR_MEDIUM`, `DATES_MEDIUM`), the per-stage limits, the three card calls below
-(`CARD_SUPPLIER`, `CARD_NOT_THIS_BOARD`, `CARD_OTHER_SPELLING`), and the go itself.
+(`CARD_SUPPLIER`, `CARD_NOT_THIS_BOARD`, `CARD_OTHER_SPELLING`), the two facts calls
+(`FACTS_EDITION_UNSTATED`, and G1.4: hand reads held to the strict door too), and the
+go itself.
 
 Built so far (round 1 of the plan, 2026-12-16):
 
@@ -3591,7 +3593,7 @@ Built in round 2 (2026-12-17), the floor stage only:
   stage reads what this run staged. A keyed run (`--require-key`: no key fails the
   step, never a green run that read nothing) runs the stages in order - floors
   (`scrub_floors.run`, then intake), then cards (round 3, below); dates and facts
-  say "not built yet" and ask nothing, and hook into `RUNNERS` when they are built. `--reach-only` fetches
+  said "not built yet" until rounds 4 and 5 hooked them into `RUNNERS`. `--reach-only` fetches
   what a run would fetch, reports each host's statuses and seconds, asks no model
   and writes nothing tracked: the first press, before any spend. The clock is asked
   before every fetch as well as every call (`scrub_common.fetches`; asking stops at
@@ -3857,9 +3859,100 @@ Built in round 4 (2026-12-17), the dates stage:
   a bare year alone ("© 2099") is not in code's net, since a copyright line would
   hold every row.
 
-Still to build, in later rounds: the facts stage (it adds its files to the ALLOWED
-list and `_CS_SCRUB_WRITES` with its own check, and sets `queued` and `asked` in its
-report for the week's stamp) and, when he says go, the trigger.
+Built in round 5 (2026-12-17), the facts stage:
+
+- **`scripts/scrub_facts.py`** - last, `RUNNERS["facts"]`. At most 20 conferences a
+  run (`--facts-limit`, never above `FACTS_MAX` 20: the journal refuses a write that
+  changes a third of a file of 60 records or more): `conference_facts.brief()`'s list
+  (no facts, facts for an edition before the next one on file, facts over 120 days
+  old) in the tries file's order - never tried first, then the longest since tried -
+  less a resting try and every conference on a host a resting try was turned away by.
+  A try that was refused, unread, thin, nothing, held, unusable or too long rests 28
+  days; a page set unchanged since its last read (a digest, never the words) rests
+  without a call.
+- **The pages** are `read_page.read` through the honest crawler: the row's url, its
+  exhibitor page and the pages the facts on file were read off, then links on them
+  (two tiers deep) whose words or address name exhibit, sponsor, prospectus, booth,
+  floor, registration, rates, fees, attend and the like - never a sign-in, policy,
+  cart, search or news page - the strongest first, on the organiser's registered
+  domain or the exhibitor page's host; at most 8 asked and 6 sent a conference, 120 a
+  run, 7,000 characters a page. Never a PDF: a PDF's address is listed to the reader
+  and may land as a LINK. A followed link whose final address left the organiser's
+  site is not read. A host that turned us away is asked once a run (www and the bare
+  name as one), never another way, listed by host and status, and rests with its
+  conference; one an earlier stage was turned away by this run is not asked at all.
+- **A reader** (`conf-facts`) gets the pages numbered, each with its links, and
+  answers costs, links, deadlines, who attends and the edition with the line naming
+  it, each fact with its page NUMBER and quote. **A confirmer** (`conf-facts-confirm`)
+  gets the claims WITHOUT the reader's words and only the pages they cite (the
+  reader's numbering kept), and answers keep true or false for every claim id with
+  its own words off the page, the edition with its own line, and confirmed. Both are
+  told `conference_facts.READING_RULES` (the hand brief's own reading rules) and never
+  its fetch line or "if the page gives no year, the edition is the conference's next
+  date on file". Both readers' worst cases are reserved before the reader is asked.
+- **The read is built in code** (`ground`, `confirmed_items`, `merge`, `build`), never
+  copied from an answer. A fact's page is a number that was sent and its source is
+  THAT page's final address; its quote is on that page as whole words (300 characters
+  at most); a cost's every number is a WHOLE number in its quote ("$1,010" is not in
+  "A 10x10 booth ... $2,950"), in a quote of 25 characters or more that says what it
+  is for; a link is an address that page lists, or a sent page's own; a deadline's
+  month and day are in its quote and every year there is the date's own - a quote
+  naming no year is HELD (G2.4); attendance's figures are in its quote, and who
+  attends and whether a vendor may come only in its words; no address, phone or
+  person (an honorific, a name its page prints beside a title or a way to reach them,
+  a mailto: or a person's own page) in any of it. Then the confirmer must keep the
+  same item: keep === true, one entry for the id, its own words on the same page
+  passing the same checks. A silent confirmer is not agreement. The whole read is
+  HELD with a code when no page states its edition (`FACTS_EDITION_UNSTATED = "hold"`
+  until his answer: the hand rule's year on file is never taken), the two editions
+  differ, either line naming it is off its page, confirmed is not true, the confirmer
+  kept nothing, it is for an edition before the next one on file or older than the
+  facts on file, or it is THINNER than the facts on file for the same edition (G2.3:
+  costs, links, deadlines and who attends counted; the file is left byte for byte). A
+  read whose edition no page states, or that could never land, is not sent to the
+  confirmer.
+- **The door is `conference_facts.apply_reads(strict=True)`**: a look, a read it
+  refuses whole dropped and listed, a look again, the facts it keeps compared
+  conference by conference with what was handed over (`size`), then the write through
+  admin.save_decisions (journalled), compared again; any difference writes nothing
+  and the run's alarm says so. A dry run only looks.
+- **conference_facts, for the scrub and by hand**: `RULES` is now `READING_RULES`
+  and the hand-only lines, and the hand brief prints exactly what it printed (the
+  selftest pins its hash). `apply_reads()` returns {landed, refused, items, error};
+  `apply()` prints it as it always printed, except that a cost missing a field is
+  refused without printing its quote (it printed the whole cost) and a JSON object
+  where the list belongs is refused (it crashed). The strict checks (`strict_cost`,
+  `strict_deadline`, `strict_audience`) apply only when the scrub asks; a hand read
+  lands as it always did until he rules on G1.4. `brief()` compares editions as
+  YEARS: as strings "2027" sorted before "2027 Winter Training Institute", so a
+  conference read for its 2027 edition was back in the next day's brief.
+- **Wiring**: `LIMITS["facts"]`, the stage's $1.50 share, its reach line, the commit
+  message's "N facts", a "### Facts" summary (counts, tags, codes and hosts - never a
+  quote, a figure or a page's words), its landed conferences in the 5% sample's pool,
+  and a limits line. ALLOWED and `_CS_SCRUB_WRITES` gain `data/conference_facts.json`,
+  the one new file (found by the fake-answer run; `sc.WRITES` had it). A dry run now
+  leaves the gitignored desk lock (the door's look takes it, as a hand look always
+  did); the dry-run check counts what git would stage.
+- **The watchdog** (`watchdog.scrub_faults`): no live run's commit ("Weekly conference
+  scrub <date>: N floor name(s) read ...") on main in 9 days is a hard fault. ASLEEP
+  while conference-scrub.yml is a button and nothing else (`scrub_triggers()` empty:
+  it asks GitHub nothing); once a trigger is there, a change to the workflow inside
+  the window starts the clock again.
+- **Departures from the plan, each for a reason**: `FACTS_MAX` is 20 (the journal's
+  runaway guard); a read for an edition before the next one on file is held
+  (`past_edition`, the brief's own rule); an unchanged page set rests without a call,
+  as in the dates stage; an unusable answer rests 28 days; links are followed two
+  tiers deep inside the 8-page limit; EVERY year in a deadline's quote must be the
+  date's; the claim ids are numbered in code; an organiser is kept only when its page
+  or its quote names it; and the person check reads signals (a title, a way to reach
+  them, an honorific) as the card stage's does, so a bare name with no such signal
+  beside it on any page is not caught.
+
+Still to build: only the trigger, when he says go. His answers pending for this stage:
+`FACTS_EDITION_UNSTATED` (a read whose edition no page states: held, as now, or the
+year on file), G1.4 (hold hand reads of conference facts to the scrub's strict door
+too), and G2.3 and G2.4 as built (a thinner re-read held; a deadline whose line names
+no year held) unless he says otherwise.
 **Nothing is pressed and nothing is scheduled until the owner says so.**
 The checks are named `check_the_scrub_*`, `check_the_floor_stage_*`,
 `check_the_card_stage_*`, `check_the_card_door_verifies_only_on_the_companys_own_site`,
@@ -3867,7 +3960,9 @@ The checks are named `check_the_scrub_*`, `check_the_floor_stage_*`,
 `check_the_dates_reader_*`, `check_unannounced_lands_only_whole_and_agreed`,
 `check_held_dates_keep_the_next_editions_rules`, `check_the_conferences_box_check_*`,
 `check_a_scrub_killed_inside_a_stage_is_still_self_tested_and_formatted` and the
-four beside them in selftest.py.
+four beside them, `check_the_ci_facts_*`, `check_the_facts_stage_*`,
+`check_hand_use_of_conference_facts_is_unchanged` and
+`check_watchdog_waits_for_the_scrubs_trigger` in selftest.py.
 
 ## For exhibitors: what a seller needs to get on a floor (owner, 2026-10-27)
 
@@ -3894,8 +3989,10 @@ booth, the organiser).
   (`_conference_facts_section`) draw "For exhibitors" under "the <edition>
   edition, read <date>": links, costs, deadlines still ahead, who attends.
   A refused link draws no door; a passed deadline is not listed.
-- The weekly conference scrub (Sundays) reads them as it goes.
-  `check_a_conference_fact_is_read_never_guessed` (5 of 5 breakages caught).
+- The weekly conference scrub reads them as it goes, once he says go
+  (`scripts/scrub_facts.py`, round 5, under the strict door: see the scrub's section).
+  `check_a_conference_fact_is_read_never_guessed` (5 of 5 breakages caught) and
+  `check_hand_use_of_conference_facts_is_unchanged`.
 
 ## Capture: the bookmarklet and the extension
 

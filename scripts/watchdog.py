@@ -37,6 +37,9 @@ WHAT IT CHECKS, and each one is a way this has actually gone wrong or could:
     that succeeded, and a refresh that went red after its data commit left
     the day's roles on main with no review and nobody told. See
     role_review_faults().
+  - the weekly conference scrub still reaches main, once it runs on its own.
+    Written and asleep until its workflow has an automatic trigger: a button
+    nobody presses is not a scrub that stopped. See scrub_faults().
 
 It asserts nothing about whether the numbers are GOOD. A quiet week is a quiet
 week. It only reports the shapes that mean the machinery stopped.
@@ -283,6 +286,100 @@ def role_review_faults(env=None, fetch=None, now=None, root=None) -> list[tuple[
         return [("could not ask GitHub whether the role review ran", f"{type(e).__name__}: {e}", False)]
 
 
+# THE WEEKLY CONFERENCE SCRUB (.github/workflows/conference-scrub.yml, round 5 of its move to
+# GitHub Actions, 2026-12-17). Nine days, a week and two: one Sunday that failed is the next
+# due day's to catch up (it runs Sunday to Wednesday), two in a row is the machinery.
+SCRUB_DAYS = 9
+SCRUB_WORKFLOW = ".github/workflows/conference-scrub.yml"
+# The scrub's own commit, as conference_scrub.commit_message writes a live run's ("Weekly
+# conference scrub 2099-01-04: 12 floor name(s) read, ..."). An allow-list of that one
+# shape: never a dry run's ("... (dry run): its spend log only"), the keep-bill step's
+# ("...: not committed; its spend log only") or a step that stopped before its message.
+SCRUB_COMMIT = re.compile(r"^Weekly conference scrub \d{4}-\d{2}-\d{2}: \d+ floor name\(s\) read\b")
+SCRUB_PAGES = 10
+
+
+def scrub_triggers(root=None) -> list[str]:
+    """The scrub workflow's triggers other than the button (workflow_dispatch), read off
+    its `on:` block: [] while it is a button and nothing else, as the owner was promised
+    until he says go."""
+    root = ROOT if root is None else pathlib.Path(root)
+    try:
+        text = (root / SCRUB_WORKFLOW).read_text()
+    except OSError:
+        return []
+    lines = text.splitlines()
+    for i, ln in enumerate(lines):
+        m = re.match(r"^(?:on|['\"]on['\"]|true):\s*(.*?)\s*(?:#.*)?$", ln)
+        if not m:
+            continue
+        inline = m.group(1)
+        if inline:
+            names = re.findall(r"[A-Za-z_]+", inline)
+        else:
+            names = []
+            for nxt in lines[i + 1:]:
+                if nxt.strip() == "" or nxt.lstrip().startswith("#"):
+                    continue
+                if not nxt.startswith((" ", "\t")):
+                    break
+                k = re.match(r"^(\s+)([A-Za-z_]+)\s*:", nxt)
+                if k and len(k.group(1)) <= 2:
+                    names.append(k.group(2))
+        return sorted(set(names) - {"workflow_dispatch"})
+    return []
+
+
+def scrub_faults(env=None, fetch=None, now=None, root=None) -> list[tuple[str, str, bool]]:
+    """No weekly conference scrub has reached main in SCRUB_DAYS days.
+
+    ASLEEP UNTIL THE SCRUB RUNS ON ITS OWN: while its workflow is a button and nothing
+    else (scrub_triggers() empty) this says nothing and asks nothing, so it can be on main
+    before the owner says go (he was promised he sees the scrub before it runs). Once a
+    trigger is there it asks GitHub, as role_review_faults does, whether a live run's own
+    commit (SCRUB_COMMIT) reached main in the window. And only once the workflow has been
+    as it is the whole window: a commit to it inside the window (the trigger being added)
+    starts the clock again.
+
+    Only in GitHub Actions (GITHUB_TOKEN and GITHUB_REPOSITORY set). A failed question is
+    SOFT and says "could not ask GitHub", which watchdog.yml reads as "leave any open issue
+    open"."""
+    if not scrub_triggers(root):
+        return []
+    env = os.environ if env is None else env
+    token, repo = env.get("GITHUB_TOKEN"), env.get("GITHUB_REPOSITORY")
+    if not token or not repo:
+        return []
+    fetch = fetch or _github(token)
+    now = now or dt.datetime.now(dt.timezone.utc)
+    since = now - dt.timedelta(days=SCRUB_DAYS)
+    try:
+        page, full = 0, True
+        while full and page < SCRUB_PAGES:
+            page += 1
+            commits = fetch(f"/repos/{repo}/commits?sha=main&since={since:%Y-%m-%dT%H:%M:%SZ}"
+                            f"&per_page=100&page={page}")
+            if any(SCRUB_COMMIT.match(str((c.get("commit") or {}).get("message") or "")) for c in commits):
+                return []
+            full = len(commits) >= 100
+        if full:
+            return [("could not ask GitHub whether the conference scrub ran",
+                     f"main has more than {SCRUB_PAGES * 100} commits in {SCRUB_DAYS} days and no scrub "
+                     f"among them; read the conference-scrub runs in Actions", False)]
+        touched = fetch(f"/repos/{repo}/commits?sha=main&per_page=100&since={since:%Y-%m-%dT%H:%M:%SZ}"
+                        f"&path={urllib.request.quote(SCRUB_WORKFLOW)}")
+        if touched:
+            return []
+        return [(f"no weekly conference scrub has reached main in {SCRUB_DAYS} days",
+                 "conference-scrub.yml runs on its own now, and no live run's commit (\"Weekly conference "
+                 f"scrub <date>: N floor name(s) read ...\") is on main since {since:%Y-%m-%d %H:%M} UTC: "
+                 "its runs failed (they say why in Actions: no key, the API refusing, a door's alarm), "
+                 "it was not due (the tries file's last_run), or it was switched off. Conference floors, "
+                 "dates and facts are going unread", True)]
+    except Exception as e:                       # noqa: BLE001 - see docstring
+        return [("could not ask GitHub whether the conference scrub ran", f"{type(e).__name__}: {e}", False)]
+
+
 def load(p: pathlib.Path, default=None):
     try:
         return json.loads(p.read_text())
@@ -391,6 +488,8 @@ def check() -> list[dict]:
     for what, why, hard in deploy_faults():
         bad(what, why, hard)
     for what, why, hard in role_review_faults():
+        bad(what, why, hard)
+    for what, why, hard in scrub_faults():
         bad(what, why, hard)
     return out
 
