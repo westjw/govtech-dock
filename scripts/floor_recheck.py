@@ -263,7 +263,13 @@ def ruled_not_a_floor(tag: str | None) -> bool:
     return d.get("found") is False and str(d.get("why") or "").startswith("reader:")
 
 
-_FETCH_FAIL = re.compile(r"^\w*(Error|Exception|Timeout|Warning)\b")
+# A SWEEP THAT COULD NOT FETCH says so in its `why` as "<ExceptionName>: ...". A site
+# that refused our crawler (robots.txt: RobotsRefused) or asked us to slow down (429:
+# RateLimited) told us nothing about whether the page is a floor, and was filed
+# `not_a_floor` until 2026-12-16 (break-test of the weekly scrub on GitHub's machines,
+# where both are far more common: on 11-17 Workday answered 429 to 39 of 42 tenants
+# from CI). Both are `unreadable` now, with the refusal in the note, and never retried.
+_FETCH_FAIL = re.compile(r"^\w*(Error|Exception|Timeout|Warning|Refused|RateLimited)\b")
 
 
 def check(c: dict, today: dt.date) -> dict:
@@ -360,12 +366,20 @@ def check(c: dict, today: dt.date) -> dict:
 
 # ------------------------------------------------------------------ writing
 
-def apply_outcomes(rows: list, outcomes: dict, today: dt.date) -> list:
+def apply_outcomes(rows: list, outcomes: dict, today: dt.date, unattended: bool = False) -> list:
     """Stamp each checked row, in place. Returns what changed, one line each.
 
     A row is touched only if it was checked. An address is filed only on a
     floor_found and only where the row has none (a found list never replaces
     an address a person or a reader put there).
+
+    UNATTENDED (the weekly scrub on GitHub Actions, 2026-12-16): a found address
+    is filed as `exhibitor_url_candidate`, beside a note, and never as
+    `exhibitor_url`. The heuristic grade `good` is all that picked it, and with
+    nobody reading the run, the floor's names must be read before its address is
+    the row's (break-test 15; apply_conference_reads asks a second reader's
+    "confirmed" for the same field). A candidate already on file is kept. By
+    hand, on the Mac, the address is filed as it always was.
     """
     changed = []
     for c in rows:
@@ -377,8 +391,15 @@ def apply_outcomes(rows: list, outcomes: dict, today: dt.date) -> list:
         c["floor_check_note"] = o["note"]
         line = f"{o['kind']:13} {key(c)[:34]:34} {o['note'][:70]}"
         if o["kind"] == "floor_found" and not c.get("exhibitor_url"):
-            c["exhibitor_url"] = o["exhibitor_url"]
-            c["exhibitor_url_source"] = o["exhibitor_url_source"]
+            if unattended:
+                if not c.get("exhibitor_url_candidate"):
+                    c["exhibitor_url_candidate"] = o["exhibitor_url"]
+                    c["exhibitor_url_candidate_note"] = (
+                        f"{o['exhibitor_url_source']} - HELD: filed by an unattended run, so it waits "
+                        f"until its names are read before it is the row's exhibitor_url")[:400]
+            else:
+                c["exhibitor_url"] = o["exhibitor_url"]
+                c["exhibitor_url_source"] = o["exhibitor_url_source"]
         changed.append(line)
     return changed
 
@@ -387,7 +408,8 @@ def _dump(doc) -> str:
     return json.dumps(doc, indent=1, ensure_ascii=False) + "\n"
 
 
-def write(outcomes: dict, today: dt.date, path: pathlib.Path | None = None) -> list:
+def write(outcomes: dict, today: dt.date, path: pathlib.Path | None = None,
+          unattended: bool = False) -> list:
     """Re-read the catalogue, stamp only the checked rows, write it atomically.
 
     Read again here, not carried from the start of the run: a run can take
@@ -396,7 +418,7 @@ def write(outcomes: dict, today: dt.date, path: pathlib.Path | None = None) -> l
     path = path or DATA / "conferences.json"
     doc = json.loads(path.read_text())
     rows = doc["conferences"] if isinstance(doc, dict) else doc
-    changed = apply_outcomes(rows, outcomes, today)
+    changed = apply_outcomes(rows, outcomes, today, unattended=unattended)
     tmp = path.with_suffix(".tmp")
     tmp.write_text(_dump(doc))
     json.loads(tmp.read_text())                         # it parses or nothing moves
@@ -441,6 +463,9 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=DEFAULT_LIMIT)
     ap.add_argument("--today", help="YYYY-MM-DD, for a dry look at another day")
     ap.add_argument("--json", help="write the plan and outcomes here")
+    ap.add_argument("--unattended", action="store_true",
+                    help="a run nobody watches (the weekly scrub on GitHub Actions): a found "
+                         "address is filed as exhibitor_url_candidate, held until its names are read")
     a = ap.parse_args()
 
     today = _day(a.today) or dt.date.today()
@@ -472,7 +497,7 @@ def main() -> int:
                 if o.get("staged") and sweep.stage_write(o["staged"], o["staged"].get("event_tag")
                                                          or o["staged"].get("conference")):
                     staged += 1
-            changed = write(outcomes, today)
+            changed = write(outcomes, today, unattended=a.unattended)
             print(f"  stamped {len(changed)} row(s) in conferences.json; {staged} floor(s) staged "
                   f"in data/exhibitors_*.json. NOTHING has reached the board: read the "
                   f"staged floors (read_floor.py brief) and run conference_intake.py as before.")

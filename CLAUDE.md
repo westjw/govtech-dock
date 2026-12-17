@@ -3501,6 +3501,64 @@ same test the sweep and the intake use.
 scrub's task file (outside the repo) is to call it in Stage C in place of
 `sweep_exhibitors.py --all`; that edit waits on the owner's word.
 
+Since 2026-12-16 a site that refused our crawler (robots.txt) or answered 429 is
+`unreadable`, never `not_a_floor` (it told us nothing about the page), and
+`--unattended` - for the scrub on GitHub Actions, below - files a found address as
+`exhibitor_url_candidate`, held, never as the row's `exhibitor_url`.
+
+## The weekly conference scrub on GitHub Actions (owner, 2026-12-16) - BEING BUILT, NOTHING RUNS YET
+
+The owner, asked where the Sunday scrub should run: "Move to GitHub Actions
+(Recommended)". The local task had not completed a run (permission prompts), and
+the promise was to build it, test it, and **show it to him before it runs**. Until
+he has seen it and said go there is no workflow, nothing is scheduled, and nothing
+calls the code below but the selftest's fake world (fake pages, fake answers, no
+key, the real data/ untouched).
+
+Built so far (round 1 of the plan, 2026-12-16):
+
+- **`read_page.read(url, max_chars, links=True)`** - one page through the honest
+  crawler (ats._page: robots.txt at every hop, our crawler's name) as data, with a
+  status: `ok`, `robots`, `http_403`, `http_429` (and the server's `retry_after`),
+  `http_<N>`, `network`, `thin` (a page a script draws) or `not_html`. It never
+  fetches a PDF, a document, a spreadsheet, an archive, a calendar file or an image,
+  and accepts XHTML. A refusal is a fact to record and rest, never retried another
+  way. The command line prints exactly what it printed before.
+- **`scripts/scrub_common.py`** - what every stage shares. The budget: $5 a run
+  (`SCRUB_MAX_USD`, never above llm.py's cap), 200 calls, 75 minutes, and per-stage
+  shares (floors $0.75, cards $1.25, dates $1.50, facts $1.50) that scale with the
+  cap and never roll over; an automatic run takes the last 6 days' spend off (a dry
+  run's never counts). One model door, `call()`, from review_roles': the caps asked
+  BEFORE the call, a $0 empty answer stops the run, a prompt too long to send skips
+  that one item only, a model with no price asks nothing. The tries file
+  (`data/conference_scrub_tries.json`, not created yet): tags, days, outcomes,
+  refused hosts, digests and counts, an allow-list, never page text or a name. The
+  summary's 5% sample (seeded by the date) and its screen (no line with an address
+  or a phone number).
+- **`scripts/scrub_floors.py`** - the floor stage. Read_floor's brief only (the file
+  and name a verdict lands on are never the model's), each name once however many
+  floors carry it, 40 a call, floors staged this run first. A reader and a BLIND
+  second reader, every answer echoing its index and name (one mismatch voids the
+  call). The merge, in code: both HIGH and the same lands; the reader's vendor
+  against the second reader's supplier lands as supplier, the dispute kept; any
+  other split, or agreement below high (`FLOOR_MEDIUM = "hold"`, his call pending),
+  is held as unsure. A person's name is not_a_company and kept in the reads trail
+  only as a code (`read_floor.name_sha`), which is also what keeps them off the
+  floor at the next sweep. Reasons are codes with sentences written here, never the
+  model's words. Held for a person: a full chunk on which the readers agree on
+  every name, more than half of a `good` floor dropped, drops that would purge more
+  than 25 supplier rows, and a drop of a name with a website of its own. Then
+  intake per floor touched, as a subprocess with no secret in its environment:
+  `--no-hq-export --only-read --quiet --report-json`, a look first, held past 200
+  new supplier rows.
+- **Door changes it needed:** read_floor.apply checks every floor exists before it
+  writes any, and refuses a person called a company; conference_intake has
+  `--only-read`, `--report-json` and `--quiet`.
+
+Still to build, in later rounds: the orchestrator, the workflow, the cards, dates
+and facts stages. The checks are named `check_the_scrub_*`, `check_the_floor_stage_*`
+and the four beside them in selftest.py.
+
 ## For exhibitors: what a seller needs to get on a floor (owner, 2026-10-27)
 
 "What other info can we take and include on the page? including links to

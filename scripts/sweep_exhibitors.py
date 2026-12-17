@@ -708,11 +708,18 @@ def add_new(old: dict, fresh: dict, out: pathlib.Path, how: str) -> dict | None:
     one a reader judged comes back with the verdict, so nobody reads it twice.
     """
     import promote_candidates as pc
+    import read_floor as rf
     known = {pc.norm(e.get("name") or ""): e.get("name") for e in old.get("exhibitors") or []}
-    reads = {}
+    reads, coded = {}, {}
     rec = DATA / "conference_intake" / "reads" / out.name.replace("exhibitors_", "")
     try:
-        reads = {pc.norm(r.get("name") or ""): r for r in json.loads(rec.read_text())}
+        prior = json.loads(rec.read_text())
+        reads = {pc.norm(r.get("name") or ""): r for r in prior if r.get("name")}
+        # A PERSON'S NAME IS KEPT AS A CODE (read_floor.name_sha), so it is matched
+        # as one: a dropped person on a page re-read weekly stays dropped, and is
+        # never staged, read and billed again (break-test of the weekly scrub,
+        # 2026-12-16)
+        coded = {r["name_sha"]: r for r in prior if r.get("name_sha")}
     except Exception:                                   # noqa: BLE001
         pass
     new, skipped = [], 0
@@ -720,7 +727,7 @@ def add_new(old: dict, fresh: dict, out: pathlib.Path, how: str) -> dict | None:
         k = pc.norm(e.get("name") or "")
         if not k or pc.same_company(k, known):
             continue
-        r = reads.get(k)
+        r = reads.get(k) or (coded.get(rf.name_sha(e.get("name"))) if coded else None)
         if r and r.get("verdict") == "not_a_company":
             skipped += 1
             continue

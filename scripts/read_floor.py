@@ -52,6 +52,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import glob
+import hashlib
 import json
 import pathlib
 import re
@@ -65,6 +66,34 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import conference_intake as ci                                   # noqa: E402
 
 VERDICTS = ("vendor", "supplier", "agency", "not_a_company", "unsure")
+COMPANY_VERDICTS = ("vendor", "supplier", "agency")
+# A PERSON'S NAME IS NEVER KEPT (the repository is public; 2026-12-16 break-test of
+# the weekly scrub: 34 not_a_company records in reads/ were people - speakers, staff
+# - kept by name for ever). A verdict marked `person` is kept in the reads trail as
+# a CODE, the digest of its spelling (name_sha), and its reason as this sentence,
+# whatever the reader wrote; the sweep's add_new matches a re-read name against the
+# same digest, so a dropped person never comes back to be read and billed again.
+PERSON_WHY = "a private individual's name (kept as a code, never the name)"
+# a floor file is a staged exhibitor list in data/, named by its tag, and nothing else
+FLOOR_FILE = re.compile(r"^exhibitors_[A-Za-z0-9_]+\.json$")
+
+
+def name_sha(name) -> str:
+    """The code a name is kept under when it must not be kept itself: the digest of
+    its spelling for comparison (conference_intake.norm), so every spelling the
+    door treats as one name is one code."""
+    return hashlib.sha256(ci.norm(str(name or "")).encode()).hexdigest()[:16]
+
+
+def record_key(r: dict) -> str:
+    """One key for a reads record, named or coded: a later reading of the same name
+    replaces an earlier one either way (so a coded record also replaces an earlier
+    record that still carried the name)."""
+    return str(r.get("name_sha") or name_sha(r.get("name")))
+
+
+def _person(v: dict) -> bool:
+    return v.get("person") is True or str(v.get("person")).strip().lower() in ("true", "yes")
 
 
 def staged_files() -> list[pathlib.Path]:
@@ -110,6 +139,25 @@ def brief(files: list[pathlib.Path] | None = None) -> list[dict]:
     return out
 
 
+def purge_plan(dropped: list[tuple[str, str | None]]) -> tuple[list, list]:
+    """(the supplier rows to keep, the rows a purge of `dropped` would remove), read
+    only: the purge's own selection, so a caller can count it before anything is
+    written (the weekly scrub holds a run's drops when they would purge more than 25)."""
+    import supplier_categories as SC
+    rows = json.loads((DATA / "suppliers.json").read_text())
+    gone: dict[str, set] = {}
+    for name, tag in dropped:
+        gone.setdefault(ci.norm(name), set()).add(tag)
+    def filed_here_alone(r: dict) -> bool:
+        tags = set(SC.tags_of(r))
+        return bool(tags) and tags <= gone[ci.norm(r["name"])]
+    keep, out = [], []
+    for r in rows:
+        (out if (ci.norm(r["name"]) in gone and not r.get("website") and filed_here_alone(r))
+         else keep).append(r)
+    return keep, out
+
+
 def purge_suppliers(dropped: list[tuple[str, str | None]], by: str, why: str) -> tuple[int, str | None]:
     """Remove supplier rows filed off names a reader judged not a company.
 
@@ -123,17 +171,8 @@ def purge_suppliers(dropped: list[tuple[str, str | None]], by: str, why: str) ->
     so the journal keeps the before-image and the blast rule sees the count.
     """
     import admin
-    import supplier_categories as SC
-    rows = json.loads((DATA / "suppliers.json").read_text())
-    gone: dict[str, set] = {}
-    for name, tag in dropped:
-        gone.setdefault(ci.norm(name), set()).add(tag)
-    def filed_here_alone(r: dict) -> bool:
-        tags = set(SC.tags_of(r))
-        return bool(tags) and tags <= gone[ci.norm(r["name"])]
-    keep = [r for r in rows if not (ci.norm(r["name"]) in gone and not r.get("website")
-                                    and filed_here_alone(r))]
-    n = len(rows) - len(keep)
+    keep, out = purge_plan(dropped)
+    n = len(out)
     if not n:
         return 0, None
     bad = admin.save_decisions("suppliers.json", keep, "purge-navigation",
@@ -144,13 +183,26 @@ def purge_suppliers(dropped: list[tuple[str, str | None]], by: str, why: str) ->
 def apply(verdicts: list[dict], by: str, write: bool) -> dict:
     """Stamp verdicts into the staged files. Returns a report."""
     by_file: dict[str, dict[str, dict]] = {}
-    for v in verdicts:
+    for i, v in enumerate(verdicts):
+        # (a refusal names a person's verdict by its place in the list, never by
+        # the name: this line is printed)
+        where = f"verdict {i}" + ("" if _person(v) else f" ({v.get('name')!r})")
         if v.get("verdict") not in VERDICTS:
-            raise SystemExit(f"{v.get('name')!r}: verdict must be one of {VERDICTS}, "
+            raise SystemExit(f"{where}: verdict must be one of {VERDICTS}, "
                              f"got {v.get('verdict')!r}")
         if v["verdict"] != "unsure" and len((v.get("why") or "").strip()) < 4:
-            raise SystemExit(f"{v.get('name')!r}: say why, in a word or more a person can check")
-        by_file.setdefault(v["file"], {})[ci.norm(v["name"])] = v
+            raise SystemExit(f"{where}: say why, in a word or more a person can check")
+        if _person(v) and v["verdict"] in COMPANY_VERDICTS:
+            raise SystemExit(f"{where}: a person's name is never a company: person goes with "
+                             f"not_a_company (or unsure, held)")
+        by_file.setdefault(v.get("file"), {})[ci.norm(v.get("name"))] = v
+    # EVERY FLOOR NAMED EXISTS, ASKED BEFORE ANYTHING IS WRITTEN. A missing one used to
+    # raise in the middle of the loop below, after the floors before it were written
+    # and their reads kept (break-test of the weekly scrub, 2026-12-16).
+    for fname in by_file:
+        if not (isinstance(fname, str) and FLOOR_FILE.match(fname) and (DATA / fname).is_file()):
+            raise SystemExit(f"{str(fname)[:80]!r} is not a staged floor in {DATA.name}/ "
+                             f"(exhibitors_<tag>.json): nothing was written")
     on = dt.date.today().isoformat()
     report = {"files": 0, "vendor": 0, "supplier": 0, "agency": 0, "dropped": 0, "unsure": 0,
               "now_read": [], "dropped_names": [], "not_a_floor": [],
@@ -180,7 +232,8 @@ def apply(verdicts: list[dict], by: str, write: bool) -> dict:
             if v["verdict"] == "unsure":
                 # a reading, recorded as one: the name stays null and intake
                 # holds it, but the floor is not unread because of it
-                e["read"] = {"verdict": "unsure", "why": (v.get("why") or "").strip(), "by": by, "on": on}
+                e["read"] = {"verdict": "unsure", "why": PERSON_WHY if _person(v) else (v.get("why") or "").strip(),
+                             "by": by, "on": on}
                 # the name rule's earlier False would file it as a supplier;
                 # a reader's "unsure" outranks that and holds the name
                 e["is_govtech"] = None
@@ -230,9 +283,16 @@ def apply(verdicts: list[dict], by: str, write: bool) -> dict:
             rec = READS / fname.replace("exhibitors_", "")
             prior = json.loads(rec.read_text()) if rec.exists() else []
             # one record per name, the latest reading winning, so a re-run
-            # does not double the trail
-            latest = {ci.norm(r.get("name")): r for r in prior}
-            latest.update({k: {**v, "by": by, "on": on} for k, v in verd.items()})
+            # does not double the trail. Keyed by the name's code, so a person's
+            # coded record replaces an earlier one that still carried the name.
+            latest = {record_key(r): r for r in prior}
+            for v in verd.values():
+                r = {**v, "by": by, "on": on}
+                if _person(v):
+                    r = {k2: r[k2] for k2 in ("file", "event", "verdict", "confidence", "by", "on")
+                         if k2 in r}
+                    r.update(name_sha=name_sha(v.get("name")), why=PERSON_WHY, person=True)
+                latest[record_key(r)] = r
             rec.write_text(json.dumps(list(latest.values()), indent=1, ensure_ascii=False) + "\n")
     if write and report["dropped_names"]:
         n, bad = purge_suppliers(report.get("dropped_tags") or [], by,

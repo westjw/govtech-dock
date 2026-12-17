@@ -142,6 +142,21 @@ def main() -> int:
     ap.add_argument("--no-hq-export", action="store_true",
                     help="leave the supplier export as it is (a batch of "
                          "floors can run supplier_refresh.py once at the end)")
+    # FOR THE WEEKLY SCRUB ON GITHUB ACTIONS (2026-12-16), which runs with nobody
+    # watching. The name rule's False files a name as a supplier with no reader
+    # ever having seen it (break-test 10: 4 such names sat on 3 floors intake would
+    # take), and a run the cap stopped half-way leaves names like that on floors it
+    # touched. So the scrub files a NEW name only on a reader's verdict.
+    ap.add_argument("--only-read", action="store_true",
+                    help="file a NEW name only when a reader gave it a verdict (vendor, "
+                         "supplier or agency); hold every other new name, whatever the "
+                         "name rule guessed. A name already on file is tagged as before. "
+                         "Outranks --allow-unread")
+    ap.add_argument("--report-json", metavar="FILE",
+                    help="write the counts, and the ids of the records tagged, to FILE "
+                         "(no names): what a caller reads instead of parsing the lines below")
+    ap.add_argument("--quiet", action="store_true",
+                    help="print counts only, never a name: the output may reach a public log")
     a = ap.parse_args()
 
     staged = json.loads(pathlib.Path(a.file).read_text())
@@ -213,6 +228,8 @@ def main() -> int:
     disputed: list[str] = []
     candidates = []
     unread: list[str] = []
+    no_verdict: list[str] = []
+    tagged_ids: list[dict] = []
     seen_in_file: set[str] = set()
     for ex in staged["exhibitors"]:
         key = norm(ex["name"])
@@ -224,11 +241,16 @@ def main() -> int:
         # ("nothing in the name either way") and this filed every such name
         # as a supplier - 4,023 of them by 2026-10-09, menu items among them.
         # Held back for read_floor.py unless the caller says otherwise.
-        if not hit and ex.get("is_govtech") is None and not a.allow_unread:
+        if not hit and ex.get("is_govtech") is None and (a.only_read or not a.allow_unread):
             unread.append(ex["name"])
+            continue
+        # NO READER'S VERDICT, ONLY THE NAME RULE'S (--only-read): held the same way
+        if not hit and a.only_read and (ex.get("read") or {}).get("verdict") not in ("vendor", "supplier", "agency"):
+            no_verdict.append(ex["name"])
             continue
         if hit:
             kind, row = hit
+            tagged_ids.append({"kind": kind, "id": row.get("id")})
             # A READER'S `agency` REACHES A SUPPLIER ALREADY ON FILE (blind
             # review, 2026-10-28): only a new row carried it, so a transit
             # authority filed off an earlier floor stayed a supplier, bound for
@@ -282,17 +304,27 @@ def main() -> int:
     print(f"{event}: {len(staged['exhibitors'])} staged -> {tagged} already on "
           f"file (note extended), {new_suppliers} new suppliers, "
           f"{len(candidates)} govtech candidates for research"
-          + (f", {len(unread)} unread (held back)" if unread else ""))
+          + (f", {len(unread)} unread (held back)" if unread else "")
+          + (f", {len(no_verdict)} with no reader's verdict (held back)" if no_verdict else ""))
+    # NAMES ONLY WHEN SOMEBODY IS READING THIS: --quiet prints the counts above and
+    # nothing else, since an unread floor name can be a person's (IMLA's gave a
+    # staff member) and the scrub's output may reach a public log
     if marked:
         print(f"  {len(marked)} supplier(s) on file a reader called a government body that buys, "
-              f"now not_a_supplier: {', '.join(marked[:8])}")
+              f"now not_a_supplier" + ("" if a.quiet else f": {', '.join(marked[:8])}"))
     if disputed:
         print(f"  {len(disputed)} name(s) a reader calls a supplier that an earlier reader called an "
-              f"agency - left not_a_supplier, for a person: {', '.join(disputed[:8])}")
-    if unread:
+              f"agency - left not_a_supplier, for a person" + ("" if a.quiet else f": {', '.join(disputed[:8])}"))
+    if unread and not a.quiet:
         print(f"  unread, not filed: {', '.join(unread[:8])}"
               + (f" and {len(unread) - 8} more" if len(unread) > 8 else ""))
         print(f"  read them first: python3 scripts/read_floor.py brief --files {a.file}")
+    if a.report_json:
+        pathlib.Path(a.report_json).write_text(json.dumps({
+            "event": event, "dry_run": bool(a.dry_run), "staged": len(staged["exhibitors"]),
+            "tagged": tagged, "new_suppliers": new_suppliers, "candidates": len(candidates),
+            "unread": len(unread), "no_verdict": len(no_verdict), "marked": len(marked),
+            "disputed": len(disputed), "tagged_ids": tagged_ids}, indent=1) + "\n")
     if a.dry_run:
         return 0
 
