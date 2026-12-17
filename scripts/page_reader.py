@@ -205,6 +205,8 @@ MAX_ROLES = 150                 # more than this is a search rail, not a board
 MAX_TOKENS = 8_000              # the answer's room: 150 roles are ~6,800 tokens, and a
                                 # cut-off answer is paid for and unusable (llm.MAX_OUTPUT)
 FRESH_DAYS = 14                 # an unchanged page is not asked again sooner
+# a page answered without a read while the read on file stands, not asked again (Reader._record)
+ANSWERED_UNREAD = "answered before without a read, not asked again"
 MAX_CALLS = 150                 # per run, unless a flag or the env says less/more
 MAX_USD = 1.00
 # CALLS IN A ROW THAT CAME BACK WITH NOTHING AND COST NOTHING before the run
@@ -244,7 +246,20 @@ READ = ("listings", "none_posted")
 # it (follow_link); `hash` is then the careers page's own, whose answer was
 # "unclear".
 ENTRY_KEYS = ("url", "via", "hash", "kind", "roles", "dropped", "why",
-              "asked", "checked", "tried", "hop", "hop_hash")
+              "asked", "checked", "tried", "hop", "hop_hash", "unread_hashes")
+# THE PAGES AN ANSWER DID NOT READ WHILE THE READ ON FILE STOOD (owner,
+# 2026-12-16, of the two ways offered: "kinda a and b"): the hashes of the
+# plain or drawn pages whose answer was refused, unclear or "not a careers
+# page" while this entry's read was inside FRESH_DAYS (Reader._record). The
+# same page is not asked again until the read ages out or the page changes;
+# the read's own `checked` is never moved by it, so its roles still leave
+# the board when its fortnight ends. A few hashes, no text of the page; a
+# plain page's with "plain:" before it (_unread_key), so a plain answer never
+# stands for a drawn page that hashes alike (a plain "none" is never settled).
+UNREAD_KEEP = 4
+UNREAD_PLAIN = "plain:"
+# a page answered before without a read, ASKED AGAIN because it now says nothing is open
+ASKED_SAYS_NONE = "answered before without a read, asked again: it says nothing is open"
 ROLE_KEYS = ("title", "location", "url")
 
 SYSTEM = """\
@@ -1415,9 +1430,91 @@ def _about_later(s: str, at: int) -> bool:
     return bool(_LATER.search(s[:at]))
 
 
+# EVERY OPENING FILLED, OR APPLICATIONS CLOSED, AS THE WHOLE QUOTE (owner,
+# 2026-12-16, of a page that read "All positions have been filled." and kept
+# its old roles on the board: "kinda a and b" - and (b) was "take the old
+# roles down on an answer that quotes a filled or closed line"). The strict
+# rule wants a negator, and these sentences have none. So a quote that is
+# NOTHING BUT one of these sentences, with at most a courtesy sentence before
+# or after it (_COURTESY: "Thank you for your interest.", "Please check back
+# later."), says nothing is open - and ONLY THE PAGE-WIDE FORMS: every opening
+# ("All positions have been filled.", "All of our open roles are now
+# filled.", "Our positions have all been filled."), every application
+# ("Applications for all positions are closed.", "All applications are
+# closed.") or the company's hiring ("Hiring is closed for now."), with a
+# time phrase after it at most. A blind review (2026-12-16) took down a
+# page's open roles with the bare forms: "Applications are closed." and
+# "Positions have been filled." are what a role's own card says under its
+# title, and a sentence split at "U.S." or "Summer internships!" left a bare
+# "positions have been filled." of a part. So a sentence with no "all" before
+# its openings, or anything more ("All engineering positions have been
+# filled.", "This position has been filled.", "All U.S. positions have been
+# filled.", "..., but we are hiring drivers", a heading or a news sentence
+# before it), is not one, and is judged as before. An ALLOW-LIST of whole
+# sentences, never a word.
+_FILLED_NOUN = (r"(?:job\s+openings|job\s+postings|job\s+opportunities|"
+                r"positions|roles|openings|vacancies|jobs)")
+_FILLED_KIND = r"(?:(?:open|current|available|posted)\s+)?"
+_CLOSED_VERB = r"(?:(?:are|have\s+been)\s+(?:now\s+|currently\s+)?closed|have\s+(?:now\s+)?closed)"
+_FILLED_WHOLE = re.compile(
+    r"(?:all(?:\s+of)?(?:\s+(?:our|the))?\s+" + _FILLED_KIND + _FILLED_NOUN
+    + r"\s+(?:(?:have|has)\s+(?:now\s+|already\s+)?been\s+|are\s+(?:now\s+|currently\s+)?)filled"
+    r"|our\s+" + _FILLED_KIND + _FILLED_NOUN + r"\s+(?:have\s+all\s+been|are\s+all)\s+filled"
+    r"|every\s+" + _FILLED_KIND + r"(?:position|role|opening|vacancy|job)\s+"
+    r"(?:has\s+(?:now\s+|already\s+)?been\s+|is\s+(?:now\s+|currently\s+)?)filled"
+    r"|we\s+have\s+(?:now\s+|already\s+)?filled\s+all(?:\s+of)?(?:\s+(?:our|the))?\s+"
+    + _FILLED_KIND + _FILLED_NOUN
+    + r"|(?:all\s+applications|applications\s+for\s+all\s+" + _FILLED_KIND + _FILLED_NOUN + r")"
+    r"\s+" + _CLOSED_VERB
+    + r"|applications\s+" + _CLOSED_VERB + r"\s+for\s+all\s+"
+    + _FILLED_KIND + _FILLED_NOUN
+    + r"|(?:our\s+)?hiring\s+(?:is|has)\s+(?:now\s+|currently\s+)?(?:been\s+)?closed)"
+    r"(?:\s+(?:at\s+this\s+time|for\s+now|at\s+the\s+moment|at\s+present|"
+    r"for\s+the\s+time\s+being|until\s+further\s+notice))?"
+    # any run of marks after it, as _whole strips them from a quote and a page
+    # writes them ("filled…", "filled!!"): the wide test hears what this takes
+    r"[\s.!?:;\u2026]*", re.I)
+# A SENTENCE THAT SAYS NOTHING OF WHAT IS OPEN, beside one of those: thanks,
+# "check back". Never "in <something>": that can be a part ("Thank you for
+# your interest in our Toronto positions.").
+_COURTESY = re.compile(
+    r"(?:(?:thank\s+you|thanks)(?:\s+(?:so|very)\s+much)?(?:\s+for\s+your\s+interest)?"
+    r"|we\s+(?:appreciate|thank\s+you\s+for)\s+your\s+interest"
+    r"|(?:please\s+)?(?:continue\s+to\s+)?check\s+(?:back|our\s+(?:website|site|careers\s+page)|this\s+page)"
+    r"(?:\s+(?:later|soon|often|regularly|again))?"
+    r"(?:\s+for\s+(?:future|new|upcoming)\s+(?:job\s+|career\s+|employment\s+)?"
+    r"(?:openings|opportunities|positions|roles|jobs))?)"
+    r"[\s.!;\u2026]*", re.I)
+_PIECES = re.compile(r"(?<=[.!?;\u2026])\s+")
+
+
+def _all_filled(quote: str) -> bool:
+    """The quote is, whole, one or more _FILLED_WHOLE sentences and nothing
+    else but _COURTESY ones. Asked by says_none of the whole quote."""
+    parts = [s.strip() for s in _PIECES.split(quote or "") if s.strip()]
+    filled = [s for s in parts if _FILLED_WHOLE.fullmatch(s)]
+    return bool(filled) and all(s in filled or _COURTESY.fullmatch(s) for s in parts)
+
+
+def _filled_in(line: str) -> bool:
+    """A sentence of the line (split as says_none splits a quote, and at a
+    colon) is, whole, a _FILLED_WHOLE one. The wide test's: whatever line
+    _whole would take a quote of that _all_filled takes, this hears - and
+    more (a heading or another sentence beside it), as the wide test is the
+    wider of the two by construction."""
+    return any(_FILLED_WHOLE.fullmatch(s.strip())
+               for s in re.split(r"(?<=[.!?;:\u2026])\s+", line or ""))
+
+
 def says_none(quote: str) -> bool:
     """Does this quoted line of a page say, in one of its sentences, that
     nothing is open - and in none of them that something is?"""
+    return _all_filled(quote) or _says_none_strict(quote)
+
+
+def _says_none_strict(quote: str) -> bool:
+    """says_none's own test, without the "every opening filled" quotes (the
+    negator's: "We have no open positions at this time.")."""
     said = False
     for s in re.split(r"(?<=[.!?;])\s+", quote or ""):
         m = _NONE_STRICT.search(s)
@@ -1995,7 +2092,13 @@ def _announced(lines: list) -> bool:
     for i, ln in enumerate(lines):
         if not FOLLOWING.search(ln) or says_none(ln):
             continue
-        if any(says_none(x) for x in lines[i + 1:i + 1 + _ANSWER_WITHIN]):
+        # (a line that says only that all are filled or closed answers it only
+        # as the very next line: "View our current openings below." /
+        # "Summer Internship Program" / "All positions have been filled."
+        # over a list its script did not draw is a part's status - a third
+        # blind review)
+        if any(says_none(x) if k == 0 else _says_none_strict(x)
+               for k, x in enumerate(lines[i + 1:i + 1 + _ANSWER_WITHIN])):
             continue
         return True
     return False
@@ -2204,6 +2307,131 @@ def _unquoted(page: dict) -> str:
     return ""
 
 
+# A QUOTE TAKEN ONLY AS "EVERY OPENING FILLED" TAKES DOWN THE ROLES ON FILE,
+# AND ONLY THEM (owner, 2026-12-16, (b): "take the old roles down on an
+# answer that quotes a filled or closed line"). A second blind review took a
+# page's listed open roles down with such a sentence quoted out of a longer
+# line ("Thank you for your interest in our Toronto positions. All positions
+# have been filled."), under a section's heading ("Seasonal Positions" / "All
+# positions have been filled." / "Year-Round Positions" / ...) and as a role
+# card's own status ("Permit Clerk" / "All positions have been filled."): the
+# sentence alone cannot say whose openings it means. So it is taken only
+# when its LINE of the page says it whole (_all_filled: with at most a
+# courtesy sentence beside it), when the reader has roles on file for
+# the company (Reader._ask: page["on_file"], their titles), and when NONE OF
+# THOSE TITLES IS STILL ON THE PAGE. Otherwise it is refused, as before the
+# owner's answer. (A page with a line that reads as a job's title, a new
+# role's, is refused by hidden_list, as for every quote.) NOT IN A ROLE'S
+# CARD: the line right above or right below it is not a place ("Austin, TX",
+# "Location: Dallas"; FILLED_IN_A_CARD - a fourth blind review: a card's
+# status beside new cards whose trade titles no rule hears). AND NO PART OF
+# THE PAGE IS NAMED BESIDE IT (FILLED_SCOPED; a third blind review: "Seasonal
+# Positions" / the line / "Year-Round Positions" took down roles a list still
+# held): no other HEADING - a line of at most ten words that ends no sentence,
+# is no link's words, no menu (|, ·, •) and no address - names openings or
+# internships or is a list's control ("Load more", "View all": LISTISH), no
+# line says the company is hiring now or that its openings are posted
+# elsewhere. The list's own heading RIGHT ABOVE it, past courtesies
+# ("Current Openings", LISTISH, or one made only of a list's words, "Career
+# Opportunities": _LIST_ONLY_HEADING; six words at most) may; so a heading
+# further up, with a part's
+# between, refuses it here before an anchor to that heading could pass
+# (hidden_list). Sentences are not headings: a
+# fourth blind review found the first cut, which heard any line with an
+# opening's word, refused nearly every real careers page ("... is an Equal
+# Opportunity Employer.", "Please check back later for new job openings.", a
+# footer's "Jobs"), so the page that said all were filled was asked nightly
+# and kept its roles, as before. The same line answers a list's announcement
+# ("View our current openings below.", a sentence) only as the very next line
+# (_announced). A NONE READ ON FILE is renewed by the same line
+# (page["none_on_file"]): the page that said so says so again.
+FILLED_NOT_A_LINE = "a filled or closed sentence quoted out of a longer line"
+FILLED_NO_ROLES = "a filled or closed line takes down roles on file only, and none are"
+FILLED_ROLE_STILL_ON_PAGE = "a role on file is still on the page beside the filled or closed line"
+FILLED_IN_A_CARD = "the filled or closed line sits in a role's card, beside a place"
+FILLED_SCOPED = ("another heading of the page names openings, or a line says the company is "
+                 "hiring or posts its openings elsewhere, beside the filled or closed line")
+_NAMES_OPENINGS = re.compile(r"\b(?:" + _OPENING + r"|internships?)\b", re.I)
+_HIRING_NOW = re.compile(
+    r"\b(?:now|currently|still|actively|also)\s+(?:hiring|recruiting)\b"
+    r"|\b(?:hiring|recruiting)\s+(?:for|now)\b"
+    r"|\bwe(?:'re|\u2019re|\s+are)\s+(?:also\s+|now\s+|currently\s+|still\s+)?(?:hiring|recruiting)\b",
+    re.I)
+_POSTED_ELSEWHERE = re.compile(
+    r"\b(?:" + _OPENING + r")\b.{0,40}?\b(?:are|is)\s+(?:posted|listed|advertised|found|available)"
+    r"\s+(?:on|at|in|through|via)\b", re.I)
+_EEO = re.compile(r"equal\s+(?:employment\s+)?opportunit|opportunity\s+employer|"
+                  r"affirmative\s+action|\bjob\s+alerts?\b", re.I)
+
+
+# A HEADING MADE ONLY OF A LIST'S WORDS ("Career Opportunities", "Positions
+# Available", "Openings", "Jobs", "Our Openings"): the list's own, as LISTISH's
+# are, when it is right above the line (a fifth blind review: these refused
+# plainly closed pages). A heading with any other word ("Seasonal
+# Positions", "Internship Positions") names a part.
+_LIST_ONLY_HEADING = re.compile(
+    r"(?:(?:our|open|current|available|career|careers|job|jobs|employment|all|latest|new)\s+)*"
+    r"(?:" + _OPENING + r")(?:\s+available)?", re.I)
+
+
+def _a_heading(ln: str) -> bool:
+    """A line that may head a part of the page: ten words at most, ending no
+    sentence or label, no menu's separators, no address."""
+    return (len(ln.split()) <= 10 and not re.search(r"[.!?:;]$", ln)
+            and not re.search(r"[|\u00b7\u2022]", ln) and "@" not in ln)
+
+
+def _placeish(ln: str) -> bool:
+    ln = (ln or "").strip()
+    return bool(ln) and bool(_PLACE_SHAPE.match(ln) or _PLACE_LABEL.match(ln))
+
+
+def _filled_refused(q: str, page: dict) -> str:
+    """Why a quote taken only by _all_filled does not stand, or "" (see above)."""
+    bare = q.rstrip(" .!?:;")
+    lines = [ln.strip() for ln in (page.get("text") or "").splitlines() if ln.strip()]
+    for at, ln in enumerate(lines):
+        n = _norm(ln)
+        # the quote's LINE says it whole, with at most a courtesy sentence beside it
+        if _all_filled(n) and any(x.strip().rstrip(" .!?:;") == bare
+                                  for x in [n] + _PIECES.split(n)):
+            break
+    else:
+        return FILLED_NOT_A_LINE
+    titles = [_norm(x) for x in (page.get("on_file") or []) if isinstance(x, str) and x.strip()]
+    if not titles and not page.get("none_on_file"):
+        return FILLED_NO_ROLES
+    hay = _norm(page.get("all_text") or page.get("text") or "")
+    if any(x in hay for x in titles):
+        return FILLED_ROLE_STILL_ON_PAGE
+    if (at > 0 and _placeish(lines[at - 1])) or (at + 1 < len(lines) and _placeish(lines[at + 1])):
+        return FILLED_IN_A_CARD
+    buttons = {_norm(t) for t, _ in page.get("links") or []}
+    # the line right above it, past courtesies and other lines that say
+    # nothing is open ("Current Openings" / "Thank you for your interest." /
+    # the line: a fifth blind review)
+    above = at - 1
+    while above >= 0 and (_COURTESY.fullmatch(_norm(lines[above]))
+                          or _all_filled(_norm(lines[above]))
+                          or _says_none_strict(_norm(lines[above]))):
+        above -= 1
+    for j, ln in enumerate(lines):
+        n = _norm(ln)
+        if j == at or n in buttons or _EEO.search(n):
+            continue
+        if _all_filled(n) or _says_none_strict(n) or _COURTESY.fullmatch(n):
+            continue
+        if _HIRING_NOW.search(n) or _POSTED_ELSEWHERE.search(n):
+            return FILLED_SCOPED
+        if not (_a_heading(ln) and (_NAMES_OPENINGS.search(n) or LISTISH.search(ln))):
+            continue
+        if j == above and len(ln.split()) <= 6 and (
+                LISTISH.search(ln) or _LIST_ONLY_HEADING.fullmatch(n.rstrip(" :"))):
+            continue                    # the list's own heading, right above it
+        return FILLED_SCOPED
+    return ""
+
+
 def none_rule(answer: dict, page: dict) -> tuple[bool, str]:
     """May this page be recorded as "no roles listed on the page"?
 
@@ -2250,6 +2478,10 @@ def none_rule(answer: dict, page: dict) -> tuple[bool, str]:
     if page.get("cut"):
         return False, CUT
     said = bool(q) and 8 <= len(q) <= 400 and says_none(q) and _whole(q, page["text"])
+    if said and not _says_none_strict(q):
+        why = _filled_refused(q, page)
+        if why:
+            return False, why
     # (the page's own sentence is handed on only when it is one: an anchor
     # to the list is passed over only under it, _answered_under_a_heading)
     why = hidden_list(page, quote if said else "")
@@ -3048,7 +3280,7 @@ def _nothing_open_lines(page: dict, name: str = ""):
         # so "We are not currently recruiting." and "We do not currently have
         # any open career opportunities." refused no hop and no plain ask)
         if any(_filled(x) or NONE_SHAPE.search(x) or _NOTHING_OPEN.search(x)
-               or _NONE_STRICT.search(x) for x in (ln, _norm(ln))):
+               or _NONE_STRICT.search(x) or _filled_in(x) for x in (ln, _norm(ln))):
             yield ln
             continue
         m = _HEADING_ZERO.match(ln)
@@ -3651,6 +3883,12 @@ def outcome(entry: dict, fetched: bool) -> dict:
             "roles": [dict(r) for r in entry.get("roles") or []]}
 
 
+def _unread_key(page: dict, h: str) -> str:
+    """How a page asked and answered without a read is kept in an entry's
+    `unread_hashes`: its hash, with UNREAD_PLAIN before it for a plain page."""
+    return h if page.get("drawn") else UNREAD_PLAIN + h
+
+
 class Reader:
     """One run over many pages: the cache, the caps and the browser's clock.
 
@@ -3775,7 +4013,7 @@ class Reader:
         return None
 
     def _record(self, cid: str, url: str, page: dict, res: dict, h: str,
-                hop: tuple | None = None) -> dict:
+                hop: tuple | None = None, also: tuple | None = None) -> dict:
         """The outcome for a page that was just asked about. A verdict that
         says nothing about the page (rejected, unclear, not a careers page)
         never replaces an answer that READ it and is still inside FRESH_DAYS:
@@ -3783,15 +4021,107 @@ class Reader:
         deletes a company's published roles - the page changed by a line,
         the model said "unclear", and two roles were gone. `hop`: (address,
         hash) of the page one link away that `page` is (follow_link); `h` is
-        then the careers page's own hash."""
+        then the careers page's own hash. `also`: the plain page asked first
+        tonight, (page, answer, hash), when `page` is its drawn page."""
         prior = self.cache.get(cid)
         if (res["kind"] not in READ and prior and prior.get("kind") in READ
                 and fresh(prior.get("checked"), self.today)):
             self._count("kept the answer on file")
+            # ...AND THIS PAGE IS NOT ASKED AGAIN WHILE IT STANDS (owner,
+            # 2026-12-16: "kinda a and b"). Its hash was left where the read
+            # was taken, so a page that changed was asked again, and billed,
+            # every night until the read aged out: up to FRESH_DAYS paid calls,
+            # two a night for a plain page (its plain answer, then its drawn
+            # one). The hash of the page just asked joins `unread_hashes`
+            # (_answered_unread); `checked` is not moved, so the read still
+            # leaves the board when its fortnight is out, and asked then.
+            # THE PAGES THAT WERE ASKED: tonight's plain page too, when its
+            # drawn page was then asked (`also`; a blind review, 2026-12-16:
+            # kept only when no drawn answer came back, an unchanged plain page
+            # whose drawn text moves was still billed every night). FOR A READ
+            # ONE LINK AWAY, ONLY ITS LIST PAGE'S: the careers page of such a
+            # read is never skipped (it is asked when it changes, and _hop keeps
+            # or drops the roles), so its hash would only push the list's out.
+            if hop:
+                keys, own = [hop[1]], prior.get("hop_hash") if prior.get("hop") else None
+            elif prior.get("hop"):
+                keys, own = [], None
+            else:
+                keys = [_unread_key(page, h)] + ([_unread_key(also[0], also[2])] if also else [])
+                own = prior.get("hash")
+            # NEVER THE PAGE THE READ ITSELF WAS TAKEN ON (the same review): an
+            # unchanged page is asked again when its `asked` is out of
+            # FRESH_DAYS, and one flaky answer there must not stop that ask
+            # until the read ages out - the read on file is of that very page,
+            # so asked again it is likely read again, and the roles renewed
+            keys = [k for k in keys if k.rsplit(":", 1)[-1] != own]
+            # ROLES ON FILE ONLY (a fifth blind review): a none read so kept
+            # would stay "no roles listed" under the name of a company whose
+            # page now lists roles, for the rest of its fortnight, on one flaky
+            # answer - the worst thing the board can say. Its page is asked
+            # each night, as before, until an answer reads.
+            if keys and prior.get("kind") == "listings":
+                seen = [x for x in (prior.get("unread_hashes") or [])
+                        if isinstance(x, str) and x not in keys]
+                prior["unread_hashes"] = (seen + keys)[-UNREAD_KEEP:]
             return outcome(prior, False)
         if res["kind"] == "listings" and prior and prior.get("kind") == "listings":
             res = self._steady(prior, page, res)
         return outcome(self._keep(cid, url, page, res, h, hop), True)
+
+    def _hand_over(self, cid: str, page: dict) -> dict:
+        """The page, with what is on file for the company handed to the judge
+        (none_rule's _filled_refused): the titles of the roles on file, and
+        whether a none read is."""
+        e = self.cache.get(cid) or {}
+        page["on_file"] = [str(r.get("title") or "") for r in (e.get("roles") or [])
+                           if isinstance(r, dict)] if e.get("kind") == "listings" else []
+        page["none_on_file"] = e.get("kind") == "none_posted"
+        return page
+
+    def _ask(self, cid: str, page: dict):
+        """ask() of this company's page, handed over (_hand_over)."""
+        return ask(self._hand_over(cid, page), self.budget, model=self.model)
+
+    def _could_say_none(self, cid: str, page: dict) -> bool:
+        """Could an answer tonight read this page, answered before without a
+        read, as listing nothing? A line the wide test hears (says_nothing_open)
+        that none_rule, as the quote, would take on this page as it stands -
+        so a page whose sentence the rule refuses (an "all filled" line beside
+        a part's heading, a frame, a link about jobs elsewhere) is not bought
+        again every night for an answer that cannot stand (a fourth blind
+        review: 14 calls in 15 nights). With the unquoted arm on, an answer
+        with no quote too, as none_rule judges it (a fifth blind review: a
+        shortcut there bought refused pages nightly and skipped pages the arm
+        would read)."""
+        cands = {q.strip() for ln in _nothing_open_lines(page, self.names.get(cid) or "")
+                 for q in {ln, *_PIECES.split(ln), *re.split(r"(?<=[.!?])\s+", ln)}} - {""}
+        if unquoted_allowed():
+            cands.add("")
+        if not cands:
+            return False
+        pg = self._hand_over(cid, page)
+        return any(none_rule({"page_kind": "none_posted", "roles": [], "none_quote": q}, pg)[0]
+                   for q in sorted(cands))
+
+    def _touch(self, e: dict, key: str) -> None:
+        """A key just matched goes last, so UNREAD_KEEP drops the page asked
+        longest ago, not one skipped tonight (a second blind review: an
+        unchanged plain page beside a drawn page that moved nightly was pushed
+        out, and billed, every fifth night)."""
+        seen = e.get("unread_hashes")
+        if isinstance(seen, list) and key in seen:
+            seen.remove(key)
+            seen.append(key)
+
+    def _answered_unread(self, e, key: str) -> bool:
+        """This page, as it is tonight (hash `h`), was asked while the read on
+        file stood, and its answer was no read (_record's `unread_hashes`):
+        asked again it would buy the same answer. Only while that read is
+        inside FRESH_DAYS by its own `checked` - the day it ages out, the page
+        is asked as any other is. `key`: _unread_key of the page."""
+        return bool(e) and e.get("kind") == "listings" and fresh(e.get("checked"), self.today) \
+            and isinstance(e.get("unread_hashes"), list) and key in e["unread_hashes"]
 
     def _steady(self, prior: dict, page: dict, res: dict) -> dict:
         """`res` with the place the answer on file gave a role put back where
@@ -3988,6 +4318,16 @@ class Reader:
                 e["checked"] = self.today
                 return outcome(e, True)
             return self._draw(cid, url, e, e)      # still waiting on a browser
+        if not (e or {}).get("hop") and self._answered_unread(e, _unread_key(page, h)):
+            self._touch(e, _unread_key(page, h))
+            # (not again: an entry off a drawn page that READ went to its draw
+            # above) ASKED BEFORE, ANSWERED WITHOUT A READ, while the read on
+            # file stands: the plain call is not bought again. The page is
+            # drawn as it was that night; a drawn page answered the same way
+            # is not asked either (_draw), and the read on file is carried -
+            # unless it now says nothing is open, when it is asked (_draw).
+            self._count(ANSWERED_UNREAD)
+            return self._draw(cid, url, e, None)
         if again and says_nothing_open(page, name=self.names.get(cid) or ""):
             # NOT ASKED (a design review, 2026-12-16): a plain list beside
             # words that say nothing is open is never kept (its markup can
@@ -3998,7 +4338,7 @@ class Reader:
             return self._draw(cid, url, e, None)
         if not self.budget.full():
             self._turn(cid, url)
-        res = ask(page, self.budget, model=self.model)
+        res = self._ask(cid, page)
         if res is None:
             self._count("not asked")
             return self._carry(cid, url)
@@ -4084,9 +4424,33 @@ class Reader:
             # as a first hop would be (a fifth blind review) - all in _hop
             got = self._hop(cid, url, e, page, h, None, settle)
             return got if got is not None else settle()
-        res = ask(page, self.budget, model=self.model)
+        skip = not (e or {}).get("hop") and self._answered_unread(e, _unread_key(page, h))
+        resay = False
+        if skip and self._could_say_none(cid, page):
+            # ...BUT A PAGE THAT NOW SAYS NOTHING IS OPEN IS ASKED (a blind
+            # review, 2026-12-16): one flaky answer the night a page changed to
+            # "We have no open positions at this time." kept its old roles up
+            # for the rest of the fortnight, where they had come off the next
+            # night. The one wide test hears the line, and only a line
+            # none_rule would take as the quote on this page lifts the skip
+            # (_could_say_none): one it refuses would be refused again.
+            skip, resay = False, True
+        if skip:
+            # ASKED BEFORE, ANSWERED WITHOUT A READ, while the read on file
+            # stands (_record): no call, and the read on file is carried,
+            # marked not read tonight. (Never an entry whose roles were read
+            # one link away: its careers page is asked when it changes, and
+            # _hop holds its LIST page to that page's own hash.)
+            self._count(ANSWERED_UNREAD)
+            self._touch(e, _unread_key(page, h))
+            res = None
+        else:
+            res = self._ask(cid, page)
+            if resay and res is not None:
+                self._count(ASKED_SAYS_NONE)
         if res is None:
-            self._count("not asked")
+            if not skip:
+                self._count("not asked")
             if e and e.get("hop") and e.get("kind") in READ \
                     and _hop_key(self._follow(cid, url, page, e)) != _hop_key(e["hop"]):
                 # NO CALL CAME BACK FOR A CAREERS PAGE THAT CHANGED, AND IT NO
@@ -4115,7 +4479,8 @@ class Reader:
             got = self._hop(cid, url, e, page, h, res, settle)
             if got is not None:
                 return got
-        return self._record(cid, url, page, res, h)
+        return self._record(cid, url, page, res, h,
+                            also=fallback if isinstance(fallback, tuple) else None)
 
     def _led_elsewhere(self, cid: str, url: str, e: dict, h: str, res, why: str):
         """The roles on file were read one link from the careers page (`hop`),
@@ -4274,10 +4639,23 @@ class Reader:
             return outcome(kept, True)
         if paged(page):
             return hold()
-        got = ask(page, self.budget, model=self.model)
+        resay = False
+        if same and self._answered_unread(e, _unread_key(page, h2)):
+            if self._could_say_none(cid, page):
+                resay = True                    # (asked: see _draw)
+            else:
+                # THE LIST PAGE, ASKED BEFORE AND ANSWERED WITHOUT A READ while
+                # the roles read off it stand (_record keeps the list page's
+                # hash): not bought again; what stands is what stood that night
+                self._count(ANSWERED_UNREAD)
+                self._touch(e, _unread_key(page, h2))
+                return None if res is not None else settle()
+        got = self._ask(cid, page)
         if got is None:
             self._count("not asked")
             return settle()
+        if resay:
+            self._count(ASKED_SAYS_NONE)
         if short_of_count(page, got):
             return hold()               # it says there are more than were read
         return self._record(cid, url, page, got, h, (_hop_key(to), h2))

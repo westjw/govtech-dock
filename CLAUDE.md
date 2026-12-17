@@ -10389,10 +10389,119 @@ produced nothing", which the board counts as not read.
   where dropping only on no link passed every check) - loses the roles read
   one link away that night (`Reader._draw`, `_led_elsewhere`; its own
   "unclear" on file, nothing followed): carried, they stayed beside its
-  "none" for 13 nights. Not built: a list one link away that answers
-  "unclear" over the roles read off it keeps them and is asked again each
-  night inside the fortnight (`_record` keeps the read on file, and its old
-  `hop_hash` with it).
+  "none" for 13 nights. A list one link away that answers "unclear" or is
+  refused over the roles read off it keeps them, and is NOT asked again while
+  they stand (the item below: its hash joins `unread_hashes`).
+- **A page answered without a read while the read on file stands is not asked
+  again, and billed, every night (owner, 2026-12-16, of the open problem
+  reader-rejected-keeps-read-rebills: "kinda a and b").** `Reader._record`
+  keeps a read inside FRESH_DAYS when tonight's answer says nothing about the
+  page (refused, unclear, not a careers page) - one flaky call must not take a
+  company's roles down - but it left the page's hash where the read was taken,
+  so a page that changed was asked again every night until the read aged out:
+  up to FRESH_DAYS paid calls, two a night for a page read plain, and one a
+  night for a list one link away. (a) For ROLES ON FILE (a listings read; a
+  fifth blind review: a none read so kept said "no roles listed" under the
+  name of a company whose page now listed roles, for the rest of its
+  fortnight, on one flaky answer - its page is asked each night, as before,
+  until an answer reads), the pages just asked join the entry's
+  `unread_hashes` (ENTRY_KEYS; UNREAD_KEEP of them, hashes only, a plain
+  page's marked UNREAD_PLAIN so it never stands for a drawn page that hashes
+  alike: `_unread_key`) and are not asked again while the read stands
+  (`_answered_unread`; counted as ANSWERED_UNREAD): a plain page so answered
+  goes to its draw (asked if the drawn page is new), a drawn page so answered
+  is carried, and a list page one link away is not asked (`_hop`); a key
+  matched goes last (`_touch`), so UNREAD_KEEP drops the page asked longest
+  ago, not one skipped tonight. Kept: the
+  plain page too when its drawn page was then asked (`_record`'s `also`: plain
+  and drawn text differ, the plain one carrying the <title>); for roles read
+  one link away ONLY THE LIST PAGE'S (their careers page is never skipped: it
+  is asked when it changes, and `_hop` keeps or drops the roles); NEVER THE
+  PAGE THE READ ITSELF WAS TAKEN ON (`hash`, or `hop_hash`), whose re-ask when
+  its `asked` ages out stands, so one flaky answer there does not leave the
+  roles unconfirmed. A PAGE SO ANSWERED THAT NOW SAYS NOTHING IS OPEN IS
+  ASKED (ASKED_SAYS_NONE, counted when an answer comes back), a list page one
+  link away too: one flaky answer the night a page changed to "We have no
+  open positions at this time." had kept its old roles up for the fortnight.
+  "Says nothing is open" is a line the wide test hears (`says_nothing_open`)
+  that `none_rule`, as the quote, would take on that page as it stands, the
+  roles on file handed over (`_could_say_none`; with the unquoted arm on, an
+  answer with no quote too, as none_rule would judge it): a page whose line
+  the rule refuses would be refused
+  again, and was bought every night for it (a fourth blind review: 14 calls
+  in 15 nights). Such a page is asked each night, as before this rule, until
+  its answer reads. The read's own `checked` is
+  never moved: its roles leave the board when its fortnight is out, and the
+  page is asked then. A page that changes again is asked again. A paid
+  answer that was cut off or not JSON is remembered too, as ask() already
+  remembers it for a page with no read on file. (b) A QUOTE THAT SAYS, WHOLE,
+  THAT EVERY OPENING IS FILLED, OR EVERY APPLICATION OR THE COMPANY'S HIRING
+  CLOSED, says nothing is open (`_FILLED_WHOLE`, `_all_filled` in `says_none`;
+  `_filled_in` in the wide test): "All positions have been filled.", "All of
+  our open roles are now filled.", "Our positions have all been filled.",
+  "Every position has been filled.", "We have filled all of our open
+  positions.", "Applications for all positions are closed.", "All
+  applications have now closed.", "Hiring is closed for now." -
+  with a time phrase and any marks after it, and at most a courtesy sentence
+  beside it ("Thank you for your interest.", "Please check back later.").
+  ONLY THE PAGE-WIDE FORMS (a blind review): the bare "Applications are
+  closed." and "Positions have been filled." are what a role's own card says
+  under its title, and took a page's open roles down with the closed one; a
+  sentence split at "U.S." or after "Summer internships!" left a bare part.
+  So "All engineering positions have been filled.", "This position has been
+  filled.", "All U.S. positions have been filled.", "Positions are all
+  filled." and "..., but we are hiring drivers" are judged as before. AND IT
+  TAKES DOWN THE ROLES ON FILE, AND ONLY OFF A PAGE THAT NO LONGER SHOWS THEM
+  (a second blind review: such a sentence quoted out of a longer line, under
+  a section's heading or as a multi-seat card's status took a page's listed
+  open roles down, and the sentence alone cannot say whose openings it means).
+  `none_rule` asks `_filled_refused` of a quote taken only so: its LINE of the
+  page must say it whole (FILLED_NOT_A_LINE), the reader must have roles on
+  file for the company (`Reader._ask` hands their titles over as
+  page["on_file"]; FILLED_NO_ROLES - so a page never read is judged as
+  before), and none of those titles may still be on the page
+  (FILLED_ROLE_STILL_ON_PAGE); a new role's title line is `hidden_list`'s
+  refusal, as for every quote. NOT IN A ROLE'S CARD: no place ("Austin,
+  TX", "Location: Dallas") on the line right above or right below it
+  (FILLED_IN_A_CARD; a fourth blind review: a card's status beside new cards
+  whose trade titles no rule hears). AND NO PART OF THE PAGE NAMED BESIDE IT
+  (FILLED_SCOPED; a third blind review: "Seasonal Positions" / the line /
+  "Year-Round Positions" took down roles a list the script did not draw
+  still held): no other HEADING - at most ten words, ending no sentence, no
+  link's words, no menu (|, ·, •), no address, no "Equal Opportunity" or
+  "job alerts" - names openings or internships or is a list's control
+  ("Load more", LISTISH), and no line says the company is hiring now or
+  posts its openings elsewhere; the list's own heading RIGHT ABOVE it, past
+  courtesies ("Current Openings", LISTISH, or one made only of a list's
+  words, "Career Opportunities", "Positions Available": _LIST_ONLY_HEADING;
+  six words at most), a line that says nothing is open, a second filled
+  line and a courtesy may. Measured by a fifth blind review on 58 realistic
+  careers pages: no page where the line is a part's was taken where "We have
+  no open positions at this time." in its place would not be (nor in a
+  6,000-page fuzz); 9 of 30 plainly closed pages were taken before its two
+  fixes, the rest refused - the safe way: the roles stay to their fortnight,
+  asked once. SENTENCES ARE NOT
+  HEADINGS: a fourth blind review found the third round's cut, which heard
+  any line with an opening's word, refused nearly every real careers page
+  ("Acme Gov is an Equal Opportunity Employer.", "Please check back later
+  for new job openings.", a footer's "Jobs"), so the page that said all were
+  filled kept its roles and was asked nightly, as before. A list announced
+  in a sentence ("View our current openings below.") is answered by the line
+  only as the very next line (`_announced`). A none read the line put on
+  file is renewed by the same line (page["none_on_file"]), so an unchanged
+  page is asked once a fortnight, not nightly once its `asked` ages out. A careers page that says so, whole, after its
+  roles on file came off it is quoted as none_posted and those roles leave the
+  board that night (`none_rule`'s other tests stand: no job-shaped link,
+  drawn, no hidden list). Pinned by `check_page_reader_does_not_buy_an_unread_answer_again`,
+  `check_page_reader_takes_every_opening_filled_as_nothing_open` and the
+  filled grid of `check_page_reader_the_wide_test_hears_every_none_the_quote_test_takes`;
+  fifty-six broken readers (each defect the five reviews found, put back,
+  and each guard and exemption taken out or widened on its own) fail them.
+  Measured on file 2026-12-16: none of the 630 page reads carries a filled or
+  closed quote, so (b) guards a case not yet seen; (a) is the one that pays
+  (408 entries' last answer was unclear or refused).
+  Not built, waiting on his word of where it shows: a record of when a
+  company's roles are reposted and when they come off.
 - **One wide test decides every hop and every plain-first ask (a design
   review, 2026-12-16).** "Says nothing is open" is ONE test,
   `says_nothing_open`, over every line of the page's WHOLE text (`all_text`,

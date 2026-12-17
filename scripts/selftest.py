@@ -109629,10 +109629,12 @@ def check_page_reader_small_rules_each_have_a_case() -> int:
     # ---- the cache file ---------------------------------------------------------
     # (`hop` and `hop_hash`, 2026-12-16: the address of the page one link from the
     # careers page that an answer was read off, and that page's hash - an address
-    # on the company's own site and a hash, no text of it)
+    # on the company's own site and a hash, no text of it; `unread_hashes`, the
+    # same day: the hashes of pages answered without a read while the read on
+    # file stood, so they are not asked and billed again - hashes, no text)
     if pr.ROLE_KEYS != ("title", "location", "url") or set(pr.ENTRY_KEYS) != {
             "url", "via", "hash", "kind", "roles", "dropped", "why", "asked", "checked", "tried",
-            "hop", "hop_hash"}:
+            "hop", "hop_hash", "unread_hashes"}:
         errors += fail(f"what a cache entry may hold changed ({pr.ENTRY_KEYS}, roles "
                        f"{pr.ROLE_KEYS}): these are everything of a page that can reach a "
                        f"PUBLIC repository, and no field of them carries page text beyond a "
@@ -114039,7 +114041,11 @@ def check_page_reader_asks_no_call_when_its_careers_page_no_longer_leads_to_its_
                        f"{e.get('hop')!r}. Want the old roles gone and its own 'unclear' on file")
     # STILL LEADING THERE, ITS HASH IS KEPT UP: the careers page changed and its
     # list changed and answered "unclear" (the roles on file kept, _record); the
-    # night after, both as they were, only the list is asked again
+    # night after, both as they were, NEITHER is asked again - the careers page's
+    # hash is kept up here, and the list page's joins unread_hashes (owner,
+    # 2026-12-16, "kinda a and b": a page answered without a read while the read
+    # on file stands is not bought again; this block had pinned the list asked
+    # every night)
     more = _pr_view(_PR_HOP_ROLES.replace("Remote (U.S.)\n", "Remote (U.S.)\nPermit Clerk\nDenver, CO\n"),
                     _PR_HOP_ROLE_LINKS, drawn=True, url=_PR_HOP_LIST)
     moved = _pr_hop_careers(text="We moved into a new office this year.")
@@ -114050,10 +114056,10 @@ def check_page_reader_asks_no_call_when_its_careers_page_no_longer_leads_to_its_
         o, rd, asked, fetched = _pr_hop_night(_pr_hop_pages(hop=more, careers=moved), flaky,
                                               cache=cache, today=day)
         seq.append((asked, len(o.get("roles") or [])))
-    if seq != [([_PR_HOP_CAREERS, _PR_HOP_LIST], 2), ([_PR_HOP_LIST], 2)]:
+    if seq != [([_PR_HOP_CAREERS, _PR_HOP_LIST], 2), ([], 2)]:
         errors += fail(f"a careers page that changed, whose list changed and answered 'unclear', "
                        f"over two nights: (asked, roles) {seq}. Want the roles on file kept, and "
-                       f"the careers page not asked again the second night")
+                       f"neither page asked again the second night")
     return errors
 
 
@@ -114189,6 +114195,46 @@ def check_page_reader_the_wide_test_hears_every_none_the_quote_test_takes() -> i
               "Applications have closed.", "We have no current hiring needs."):
         if not pr.says_nothing_open({"all_text": s, "text": s}):
             errors += fail(f"the wide test does not hear {s!r}")
+    # ...AND EVERY "ALL FILLED" OR "CLOSED" QUOTE THE QUOTE TEST TAKES (the owner's
+    # (b), 2026-12-16; a blind review found the wide test deaf to "filled…" and
+    # "filled!!", which the quote test took): a grid of subjects, verbs, time
+    # phrases and marks after them, alone, with a courtesy sentence, under a
+    # heading on its line, and beside a sentence that says something is open
+    subjects = ("All positions", "All of our positions", "All the open roles", "All job openings",
+                "All vacancies", "Our positions")
+    verbs = ("have been filled", "have now been filled", "have already been filled",
+             "are filled", "are now filled", "are currently filled", "have all been filled",
+             "are all filled")
+    closed = ("Applications for all positions are closed", "All applications are now closed",
+              "Applications are closed for all open roles", "Hiring is closed",
+              "Our hiring has been closed", "Every position has been filled",
+              "Every open role is now filled", "We have filled all of our open positions",
+              "All applications have now closed", "Applications for all roles have closed")
+    sentences = [f"{s} {v}" for s in subjects for v in verbs] + list(closed)
+    grid = [f"{s}{tm}{mark}" for s in sentences
+            for tm in ("", " at this time", " for now", " until further notice")
+            for mark in (".", "!", "!!", "...", "\u2026", "", ":", ";")]
+    grid += [f"{c} {s}." for s in sentences[:12] for c in ("Thank you for your interest.",
+                                                          "Thanks!")]
+    grid += [f"{s}. Please check back later." for s in sentences[:12]]
+    taken = 0
+    missed = 0
+    for s in grid:
+        for ln in (s, f"Update: {s}", f"{s} Apply now.", f"We are hiring! {s}"):
+            pieces = [ln] + re.split(r"(?<=[.!?])\s+", ln)
+            if not any(pr.says_none(pr._norm(x)) and pr._whole(pr._norm(x), ln) for x in pieces):
+                continue
+            taken += 1
+            if not pr.says_nothing_open({"all_text": ln, "text": ln}):
+                missed += 1
+                if missed <= 5:
+                    errors += fail(f"the quote test takes a quote of {ln!r} and the wide test "
+                                   f"does not hear the line")
+    if taken < 1000:
+        errors += fail(f"setup: the quote test takes only {taken} lines of the filled grid; the "
+                       f"grid no longer probes it")
+    if missed > 5:
+        errors += fail(f"...and {missed - 5} more lines of the filled grid")
     return errors
 
 
@@ -115142,6 +115188,806 @@ def check_page_reader_a_hop_on_file_is_asked_whatever_its_careers_page_answers()
         errors += fail(f"a careers page whose roles were read one link away changed, answered "
                        f"not_a_careers_page, saying nothing of the sort: (roles, calls) {seq}; want "
                        f"its list confirmed, the careers page asked once")
+    return errors
+
+
+def check_page_reader_does_not_buy_an_unread_answer_again() -> int:
+    """A PAGE ANSWERED WITHOUT A READ WHILE THE READ ON FILE STANDS IS NOT ASKED
+    AGAIN, AND BILLED, EVERY NIGHT (owner, 2026-12-16, of the two ways the open
+    problem reader-rejected-keeps-read-rebills offered: "kinda a and b").
+    Reader._record keeps a read inside FRESH_DAYS when tonight's answer says
+    nothing about the page (refused, unclear, not a careers page) - one flaky
+    call must not take a company's roles down - but it left the page's hash
+    where the read was taken. So a page that changed was asked again every
+    night until the read aged out: up to FRESH_DAYS paid calls, and TWO a night
+    for a page read plain (its plain answer, then its drawn one). Now the
+    pages so answered are kept on the entry (`unread_hashes`) and not asked
+    again while the read stands; the read's own `checked` is never moved, so
+    its roles still leave the board when its fortnight is out, and the page is
+    asked then. A page that changes again is asked again.
+
+    And what a blind review of the first cut found (2026-12-16), each pinned:
+    the plain page's own hash is kept when its drawn page is asked too (plain
+    and drawn text differ on a real page: the plain one carries the <title>);
+    a plain page's is told from a drawn page's; a drawn page whose plain page
+    was so answered is still drawn and asked when it is new; the page the read
+    itself was taken on is never kept (its fortnightly re-ask stands); a page
+    that now says nothing is open is asked; for roles read one link away only
+    the LIST page's hash is kept, and a list that changes again is asked."""
+    import page_reader as pr
+    errors = 0
+    co = {"id": "selftest-pr-rebill", "website": "https://acmegov.example.invalid",
+          "ats": {"type": "html", "ref": _PR_HOME}}
+    moved = _PR_LISTING + "\nWe moved to a new office by the river this year."
+
+    def fresh_pages():
+        # a real page's plain text carries its <title>, which its drawn text does not
+        return {_PR_HOME: {"plain": _pr_view("Careers | Acme Gov\n" + moved, _PR_LISTING_LINKS),
+                           "drawn": _pr_view(moved, _PR_LISTING_LINKS, drawn=True)}}
+    # an answer the page does not bear out: refused (no role of it is on the page)
+    made_up = {"page_kind": "listings", "none_quote": "", "roles": [
+        {"title": "Chief Wizard of Permits", "location": "", "url": ""}]}
+    not_careers = {"page_kind": "not_a_careers_page", "roles": [], "none_quote": ""}
+    roles = [{"title": "Analytics Engineer", "location": "Remote (U.S.)", "url": ""},
+             {"title": "Senior Account Executive, Public Sector", "location": "Austin, TX",
+              "url": "https://acmegov.example.invalid/careers/ae"}]
+
+    def on_file(via, asked="2026-11-27", checked="2026-11-27"):
+        return {co["id"]: {"url": _PR_HOME, "via": via, "hash": "0" * 64, "kind": "listings",
+                           "roles": [dict(r) for r in roles], "dropped": 0, "why": "",
+                           "asked": asked, "checked": checked, "tried": asked}}
+
+    def night(w, cache, day):
+        before = len(w.asks)
+        rd = pr.Reader(cache, today=day, budget=pr.Budget(), homes={co["id"]: co["website"]})
+        o = rd.read(co["id"], _PR_HOME) or {}
+        return o, rd, len(w.asks) - before
+    for label, answer in (("refused", made_up), ("unclear", _PR_UNCLEAR_ANSWER),
+                          ("not a careers page", not_careers)):
+        for via, per_night in (("plain", 2), ("drawn", 1)):
+            pages = fresh_pages()
+            cache = on_file(via)
+            seq = []
+            with _pr_world(pages, lambda user: answer) as w:
+                for day, change in (("2026-11-29", None), ("2026-11-30", None),
+                                    ("2026-12-05", None),
+                                    ("2026-12-06", "\nOur benefits start on day one."),
+                                    ("2026-12-07", None), ("2026-12-11", None)):
+                    if change:
+                        for how in ("plain", "drawn"):
+                            pages[_PR_HOME][how] = dict(pages[_PR_HOME][how],
+                                                        text=pages[_PR_HOME][how]["text"] + change)
+                    o, rd, calls = night(w, cache, day)
+                    seq.append((day[5:], calls, len(o.get("roles") or []),
+                                rd.stats.get(pr.ANSWERED_UNREAD, 0) > 0))
+                pr.save_cache(cache, w.tmp / "kept.json")
+                kept = json.loads((w.tmp / "kept.json").read_text()).get(co["id"]) or {}
+            want = [("11-29", per_night, 2, False), ("11-30", 0, 2, True), ("12-05", 0, 2, True),
+                    ("12-06", per_night, 2, False), ("12-07", 0, 2, True),
+                    # the read's fortnight is out (asked and checked 11-27): asked, and
+                    # its roles leave the board with the answer on file
+                    ("12-11", per_night, 0, False)]
+            if seq != want:
+                errors += fail(f"a careers page read {via}, whose read on file stands while the "
+                               f"page changed and its answer is {label}: (night, calls, roles, "
+                               f"counted) {seq}; want {want}. A page answered without a read is "
+                               f"not asked again while that read stands, and the read is never "
+                               f"made younger")
+            if kept.get("kind") in pr.READ or kept.get("unread_hashes"):
+                errors += fail(f"a careers page read {via} whose read aged out and whose answer "
+                               f"is {label} again is on file as {kept.get('kind')} with "
+                               f"unread_hashes {kept.get('unread_hashes')}; want that answer on "
+                               f"file and no hashes")
+    # ...A PLAIN PAGE SO ANSWERED, WHOSE DRAWN PAGE IS NEW: drawn and asked
+    pages = fresh_pages()
+    cache = on_file("plain", asked="2026-12-10", checked="2026-12-10")
+    mode = {"say": made_up}
+    seq = []
+    with _pr_world(pages, lambda user: mode["say"]) as w:
+        o, rd, calls = night(w, cache, "2026-12-12")
+        seq.append((calls, len(o.get("roles") or [])))
+        pages[_PR_HOME]["drawn"] = dict(pages[_PR_HOME]["drawn"],
+                                        text=pages[_PR_HOME]["drawn"]["text"] + "\nNew perks.")
+        mode["say"] = _PR_LISTING_ANSWER
+        before = len(w.fetched)
+        o, rd, calls = night(w, cache, "2026-12-13")
+        seq.append((calls, len(o.get("roles") or [])))
+        drew = [f for f in w.fetched[before:] if f[0] == "drawn"]
+    e = cache.get(co["id"]) or {}
+    if seq != [(2, 2), (1, 2)] or not drew or e.get("asked") != "2026-12-13":
+        errors += fail(f"a careers page read plain, its plain and drawn pages answered without a "
+                       f"read, then its drawn page new: (calls, roles) {seq}, drew {drew}, asked "
+                       f"{e.get('asked')}; want the plain page not asked again, the new drawn "
+                       f"page drawn and asked, and its read on file dated 12-13")
+    # ...THE PAGE THE READ ITSELF WAS TAKEN ON is asked again when its `asked`
+    # ages out, and one flaky answer there does not stop the next night's ask
+    pages = {_PR_HOME: {"plain": _pr_view("a shell"),
+                        "drawn": _pr_view(moved, _PR_LISTING_LINKS, drawn=True)}}
+    cache = {}
+    mode = {"say": _PR_LISTING_ANSWER}
+    seq = []
+    with _pr_world(pages, lambda user: mode["say"]) as w:
+        for day, say in (("2026-11-01", _PR_LISTING_ANSWER), ("2026-11-10", _PR_LISTING_ANSWER),
+                         ("2026-11-17", _PR_UNCLEAR_ANSWER), ("2026-11-18", _PR_LISTING_ANSWER)):
+            mode["say"] = say
+            o, rd, calls = night(w, cache, day)
+            seq.append((day[5:], calls, len(o.get("roles") or []),
+                        list((cache.get(co["id"]) or {}).get("unread_hashes") or [])))
+    want = [("11-01", 1, 2, []), ("11-10", 0, 2, []), ("11-17", 1, 2, []), ("11-18", 1, 2, [])]
+    if seq != want or (cache.get(co["id"]) or {}).get("asked") != "2026-11-18":
+        errors += fail(f"an unchanged careers page asked again as its read's `asked` aged out, "
+                       f"answered 'unclear' once: (night, calls, roles, unread_hashes) {seq}; want "
+                       f"{want} and its read renewed on 11-18 - the page the read was taken on is "
+                       f"never held as answered without one")
+    # ...A PAGE THAT NOW SAYS NOTHING IS OPEN is asked, so its roles go
+    pages = {_PR_HOME: {"drawn": _pr_view(_PR_NONE, drawn=True)}}
+    cache = on_file("drawn", asked="2026-12-10", checked="2026-12-10")
+    seq = []
+    with _pr_world(pages, lambda user: mode["say"]) as w:
+        for day, say in (("2026-12-12", _PR_UNCLEAR_ANSWER), ("2026-12-13", _PR_NONE_ANSWER)):
+            mode["say"] = say
+            o, rd, calls = night(w, cache, day)
+            seq.append((day[5:], calls, o.get("kind"), len(o.get("roles") or [])))
+    want = [("12-12", 1, "listings", 2), ("12-13", 1, "none_posted", 0)]
+    if seq != want or not rd.stats.get(pr.ASKED_SAYS_NONE):
+        errors += fail(f"a careers page with roles on file that changed to say 'We have no open "
+                       f"positions at this time.', answered 'unclear' that night: (night, calls, "
+                       f"kind, roles) {seq}; want {want} - a page the wide test hears is asked "
+                       f"again (ASKED_SAYS_NONE), and its roles leave that night")
+    # ...ROLES READ ONE LINK AWAY: the LIST page is what is asked, so its hash is
+    # what is kept, and a careers page's never is
+    cid = _PR_HOP_CO["id"]
+    changed = _pr_view(_PR_HOP_ROLES + "\nWe moved to a new office this year.", _PR_HOP_ROLE_LINKS,
+                       drawn=True, url=_PR_HOP_LIST)
+    again = _pr_view(_PR_HOP_ROLES + "\nWe moved again, to the old mill.", _PR_HOP_ROLE_LINKS,
+                     drawn=True, url=_PR_HOP_LIST)
+    for label, answer in (("refused", made_up), ("unclear", _PR_UNCLEAR_ANSWER)):
+        hop_cache: dict = {}
+        _pr_hop_night(_pr_hop_pages(), {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER,
+                                        _PR_HOP_LIST: _PR_HOP_ROLES_ANSWER},
+                      cache=hop_cache, today="2026-12-16")
+        if (hop_cache.get(cid) or {}).get("hop") != _PR_HOP_LIST:
+            return errors + fail(f"setup: a careers page's roles read one link away came out "
+                                 f"{hop_cache}")
+        hop_seq = []
+        nights = [("2026-12-17", None, changed, answer), ("2026-12-18", None, changed, answer),
+                  ("2026-12-19", None, changed, answer)]
+        # the careers page changes every night (answered "unclear", so asked), its
+        # list as it was: only the careers page is asked, and only the list's hash kept
+        nights += [(f"2026-12-{d}", f"Updated December {d}.", changed, answer)
+                   for d in (20, 21, 22, 23, 24, 25)]
+        # the list changes again, the careers page as it was: asked
+        nights += [("2026-12-26", "Updated December 25.", again, _PR_HOP_ROLES_ANSWER)]
+        for day, ctext, hop_view, said in nights:
+            careers = _pr_hop_careers(text=ctext) if ctext else None
+            o, rd, asked, fetched = _pr_hop_night(
+                _pr_hop_pages(hop=hop_view, careers=careers),
+                {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER, _PR_HOP_LIST: said},
+                cache=hop_cache, today=day)
+            hop_seq.append((day[5:], [a.rsplit("/", 1)[-1] for a in asked],
+                            len(o.get("roles") or []),
+                            len((hop_cache.get(cid) or {}).get("unread_hashes") or [])))
+        want = ([("12-17", ["open-positions"], 2, 1), ("12-18", [], 2, 1), ("12-19", [], 2, 1)]
+                + [(f"12-{d}", ["careers"], 2, 1) for d in (20, 21, 22, 23, 24, 25)]
+                # read again: a new read on file, which carries no hashes
+                + [("12-26", ["open-positions"], 2, 0)])
+        if hop_seq != want:
+            errors += fail(f"roles read one link away, whose list page changed and is {label}: "
+                           f"(night, asked, roles, hashes kept) {hop_seq}; want {want} - the "
+                           f"list page asked once per change, the careers page when it changes, "
+                           f"and only the list's hash kept")
+    # ...A PLAIN PAGE SO ANSWERED STAYS SKIPPED WHILE ITS DRAWN PAGE MOVES EVERY
+    # NIGHT: a key matched tonight goes last, so UNREAD_KEEP drops the page asked
+    # longest ago (a second blind review: the plain page was billed every 5th night)
+    pages = fresh_pages()
+    cache = on_file("plain", asked="2026-12-01", checked="2026-12-01")
+    plain_asks = []
+    with _pr_world(pages, lambda user: _PR_UNCLEAR_ANSWER) as w:
+        for d in range(2, 12):
+            pages[_PR_HOME]["drawn"] = dict(pages[_PR_HOME]["drawn"],
+                                            text=moved + f"\nVisitors today: {d * 37}")
+            before = len(w.asks)
+            night(w, cache, f"2026-12-{d:02d}")
+            plain_asks += [d for a in w.asks[before:] if "Careers | Acme Gov" in a[1]]
+    if plain_asks != [2]:
+        errors += fail(f"a careers page read plain, its plain page unchanged and its drawn page "
+                       f"moving every night, every answer 'unclear': the plain page was asked on "
+                       f"December {plain_asks}; want only the 2nd")
+    # ...AND THE MIRROR: the drawn page unchanged after its answer, the plain page
+    # moving every night (asked, as it changes) - the drawn page is not asked
+    # again; and a plain page that changes once more, its drawn page skipped, is
+    # asked once and kept (settled) so it is not asked the night after
+    for label, moves, want_drawn, want_calls in (
+            ("the plain page moving every night", range(2, 12), [2], 10 + 1),
+            ("the plain page changing once more on the 3rd", (2, 3), [2], 3)):
+        pages = fresh_pages()
+        cache = on_file("plain", asked="2026-12-01", checked="2026-12-01")
+        drawn_asks = []
+        calls = 0
+        with _pr_world(pages, lambda user: _PR_UNCLEAR_ANSWER) as w:
+            for d in range(2, 12):
+                if d in moves:
+                    pages[_PR_HOME]["plain"] = dict(
+                        pages[_PR_HOME]["plain"],
+                        text="Careers | Acme Gov\n" + moved + f"\nNews item {d * 37}")
+                before = len(w.asks)
+                o, rd, c = night(w, cache, f"2026-12-{d:02d}")
+                calls += c
+                drawn_asks += [d for a in w.asks[before:] if "Careers | Acme Gov" not in a[1]]
+                if (d not in moves) and o.get("fetched"):
+                    errors += fail(f"{label}: night {d} asked nothing and came out as read tonight")
+        if drawn_asks != want_drawn or calls != want_calls:
+            errors += fail(f"a careers page read plain, {label}, every answer 'unclear': the "
+                           f"drawn page asked on December {drawn_asks}, {calls} calls in all; want "
+                           f"{want_drawn} and {want_calls}")
+    # ...ROLES ON FILE ONLY (a fifth blind review): a NONE read on file whose page
+    # now lists roles, answered 'unclear' once, is asked the next night and its
+    # roles published - never "no roles listed" for the rest of the fortnight
+    cache = {co["id"]: {"url": _PR_HOME, "via": "drawn", "hash": "0" * 64,
+                        "kind": "none_posted", "roles": [], "dropped": 0, "why": "quoted",
+                        "asked": "2026-12-01", "checked": "2026-12-01", "tried": "2026-12-01"}}
+    mode = {"say": _PR_UNCLEAR_ANSWER}
+    seq = []
+    with _pr_world({_PR_HOME: {"drawn": _pr_view(_PR_LISTING, _PR_LISTING_LINKS, drawn=True)}},
+                   lambda user: mode["say"]) as w:
+        for d, say in ((2, _PR_UNCLEAR_ANSWER), (3, _PR_LISTING_ANSWER)):
+            mode["say"] = say
+            o, rd, calls = night(w, cache, f"2026-12-{d:02d}")
+            seq.append((d, calls, o.get("kind"), len(o.get("roles") or []),
+                        bool((cache.get(co["id"]) or {}).get("unread_hashes"))))
+    if seq != [(2, 1, "none_posted", 0, False), (3, 1, "listings", 2, False)]:
+        errors += fail(f"a none read on file, its page now listing two roles, answered 'unclear' "
+                       f"the first night: (day, calls, kind, roles, hashes kept) {seq}; want "
+                       f"asked again the next night and the roles published, no hash kept")
+    # ...WITH THE UNQUOTED ARM ON, the gate asks none_rule as it would judge an
+    # answer with no quote too (a fifth blind review): a page the arm would read
+    # as listing nothing is asked; a page every answer of which is refused is not
+    # bought nightly
+    for label, text, says, want in (
+            ("now a page of marketing the arm reads", _PR_MARKETING, _PR_MARKETING_ANSWER,
+             [(1, 1, 2), (2, 1, 0)]),
+            ("now a part's 'all filled' line the rule refuses",
+             "Careers\n" + _PR_CANARY + "\nSeasonal Positions\nAll positions have been "
+             "filled.\nYear-Round Positions\n" + _PR_NONE.split("\n", 3)[3],
+             {"page_kind": "none_posted", "roles": [],
+              "none_quote": "All positions have been filled."},
+             [(1, 1, 2), (2, 0, 2), (3, 0, 2), (4, 0, 2)])):
+        cache = on_file("drawn", asked="2026-11-30", checked="2026-11-30")
+        mode = {"say": _PR_UNCLEAR_ANSWER}
+        seq = []
+        with _pr_unquoted(True), _pr_world({_PR_HOME: {"drawn": _pr_view(text, drawn=True)}},
+                                           lambda user: mode["say"]) as w:
+            for d in range(1, len(want) + 1):
+                mode["say"] = _PR_UNCLEAR_ANSWER if d == 1 else says
+                o, rd, calls = night(w, cache, f"2026-12-{d:02d}")
+                seq.append((d, calls, len(o.get("roles") or [])))
+        if seq != want:
+            errors += fail(f"the unquoted arm on, two roles on file, the page {label}, 'unclear' "
+                           f"the first night: (day, calls, roles) {seq}; want {want}")
+    # ...THE SKIP IS HELD TO THE READ'S `checked`, NOT `asked`: a drawn read
+    # confirmed with no call after it was asked (the commonest shape on file),
+    # whose page changes once `asked` has aged out, is asked once and not again
+    # until `checked` ages out
+    pages = {_PR_HOME: {"plain": _pr_view("a shell"),
+                        "drawn": _pr_view(moved, _PR_LISTING_LINKS, drawn=True)}}
+    cache = {}
+    seq = []
+    with _pr_world(pages, lambda user: mode["say"]) as w:
+        for day, say, change in (("2026-11-20", _PR_LISTING_ANSWER, None),
+                                 ("2026-11-30", _PR_LISTING_ANSWER, None),
+                                 ("2026-12-05", _PR_UNCLEAR_ANSWER, "\nNew perks this winter."),
+                                 ("2026-12-06", _PR_UNCLEAR_ANSWER, None),
+                                 ("2026-12-10", _PR_UNCLEAR_ANSWER, None),
+                                 ("2026-12-13", _PR_UNCLEAR_ANSWER, None),
+                                 ("2026-12-15", _PR_UNCLEAR_ANSWER, None)):
+            mode["say"] = say
+            if change:
+                pages[_PR_HOME]["drawn"] = dict(pages[_PR_HOME]["drawn"],
+                                                text=pages[_PR_HOME]["drawn"]["text"] + change)
+            o, rd, calls = night(w, cache, day)
+            seq.append((day[5:], calls, len(o.get("roles") or [])))
+    want = [("11-20", 1, 2), ("11-30", 0, 2), ("12-05", 1, 2), ("12-06", 0, 2), ("12-10", 0, 2),
+            ("12-13", 0, 2), ("12-15", 1, 0)]
+    if seq != want:
+        errors += fail(f"a drawn read asked 11-20 and confirmed with no call 11-30, its page "
+                       f"changed 12-05 and answered 'unclear': (night, calls, roles) {seq}; want "
+                       f"{want} - not asked again until the read's `checked` ages out")
+    # ...ONE LINK AWAY TOO: the list the read was taken on is asked again when the
+    # read's `asked` ages out, and one flaky answer there does not stop the next
+    # night's ask; and a list page that now says nothing is open is asked, so the
+    # roles read off it go
+    for label, nights in (
+            ("its own list, unchanged, asked as its read ages and answered 'unclear' once",
+             [("2026-12-10", None, None, _PR_HOP_ROLES_ANSWER),
+              ("2026-12-17", None, None, _PR_UNCLEAR_ANSWER),
+              ("2026-12-18", None, None, _PR_HOP_ROLES_ANSWER)]),
+            ("its list changed to say nothing is open, answered 'unclear' that night",
+             [("2026-12-03", "none", None, _PR_UNCLEAR_ANSWER),
+              ("2026-12-04", "none", None, "none")])):
+        hop_cache = {}
+        _pr_hop_night(_pr_hop_pages(), {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER,
+                                        _PR_HOP_LIST: _PR_HOP_ROLES_ANSWER},
+                      cache=hop_cache, today="2026-12-01")
+        hop_seq = []
+        for day, lst, ctext, said in nights:
+            hop_view = None
+            if lst == "none":
+                hop_view = _pr_view("Open positions\nWe have no open positions at this time.\n"
+                                    + _PR_HOP_ABOUT, (("Careers", _PR_HOP_CAREERS),),
+                                    drawn=True, url=_PR_HOP_LIST)
+                if said == "none":
+                    said = {"page_kind": "none_posted", "roles": [],
+                            "none_quote": "We have no open positions at this time."}
+            o, rd, asked, fetched = _pr_hop_night(
+                _pr_hop_pages(hop=hop_view), {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER,
+                                              _PR_HOP_LIST: said},
+                cache=hop_cache, today=day)
+            hop_seq.append((day[5:], [a.rsplit("/", 1)[-1] for a in asked],
+                            len(o.get("roles") or [])))
+        e = hop_cache.get(cid) or {}
+        want = ([("12-10", [], 2), ("12-17", ["careers", "open-positions"], 2),
+                 ("12-18", ["careers", "open-positions"], 2)] if "own" in label
+                else [("12-03", ["open-positions"], 2), ("12-04", ["open-positions"], 0)])
+        if hop_seq != want or ("own" in label and e.get("asked") != "2026-12-18"):
+            errors += fail(f"roles read one link away, {label}: (night, asked, roles) {hop_seq}, "
+                           f"read asked {e.get('asked')}; want {want}"
+                           + (" and the read renewed 12-18" if "own" in label else ""))
+    # ...and a list page so answered stays skipped while it alternates with views
+    # never seen before (a third blind review: _hop's _touch was not pinned)
+    hop_cache = {}
+    _pr_hop_night(_pr_hop_pages(), {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER,
+                                    _PR_HOP_LIST: _PR_HOP_ROLES_ANSWER},
+                  cache=hop_cache, today="2026-12-01")
+    a_asks = []
+    for d in range(2, 13):
+        banner = "A" if d % 2 == 0 else f"B{d}"
+        view = _pr_view(_PR_HOP_ROLES + f"\nThis week: {banner}", _PR_HOP_ROLE_LINKS,
+                        drawn=True, url=_PR_HOP_LIST)
+        o, rd, asked, fetched = _pr_hop_night(
+            _pr_hop_pages(hop=view), {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER,
+                                      _PR_HOP_LIST: _PR_UNCLEAR_ANSWER},
+            cache=hop_cache, today=f"2026-12-{d:02d}")
+        if banner == "A" and any(a.endswith("open-positions") for a in asked):
+            a_asks.append(d)
+    if a_asks != [2]:
+        errors += fail(f"roles read one link away, the list page alternating nightly between one "
+                       f"view answered 'unclear' and views never seen: that view was asked on "
+                       f"December {a_asks}; want only the 2nd")
+    # ...the hashes kept are hashes, a plain page's marked, a few at most, never
+    # the read's own, and they reach the file
+    e = {"url": _PR_HOME, "via": "plain", "hash": "0" * 64, "kind": "listings",
+         "roles": [dict(r) for r in roles], "dropped": 0, "why": "", "asked": "2026-12-10",
+         "checked": "2026-12-10"}
+    rd = pr.Reader({co["id"]: e}, today="2026-12-12", budget=pr.Budget())
+    refused = {"kind": "rejected", "roles": [], "dropped": 0, "why": "selftest"}
+    for i in range(pr.UNREAD_KEEP + 3):
+        rd._record(co["id"], _PR_HOME, pr.prepare(_pr_view(moved + f" {i}", drawn=True)),
+                   dict(refused), f"{i:064x}")
+    rd._record(co["id"], _PR_HOME, pr.prepare(_pr_view(moved)), dict(refused), "0" * 64)
+    want = [f"{i:064x}" for i in range(3, pr.UNREAD_KEEP + 3)]
+    if e.get("unread_hashes") != want or len(e["roles"]) != 2 \
+            or e.get("checked") != "2026-12-10":
+        errors += fail(f"{pr.UNREAD_KEEP + 3} refused drawn answers and one on the read's own "
+                       f"plain page kept unread_hashes {e.get('unread_hashes')}, roles "
+                       f"{len(e['roles'])}, checked {e.get('checked')}; want the last "
+                       f"{pr.UNREAD_KEEP} drawn ones, the roles and the read's own date")
+    rd._record(co["id"], _PR_HOME, pr.prepare(_pr_view(moved + " plain")), dict(refused), "f" * 64)
+    if e.get("unread_hashes", [None])[-1] != pr.UNREAD_PLAIN + "f" * 64:
+        errors += fail(f"a refused plain answer kept {e.get('unread_hashes')}; want its hash "
+                       f"marked {pr.UNREAD_PLAIN!r}")
+    return errors
+
+
+def check_page_reader_takes_every_opening_filled_as_nothing_open() -> int:
+    """A QUOTE THAT SAYS, WHOLE, THAT EVERY OPENING IS FILLED, OR EVERY
+    APPLICATION OR THE COMPANY'S HIRING CLOSED, SAYS NOTHING IS OPEN (owner,
+    2026-12-16: "kinda a and b"; (b) was "take the old roles down on an
+    answer that quotes a filled or closed line"). A careers page that read
+    "All positions have been filled." was answered none_posted with that
+    sentence, and the quote test refused it for want of a negator, so the
+    roles read off the page before stayed on the board beside it.
+
+    ONLY THE PAGE-WIDE FORMS (a blind review, 2026-12-16). The first cut took
+    the bare "Applications are closed." and "Positions have been filled.",
+    which a role's own card says under its title: a page listing Permit Clerk
+    (closed) and Field Inspector (open) lost both. And a sentence split at
+    "U.S." or after "Summer internships!" left a bare "positions have been
+    filled." of a part. So "all" (or "for all positions", or the company's
+    hiring) is wanted, the quote is that sentence and at most a courtesy one,
+    a run of marks after it is taken ("filled…", "filled!!") and the wide test
+    hears every one taken."""
+    import page_reader as pr
+    errors = 0
+    taken = ("All positions have been filled.", "All of our positions have been filled.",
+             "All open positions have now been filled.", "Our positions have all been filled.",
+             "All roles have been filled at this time.", "All job openings have been filled!",
+             "All positions are filled.", "All roles are now filled.",
+             "All positions are currently filled.", "All vacancies are filled.",
+             "All of the open roles are now filled.", "All positions have now been filled\u2026",
+             "All positions have already been filled...", "All positions have been filled!!",
+             "Applications for all positions are closed.",
+             "Applications are closed for all positions.", "All applications are closed.",
+             "Hiring is closed for now.",
+             "Thank you for your interest. All positions have been filled.",
+             "All positions have been filled. Please check back later.",
+             "Thanks so much for your interest! All of the positions have been filled at "
+             "this time. Check back soon for new opportunities.",
+             "Every position has been filled.", "We have filled all of our open positions.",
+             "All applications have now closed.", "Applications for all roles have now closed.",
+             "Thank you for your interest; all positions have been filled.")
+    not_taken = ("All engineering positions have been filled.", "This position has been filled.",
+                 "Engineering roles have been filled.", "Holiday positions have been filled.",
+                 "Our internship positions have been filled for this year.",
+                 "All positions have been filled, but we are hiring Field Technicians.",
+                 "All positions have been filled but one.",
+                 "All positions have been filled. Apply now for our driver roles!",
+                 "Applications for the summer program are closed.",
+                 "Applications are closed on weekends.", "Positions are filled on a rolling basis.",
+                 # what a role's own card says, and a part the sentence split cut off
+                 "Positions have been filled.", "Applications are closed.",
+                 "Applications are now closed.", "Applications have closed.",
+                 "Recruitment has closed.", "All U.S. positions have been filled.",
+                 "Positions are all filled.", "Positions have all been filled.",
+                 "All Sr. positions have been filled.",
+                 "Our Washington, D.C. positions have been filled.",
+                 "Summer internships! Applications are closed.",
+                 "2026 Summer Internship. Applications are closed.",
+                 "In March we opened 40 seasonal roles. All positions have been filled.",
+                 "Thank you for your interest in our Toronto positions. All positions have "
+                 "been filled.")
+    for s in taken:
+        page = pr.prepare(_pr_view("Careers\n" + s, drawn=True))
+        if not pr.says_none(pr._norm(s)) or not pr.says_nothing_open(page):
+            errors += fail(f"{s!r}: says_none {pr.says_none(pr._norm(s))}, the wide test "
+                           f"{pr.says_nothing_open(page)}; want both to take it")
+    for s in not_taken:
+        if pr.says_none(pr._norm(s)):
+            errors += fail(f"{s!r} is taken by the quote test as the page saying nothing is open; "
+                           f"it says so of one kind of role, one role or a part, or says "
+                           f"something is open")
+    # ---- the Reader: the roles on file go the night the page says so ----------
+    co = {"id": "selftest-pr-filled", "website": "https://acmegov.example.invalid",
+          "ats": {"type": "html", "ref": _PR_HOME}}
+    on_file = {"url": _PR_HOME, "via": "drawn", "hash": "0" * 64, "kind": "listings",
+               "roles": [{"title": "Analytics Engineer", "location": "", "url": ""}],
+               "dropped": 0, "why": "", "asked": "2026-12-10", "checked": "2026-12-10"}
+    for said, want in (("All positions have been filled.", ("none_posted", 0)),
+                       ("All engineering positions have been filled.", ("listings", 1))):
+        text = _PR_NONE.replace("We have no open positions at this time.", said)
+        cache = {co["id"]: json.loads(json.dumps(on_file))}
+        with _pr_world({_PR_HOME: {"drawn": _pr_view(text, drawn=True)}},
+                       lambda user: {"page_kind": "none_posted", "roles": [], "none_quote": said}):
+            o = pr.Reader(cache, today="2026-12-16", budget=pr.Budget(),
+                          homes={co["id"]: co["website"]}).read(co["id"], _PR_HOME) or {}
+        if (o.get("kind"), len(o.get("roles") or [])) != want:
+            errors += fail(f"a careers page whose roles are on file now says {said!r}, quoted as "
+                           f"none_posted: came out {o.get('kind')} with "
+                           f"{len(o.get('roles') or [])} role(s); want {want}")
+    # ...and NOTHING BUT THE ROLES ON FILE, AND ONLY OFF A PAGE THAT NO LONGER
+    # SHOWS THEM (a second blind review, 2026-12-16): two trade roles on file (no
+    # job word in either title, so no link is job-shaped), the answer none_posted
+    # quoting the sentence alone. A card's status, a section's, a sentence cut
+    # out of a longer line, and a page with no roles on file are refused.
+    cards = {"url": _PR_HOME, "via": "drawn", "hash": "0" * 64, "kind": "listings",
+             "roles": [{"title": "Permit Clerk", "location": "Austin, TX", "url": ""},
+                       {"title": "Field Inspector", "location": "Dallas, TX", "url": ""}],
+             "dropped": 0, "why": "", "asked": "2026-12-10", "checked": "2026-12-10"}
+    tail = _PR_NONE.split("\n", 3)[3]
+    listed = "Permit Clerk\nAustin, TX\n{s}\nField Inspector\nDallas, TX\nApply by January 15.\n"
+    links = (("Permit Clerk", "https://acmegov.example.invalid/jobs/4471"),
+             ("Field Inspector", "https://acmegov.example.invalid/jobs/4502"))
+    cases = [
+        # a role card's own status, the quote that line
+        (listed.format(s="Applications are closed."), "Applications are closed.", 2),
+        (listed.format(s="Positions are all filled."), "Positions are all filled.", 2),
+        (listed.format(s="All positions have been filled."), "All positions have been filled.", 2),
+        (listed.format(s="Hiring is closed."), "Hiring is closed.", 2),
+        # the filled sentence quoted out of a longer line, the roles listed below
+        ("Thank you for your interest in our Toronto positions. All positions have been "
+         "filled.\n" + listed.format(s="Full-time"), "All positions have been filled.", 2),
+        ("Summer internships! All positions have been filled.\n" + listed.format(s="Full-time"),
+         "All positions have been filled.", 2),
+        ("In March we opened 40 seasonal roles. All positions have been filled.\n"
+         + listed.format(s="Full-time"), "All positions have been filled.", 2),
+        ("Our U.S. positions have all been filled.\n" + listed.format(s="Toronto, ON"),
+         "positions have all been filled.", 2),
+        # a section's line, the roles listed in the next one
+        ("Seasonal Positions\nAll positions have been filled.\nYear-Round Positions\n"
+         + listed.format(s="Full-time"), "All positions have been filled.", 2),
+        # a role on file inside a longer line, under a whole filled line
+        ("All positions have been filled.\nPermit Clerk - Austin, TX\nField Inspector - Dallas, "
+         "TX\n", "All positions have been filled.", 2),
+        ("All positions have been filled.\nStill open: Permit Clerk (Austin, TX) and Field "
+         "Inspector (Dallas, TX)\n", "All positions have been filled.", 2),
+        ("All positions have been filled.\nPermit Clerk | Austin, TX | Apply by January 15\n",
+         "All positions have been filled.", 2),
+        # the page no longer shows the roles on file: they go
+        ("All positions have been filled. Check back soon.\n", "All positions have been filled.", 0),
+        ("Thank you for your interest. All positions have been filled.\n",
+         "All positions have been filled.", 0),
+        # ...unless a line of it reads as a job's title (a new role it lists)
+        ("All positions have been filled.\nGrants Analyst\nAustin, TX\n",
+         "All positions have been filled.", 2),
+    ]
+    for body, quote, kept in cases:
+        text = "Careers\n" + _PR_CANARY + "\nOpen Positions\n" + body + tail
+        cache = {co["id"]: json.loads(json.dumps(cards))}
+        with _pr_world({_PR_HOME: {"drawn": _pr_view(text, links if kept else (), drawn=True)}},
+                       lambda user: {"page_kind": "none_posted", "roles": [], "none_quote": quote}):
+            o = pr.Reader(cache, today="2026-12-16", budget=pr.Budget(),
+                          homes={co["id"]: co["website"]}).read(co["id"], _PR_HOME) or {}
+        if len(o.get("roles") or []) != kept:
+            errors += fail(f"Permit Clerk and Field Inspector on file, the page now "
+                           f"{body.splitlines()[:3]}..., quoted as none_posted {quote!r}: came "
+                           f"out {o.get('kind')} with {len(o.get('roles') or [])} role(s); want "
+                           f"{kept} - a filled or closed line takes down only the roles on file, "
+                           f"off a page that says it whole on its line and no longer shows them")
+    # ...EACH GUARD ON ITS OWN: the role on file (Analytics Engineer) is gone from
+    # the page, and the line is cut out of a longer one, or a new role's title
+    # is a line of the page - refused, the role on file kept; said whole on its
+    # line with nothing else, taken (a new role's title line is hidden_list's refusal)
+    for body, kept in (("Summer internships! All positions have been filled.\nPermit Clerk\n"
+                        "Austin, TX\n", 1),
+                       ("Thank you for your interest in our Toronto positions. All positions "
+                        "have been filled.\nPermit Clerk\nToronto, ON\n", 1),
+                       ("All positions have been filled.\nGrants Analyst\nAustin, TX\n", 1),
+                       ("All positions have been filled.\nSenior Account Executive\n", 1),
+                       # ANOTHER LINE SPEAKS OF OPENINGS (a third blind review): an
+                       # announced list its script did not draw, another section
+                       ("View our current openings below.\nSummer Internship Program\n"
+                        "All positions have been filled.\n", 1),
+                       ("Seasonal Positions\nAll positions have been filled.\n"
+                        "Year-Round Positions\n", 1),
+                       ("All positions have been filled.\nWe are also recruiting drivers - "
+                        "call our office.\n", 1),
+                       ("All positions have been filled.\nCurrent Openings\n", 1),
+                       ("Summer internships! All positions have been filled.\n", 1),
+                       ("Open Positions\nAll positions have been filled.\nCurrent Openings\n", 1),
+                       # (a fourth blind review: each part of the guard on its own) a
+                       # part's heading right above, a list's heading two lines up, a
+                       # long heading, an internship's, an opportunities', a line that
+                       # says they are hiring or post their openings elsewhere, a
+                       # heading far below
+                       ("Seasonal Positions\nAll positions have been filled.\n", 1),
+                       ("Open Positions\nSummer 2026\nAll positions have been filled.\n", 1),
+                       ("Seasonal Positions - view all open roles for summer 2026\n"
+                        "All positions have been filled.\n", 1),
+                       ("Summer Internship Program\nAll positions have been filled.\n", 1),
+                       ("Volunteer Opportunities\nAll positions have been filled.\n", 1),
+                       ("All positions have been filled.\nNow hiring for our new Dallas office "
+                        "- details soon\n", 1),
+                       ("All positions have been filled.\nThank you for your interest. Year-round "
+                        "positions are posted on our county portal.\n", 1),
+                       ("All positions have been filled.\nAcme Gov builds software.\nIt serves "
+                        "cities.\nIt serves counties.\nYear-Round Positions\n", 1),
+                       # IN A ROLE'S CARD (a fourth blind review): new cards whose trade
+                       # titles no rule hears, the line a card's status beside a place
+                       ("Permit Clerk\nAustin, TX\nAll positions have been filled.\n"
+                        "Field Inspector\nDallas, TX\nApply by January 15.\n", 1),
+                       ("Field Inspector\nAll positions have been filled.\nLocation: Dallas\n", 1),
+                       # A LIST ANNOUNCED IN A SENTENCE, the line not the very next one;
+                       # a list's control
+                       ("View our current openings below.\nSummer Program\nAll positions have "
+                        "been filled.\n", 1),
+                       ("All positions have been filled.\nLoad more\n", 1),
+                       # ...but the list's own heading right above it, a line that says
+                       # nothing is open too, a courtesy, a second filled line, and the
+                       # sentences of every careers page (a fourth blind review: the
+                       # first cut refused nearly every real page) may
+                       ("Current Openings\nAll positions have been filled.\n", 0),
+                       ("All positions have been filled.\nWe are not hiring at this time.\n", 0),
+                       ("All positions have been filled. Check back soon.\n", 0),
+                       ("All positions have been filled.\nPlease check back for future openings.\n", 0),
+                       ("All positions have been filled.\nApplications for all positions are "
+                        "closed.\n", 0),
+                       ("All positions have been filled.\nNo open positions\n", 0),
+                       ("All positions have been filled.\nAll roles have been filled\n", 0),
+                       ("All positions have been filled.\nCheck back soon for new openings\n", 0),
+                       # the list's own heading past a courtesy, or made only of a
+                       # list's words (a fifth blind review)
+                       ("Current Openings\nThank you for your interest.\nAll positions have "
+                        "been filled.\n", 0),
+                       ("Career Opportunities\nAll positions have been filled.\n", 0),
+                       ("Positions Available\nAll positions have been filled.\n", 0),
+                       ("Internship Positions\nAll positions have been filled.\n", 1),
+                       ("Current Openings\nSummer crew\nAll positions have been filled.\n", 1),
+                       ("All positions have been filled. Please check back later for new job "
+                        "openings.\n", 0),
+                       ("Current Openings\nAll positions have been filled.\nOur hiring process\n"
+                        "Join our talent network to hear about future opportunities.\n"
+                        "Acme Gov is an Equal Opportunity Employer.\nEqual Employment Opportunity\n"
+                        "Home | Products | Careers | Jobs | Contact\n", 0)):
+        text = "Careers\n" + _PR_CANARY + "\n" + body + tail
+        if body.count("\n") == 1 and body.startswith("Summer"):
+            # the longer line last on the page too: nothing after it to speak of openings
+            text = "Careers\n" + _PR_CANARY + "\n" + tail.rstrip("\n") + "\n" + body
+        cache = {co["id"]: json.loads(json.dumps(on_file))}
+        with _pr_world({_PR_HOME: {"drawn": _pr_view(text, drawn=True)}},
+                       lambda user: {"page_kind": "none_posted", "roles": [],
+                                     "none_quote": "All positions have been filled."}):
+            o = pr.Reader(cache, today="2026-12-16", budget=pr.Budget(),
+                          homes={co["id"]: co["website"]}).read(co["id"], _PR_HOME) or {}
+        if len(o.get("roles") or []) != kept:
+            errors += fail(f"Analytics Engineer on file and gone from the page, which now reads "
+                           f"{body.splitlines()[:2]}, quoted as none_posted 'All positions have "
+                           f"been filled.': came out {o.get('kind')} with "
+                           f"{len(o.get('roles') or [])} role(s); want {kept}")
+    # ...A CAREERS PAGE AS IT IS: its menu's "Jobs" and its hero's "View Open
+    # Positions" (links to its own list), the list's heading right above the
+    # line - taken (a fourth blind review)
+    text = ("Careers\n" + _PR_CANARY + "\nHome\nJobs\nContact\nView Open Positions\nBenefits\n"
+            "Why work at Acme\nCurrent Openings\nAll positions have been filled.\n" + tail)
+    own = (("Home", _PR_HOME.rsplit("/", 1)[0] + "/"), ("Jobs", _PR_HOME + "#current-openings"),
+           ("View Open Positions", _PR_HOME + "#current-openings"))
+    cache = {co["id"]: json.loads(json.dumps(on_file))}
+    with _pr_world({_PR_HOME: {"drawn": _pr_view(text, own, drawn=True)}},
+                   lambda user: {"page_kind": "none_posted", "roles": [],
+                                 "none_quote": "All positions have been filled."}):
+        o = pr.Reader(cache, today="2026-12-16", budget=pr.Budget(),
+                      homes={co["id"]: co["website"]}).read(co["id"], _PR_HOME) or {}
+    if o.get("kind") != "none_posted" or o.get("roles"):
+        errors += fail(f"a careers page with a menu, a hero's 'View Open Positions' and 'Current "
+                       f"Openings' / 'All positions have been filled.', Analytics Engineer on file "
+                       f"and gone: came out {o.get('kind')} with {len(o.get('roles') or [])} "
+                       f"role(s); want none_posted, the role gone")
+    # ...A PAGE WHOSE LINE THE RULE REFUSES IS NOT BOUGHT AGAIN NIGHTLY (a fourth
+    # blind review: the wide test hears the line, so the skip was lifted every
+    # night for an answer the rule refuses again - 14 calls in 15 nights)
+    for label, body in (("an announced list", "View our current openings below.\nSummer "
+                         "Internship Program\nAll positions have been filled.\n"),
+                        ("a part's heading", "Seasonal Positions\nAll positions have been "
+                         "filled.\nYear-Round Positions\n")):
+        text = "Careers\n" + _PR_CANARY + "\n" + body + tail
+        cache = {co["id"]: json.loads(json.dumps(on_file))}
+        seq = []
+        with _pr_world({_PR_HOME: {"drawn": _pr_view(text, drawn=True)}},
+                       lambda user: {"page_kind": "none_posted", "roles": [],
+                                     "none_quote": "All positions have been filled."}) as w:
+            for d in range(11, 24):
+                before = len(w.asks)
+                o = pr.Reader(cache, today=f"2026-12-{d:02d}", budget=pr.Budget(),
+                              homes={co["id"]: co["website"]}).read(co["id"], _PR_HOME) or {}
+                seq.append((d, len(w.asks) - before, len(o.get("roles") or [])))
+        if [x[1] for x in seq] != [1] + [0] * 12 or any(x[2] != 1 for x in seq):
+            errors += fail(f"Analytics Engineer on file, the page now {label} over the line "
+                           f"(refused), every answer quoting it: (day, calls, roles) {seq}; want "
+                           f"one call the first night and none after while the read stands")
+    # ...AND A PAGE THAT CHANGED TO SAY SO, ANSWERED 'unclear' THE FIRST NIGHT,
+    # is asked the next (the roles on file handed over to that judgment too)
+    text = _PR_NONE.replace("We have no open positions at this time.", "All positions have been filled.")
+    cache = {co["id"]: json.loads(json.dumps(on_file))}
+    mode = {"say": _PR_UNCLEAR_ANSWER}
+    seq = []
+    with _pr_world({_PR_HOME: {"drawn": _pr_view(text, drawn=True)}},
+                   lambda user: mode["say"]) as w:
+        for d, say in ((16, _PR_UNCLEAR_ANSWER),
+                       (17, {"page_kind": "none_posted", "roles": [],
+                             "none_quote": "All positions have been filled."})):
+            mode["say"] = say
+            before = len(w.asks)
+            o = pr.Reader(cache, today=f"2026-12-{d:02d}", budget=pr.Budget(),
+                          homes={co["id"]: co["website"]}).read(co["id"], _PR_HOME) or {}
+            seq.append((d, len(w.asks) - before, len(o.get("roles") or [])))
+    if seq != [(16, 1, 1), (17, 1, 0)]:
+        errors += fail(f"Analytics Engineer on file, the page changed to 'All positions have been "
+                       f"filled.', answered 'unclear' then quoting it: (day, calls, roles) {seq}; "
+                       f"want (16, 1, 1), (17, 1, 0)")
+    # ...ONE LINK AWAY TOO: a list page that now says all are filled takes the
+    # roles read off it down that night, and is not asked again
+    hop_cache = {}
+    _pr_hop_night(_pr_hop_pages(), {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER,
+                                    _PR_HOP_LIST: _PR_HOP_ROLES_ANSWER},
+                  cache=hop_cache, today="2026-12-01")
+    hop_seq = []
+    for d in range(3, 13):
+        view = _pr_view("Open positions\nAll positions have been filled.\n" + _PR_HOP_ABOUT,
+                        (("Careers", _PR_HOP_CAREERS),), drawn=True, url=_PR_HOP_LIST)
+        o, rd, asked, fetched = _pr_hop_night(
+            _pr_hop_pages(hop=view), {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER,
+                                      _PR_HOP_LIST: {"page_kind": "none_posted", "roles": [],
+                                                     "none_quote": "All positions have been filled."}},
+            cache=hop_cache, today=f"2026-12-{d:02d}")
+        hop_seq.append((d, len(asked), len(o.get("roles") or [])))
+    if hop_seq != [(3, 1, 0)] + [(d, 0, 0) for d in range(4, 13)]:
+        errors += fail(f"roles read one link away, the list page now 'Open positions' / 'All "
+                       f"positions have been filled.': (day, calls, roles) {hop_seq}; want the "
+                       f"roles gone the first night with one call, and no call after")
+    # ...and a list page whose line the rule refuses (a part's heading beside it)
+    # is asked once, not nightly, its roles kept while their read stands
+    hop_cache = {}
+    _pr_hop_night(_pr_hop_pages(), {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER,
+                                    _PR_HOP_LIST: _PR_HOP_ROLES_ANSWER},
+                  cache=hop_cache, today="2026-12-01")
+    hop_seq = []
+    for d in range(3, 9):
+        view = _pr_view("Seasonal Positions\nAll positions have been filled.\nYear-Round "
+                        "Positions\n" + _PR_HOP_ABOUT, (("Careers", _PR_HOP_CAREERS),),
+                        drawn=True, url=_PR_HOP_LIST)
+        o, rd, asked, fetched = _pr_hop_night(
+            _pr_hop_pages(hop=view), {_PR_HOP_CAREERS: _PR_UNCLEAR_ANSWER,
+                                      _PR_HOP_LIST: {"page_kind": "none_posted", "roles": [],
+                                                     "none_quote": "All positions have been filled."}},
+            cache=hop_cache, today=f"2026-12-{d:02d}")
+        hop_seq.append((d, len(asked), len(o.get("roles") or [])))
+    if hop_seq != [(3, 1, 2)] + [(d, 0, 2) for d in range(4, 9)]:
+        errors += fail(f"roles read one link away, the list page now 'Seasonal Positions' / the "
+                       f"filled line / 'Year-Round Positions' (refused): (day, calls, roles) "
+                       f"{hop_seq}; want one call, then none, the roles kept")
+    # ...A PAGE NEVER READ, OR WHOSE ENTRY IS NO READ, IS JUDGED AS BEFORE through
+    # the Reader's hand-over too (FILLED_NO_ROLES)
+    text = _PR_NONE.replace("We have no open positions at this time.", "All positions have been filled.")
+    for label, entry in (("never read", None),
+                         ("its entry 'unclear'", dict(on_file, kind="unclear", roles=[]))):
+        cache = {} if entry is None else {co["id"]: json.loads(json.dumps(entry))}
+        with _pr_world({_PR_HOME: {"plain": _pr_view("a shell"),
+                                   "drawn": _pr_view(text, drawn=True)}},
+                       lambda user: {"page_kind": "none_posted", "roles": [],
+                                     "none_quote": "All positions have been filled."}):
+            o = pr.Reader(cache, today="2026-12-16", budget=pr.Budget(),
+                          homes={co["id"]: co["website"]}).read(co["id"], _PR_HOME) or {}
+        if o.get("kind") == "none_posted":
+            errors += fail(f"a company {label}, its page 'All positions have been filled.': came "
+                           f"out none_posted; want it judged as before (refused, "
+                           f"{pr.FILLED_NO_ROLES!r})")
+    # ...A NONE READ IT PUT ON FILE IS RENEWED BY THE SAME LINE (a third blind
+    # review: with no roles left to hand over, the unchanged page was refused,
+    # asked and billed every night once its `asked` aged out, and its none lost)
+    text = _PR_NONE.replace("We have no open positions at this time.", "All positions have been filled.")
+    cache = {co["id"]: json.loads(json.dumps(on_file))}
+    seq = []
+    with _pr_world({_PR_HOME: {"drawn": _pr_view(text, drawn=True)}},
+                   lambda user: {"page_kind": "none_posted", "roles": [],
+                                 "none_quote": "All positions have been filled."}) as w:
+        for n in range(31):
+            day = (dt.date(2026, 12, 16) + dt.timedelta(days=n)).isoformat()
+            before = len(w.asks)
+            o = pr.Reader(cache, today=day, budget=pr.Budget(),
+                          homes={co["id"]: co["website"]}).read(co["id"], _PR_HOME) or {}
+            if len(w.asks) > before or o.get("kind") != "none_posted":
+                seq.append((day[5:], len(w.asks) - before, o.get("kind")))
+    if seq != [("12-16", 1, "none_posted"), ("12-30", 1, "none_posted"),
+               ("01-13", 1, "none_posted")]:
+        errors += fail(f"a page that says 'All positions have been filled.' over 31 nights, its "
+                       f"roles taken down the first: (night, calls, kind) where asked or not none "
+                       f"{seq}; want one call a fortnight and its none renewed")
+    # ...and when the page changes mid-fortnight (a news line), asked that night
+    # and the none renewed from it
+    cache = {co["id"]: json.loads(json.dumps(on_file))}
+    seq = []
+    page = {_PR_HOME: {"drawn": _pr_view(text, drawn=True)}}
+    with _pr_world(page, lambda user: {"page_kind": "none_posted", "roles": [],
+                                       "none_quote": "All positions have been filled."}) as w:
+        for n in range(20):
+            day = (dt.date(2026, 12, 16) + dt.timedelta(days=n)).isoformat()
+            if day == "2026-12-19":
+                page[_PR_HOME]["drawn"] = _pr_view(text + "\nNews: our new office opens in May.",
+                                                   drawn=True)
+            before = len(w.asks)
+            o = pr.Reader(cache, today=day, budget=pr.Budget(),
+                          homes={co["id"]: co["website"]}).read(co["id"], _PR_HOME) or {}
+            if len(w.asks) > before or o.get("kind") != "none_posted":
+                seq.append((day[5:], len(w.asks) - before, o.get("kind")))
+    if seq != [("12-16", 1, "none_posted"), ("12-19", 1, "none_posted"), ("01-02", 1, "none_posted")]:
+        errors += fail(f"the same page gaining a news line on 12-19: (night, calls, kind) {seq}; "
+                       f"want 12-16, 12-19 and 01-02 asked, the none renewed each time")
+    # ...and with NO roles on file it takes nothing: judged as before (refused)
+    text = _PR_NONE.replace("We have no open positions at this time.", "All positions have been filled.")
+    ok, why = pr.none_rule({"page_kind": "none_posted", "roles": [],
+                            "none_quote": "All positions have been filled."},
+                           dict(pr.prepare(_pr_view(text, drawn=True)), on_file=[]))
+    if ok or why != pr.FILLED_NO_ROLES:
+        errors += fail(f"a filled line on a page with no roles on file: none_rule {ok, why}; want "
+                       f"it refused ({pr.FILLED_NO_ROLES!r})")
+    # ...and a none on file is not renewed by a card's status
+    text = ("Careers\n" + _PR_CANARY + "\nPermit Clerk\nAustin, TX\nAll positions have been "
+            "filled.\nField Inspector\nDallas, TX\nApply by January 15.\n" + tail)
+    ok, why = pr.none_rule({"page_kind": "none_posted", "roles": [],
+                            "none_quote": "All positions have been filled."},
+                           dict(pr.prepare(_pr_view(text, drawn=True)), on_file=[],
+                                none_on_file=True))
+    if ok or why != pr.FILLED_IN_A_CARD:
+        errors += fail(f"a none on file, the page now cards with a status 'All positions have been "
+                       f"filled.': none_rule {ok, why}; want it refused ({pr.FILLED_IN_A_CARD!r})")
     return errors
 
 
@@ -116119,6 +116965,8 @@ def main() -> int:
     errors += check_page_reader_a_hop_on_file_ends_where_a_first_hop_is_refused()
     errors += check_page_reader_a_hop_on_file_is_asked_whatever_its_careers_page_answers()
     errors += check_page_reader_reads_the_plain_page_first_for_a_drawn_page_it_could_not_read()
+    errors += check_page_reader_does_not_buy_an_unread_answer_again()
+    errors += check_page_reader_takes_every_opening_filled_as_nothing_open()
     errors += check_a_long_location_is_published_short()
     errors += check_hirebridge_and_applicantpro_read_what_their_boards_publish()
     errors += check_teamtailor_is_read_and_found_as_its_sites_are()

@@ -631,7 +631,10 @@
     ],
     "filed_by": "agent:session-2026-12-16",
     "filed_on": "2026-12-16",
-    "status": "open"
+    "status": "resolved",
+    "resolved_on": "2026-12-16",
+    "resolved_by": "agent:session-2026-12-16",
+    "resolved_why": "Owner, 2026-12-16: 'kinda a and b'. (a) a page answered without a read while the read on file stands is not asked again (Reader unread_hashes; the read's date is never moved, so its roles still leave after the fortnight; a page that now says nothing is open is asked); (b) a quote that says, whole, every opening is filled or every application closed reads as nothing open, so the old roles leave that night. Pinned by selftest checks; a blind review's defects were fixed before shipping."
   },
   {
     "id": "card-reach-alert-klc-tag",
