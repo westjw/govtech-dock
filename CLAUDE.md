@@ -3675,7 +3675,11 @@ Built in round 3 (2026-12-17), the card stage:
   nothing else would finish them), then `agents.brief_card` candidates that HAVE a
   website. **No website is ever searched for or guessed**: such a candidate is
   listed as "needs a website", counted, and filed once in the tries file
-  (`no_website`). A resting candidate is skipped. The pages are
+  (`no_website`). A resting candidate is skipped, and so is every other name on its
+  website (a host that turned one name away is not asked for another while it
+  rests). **One name a website a run** (`one_a_site`): a company and its product
+  on one site are read one at a time, and brief_card drops the other by its domain
+  once the first lands. A cards limit of 0 reads nothing. The pages are
   `sled_review.read_site` (home plus two of its own, every redirect hop kept on its
   own site), in memory, through the honest crawler; a site that refused us (robots,
   401, 403, 429), leads off to another site, or has no text costs $0, is listed by
@@ -3685,14 +3689,22 @@ Built in round 3 (2026-12-17), the card stage:
   line and its page, same_company, the site's own spelling and a person flag; the
   key, name, website and event are the brief's, there is NO id (ingest's rule 0
   refuses the brief's raw name as one, which would refuse and bury every card),
-  saw.url is a page that was sent on its own site, the quote must be on it word for
-  word (`promote_cards.MIN_QUOTE`), and the reason is a sentence the script wrote.
+  the confidence, verdict, sector and category are values off their lists or
+  nothing (never the model's words, not even on a refused card, which the store
+  keeps whole), saw.url is a page that was sent on its own site, the quote must be
+  on it word for word (`promote_cards.MIN_QUOTE`), the reason is a sentence the
+  script wrote, and the site's spelling verdict rides on the card
+  (`saw.spelled_as_listed`), so a round the next run finishes keeps it (a resumed
+  card with none on file is held as another spelling).
   `agents.check_card` is asked first; a refusal gets ONE repair (`conf-card-repair`)
   carrying the door's own words. After 4 refusals in a row the stage stops asking,
   writes none of those four (they stay askable) and the run's alarm says so. A
-  quote still tied to no page after its repair is filed unsure, its quote dropped.
-  A card whose quote or description carries an address, a phone number or a person
-  (the reader's flag, or a title beside a name) is never written anywhere.
+  card still refused after its repair is written as the door's refusal only when
+  its quote is on its page; any other (a quote tied to no page above all, the
+  model's own prose) is filed unsure, its quote dropped. A card with an address or
+  a phone number in any string, or a person in its quote or description (the
+  reader's flag, a title beside a name, "founded by" a name, a name no page it read
+  carries, or one its pages print beside a title) is never written anywhere.
 - **A blind second reader** (`conf-card-second`): the same pages, never the first
   card; its quote is checked on its page like the first's (else it is recorded
   unsure), it may answer other_site, and its sector is kept beside its verdict
@@ -3708,7 +3720,9 @@ Built in round 3 (2026-12-17), the card stage:
   business-only quote, and - his calls, not yet made, pinned to "hold" -
   supplier cards (`CARD_SUPPLIER`), not-this-board cards (`CARD_NOT_THIS_BOARD`)
   and another spelling (`CARD_OTHER_SPELLING`). The door's shared-word and twin
-  guards are never forced: "only a person can say which" is held. The cards
+  guards are never forced: "only a person can say which" is held, and so is a card
+  whose website a board company or another card already has (`site_twin`: the
+  door's guards read names only). The cards
   earlier rounds left waiting on him are never touched; the summary gives their
   count only. The file never says `proposal_rulings.rule`, `save_companies`,
   `save_decisions`, `write_atomic`, `force=True` or `all_gated` (a source check

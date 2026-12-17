@@ -832,11 +832,11 @@ def limits(st) -> int:
     print(f"floor names       : {len(items)} to read on {len({p['file'] for it in items for p in it['pairs']})} "
           f"floor(s), {len(sf.chunks(items))} batch(es) of at most {sf.CHUNK}")
     try:
-        q = scards.queue(scards.agents.load(), sc.read_tries(), st.today,
-                         min(st.limits["cards"], scards.CARDS_CAP))
+        q = scards.queue(scards.agents.load(), sc.read_tries(), st.today, scards._cap(st.limits["cards"]))
         print(f"company cards     : {len(q['items'])} to read this run ({q['resumed']} of the stage's own "
               f"unfinished), {q['waiting']} waiting with a website; {len(q['needs_site'])} need a website "
-              f"(never searched for or guessed), {q['needs_site_filed']} filed before; {q['resting']} resting")
+              f"(never searched for or guessed), {q['needs_site_filed']} filed before; {q['resting']} resting; "
+              f"{q['shared_site']} share a website with one ahead of them")
     except (OSError, ValueError, KeyError) as exc:
         print(f"company cards     : unreadable ({type(exc).__name__})")
     ok, why = due(st.today, sc.read_tries())

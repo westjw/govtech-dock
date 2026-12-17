@@ -15,10 +15,12 @@ the owner says go, nothing calls run() but the selftest's fake world.
 WHAT IT DOES, the local task's Stage C in code (CLAUDE.md, "The weekly conference
 scrub on GitHub Actions"):
   - THE CANDIDATES: this stage's own pending cards from an interrupted round first,
-    then agents.brief_card's candidates that HAVE a website, at most CARDS_CAP a run.
-    No website is ever searched for or guessed: a candidate without one is listed as
-    "needs a website", counted, and filed once in the tries file so it stops coming up.
-    A candidate resting in the tries file is skipped.
+    then agents.brief_card's candidates that HAVE a website, at most CARDS_CAP a run (a
+    limit of 0 reads nothing). No website is ever searched for or guessed: a candidate
+    without one is listed as "needs a website", counted, and filed once in the tries
+    file so it stops coming up. A candidate resting in the tries file is skipped, and so
+    is every other name on a resting candidate's website. ONE NAME A WEBSITE a run: two
+    names on one site (a company and its product) are read one at a time.
   - THE PAGES through sled_review.read_site (the home page and OWN_PAGES of its own
     pages, every redirect hop kept on the company's own site), in memory only, through
     the honest crawler. A site that refused us (robots, 403, 429), that leads off to
@@ -29,12 +31,17 @@ scrub on GitHub Actions"):
     the site is the named company's, and how the site spells the name. THIS SCRIPT
     BUILDS THE PROPOSAL: the key, the name, the website and the event are the brief's,
     never the answer's, and there is NO id (ingest's rule 0 refuses the brief's raw
-    name as an id, which would refuse and bury every card). The page a card cites
-    (saw.url) is one of the pages sent, on the company's own site; the quote must be on
-    it word for word and at least promote_cards.MIN_QUOTE long; the reason is a
-    sentence this file wrote.
+    name as an id, which would refuse and bury every card). The confidence, verdict,
+    sector and category are values off their lists or nothing, never the answer's own
+    words. The page a card cites (saw.url) is one of the pages sent, on the company's
+    own site; the quote must be on it word for word and at least promote_cards.MIN_QUOTE
+    long; the reason is a sentence this file wrote; and whether the site spells the
+    name as the floor does travels on the card (saw.spelled_as_listed), so a round
+    finished by the next run keeps the first reader's answer.
   - THE DOOR'S OWN CHECK (agents.check_card) before ingest, and ONE repair call
-    (conf-card-repair) given the door's own words. After BREAKER refusals in a row the
+    (conf-card-repair) given the door's own words. A card still refused after it is
+    written as the door's refusal only when its quote is on its page (settle); any
+    other is recast unsure, its quote dropped. After BREAKER refusals in a row the
     stage stops asking, and the answers that tripped it are NOT ingested (brief_card
     never re-asks a stored key, so a broken prompt would bury every candidate it
     touched); the run's alarm says so.
@@ -49,15 +56,18 @@ scrub on GitHub Actions"):
     again on the company's own site by verify, agreed by the blind reader on the same
     sector, whose quote names a city, county, state or school buyer
     (sled_review.sled_buyer_problem), with no address, phone or person in what it
-    would publish, and whose name the company's own site spells as the floor does.
-    Everything else is HELD for the owner with a reason. The twin and shared-word
-    guards inside the door are never forced: "only a person can say which" is held.
+    would publish, whose name the company's own site spells as the floor does, and
+    whose website no board company or other card already has. Everything else is HELD
+    for the owner with a reason. The twin and shared-word guards inside the door are
+    never forced, and a shared website is the same question: "only a person can say
+    which" is held.
   - THE OWNER'S HELD PILE (cards earlier rounds left waiting on him) is never touched:
     the summary gives its count and nothing else.
   - THE PUBLIC WORDS: the summary carries counts, codes, hosts and company names; never
-    a quote, a page's words or a model's prose. A card whose quote or description
-    carries an address, a phone number or a person (the reader's flag, or a title next
-    to a name) is never written anywhere.
+    a quote, a page's words or a model's prose. A card carrying an address or a phone
+    number in any of its strings, or a person in its quote or description (the
+    reader's flag, a title next to a name, "founded by" a name, a name no page it read
+    carries, or one its pages print beside a title) is never written anywhere.
 
 This file never rules a proposal itself and never writes a data file but through the
 doors named above (a selftest reads this file for the calls it must never make).
@@ -126,6 +136,7 @@ SECOND_VERDICTS = agents.CARD_VERDICTS + ("unsure", "other_site")
 CODE_WHYS = {
     "other_company": "the reader found the website on file is not this company's own",
     "no_page": "the reader's quote could not be tied, word for word, to a page it was given",
+    "no_code": "the reader gave no reason code that goes with its verdict, after one repair",
     "quote_not_on_page": "its quote was not on the page it cited, word for word",
     "not_a_verdict": "its answer was not one of the verdicts",
 }
@@ -142,9 +153,12 @@ HELD = {
     "sector_split": "the two readers placed it in different sectors",
     "not_a_sled_buyer": ("its quote does not name a city, county, state agency or school as a buyer "
                          "(federal, abroad or business only)"),
-    "private": "a line it would publish carried an address, a phone number or a person: never written",
+    "private": ("a line it would publish carried an address, a phone number, a person, or a name none of its "
+                "pages carries: never written"),
     "spelled_differently": "its own site spells its name differently from the exhibitor list (CARD_OTHER_SPELLING)",
     "shared_word": "it shares a distinctive word with a company on file: only a person can say which",
+    "same_site": ("its website is also a board company's or another card's (a company and its product, or one "
+                  "company under two names): only a person can say which"),
     "on_file": "it is already on file under another name",
     "door_refused": "the card door refused the answer after one repair",
     "refused_at_land": "the door refused it as it landed",
@@ -164,10 +178,16 @@ UNREAD = {
 REFUSALS = ("robots", "http_401", "http_403", "http_429")
 
 # A PERSON NAMED BY TITLE, which no quote or description this board publishes may carry
-# (the reader's own flag is the first guard; this is the one code can apply): an
-# honorific before a capitalised word, or a person's role.
+# (the reader's own flag is the first guard; these are the ones code can apply): an
+# honorific before a capitalised word, a person's role, a capitalised name after
+# "founded by" / "led by" and the like, and (named_problem) a name none of the pages
+# carries or one its pages print beside a person's title.
 _HONORIFIC = re.compile(r"\b(?:Mr|Mrs|Ms|Mx|Dr|Prof)\.?\s+[A-Z][a-z]+")
 _ROLE = re.compile(r"\b(?:ceo|cto|cfo|coo|cio|cro|co-?founder|founder|president|chief [a-z]+ officer)\b", re.I)
+_BY_PERSON = re.compile(r"\b(?i:co-?founded|founded|led|owned|run|headed|started) by\s+[A-Z][a-z]+")
+_SAID = re.compile(r"\b(?:meet|says|said)\b", re.I)
+# a name's shape: two or more capitalised words in a row (a person has at least two)
+_NAME_RUN = re.compile(r"\b[A-Z][a-z]+(?:['’]s)?(?:\s+[A-Z][a-z]+(?:['’]s)?)+")
 
 
 def why_sentence(code: str) -> str:
@@ -221,13 +241,15 @@ ANSWER WITH ONE JSON OBJECT AND NOTHING ELSE:
 - evidence_url: the address of the page that line is on, exactly as given after PAGE.
 - description (govtech only, else null): one line, 20 to 200 characters, in our words: what
   it sells and to whom, third person, no "we" or "our", no marketing words
-  ({", ".join(agents.MARKETING)}). Never a person's name, an address or a phone number.
+  ({", ".join(agents.MARKETING)}). Never a person's name (founders and executives
+  included), an address or a phone number; name no product or place its pages do not print.
 - why: ONE CODE from this list, the one that goes with your verdict (no sentence of your own):
 {codes}
 - same_company: false when these pages are not the named company's own (another company,
   a parked domain, a reseller); the verdict is then null and the confidence "unsure".
 - name_on_site: the company's name as its own pages spell it, or null.
-- person: true when the line you quote or your description would name a private individual.
+- person: true when the line you quote or your description would name any person, founders
+  and executives included.
 - "high" only when the pages say it in so many words; an unsure card has verdict null."""
 
 
@@ -351,19 +373,57 @@ def spelled(name: str, pages: list, answer=None) -> bool:
     return not (isinstance(said, str) and said.strip() and pc.norm(said) != n)
 
 
-def private_problem(p: dict, answer=None) -> str:
+def _strings(x):
+    """Every string a proposal carries, however deep."""
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, dict):
+        for v in x.values():
+            yield from _strings(v)
+    elif isinstance(x, (list, tuple)):
+        for v in x:
+            yield from _strings(v)
+
+
+def named_problem(text, pages: list, name: str) -> str:
+    """A name in `text` (two or more capitalised words, the company's own name's words
+    aside) that none of `pages` carries, a guess and maybe a person; or one its pages
+    print beside a person's title (a name, then "Founder"; "meet" and a name). "" when
+    neither. A product or a place its own pages print is a name it may use."""
+    own = {w.lower() for w in re.findall(r"[A-Za-z0-9]+", str(name or ""))}
+    corpus = "\n".join(agents._pf_loose(agents._pf_norm(pg.get("text") or "")) for pg in pages)
+    lines = [ln for pg in pages for ln in str(pg.get("text") or "").split("\n") if ln.strip()]
+    for m in _NAME_RUN.finditer(str(text or "")):
+        run = re.sub(r"['’]s\b", "", m.group(0))
+        if all(w.lower() in own for w in run.split()):
+            continue
+        if not agents._pf_has(corpus, run):
+            return "a name none of its pages carries"
+        if any(run.lower() in ln.lower() and (_ROLE.search(ln) or _HONORIFIC.search(ln) or _BY_PERSON.search(ln)
+                                              or _SAID.search(ln)) for ln in lines):
+            return "a name its pages print beside a person's title"
+    return ""
+
+
+def private_problem(p: dict, answer=None, pages=None) -> str:
     """What makes a card unfit to write anywhere public, or "": the reader's person
-    flag, an address or a phone number, or a person named by title, in anything the
-    card would publish."""
+    flag; an address or a phone number in ANY string the card carries; a person named
+    by title in its quote or description; and, given the pages it was read from, a
+    name in either that no page carries or that its pages print beside a title."""
     if isinstance(answer, dict) and (answer.get("person") is True or str(answer.get("person")).lower() == "true"):
         return "the reader said a person is named"
-    for f in ("name", "description", "evidence", "why"):
-        if sc.screen_problem(p.get(f)):
-            return sc.screen_problem(p.get(f))
+    for s in _strings(p):
+        if sc.screen_problem(s):
+            return sc.screen_problem(s)
     for f in ("description", "evidence"):
         t = str(p.get(f) or "")
-        if _HONORIFIC.search(t) or _ROLE.search(t):
+        if _HONORIFIC.search(t) or _ROLE.search(t) or _BY_PERSON.search(t):
             return "a person named by title"
+    if pages is not None:
+        for f in ("description", "evidence"):
+            got = named_problem(p.get(f), pages, p.get("name"))
+            if got:
+                return got
     return ""
 
 
@@ -373,21 +433,41 @@ def _truthy(x) -> bool:
     return x is True or str(x).strip().lower() in ("true", "yes")
 
 
+def _closed(a: dict, schema: dict) -> dict:
+    """The answer's closed-set fields, each kept only when it is one of its list's values
+    (else None): the confidence, the verdict, the sector and its category. A model's own
+    words never reach the store through them, not even on a card the door refuses (a
+    refused card is kept whole, in a public file)."""
+    def pick(v, allowed):
+        return v if isinstance(v, str) and v in allowed else None
+    sector = pick(a.get("sector"), schema)
+    return {"confidence": pick(a.get("confidence"), agents.CONFIDENCE),
+            "verdict": pick(a.get("verdict"), agents.CARD_VERDICTS),
+            "sector": sector, "category": pick(a.get("category"), schema.get(sector) or ())}
+
+
 def build(item: dict, answer, pages: list, site: str) -> tuple[dict, str]:
     """(the proposal, why the door would refuse it or ""). THE SCRIPT BUILDS IT: the key,
     the name, the website and the event are the brief's whatever the answer says, there
-    is no id, saw.url is a page that was sent, the reason is this file's sentence, and a
-    verdict's quote must be on its page word for word."""
+    is no id, saw.url is a page that was sent, the confidence, verdict, sector and
+    category are values off their lists (never the answer's own words), the reason is
+    this file's sentence, and a verdict's quote must be on its page word for word."""
     a = answer if isinstance(answer, dict) else {}
     p = {"key": item["key"], "name": item["name"], "website": item["website"],
          "saw": {"url": pages[0]["url"], "source_event": item.get("source_event") or ""}}
     if a.get("same_company") is False or str(a.get("same_company")).strip().lower() == "false":
         p.update(confidence="unsure", why=CODE_WHYS["other_company"], evidence="")
         return p, ""
-    conf, verdict, code = a.get("confidence"), a.get("verdict") or None, a.get("why")
+    schema = agents._schema()
+    closed = _closed(a, schema)
+    code = a.get("why") if isinstance(a.get("why"), str) else None
+    conf, verdict = closed["confidence"], closed["verdict"]
     p["confidence"], p["verdict"] = conf, verdict
+    # a placement given that is on no list: the repair is told so in as many words
+    off_list = verdict == "govtech" and any(a.get(f) and not closed[f] for f in ("sector", "category"))
     if verdict == "govtech":
-        p.update(sector=a.get("sector"), category=a.get("category"), description=a.get("description"))
+        p.update(sector=closed["sector"], category=closed["category"],
+                 description=a.get("description") if isinstance(a.get("description"), str) else None)
     quote = a.get("evidence") if isinstance(a.get("evidence"), str) else ""
     cited = _page(a.get("evidence_url"), pages)
     on = bool(cited) and _quote_on(quote, a.get("evidence_url"), pages, site)
@@ -397,14 +477,14 @@ def build(item: dict, answer, pages: list, site: str) -> tuple[dict, str]:
         # an unsure card keeps a quote only when it is on a page sent, word for word
         p["evidence"] = quote.strip() if on else ""
         p["why"] = WHYS["cannot_tell"][1]
-        return p, agents.check_card(p, agents._schema()) or ""
+        return p, agents.check_card(p, schema) or ""
     p["evidence"] = quote.strip()
     p["why"] = WHYS[code][1] if code in WHYS and WHYS[code][0] == verdict else ""
     # the door's own rules first (its words are what the repair is given), with the
     # reason left to the check below: a code, never the reader's sentence
-    bad = agents.check_card(dict(p, why=p["why"] or WHYS["cannot_tell"][1]), agents._schema())
+    bad = agents.check_card(dict(p, why=p["why"] or WHYS["cannot_tell"][1]), schema)
     if bad:
-        return p, bad
+        return p, (f"{bad}; and copy the sector and its category exactly from the list" if off_list else bad)
     if not p["why"]:
         allowed = [c for c, (v, _s) in WHYS.items() if v == verdict]
         return p, f"why must be ONE code from the list that goes with your verdict: {', '.join(allowed)}"
@@ -416,11 +496,24 @@ def build(item: dict, answer, pages: list, site: str) -> tuple[dict, str]:
     return p, ""
 
 
-def recast(p: dict) -> dict:
-    """A card whose quote could not be tied to a page, after its repair: unsure, its
-    verdict, placement, description and quote dropped. Nothing is guessed."""
+def recast(p: dict, code: str = "no_page") -> dict:
+    """A card whose quote could not be tied to a page (or whose reader gave no reason
+    code for its verdict), after its repair: unsure, its verdict, placement,
+    description and quote dropped. Nothing is guessed."""
     return {"key": p["key"], "name": p["name"], "website": p["website"], "saw": p["saw"],
-            "confidence": "unsure", "why": CODE_WHYS["no_page"], "evidence": ""}
+            "confidence": "unsure", "why": CODE_WHYS[code], "evidence": ""}
+
+
+def settle(p: dict, pages: list, site: str) -> dict:
+    """A card still refused after its one repair, as it is written. Kept as it is only
+    when the DOOR refuses it (agents.check_card: the door keeps its refusals visible),
+    its reason is this file's sentence, and its quote is on the page it cites, word for
+    word, on the company's own site. Anything else is recast unsure: a quote no page it
+    read holds (the model's own prose) is never written, refused or not."""
+    on = _quote_on(p.get("evidence"), (p.get("saw") or {}).get("url"), pages, site)
+    if on and p.get("why") and agents.check_card(p, agents._schema()):
+        return p
+    return recast(p, "no_code" if on and not p.get("why") else "no_page")
 
 
 def tripped(streak: list) -> list:
@@ -440,12 +533,12 @@ def second(item: dict, answer, pages: list, site: str) -> dict:
         return {**row, "verdict": "unsure", "why": CODE_WHYS["not_a_verdict"]}
     if v in agents.CARD_VERDICTS and not _second_quote(a.get("quote"), a.get("quote_url"), pages, site):
         return {**row, "verdict": "unsure", "why": CODE_WHYS["quote_not_on_page"]}
-    code = a.get("why")
+    code = a.get("why") if isinstance(a.get("why"), str) else None
     want = None if v == "unsure" else v
     row.update(verdict=v, why=(SECOND_WHYS[code][1] if code in SECOND_WHYS and SECOND_WHYS[code][0] == want
                                else f"read as {v}"))
     schema = agents._schema()
-    if v == "govtech" and a.get("sector") in schema:
+    if v == "govtech" and isinstance(a.get("sector"), str) and a["sector"] in schema:
         row["sector"] = a["sector"]
         if a.get("category") in schema[a["sector"]]:
             row["category"] = a["category"]
@@ -503,6 +596,23 @@ def _twin(name: str) -> str:
     return "shared_word" if pc.shares_a_name(name, by_word) else ""
 
 
+def site_twin(key: str, p: dict, store: dict, board_sites: set) -> str:
+    """"same_site" when a card's website is already a board company's, or another card's
+    in the store (any status): a company and its product, or one company under two
+    names, and only a person can say which. "" otherwise. The door's twin guards read
+    names only; this reads the website."""
+    s = _site(p.get("website"))
+    if not s:
+        return ""
+    if s in board_sites or any(k != key and _site(q.get("website")) == s for k, q in pcd.cards(store)):
+        return "same_site"
+    return ""
+
+
+def _board_sites() -> set:
+    return {_site(c.get("website")) for c in admin.read_companies()} - {""}
+
+
 def _refusal_code(why: str) -> str:
     why = str(why or "")
     if "only a person can say which" in why:
@@ -543,23 +653,62 @@ def own_unfinished(store: dict, tries: dict, today: dt.date) -> list[dict]:
     return out
 
 
+def _site(website) -> str:
+    return agents._site_key(website)
+
+
+def resting_sites(tries: dict, today: dt.date, known: dict) -> set:
+    """The websites this stage does not ask yet: the site of every candidate resting in
+    the tries file (`known`: {card key: website}), and every host a resting try was
+    turned away by. A host that refused one candidate is not asked again for another
+    on the same site until that rest is over."""
+    out = {_site(w) for k, w in known.items() if sc.resting(tries, "cards", _tkey(k), today)}
+    for k, e in (tries.get("cards") or {}).items():
+        if sc.resting(tries, "cards", k, today):
+            out |= {_site(h.get("host")) for h in (e.get("refused") or []) if isinstance(h, dict)}
+    return out - {""}
+
+
+def one_a_site(items: list) -> tuple[list, int]:
+    """(items, how many were set aside): ONE CANDIDATE A WEBSITE a run, the first in
+    order. Two names on one site (a company and its product, one company under two
+    names) would otherwise both land, as two board companies with one website; the
+    first is read now, and brief_card drops the other by its domain once it lands. If
+    it is held, the other is read next run and held beside it (site_twin)."""
+    seen, out = set(), []
+    for it in items:
+        s = _site(it.get("website"))
+        if s and s in seen:
+            continue
+        seen.add(s)
+        out.append(it)
+    return out, len(items) - len(out)
+
+
 def queue(store: dict, tries: dict, today: dt.date, cap: int) -> dict:
-    """{items, needs_site (new), needs_site_filed, resting}: what this run reads, in order."""
-    resumed = own_unfinished(store, tries, today)
-    fresh, needs, filed, resting = [], [], 0, 0
-    for b in agents.brief_card(None):
+    """{items, needs_site (new), needs_site_filed, resting, shared_site}: what this run
+    reads, in order."""
+    briefs = agents.brief_card(None)
+    own = own_unfinished(store, tries, today)
+    known = {b["key"]: b.get("website") for b in briefs}
+    known.update({k: p.get("website") for k, p in pcd.pending(store) if str(p.get("by") or "").startswith(LABEL)})
+    rest = resting_sites(tries, today, known)
+    resumed = [it for it in own if _site(it["website"]) not in rest]
+    fresh, needs, filed, resting = [], [], 0, len(own) - len(resumed)
+    for b in briefs:
         if not (b.get("website") or "").strip():
             if _entry(tries, b["key"]).get("outcome") == "no_website":
                 filed += 1
             else:
                 needs.append(b)
             continue
-        if sc.resting(tries, "cards", _tkey(b["key"]), today):
+        if sc.resting(tries, "cards", _tkey(b["key"]), today) or _site(b["website"]) in rest:
             resting += 1
             continue
         fresh.append(b)
-    return {"items": (resumed + fresh)[:cap], "resumed": len(resumed), "waiting": len(resumed) + len(fresh),
-            "needs_site": needs, "needs_site_filed": filed, "resting": resting}
+    items, shared = one_a_site(resumed + fresh)
+    return {"items": items[:cap], "resumed": len(resumed), "waiting": len(items),
+            "needs_site": needs, "needs_site_filed": filed, "resting": resting, "shared_site": shared}
 
 
 # ------------------------------------------------------------------ the run
@@ -568,7 +717,8 @@ def _report(dry: bool) -> dict:
     return {"stage": STAGE, "dry_run": dry, "no_key": False, "selected": 0, "resumed": 0, "waiting": 0,
             "read": 0, "queued": 0, "calls": 0, "repairs": 0, "unusable": 0, "too_long": 0, "left": 0,
             "landed": [], "would_land": [], "held": [], "withheld": 0, "unread": [], "refused_hosts": [],
-            "needs_site": [], "needs_site_filed": 0, "resting": 0, "waiting_on_owner": 0, "breaker": "",
+            "needs_site": [], "needs_site_filed": 0, "resting": 0, "shared_site": 0, "waiting_on_owner": 0,
+            "breaker": "",
             "alarm": "", "door_refused": "", "stopped": "", "failed": "", "spent": 0.0, "ingested": None}
 
 
@@ -583,6 +733,19 @@ def _quiet(work: pathlib.Path, name: str):
     finally:
         with (work / name).open("a") as fh:
             fh.write(buf.getvalue())
+
+
+def _cap(limit) -> int:
+    """The run's own cap on cards: CARDS_CAP, or a lower limit; 0 reads nothing (the
+    orchestrator's --limits says 0 too)."""
+    return CARDS_CAP if limit is None else max(0, min(int(limit), CARDS_CAP))
+
+
+def resumed_spelling(p: dict, name: str, pages: list) -> bool:
+    """A resumed card's spelling: the first reader's verdict, kept on the card
+    (saw.spelled_as_listed), and the floor's name still on its pages. A card with no
+    verdict on file is held (CARD_OTHER_SPELLING): the answer that would say is gone."""
+    return (p.get("saw") or {}).get("spelled_as_listed") is True and spelled(name, pages)
 
 
 def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: dt.date | None = None,
@@ -607,13 +770,12 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
         return rep
     work.mkdir(parents=True, exist_ok=True)
     label = f"{LABEL}{today.isoformat()}"
-    cap = min(int(limit), CARDS_CAP) if limit else CARDS_CAP
     store = agents.load()
-    q = queue(store, sc.read_tries(), today, cap)
+    q = queue(store, sc.read_tries(), today, _cap(limit))
     items = q["items"]
     rep.update(selected=len(items), resumed=sum(1 for it in items if it.get("resumed")), waiting=q["waiting"],
                needs_site=[b["name"] for b in q["needs_site"]], needs_site_filed=q["needs_site_filed"],
-               resting=q["resting"])
+               resting=q["resting"], shared_site=q["shared_site"])
     stamps: dict = {b["key"]: ("no_website", 0, []) for b in q["needs_site"]}   # key -> (outcome, rest, refused)
     settled: set = set()                 # the items this run got to the end of
     proposals, streak, seconds, spelled_by, would = [], [], {}, {}, []
@@ -646,7 +808,7 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
             if it.get("resumed"):
                 # AN EARLIER ROUND OF THIS STAGE stopped before its second reader: asked now
                 p = store.get(key) or {}
-                spelled_by[key] = spelled(it["name"], pages)
+                spelled_by[key] = resumed_spelling(p, it["name"], pages)
                 if not p.get("verdict") or p.get("second_read"):
                     settled.add(key)
                     continue
@@ -714,7 +876,10 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
                     break
                 continue
             spelled_by[key] = spelled(it["name"], pages, answer)
-            if private_problem(p, answer):
+            # THE SPELLING TRAVELS WITH THE CARD: a round that stops after ingest is
+            # finished by the next, which has the pages again but not this answer
+            p["saw"] = dict(p["saw"], spelled_as_listed=spelled_by[key])
+            if private_problem(p, answer, pages):
                 # NEVER WRITTEN, not even as a refusal: not ingested, not shown; it rests
                 rep["withheld"] += 1
                 rep["held"].append({"name": it["name"], "code": "private"})
@@ -722,10 +887,10 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
                 settled.add(key)
                 continue
             if problem:
-                # STILL REFUSED AFTER ITS REPAIR: a door refusal (ingested as it is, so the
-                # door keeps it visible) or a quote no page holds (recast unsure)
-                if not agents.check_card(p, agents._schema()):
-                    p = recast(p)
+                # STILL REFUSED AFTER ITS REPAIR: a door refusal with its quote on its page
+                # (ingested as it is, so the door keeps it visible), or anything else,
+                # a quote no page holds above all (recast unsure, the quote dropped)
+                p = settle(p, pages, site)
                 streak.append(p)
                 if len(streak) >= BREAKER:
                     rep["breaker"] = (f"the card door refused {len(streak)} answers in a row, each after one "
@@ -793,6 +958,7 @@ def _land(rep: dict, work: pathlib.Path, today: dt.date, label: str, items: list
     keys = [k for k in keys if isinstance(store.get(k), dict)]
     landed: list = []
     refused_at_land: dict = {}
+    twins: dict = {}
     reached = False
     try:
         with _quiet(work, "cards_doors.txt"):
@@ -806,6 +972,11 @@ def _land(rep: dict, work: pathlib.Path, today: dt.date, label: str, items: list
                 pcd.gate(store, seed=today.toordinal(), keys=set(keys))
         landing = [k for k in keys if store[k].get("status") == "pending"
                    and not hold_reason(store[k], spelled_by.get(k, False))]
+        # A WEBSITE ON FILE ALREADY (a board company's, or another card's) is a twin the
+        # door's name guards cannot see: held, never landed beside it
+        board_sites = _board_sites()
+        twins = {k: t for k in landing for t in [site_twin(k, store[k], store, board_sites)] if t}
+        landing = [k for k in landing if k not in twins]
         reached = True
         if landing:
             with _quiet(work, "cards_doors.txt"):
@@ -831,7 +1002,7 @@ def _land(rep: dict, work: pathlib.Path, today: dt.date, label: str, items: list
         elif p.get("status") != "pending" or not reached:
             stamps[k] = ("read", 0, [])           # finished next run (own_unfinished)
         else:
-            code = refused_at_land.get(k) or hold_reason(p, spelled_by.get(k, False))
+            code = refused_at_land.get(k) or hold_reason(p, spelled_by.get(k, False)) or twins.get(k, "")
             if code in ("", "no_second_read"):
                 stamps[k] = ("read", 0, [])
             else:
@@ -860,8 +1031,13 @@ def _dry(rep: dict, proposals: list, would: list, spelled_by: dict) -> None:
             rep["held"].append({"name": p["name"], "code": "door_refused"})
         elif not p.get("verdict") or p.get("confidence") == "unsure":
             rep["held"].append({"name": p["name"], "code": "unsure"})
+    # the store as an ingest would leave it, in memory, for the website twin guard
+    virtual = dict(agents.load())
+    virtual.update({it["key"]: dict(sim, kind="card") for it, sim in would})
+    board_sites = _board_sites()
     for it, sim in would:
-        code = hold_reason(sim, spelled_by.get(it["key"], False)) or _twin(it["name"])
+        code = (hold_reason(sim, spelled_by.get(it["key"], False))
+                or site_twin(it["key"], sim, virtual, board_sites) or _twin(it["name"]))
         if code:
             rep["held"].append({"name": it["name"], "code": code})
         else:
@@ -875,8 +1051,7 @@ def reach(deadline: float, *, today: dt.date | None = None, limit: int | None = 
     """What this stage would fetch, fetched: each candidate's own site through the same
     crawler (read_site), no model, nothing written. For the orchestrator's reach check."""
     today = today or dt.date.today()
-    cap = min(int(limit), CARDS_CAP) if limit else CARDS_CAP
-    q = queue(agents.load(), sc.read_tries(), today, cap)
+    q = queue(agents.load(), sc.read_tries(), today, _cap(limit))
     rep = {"sites": 0, "read": 0, "fetched": 0, "hosts": [], "refused": [], "stopped": ""}
     log: list = []
     with sc.fetches(deadline, log):
@@ -928,10 +1103,13 @@ def summary_lines(rep: dict) -> list[str]:
                    + (f" ({', '.join(rep['needs_site'][:30])})" if rep["needs_site"] else "")
                    + f"; {rep['needs_site_filed']} filed before")
     if rep["resting"]:
-        out.append(f"  {rep['resting']} candidate(s) resting after a recent try")
+        out.append(f"  {rep['resting']} candidate(s) resting after a recent try (theirs, or one on the same site)")
+    if rep.get("shared_site"):
+        out.append(f"  {rep['shared_site']} candidate(s) share a website with one read this run: one a site a run")
     for k, what in (("unusable", "answer(s) paid for and unusable: asked again next run"),
                     ("too_long", "site(s) too long to send"),
-                    ("withheld", "card(s) never written (an address, a phone number or a person)")):
+                    ("withheld", "card(s) never written (an address, a phone number, a person or a name "
+                                 "no page carries)")):
         if rep.get(k):
             out.append(f"  {rep[k]} {what}")
     if rep["breaker"]:
@@ -957,7 +1135,8 @@ def main(argv: list | None = None) -> int:
     each = (2 * sc.estimate(reader_system(), pages, ROOM_READ) + sc.estimate(second_system(), pages, ROOM_SECOND))
     print(f"company cards: {len(q['items'])} to read this run ({q['resumed']} of this stage's own unfinished), "
           f"{q['waiting']} waiting with a website, {len(q['needs_site'])} need a website and are not filed yet, "
-          f"{q['needs_site_filed']} filed before, {q['resting']} resting; worst case "
+          f"{q['needs_site_filed']} filed before, {q['resting']} resting, {q['shared_site']} sharing a website "
+          f"with one ahead of them; worst case "
           f"${each * len(q['items']):.2f} against this stage's share of ${b.shares[STAGE]:.2f} "
           f"(of a ${b.max_usd:.2f} run)")
     print("  nothing was asked, fetched or written. The stage runs only inside the weekly scrub.")

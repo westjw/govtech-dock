@@ -119958,27 +119958,36 @@ def check_the_card_stage_sends_no_id_and_keeps_the_briefs_name_and_site() -> int
     return errors
 
 
-def _sc_quote_problems(quote_on=None) -> list:
-    """Two candidates: one whose quote is only on a page it was never sent (a news page),
-    one whose first quote is a paraphrase its repair puts right."""
+def _sc_quote_problems(quote_on=None, settle=None) -> list:
+    """Four candidates: one whose quote is only on a page it was never sent (a news page),
+    one whose first quote is a paraphrase its repair puts right, and two whose quote is
+    the model's own prose, on no page at all, while the same answer also breaks a door
+    rule its repair keeps (a reason that is no code; a sector on no list)."""
     import scrub_cards as scc
     out = []
-    a, b = "Alder Permit Cloud", "Birch Permit Desk"
+    a, b, c, d = "Alder Permit Cloud", "Birch Permit Desk", "Cedar Permit Hub", "Dune Permit Works"
+    prose = {n: f"SELFTEST-CARD-QUOTE-PROSE-{n[:4].upper()} appears to sell permit tools that cities would buy"
+             for n in (c, d)}
     pages = {f"https://{_sc_host(a)}/": _sc_site(a, ["Alder builds the permit counter of the future today."]),
              "https://news-fixture.test/alder": _sc_site(a),
-             f"https://{_sc_host(b)}/": _sc_site(b)}
+             f"https://{_sc_host(b)}/": _sc_site(b), f"https://{_sc_host(c)}/": _sc_site(c),
+             f"https://{_sc_host(d)}/": _sc_site(d)}
 
     def first(n, urls):
         if n == a:
             return _sc_card(_sc_buys(n), "https://news-fixture.test/alder")
+        if n == c:
+            return _sc_card(prose[c], urls[0], why="it sells to cities, I think")
+        if n == d:
+            return _sc_card(prose[d], urls[0], sector="Made Up Sector")
         return _sc_card(f"{n} offers permit tools that cities and counties in Ohio rely on.", urls[0])
 
     def repair(n, urls, user):
-        return first(n, urls) if n == a else _sc_card(_sc_buys(n), urls[0])
+        return _sc_card(_sc_buys(n), urls[0]) if n == b else first(n, urls)
     # the second reader quotes the line itself, never the first reader's paraphrase
     second = lambda n, urls: _sc_second_of(_sc_card(_sc_buys(n), urls[0]))     # noqa: E731
-    with _sc_world([_sc_candidate(a), _sc_candidate(b)], pages, _sc_answer(first, second, repair)) as w:
-        with _sc_patched(scc, _quote_on=quote_on or scc._quote_on):
+    with _sc_world([_sc_candidate(n) for n in (a, b, c, d)], pages, _sc_answer(first, second, repair)) as w:
+        with _sc_patched(scc, _quote_on=quote_on or scc._quote_on, settle=settle or scc.settle):
             rep = _sc_run(w)
         st = _sc_store(w)
         ca, cb = st.get(_sc_key(a)) or {}, st.get(_sc_key(b)) or {}
@@ -119990,10 +119999,19 @@ def _sc_quote_problems(quote_on=None) -> list:
             out.append("a page the reader cited but was never sent was fetched")
         if cb.get("status") != "accepted" or [x["name"] for x in rep["landed"]] != [b]:
             out.append(f"a paraphrase put right by its repair did not land: {cb.get('status')}, {rep['landed']}")
-        fixes = [u for k, s_, u in w.asks if "YOUR FIRST ANSWER WAS REFUSED" in u]
-        if len(fixes) != 2 or not all("not on that page word for word" in u or "PAGE addresses" in u
-                                      for u in fixes):
-            out.append(f"{len(fixes)} repair(s) asked: one each, carrying the door's own words")
+        written = "\n".join(f.read_text() for f in [w.tmp / "agent_proposals.json", *w.tmp.rglob("*.jsonl")]
+                            if f.exists())
+        for n in (c, d):
+            cn = st.get(_sc_key(n)) or {}
+            if cn.get("status") != "pending" or cn.get("confidence") != "unsure" or cn.get("verdict") \
+                    or prose[n] in written:
+                out.append(f"{n}: a quote on no page, in an answer the door also refuses, was filed "
+                           f"{cn.get('status')} / {cn.get('confidence')}"
+                           f"{' with the prose written' if prose[n] in written else ''}: unsure, the quote dropped")
+        fixes = {_SC_NAME.search(u).group(1): u for k, s_, u in w.asks if "YOUR FIRST ANSWER WAS REFUSED" in u}
+        if sorted(fixes) != sorted([a, b, c, d]) or not all("not on that page word for word" in fixes[n]
+                                                             or "PAGE addresses" in fixes[n] for n in (a, b)):
+            out.append(f"repairs asked for {sorted(fixes)}: one each, carrying the door's own words")
     return out
 
 
@@ -120004,14 +120022,27 @@ def check_the_card_stage_quotes_only_pages_it_read() -> int:
     and that page is never fetched; a paraphrase is put to one repair carrying the
     door's own words, and the exact line it gives back lands.
 
-    Broken check it catches: a quote check that takes any quote (the paraphrase is then
-    ingested unrepaired and verify holds it, so nothing that should land lands)."""
+    AND A QUOTE ON NO PAGE IS NEVER WRITTEN, REFUSED OR NOT (round-3 review, 2026-12-17).
+    The stage recast an unplaced quote unsure only when agents.check_card passed, so an
+    answer whose quote was the model's own prose AND whose reason was no code (or whose
+    sector was on no list) went into the public store as a door refusal, prose and all.
+    Now a card still refused after its repair is kept as it is only when the door
+    refuses it and its quote is on its page; anything else is recast unsure.
+
+    Broken checks it catches: a quote check that takes any quote (the paraphrase is then
+    ingested unrepaired and verify holds it, so nothing that should land lands); the old
+    rule, a refusal kept whole whenever the door refuses it."""
+    import agents
+    import scrub_cards as scc
     errors = 0
     real = _scrub_real_bytes()
     for p in _sc_quote_problems():
         errors += fail(f"the card stage's quotes: {p}")
     if not _sc_quote_problems(lambda quote, url, pages, site: bool(quote)):
         errors += fail("the card quote check passes a stage that takes any quote")
+    if not _sc_quote_problems(settle=lambda p, pages, site: p if agents.check_card(p, agents._schema())
+                              else scc.recast(p)):
+        errors += fail("the card quote check passes a stage that writes a door refusal whose quote no page holds")
     errors += _scrub_real_unchanged(real, "the card quote check")
     return errors
 
@@ -120162,9 +120193,10 @@ _SC_OLD = {"kind": "card", "status": "pending", "name": "Old Passing Co", "verdi
            "by": "agent:conf-scrub-2026-10-01"}
 
 
-def _sc_own_keys_problems(dry: bool = False, land=None, **broken) -> list:
+def _sc_own_keys_problems(dry: bool = False, land=None, gate=None, **broken) -> list:
     """Nine candidates, one that passes everything and eight held each for one reason,
-    beside an earlier round's passing card. `land` stands in for promote_cards.land."""
+    beside an earlier round's passing card. `land` and `gate` stand in for
+    promote_cards.land and gate."""
     import promote_cards as pcd
     import scrub_cards as scc
     out = []
@@ -120195,9 +120227,10 @@ def _sc_own_keys_problems(dry: bool = False, land=None, **broken) -> list:
     with _sc_world([_sc_candidate(n) for n in names], pages, _sc_answer(first, second=second),
                    store={"card:old passing co": dict(_SC_OLD)}) as w:
         before = _cs_bytes(w.tmp)
-        with _sc_patched(pcd, land=land or pcd.land), _sc_patched(scc, **broken):
+        with _sc_patched(pcd, land=land or pcd.land, gate=gate or pcd.gate), _sc_patched(scc, **broken):
             rep = _sc_run(w, dry_run=dry)
         st, board = _sc_store(w), _sc_board(w)
+        shown = (w.work / "cards_gate.txt").read_text() if (w.work / "cards_gate.txt").exists() else ""
         held = {h["name"]: h["code"] for h in rep["held"]}
         want_held = {n: c for n, c in names.items() if c != "lands"}
         if dry:
@@ -120219,6 +120252,12 @@ def _sc_own_keys_problems(dry: bool = False, land=None, **broken) -> list:
             out.append(f"held {held}, wanted {want_held}")
         if st["card:old passing co"].get("status") != "pending" or "Old Passing Co" in board:
             out.append("an earlier round's passing card was landed: a round lands only its own keys")
+        # THE GATE IS THE ROUND'S OWN TOO: it shows and samples this run's cards, never
+        # the held pile, and never offers to land every card that passes
+        if "GATE REVIEW" not in shown or "Old Passing Co" in shown or "--all-gated" in shown \
+                or "(9 on file" not in shown:
+            out.append("the stage's gate printed the whole store, the held pile or the --all-gated hint, or "
+                       "printed nothing: a round's gate shows its own cards")
         if rep["waiting_on_owner"] != 1:
             out.append(f"the report counts {rep['waiting_on_owner']} card(s) waiting on the owner")
         for n, code in want_held.items():
@@ -120238,7 +120277,8 @@ def check_the_card_stage_lands_only_its_own_keys() -> int:
     federal-only quote and another spelling are each held with their reason. A dry run
     asks under the dry-run kinds, says what would land, and writes nothing.
 
-    Broken stages it catches: land with no keys; the sector filter dropped; the
+    Broken stages it catches: land with no keys; a gate with no keys (it would print
+    and sample the whole store and offer --all-gated); the sector filter dropped; the
     SLED-buyer filter dropped; supplier or not-this-board set to land."""
     import promote_cards as pcd
     import scrub_cards as scc
@@ -120248,9 +120288,10 @@ def check_the_card_stage_lands_only_its_own_keys() -> int:
         errors += fail(f"the card stage's landing: {p}")
     for p in _sc_own_keys_problems(dry=True):
         errors += fail(f"the card stage's dry run: {p}")
-    real_land = pcd.land
+    real_land, real_gate = pcd.land, pcd.gate
     for label, kw in (("lands without keys", {"land": lambda store, by, limit=None, keys=None:
                                               real_land(store, by, limit, None)}),
+                      ("gates the whole store", {"gate": lambda store, seed=0, keys=None: real_gate(store, seed)}),
                       ("drops the sector filter",
                        {"FILTERS": tuple(f for f in scc.FILTERS if f[0] != "sector_split")}),
                       ("drops the SLED-buyer filter",
@@ -120328,17 +120369,23 @@ def check_the_card_stage_never_forces_only_a_person_can_say_which() -> int:
     return errors
 
 
+def _sc_resume_card(n: str, by: str, **saw) -> dict:
+    """A card an earlier round ingested and never finished: pending, no second read."""
+    return {"kind": "card", "status": "pending", "name": n, "verdict": "govtech", "confidence": "high",
+            "sector": _SC_SECTOR, "category": _SC_CATEGORY, "why": "x" * 30,
+            "description": "Permit and licensing software for city and county clerks",
+            "evidence": _sc_buys(n), "website": f"https://{_sc_host(n)}/",
+            "saw": {"url": f"https://{_sc_host(n)}/", "source_event": _SC_EVENT, **saw}, "by": by}
+
+
 def _sc_resume_problems(own=None) -> list:
     import scrub_cards as scc
     out = []
     a, b = "Alder Permit Cloud", "Birch Other Co"
 
     def card(n, by):
-        return {"kind": "card", "status": "pending", "name": n, "verdict": "govtech", "confidence": "high",
-                "sector": _SC_SECTOR, "category": _SC_CATEGORY, "why": "x" * 30,
-                "description": "Permit and licensing software for city and county clerks",
-                "evidence": _sc_buys(n), "website": f"https://{_sc_host(n)}/",
-                "saw": {"url": f"https://{_sc_host(n)}/", "source_event": _SC_EVENT}, "by": by}
+        # the spelling verdict this stage keeps on every card it writes
+        return _sc_resume_card(n, by, spelled_as_listed=True)
     store = {_sc_key(a): card(a, "agent:conf-scrub-ci-cards-2099-01-03"),
              _sc_key(b): card(b, "agent:conf-scrub-2099-01-03")}
     with _sc_world([_sc_candidate(a), _sc_candidate(b)], {f"https://{_sc_host(n)}/": _sc_site(n) for n in (a, b)},
@@ -120356,6 +120403,44 @@ def _sc_resume_problems(own=None) -> list:
     return out
 
 
+def _sc_resume_spelling_problems(resumed_spelling=None) -> list:
+    """A card whose first reader said its site spells the name another way, whose second
+    read came back unusable, finished the next run; and an own unfinished card with no
+    spelling verdict on file."""
+    import scrub_cards as scc
+    out = []
+    ivy, sage = "Ivy Spelled Co", "Sage Unspelled Co"
+    second_ok = [False]
+
+    def second(n, urls):
+        # the first run's second reader answers prose, not JSON: paid for and unusable
+        return _sc_second_of(_sc_card(_sc_buys(n), urls[0])) if second_ok[0] else None
+    store = {_sc_key(sage): _sc_resume_card(sage, "agent:conf-scrub-ci-cards-2099-01-03")}
+    with _sc_world([_sc_candidate(ivy), _sc_candidate(sage)],
+                   {f"https://{_sc_host(n)}/": _sc_site(n) for n in (ivy, sage)},
+                   _sc_answer(lambda n, u: _sc_card(_sc_buys(n), u[0], name_on_site="IvySpell Permits"),
+                              second=second), store=store) as w:
+        with _sc_patched(scc, resumed_spelling=resumed_spelling or scc.resumed_spelling):
+            first_run = _sc_run(w)
+            card = _sc_store(w).get(_sc_key(ivy)) or {}
+            if card.get("status") != "pending" or "second_read" in card \
+                    or (card.get("saw") or {}).get("spelled_as_listed") is not False:
+                out.append(f"the first run left {card.get('status')}, saw {card.get('saw')}: pending, no second "
+                           f"read, the other spelling kept on the card")
+            second_ok[0] = True
+            rep = _sc_run(w)
+        st, board = _sc_store(w), _sc_board(w)
+        held = {h["name"]: h["code"] for h in rep["held"]}
+        if first_run["held"] or rep["resumed"] != 2 \
+                or held != {ivy: "spelled_differently", sage: "spelled_differently"}:
+            out.append(f"the next run resumed {rep['resumed']} and held {held}: both held as another spelling, "
+                       f"the one the first reader saw and the one with no spelling on file")
+        for n in (ivy, sage):
+            if (st.get(_sc_key(n)) or {}).get("status") != "pending" or n in board or rep["landed"]:
+                out.append(f"{n} landed on its resume, past the owner's call on another spelling")
+    return out
+
+
 def check_the_card_stage_finishes_its_own_unfinished_round() -> int:
     """A run that stopped after ingest (a timeout, a crash) leaves its cards pending with
     no second read, and brief_card never offers a stored key again, so nothing would
@@ -120363,22 +120448,120 @@ def check_the_card_stage_finishes_its_own_unfinished_round() -> int:
     counted in its 15: the site read again, the second reader asked, verify, the gate
     and land. Another label's pending card is never touched.
 
-    Broken stage it catches: one that never resumes."""
+    AND IT KEEPS THE FIRST READER'S SPELLING (round-3 review, 2026-12-17). A resumed
+    card's spelling was worked out again from the pages alone, without the answer that
+    said the site spells the name another way, so a card held under the owner's
+    CARD_OTHER_SPELLING call in one run landed in the next. The verdict now travels on
+    the card (saw.spelled_as_listed), and a resumed card with none on file is held.
+
+    Broken stages it catches: one that never resumes; one that reads a resumed card's
+    spelling off its pages alone."""
+    import scrub_cards as scc
     errors = 0
     real = _scrub_real_bytes()
     for p in _sc_resume_problems():
         errors += fail(f"the card stage's resume: {p}")
     if not _sc_resume_problems(lambda store, tries, today: []):
         errors += fail("the resume check passes a stage that never finishes its own round")
+    for p in _sc_resume_spelling_problems():
+        errors += fail(f"the card stage's resume and another spelling: {p}")
+    if not _sc_resume_spelling_problems(lambda p, name, pages: scc.spelled(name, pages)):
+        errors += fail("the resume check passes a stage that forgets the first reader's spelling")
     errors += _scrub_real_unchanged(real, "the card resume check")
     return errors
 
 
-def _sc_privacy_problems(private=None) -> list:
-    """Five candidates over pages carrying a person, an address, a phone and a page's own
+def _sc_same_site_problems(**broken) -> list:
+    """Two candidates on one website whose names share no word (a company and its
+    product); then a world where the store holds an earlier round's held card on a new
+    candidate's website, and the board has gained a company on the website of one of
+    this stage's own unfinished cards."""
+    import scrub_cards as scc
+    out = []
+    zeta, quill = "Zeta Civic Systems", "Quillfeather"
+    page = _sc_site(zeta, [_sc_buys(zeta), _sc_buys(quill)])
+    cands = [_sc_candidate(zeta, website="https://zeta-civic.test/"),
+             _sc_candidate(quill, website="https://www.zeta-civic.test/")]
+    with _sc_world(cands, {"https://zeta-civic.test/": page, "https://www.zeta-civic.test/": page},
+                   _sc_answer(lambda n, u: _sc_card(_sc_buys(n), u[0]))) as w:
+        with _sc_patched(scc, **broken):
+            rep = _sc_run(w)
+            again = _sc_run(w)
+        asked = {_SC_NAME.search(u).group(1) for _k, s_, u in w.asks}
+        tries = json.loads((w.tmp / "conference_scrub_tries.json").read_text()).get("cards", {})
+        board = _sc_board(w)
+        if [x["name"] for x in rep["landed"]] != [zeta] or quill in board or quill in asked \
+                or _sc_key(quill) in _sc_store(w) or _sc_key(quill) in tries or "https://www.zeta-civic.test/" \
+                in w.fetched:
+            out.append(f"two names on one website: landed {[x['name'] for x in rep['landed']]}, asked "
+                       f"{sorted(asked)}: the first read and landed, the second never asked, fetched or stamped")
+        if rep["shared_site"] != 1 or "share a website with one read this run" not in "\n".join(
+                scc.summary_lines(rep)):
+            out.append(f"the report counts {rep['shared_site']} sharing a website, or the summary does not say so")
+        if again["selected"] or again["landed"]:
+            out.append(f"the next run picked {again['selected']}: the other name on a website now on the board is "
+                       f"no question")
+    yarrow, plum, sorrel = "Yarrow Held Co", "Plumtree", "Sorrel Resumed Co"
+    held = dict(_SC_OLD, name=yarrow, website="https://yarrow-held.test/",
+                saw={"url": "https://yarrow-held.test/", "source_event": _SC_EVENT},
+                second_read={"verdict": "supplier", "why": "split", "by": "agent:x", "agree": False})
+    store = {_sc_key(yarrow): held,
+             _sc_key(sorrel): _sc_resume_card(sorrel, "agent:conf-scrub-ci-cards-2099-01-03",
+                                              spelled_as_listed=True)}
+    comps = [dict(_cs_company(), id="qx-board-fixture", name="Qx Board Fixture",
+                  website="https://qx-board-fixture.example"),
+             dict(_cs_company(), id="tansy-field-services", name="Tansy Field Services",
+                  website=f"https://www.{_sc_host(sorrel)}/")]
+    pages = {"https://yarrow-held.test/": _sc_site(plum), f"https://{_sc_host(sorrel)}/": _sc_site(sorrel)}
+    with _sc_world([_sc_candidate(plum, website="https://yarrow-held.test/")], pages,
+                   _sc_answer(lambda n, u: _sc_card(_sc_buys(n), u[0])), store=store, companies=comps) as w:
+        with _sc_patched(scc, **broken):
+            rep = _sc_run(w)
+        st, board = _sc_store(w), _sc_board(w)
+        got = {h["name"]: h["code"] for h in rep["held"]}
+        if rep["landed"] or plum in board or sorrel in board or got != {plum: "same_site", sorrel: "same_site"} \
+                or any((st.get(_sc_key(n)) or {}).get("status") != "pending" for n in (plum, sorrel, yarrow)):
+            out.append(f"a card on a website another card or a board company has: landed "
+                       f"{[x['name'] for x in rep['landed']]}, held {got}: held, only a person can say which")
+        if "only a person can say which" not in "\n".join(scc.summary_lines(rep)):
+            out.append("the summary does not say only a person can say which")
+    return out
+
+
+def check_the_card_stage_reads_one_company_a_website() -> int:
+    """TWO NAMES, ONE WEBSITE (round-3 review, 2026-12-17). A company and its product
+    can both come off a floor on one site (the candidates file has such a pair), and
+    the door's twin and shared-word guards compare names only: two names that share no
+    word both landed in one run, two board companies with one website. brief_card's
+    "already on the board by its domain" rule is read once, before either lands.
+
+    Now a run reads ONE candidate a website (the first; brief_card drops the other by
+    its domain once it lands), and a card whose website is already a board company's,
+    or another card's in the store (the owner's held pile included), is held: only a
+    person can say which. The next run never asks the other name.
+
+    Broken stages it catches: a queue that takes every name on a site (both are then
+    read and paid for); a landing that never looks at the website."""
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _sc_same_site_problems():
+        errors += fail(f"the card stage and two names on one website: {p}")
+    if not _sc_same_site_problems(one_a_site=lambda items: (items, 0)):
+        errors += fail("the one-a-website check passes a stage that reads every name on a site")
+    if not _sc_same_site_problems(site_twin=lambda *a: ""):
+        errors += fail("the one-a-website check passes a stage that lands beside a card on the same website")
+    errors += _scrub_real_unchanged(real, "the one-a-website check")
+    return errors
+
+
+def _sc_privacy_problems(private=None, **broken) -> list:
+    """Ten candidates over pages carrying a person, an address, a phone and a page's own
     words, through the REAL llm.py over a fake API. One clean card lands (its first
     reason is the model's prose, put right by its repair); four would carry a person,
-    flagged or by title, a phone or an address."""
+    flagged or by title, a phone or an address; two put a person or a phone in a field
+    with a closed list (the sector, the confidence) on an answer the door refuses; and
+    three name a person in the description with no title: after "founded by", on no
+    page at all, and as their pages print the name beside a title."""
     import scrub_cards as scc
     import scrub_common as sc
     out = []
@@ -120388,11 +120571,15 @@ def _sc_privacy_problems(private=None) -> list:
     sentinel = "SELFTEST-CARD-PAGE-WORDS-4R"
     prose = "SELFTEST-CARD-PROSE-8M"
     a, b, c, d, e = "Alder Permit Cloud", "Birch Permit Desk", "Cedar Permit Hub", "Dune Permit Works", "Elm Permit Base"
+    f, g, h = "Fir Permit Office", "Gum Permit Center", "Holly Permit Line"
+    i, j = "Ivy Permit Works", "Juniper Permit Base"
     lines = {a: [_sc_buys(a), f"Questions about {sentinel}? Write to {mail} or call {phone} any weekday."],
              b: [f"{person}, CEO, says Birch serves cities and counties across the state of Ohio."],
              c: [_sc_buys(c), f"Meet {person} at the Card Expo booth this year in Columbus."],
              d: [_sc_buys(d)],
-             e: [f"Email {mail} for city and county permit software demonstrations today."]}
+             e: [f"Email {mail} for city and county permit software demonstrations today."],
+             f: [_sc_buys(f)], g: [_sc_buys(g)], h: [_sc_buys(h)], i: [_sc_buys(i)],
+             j: [_sc_buys(j), f"{person}, Founder, started Juniper at a county permit counter."]}
     pages = {f"https://{_sc_host(n)}/": _sc_site(n, ls) for n, ls in lines.items()}
 
     def first(n, urls):
@@ -120404,14 +120591,26 @@ def _sc_privacy_problems(private=None) -> list:
             return _sc_card(_sc_buys(n), urls[0], person=True)
         if n == d:
             return _sc_card(_sc_buys(n), urls[0], desc=f"Permit software for city clerks; call {phone}")
+        if n == f:
+            return _sc_card(_sc_buys(n), urls[0], sector=f"{person} Gov")
+        if n == g:
+            return _sc_card(_sc_buys(n), urls[0], conf=f"high, call {phone}")
+        if n == h:
+            return _sc_card(_sc_buys(n), urls[0], desc=f"Permit software for city clerks, founded by {person}")
+        if n in (i, j):
+            return _sc_card(_sc_buys(n), urls[0], desc=f"Permit software for city clerks from {person}")
         return _sc_card(lines[e][0], urls[0])
 
     def repair(n, urls, user):
         return _sc_card(_sc_buys(n), urls[0]) if n == a else first(n, urls)
     with _sc_world([_sc_candidate(n) for n in lines], pages, _sc_answer(first, repair=repair), wire=True) as w:
-        with _sc_patched(scc, private_problem=private or scc.private_problem):
+        with _sc_patched(scc, private_problem=private or scc.private_problem, **broken):
             rep = _sc_run(w)
         lines_out = scc.summary_lines(rep)
+        st = _sc_store(w)
+        if {n for n in (f, g) if (st.get(_sc_key(n)) or {}).get("status") != "refused"}:
+            out.append(f"the answers the door refuses were not kept as its refusals: "
+                       f"{[(st.get(_sc_key(n)) or {}).get('status') for n in (f, g)]}")
         commit = sc.screen("Weekly conference scrub 2099-01-04: cards\n\n" + "\n".join(lines_out))
         if [x["name"] for x in rep["landed"]] != [a]:
             out.append(f"landed {rep['landed']}: the clean card alone")
@@ -120443,21 +120642,36 @@ def check_the_card_stage_writes_no_page_words_or_people() -> int:
     report; and every place is screened for any address or phone shape at all. Only the
     clean card lands, its reason this file's sentence.
 
-    Broken stage it catches: one whose privacy screen lets everything through."""
+    AND THE FIELDS THE SCREEN DID NOT READ (round-3 review, 2026-12-17). A refused card
+    is kept whole in the public store, and the stage copied the answer's confidence,
+    verdict, sector and category as they came: a person or a phone there (a fenced page
+    can steer a model) reached the store and the journal. They are now values off their
+    lists or nothing, and every string a card carries is screened for an address or a
+    phone. And a description naming a person with no title ("founded by" a name, a name
+    on no page, a name its pages print beside "Founder") is never written.
+
+    Broken stages it catches: one whose privacy screen lets everything through; one that
+    copies the answer's own sector and confidence; one that misses a name with no title
+    beside it."""
     errors = 0
     real = _scrub_real_bytes()
     for p in _sc_privacy_problems():
         errors += fail(f"the card stage's privacy: {p}")
-    if not _sc_privacy_problems(lambda p, answer=None: ""):
+    if not _sc_privacy_problems(lambda p, answer=None, pages=None: ""):
         errors += fail("the card privacy check passes a stage with no privacy screen")
+    if not _sc_privacy_problems(_closed=lambda a, schema: {k: a.get(k) for k in ("confidence", "verdict", "sector",
+                                                                                 "category")}):
+        errors += fail("the card privacy check passes a stage that copies the answer's own sector and confidence")
+    if not _sc_privacy_problems(named_problem=lambda *a: ""):
+        errors += fail("the card privacy check passes a stage that misses a person named with no title")
     errors += _scrub_real_unchanged(real, "the card privacy check")
     return errors
 
 
-def _sc_refusal_problems(read=None) -> list:
-    """Six candidates: a robots refusal, a 403, an all-JavaScript shell, a home page that
-    leads off to another site, no website, and one resting in the tries file; then the
-    run again a day later."""
+def _sc_refusal_problems(read=None, **broken) -> list:
+    """Seven candidates: a robots refusal, a 403, an all-JavaScript shell, a home page that
+    leads off to another site, no website, one resting in the tries file, and one on the
+    403's own website; then the run again."""
     import ats
     import scrub_cards as scc
     import scrub_common as sc
@@ -120471,12 +120685,14 @@ def _sc_refusal_problems(read=None) -> list:
              "https://dune-parent-fixture.test/": _sc_site("Dune Moved Co"),
              h[names[5]]: _sc_site("Fir Resting Co")}
     cands = [_sc_candidate(n, website="" if n == "Elm Nosite Co" else None) for n in names]
+    # a second name on the website that answered 403 (its product, say)
+    cands.append(_sc_candidate("Gum Shared Co", website=h["Birch Walled Co"]))
     tries = sc.empty_tries()
     sc.stamp(tries, "cards", _sc_key("Fir Resting Co"), _CS_TODAY, "refused", rest_days=10,
              refused=[(_sc_host("Fir Resting Co"), "http_403")])
     with _sc_world(cands, pages, _sc_answer(lambda n, u: _sc_card(_sc_buys(n), u[0])), tries=tries,
                    redirects={h["Dune Moved Co"]: "https://dune-parent-fixture.test/"}) as w:
-        with _sc_patched(scc, _read=read or scc._read):
+        with _sc_patched(scc, _read=read or scc._read, **broken):
             rep = _sc_run(w)
             got = json.loads((w.tmp / "conference_scrub_tries.json").read_text()).get("cards", {})
             fetched_once = list(w.fetched)
@@ -120499,13 +120715,36 @@ def _sc_refusal_problems(read=None) -> list:
                 or rep["needs_site"] != ["Elm Nosite Co"] or again["needs_site"] or again["needs_site_filed"] != 1:
             out.append(f"no website: filed {got.get(_sc_key('Elm Nosite Co'))}, listed {rep['needs_site']}, a day "
                        f"later listed {again['needs_site']} with {again['needs_site_filed']} filed before")
-        if again["read"] or again["unread"] or again["resting"] != 5:
+        if again["read"] or again["unread"] or again["resting"] != 6:
             out.append(f"a day later it read {again['read']} and listed {again['unread']} unread with "
-                       f"{again['resting']} resting: every one of them rests")
+                       f"{again['resting']} resting: every one of them rests, the name on the 403's site too")
+        if _sc_key("Gum Shared Co") in got or rep["shared_site"] != 1 \
+                or [u for u in w.fetched if _sc_host("Birch Walled Co") in u] != [h["Birch Walled Co"]]:
+            out.append(f"the 403's website was asked {sum(_sc_host('Birch Walled Co') in u for u in w.fetched)} "
+                       f"time(s) over two runs: once, and never again for another name on it while it rests")
         for need in (f"{_sc_host('Alder Robots Co')} (robots.txt", f"{_sc_host('Birch Walled Co')} (it answered 403",
                      "never tried another way", "needs a website (none is searched for or guessed)"):
             if need not in lines:
                 out.append(f"the summary does not say {need!r}")
+    return out
+
+
+def _sc_zero_problems(cap=None) -> list:
+    """The card stage and its reach with a cards limit of 0 (SCRUB_CARDS_LIMIT=0)."""
+    import scrub_cards as scc
+    out = []
+    names = ["Alder Permit Cloud", "Birch Permit Desk"]
+    with _sc_world([_sc_candidate(n) for n in names], {f"https://{_sc_host(n)}/": _sc_site(n) for n in names},
+                   _sc_answer(lambda n, u: _sc_card(_sc_buys(n), u[0]))) as w:
+        before = _cs_bytes(w.tmp)
+        with _sc_patched(scc, _cap=cap or scc._cap):
+            rep = _sc_run(w, limit=0)
+            reach = scc.reach(time.monotonic() + 60, today=_CS_TODAY, limit=0)
+        moved = _cs_changed(before, _cs_bytes(w.tmp))
+        if w.fetched or w.asks or rep["selected"] or rep["landed"] or moved or reach["fetched"] or reach["sites"]:
+            out.append(f"with a cards limit of 0 it fetched {len(w.fetched)} page(s), asked {len(w.asks)} time(s), "
+                       f"landed {rep['landed']}, wrote {moved}, and its reach tried {reach['sites']} site(s): "
+                       f"0 reads nothing")
     return out
 
 
@@ -120517,8 +120756,16 @@ def check_the_card_stage_lists_a_site_that_turns_it_away() -> int:
     listed as "needs a website" and filed once, so it stops coming up. One already
     resting is not fetched. And with no key, nothing is fetched, asked or written.
 
-    Broken stage it catches: one that tries a refusing site another way (here, again
-    over plain http)."""
+    ONE ASK OF A HOST THAT TURNED US AWAY (round-3 review, 2026-12-17). A second name on
+    the same website was fetched again in the same run (the rest was kept per card, not
+    per site), and in a later week while the first rested. Now a run reads one name a
+    website, and a site resting under one name rests every name on it. And a cards
+    limit of 0 reads nothing: the stage took 0 as "no limit" and read 15 while the
+    pre-run --limits step said 0.
+
+    Broken stages it catches: one that tries a refusing site another way (here, again
+    over plain http); one that rests a refusal by name only; one that reads 0 as no
+    limit."""
     import scrub_cards as scc
     errors = 0
     real = _scrub_real_bytes()
@@ -120531,6 +120778,12 @@ def check_the_card_stage_lists_a_site_that_turns_it_away() -> int:
         return got if got[0] else real_read(url.replace("https://", "http://"))
     if not _sc_refusal_problems(again):
         errors += fail("the refusal check passes a stage that tries a refusing site another way")
+    if not _sc_refusal_problems(resting_sites=lambda tries, today, known: set()):
+        errors += fail("the refusal check passes a stage that asks a refusing site again under another name")
+    for p in _sc_zero_problems():
+        errors += fail(f"the card stage's limit: {p}")
+    if not _sc_zero_problems(lambda limit: min(int(limit), scc.CARDS_CAP) if limit else scc.CARDS_CAP):
+        errors += fail("the limit check passes a stage that reads a limit of 0 as no limit")
     name = "Alder Permit Cloud"
     with _sc_world([_sc_candidate(name)], {f"https://{_sc_host(name)}/": _sc_site(name)},
                    _sc_answer(lambda n, u: _sc_card(_sc_buys(n), u[0])), key="") as w:
@@ -121745,6 +121998,7 @@ def main() -> int:
     errors += check_the_card_stage_finishes_its_own_unfinished_round()
     errors += check_the_card_stage_writes_no_page_words_or_people()
     errors += check_the_card_stage_lists_a_site_that_turns_it_away()
+    errors += check_the_card_stage_reads_one_company_a_website()
     errors += check_the_scrub_runs_floors_then_cards_end_to_end()
     errors += check_the_ci_role_review_grounds_every_quote_in_the_roles_own_text()
     errors += check_the_ci_role_review_applies_the_skeptics_verdict()
