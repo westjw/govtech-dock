@@ -88,6 +88,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import apply_conference_reads as acr            # noqa: E402
+import careers_rules as crules                  # noqa: E402
 import conference_dates as cd                   # noqa: E402
 import llm                                      # noqa: E402
 import open_problems as op                      # noqa: E402
@@ -134,6 +135,14 @@ WHYS = {
 # WHAT ANOTHER DATE ON THE PAGE IS, a code
 OTHER_WHATS = ("this_edition", "past_edition", "other_event", "deadline", "save_the_date_no_days",
                "next_edition", "other")
+# WHAT A LATER DATE MAY BE, FOR "UNANNOUNCED" TO STAND (round-4 review): a skeptic that
+# calls a later date the next edition (or the edition on file) has contradicted its own
+# "unannounced", and "other" says nothing. A date WITH its days is never a save-the-date
+# "without days".
+EXPLAINS = ("past_edition", "other_event", "deadline")
+EXPLAINS_UNDATED = EXPLAINS + ("save_the_date_no_days",)
+# A READER'S REASON THAT IS STILL LISTED FOR HIM (plan, WHAT IS HELD FOR HIM: "dates in a PDF")
+LISTED_WHYS = ("in_image_or_file",)
 VERDICTS = ("confirmed", "refuted", "unsure")
 # THE NOTE AN "UNANNOUNCED" READ LEAVES ON THE PUBLIC CATALOGUE, by the readers' shared
 # code: a sentence this file wrote, never the model's
@@ -167,6 +176,8 @@ HELD = {
     "cut_page": "a page was cut at 40,000 characters: \"unannounced\" cannot be told",
     "page_refused": "a page did not read: \"unannounced\" cannot be told",
     "unexplained_date": "a later date or a save-the-date on its pages was left unexplained",
+    "dates_in_a_file": "its pages link a file (a PDF, a document or a picture) naming a later edition, which "
+                       "this stage never reads: \"unannounced\" cannot be told",
     "still_ahead": "the dates on file are still ahead",
     "second_hop": "the reader asked to follow a second link: never followed",
     "door_refused": "the door refused it",
@@ -200,6 +211,27 @@ _NUMBER = re.compile(r"^\d+(?:st|nd|rd|th)?$")
 _LATER = re.compile(r"\b(?:save[\s-]+the[\s-]+date|upcoming|next|future)\b", re.I)
 _SAVE = re.compile(r"\bsave[\s-]+the[\s-]+date\b")
 _MONTH_YEAR = re.compile(rf"\b({cd._MON})\.?\s+(20\d\d)\b", re.I)
+# CODE'S OWN NET FOR A LATER DATE (round-4 review: "October 9th-12th, 2099" and
+# "10/9/2099" slipped past conference_dates._DATE, and "unannounced" landed over a
+# stated next edition). Run over a text with its ordinals taken off (_flat): a month
+# and a day with its year within a few words ("October 9 through 12, 2099"), a day
+# before its month ("9-12 October 2099"), and the numeric forms.
+_ORDINAL = re.compile(r"(?<=\d)(?:st|nd|rd|th)\b")
+_MONTH_DAY = re.compile(rf"\b({cd._MON})\.?\s+(\d{{1,2}})(?!\d)[^.!?;]{{0,24}}?(?<!\d)(20\d\d)(?!\d)", re.I)
+_DAY_MONTH = re.compile(rf"(?<![\d/])(\d{{1,2}})(?:\s*(?:-|to)\s*\d{{1,2}})?\s+({cd._MON})\.?,?\s+(20\d\d)(?!\d)", re.I)
+_NUMERIC = re.compile(r"(?<![\d/.-])(\d{1,2})/(\d{1,2})/(20\d\d)(?!\d)")
+_ISO = re.compile(r"(?<![\d-])(20\d\d)-(\d{2})-(\d{2})(?!\d)")
+# EVENT PLATFORMS (round-4 review): one organisation's event under a host many others
+# share, by a subdomain (apain.wildapricot.org, a sched.com event) or by a path
+# (web.cvent.com). The platform's other pages are other organisations', so on such a
+# row nothing is followed and its "site" is its own host. (careers_rules' shared hosts,
+# acme.github.io and the like, are treated the same.)
+PLATFORMS = frozenset({
+    "wildapricot.org", "sched.com", "cvent.com", "vfairs.com", "swoogo.com", "eventbrite.com",
+    "eventbrite.ca", "a2zinc.net", "mapyourshow.com", "expocad.com", "eventscribe.net", "eventsair.com",
+    "regfox.com", "whova.com", "bizzabo.com", "eventmobi.com", "growthzoneapp.com", "memberclicks.net",
+    "ymaws.com", "site-ym.com", "glueup.com", "hubspot.com", "constantcontact.com", "eventbrite.co.uk",
+    "zoom.us", "on24.com", "accelevents.com", "eventleaf.com", "eventzilla.net"})
 _MONTH_NAMES = {i: (n, n[:3]) + (("sept",) if i == 9 else ())
                 for i, n in enumerate(["january", "february", "march", "april", "may", "june", "july",
                                        "august", "september", "october", "november", "december"], 1)}
@@ -274,6 +306,24 @@ def every(c: dict, today: dt.date) -> int:
     return OLDER_DAYS
 
 
+def _hkey(url) -> str:
+    """A page's host as a refusal is kept: www and the bare name are one site
+    (abshow.com and www.abshow.com, round-4 review)."""
+    return sc.host_of(url).removeprefix("www.")
+
+
+def resting_hosts(tries: dict, today: dt.date) -> set:
+    """The hosts a resting dates try was turned away by (robots, 401, 403, 429): a site
+    that refused one row is not asked again for another until that rest is over, as the
+    card stage's resting_sites (round-4 review: the rest was the row's, not the host's)."""
+    out = set()
+    for k, e in (tries.get(STAGE) or {}).items():
+        if sc.resting(tries, STAGE, k, today):
+            out |= {str(h.get("host") or "").lower().removeprefix("www.") for h in e.get("refused") or []
+                    if isinstance(h, dict) and h.get("status") in REFUSALS}
+    return out - {""}
+
+
 def queue(today: dt.date, tries: dict, cap: int, also=()) -> dict:
     """{items, tagged, waiting, resting, not_due, held {code: [tag]}, no_url}: what this
     run reads, in order. Each item is the catalogue row and why it is asked."""
@@ -281,9 +331,13 @@ def queue(today: dt.date, tries: dict, cap: int, also=()) -> dict:
     by_tag = {c.get("event_tag"): c for c in rows if c.get("event_tag")}
     ruled = set(cd.rulings())
     subjects = held_subjects()
+    walled = resting_hosts(tries, today)
     held: dict = {}
     out = {"items": [], "tagged": 0, "waiting": 0, "resting": 0, "not_due": 0, "held": held, "no_url": 0}
     picked: set = set()
+
+    def rests(c: dict, tag: str) -> bool:
+        return sc.resting(tries, STAGE, _tkey(tag), today) or _hkey(c.get("url")) in walled
 
     def usable(c: dict) -> bool:
         code = hold_of(c, ruled, subjects)
@@ -302,7 +356,7 @@ def queue(today: dt.date, tries: dict, cap: int, also=()) -> dict:
         picked.add(tag)
         if not usable(c):
             continue
-        if sc.resting(tries, STAGE, _tkey(tag), today):
+        if rests(c, tag):
             out["resting"] += 1
             continue
         out["items"].append({"row": c, "why": "tagged_this_run"})
@@ -317,7 +371,7 @@ def queue(today: dt.date, tries: dict, cap: int, also=()) -> dict:
         picked.add(r["id"])
         if not usable(c):
             continue
-        if sc.resting(tries, STAGE, _tkey(r["id"]), today):
+        if rests(c, r["id"]):
             out["resting"] += 1
             continue
         last = last_look(c, _entry(tries, r["id"]))
@@ -333,19 +387,40 @@ def queue(today: dt.date, tries: dict, cap: int, also=()) -> dict:
 
 
 def siblings(c: dict, rows: list) -> list:
-    """The other catalogue rows on this row's host (www aside): an association that
-    runs several events on one site (NACo, NCSL, NCSEA, ALA)."""
-    host = sc.host_of(c.get("url")).removeprefix("www.")
+    """The other catalogue rows on this row's organiser's site: an association that
+    runs several events on one site (NACo, NCSL, NCSEA, ALA), and the APA's chapters on
+    <state>.planning.org beside its national meeting on www.planning.org. The SAME reach
+    the pages are fetched from (organiser()): counted by exact host, a chapter row had no
+    siblings while the national page was fetched for it, and the national meeting's
+    dates tied to the chapter on the word "APA" (round-4 review)."""
+    dom = organiser(c)
     return [r for r in rows if r is not c and r.get("event_tag") != c.get("event_tag")
-            and host and sc.host_of(r.get("url")).removeprefix("www.") == host]
+            and dom and read_page.on_domain(str(r.get("url") or ""), dom)]
 
 
 # ------------------------------------------------------------------ the pages
 
+def on_platform(c: dict) -> bool:
+    """Is the row's address on an event platform many organisations share (PLATFORMS,
+    and careers_rules' shared hosts)?"""
+    host = _hkey(c.get("url"))
+    return bool(host) and (sc.registered(host) in PLATFORMS
+                           or ".".join(host.split(".")[-2:]) in crules._SHARED_SUFFIX)
+
+
 def organiser(c: dict) -> str:
-    """The organiser's registered domain: the row's own address's (a dates_source on
-    a ticketing or hosting site is read, but nothing is followed from it)."""
-    return sc.registered(sc.host_of(c.get("url")).removeprefix("www."))
+    """The organiser's site: the registered domain of the row's own address (a
+    dates_source on a ticketing or hosting site is read, but nothing is followed from
+    it), or, on an event platform, the row's own host alone - the platform's other
+    hosts are other organisations' (round-4 review)."""
+    host = _hkey(c.get("url"))
+    return host if on_platform(c) else sc.registered(host)
+
+
+def _own(c: dict) -> set:
+    """The addresses the catalogue names for this row (its url and its dates_source):
+    the pages whose links are the row's own, one link from it."""
+    return {_plain(u) for u in (c.get("url"), c.get("dates_source")) if str(u or "").startswith("http")}
 
 
 def _plain(url: str) -> str:
@@ -373,17 +448,22 @@ def later_link(link: dict, year: int) -> bool:
 
 class Fetcher:
     """Pages for this run: each address fetched once, and a host that turned us away
-    asked once a run, never again that run and never another way."""
+    asked once a run, never again that run and never another way. `turned`: the hosts
+    that turned the crawler away EARLIER this run (the floor recheck's step, a stage
+    before this one), never asked again by this one (plan section 4). www and the bare
+    name are one host."""
 
-    def __init__(self):
+    def __init__(self, turned: dict | None = None):
         self.cache: dict = {}
-        self.turned: dict = {}            # host -> the status it turned us away with
+        # host (www aside) -> the status it turned us away with
+        self.turned: dict = {str(h).lower().removeprefix("www."): s for h, s in (turned or {}).items()
+                             if s in REFUSALS}
 
     def get(self, url: str, keep_to: str = "") -> dict:
         key = (_plain(url), keep_to)
         if key in self.cache:
             return self.cache[key]
-        host = sc.host_of(url)
+        host = _hkey(url)
         if host in self.turned:
             pg = {"url": url, "asked": url, "status": self.turned[host], "text": "", "whole": False,
                   "links": [], "chars": 0, "again": True}
@@ -408,7 +488,7 @@ def gather(c: dict, f: Fetcher) -> tuple[list, list]:
     year = _edition_year(c)
     sent = {_plain(g["url"]) for g in got} | {_plain(u) for u in urls}
     extra = []
-    for g in got:
+    for g in (got if not on_platform(c) else []):      # on a platform nothing is followed
         for ln in g.get("links") or []:
             href = str(ln.get("href") or "")
             if len(extra) >= EXTRA_LINKS:
@@ -429,12 +509,19 @@ def gather(c: dict, f: Fetcher) -> tuple[list, list]:
 
 
 def offered(c: dict, pages: list) -> list:
-    """The links the reader may ask to follow: on the organiser's registered domain,
-    not a file, not a page already sent; LINKS_MAX in all."""
+    """The links the reader may ask to follow: links on the row's OWN pages (its url and
+    its dates_source, never a page this code picked: a link found there is two links
+    from the row, a second hop - round-4 review), on the organiser's site, not a file,
+    not a page already sent; LINKS_MAX in all. None on an event platform."""
+    if on_platform(c):
+        return []
     dom = organiser(c)
+    own = _own(c)
     sent = {_plain(p["url"]) for p in pages} | {_plain(p["asked"]) for p in pages}
     out, seen = [], set()
     for p in pages:
+        if _plain(p.get("asked") or p["url"]) not in own:
+            continue
         for ln in p.get("links") or []:
             href = str(ln.get("href") or "")
             k = _plain(href)
@@ -444,6 +531,23 @@ def offered(c: dict, pages: list) -> list:
             out.append({"href": href, "text": str(ln.get("text") or "")[:LINK_TEXT]})
             if len(out) >= LINKS_MAX:
                 return out
+    return out
+
+
+def file_links(c: dict, pages: list) -> list:
+    """The links on the pages sent that are FILES (a PDF, a document, a calendar file, a
+    picture: never fetched) whose words or address name a later year or say save the
+    date, upcoming, next or future, on any host (an association's files often sit on a
+    hosting service's). The readers never see inside one, so a row with one can never
+    be called "unannounced" (round-4 review: "Alpha Summit 2099: Save the Date (PDF)"
+    and "unannounced" landed; the plan lists dates in a PDF as his to read)."""
+    year = _edition_year(c)
+    out = []
+    for p in pages:
+        for ln in p.get("links") or []:
+            href = str(ln.get("href") or "")
+            if read_page.not_a_page(href) and later_link(ln, year) and href not in out:
+                out.append(href)
     return out
 
 
@@ -669,29 +773,46 @@ def words(text) -> set:
             and not _NUMBER.match(w)}
 
 
+def org_words(c: dict) -> set:
+    """The words of the organiser's own name as its site spells it (planning, ncsl,
+    ala): every event on that site carries them, so they tell no event apart."""
+    return words(organiser(c).split(".")[0].replace("-", " "))
+
+
 def tie(c: dict, sibs: list, quote: str) -> str:
     """"" when the line names THIS row's event, else a hold code (critique 7).
 
-    It must share a distinctive word with the row's name, tag or edition label; a
-    labelled edition ("2027 Fall Meeting") must have a word of its label that the name
-    does not already carry (fall); and on a host that carries other rows, a word only
-    this row has, and none only a sibling has."""
+    It must share a distinctive word with the row's name, tag or edition label (the
+    organiser's own name counts only when nothing else is left: "APA" names every APA
+    event); a labelled edition ("2027 Fall Meeting") must have a word of its label that
+    the name does not already carry (fall). On a site that carries other rows (all of
+    the organiser's site, the reach its pages are fetched from), the line must carry a
+    word only this row has that is not a generic word - or, when the row's only own
+    words are generic ("NCSL Legislative Summit" beside "NALIT", "NACo Annual" beside
+    "NACo Legislative"), every one of them - and no word only a sibling has (the kind
+    of gathering and the organiser's name aside). Neither the organiser's acronym nor
+    a generic word tells one of its events from another (round-4 review: "NCSL Capitol
+    Forum" tied to the Legislative Summit, ALA's "Conference & Exhibition" to PLA's)."""
     q = words(quote)
     mine = words(f"{c.get('conference')} {c.get('event_tag')} {c.get('next_edition') or ''}")
+    org = org_words(c)
     label = words(c.get("next_edition") or "") - KIND_WORDS
     need = label - words(c.get("conference"))
     need = need or label
     if need and not q & need:
         return "not_this_event"
     if not sibs:
-        d = mine - GENERIC or mine
+        d = (mine - GENERIC - org) or (mine - GENERIC) or mine
         return "" if q & (d | need) else "not_this_event"
     others = set().union(*(words(f"{r.get('conference')} {r.get('event_tag')} {r.get('next_edition') or ''}")
                            for r in sibs))
-    unique = mine - others
+    unique = mine - others - org
+    strong = unique - GENERIC
     if not unique:
         return "shared_site_no_label"
-    if not q & unique or q & (others - mine):
+    if (strong and not q & strong) or (not strong and not unique <= q):
+        return "not_this_event"
+    if q & (others - mine - KIND_WORDS - org):
         return "not_this_event"
     return ""
 
@@ -751,55 +872,108 @@ def _confidence(a: str, b: str) -> str:
     return "low_confidence"
 
 
+def _flat(text) -> str:
+    """A text as code looks for dates in it: spelled alike (sc.norm) with the ordinals
+    taken off ("October 9th-12th" is "October 9-12")."""
+    return _ORDINAL.sub("", sc.norm(str(text or "")))
+
+
+def _ymd(y: int, m: int, d: int) -> dt.date | None:
+    try:
+        return dt.date(y, m, d)
+    except ValueError:
+        return None
+
+
 def later_finds(c: dict, pages: list, today: dt.date) -> list:
     """Every date on the pages after the edition on file (or from today on), and every
-    "save the date", as (page address, what was found): what an "unannounced" must have
-    explained. Code finds them; no model."""
+    "save the date", as (page address, what was found, "day" | "month" | "save"): what
+    an "unannounced" must have explained. Code finds them; no model. A "day" holds its
+    day ("October 9th-12th, 2099", "9-12 October 2099", "10/9/2099", "2099-10-09"); a
+    "month" is a month and a year alone; a "save" is the words save the date."""
     year = _edition_year(c)
     out = []
+
+    def later(d: dt.date | None) -> bool:
+        return bool(d) and (d >= today or d.year > year)
     for p in pages:
-        t = sc.norm(p.get("text") or "")
-        for m in cd._DATE.finditer(t):
-            d = cd.parsed(m.group(0))
-            if d and (d >= today or d.year > year):
-                out.append((p["url"], m.group(0)))
+        t = _flat(p.get("text") or "")
+        for m in _MONTH_DAY.finditer(t):
+            if later(_ymd(int(m.group(3)), cd._MONTH_N.get(m.group(1).lower()[:3], 0), int(m.group(2)))):
+                out.append((p["url"], m.group(0), "day"))
+        for m in _DAY_MONTH.finditer(t):
+            if later(_ymd(int(m.group(3)), cd._MONTH_N.get(m.group(2).lower()[:3], 0), int(m.group(1)))):
+                out.append((p["url"], m.group(0), "day"))
+        for m in _NUMERIC.finditer(t):
+            if later(_ymd(int(m.group(3)), int(m.group(1)), int(m.group(2)))):
+                out.append((p["url"], m.group(0), "day"))
+        for m in _ISO.finditer(t):
+            if later(_ymd(int(m.group(1)), int(m.group(2)), int(m.group(3)))):
+                out.append((p["url"], m.group(0), "day"))
         for m in _MONTH_YEAR.finditer(t):
             mon = cd._MONTH_N.get(m.group(1).lower()[:3])
             y = int(m.group(2))
             if mon and ((y, mon) >= (today.year, today.month) or y > year):
-                out.append((p["url"], m.group(0)))
+                out.append((p["url"], m.group(0), "month"))
         for m in _SAVE.finditer(t):
-            out.append((p["url"], m.group(0)))
+            out.append((p["url"], m.group(0), "save"))
     return out
 
 
-def explained(find: str, others: list, pages: list) -> bool:
+def explained(find: str, kind: str, others: list, pages: list) -> bool:
     """Is a find explained by one of the skeptic's other dates: a line found on a page
-    sent, that carries what was found?"""
-    f = sc.norm(find)
-    return any(f in sc.bare_quote(o["text"]) and any(sc.found(o["text"], p.get("text") or "") for p in pages)
-               for o in others)
+    sent, that carries what was found, and says it is something other than an edition
+    of this conference (EXPLAINS; a save-the-date without days only for a find that
+    has no day)? A later date the skeptic itself calls the next edition, or the edition
+    on file, contradicts its "unannounced" and explains nothing (round-4 review)."""
+    ok = EXPLAINS if kind == "day" else EXPLAINS_UNDATED
+    f = _flat(find)
+    return any(o.get("what") in ok and f in _flat(sc.bare_quote(o["text"]))
+               and any(sc.found(o["text"], p.get("text") or "") for p in pages) for o in others)
 
 
 def _city(a: dict, b: dict, pages: list) -> str:
-    """The new edition's city, when both readers give the same one and each line
-    holding it is on its page; else ""."""
-    if not a.get("city") or sc.norm(a["city"]) != sc.norm(b.get("city") or ""):
+    """The new edition's city, else "". Both readers give the same one; it is the
+    catalogue's own form, "City, ST", a place of letters and a US state's or a Canadian
+    province's code from a fixed list (acr.city_form: whatever a model writes after a
+    comma is never published - round-4 review, a name and a phone number rode into the
+    public catalogue after "Phoenix,"); and on each reader's page its line is there word
+    for word, writes the place with its state (by code or by name), and sits within
+    NEAR characters of THAT reader's dates line (last year's "thank you for joining us
+    in Pittsburgh" at the top of the page is not next year's city)."""
+    city = (a.get("city") or "").strip()
+    if not city or sc.norm(city) != sc.norm(b.get("city") or "") or not acr.city_form(city):
         return ""
-    place = sc.norm(a["city"].split(",")[0])
+    place, region = city.rsplit(", ", 1)
+    names = [sc.norm(n) for n in (region, acr.REGIONS[region])]
     for x in (a, b):
         pg = _page(x.get("source"), pages)
         q = x.get("city_quote") or ""
-        if not pg or not sc.found(q, pg.get("text") or "") or not re.search(
-                rf"(?<!\w){re.escape(place)}(?!\w)", sc.norm(q)):
+        text = (pg or {}).get("text") or ""
+        if not pg or not sc.found(q, text) or not near(q, x.get("dates_quote") or "", text):
             return ""
-    return a["city"].strip()
+        if not any(re.search(rf"(?<!\w){re.escape(sc.norm(place))}\s*,\s*{re.escape(n)}(?!\w)", sc.norm(q))
+                   for n in names):
+            return ""
+    return city
+
+
+def both_ground(c: dict, sibs: list, a: dict, b: dict, pages: list) -> str:
+    """"" when BOTH readers' answers hold on the page each names (grounded), else the
+    first one's hold code: the skeptic's lines are checked as the reader's are."""
+    return grounded(c, sibs, a, pages) or grounded(c, sibs, b, pages)
+
+
+def _lower(a: str, b: str) -> str:
+    """The lower of two ratings that passed _confidence: what lands (plan: "the lower
+    rating lands")."""
+    return "medium" if "medium" in (a, b) else "high"
 
 
 def merge(c: dict, sibs: list, first: dict, second: dict | None, pages: list, today: dt.date, *,
           bad: list) -> dict:
-    """THE MERGE, in code. {next: None | {state, dates, source, city} | {state: unannounced,
-    note}, code, held: None | {dates, source}, held_code}.
+    """THE MERGE, in code. {next: None | {state, dates, source, city, confidence} | {state:
+    unannounced, note}, code, held: None | {dates, source, confidence}, held_code}.
 
     DATED lands only when ALL of these hold: the skeptic confirmed and both dates
     strings are identical; the string is the catalogue's form and runs forwards; both
@@ -810,9 +984,12 @@ def merge(c: dict, sibs: list, first: dict, second: dict | None, pages: list, to
     The held edition's dates (a row with no dates) keep the same rules, the skeptic's
     held_verdict, the tag's year and an edition already begun.
     UNANNOUNCED lands only when both readers say so, the skeptic confirmed, every page
-    was read whole and none was refused, and every later date or save-the-date code
-    finds on the pages is explained by the skeptic's other dates. A CITY only when both
-    give the same one, each grounded on its page."""
+    was read whole and none was refused, no page links a file naming a later edition
+    (file_links: a PDF save-the-date nobody can read here), and every later date or
+    save-the-date code finds on the pages is explained by the skeptic's other dates as
+    something other than an edition of this conference. A CITY (_city) only in the
+    catalogue's "City, ST", both readers giving it and each grounding it beside its own
+    dates line. What lands carries the lower of the two ratings."""
     out = {"next": None, "code": "", "held": None, "held_code": ""}
     a, b = first, second
     if b is None:
@@ -829,8 +1006,7 @@ def merge(c: dict, sibs: list, first: dict, second: dict | None, pages: list, to
             out["code"] = "differ"
         else:
             s = span(a["dates"])
-            out["code"] = ("" if s else "not_canonical") or grounded(c, sibs, a, pages) \
-                or grounded(c, sibs, b, pages)
+            out["code"] = ("" if s else "not_canonical") or both_ground(c, sibs, a, b, pages)
             if not out["code"]:
                 out["code"] = after_on_file(c, s, today)
             if not out["code"]:
@@ -838,7 +1014,7 @@ def merge(c: dict, sibs: list, first: dict, second: dict | None, pages: list, to
             if not out["code"]:
                 pg = _page(a["source"], pages)
                 out["next"] = {"state": "dated", "dates": a["dates"].strip(), "source": sc.untracked(pg["url"]),
-                               "city": _city(a, b, pages)}
+                               "city": _city(a, b, pages), "confidence": _lower(a["confidence"], b["confidence"])}
     elif a["state"] == "unannounced" or b["state"] == "unannounced":
         end = acr._end_on_file(c)
         if a["state"] != b["state"]:
@@ -851,7 +1027,9 @@ def merge(c: dict, sibs: list, first: dict, second: dict | None, pages: list, to
             out["code"] = "cut_page"
         elif end and end >= today:
             out["code"] = "still_ahead"
-        elif any(not explained(f, b["other_dates"], pages) for _u, f in later_finds(c, pages, today)):
+        elif file_links(c, pages):
+            out["code"] = "dates_in_a_file"
+        elif any(not explained(f, k, b["other_dates"], pages) for _u, f, k in later_finds(c, pages, today)):
             out["code"] = "unexplained_date"
         else:
             code = a["why"] if a["why"] == b["why"] else ""
@@ -870,8 +1048,7 @@ def merge(c: dict, sibs: list, first: dict, second: dict | None, pages: list, to
             out["held_code"] = "differ"
         else:
             s = span(ha["dates"])
-            out["held_code"] = ("" if s else "not_canonical") or grounded(c, sibs, ha, pages) \
-                or grounded(c, sibs, hb, pages)
+            out["held_code"] = ("" if s else "not_canonical") or both_ground(c, sibs, ha, hb, pages)
             if not out["held_code"] and ty and s[0].year != int(ty.group(1)):
                 out["held_code"] = "not_the_tags_edition"
             if not out["held_code"] and s[0] > today:
@@ -879,7 +1056,8 @@ def merge(c: dict, sibs: list, first: dict, second: dict | None, pages: list, to
             if not out["held_code"]:
                 out["held_code"] = _confidence(ha["confidence"], hb["confidence"])
             if not out["held_code"]:
-                out["held"] = {"dates": ha["dates"].strip(), "source": sc.untracked(_page(ha["source"], pages)["url"])}
+                out["held"] = {"dates": ha["dates"].strip(), "source": sc.untracked(_page(ha["source"], pages)["url"]),
+                               "confidence": _lower(ha["confidence"], hb["confidence"])}
     return out
 
 
@@ -890,7 +1068,7 @@ def read_of(tag: str, m: dict) -> dict | None:
     chk: dict = {"verdict": "confirmed"}
     nx = m.get("next")
     if nx and nx["state"] == "dated":
-        r.update(dates=nx["dates"], dates_confidence="high", dates_source=nx["source"])
+        r.update(dates=nx["dates"], dates_confidence=nx.get("confidence") or "high", dates_source=nx["source"])
         chk["dates"] = nx["dates"]
         if nx.get("city"):
             r["city"] = chk["city"] = nx["city"]
@@ -900,7 +1078,8 @@ def read_of(tag: str, m: dict) -> dict | None:
     if m.get("held") and not (nx and nx["state"] == "dated"):
         # the door files a held edition only on a row with no dates, which a dated next
         # edition has just given it: not handed over, or the totals would not match
-        r.update(held_dates=m["held"]["dates"], held_dates_source=m["held"]["source"], held_confidence="high")
+        r.update(held_dates=m["held"]["dates"], held_dates_source=m["held"]["source"],
+                 held_confidence=m["held"].get("confidence") or "high")
         chk["held_dates"] = m["held"]["dates"]
     if len(r) == 1:
         return None
@@ -940,10 +1119,12 @@ ANSWER_WORST = "x" * (ANSWER_SENT + 200)
 
 
 def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: dt.date | None = None,
-        limit: int | None = None, also=()) -> dict:
+        limit: int | None = None, also=(), turned: dict | None = None) -> dict:
     """Read this run's rows, land what every check holds through the door, hold the
     rest. Returns the stage's report: counts, codes, tags, hosts and landed dates
-    only. `also`: the events tagged this run (their undated rows are read first)."""
+    only. `also`: the events tagged this run (their undated rows are read first).
+    `turned`: {host: status} that turned the crawler away earlier this run (the floor
+    recheck's step, an earlier stage), never asked again here."""
     today = today or dt.date.today()
     work = pathlib.Path(work)
     budget.dry_run = budget.dry_run or dry_run
@@ -967,7 +1148,7 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
     deadline = budget.started + budget.max_minutes * 60
     stamps: dict = {}                    # tag -> (outcome, rest, refused, digest, code)
     merged: dict = {}                    # tag -> merge
-    f = Fetcher()
+    f = Fetcher(turned)
     log: list = []
     with sc.fetches(deadline, log):
         for it in q["items"]:
@@ -1125,10 +1306,11 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
 
 def _holds(m: dict) -> list:
     """The hold codes of one row's merge: what did not land and was not simply the
-    readers' "the pages do not say" (a WHYS code, which is no hold)."""
+    readers' "the pages do not say" (a WHYS code, which is no hold - but dates the
+    readers saw only in a picture or a file are listed for him, LISTED_WHYS)."""
     out = []
     for code in ((m["code"] if not m["next"] else ""), (m["held_code"] if not m["held"] else "")):
-        if code and code not in WHYS and code not in out:
+        if code and (code not in WHYS or code in LISTED_WHYS) and code not in out:
             out.append(code)
     return out
 

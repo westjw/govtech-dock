@@ -121091,10 +121091,96 @@ def _sd_ground_problems() -> list:
     gamma = _sd_row("Gamma 2098", "Gamma Budget Officers", "https://gamma.test/", next_edition="2098 Fall Meeting")
     gt = f"Gamma Budget Officers\n2099 Spring Meeting: April 6-8, 2099\n2099 Fall Meeting: October 5-7, 2099\n{_sd_filler()}"
     gpage = [_sd_pg(gt, "https://gamma.test/")]
+    # AN ORGANISER WHOSE ACRONYM IS IN ONE ROW'S NAME (NCSL's shape: the Legislative
+    # Summit beside NALIT): another NCSL event's line ties to neither
+    ncsl = _sd_row("NCSL Legislative Summit 2098", "NCSL Legislative Summit", "https://www.ncsl.test/summit")
+    nalit = _sd_row("NALIT 2098", "NALIT", "https://www.ncsl.test/nalit")
+    nsrc = "https://www.ncsl.test/summit"
+    nt = (f"Upcoming events\n{_sd_filler(200)}\nNCSL Capitol Forum\nDecember 8-10, 2099, Washington\n"
+          f"{_sd_filler(200)}\nNCSL Legislative Summit 2099\nAugust 3-6, 2099, Denver\n{_sd_filler(200)}")
+    npage = [_sd_pg(nt, nsrc)]
+    # A GENERIC LINE ON A SHARED SITE (ALA's shape: PLA beside ALA Annual)
+    pla = _sd_row("PLA 2098", "PLA Conference", "https://www.ala.test/pla")
+    ala = _sd_row("ALA 2098", "ALA Annual", "https://www.ala.test/annual")
+    asrc = "https://www.ala.test/annual"
+    at = (f"ALA Annual\n{_sd_filler(200)}\nConference & Exhibition\nJune 24-29, 2099, Chicago\n{_sd_filler(200)}\n"
+          f"PLA 2099 Conference\nMarch 3-6, 2099, Columbus\n{_sd_filler(200)}")
+    apage = [_sd_pg(at, asrc)]
+    # A CHAPTER ON A SUBDOMAIN OF ITS NATIONAL ASSOCIATION'S SITE (APA's shape): the
+    # siblings are every row on the organiser's registered domain, the reach its pages
+    # are fetched from, so the national meeting's dates never tie to a chapter on "APA"
+    texas = _sd_row("APA Texas Chapter 2098", "APA Texas Chapter", "https://texas.planning.test/")
+    natl = _sd_row("APA Planning 2098", "APA National Planning Conference", "https://www.planning.test/conference/")
+    tsrc = "https://www.planning.test/conference/"
+    tt = (f"APA National Planning Conference 2099\nApril 10-13, 2099 | Phoenix, AZ\n{_sd_filler(200)}\n"
+          f"2099 APA Texas Chapter Conference\nOctober 14-16, 2099 | Galveston, TX\n{_sd_filler(200)}")
+    tpage = [_sd_pg(tt, tsrc)]
+    tsibs = sd.siblings(texas, [texas, natl])
+    # TWO ORGANISATIONS' ROWS OF ONE NAME ON AN EVENT PLATFORM: another tenant's row is
+    # not a sibling (the platform's registered domain is not either organiser's site)
+    tx = _sd_row("Municipal Clerks Institute 2098", "Municipal Clerks Institute", "https://txclerks.wildapricot.org/")
+    west = _sd_row("Municipal Clerks Institute West 2098", "Municipal Clerks Institute",
+                   "https://westclerks.wildapricot.org/")
+    xt = f"Municipal Clerks Institute 2099\nMay 4-7, 2099, Austin\n{_sd_filler(200)}"
+    xpage = [_sd_pg(xt, "https://txclerks.wildapricot.org/")]
+    xsibs = sd.siblings(tx, [tx, west])
+    # ONE CATALOGUE ROW ON ITS ORGANISER'S SITE: the organiser's own name ("Kappa" on
+    # kappa.test) ties nothing when the row has a word of its own (budget)
+    kappa = _sd_row("Kappa Budget Forum 2098", "Kappa Budget Forum", "https://kappa.test/")
+    kt = (f"Kappa Awards Gala\nNovember 5-6, 2099, Reno\n{_sd_filler(200)}\nKappa Budget Forum 2099\n"
+          f"May 5-7, 2099, Reno\n{_sd_filler(200)}")
+    kpage = [_sd_pg(kt, "https://kappa.test/")]
     nx = _sd_next
     cases = [
         ("both readers agree on the page", row, [], nx(), nx(), page, ""),
         ("the skeptic refuted it", row, [], nx(), dict(nx(), verdict="refuted"), page, "refuted"),
+        ("the skeptic unsure", row, [], nx(), dict(nx(), verdict="unsure"), page, "unsure"),
+        ("the skeptic silent (no verdict at all)", row, [], nx(), dict(nx(), verdict=""), page, "unsure"),
+        ("only the skeptic's dates line is not on the page", row, [], nx(),
+         nx(dq=f"{_SD_NEXT} at the Grand Hall"), page, "quote_not_on_page"),
+        ("only the skeptic's event line names nothing of this row", row, [], nx(), nx(eq="Join us"), page,
+         "not_this_event"),
+        ("another NCSL event's dates beside the Legislative Summit", ncsl, [nalit],
+         nx(dates="December 8-10, 2099", dq="December 8-10, 2099, Washington", eq="NCSL Capitol Forum", src=nsrc),
+         nx(dates="December 8-10, 2099", dq="December 8-10, 2099, Washington", eq="NCSL Capitol Forum", src=nsrc),
+         npage, "not_this_event"),
+        ("the Legislative Summit's own dates", ncsl, [nalit],
+         nx(dates="August 3-6, 2099", dq="August 3-6, 2099, Denver", eq="NCSL Legislative Summit 2099", src=nsrc),
+         nx(dates="August 3-6, 2099", dq="August 3-6, 2099, Denver", eq="NCSL Legislative Summit 2099", src=nsrc),
+         npage, ""),
+        ("ALA Annual's bare 'Conference & Exhibition' line given as PLA's", pla, [ala],
+         nx(dates="June 24-29, 2099", dq="June 24-29, 2099, Chicago", eq="Conference & Exhibition", src=asrc),
+         nx(dates="June 24-29, 2099", dq="June 24-29, 2099, Chicago", eq="Conference & Exhibition", src=asrc),
+         apage, "not_this_event"),
+        ("PLA's own dates on ALA's site", pla, [ala],
+         nx(dates="March 3-6, 2099", dq="March 3-6, 2099, Columbus", eq="PLA 2099 Conference", src=asrc),
+         nx(dates="March 3-6, 2099", dq="March 3-6, 2099, Columbus", eq="PLA 2099 Conference", src=asrc),
+         apage, ""),
+        ("the national meeting's dates given as a chapter's", texas, tsibs,
+         nx(dates="April 10-13, 2099", dq="April 10-13, 2099 | Phoenix, AZ", eq="APA National Planning Conference 2099",
+            src=tsrc),
+         nx(dates="April 10-13, 2099", dq="April 10-13, 2099 | Phoenix, AZ", eq="APA National Planning Conference 2099",
+            src=tsrc), tpage, "not_this_event"),
+        ("another of the organiser's events, the only catalogue row on its site", kappa, [],
+         nx(dates="November 5-6, 2099", dq="November 5-6, 2099, Reno", eq="Kappa Awards Gala",
+            src="https://kappa.test/"),
+         nx(dates="November 5-6, 2099", dq="November 5-6, 2099, Reno", eq="Kappa Awards Gala",
+            src="https://kappa.test/"),
+         kpage, "not_this_event"),
+        ("its own dates, the only catalogue row on its site", kappa, [],
+         nx(dates="May 5-7, 2099", dq="May 5-7, 2099, Reno", eq="Kappa Budget Forum 2099", src="https://kappa.test/"),
+         nx(dates="May 5-7, 2099", dq="May 5-7, 2099, Reno", eq="Kappa Budget Forum 2099", src="https://kappa.test/"),
+         kpage, ""),
+        ("a row on an event platform beside another tenant's row of its name", tx, xsibs,
+         nx(dates="May 4-7, 2099", dq="May 4-7, 2099, Austin", eq="Municipal Clerks Institute 2099",
+            src="https://txclerks.wildapricot.org/"),
+         nx(dates="May 4-7, 2099", dq="May 4-7, 2099, Austin", eq="Municipal Clerks Institute 2099",
+            src="https://txclerks.wildapricot.org/"), xpage, ""),
+        ("the chapter's own dates on the national site", texas, tsibs,
+         nx(dates="October 14-16, 2099", dq="October 14-16, 2099 | Galveston, TX",
+            eq="2099 APA Texas Chapter Conference", src=tsrc),
+         nx(dates="October 14-16, 2099", dq="October 14-16, 2099 | Galveston, TX",
+            eq="2099 APA Texas Chapter Conference", src=tsrc), tpage, ""),
         ("a dates line the page does not hold", row, [], nx(dq=f"{_SD_NEXT} at the Grand Hall"),
          nx(dq=f"{_SD_NEXT} at the Grand Hall"), page, "quote_not_on_page"),
         ("the two readers' days differ", row, [], nx(), nx(dates="October 9-11, 2099"), page, "differ"),
@@ -121131,7 +121217,7 @@ def _sd_ground_problems() -> list:
     out = []
     for what, c, sibs, a, b, pages, want in cases:
         verdict = b.pop("verdict", "confirmed")
-        m = sd.merge(c, sibs, _sd_side(a), _sd_side(b, verdict=verdict), pages, _SD_TODAY, bad=[])
+        m = sd.merge(c, sibs, _sd_side(a), _sd_side(b, verdict=verdict or None), pages, _SD_TODAY, bad=[])
         got = "" if m["next"] else m["code"]
         if got != want:
             out.append(f"{what}: {'landed' if not got else 'held as ' + got!r}, not "
@@ -121142,6 +121228,108 @@ def _sd_ground_problems() -> list:
     m = sd.merge(row, [], _sd_side(nx()), None, page, _SD_TODAY, bad=[])
     if m["next"] or m["code"] != "no_second_read":
         out.append(f"a reader with no second read landed or was held as {m['code']!r}")
+    return out
+
+
+def _sd_city_problems() -> list:
+    """The new edition's city (scrub_dates._city), each case through merge: [] when the
+    city rides only as "City, ST", both readers giving it, each line on its page writing
+    the place with its state and sitting beside that reader's own dates line."""
+    import scrub_dates as sd
+    row = _sd_row()
+    line = f"Join us {_SD_NEXT} in Phoenix, AZ for the Alpha Summit."
+    t = f"Alpha Summit 2099\n{line}\n{_sd_filler()}"
+    top = f"Thank you for joining us in Pittsburgh, PA!\n{_sd_filler(3000)}\nAlpha Summit 2099\n{_SD_NEXT}\n"
+    bare = f"Alpha Summit 2099\nJoin us {_SD_NEXT} in Phoenix for the Alpha Summit.\n{_sd_filler()}"
+    full = f"Alpha Summit 2099\nJoin us {_SD_NEXT} in Phoenix, Arizona for the Alpha Summit.\n{_sd_filler()}"
+    prose = f"Phoenix, {_SD_PRIVATE[2]} {_SD_PRIVATE[1]}"
+    cases = [
+        ("both give it beside their dates", t, ("Phoenix, AZ", line), ("Phoenix, AZ", line), "Phoenix, AZ"),
+        ("the page names the state in full", full, ("Phoenix, AZ", "in Phoenix, Arizona for the Alpha Summit"),
+         ("Phoenix, AZ", "in Phoenix, Arizona for the Alpha Summit"), "Phoenix, AZ"),
+        ("last year's thank-you line 3,000 characters above the dates", top,
+         ("Pittsburgh, PA", "Thank you for joining us in Pittsburgh, PA"),
+         ("Pittsburgh, PA", "Thank you for joining us in Pittsburgh, PA"), ""),
+        ("a model's words after the comma", t, (prose, line), (prose, line), ""),
+        ("a state code not on the list", t, ("Phoenix, ZZ", line), ("Phoenix, ZZ", line), ""),
+        ("only the skeptic's city line is not on the page", t, ("Phoenix, AZ", line),
+         ("Phoenix, AZ", "in Phoenix, AZ at the Grand Hall"), ""),
+        ("the two readers give different cities", t, ("Phoenix, AZ", line), ("Mesa, AZ", line), ""),
+        ("the page names the place without its state", bare, ("Phoenix, AZ", "in Phoenix for the Alpha Summit"),
+         ("Phoenix, AZ", "in Phoenix for the Alpha Summit"), ""),
+    ]
+    out = []
+    for what, text, (ca, qa), (cb, qb), want in cases:
+        dq = _SD_NEXT
+        m = sd.merge(row, [], _sd_side(_sd_next(dq=dq, city=ca, cq=qa)),
+                     _sd_side(_sd_next(dq=dq, city=cb, cq=qb), verdict="confirmed"), [_sd_pg(text)], _SD_TODAY, bad=[])
+        if not m["next"]:
+            out.append(f"{what}: the dates did not land ({m['code']}): a city never holds them")
+        elif m["next"]["city"] != want:
+            out.append(f"{what}: the city is {m['next']['city']!r}, not {want!r}")
+    return out
+
+
+def _sd_shared_site_problems() -> list:
+    """Two catalogue rows on one organiser's site, through a run (the siblings come from
+    the catalogue, not from a test): a chapter on texas.planning.test whose page links
+    the national meeting on www.planning.test, both readers giving the national dates
+    for the chapter. [] when it is held as another event's and the row is untouched."""
+    texas = _sd_row("APA Texas Chapter 2098", "APA Texas Chapter", "https://texas.planning.test/")
+    natl = _sd_row("APA Planning 2098", "APA National Planning Conference", "https://www.planning.test/",
+                   dates="May 15-18, 2099")
+    nat = "https://www.planning.test/conference-2099/"
+    line = "APA National Planning Conference 2099 - May 15-18, 2099"
+    pages = {"https://texas.planning.test/": _sd_page("APA Texas", "<h1>APA Texas Chapter</h1><p>Our chapter "
+                                                                   "conference was a success.</p>",
+                                                      links=[(nat, "Upcoming: National Planning Conference")]),
+             nat: _sd_page("NPC", f"<h1>{line}</h1>")}
+    nx = _sd_next(dates="May 15-18, 2099", dq=line, eq=line, src=nat)
+    out = []
+    with _sd_world([texas, natl], pages, _sd_both(nx)) as w:
+        before = _sd_rows(w)
+        rep = _sd_run(w)
+        if nat not in w.fetched:
+            out.append(f"the fixture's national page was not read ({w.fetched}), so the case proved nothing")
+        if rep["landed"] or _sd_rows(w)["APA Texas Chapter 2098"] != before["APA Texas Chapter 2098"] \
+                or [h["code"] for h in rep["held"]] != ["not_this_event"]:
+            out.append(f"the national meeting's dates landed on a chapter row, or it was held as {rep['held']}, "
+                       f"not not_this_event: {_sd_rows(w)['APA Texas Chapter 2098'].get('dates')}")
+    return out
+
+
+def _sd_rating_problems() -> list:
+    """WHAT LANDS CARRIES THE LOWER RATING (plan: "the lower rating lands"): with medium
+    switched on for these cases alone, a medium/high pair is handed to the door and
+    published "medium", a next edition's and a held edition's alike. []: as it should."""
+    import scrub_dates as sd
+    out = []
+    keep_medium = sd.DATES_MEDIUM
+    try:
+        sd.DATES_MEDIUM = "land"
+        with _sd_world([_sd_row()], _sd_alpha(), _sd_answer(
+                lambda u: _sd_ans(_sd_next(conf="medium")),
+                lambda u: _sd_ans(_sd_next(), verdict="confirmed"))) as w:
+            _sd_run(w)
+            got = _sd_rows(w)["Alpha Summit 2098"]
+            if got.get("dates") != _SD_NEXT or got.get("dates_confidence") != "medium":
+                out.append(f"a medium/high pair, with medium switched on, was published as {got.get('dates')!r} at "
+                           f"{got.get('dates_confidence')!r}, not {_SD_NEXT!r} at 'medium'")
+        row = _sd_row("Delta Expo 2099", "Delta Expo", "https://delta.test/", dates=None)
+        text = f"Delta Expo 2099\nHeld March 3-5, 2099 in Denver. Thank you!\n{_sd_filler()}"
+        held = {"dates": "March 3-5, 2099", "confidence": "high", "dates_quote": "Held March 3-5, 2099 in Denver",
+                "event_quote": "Delta Expo 2099", "source": "https://delta.test/"}
+        un = _sd_next("unannounced", src="https://delta.test/")
+        m = sd.merge(row, [], sd.side(_sd_ans(un, held=dict(held, confidence="medium"), why="only_this_edition")),
+                     sd.side(_sd_ans(un, held=held, why="only_this_edition", verdict="confirmed",
+                                     held_verdict="confirmed")),
+                     [_sd_pg(text, "https://delta.test/")], dt.date(2099, 6, 7), bad=[])
+        r = sd.read_of("Delta Expo 2099", m) or {}
+        if r.get("held_confidence") != "medium":
+            out.append(f"the door is handed held_confidence {r.get('held_confidence')!r} for a medium/high pair, "
+                       f"not 'medium'")
+    finally:
+        sd.DATES_MEDIUM = keep_medium
     return out
 
 
@@ -121159,33 +121347,83 @@ def check_the_dates_stage_lands_only_what_both_readers_ground() -> int:
     range; medium; low; another event's dates on a shared host and a labelled
     edition's sibling meeting.
 
+    ROUND-4 REVIEW. The skeptic's own lines are grounded as the reader's are (a case
+    where only the skeptic's dates line is off the page, and one where only its event
+    line names nothing of the row); an unsure or a silent skeptic is no agreement; the
+    siblings are every row on the organiser's site, the reach its pages are fetched
+    from (APA's chapters on <state>.planning.org beside the national meeting), never
+    another organisation's row on a shared event platform, and run() takes them from
+    the catalogue (a run over two such rows); neither the organiser's
+    acronym nor a generic word ties a line to a row (NCSL Capitol Forum and the
+    Legislative Summit, ALA's "Conference & Exhibition" and PLA); the city (_city) rides
+    only as "City, ST", grounded by both readers beside their own dates lines, never a
+    model's words after a comma; and what lands carries the lower of the two ratings
+    (with medium switched on, a medium/high pair lands "medium").
+
     Broken readers and mutants it catches: a merge that takes the reader's word (the
-    grounding removed), the nearness check removed, the tie to the row removed, the
-    after-and-not-over check removed, the canonical form read leniently, and
-    DATES_MEDIUM set to land."""
+    grounding removed), the skeptic's lines never checked, the nearness check removed,
+    the tie to the row removed, the after-and-not-over check removed, the canonical
+    form read leniently, DATES_MEDIUM set to land, siblings counted by exact host (or
+    none in a run, or across an event platform's organisations), the organiser's own
+    name counted as the event's, the city grounded
+    on the reader's line only, a city checked by its first part only, and a published
+    confidence that is always "high"."""
     import conference_dates as cd
+    import scrub_common as sc
     import scrub_dates as sd
     errors = 0
     real = _scrub_real_bytes()
-    for p in _sd_ground_problems():
+    for p in _sd_ground_problems() + _sd_city_problems() + _sd_shared_site_problems():
         errors += fail(f"the dates merge: {p}")
     if sd.DATES_MEDIUM != "hold":
         errors += fail(f"DATES_MEDIUM is {sd.DATES_MEDIUM!r}: medium dates wait on the owner's G2.2 answer")
     lenient = lambda t: (lambda d: (d, d) if d else None)(cd.parsed(t))     # noqa: E731
+    real_grounded, real_city, real_sibs = sd.grounded, sd._city, sd.siblings
+
+    def exact_host(c, rows):
+        h = sc.host_of(c.get("url")).removeprefix("www.")
+        return [r for r in rows if r.get("event_tag") != c.get("event_tag")
+                and sc.host_of(r.get("url")).removeprefix("www.") == h]
+
+    def first_part(a, b, pages):
+        if not a.get("city") or sc.norm(a["city"]) != sc.norm(b.get("city") or ""):
+            return ""
+        place = sc.norm(a["city"].split(",")[0])
+        ok = all(sd._page(x.get("source"), pages) and place in sc.norm(x.get("city_quote") or "") for x in (a, b))
+        return a["city"].strip() if ok else ""
     mutants = [("grounded", lambda *a, **k: "", "a merge that takes the reader's word"),
+               ("both_ground", lambda c, s, a, b, p: real_grounded(c, s, a, p), "the skeptic's lines never checked"),
                ("near", lambda *a, **k: True, "the nearness check removed"),
                ("tie", lambda *a, **k: "", "the tie to the row removed"),
                ("after_on_file", lambda *a, **k: "", "the after-and-not-over check removed"),
                ("span", lenient, "the canonical form read leniently"),
-               ("DATES_MEDIUM", "land", "medium dates landed")]
+               ("DATES_MEDIUM", "land", "medium dates landed"),
+               ("siblings", exact_host, "siblings counted by exact host"),
+               ("siblings", lambda c, rows: [], "a run that hands the merge no siblings"),
+               ("org_words", lambda c: set(), "the organiser's own name counted as the event's"),
+               ("organiser", lambda c: sc.registered(sd._hkey(c.get("url"))),
+                "an event platform's other organisations counted as this one's siblings"),
+               ("_city", lambda a, b, pages: real_city(a, a, pages), "the city grounded on the reader's line only"),
+               ("_city", first_part, "a city checked by its first part only")]
     for name, fake, what in mutants:
         keep = getattr(sd, name)
         try:
             setattr(sd, name, fake)
-            if not _sd_ground_problems():
+            if not (_sd_ground_problems() + _sd_city_problems() + _sd_shared_site_problems()):
                 errors += fail(f"the dates-grounding check passes {what}")
         finally:
             setattr(sd, name, keep)
+    if (sd.grounded, sd._city, sd.siblings) != (real_grounded, real_city, real_sibs):
+        errors += fail("the grounding check left a mutant in place")
+    for p in _sd_rating_problems():
+        errors += fail(f"the dates stage's rating: {p}")
+    keep = sd._lower
+    try:
+        sd._lower = lambda a, b: "high"
+        if not _sd_rating_problems():
+            errors += fail("the rating check passes a published confidence that is always 'high'")
+    finally:
+        sd._lower = keep
     # AND THROUGH THE DOOR: the one that holds lands with its city; the one that does
     # not leaves its row as it was
     rows = [_sd_row(), _sd_row("Zeta Forum 2098", "Zeta Forum", "https://zeta.test/")]
@@ -121228,8 +121466,49 @@ def _sd_unannounced_problems() -> list:
     saved = plain + "\nSave the date for next year!\n"
     un = _sd_next("unannounced")
     ok_other = [{"text": "Board retreat: March 3-4, 2099", "what": "other_event"}]
+    # CODE'S OWN NET (round-4 review): the next edition written with ordinals, numbers,
+    # the day first, an ISO date or "through" is a later date the skeptic must explain
+    def written(line: str) -> list:
+        return [_sd_pg(f"{plain}\n{line}\n")]
+    nxt = "Next year: October 9-12, 2099 in Phoenix."
+    std = plain + "\nSave the date: October 9-12, 2099\n"
+    pdf = dict(_sd_pg(plain), links=[{"href": "https://alpha-assoc.test/files/alpha-summit-2099-save-the-date.pdf",
+                                      "text": "Alpha Summit 2099: Save the Date (PDF)"}])
+    old_pdf = dict(_sd_pg(plain), links=[{"href": "https://alpha-assoc.test/files/2098-program.pdf",
+                                          "text": "2098 Program (PDF)"}])
     cases = [
         ("both readers, whole pages, nothing later", [_sd_pg(plain)], {}, {}, [], ""),
+        ("'October 9th-12th, 2099' the skeptic did not explain",
+         written("Next year: October 9th-12th, 2099 in Phoenix."), {}, {}, [], "unexplained_date"),
+        ("'October 9th, 2099' the skeptic did not explain", written("Next year: October 9th, 2099 in Phoenix."), {}, {},
+         [], "unexplained_date"),
+        ("'10/9/2099' the skeptic did not explain", written("Next year: 10/9/2099 - 10/12/2099 in Phoenix."), {}, {},
+         [], "unexplained_date"),
+        ("'9-12 October 2099' the skeptic did not explain", written("Next year: 9-12 October 2099 in Phoenix."), {}, {},
+         [], "unexplained_date"),
+        ("'2099-10-09' the skeptic did not explain", written("Next year: 2099-10-09 in Phoenix."), {}, {}, [],
+         "unexplained_date"),
+        ("'October 9 through 12, 2099' the skeptic did not explain",
+         written("Next year: October 9 through 12, 2099 in Phoenix."), {}, {}, [], "unexplained_date"),
+        ("an ordinal date the skeptic explained as another event", written("Board retreat: March 3rd-4th, 2099"), {},
+         {"other": [{"text": "Board retreat: March 3rd-4th, 2099", "what": "other_event"}]}, [], ""),
+        ("a later date the skeptic itself calls the next edition", written(nxt), {},
+         {"other": [{"text": nxt, "what": "next_edition"}]}, [], "unexplained_date"),
+        ("a later date the skeptic files under no code", written(nxt), {},
+         {"other": [{"text": nxt, "what": "a guess"}]}, [], "unexplained_date"),
+        ("a save-the-date WITH its days called one without", [_sd_pg(std)], {},
+         {"other": [{"text": "Save the date: October 9-12, 2099", "what": "save_the_date_no_days"}]}, [],
+         "unexplained_date"),
+        ("'Save the date: 9th-12th October 2099' called one without days",
+         [_sd_pg(plain + "\nSave the date: 9th-12th October 2099\n")], {},
+         {"other": [{"text": "Save the date: 9th-12th October 2099", "what": "save_the_date_no_days"}]}, [],
+         "unexplained_date"),
+        ("a save-the-date without days the skeptic explained", [_sd_pg(saved)], {},
+         {"other": [{"text": "Save the date for next year!", "what": "save_the_date_no_days"}]}, [], ""),
+        ("a save-the-date the skeptic itself calls the next edition", [_sd_pg(saved)], {},
+         {"other": [{"text": "Save the date for next year!", "what": "next_edition"}]}, [], "unexplained_date"),
+        ("a PDF save-the-date link nobody can read here", [pdf], {}, {}, [], "dates_in_a_file"),
+        ("a PDF of the edition on file", [old_pdf], {}, {}, [], ""),
         ("the skeptic unsure", [_sd_pg(plain)], {}, {"verdict": "unsure"}, [], "unsure"),
         ("one reader finds dates", [_sd_pg(plain)], {}, {"nx": _sd_next()}, [], "split_state"),
         ("a later date the skeptic did not explain", [_sd_pg(later)], {}, {}, [], "unexplained_date"),
@@ -121257,6 +121536,45 @@ def _sd_unannounced_problems() -> list:
     return out
 
 
+def _sd_file_problems() -> list:
+    """Dates in a file, through a run: a page whose only word of the next edition is a
+    link to a PDF save-the-date, both readers saying "unannounced" (as their rules
+    say for a save-the-date without days) and the skeptic explaining the line; and a
+    reader that says the dates are in a picture or a file. [] when both are held and
+    listed for him by code, the catalogue untouched."""
+    import scrub_dates as sd
+    pdf = "https://alpha-assoc.test/files/alpha-summit-2099-save-the-date.pdf"
+    body = "<h1>Alpha Summit 2098</h1><p>Thank you for joining us October 3-6, 2098.</p>"
+    rows = [_sd_row(), _sd_row("Picture Expo 2098", "Picture Expo", "https://picture.test/")]
+    pages = {_SD_URL: _sd_page("Alpha", body, links=[(pdf, "Alpha Summit 2099: Save the Date (PDF)")]),
+             "https://picture.test/": _sd_page("Picture", "<h1>Picture Expo</h1><p>See the flyer below.</p>")}
+    other = [{"text": "Alpha Summit 2099: Save the Date", "what": "save_the_date_no_days"}]
+    un = _sd_ans(_sd_next("unannounced"), why="save_the_date_no_days", other=other)
+
+    def read(user):
+        if "picture.test" in user:
+            return _sd_ans(_sd_next("unclear", src="https://picture.test/"), why="in_image_or_file")
+        return un
+    out = []
+    with _sd_world(rows, pages, _sd_answer(read, lambda u: dict(un, verdict="confirmed"))) as w:
+        before = _sd_rows(w)
+        rep = _sd_run(w)
+        held = {h["event"]: h["code"] for h in rep["held"]}
+        if pdf in w.fetched:
+            out.append("the PDF was fetched")
+        if held != {"Alpha Summit 2098": "dates_in_a_file", "Picture Expo 2098": "in_image_or_file"}:
+            out.append(f"a PDF save-the-date and dates in a picture were held as {held}, not dates_in_a_file and "
+                       f"in_image_or_file")
+        if _sd_rows(w) != before:
+            out.append("'unannounced' (or something) was written over a save-the-date in a PDF")
+        public = "\n".join(sd.summary_lines(rep))
+        for need in ("Alpha Summit 2098 on alpha-assoc.test - its pages link a file",
+                     "Picture Expo 2098 on picture.test - the dates look to be in a picture or a file"):
+            if need not in public:
+                out.append(f"the summary does not list {need!r}")
+    return out
+
+
 def check_unannounced_lands_only_whole_and_agreed() -> int:
     """"Unannounced" lands only when both readers say so, the skeptic confirmed, every
     page was read WHOLE and none was refused, and every later date or save-the-date
@@ -121268,22 +121586,53 @@ def check_unannounced_lands_only_whole_and_agreed() -> int:
     character page whose save-the-date sits past the 40,000 cap is held, whatever the
     readers say, and a page set whose dates page turned us away is held too.
 
+    ROUND-4 REVIEW. Code's own net finds the next edition however the page writes it
+    ("October 9th-12th, 2099", "10/9/2099", "9-12 October 2099", "2099-10-09", "October
+    9 through 12, 2099"); a later date explains nothing when the skeptic itself calls
+    it the next edition or gives no code, and a save-the-date WITH its days is never
+    one "without days"; and a page that links a FILE naming a later edition (a PDF
+    save-the-date, which no reader here can open) holds the row as dates_in_a_file,
+    listed for him with the readers' own "dates in a picture or a file".
+
     Mutants it catches: the skeptic's other dates not asked (explained always true),
-    code's own finds dropped (later_finds empty), the whole-page rule removed."""
+    any code explaining a later date, code's own finds dropped (later_finds empty),
+    code's net only conference_dates' old pattern, ordinals kept in it (a day-first
+    "9th-12th October" read as a month alone), the whole-page rule removed, a file
+    link ignored, and "in a picture or a file" left off his list."""
     import ats
+    import conference_dates as cd
     import scrub_dates as sd
     errors = 0
     real = _scrub_real_bytes()
     for p in _sd_unannounced_problems():
         errors += fail(f"unannounced: {p}")
+    for p in _sd_file_problems():
+        errors += fail(f"dates in a file: {p}")
+    # conference_dates' pattern before this review, its groups as _MONTH_DAY's
+    old_net = re.compile(rf"\b({cd._MON})\.?\s+(\d{{1,2}})(?:\s*(?:[-\u2013\u2014]|to)\s*(?:(?:{cd._MON})\.?\s+)?"
+                         rf"\d{{1,2}})?,?\s+(20\d\d)", re.I)
     for name, fake, what in (("explained", lambda *a, **k: True, "the skeptic's other dates never asked"),
+                             ("EXPLAINS", sd.OTHER_WHATS, "any code explaining a later date"),
+                             ("EXPLAINS_UNDATED", sd.OTHER_WHATS, "any code explaining a save-the-date"),
                              ("later_finds", lambda *a, **k: [], "code's own finds dropped"),
-                             ("all_whole", lambda *a, **k: True, "the whole-page rule removed")):
+                             ("_MONTH_DAY", old_net, "code's net only conference_dates' old pattern"),
+                             ("_ORDINAL", re.compile(r"(?!)"), "ordinals kept in code's net"),
+                             ("all_whole", lambda *a, **k: True, "the whole-page rule removed"),
+                             ("file_links", lambda *a, **k: [], "a file naming a later edition ignored")):
         keep = getattr(sd, name)
         try:
             setattr(sd, name, fake)
             if not _sd_unannounced_problems():
                 errors += fail(f"the unannounced check passes {what}")
+        finally:
+            setattr(sd, name, keep)
+    for name, fake, what in (("file_links", lambda *a, **k: [], "a file naming a later edition ignored"),
+                             ("LISTED_WHYS", (), "'in a picture or a file' left off his list")):
+        keep = getattr(sd, name)
+        try:
+            setattr(sd, name, fake)
+            if not _sd_file_problems():
+                errors += fail(f"the dates-in-a-file check passes {what}")
         finally:
             setattr(sd, name, keep)
     # THROUGH A RUN: the long page is cut, and a refused dates page holds the row
@@ -121330,6 +121679,9 @@ def _sd_held_problems() -> list:
         ("the days differ", t, held(), held("March 3-6, 2099"), "confirmed", "differ"),
         ("a line the page does not hold", t, held(dq="Held March 3-5, 2099 in Boulder"),
          held(dq="Held March 3-5, 2099 in Boulder"), "confirmed", "quote_not_on_page"),
+        ("only the skeptic's line is not on the page", t, held(), held(dq="Held March 3-5, 2099 in Boulder"),
+         "confirmed", "quote_not_on_page"),
+        ("the skeptic silent on the held edition", t, held(), held(), None, "unsure"),
         ("the name 3,000 characters away", far, held(), held(), "confirmed", "event_far"),
         ("an edition not begun", t.replace("March", "August"), held("August 3-5, 2099"), held("August 3-5, 2099"),
          "confirmed", "not_begun"),
@@ -121360,20 +121712,23 @@ def check_held_dates_keep_the_next_editions_rules() -> int:
     door, under --require-check, refuses held dates no second reader confirmed.
 
     Mutants it catches: held dates landed on one reader's word (the grounding
-    removed)."""
+    removed), and the skeptic's held line never checked (round-4 review)."""
     import apply_conference_reads as acr
     import scrub_dates as sd
     errors = 0
     real = _scrub_real_bytes()
     for p in _sd_held_problems():
         errors += fail(f"held dates: {p}")
-    keep = sd.grounded
-    try:
-        sd.grounded = lambda *a, **k: ""
-        if not _sd_held_problems():
-            errors += fail("the held-dates check passes held dates landed on one reader's word")
-    finally:
-        sd.grounded = keep
+    keep, keep_both = sd.grounded, sd.both_ground
+    for name, fake, what in (("grounded", lambda *a, **k: "", "held dates landed on one reader's word"),
+                             ("both_ground", lambda c, s, a, b, p: keep(c, s, a, p),
+                              "the skeptic's held line never checked")):
+        try:
+            setattr(sd, name, fake)
+            if not _sd_held_problems():
+                errors += fail(f"the held-dates check passes {what}")
+        finally:
+            sd.grounded, sd.both_ground = keep, keep_both
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-sd-held-"))
     saved = acr.DATA
     try:
@@ -121459,6 +121814,47 @@ def _sd_follow_problems() -> list:
         rep = _sd_run(w)
         if any("elsewhere.test" in u for u in w.fetched) or rep["landed"]:
             out.append(f"a link that redirects off the organiser's site was followed there: {w.fetched}")
+    # A LINK FOUND ONLY ON A PAGE THIS CODE PICKED (round-4 review): that page is one link
+    # from the row, so its links are two; never offered, never fetched
+    picked, deep = f"{_SD_BASE}/summit-2099", f"{_SD_BASE}/summit-2099/dates"
+    two = {_SD_URL: _sd_page("Alpha", "<h1>Alpha Summit</h1><p>Our summit.</p>", links=[(picked, "Alpha Summit 2099")]),
+           picked: _sd_page("Alpha 2099", "<h1>Alpha Summit 2099</h1><p>Coming soon.</p>",
+                            links=[(deep, "Dates and venue")]),
+           deep: meet}
+    with _sd_world([_sd_row()], two, _sd_answer(reader(deep), lambda u: _sd_ans(_sd_next(src=deep),
+                                                                               verdict="confirmed"))) as w:
+        rep = _sd_run(w)
+        first = next((u for _k, _s, u in w.asks), "")
+        if picked not in w.fetched:
+            out.append(f"the fixture's later-edition link was not picked ({w.fetched}), so the case proved nothing")
+        if deep in w.fetched or deep in first or rep["hops"] or rep["landed"]:
+            out.append(f"a link two links from the row was offered or followed: fetched {w.fetched}, "
+                       f"{rep['hops']} hop(s), landed {rep['landed']}")
+    # AN EVENT PLATFORM MANY ORGANISATIONS SHARE (round-4 review): another tenant's page is
+    # not the organiser's site; nothing is picked or offered, the row's own page alone read
+    own = "https://ourassoc.wildapricot.org/"
+    other, agenda = "https://someone-else.wildapricot.org/save-the-date-2099", f"{own}agenda"
+    plat = {own: _sd_page("Our Assoc", "<h1>Our Assoc Meeting</h1><p>Details soon.</p>",
+                          links=[(other, "Save the date 2099"), (agenda, "Agenda")]),
+            other: meet, agenda: meet}
+    row = _sd_row("Our Assoc Meeting 2098", "Our Assoc Meeting", own)
+    with _sd_world([row], plat, _sd_answer(reader(agenda), skep)) as w:
+        rep = _sd_run(w)
+        first = next((u for _k, _s, u in w.asks), "")
+        if w.fetched != [own] or agenda in first or other in first or rep["hops"]:
+            out.append(f"a row on an event platform fetched {w.fetched} or offered another page of the platform "
+                       f"({rep['hops']} hop(s)): its own page alone")
+    # A PLATFORM WHOSE ORGANISATIONS SHARE ONE HOST (an event per path): another
+    # organisation's "save the date" on that host is never picked
+    mine, theirs = "https://web.cvent.com/event/1111/summary", "https://web.cvent.com/event/2222/summary"
+    cv = {mine: _sd_page("Forum", "<h1>Our Forum</h1><p>Thank you for coming.</p>",
+                         links=[(theirs, "Forum 2099: save the date")]),
+          theirs: meet}
+    with _sd_world([_sd_row("Our Forum 2098", "Our Forum", mine)], cv, _sd_answer(reader(theirs), skep)) as w:
+        rep = _sd_run(w)
+        if w.fetched != [mine] or rep["hops"]:
+            out.append(f"a row on a platform whose organisations share one host fetched {w.fetched} "
+                       f"({rep['hops']} hop(s)): its own page alone")
     return out
 
 
@@ -121470,16 +121866,30 @@ def check_the_dates_reader_follows_one_link_on_the_organisers_site() -> int:
     fetched and holds the row. A link off the site is never fetched, even asked for by
     its address, and one that redirects off it is refused before the hop is asked.
 
+    ROUND-4 REVIEW. The reader is offered only links on the row's OWN pages (its url
+    and dates_source): a link found on a page this code picked is already two links
+    from the row. And a row on an event platform many organisations share (a
+    wildapricot.org, sched.com or cvent.com event) follows nothing: the platform's other
+    pages are other organisations'.
+
     Mutants it catches: any host allowed (read_page.on_domain always true), a second
-    hop allowed (HOPS = 2)."""
+    hop allowed (HOPS = 2), links offered from every page sent, an event platform
+    taken for the organiser's own registered domain, and a page picked from a platform
+    whose organisations share one host."""
     import read_page
     import scrub_dates as sd
     errors = 0
     real = _scrub_real_bytes()
     for p in _sd_follow_problems():
         errors += fail(f"the dates stage's one hop: {p}")
+    real_offered = sd.offered
     for owner, name, fake, what in ((read_page, "on_domain", lambda u, d: True, "any host allowed"),
-                                    (sd, "HOPS", 2, "a second hop allowed")):
+                                    (sd, "HOPS", 2, "a second hop allowed"),
+                                    (sd, "offered", lambda c, pages: real_offered(
+                                        c, [dict(p, asked=c.get("url")) for p in pages]),
+                                     "links offered from every page sent"),
+                                    (sd, "on_platform", lambda c: False,
+                                     "an event platform taken for the organiser's own domain")):
         keep = getattr(owner, name)
         try:
             setattr(owner, name, fake)
@@ -121509,6 +121919,11 @@ def _sd_queue_rows() -> list:
         _sd_row("Resting 2098", "Resting Meet", "https://resting.test/"),
         _sd_row("Tagged 2099", "Tagged Fair", "https://tagged.test/", dates=None, dates_checked_on="2098-12-31"),
         _sd_row("Undated 2099", "Undated Fair", "https://undated.test/", dates=None, dates_checked_on=None),
+        # a ruled tag with no dates, tagged this run: q_calendar drops ruled tags, so only
+        # the --also path's own hold keeps it unread (round-4 review)
+        _sd_row("Ruled Undated 2099", "Ruled Undated Fair", "https://ruledundated.test/", dates=None),
+        # a site that turned a resting row away: the other row on it (its www twin) rests too
+        _sd_row("Walled Twin 2098", "Walled Twin", "https://www.walledtwin.test/b", dates_checked_on="2098-12-01"),
     ]
 
 
@@ -121520,7 +121935,8 @@ def _sd_queue_problems() -> list:
     out = []
     with _sd_world(_sd_queue_rows(), {}, _sd_answer(lambda u: {})) as w:
         (w.tmp / "conference_date_rulings.json").write_text(json.dumps(
-            {"Ruled 2098": {"outcome": "unannounced", "on": "2099-01-01", "by": "owner"}}))
+            {"Ruled 2098": {"outcome": "unannounced", "on": "2099-01-01", "by": "owner"},
+             "Ruled Undated 2099": {"outcome": "unannounced", "on": "2099-01-01", "by": "owner"}}))
         problem = {"area": "conferences", "subject": "x", "says": "x", "next": "x", "filed_by": "selftest",
                    "filed_on": "2099-01-01", "status": "open", "kind": "one"}
         (w.tmp / "open_problems.json").write_text(json.dumps([
@@ -121528,17 +121944,21 @@ def _sd_queue_problems() -> list:
             dict(problem, id="conf-fixture-facts", topic="facts", subject_ids=["Facts 2098"])]))
         tries = sc.empty_tries()
         sc.stamp(tries, "dates", "Resting 2098", dt.date(2099, 1, 1), "refused", rest_days=19)
-        q = sd.queue(_SD_TODAY, tries, 15, also=["Tagged 2099", "Recent 2098", "Nope 2099"])
+        sc.stamp(tries, "dates", "Walled Gone 2098", dt.date(2099, 1, 1), "refused", rest_days=27,
+                 refused=[("walledtwin.test", "http_403")])
+        q = sd.queue(_SD_TODAY, tries, 15, also=["Tagged 2099", "Recent 2098", "Nope 2099", "Ruled Undated 2099"])
         got = [it["row"]["event_tag"] for it in q["items"]]
         want = ["Tagged 2099", "Undated 2099", "Facts 2098", "Old Due 2098", "Recent Due 2098"]
         if got != want:
             out.append(f"the queue read {got}, not {want} (this run's tagged undated rows first, then the rest "
                        f"on the clock, the longest unread first)")
-        if q["held"] != {"open_problem": ["Problem 2098"], "held_for_owner": ["Owner 2098"]}:
-            out.append(f"the queue held {q['held']}: an open dates problem's subject and a 'Held for owner' note "
-                       f"(a facts problem holds no dates)")
-        if (q["resting"], q["not_due"]) != (1, 2):
-            out.append(f"{q['resting']} resting and {q['not_due']} not due, not 1 and 2")
+        if q["held"] != {"ruled": ["Ruled Undated 2099"], "open_problem": ["Problem 2098"],
+                         "held_for_owner": ["Owner 2098"]}:
+            out.append(f"the queue held {q['held']}: a ruled tag tagged this run, an open dates problem's subject "
+                       f"and a 'Held for owner' note (a facts problem holds no dates)")
+        if (q["resting"], q["not_due"]) != (2, 2):
+            out.append(f"{q['resting']} resting and {q['not_due']} not due, not 2 (one row's own rest, one on a site "
+                       f"that turned a resting row away) and 2")
         if [it["row"]["event_tag"] for it in sd.queue(_SD_TODAY, tries, 2)["items"]] != ["Undated 2099", "Facts 2098"]:
             out.append("a limit of 2 did not take the first two")
     # THE SAME PAGES AS LAST TIME are not asked about again, and rest
@@ -121566,16 +121986,24 @@ def check_the_dates_queue_skips_held_rows_and_keeps_its_clock() -> int:
     tag, an open dates problem's subject (CJJ 2026), or a row whose note says "Held for
     owner" anywhere in it (CJJ's sits after a "read ... -" prefix).
 
-    Mutants it catches: the hold rule removed, the clock removed, the --also rows
-    dropped, the page digest never matching (an unchanged page set asked again)."""
+    ROUND-4 REVIEW. A ruled tag tagged this run is held on the --also path too
+    (q_calendar's own drop never sees it), and a site that turned a resting row away
+    rests every row on it, its www twin included (the rest was the row's alone).
+
+    Mutants it catches: the hold rule removed, the ruled tag let through, the clock
+    removed, the --also rows dropped, the page digest never matching (an unchanged page
+    set asked again), a refusal resting its row only."""
     import os as _os
     import scrub_dates as sd
     errors = 0
     real = _scrub_real_bytes()
     for p in _sd_queue_problems():
         errors += fail(f"the dates queue: {p}")
-    q_real = sd.queue
+    q_real, hold_real = sd.queue, sd.hold_of
     for name, fake, what in (("hold_of", lambda *a, **k: "", "the hold rule removed"),
+                             ("hold_of", lambda c, ruled, subjects: hold_real(c, set(), subjects),
+                              "the ruled tag let through"),
+                             ("resting_hosts", lambda tries, today: set(), "a refusal resting its row only"),
                              ("every", lambda *a, **k: 0, "the clock removed"),
                              ("queue", lambda today, tries, cap, also=(): q_real(today, tries, cap, ()),
                               "the --also rows dropped"),
@@ -121628,9 +122056,9 @@ def _sd_door_problems() -> list:
         rc2, _r, _ = _sd_door(tmp, {"note": "x"}, "--strict")
         if rc != 0 or rc2 != 1 or [x["why"] for x in rep["refusals"]] != ["no_events_list"]:
             out.append(f"a file with no events list: exit {rc} (and {rc2} under --strict), refusals {rep['refusals']}")
-        bad = [5, {"dates": "x"}, {"tag": "Nope 2098"}, dated("October 9-12, 2099", check=False,
-                                                              dates_confidence="low"),
-               dated("October 9-12, 2099", check=False)]
+        bad = [5, {"dates": "x"}, {"tag": "Nope 2098"}, dated("October 9-12, 2099", tag="Future Fair 2099",
+                                                              check=False, dates_confidence="low"),
+               dated("October 9-11, 2099", check=False), dated("October 9-12, 2099", check=False)]
         before = (tmp / "conferences.json").read_bytes()
         rc, rep, _ = _sd_door(tmp, bad, "--strict", "--write")
         whys = sorted(x["why"] for x in rep["refusals"])
@@ -121638,6 +122066,14 @@ def _sd_door_problems() -> list:
                 or (tmp / "conferences.json").read_bytes() != before:
             out.append(f"five unusable reads under --strict --write: exit {rc}, refusals {whys}, and the "
                        f"catalogue {'unchanged' if (tmp / 'conferences.json').read_bytes() == before else 'WRITTEN'}")
+        # A TAG READ TWICE BY HAND: the LAST read lands, as it always did (a corrected read
+        # appended after the first; round-4 review), and the earlier one is counted
+        rc, rep, got = _sd_door(tmp, bad[-2:], "--write")
+        if rc != 0 or got["Alpha Summit 2098"].get("dates") != "October 9-12, 2099" \
+                or [x["why"] for x in rep["refusals"]] != ["second_read"]:
+            out.append(f"a tag read twice by hand landed {got['Alpha Summit 2098'].get('dates')!r} (exit {rc}, "
+                       f"refusals {rep['refusals']}), not the last read, the earlier one counted")
+        (tmp / "conferences.json").write_text(fresh)
         # A ROW HELD FOR THE OWNER: nothing a read says moves it, flags or none
         for read in (dated("October 9-12, 2099", tag="Held Meet 2098", check=False),
                      {"tag": "Held Meet 2098", "dates_confidence": "unreadable", "note": "x"},
@@ -121656,9 +122092,12 @@ def _sd_door_problems() -> list:
             if rc != 1 or got["Alpha Summit 2098"] != rows[0]:
                 out.append(f"--require-check let {read} through (exit {rc})")
         (tmp / "conferences.json").write_text(fresh)
-        rc, rep, got = _sd_door(tmp, [dated("October 9-12, 2099")], "--strict", "--write", *ci)
-        if rc != 0 or got["Alpha Summit 2098"].get("dates") != "October 9-12, 2099":
-            out.append(f"a confirmed, canonical next edition did not land under the scrub's flags (exit {rc})")
+        rc, rep, got = _sd_door(tmp, [dated("October 9-12, 2099", city="Phoenix, AZ", date_check={
+            "verdict": "confirmed", "dates": "October 9-12, 2099", "city": "Phoenix, AZ"})], "--strict", "--write", *ci)
+        if rc != 0 or got["Alpha Summit 2098"].get("dates") != "October 9-12, 2099" \
+                or got["Alpha Summit 2098"].get("city") != "Phoenix, AZ":
+            out.append(f"a confirmed, canonical next edition and its city did not land under the scrub's flags "
+                       f"(exit {rc})")
         # --unattended: the catalogue's form, after the edition on file, not over, never
         # "unannounced" over dates still ahead, a held edition only once begun
         for read, tag, why in (
@@ -121670,7 +122109,11 @@ def _sd_door_problems() -> list:
                   "date_check": {"verdict": "confirmed", "dates": "unannounced"}}, "Future Fair 2099", "still_ahead"),
                 ({"tag": "Undated Fair 2099", "held_dates": "June 3-5, 2099", "held_dates_source": "https://u.test/",
                   "held_confidence": "high", "date_check": {"verdict": "confirmed", "held_dates": "June 3-5, 2099"}},
-                 "Undated Fair 2099", "not_begun")):
+                 "Undated Fair 2099", "not_begun"),
+                # a city that is not "City, ST" (a model's words after the comma; round-4 review)
+                (dated("October 9-12, 2099", city="Phoenix, Keynote speaker",
+                       date_check={"verdict": "confirmed", "dates": "October 9-12, 2099",
+                                   "city": "Phoenix, Keynote speaker"}), "Alpha Summit 2098", "city_form")):
             (tmp / "conferences.json").write_text(fresh)
             rc, rep, got = _sd_door(tmp, [read], "--strict", "--write", *ci)
             before_row = next(r for r in rows if r["event_tag"] == tag)
@@ -121721,8 +122164,13 @@ def check_the_dates_door_counts_every_refusal_and_keeps_a_held_row() -> int:
     --unattended, and never writes a ruling, a confirmation, an open problem or the
     catalogue itself (a source check).
 
+    ROUND-4 REVIEW: a tag read twice by hand lands its LAST read, as it did on main
+    (the earlier one is counted, so --strict says no); and under --unattended a city
+    lands only as "City, ST" with a state's or province's code (city_form).
+
     Mutants it catches: the held-row guard removed, the check's string not compared, a
-    stage that calls the door without its flags or writes past it."""
+    stage that calls the door without its flags or writes past it, any city form let
+    through."""
     import apply_conference_reads as acr
     errors = 0
     real = _scrub_real_bytes()
@@ -121740,7 +122188,8 @@ def check_the_dates_door_counts_every_refusal_and_keeps_a_held_row() -> int:
             errors += fail(f"the dates source check passes {what}")
     for name, fake, what in (("held_for_owner", lambda c: False, "the held-row guard removed"),
                              ("_checked", lambda r, f, v: isinstance(r.get("date_check"), dict),
-                              "the check's string not compared")):
+                              "the check's string not compared"),
+                             ("city_form", lambda city: True, "any city form let through")):
         keep = getattr(acr, name)
         try:
             setattr(acr, name, fake)
@@ -121777,7 +122226,9 @@ def _sd_privacy_problems() -> list:
         if "lambda.test" in user:
             return _sd_ans(_sd_next(dates="March 3-5, 2099", dq=f"March 3-5, 2099. {who}", eq="Lambda Expo 2099",
                                     src="https://lambda.test/"))
-        return _sd_ans(_sd_next(dq=line, city="Phoenix, AZ", cq=line))
+        # BOTH READERS' CITY CARRIES A PERSON AND A PHONE AFTER ITS COMMA (round-4 review):
+        # the place before the comma is on the page; nothing after it may ride
+        return _sd_ans(_sd_next(dq=line, city=f"Phoenix, {_SD_PRIVATE[2]} {_SD_PRIVATE[1]}", cq=line))
 
     def skep(user):
         return dict(read(user), verdict="refuted" if "lambda.test" in user else "confirmed")
@@ -121794,6 +122245,8 @@ def _sd_privacy_problems() -> list:
         got = _sd_rows(w)
         if got["Alpha Summit 2098"].get("dates") != _SD_NEXT:
             out.append("the fixture's next edition did not land, so the scan proved nothing")
+        elif got["Alpha Summit 2098"].get("city") is not None:
+            out.append(f"the new edition's city is {got['Alpha Summit 2098'].get('city')!r}: none was 'City, ST'")
         note = got["Kappa Forum 2098"].get("dates_note") or ""
         if not note.endswith(sd.UNANNOUNCED_NOTE):
             out.append(f"an 'unannounced' row's public note is {note!r}, not the sentence this file wrote")
@@ -121811,13 +122264,34 @@ def check_the_dates_stage_writes_no_page_words_or_people() -> int:
     summary. What lands is a dates string, a city and a source address; a note on the
     public catalogue is a sentence this file wrote.
 
+    ROUND-4 REVIEW: both readers giving a city whose part after the comma is a
+    person's name and a phone number (the place before it on the page) publish no
+    city: the stage takes only "City, ST" from a fixed list of codes, and the door
+    refuses any other form under --unattended.
+
     Mutants it catches: the "unannounced" note written from the reader's words, a
-    summary that prints a held row's quote."""
+    summary that prints a held row's quote, and a city checked by its first part only
+    in the stage and the door alike."""
+    import apply_conference_reads as acr
+    import scrub_common as sc
     import scrub_dates as sd
     errors = 0
     real = _scrub_real_bytes()
     for p in _sd_privacy_problems():
         errors += fail(f"the dates stage's public words: {p}")
+
+    def first_part(a, b, pages):
+        if not a.get("city") or sc.norm(a["city"]) != sc.norm(b.get("city") or ""):
+            return ""
+        place = sc.norm(a["city"].split(",")[0])
+        return a["city"].strip() if all(place in sc.norm(x.get("city_quote") or "") for x in (a, b)) else ""
+    keep_city, keep_form = sd._city, acr.city_form
+    try:
+        sd._city, acr.city_form = first_part, (lambda city: True)
+        if not _sd_privacy_problems():
+            errors += fail("the dates privacy check passes a city checked by its first part only")
+    finally:
+        sd._city, acr.city_form = keep_city, keep_form
     keep_note, keep_lines = sd.UNANNOUNCED_NOTE, sd.summary_lines
     try:
         sd.UNANNOUNCED_NOTE = f"{_SD_PRIVATE[2]} will announce the dates later"
@@ -121879,6 +122353,65 @@ def _sd_walled_problems() -> list:
     return out
 
 
+def _sd_turned_problems() -> list:
+    """A host that turned the crawler away EARLIER in the run (round-4 review): [] when
+    it is never asked again - by the dates stage after the floor recheck's step saw it
+    refuse (the orchestrator hands the recheck's report over), by the card stage, or by
+    a later row on its www twin - and each such row is noted, listed and rested."""
+    import ats
+    import conference_scrub as cs
+    import scrub_common as sc
+    out = []
+    # ONE RUN, www AND THE BARE NAME AS ONE HOST
+    rows = [_sd_row("Twin A 2098", "Twin A", "https://twin.test/a"),
+            _sd_row("Twin B 2098", "Twin B", "https://www.twin.test/b")]
+    pages = {"https://twin.test/a": ats.AtsError("HTTP 429 for https://twin.test/a"),
+             "https://www.twin.test/b": _sd_page("B", "<h1>Twin B 2099</h1>")}
+    with _sd_world(rows, pages, _sd_answer(lambda u: _sd_ans())) as w:
+        rep = _sd_run(w)
+        if w.fetched != ["https://twin.test/a"] or sorted(u["event"] for u in rep["unreadable"]) != \
+                ["Twin A 2098", "Twin B 2098"]:
+            out.append(f"a host's www twin was asked after the bare name turned us away: fetched {w.fetched}, "
+                       f"noted {[u['event'] for u in rep['unreadable']]}")
+    # THE FLOOR RECHECK'S STEP SAW THE ORGANISER'S HOST ANSWER 429: the dates stage, handed
+    # its report by the orchestrator, never asks it; a page that merely drew nothing there
+    # (thin) is no refusal and is read
+    recheck = {"refused": [{"host": "www.alpha-assoc.test", "status": "http_429"},
+                           {"host": "zeta.test", "status": "thin"}]}
+    zeta = dict(_sd_alpha(), **{"https://zeta.test/": _sd_page("Zeta", "<h1>Zeta Forum 2099</h1>")})
+    with _sd_world([_sd_row(), _sd_row("Zeta Forum 2098", "Zeta Forum", "https://zeta.test/")], zeta,
+                   _sd_answer(lambda u: _sd_ans(_sd_next("unclear"), why="cannot_tell"))) as w:
+        st = types.SimpleNamespace(work=w.work, dry_run=False, today=_SD_TODAY, limits=dict(cs.LIMITS))
+        with contextlib.redirect_stderr(io.StringIO()):
+            rep = cs._stage_dates(sc.Budget(max_usd=5.0), st, recheck, None)
+        got = _sd_rows(w)["Alpha Summit 2098"]
+        e = sc.read_tries()["dates"].get("Alpha Summit 2098") or {}
+        if _SD_URL in w.fetched or "https://zeta.test/" not in w.fetched:
+            out.append(f"after the recheck's step saw alpha-assoc.test answer 429 the dates stage fetched {w.fetched}")
+        if not str(got.get("dates_note") or "").endswith("alpha-assoc.test/summit answered http_429 to our crawler") \
+                or e.get("refused") != [{"host": "alpha-assoc.test", "status": "http_429"}] \
+                or {"host": "alpha-assoc.test", "status": "http_429"} not in rep["refused_hosts"]:
+            out.append(f"the row the recheck's refusal kept unread was not noted, rested and listed: "
+                       f"{got.get('dates_note')!r}, {e}, {rep['refused_hosts']}")
+        if {"host": "alpha-assoc.test", "status": "http_429"} not in (getattr(st, "turned", None) or []):
+            out.append(f"the stage's refusals were not kept for the stages after it: {getattr(st, 'turned', None)}")
+    # THE CARD STAGE, handed the same: the refusing site is listed and rested, not asked
+    import scrub_cards as scc
+    name = "Alder Permit Cloud"
+    site = f"https://www.{_sc_host(name)}/"
+    with _sc_world([_sc_candidate(name, website=site)], {site: _sc_site(name)},
+                   _sc_answer(lambda n, u: _sc_card(_sc_buys(n), u[0]))) as w:
+        rep = _sc_run(w, turned=cs.turned_away(types.SimpleNamespace(), {"refused": [
+            {"host": _sc_host(name), "status": "http_403"}]}))
+        tries = json.loads((w.tmp / "conference_scrub_tries.json").read_text())
+        e = (tries.get("cards") or {}).get(_sc_key(name)) or {}
+        if w.fetched or w.asks or [u.get("code") for u in rep["unread"]] != ["http_403"] \
+                or e.get("outcome") != "refused":
+            out.append(f"the card stage asked a site that turned the recheck away: fetched {w.fetched}, listed "
+                       f"{rep['unread']}, tries {e}")
+    return out
+
+
 def check_the_dates_stage_lists_a_site_that_turns_it_away() -> int:
     """A dates row whose every page turned the crawler away (403, robots.txt) or drew
     nothing is never sent to the model: it gets an "unreadable" read whose note THIS
@@ -121887,12 +122420,37 @@ def check_the_dates_stage_lists_a_site_that_turns_it_away() -> int:
     that refused us is asked ONCE a run: a second row on it is noted from that answer,
     never fetched again, and never another way.
 
-    Mutants it catches: a fetcher that forgets a host's refusal within the run."""
+    ROUND-4 REVIEW: a host that turned the crawler away EARLIER in the run - in the
+    floor recheck's step, whose report the orchestrator now hands to the card and
+    dates stages (conference_scrub.turned_away), or in an earlier stage - is never asked
+    again that run (plan section 4); www and the bare name are one host.
+
+    Mutants it catches: a fetcher that forgets a host's refusal within the run, a
+    fetcher that counts www and the bare name as two hosts, an orchestrator that hands
+    the recheck's refusals to no stage, and a card stage that ignores them."""
+    import conference_scrub as cs
+    import scrub_cards as scc
+    import scrub_common as sc
     import scrub_dates as sd
     errors = 0
     real = _scrub_real_bytes()
     for p in _sd_walled_problems():
         errors += fail(f"the dates stage, turned away: {p}")
+    for p in _sd_turned_problems():
+        errors += fail(f"the dates stage, turned away earlier in the run: {p}")
+    real_run = scc.run
+    for owner, name, fake, what in (
+            (sd, "_hkey", sc.host_of, "a fetcher that counts www and the bare name as two hosts"),
+            (cs, "turned_away", lambda st, recheck: {},
+             "an orchestrator that hands the recheck's refusals to no stage"),
+            (scc, "run", lambda *a, turned=None, **k: real_run(*a, **k), "a card stage that ignores them")):
+        keep = getattr(owner, name)
+        try:
+            setattr(owner, name, fake)
+            if not _sd_turned_problems():
+                errors += fail(f"the turned-away check passes {what}")
+        finally:
+            setattr(owner, name, keep)
     keep = sd.Fetcher
 
     class Forgetful(keep):

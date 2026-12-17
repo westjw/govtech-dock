@@ -39,7 +39,8 @@ door could not use used to vanish: a low-confidence date, a tag the catalogue
 does not hold and a file with no "events" list all printed nothing, and an
 entry with no tag crashed the run halfway through its lines. Each is now a
 line and a count, and --strict exits 1 when the count is not zero, so a
-script that hands reads over learns the door said no.
+script that hands reads over learns the door said no. A tag read twice lands
+its LAST read, as it always did by hand; the earlier one is counted refused.
 
 A ROW HELD FOR THE OWNER IS NEVER OVERWRITTEN. A dates_note carrying "Held for
 owner" (CJJ 2026's, 2026-12-15, sits after a "read ... -" prefix, so the
@@ -60,7 +61,8 @@ until the owner says the rules apply to everyone (his question G1.4):
                    over (a dry run once landed "February 21-24, 2026" over
                    October 3-6, 2026); "unannounced" never on a row whose
                    dates are still ahead; a held edition's dates only once it
-                   has begun. `--today` is the day these are judged against.
+                   has begun; a city only as "City, ST" (city_form).
+                   `--today` is the day these are judged against.
 
 --report FILE writes the counts and each refused tag with a short reason code,
 so the caller can drop what was refused and compare the totals with what it
@@ -92,6 +94,34 @@ _SPAN = re.compile(rf"(?P<m1>{_MONTH}) (?P<d1>\d{{1,2}})(?:\s*[-\u2013\u2014]\s*
 _MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August",
            "September", "October", "November", "December")
 KNOWN_CONF = GOOD_DATE + ("unannounced", "unreadable")
+# THE CATALOGUE'S CITY, "City, ST": a place of letters (St. Louis, Coeur d'Alene,
+# Winston-Salem) and a US state's, DC's, a territory's or a Canadian province's code.
+# Under --unattended nothing else is written: a model's words after a comma once rode
+# into the public catalogue as the city (round-4 review of the weekly scrub).
+REGIONS = {
+    "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California",
+    "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware", "DC": "District of Columbia",
+    "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois",
+    "IN": "Indiana", "IA": "Iowa", "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana",
+    "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota",
+    "MS": "Mississippi", "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada",
+    "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York",
+    "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon",
+    "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota",
+    "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VT": "Vermont", "VA": "Virginia",
+    "WA": "Washington", "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming",
+    "PR": "Puerto Rico", "GU": "Guam", "VI": "Virgin Islands",
+    "AB": "Alberta", "BC": "British Columbia", "MB": "Manitoba", "NB": "New Brunswick",
+    "NL": "Newfoundland and Labrador", "NS": "Nova Scotia", "NT": "Northwest Territories",
+    "NU": "Nunavut", "ON": "Ontario", "PE": "Prince Edward Island", "QC": "Quebec",
+    "SK": "Saskatchewan", "YT": "Yukon"}
+_CITY = re.compile(r"(?P<place>[A-Z][A-Za-z.'\- ]{0,38}[A-Za-z.]), (?P<region>[A-Z]{2})")
+
+
+def city_form(city) -> bool:
+    """Is `city` written "City, ST", with ST one of REGIONS?"""
+    m = _CITY.fullmatch(str(city or "").strip())
+    return bool(m) and m.group("region") in REGIONS
 
 
 def span(text: str) -> tuple[dt.date, dt.date] | None:
@@ -206,7 +236,10 @@ def main(argv: list | None = None) -> int:
         elif r["tag"] not in known:
             no(r["tag"], "unknown_tag", "REFUSED - not a tag in the catalogue")
         elif r["tag"] in by_tag:
-            no(r["tag"], "second_read", "REFUSED - a second read of one tag; the first stands")
+            # THE LAST READ OF A TAG STANDS, as it always did by hand (a corrected read
+            # appended after the first); the earlier one is counted, so --strict says no
+            no(r["tag"], "second_read", "REFUSED - an earlier read of a tag read twice; the last stands")
+            by_tag[r["tag"]] = r
         else:
             by_tag[r["tag"]] = r
 
@@ -369,6 +402,9 @@ def main(argv: list | None = None) -> int:
         city = r.get("city")
         if city and a.require_check and not _checked(r, "city", city):
             say_no("not_checked", "city REFUSED - no second reader gave the same city")
+            city = None
+        elif city and a.unattended and not city_form(city):
+            say_no("city_form", 'city REFUSED - not written "City, ST" with a state or province code')
             city = None
         if new_edition:
             # A NEW EDITION IS SOMEWHERE ELSE. The city on file is where the

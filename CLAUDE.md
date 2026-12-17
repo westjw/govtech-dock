@@ -3756,11 +3756,17 @@ Built in round 4 (2026-12-17), the dates stage:
   dates_source when that is another page, and at most two links on the ORGANISER'S
   registered domain (the row url's) whose words or address name a later year or say
   save the date, upcoming, next or future; never a PDF, document, calendar file or
-  image. Each page at most 40,000 characters; a page cut there is not whole and can
-  never support "unannounced" (the APA Wisconsin case). A host that turned us away is
-  asked once a run, never another way, listed by host and status, and rests 28 days;
-  a row none of whose pages read gets an "unreadable" read whose note this code
-  writes (host, path, status), with no model call.
+  image. On an event platform many organisations share (`PLATFORMS`: wildapricot.org,
+  sched.com, cvent.com and the like) the organiser's site is the row's own host and
+  nothing is followed. Each page at most 40,000 characters; a page cut there is not
+  whole and can never support "unannounced" (the APA Wisconsin case). A host that
+  turned us away - www and the bare name as one - is asked once a run, never another
+  way, listed by host and status, and rests 28 days with every row on it; a host that
+  turned the floor recheck's step or an earlier stage away is not asked at all that
+  run (the orchestrator hands its refusals to the card and dates stages,
+  `conference_scrub.turned_away`); a row none of whose pages read gets an
+  "unreadable" read whose note this code writes (host, path, status), with no model
+  call.
 - **A reader** (`conf-dates`) answers a state (dated, unannounced, unclear), the
   dates in the catalogue's form, the line holding them, the line naming the event,
   the page, a city and its line, the held edition's dates for an undated row, every
@@ -3768,7 +3774,9 @@ Built in round 4 (2026-12-17), the dates stage:
   link is fetched only when it was one it was sent, on the organiser's registered
   domain, with every redirect hop kept there (`read_page.read(keep_to=)`, new; a hop
   off it is `off_site`); the reader is asked once more with that page; a second
-  request is never fetched and holds the row (`second_hop`). **A skeptic**
+  request is never fetched and holds the row (`second_hop`). The reader is offered
+  only links on the row's OWN pages (its url and dates_source): a link on a page this
+  code picked is already a second hop. **A skeptic**
   (`conf-dates-skeptic`) gets the same pages and the reader's answer, answers in the
   same shape, and confirms, refutes or is unsure of the next edition and the held
   edition, explaining every later date and save-the-date it sees.
@@ -3776,31 +3784,44 @@ Built in round 4 (2026-12-17), the dates stage:
   both strings are identical and in the catalogue's form (`acr.span`; "Aug. 9-11" and
   a backwards range are not), both readers' lines are on the page each names (spaces
   and case aside) and hold the month, both days and the year, each event line is
-  within 600 characters of its dates and names THIS row (critique 7: on a host two
-  catalogue events share, the row's own words and none of its sibling's; a labelled
-  edition such as "2027 Fall Meeting" by its label), the dates are after the edition
-  on file and not over, and both said high (`DATES_MEDIUM = "hold"` until his G2.2
-  answer). The city rides only when both readers gave the same one and its line is on
-  the page. UNANNOUNCED lands only when both readers say so, the skeptic confirmed,
-  every page was read whole and none refused, every later date or save-the-date code
-  finds on the pages is among the skeptic's explained ones, and the row's dates are
-  not still ahead; its public note is a sentence this file writes. A HELD EDITION's
-  dates (critique 6) keep the same rules (held_verdict confirmed, same string, lines on
-  the page, the event near, the tag's year, already begun). Everything else is held
+  within 600 characters of its dates and names THIS row (critique 7: every catalogue
+  row on the organiser's site is a sibling - APA's chapters on <state>.planning.org
+  beside its national meeting - and the line carries the row's own words and none of
+  a sibling's; neither the organiser's acronym nor a generic word ties it, "NCSL
+  Capitol Forum" is not the Legislative Summit; a labelled edition such as "2027 Fall
+  Meeting" by its label), the dates are after the edition on file and not over, and
+  both said high (`DATES_MEDIUM = "hold"` until his G2.2 answer; what lands carries
+  the lower of the two ratings). The city rides only as "City, ST" (a fixed list of
+  state and province codes; a model's words after a comma never ride), both readers
+  giving it, each line on its page writing the place with its state and within 600
+  characters of that reader's own dates line. UNANNOUNCED lands only when both readers
+  say so, the skeptic confirmed, every page was read whole and none refused, no page
+  links a FILE naming a later edition (`dates_in_a_file`: a PDF save-the-date no reader
+  here can open; listed for him with the readers' "dates in a picture or a file"),
+  every later date or save-the-date code finds on the pages (month and day, ordinals,
+  day first, 10/9/2099, 2099-10-09, a month and year alone) is among the skeptic's
+  explained ones as another event, a past edition or a deadline (a save-the-date or
+  a month alone also as one without days; never "next edition"), and the row's dates
+  are not still ahead; its public note is a sentence this file writes. A HELD EDITION's
+  dates (critique 6) keep the same rules (held_verdict confirmed, same string, both
+  readers' lines on the page, the event near, the tag's year, already begun). The
+  skeptic's lines are grounded exactly as the reader's are. Everything else is held
   with a code and rests on the clock.
 - **The door is `apply_conference_reads.py`**, with new flags the scrub always
   passes: `--strict` (exit 1 on any refusal, nothing written), `--require-check` (a
   date, an "unannounced" or a held date lands only when the read's `date_check` is
   confirmed with the very string), `--unattended` (the catalogue's form only, never
   earlier than or equal to the edition on file, never over, never "unannounced" over
-  dates still ahead, a held edition only once begun) and `--report` (its totals and
+  dates still ahead, a held edition only once begun, a city only as "City, ST",
+  `city_form`) and `--report` (its totals and
   every refusal by code, as JSON). The stage looks first, drops what the door
   refuses, looks again, compares the door's totals with what it handed over, and
   writes only when they match (else the run's alarm says so); then
   `conference_dates.py --json` refreshes `data/conference_date_report.json`. **For
   every caller, by hand too**: a file with no "events" list, an entry that is not a
-  read, a read with no tag, an unknown tag, a low confidence and a second read of
-  one tag are now COUNTED as refused and printed (they used to vanish or crash), and
+  read, a read with no tag, an unknown tag, a low confidence and the earlier read of
+  a tag read twice (the LAST read stands, as it always did by hand) are now COUNTED as
+  refused and printed (they used to vanish or crash), and
   a row whose dates_note says "Held for owner" is never moved by any read. A hand read
   without the new flags otherwise lands as it always did ("Sept." included; his G1.4
   is unanswered). `conference_dates.py` takes `--today` (q_calendar takes `today=`)
@@ -3822,6 +3843,19 @@ Built in round 4 (2026-12-17), the dates stage:
   drops the whole row from the write; a dry run only LOOKS at the door; an unchanged
   page set is not asked again whatever its last outcome; the skeptic is not asked
   when the reader is unclear and offers no held edition ($0, nothing could land).
+- **Round-4 review (2026-12-17)**: two blind reviewers found 14 distinct faults (the
+  rules above now say how each is closed): the skeptic's lines never checked, an
+  unsure or silent skeptic taken for agreement, siblings counted by exact host, the
+  organiser's acronym tying another of its events, "unannounced" over a PDF
+  save-the-date, later dates written with ordinals or numbers missed, a skeptic's
+  "next edition" taken as an explanation, a city from any line or with a model's
+  words after its comma, the door landing the FIRST of two reads, a hard-coded "high"
+  rating, a second hop from a page this code picked, an event platform taken for the
+  organiser's site, a host the recheck saw refuse asked again, and a refusal resting
+  only its row (www and the bare name apart). Each has a check case that fails
+  without its fix, and each textual mutant the reviewers named is caught. Not done:
+  a bare year alone ("© 2099") is not in code's net, since a copyright line would
+  hold every row.
 
 Still to build, in later rounds: the facts stage (it adds its files to the ALLOWED
 list and `_CS_SCRUB_WRITES` with its own check, and sets `queued` and `asked` in its

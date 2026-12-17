@@ -161,14 +161,42 @@ def _stage_floors(budget: sc.Budget, st, recheck: dict, runner=None) -> dict:
     return rep
 
 
+TURNED = sdates.REFUSALS          # robots, 401, 403, 429: the statuses that turn a host away
+
+
+def turned_away(st, recheck: dict) -> dict:
+    """{host: status}: every host that turned the crawler away EARLIER THIS RUN - in the
+    floor recheck's step (its report in the work folder) and in a stage before this one
+    (st.turned) - www and the bare name as one. A later stage never asks it again
+    (plan section 4: "no second fetch of a refused host in that run"; round-4 review:
+    the dates stage asked again a host that had answered the recheck 429 minutes
+    earlier)."""
+    out: dict = {}
+    for r in list(recheck.get("refused") or []) + list(getattr(st, "turned", None) or []):
+        if isinstance(r, dict) and r.get("status") in TURNED and r.get("host"):
+            out.setdefault(str(r["host"]).lower().removeprefix("www."), r["status"])
+    return out
+
+
+def _turned_now(st, rep: dict) -> None:
+    """Keep what turned a stage away for the stages after it (st.turned)."""
+    got = [h for h in rep.get("refused_hosts") or [] if isinstance(h, dict) and h.get("status") in TURNED]
+    try:
+        st.turned = list(getattr(st, "turned", None) or []) + got
+    except AttributeError:
+        pass
+
+
 def _stage_cards(budget: sc.Budget, st, recheck: dict, runner=None) -> dict:
     """The card stage, after the floors (whose intake files the candidates it reads).
     What it tags is read off companies.json itself, before and after: a card that lands
     is a new board company whose `source` carries its event, and the box check reads
-    every one."""
+    every one. A site that turned the crawler away earlier this run is not asked."""
     path = DATA / "companies.json"
     like = path.read_text() if path.exists() else None
-    rep = scards.run(budget, st.work, dry_run=st.dry_run, today=st.today, limit=st.limits["cards"])
+    rep = scards.run(budget, st.work, dry_run=st.dry_run, today=st.today, limit=st.limits["cards"],
+                     turned=turned_away(st, recheck))
+    _turned_now(st, rep)
     now = path.read_text() if path.exists() else None
     rep["tagged"] = [] if st.dry_run else tags_gained(like, now)
     rep["did_land"] = bool(not st.dry_run and rep.get("landed"))
@@ -191,9 +219,12 @@ def this_runs_tags(st) -> list:
 def _stage_dates(budget: sc.Budget, st, recheck: dict, runner=None) -> dict:
     """The dates stage, after the cards: an event tagged this run whose row has no
     dates is read first (the owner's 2026-10-28 box rule), then the passed and undated
-    rows on the clock. It tags no company; it lands through apply_conference_reads."""
+    rows on the clock. It tags no company; it lands through apply_conference_reads. A
+    host that turned the crawler away earlier this run is not asked again."""
     also = this_runs_tags(st)
-    rep = sdates.run(budget, st.work, dry_run=st.dry_run, today=st.today, limit=st.limits["dates"], also=also)
+    rep = sdates.run(budget, st.work, dry_run=st.dry_run, today=st.today, limit=st.limits["dates"], also=also,
+                     turned=turned_away(st, recheck))
+    _turned_now(st, rep)
     rep["also"] = len(also)
     rep["tagged"] = []
     rep["did_land"] = bool(not st.dry_run and rep.get("did_land"))

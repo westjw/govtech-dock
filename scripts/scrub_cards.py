@@ -749,11 +749,13 @@ def resumed_spelling(p: dict, name: str, pages: list) -> bool:
 
 
 def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: dt.date | None = None,
-        limit: int | None = None) -> dict:
+        limit: int | None = None, turned: dict | None = None) -> dict:
     """Research this run's candidates, land what every check holds, hold the rest.
     Returns the stage's report: counts, codes, hosts and company names only. `limit`:
     the run's own cap on cards (the orchestrator's --cards-limit), never above
-    CARDS_CAP."""
+    CARDS_CAP. `turned`: {host: status} that turned the crawler away earlier this run
+    (the floor recheck's step): such a site is listed and rested, never asked again."""
+    turned = {str(h).lower().removeprefix("www."): s for h, s in (turned or {}).items() if s in REFUSALS}
     today = today or dt.date.today()
     work = pathlib.Path(work)
     budget.dry_run = budget.dry_run or dry_run
@@ -789,6 +791,14 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
             if budget.stopped or STAGE in budget.stage_stopped:
                 break
             site = _url(it["website"])
+            was = turned.get(sc.host_of(site).removeprefix("www."))
+            if was:
+                # TURNED AWAY EARLIER THIS RUN: not asked again, listed, and it rests
+                rep["unread"].append({"name": it["name"], "host": sc.host_of(site), "code": was})
+                rep["refused_hosts"] += [{"host": sc.host_of(site), "status": was}]
+                stamps[key] = ("refused", REST_DAYS, [(sc.host_of(site), was)])
+                settled.add(key)
+                continue
             mark = len(log)
             try:
                 pages, _missed, why = _read(site)
