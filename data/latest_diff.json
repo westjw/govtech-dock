@@ -1,293 +1,678 @@
 {
-  "date": "2026-12-17",
-  "previous": "2026-12-16",
+  "date": "2026-12-18",
+  "previous": "2026-12-17",
   "changes": [
     {
-      "company": "Obvio",
-      "id": "obvio",
-      "from": "None found",
-      "to": "Sales (non-AE)",
-      "note": "Business Development Representativ only"
+      "company": "Routeware",
+      "id": "routeware",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/ro"
     },
     {
-      "company": "Tyler Technologies",
-      "id": "tyler-technologies",
-      "from": "Unknown",
+      "company": "Recycle Track Systems (RTS)",
+      "id": "recycle-track-systems",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/rt"
+    },
+    {
+      "company": "Urban SDK",
+      "id": "urban-sdk",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/ur"
+    },
+    {
+      "company": "Quarterhill",
+      "id": "quarterhill",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "network error: HTTPSConnectionPool(host="
+    },
+    {
+      "company": "Klir",
+      "id": "klir",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/kl"
+    },
+    {
+      "company": "Granicus",
+      "id": "granicus",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "robots.txt on careers-granicus.icims.com"
+    },
+    {
+      "company": "Accela",
+      "id": "accela",
+      "from": "Sales (non-AE)",
       "to": "Yes",
-      "note": "Account Executive (Latham, NY, United)"
+      "note": "Account Executive (Remote Based - US)"
+    },
+    {
+      "company": "GovInvest (TrueComp)",
+      "id": "govinvest",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/tr"
+    },
+    {
+      "company": "Holly",
+      "id": "holly",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/ho"
+    },
+    {
+      "company": "RecDesk",
+      "id": "recdesk",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/cl"
+    },
+    {
+      "company": "Vermont Systems",
+      "id": "vermont-systems",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/cl"
+    },
+    {
+      "company": "TeamSideline",
+      "id": "teamsideline",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/te"
+    },
+    {
+      "company": "Edulog",
+      "id": "edulog",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/ed"
+    },
+    {
+      "company": "ParentSquare",
+      "id": "parentsquare",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/pa"
+    },
+    {
+      "company": "Eventeny",
+      "id": "eventeny",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/ev"
     },
     {
       "company": "Eproval",
       "id": "eproval",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Alltus",
+      "id": "just-appraised",
       "from": "Yes",
       "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
+      "note": "HTTP 403 for https://ats.rippling.com/ju"
+    },
+    {
+      "company": "SDL (Spatial Data Logic)",
+      "id": "sdl",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/sd"
+    },
+    {
+      "company": "RollKall",
+      "id": "rollkall",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/ro"
+    },
+    {
+      "company": "EagleView",
+      "id": "eagleview",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "network error: HTTPSConnectionPool(host="
+    },
+    {
+      "company": "three+one",
+      "id": "three-one",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/th"
+    },
+    {
+      "company": "GovPilot",
+      "id": "govpilot",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/sd"
+    },
+    {
+      "company": "Bamboo Health",
+      "id": "bamboo-health",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/ba"
+    },
+    {
+      "company": "ViaPath Technologies",
+      "id": "viapath-technologies",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "robots.txt on careers-viapath.icims.com "
+    },
+    {
+      "company": "Aurigo Software",
+      "id": "aurigo-software",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "network error: robots.txt on careers.aur"
+    },
+    {
+      "company": "Citylogix",
+      "id": "citylogix",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/ci"
     },
     {
       "company": "MSAB",
       "id": "msab",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
       "company": "LeadsOnline",
       "id": "leadsonline",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "network error: robots.txt on leadsonline"
-    },
-    {
-      "company": "Procurated",
-      "id": "procurated",
-      "from": "Sales (non-AE)",
+      "from": "Unknown",
       "to": "Yes",
       "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Peachjar",
+      "id": "peachjar",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "EPIC iO",
+      "id": "epic-io",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/ep"
+    },
+    {
+      "company": "JAGGAER",
+      "id": "jaggaer",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "robots.txt on careers-jaggaer.icims.com "
+    },
+    {
+      "company": "HomeWAV",
+      "id": "homewav",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/ho"
+    },
+    {
+      "company": "InVita Healthcare Technologies",
+      "id": "invita-healthcare-technologies",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/in"
     },
     {
       "company": "Sentrycs",
       "id": "sentrycs",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
-    },
-    {
-      "company": "Connixt",
-      "id": "connixt",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
-    },
-    {
-      "company": "Blue Voice",
-      "id": "blue-voice",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
-    },
-    {
-      "company": "Card Integrity",
-      "id": "card-integrity",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "network error: robots.txt on cardintegri"
-    },
-    {
-      "company": "PeerConnect",
-      "id": "peerconnect",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
-    },
-    {
-      "company": "Saltus Technologies",
-      "id": "saltus-technologies",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "network error: robots.txt on saltustechn"
-    },
-    {
-      "company": "Miller Mendel",
-      "id": "miller-mendel",
-      "from": "None found",
-      "to": "Sales (non-AE)",
-      "note": "sales roles, none AE"
-    },
-    {
-      "company": "RTA Fleet Management",
-      "id": "rta-fleet-management",
-      "from": "None found",
-      "to": "Yes",
-      "note": "Mid-Market Account Executive (Flee (Remote Worker - N/)"
-    },
-    {
-      "company": "Evluma",
-      "id": "evluma",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
-    },
-    {
-      "company": "AccessE11",
-      "id": "accesse11",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
-    },
-    {
-      "company": "JustFOIA",
-      "id": "justfoia",
-      "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Sales Development Representative only"
-    },
-    {
-      "company": "Deighton Associates",
-      "id": "deighton-associates",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "page scan found no listings"
-    },
-    {
-      "company": "Calsense",
-      "id": "calsense",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "network error: robots.txt on calsense.co"
-    },
-    {
-      "company": "GPS Insight",
-      "id": "gps-insight",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Handtevy",
-      "id": "handtevy",
-      "from": "Yes",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "WPS Parking Solutions",
-      "id": "wps-parking-solutions",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "network error: robots.txt on www.wpspark"
-    },
-    {
-      "company": "Gainwell Technologies",
-      "id": "gainwell-technologies",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "https://jobs.gainwelltechnologies.com's "
-    },
-    {
-      "company": "Bonterra",
-      "id": "bonterra",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Qualifacts",
-      "id": "qualifacts",
-      "from": "None found",
-      "to": "Yes",
-      "note": "Account Executive- Strategic Data (3 Locations)"
-    },
-    {
-      "company": "IDEMIA",
-      "id": "idemia",
-      "from": "Sales (non-AE)",
-      "to": "Yes",
-      "note": "Key Account Manager (Manager Sales"
-    },
-    {
-      "company": "Embross",
-      "id": "embross",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
-    },
-    {
-      "company": "OpusXenta",
-      "id": "opusxenta",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "network error: robots.txt on byond.cloud"
-    },
-    {
-      "company": "Labrie Group",
-      "id": "labrie-group",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
-    },
-    {
-      "company": "DeTect Inc",
-      "id": "detect-inc",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "network error: robots.txt on detect-inc."
-    },
-    {
-      "company": "Moodle US",
-      "id": "moodle-us",
       "from": "Unknown",
       "to": "Sales (non-AE)",
       "note": "sales roles, none AE"
     },
     {
-      "company": "Aquanuity, Inc.",
-      "id": "aquanuity-inc",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
-    },
-    {
-      "company": "GIS WebTech",
-      "id": "gis-webtech",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "network error: robots.txt on giswebtech."
-    },
-    {
-      "company": "Altumint, Inc.",
-      "id": "altumint-inc",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "network error: robots.txt on altumint.co"
-    },
-    {
-      "company": "Lumu Technologies",
-      "id": "lumu-technologies",
+      "company": "Connixt",
+      "id": "connixt",
       "from": "Unknown",
       "to": "Yes",
       "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
-      "company": "verato",
-      "id": "verato",
+      "company": "Blue Voice",
+      "id": "blue-voice",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Card Integrity",
+      "id": "card-integrity",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Longeye",
+      "id": "longeye",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/lo"
+    },
+    {
+      "company": "MCM Technology LLC",
+      "id": "mcm-technology-llc",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/mc"
+    },
+    {
+      "company": "PeerConnect",
+      "id": "peerconnect",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Pimloc, Inc.",
+      "id": "pimloc-inc",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page scan found no listings"
+    },
+    {
+      "company": "Saltus Technologies",
+      "id": "saltus-technologies",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "sales roles, none AE"
+    },
+    {
+      "company": "SITA Information Networking Computing USA Inc.",
+      "id": "sita-information-networking-computing-usa-inc",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "network error: HTTPSConnectionPool(host="
+    },
+    {
+      "company": "Evluma",
+      "id": "evluma",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Selux",
+      "id": "selux",
       "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "robots.txt on careers-selux.icims.com an"
+    },
+    {
+      "company": "AccessE11",
+      "id": "accesse11",
+      "from": "Unknown",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "ZED Digital",
-      "id": "zed-digital",
+      "company": "JustFOIA",
+      "id": "justfoia",
       "from": "Sales (non-AE)",
       "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://zed.di"
+      "note": "HTTP 403 for https://ats.rippling.com/ju"
+    },
+    {
+      "company": "Fast Enterprises",
+      "id": "fast-enterprises",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "robots.txt on careers-fastenterprises.ic"
+    },
+    {
+      "company": "Calsense",
+      "id": "calsense",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "CrowdRiff",
+      "id": "crowdriff",
+      "from": "Yes",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Intrado Life & Safety",
+      "id": "intrado-life-safety",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "network error: HTTPSConnectionPool(host="
+    },
+    {
+      "company": "WPS Parking Solutions",
+      "id": "wps-parking-solutions",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Bonterra",
+      "id": "bonterra",
+      "from": "None found",
+      "to": "Sales (non-AE)",
+      "note": "EA-Enterprise Customer Success Man only"
+    },
+    {
+      "company": "Alertus Technologies",
+      "id": "alertus-technologies",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "network error: HTTPSConnectionPool(host="
+    },
+    {
+      "company": "IDEMIA",
+      "id": "idemia",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "robots.txt on uscareers-idemia.icims.com"
+    },
+    {
+      "company": "Journal Technologies",
+      "id": "journal-technologies",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/jo"
+    },
+    {
+      "company": "MSA Safety",
+      "id": "msa-safety",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "network error: HTTPSConnectionPool(host="
+    },
+    {
+      "company": "Campspot",
+      "id": "campspot",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/ca"
+    },
+    {
+      "company": "Embross",
+      "id": "embross",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "EnergyCAP",
+      "id": "energycap",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/en"
+    },
+    {
+      "company": "OpusXenta",
+      "id": "opusxenta",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Labrie Group",
+      "id": "labrie-group",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "sales roles, none AE"
+    },
+    {
+      "company": "DeTect Inc",
+      "id": "detect-inc",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "sales roles, none AE"
+    },
+    {
+      "company": "Moodle US",
+      "id": "moodle-us",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://moodle.com/us/caree"
+    },
+    {
+      "company": "Ellucian",
+      "id": "ellucian",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "network error: HTTPSConnectionPool(host="
+    },
+    {
+      "company": "Open Point",
+      "id": "open-point",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/op"
+    },
+    {
+      "company": "Aquanuity, Inc.",
+      "id": "aquanuity-inc",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "SpryPoint",
+      "id": "sprypoint",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Solutions Architect II only"
+    },
+    {
+      "company": "EBSCO Information Services",
+      "id": "ebsco-information-services",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "robots.txt on careers-ebscoind.icims.com"
+    },
+    {
+      "company": "SwiftComply",
+      "id": "swiftcomply",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/sw"
+    },
+    {
+      "company": "Modern Campus",
+      "id": "modern-campus",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/mo"
+    },
+    {
+      "company": "Onflo",
+      "id": "onflo",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/on"
+    },
+    {
+      "company": "GIS WebTech",
+      "id": "gis-webtech",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "SchoolAI",
+      "id": "schoolai",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/sc"
+    },
+    {
+      "company": "Altumint, Inc.",
+      "id": "altumint-inc",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Argyle",
+      "id": "argyle",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/ar"
+    },
+    {
+      "company": "Docusign Inc.",
+      "id": "docusign-inc",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "network error: HTTPSConnectionPool(host="
+    },
+    {
+      "company": "smarty",
+      "id": "smarty",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/sm"
+    },
+    {
+      "company": "Zagaran Software",
+      "id": "zagaran-software",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "sales roles, none AE"
+    },
+    {
+      "company": "Hyland",
+      "id": "hyland",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "robots.txt on careers-hyland.icims.com a"
+    },
+    {
+      "company": "Lumu Technologies",
+      "id": "lumu-technologies",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://lumu.io/careers/"
+    },
+    {
+      "company": "Orchestry",
+      "id": "orchestry",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/or"
+    },
+    {
+      "company": "Cotiviti",
+      "id": "cotiviti",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "robots.txt on careers-cotiviti.icims.com"
+    },
+    {
+      "company": "LawVu",
+      "id": "lawvu",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/la"
+    },
+    {
+      "company": "Pear Suite",
+      "id": "pear-suite",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/pe"
+    },
+    {
+      "company": "Syniverse",
+      "id": "syniverse",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Solutions Engineer only"
+    },
+    {
+      "company": "ZED Digital",
+      "id": "zed-digital",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "sales roles, none AE"
+    },
+    {
+      "company": "Givebacks",
+      "id": "givebacks",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/gi"
     },
     {
       "company": "Divot Assets",
       "id": "divot-assets",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
       "company": "Tecore",
       "id": "tecore",
-      "from": "Sales (non-AE)",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "sales roles, none AE"
+    },
+    {
+      "company": "HERE Technologies",
+      "id": "here-technologies",
+      "from": "Yes",
       "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
+      "note": "robots.txt on careers-here.icims.com ans"
+    },
+    {
+      "company": "Noteworthy AI",
+      "id": "noteworthy-ai",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://ats.rippling.com/no"
+    },
+    {
+      "company": "Tango Tango Inc",
+      "id": "tango-tango-inc",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page scan found no listings"
     },
     {
       "company": "Electrical Grid Monitoring",
       "id": "electrical-grid-monitoring",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
       "company": "Abre",
       "id": "abre",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "CodeHS",
+      "id": "codehs",
       "from": "Yes",
       "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
+      "note": "HTTP 403 for https://ats.rippling.com/co"
     }
   ]
 }
