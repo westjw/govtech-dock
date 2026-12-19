@@ -3521,7 +3521,7 @@
     "url": "https://info.acceleratelearning.com/news/accelerate-learning-appoints-new-ceo-2025"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "accesse11": {
   "checked_on": "2026-12-19",
@@ -4943,6 +4943,111 @@
   "checked_on": "2026-12-19",
   "items": [],
   "state": "unread"
+ },
+ "aclarian": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2026-08-14",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "GFOA Conference Recap and Key Takeaways for Public Finance",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://aclarian.com/resources/blog/gfoa-conference-recap/"
+   },
+   {
+    "date": "2026-08-14",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Year End Close Checklist for Local Government Finance Teams",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://aclarian.com/resources/blog/year-end-close-checklist/"
+   },
+   {
+    "date": "2026-08-14",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Budget Workshop Season: How to Walk In Prepared",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://aclarian.com/resources/blog/budget-workshop-season/"
+   },
+   {
+    "date": "2026-08-14",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "What to Expect During an Aclarian Implementation",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://aclarian.com/resources/blog/what-to-expect-during-implementation/"
+   },
+   {
+    "date": "2026-08-14",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Lessons From a Local Government Finance Modernization Project",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://aclarian.com/resources/blog/lessons-from-modernization-project/"
+   },
+   {
+    "date": "2026-08-14",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Two Different Organizations, One Common Goal: Modernizing Public Sector Finance",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://aclarian.com/resources/blog/case-study-implementations/"
+   },
+   {
+    "date": "2026-08-14",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Preparing Your Finance Office for the Next Budget Cycle",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://aclarian.com/resources/blog/preparing-for-next-budget-cycle/"
+   },
+   {
+    "date": "2026-08-14",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "What Financial Visibility Actually Means for Elected Officials and Department Heads",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://aclarian.com/resources/blog/financial-visibility-for-leadership/"
+   },
+   {
+    "date": "2026-08-14",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Exception Based Review: A Smarter Way to Approach Financial Oversight",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://aclarian.com/resources/blog/exception-based-review/"
+   },
+   {
+    "date": "2026-08-14",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "How AI Is Starting to Show Up in Government Finance (Practically, Not Hype)",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://aclarian.com/resources/blog/ai-in-government-finance/"
+   },
+   {
+    "date": "2026-06-26",
+    "date_source": "og:published",
+    "first_seen": "2026-12-19",
+    "headline": "Before you choose your next ERP system, know what to look for",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://aclarian.com/resources/buyers-guides"
+   }
+  ],
+  "state": "items"
  },
  "aclima": {
   "checked_on": "2026-12-19",
@@ -6562,7 +6667,7 @@
   "items": [
    {
     "date": "2023-06-07",
-    "date_source": "index-text",
+    "date_source": "og:published",
     "first_seen": "2026-12-19",
     "headline": "Another important achievement for our company",
     "kind": "press",
@@ -6571,7 +6676,7 @@
    },
    {
     "date": "2019-10-14",
-    "date_source": "index-text",
+    "date_source": "og:published",
     "first_seen": "2026-12-19",
     "headline": "Aesys is ready for Brussels: Busworld 2019 is just around the corner.",
     "kind": "press",
@@ -10047,7 +10152,7 @@
   "items": [
    {
     "date": "2026-12-15",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Microsoft AI Law Push Targets Dangerous Models by Mid-2027",
     "kind": "press",
@@ -10056,7 +10161,7 @@
    },
    {
     "date": "2026-12-13",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Frontier AI Cybersecurity Lags as Only 10% Use It Live",
     "kind": "press",
@@ -10065,7 +10170,7 @@
    },
    {
     "date": "2026-12-09",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "AI Winners and Losers Emerge as Borrowing Costs Climb",
     "kind": "press",
@@ -10074,7 +10179,7 @@
    },
    {
     "date": "2026-12-06",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Is Post-Quantum Encryption Still Safe? What Anthropic Found",
     "kind": "press",
@@ -10083,7 +10188,7 @@
    },
    {
     "date": "2026-12-04",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Anthropic Pauses Frontier AI Model Release to Boost Safety",
     "kind": "press",
@@ -10092,7 +10197,7 @@
    },
    {
     "date": "2026-12-02",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Artists Quit Instagram and Facebook Fearing AI Will Steal Their Work",
     "kind": "press",
@@ -10101,7 +10206,7 @@
    },
    {
     "date": "2026-11-29",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "OpenAI Countersuit Accuses Apple of Trade Secret Theft",
     "kind": "press",
@@ -10110,7 +10215,7 @@
    },
    {
     "date": "2026-11-26",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "US Chip Curbs Are Slowing Chinese AI Model Development",
     "kind": "press",
@@ -10119,7 +10224,7 @@
    },
    {
     "date": "2026-11-23",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Elastic AlertZero Uses AI Workers to Triage Security Alerts",
     "kind": "press",
@@ -10128,7 +10233,7 @@
    },
    {
     "date": "2026-11-22",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Anthropic Mathematician Claims AI Riemann Hypothesis Proof",
     "kind": "press",
@@ -15574,6 +15679,11 @@
   "items": [],
   "state": "none_found"
  },
+ "athletify": {
+  "checked_on": "2026-12-19",
+  "items": [],
+  "state": "none_found"
+ },
  "ativion": {
   "checked_on": "2026-12-19",
   "items": [],
@@ -16195,7 +16305,7 @@
   "items": [
    {
     "date": "2026-12-17",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Bank of Ceylon goes Live with open finance API gateway to power secure, governed banking connectivity",
     "kind": "contract",
@@ -16204,7 +16314,7 @@
    },
    {
     "date": "2026-12-16",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Aurionpro Partners with Digital Trade Expert Merisa Lee Gimpel to Accelerate Global Trade Finance Innovation",
     "kind": "press",
@@ -16222,7 +16332,7 @@
    },
    {
     "date": "2026-12-14",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Aurionpro Secures US$7 Million Order from a Leading Southeast Asian Bank to Transform its Corporate Banking Platform",
     "kind": "press",
@@ -16231,7 +16341,7 @@
    },
    {
     "date": "2026-12-09",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Aurionpro Bags Landmark \u20b9150 Crore Nagpur Metro Order, Further Cementing its Leadership in India\u2019s Metro AFC Solutions Market",
     "kind": "press",
@@ -16258,7 +16368,7 @@
    },
    {
     "date": "2026-12-01",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Aurionpro Named Best Transaction Banking Platform at The Digital Banker\u2019s Global Transaction Banking Innovation Awards 2026",
     "kind": "press",
@@ -16267,7 +16377,7 @@
    },
    {
     "date": "2026-11-26",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Aurionpro Named Among Forbes Asia\u2019s Best Under A Billion Companies for 2026",
     "kind": "press",
@@ -16276,7 +16386,7 @@
    },
    {
     "date": "2026-10-14",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Matkahuolto selects Aurionpro to advance seamless, sustainable public transport payments across Finland",
     "kind": "contract",
@@ -16285,7 +16395,7 @@
    },
    {
     "date": "2026-10-05",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Aurionpro Strengthens Data Centre Growth Momentum with \u20b9150 Crore Follow-on Order from Global Hyperscaler",
     "kind": "press",
@@ -16294,7 +16404,7 @@
    },
    {
     "date": "2026-07-02",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Fenixys \u2013 an Aurionpro company signs agreement with Ajman Bank to advance Islamic treasury systems validation",
     "kind": "contract",
@@ -16303,7 +16413,7 @@
    },
    {
     "date": "2026-05-21",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Aurionpro announces one of its largest US market wins with USD 33 million fintech engagement",
     "kind": "press",
@@ -19168,7 +19278,7 @@
     "url": "https://barricade.tech/insights/ai-laws-and-policy"
    }
   ],
-  "state": "none_found"
+  "state": "items"
  },
  "baseform": {
   "checked_on": "2026-12-19",
@@ -23996,8 +24106,8 @@
     "url": "https://blitzpermits.ai/news/mgo-and-blitz-ai-partner-to-expand-ai-powered-plan.html"
    },
    {
-    "date": "2026-04-01",
-    "date_source": "card-date",
+    "date": "2024-07-26",
+    "date_source": "og:published",
     "first_seen": "2026-12-19",
     "headline": "Blitz AI and CityView Announce Strategic Partnership to Modernize Digital Permitting and AI Plan Review, Starting with Naples, Florida",
     "kind": "press",
@@ -24005,8 +24115,8 @@
     "url": "https://blitzpermits.ai/news/blitz-ai-cityview-partnership-ai-plan-review-naples-florida.html"
    },
    {
-    "date": "2026-01-08",
-    "date_source": "index-text",
+    "date": "2024-07-26",
+    "date_source": "og:published",
     "first_seen": "2026-12-19",
     "headline": "2025 Biz Journal Inno Award for Innovation in GovTech",
     "kind": "press",
@@ -24014,8 +24124,8 @@
     "url": "https://blitzpermits.ai/news/biz-journal-2025-govtech-inno-award.html"
    },
    {
-    "date": "2025-06-25",
-    "date_source": "card-date",
+    "date": "2024-07-26",
+    "date_source": "og:published",
     "first_seen": "2026-12-19",
     "headline": "Naples Leads Florida into the Future of Building Plan Reviews with Blitz AI Technology",
     "kind": "press",
@@ -24023,8 +24133,8 @@
     "url": "https://blitzpermits.ai/news/naples-florida-building-plan-review.html"
    },
    {
-    "date": "2025-06-18",
-    "date_source": "card-date",
+    "date": "2024-07-26",
+    "date_source": "og:published",
     "first_seen": "2026-12-19",
     "headline": "County of San Mateo Selects Blitz to Deliver a Next-Generation AI Plan Review Platform",
     "kind": "contract",
@@ -24032,8 +24142,8 @@
     "url": "https://blitzpermits.ai/news/sanmateo-county-plan-review.html"
    },
    {
-    "date": "2025-04-04",
-    "date_source": "card-date",
+    "date": "2024-07-26",
+    "date_source": "og:published",
     "first_seen": "2026-12-19",
     "headline": "City of Corona Leverages AI to Improve Housing Affordability by Automating Pre-checks & Plan Reviews",
     "kind": "press",
@@ -26101,7 +26211,7 @@
     "url": "https://boomi.com/resources/resources-library/economics-always-wins-by-steve-lucas/"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "boosterhub": {
   "checked_on": "2026-12-19",
@@ -31641,7 +31751,7 @@
     "url": "https://canonical.com/blog/canonical-a-challenger-in-2026-gartner-magic-quadrant-for-server-virtualization-platforms"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "cantata-health-solutions": {
   "checked_on": "2026-12-19",
@@ -33805,6 +33915,11 @@
   ],
   "state": "items"
  },
+ "cemsites": {
+  "checked_on": "2026-12-19",
+  "items": [],
+  "state": "none_found"
+ },
  "centegix": {
   "checked_on": "2026-12-19",
   "items": [
@@ -34511,7 +34626,7 @@
     "url": "https://www.cgi.com/us/en-us/news/cgi-trade360/cgi-partners-barclays-integrate-multi-bank-trade-finance-platform"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "chainalysis": {
   "checked_on": "2026-12-19",
@@ -45580,7 +45695,7 @@
   "items": [
    {
     "date": "2026-12-09",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "New Learning Partner, Two New Courses: Resources to Share with Your Community",
     "kind": "press",
@@ -45589,7 +45704,7 @@
    },
    {
     "date": "2026-10-27",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "From IACP Conference Topics to Practical Training",
     "kind": "press",
@@ -45598,7 +45713,7 @@
    },
    {
     "date": "2026-10-13",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Gearing up for the 2026 IACP Annual Conference and Expo",
     "kind": "press",
@@ -45607,7 +45722,7 @@
    },
    {
     "date": "2026-05-07",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Introduction to Blue Alert",
     "kind": "press",
@@ -57549,6 +57664,48 @@
   ],
   "state": "items"
  },
+ "dominion-voting-systems": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2026-10-06",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Introducing Poll Workers Are U.S.",
+    "kind": "product",
+    "kind_rule": "Introducing",
+    "url": "https://libertyvote.com/introducing-poll-workers-are-u-s/"
+   },
+   {
+    "date": "2026-02-04",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Liberty Vote Founder Scott Leiendecker Joins Arch City Report",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://libertyvote.com/liberty-vote-founder-scott-leiendecker-joins-arch-city-report/"
+   },
+   {
+    "date": "2025-10-23",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "KMOX: \u2018I\u2019ve been in their shoes\u2019: St. Louisan who bought Dominion hopes to rebuild trust in America\u2019s elections",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://libertyvote.com/kmox-ive-been-in-their-shoes-st-louisan-who-bought-dominion-hopes-to-rebuild-trust-in-americas-elections/"
+   },
+   {
+    "date": "2025-10-23",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Op-Ed: Liberty Vote \u2013 A New Chapter in American Election Technology",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://libertyvote.com/op-ed-liberty-vote-a-new-chapter-in-american-election-technology/"
+   }
+  ],
+  "state": "items"
+ },
  "door2door": {
   "checked_on": "2026-12-19",
   "items": [
@@ -67523,6 +67680,11 @@
   "items": [],
   "state": "none_found"
  },
+ "engage-by-cell": {
+  "checked_on": "2026-12-19",
+  "items": [],
+  "state": "none_found"
+ },
  "enghouse-transportation": {
   "checked_on": "2026-12-19",
   "items": [
@@ -70369,7 +70531,7 @@
     "url": "https://etap.com/blog-search/etap/2025/09/26/power-systems--a-once-in-a-lifetime-opportunity-for-students"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "euna-solutions": {
   "checked_on": "2026-12-19",
@@ -73907,7 +74069,7 @@
     "url": "https://fasterasset.com/press/faster-asset-solutions-reveals-exciting-announcements-about-the-future-of-faster"
    }
   ],
-  "state": "none_found"
+  "state": "items"
  },
  "faster-by-transit-technologies": {
   "checked_on": "2026-12-19",
@@ -73949,7 +74111,7 @@
     "url": "https://fasterasset.com/press/faster-asset-solutions-reveals-exciting-announcements-about-the-future-of-faster"
    }
   ],
-  "state": "none_found"
+  "state": "items"
  },
  "felt": {
   "checked_on": "2026-12-19",
@@ -75456,7 +75618,7 @@
   "items": [
    {
     "date": "2026-10-18",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Bring Your Own Data to Your First Arriving Dashboard",
     "kind": "press",
@@ -75465,7 +75627,7 @@
    },
    {
     "date": "2026-10-17",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Why Digital Signage Needs Dedicated Hardware",
     "kind": "press",
@@ -75474,7 +75636,7 @@
    },
    {
     "date": "2026-10-14",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Why Station Dashboards Work, and How We're Growing Them",
     "kind": "press",
@@ -75483,7 +75645,7 @@
    },
    {
     "date": "2026-10-06",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "The Group Text Is Not a Communications Plan",
     "kind": "press",
@@ -75492,7 +75654,7 @@
    },
    {
     "date": "2026-10-01",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Did Your Message Actually Land?",
     "kind": "press",
@@ -75501,7 +75663,7 @@
    },
    {
     "date": "2026-09-22",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "The Officer Is Your Communication Hub",
     "kind": "press",
@@ -75510,7 +75672,7 @@
    },
    {
     "date": "2026-09-17",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "The AI Feature Is Not the Product",
     "kind": "press",
@@ -75519,7 +75681,7 @@
    },
    {
     "date": "2026-09-13",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Reaching the Members Who Aren't at the Station",
     "kind": "press",
@@ -75528,7 +75690,7 @@
    },
    {
     "date": "2026-09-04",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Public Safety Needs Platforms That Work Together",
     "kind": "press",
@@ -75537,7 +75699,7 @@
    },
    {
     "date": "2026-08-31",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "One Message, Too Many Channels",
     "kind": "press",
@@ -80765,6 +80927,21 @@
   ],
   "state": "items"
  },
+ "gale": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2026-07-28",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Accessibility and Usability Updates for Gale In Context: Elementary",
+    "kind": "product",
+    "kind_rule": "Updates",
+    "url": "https://blog.gale.com/accessibility-and-usability-updates-for-gale-in-context-elementary/"
+   }
+  ],
+  "state": "items"
+ },
  "gallagher-security": {
   "checked_on": "2026-12-19",
   "items": [],
@@ -80773,6 +80950,15 @@
  "gamechanger": {
   "checked_on": "2026-12-19",
   "items": [
+   {
+    "date": "2026-12-15",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "GameChanger Holiday Gift Guide 2026",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://gc.com/post/gamechanger-holiday-gift-guide-2026"
+   },
    {
     "date": "2026-12-11",
     "date_source": "json-ld",
@@ -80783,13 +80969,22 @@
     "url": "https://gc.com/post/athlete-profiles-on-gamechanger"
    },
    {
-    "date": "2026-11-10",
-    "date_source": "card-date",
+    "date": "2026-12-11",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
-    "headline": "GameChanger Holiday Gift Guide 2026",
+    "headline": "Portable Camera Live Streaming in Real Life",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://gc.com/post/gamechanger-holiday-gift-guide-2026"
+    "url": "https://gc.com/post/portable-camera-live-streaming-setups"
+   },
+   {
+    "date": "2026-12-04",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Introducing GameChanger Premium Gift Subscriptions",
+    "kind": "product",
+    "kind_rule": "Introducing",
+    "url": "https://gc.com/post/introducing-gamechanger-premium-gift-subscriptions"
    },
    {
     "date": "2026-11-09",
@@ -80828,17 +81023,8 @@
     "url": "https://gc.com/post/making-film-study-work-a-youth-basketball-coachs-guide-to-success"
    },
    {
-    "date": "2026-11-04",
-    "date_source": "card-date",
-    "first_seen": "2026-12-19",
-    "headline": "Introducing GameChanger Premium Gift Subscriptions",
-    "kind": "product",
-    "kind_rule": "Introducing",
-    "url": "https://gc.com/post/introducing-gamechanger-premium-gift-subscriptions"
-   },
-   {
-    "date": "2026-09-28",
-    "date_source": "card-date",
+    "date": "2026-11-09",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "10+ GameChanger Basketball Features to Explore This Fall",
     "kind": "press",
@@ -80846,13 +81032,22 @@
     "url": "https://gc.com/post/10-gamechanger-basketball-features-to-explore-this-fall"
    },
    {
-    "date": "2026-08-03",
-    "date_source": "card-date",
+    "date": "2026-11-09",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
-    "headline": "Portable Camera Live Streaming in Real Life",
+    "headline": "New Messaging Controls for GameChanger Team Chat",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://gc.com/post/portable-camera-live-streaming-setups"
+    "url": "https://gc.com/post/gamechanger-team-chat-messaging-controls"
+   },
+   {
+    "date": "2026-09-15",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "What can families do with a GameChanger Career Profile?",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://gc.com/post/gamechanger-athlete-profile"
    },
    {
     "date": "2026-07-14",
@@ -80882,15 +81077,6 @@
     "url": "https://gc.com/post/2026-fathers-day-gift-ideas"
    },
    {
-    "date": "2026-05-27",
-    "date_source": "card-date",
-    "first_seen": "2026-12-19",
-    "headline": "New Messaging Controls for GameChanger Team Chat",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://gc.com/post/gamechanger-team-chat-messaging-controls"
-   },
-   {
     "date": "2026-05-15",
     "date_source": "card-date",
     "first_seen": "2026-12-19",
@@ -80898,15 +81084,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://gc.com/post/gran-cave-contest-gamechanger"
-   },
-   {
-    "date": "2026-04-01",
-    "date_source": "card-date",
-    "first_seen": "2026-12-19",
-    "headline": "What can families do with a GameChanger Career Profile?",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://gc.com/post/gamechanger-athlete-profile"
    },
    {
     "date": "2026-03-30",
@@ -84821,6 +84998,30 @@
   ],
   "state": "items"
  },
+ "goodvision": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2026-12-16",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "STRAFFIC Signs MOU to Bring GoodVision AI Video Analytics Into Its ITS and Tolling Projects",
+    "kind": "contract",
+    "kind_rule": "Signs MOU",
+    "url": "https://blog.goodvisionlive.com/straffic-signs-mou-to-bring-goodvision-ai-video-analytics-into-its-its-and-tolling-projects"
+   },
+   {
+    "date": "2026-08-27",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "GoodVision Secured a Growth Investment From Round2 Capital",
+    "kind": "funding",
+    "kind_rule": "Secured a Growth Investment From",
+    "url": "https://blog.goodvisionlive.com/round2-capital-invests-in-goodvision"
+   }
+  ],
+  "state": "items"
+ },
  "google-cloud": {
   "checked_on": "2026-12-19",
   "items": [],
@@ -85242,7 +85443,7 @@
   "items": [
    {
     "date": "2026-10-13",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Govinity Tenure: Boards and Commissions Management, Live in Communities Across the Nation",
     "kind": "press",
@@ -85251,7 +85452,7 @@
    },
    {
     "date": "2026-10-13",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Alachua County Goes Live County-Wide with Govinity",
     "kind": "press",
@@ -85260,7 +85461,7 @@
    },
    {
     "date": "2026-07-20",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Alachua County, Florida Goes Live with Govinity Tenure, Marking First Major Milestone in County-Wide Legislative Management Modernization",
     "kind": "contract",
@@ -85269,7 +85470,7 @@
    },
    {
     "date": "2026-06-22",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "City of Salina, Kansas Goes Live with Govinity AgendaCycle and Tenure",
     "kind": "contract",
@@ -85278,7 +85479,7 @@
    },
    {
     "date": "2026-06-15",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "AI where it matters: our approach to AI in government",
     "kind": "press",
@@ -91014,6 +91215,21 @@
   ],
   "state": "items"
  },
+ "harris-local-government": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2023-08-22",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Budgeting Unveiled: Navigating the Maze of Fund Accounting",
+    "kind": "product",
+    "kind_rule": "Unveiled",
+    "url": "https://blog.harrislocalgov.com/budgeting-unveiled"
+   }
+  ],
+  "state": "items"
+ },
  "hart-intercivic": {
   "checked_on": "2026-12-19",
   "items": [
@@ -92048,6 +92264,21 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.heimdallpower.com/news/meet-our-new-cpo-brian-berry"
+   }
+  ],
+  "state": "items"
+ },
+ "heja": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2025-04-15",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "TEST What\u2019s New This Month \ud83d\udc40",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://news.heja.io/87218-test-what-s-new-this-month"
    }
   ],
   "state": "items"
@@ -94054,6 +94285,48 @@
   ],
   "state": "items"
  },
+ "hoopla-digital": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2026-12-16",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "The Beatles Groundbreaking Catalogue Available Now to Stream on Hoopla Digital For the First Time",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://newsroom.hoopladigital.com/press-releases/the-beatles-groundbreaking-catalogue-available-now-to-stream-on-hoopla-digital-for-the-first-time/"
+   },
+   {
+    "date": "2026-12-10",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Hoopla Digital Reveals How Pop Culture Shaped Library Borrowing in 2026",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://newsroom.hoopladigital.com/press-releases/hoopla-digital-reveals-how-pop-culture-shaped-library-borrowing-in-2026/"
+   },
+   {
+    "date": "2026-11-24",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Hoopla Digital Named to Fast Company\u2019s Annual Brands That Matter List",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://newsroom.hoopladigital.com/press-releases/hoopla-digital-named-to-fast-companys-annual-brands-that-matter-list/"
+   },
+   {
+    "date": "2026-11-06",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Hoopla Digital Honored as Winner of 2026 Anthem Awards",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://newsroom.hoopladigital.com/press-releases/hoopla-digital-honored-as-winner-of-2026-anthem-awards/"
+   }
+  ],
+  "state": "items"
+ },
  "hopskipdrive": {
   "checked_on": "2026-12-19",
   "items": [
@@ -94543,7 +94816,7 @@
     "url": "https://www.hmhco.com/blog/strategies-for-small-group-reading-instruction"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "hqe-systems": {
   "checked_on": "2026-12-19",
@@ -102756,6 +103029,21 @@
    }
   ],
   "state": "none_found"
+ },
+ "intellischool": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2025-01-06",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Product update: A blockbuster year in 2024, and more to come in 2025",
+    "kind": "product",
+    "kind_rule": "update",
+    "url": "https://blog.intellischool.co/2024-2025-product-update"
+   }
+  ],
+  "state": "items"
  },
  "interloc-solutions": {
   "checked_on": "2026-12-19",
@@ -114286,6 +114574,21 @@
   ],
   "state": "items"
  },
+ "kuba": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2025-12-22",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Morocco Selects Kuba for Major Ticketing Upgrade",
+    "kind": "contract",
+    "kind_rule": "Selects",
+    "url": "https://blog.kubapay.com/eng/morocco-chooses-kuba-for-ticketing-upgrade"
+   }
+  ],
+  "state": "items"
+ },
  "kubra": {
   "checked_on": "2026-12-19",
   "items": [
@@ -116740,7 +117043,7 @@
   "items": [
    {
     "date": "2026-11-07",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "AB 1622: Electrified security fences \u2014 California Local Government Guide",
     "kind": "press",
@@ -116749,7 +117052,7 @@
    },
    {
     "date": "2026-11-07",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "AB 2383: Electricity: data centers \u2014 California Local Government Guide",
     "kind": "press",
@@ -116767,7 +117070,7 @@
    },
    {
     "date": "2026-11-07",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "SB 799: Joint powers authorities: South Bay Regional Housing Trust \u2014 California Local Government Guide",
     "kind": "press",
@@ -116776,7 +117079,7 @@
    },
    {
     "date": "2026-11-07",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "AB 1621: Planning and Zoning Law: postentitlement phase permits: Housing Accountability Act \u2014 California Local Government Guide",
     "kind": "press",
@@ -116785,7 +117088,7 @@
    },
    {
     "date": "2026-11-07",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "AB 1751: Missing Middle Townhome Ownership Act \u2014 California Local Government Guide",
     "kind": "press",
@@ -116794,7 +117097,7 @@
    },
    {
     "date": "2026-11-07",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "AB 2433: Housing development: density bonus \u2014 California Local Government Guide",
     "kind": "press",
@@ -116803,7 +117106,7 @@
    },
    {
     "date": "2026-11-07",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "SB 122: Taxation \u2014 California Local Government Guide",
     "kind": "press",
@@ -116821,7 +117124,7 @@
    },
    {
     "date": "2026-11-07",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "SB 577: Public entities \u2014 California Local Government Guide",
     "kind": "press",
@@ -116830,7 +117133,7 @@
    },
    {
     "date": "2026-11-07",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "SB 1116: Planning and zoning: housing development projects: subdivisions \u2014 California Local Government Guide",
     "kind": "press",
@@ -116839,7 +117142,7 @@
    },
    {
     "date": "2026-11-07",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "SB 1164: Elections \u2014 California Local Government Guide",
     "kind": "press",
@@ -131196,6 +131499,21 @@
   ],
   "state": "items"
  },
+ "msa-safety": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2026-12-15",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Introducing NDIR Refrigerant Detection for MSA X30 & X50 Refrigerant Monitors",
+    "kind": "product",
+    "kind_rule": "Introducing",
+    "url": "https://blog.msasafety.com/refrigerant-leak-detection-introducing-ndir-refrigerant-detection-for-msa-x30-x50-refrigerant-monitors/"
+   }
+  ],
+  "state": "items"
+ },
  "msab": {
   "checked_on": "2026-12-19",
   "items": [
@@ -134316,6 +134634,165 @@
   ],
   "state": "items"
  },
+ "nec-software-solutions": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2026-12-03",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "First baby identified with SMA through England\u2019s new newborn screening pathway",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.necsws.com/news/healthcare/first-baby-identified-with-sma-through-englands-new-newborn-screening-pathway/"
+   },
+   {
+    "date": "2026-11-23",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "When silence from a resident is a reason to check in",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.necsws.com/article/housing/when-silence-from-a-resident-is-a-reason-to-check-in/"
+   },
+   {
+    "date": "2026-11-23",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Understanding your residents: how to demonstrate proactive support",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.necsws.com/article/housing/understanding-your-residents-how-to-demonstrate-proactive-support/"
+   },
+   {
+    "date": "2026-11-20",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Swansea Bay University Health Board wins NHS Wales Award 2026 with support from NEC Health",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.necsws.com/news/healthcare/swansea-bay-university-board-nec-health-nhs-wales-award-2026/"
+   },
+   {
+    "date": "2026-11-20",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Are You Getting the Full Picture of Universal Credit Claimants?",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.necsws.com/article/housing/faster-benefits-decisions-make-a-real-difference-2/"
+   },
+   {
+    "date": "2026-11-17",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "New Housing Guide: Rethinking Compliance \u2013 How to scale up for Awaab\u2019s Law in phase 2 and beyond",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.necsws.com/resources/housing/new-housing-guide-rethinking-compliance-how-to-scale-up-for-awaabs-law-in-phase-2-and-beyond/"
+   },
+   {
+    "date": "2026-11-13",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Delivering value-based healthcare: start with one pathway, then scale",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.necsws.com/article/healthcare/delivering-value-based-healthcare/"
+   },
+   {
+    "date": "2026-11-04",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "What does the Competence and Conduct Standard mean for housing providers?",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.necsws.com/news/housing/what-does-the-competence-and-conduct-standard-mean-for-housing-providers/"
+   },
+   {
+    "date": "2026-10-29",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Building the future of social housing",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.necsws.com/article/housing/building-the-future-of-social-housing/"
+   },
+   {
+    "date": "2026-10-26",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Can your repairs service evidence every step?",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.necsws.com/article/housing/can-your-repairs-service-evidence-every-step/"
+   },
+   {
+    "date": "2026-10-22",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "NEC Health Engage and Swansea Bay University Health Board recognised in techUK flagship healthcare report",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.necsws.com/news/healthcare/nec-health-engage-recognised-in-techuk-report-2026/"
+   },
+   {
+    "date": "2026-10-01",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Published research marks major milestone for world\u2019s first international neuromodulation registry",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.necsws.com/news/healthcare/international-neuromodulation-registry/"
+   },
+   {
+    "date": "2026-09-22",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "West Mercia Police chooses NEC for new operational policing platform",
+    "kind": "contract",
+    "kind_rule": "chooses",
+    "url": "https://www.necsws.com/news/public-safety/west-mercia-police-chooses-nec-for-new-operational-policing-platform/"
+   },
+   {
+    "date": "2026-09-03",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Humberside Fire and Rescue Service go live with a new, hosted Command, Control and Integrated Communication System",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.necsws.com/news/public-safety/humberside-fire-and-rescue-service-go-live-with-a-new-hosted-command-control-and-integrated-communication-system/"
+   },
+   {
+    "date": "2026-08-17",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Nottinghamshire Police choose NEC for new Command and Control Solution",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.necsws.com/news/public-safety/nottinghamshire-police-choose-nec-for-new-command-and-control-solution/"
+   },
+   {
+    "date": "2026-07-10",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "What could Agentic AI mean for tenant care in social housing?",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.necsws.com/news/housing/what-could-agentic-ai-mean-for-tenant-care-in-social-housing/"
+   },
+   {
+    "date": "2026-07-09",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "How can housing providers prioritise repairs more effectively?",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.necsws.com/news/housing/how-can-housing-providers-prioritise-repairs-more-effectively/"
+   }
+  ],
+  "state": "items"
+ },
  "nectir": {
   "checked_on": "2026-12-19",
   "items": [
@@ -134486,6 +134963,75 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.nedapidentification.com/insights/choosing-between-anpr-and-transponder-based-vehicle-id/"
+   }
+  ],
+  "state": "items"
+ },
+ "neighborly-software": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2026-12-09",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "From Spreadsheets to System of Record",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.neighborlysoftware.com/resource-center/assessment/from-spreadsheets-to-system-of-record-a-change-readiness-assessment/"
+   },
+   {
+    "date": "2026-12-01",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Built for Change Guide: Four Foundations that Help Your Agency Keep Pace with Whatever Comes Next",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.neighborlysoftware.com/resource-center/guide/built-for-change-guide-four-foundations-that-help-your-agency-keep-pace-with-whatever-comes-next/"
+   },
+   {
+    "date": "2026-11-24",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Around the Block Podcast \u2013 Ep. 7 | Who is Accountable When AI Makes Housing Decisions?",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.neighborlysoftware.com/resource-center/podcast/episode-7/"
+   },
+   {
+    "date": "2026-11-18",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "How Palmetto CRA Transformed Operations and Achieved 200% Efficiency Gains",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.neighborlysoftware.com/resource-center/success-story/how-palmetto-cra-transformed-operations-and-achieved-200-efficiency-gains/"
+   },
+   {
+    "date": "2026-11-18",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Rebuilding Oregon: How ReOregon Transformed Wildfire Disaster Recovery with Technology",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.neighborlysoftware.com/resource-center/success-story/rebuilding-oregon-how-reoregon-transformed-wildfire-disaster-recovery-with-technology/"
+   },
+   {
+    "date": "2026-11-10",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Building a Strategic Disaster Recovery Program: Lessons from Sarasota County",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.neighborlysoftware.com/resource-center/webinar/building-a-strategic-disaster-recovery-program-lessons-from-sarasota-county/"
+   },
+   {
+    "date": "2026-10-15",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Around the Block Podcast \u2013 Ep. 6 | How HUD Wrote the Disaster Recovery Handbook",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.neighborlysoftware.com/resource-center/podcast/episode-6/"
    }
   ],
   "state": "items"
@@ -136085,7 +136631,7 @@
     "url": "https://newsela.com/blog/read/newsela-awarded-research-based-design-product-certification"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "nexar": {
   "checked_on": "2026-12-19",
@@ -142898,6 +143444,21 @@
   "items": [],
   "state": "none_found"
  },
+ "optibus": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2026-12-10",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Stagecoach Renews Optibus, Brings Performance Suite into Agreement",
+    "kind": "contract",
+    "kind_rule": "Renews Optibus, Brings Performance Suite into Agreement",
+    "url": "https://blog.optibus.com/stagecoach-renews-optibus-brings-performance-suite-into-agreement"
+   }
+  ],
+  "state": "items"
+ },
  "oracle-utilities": {
   "checked_on": "2026-12-19",
   "items": [],
@@ -142908,7 +143469,7 @@
   "items": [
    {
     "date": "2024-05-07",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "The Future of Work: Adapting HR Practices for Remote Teams",
     "kind": "press",
@@ -142917,7 +143478,7 @@
    },
    {
     "date": "2024-05-07",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Unlocking Potential: Strategies for Effective Employee Development",
     "kind": "press",
@@ -142926,7 +143487,7 @@
    },
    {
     "date": "2024-05-07",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Navigating Diversity: Best Practices for Inclusive Hiring",
     "kind": "press",
@@ -142997,6 +143558,111 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.ordinalforgov.com/blog-post/growing-smart-how-fast-growing-small-and-rural-cities-can-build-an-interconnected-transportation-future"
+   }
+  ],
+  "state": "none_found"
+ },
+ "orijin": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2026-12-03",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Harley Blakeman's Story and a New Chapter for Second Chances at Work",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://orijin.works/resources/harley-blakemans-story-and-a-new-chapter-for-second-chances-at-work"
+   },
+   {
+    "date": "2026-10-22",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "When Hope Becomes a Plan: Dustin\u2019s Full-Circle Journey",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://orijin.works/resources/when-hope-becomes-a-plan-dustins-full-circle-journey"
+   },
+   {
+    "date": "2026-10-22",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "See how Dustin used Orijin skilled trades training during incarceration to launch a career as a union carpenter foreman and build a lasting life after jail.",
+    "kind": "product",
+    "kind_rule": "launch",
+    "url": "https://orijin.works/resources/dustins-story"
+   },
+   {
+    "date": "2026-10-06",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "2nd Chances @ Work: Dustin\u2019s Story",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://orijin.works/resources/2nd-chances-work-dustins-story"
+   },
+   {
+    "date": "2026-07-02",
+    "date_source": "near-h1",
+    "first_seen": "2026-12-19",
+    "headline": "Introducing Orijin Path to Employment",
+    "kind": "product",
+    "kind_rule": "Introducing",
+    "url": "https://orijin.works/resources/introducing-orijin-path-to-employment"
+   },
+   {
+    "date": "2026-07-02",
+    "date_source": "near-h1",
+    "first_seen": "2026-12-19",
+    "headline": "Driving Reentry Success: CDL Training for Sustainable Careers",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://orijin.works/resources/driving-reentry-success-cdl-training"
+   },
+   {
+    "date": "2026-07-02",
+    "date_source": "near-h1",
+    "first_seen": "2026-12-19",
+    "headline": "Demystifying Opioid Abatement Settlement Funds",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://orijin.works/resources/demystifying-opioid-abatement-settlement-funds"
+   },
+   {
+    "date": "2026-07-02",
+    "date_source": "near-h1",
+    "first_seen": "2026-12-19",
+    "headline": "Unlocking the Benefits of Virtual Skilled Trades Training",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://orijin.works/resources/unlocking-benefits-virtual-skilled-trades-training"
+   },
+   {
+    "date": "2026-06-15",
+    "date_source": "near-h1",
+    "first_seen": "2026-12-19",
+    "headline": "Bridging the Education Gap in Kansas County Jails",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://orijin.works/resources/bridging-the-education-gap-in-kansas-county-jails"
+   },
+   {
+    "date": "2026-05-29",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "The Virtual Skilled Trades Guide",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://orijin.works/resources/virtual-skilled-trades-guide"
+   },
+   {
+    "date": "2026-02-17",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Lessons from the Field: Manufacturing Certification in Corrections",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://orijin.works/resources/lessons-from-the-field-manufacturing-certification-in-corrections"
    }
   ],
   "state": "items"
@@ -144325,6 +144991,21 @@
   "checked_on": "2026-12-19",
   "items": [],
   "state": "none_found"
+ },
+ "ovation": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2025-08-01",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Ovation 2.5 Now Available!",
+    "kind": "product",
+    "kind_rule": "Now Available",
+    "url": "https://blog.ovationvr.com/ovation-2-5-is-here/"
+   }
+  ],
+  "state": "items"
  },
  "overdrive": {
   "checked_on": "2026-12-19",
@@ -152685,6 +153366,30 @@
   ],
   "state": "items"
  },
+ "poll-everywhere": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2026-12-15",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Introducing the Poll Everywhere API and MCP Server",
+    "kind": "product",
+    "kind_rule": "Introducing",
+    "url": "https://blog.polleverywhere.com/introducing-the-poll-everywhere-api-and-mcp-server"
+   },
+   {
+    "date": "2025-08-04",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Introducing Poll Everywhere 2.0: The Future of Audience Engagement Starts Now",
+    "kind": "product",
+    "kind_rule": "Introducing",
+    "url": "https://blog.polleverywhere.com/introducing-poll-everywhere-2.0-the-future-of-audience-engagement-starts-now"
+   }
+  ],
+  "state": "items"
+ },
  "pom": {
   "checked_on": "2026-12-19",
   "items": [],
@@ -154683,7 +155388,7 @@
   "items": [
    {
     "date": "2026-05-29",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Preparing EMS Agencies for Large-Scale International Events: Lessons from the FIFA World Cup, Qatar 2022",
     "kind": "press",
@@ -154692,7 +155397,7 @@
    },
    {
     "date": "2025-09-19",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "A Year of Success with Protocol 41: How Four Centers Are Using It to Promote Compassion, Connection, and Change",
     "kind": "press",
@@ -154701,7 +155406,7 @@
    },
    {
     "date": "2025-09-12",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Answering the Call: How Protocol 41 Is Transforming Suicide Prevention in Emergency Dispatch",
     "kind": "press",
@@ -154710,7 +155415,7 @@
    },
    {
     "date": "2025-08-06",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "AI SkillLab: How It Works and How to Make it Work for Your Agency",
     "kind": "press",
@@ -154719,7 +155424,7 @@
    },
    {
     "date": "2025-02-14",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "5 Emergency Call Center Best Practices",
     "kind": "press",
@@ -154728,7 +155433,7 @@
    },
    {
     "date": "2025-02-14",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "What is a PSAP? (Public Safety Answering Point)",
     "kind": "press",
@@ -154737,7 +155442,7 @@
    },
    {
     "date": "2025-01-09",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "4 Fire Dispatch Updates in FPDS v8.0 You Won\u2019t Want To Miss",
     "kind": "product",
@@ -154746,7 +155451,7 @@
    },
    {
     "date": "2024-12-04",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Fire Department Calltaking Systems: Full Guide",
     "kind": "press",
@@ -154755,7 +155460,7 @@
    },
    {
     "date": "2024-11-06",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "911 Software Your Communications Center Needs",
     "kind": "press",
@@ -154764,7 +155469,7 @@
    },
    {
     "date": "2024-10-03",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "How to Support Our Heroes (And Their Hounds)",
     "kind": "press",
@@ -158476,7 +159181,7 @@
     "url": "https://www.qualtrics.com/news/new-experience-gap/"
    }
   ],
-  "state": "none_found"
+  "state": "items"
  },
  "quarterhill": {
   "checked_on": "2026-12-19",
@@ -161148,7 +161853,7 @@
   "items": [
    {
     "date": "2026-03-09",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Why a Government Chatbot is Not Enough",
     "kind": "press",
@@ -162650,6 +163355,93 @@
     "kind": "leadership",
     "kind_rule": "as Chief",
     "url": "https://www.redmane.com/redmane-technology-appoints-john-murray-as-chief-executive-officer/"
+   }
+  ],
+  "state": "items"
+ },
+ "redstone-technologies-llc": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2021-11-03",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Similique quis a libero enim quod corporis",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://redstonetech.us/2021/11/similique-quis-a-libero-enim-quod-corporis-3/"
+   },
+   {
+    "date": "2021-11-03",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Similique quis a libero enim quod corporis",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://redstonetech.us/2021/11/similique-quis-a-libero-enim-quod-corporis-2/"
+   },
+   {
+    "date": "2021-11-03",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Est aut sed eaque consequatur rerum",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://redstonetech.us/2021/11/est-aut-sed-eaque-consequatur-rerum/"
+   },
+   {
+    "date": "2021-11-03",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Perspiciatis velit quae consectetur conseq",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://redstonetech.us/2021/11/perspiciatis-velit-quae-consectetur-conseq/"
+   },
+   {
+    "date": "2021-11-03",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Similique quis a libero enim quod corporis",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://redstonetech.us/2021/11/similique-quis-a-libero-enim-quod-corporis/"
+   },
+   {
+    "date": "2021-11-03",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Maecenas porta neque vel quam interdum",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://redstonetech.us/2021/11/maecenas-porta-neque-vel-quam-interdum/"
+   },
+   {
+    "date": "2020-10-03",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "7 Tips To Businesses For Hiring Plumbing Repair Services",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://redstonetech.us/2020/10/7-tips-to-businesses-for-hiring-plumbing-repair-services/"
+   },
+   {
+    "date": "2020-10-03",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Hilltop Road, Dudley, closed due to leaking water pipe",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://redstonetech.us/2020/10/hilltop-road-dudley-closed-due-to-leaking-water-pipe/"
+   },
+   {
+    "date": "2020-10-03",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Broad River Plumbing Scales Up Sewer Inspection Services",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://redstonetech.us/2020/10/broad-river-plumbing-scales-up-sewer-inspection-services/"
    }
   ],
   "state": "items"
@@ -165316,7 +166108,7 @@
   "items": [
    {
     "date": "2025-12-11",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "CarpoolCO is Now Available for Boulderites to Find Carpool Partners and Mobility Choices",
     "kind": "product",
@@ -165325,7 +166117,7 @@
    },
    {
     "date": "2022-01-12",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Achieving Equity in Transportation",
     "kind": "press",
@@ -165334,7 +166126,7 @@
    },
    {
     "date": "2021-02-23",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "RideShark Corporation Partners with County of Renfrew and Ontario to Develop World\u2019s First Winterized On-Demand Community Transit Network",
     "kind": "contract",
@@ -166499,7 +167291,7 @@
   "items": [
    {
     "date": "2026-10-27",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Beyond Digital: Why Connected Construction Is the Next Evolution in Project Delivery",
     "kind": "press",
@@ -166517,7 +167309,7 @@
    },
    {
     "date": "2026-09-03",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Mesa County, Colorado Selects OneOffice for Connected Infrastructure Management",
     "kind": "contract",
@@ -166526,7 +167318,7 @@
    },
    {
     "date": "2026-08-26",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Bringing Historical Project Data Forward: Ways to Simplify Platform Migration",
     "kind": "press",
@@ -166580,7 +167372,7 @@
    },
    {
     "date": "2026-06-25",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Otter Tail Water Management District Modernizes Septic System Management with OneOffice",
     "kind": "press",
@@ -166589,7 +167381,7 @@
    },
    {
     "date": "2026-06-02",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "City of Springfield, Missouri Selects RTVision\u2019s OneOffice Platform Following Competitive Procurement Process",
     "kind": "contract",
@@ -166607,7 +167399,7 @@
    },
    {
     "date": "2026-05-04",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "From Project Delivery to Lifecycle Intelligence: Transforming Infrastructure Data",
     "kind": "press",
@@ -169424,7 +170216,7 @@
     "url": "https://www.savvas.com/company/learn-about-savvas/newsroom/press-releases/2023/essa-studies-show-envision-math-series-helps-students-attain-significantly-higher-achievement"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "sawatch-labs": {
   "checked_on": "2026-12-19",
@@ -169662,6 +170454,11 @@
    }
   ],
   "state": "items"
+ },
+ "scheidt-bachmann": {
+  "checked_on": "2026-12-19",
+  "items": [],
+  "state": "none_found"
  },
  "schneider-geospatial": {
   "checked_on": "2026-12-19",
@@ -171481,6 +172278,120 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.sedata.com/news/identity/"
+   }
+  ],
+  "state": "items"
+ },
+ "seesaw": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2026-12-18",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Protected: Technology Students Pick Up and Put Down",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://seesaw.com/blog/capture-connect-close-out-video/"
+   },
+   {
+    "date": "2026-12-17",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Protected: Leadership Spotlight: Lake Washington School District",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://seesaw.com/blog/lake-washington-leadership-spotlight/"
+   },
+   {
+    "date": "2026-12-17",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Abdul Chohan joins Seesaw as Vice President of Global Education",
+    "kind": "leadership",
+    "kind_rule": "as Vice President",
+    "url": "https://seesaw.com/blog/abdul-chohan-joins-seesaw/"
+   },
+   {
+    "date": "2026-12-16",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Protected: Learning worth talking about: how Learners\u2019 Trust uses Seesaw across 21 schools",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://seesaw.com/blog/learners-trust/"
+   },
+   {
+    "date": "2026-11-20",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "How International Schools Group Helps Students Use Arabic with Confidence",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://seesaw.com/blog/international-schools-group-arabic/"
+   },
+   {
+    "date": "2026-11-18",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Capturing Hands-On Learning with Seesaw",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://seesaw.com/blog/capture-hands-on-learning/"
+   },
+   {
+    "date": "2026-11-12",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Learning Today, Skills for Tomorrow",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://seesaw.com/blog/learning-today-skills-for-tomorrow/"
+   },
+   {
+    "date": "2026-10-28",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Beyond the Device: Keeping the Focus on Learning",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://seesaw.com/blog/beyond-the-device/"
+   },
+   {
+    "date": "2026-08-27",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Learning Together in Iceland: Bringing Seesaw Training to K\u00f3pavogur",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://seesaw.com/blog/learning-together-in-iceland/"
+   },
+   {
+    "date": "2026-08-18",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "DfE Inclusion Strategy 2026: what school leaders need to know this September",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://seesaw.com/blog/dfe-inclusion-strategy-2026/"
+   },
+   {
+    "date": "2026-07-23",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "How Life Skills Hub supports every learner in its specialist school with Seesaw",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://seesaw.com/blog/life-skills-hub/"
+   },
+   {
+    "date": "2026-07-22",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "How Jennett\u2019s Park CE Primary School transformed teaching and learning with Seesaw",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://seesaw.com/blog/jennets-park/"
    }
   ],
   "state": "items"
@@ -180808,6 +181719,102 @@
   "items": [],
   "state": "none_found"
  },
+ "springshare": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2026-12-17",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Gear Up for 2027 with Springshare",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://blog.springshare.com/2026/12/gear-up-for-2027-with-springshare"
+   },
+   {
+    "date": "2026-12-15",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "New Year, New LibCal",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://blog.springshare.com/2026/12/new-year-new-libcal"
+   },
+   {
+    "date": "2026-12-11",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Code Release: New Features Coming Your Way!",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://blog.springshare.com/2026/12/code-release-new-features-coming-your-way"
+   },
+   {
+    "date": "2026-12-08",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Did You Put Bootstrap 5 on the Back Burner?",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://blog.springshare.com/2026/12/did-you-put-bootstrap-5-on-the-back-burner"
+   },
+   {
+    "date": "2026-12-04",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Springshare Training 2026: The Year in Learning",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://blog.springshare.com/2026/12/springshare-training-2026-the-year-in-learning"
+   },
+   {
+    "date": "2026-12-01",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "SpringyCamp for All Libraries Recap",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://blog.springshare.com/2026/12/springycamp-for-all-libraries-recap"
+   },
+   {
+    "date": "2026-11-24",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Tales From the Co-Op: November Exchanges",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://blog.springshare.com/2026/11/tales-from-the-co-op-november-exchanges"
+   },
+   {
+    "date": "2026-11-19",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Library Notices That Your Patrons Can Respond To",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://blog.springshare.com/2026/11/library-notices-your-patrons-can-respond-to"
+   },
+   {
+    "date": "2026-11-16",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Support Job Seekers This Season with Careershift",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://blog.springshare.com/2026/11/support-job-seekers-this-season-with-careershift"
+   },
+   {
+    "date": "2026-11-13",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "End of Year Prep + Springshare Holiday Schedule",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://blog.springshare.com/2026/11/end-of-year-prep-springshare-holiday-schedule"
+   }
+  ],
+  "state": "items"
+ },
  "sprypoint": {
   "checked_on": "2026-12-19",
   "items": [
@@ -182275,6 +183282,93 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.stationwise.com/blog/how-the-fire-services-relationship-with-technology-is-changing"
+   }
+  ],
+  "state": "items"
+ },
+ "status-solutions": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2026-09-14",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Status Solutions Adds New Inovonics Duress Card to Situational Awareness Offering",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.statussolutions.com/status-solutions-adds-new-inovonics-duress-card-to-situational-awareness-offering/"
+   },
+   {
+    "date": "2026-08-18",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Verizon Business and Status Solutions Network Showcase How Connectivity, Technology, and Community Partnerships Strengthen School Safety",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.statussolutions.com/verizon-business-and-status-solutions-network/"
+   },
+   {
+    "date": "2026-07-29",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Status Solutions Network empowers communities to support school safety",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.statussolutions.com/status-solutions-network-empowers-school-safety/"
+   },
+   {
+    "date": "2026-05-13",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Pulaski County & Pulaski County Public Schools",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.statussolutions.com/pulaski-county-public-schools/"
+   },
+   {
+    "date": "2025-07-22",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Status Solutions Wins 2025 Campus Safety BEST Award for CATIE Mobile",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.statussolutions.com/campus-safety-best-catie-mobile-2025/"
+   },
+   {
+    "date": "2025-04-23",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Status Solutions Announces Strategic Partnership with Critical Response Group to Enhance CATIE Mobile\u2019s Emergency Response Capabilities",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.statussolutions.com/partnership-with-critical-response-group/"
+   },
+   {
+    "date": "2025-04-03",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Northern Medina County Chamber Alliance \u2013 The Buzz on Business",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.statussolutions.com/northern-medina-county-chamber-alliance/"
+   },
+   {
+    "date": "2025-03-19",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "SARA Implementation Boosts Safety in All Pulaski County Schools",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.statussolutions.com/pulaski-county-schools/"
+   },
+   {
+    "date": "2025-01-24",
+    "date_source": "feed",
+    "first_seen": "2026-12-19",
+    "headline": "Advancing Safety and Efficiency at Stonehill Communities",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.statussolutions.com/stonehill-communities/"
    }
   ],
   "state": "items"
@@ -185795,6 +186889,102 @@
    }
   ],
   "state": "none_found"
+ },
+ "system-innovators": {
+  "checked_on": "2026-12-19",
+  "items": [
+   {
+    "date": "2023-05-24",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Join Us for the 2023 HCTC",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.systeminnovators.com/resources/join-us-for-the-2023-hctc"
+   },
+   {
+    "date": "2023-05-05",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "INovah 2.70 Launches with PCI-SSF Validation",
+    "kind": "product",
+    "kind_rule": "Launches",
+    "url": "https://www.systeminnovators.com/resources/inovah-2.70-launches-with-pci-ssf-validation"
+   },
+   {
+    "date": "2022-03-31",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Cook County Expands iNovah Impact with New Departmental Expansion",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.systeminnovators.com/resources/cook-county-expands-inovah-impact-with-new-departmental-expansion"
+   },
+   {
+    "date": "2022-03-29",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Make the Shift to the Cloud",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.systeminnovators.com/resources/make-the-shift-to-the-cloud"
+   },
+   {
+    "date": "2022-03-29",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Top Reasons to Get Excited for iNovah SecureCloud",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.systeminnovators.com/resources/top-reasons-to-get-excited-for-inovah-securecloud"
+   },
+   {
+    "date": "2022-01-30",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "City of Kent Updates Payment Options with iNovah",
+    "kind": "product",
+    "kind_rule": "Updates",
+    "url": "https://www.systeminnovators.com/resources/city-of-kent-updates-payment-options-with-inovah"
+   },
+   {
+    "date": "2021-04-14",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "What Governments Must Do to Reduce Reconciliation Efforts",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.systeminnovators.com/resources/what-governments-must-do-to-reduce-reconciliation-efforts"
+   },
+   {
+    "date": "2020-02-07",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Fort Worth Introduces New iNovah Integration",
+    "kind": "product",
+    "kind_rule": "Introduces",
+    "url": "https://www.systeminnovators.com/resources/city-of-fort-worth-introduces-new-inovah-integration"
+   },
+   {
+    "date": "2019-05-23",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Secure Payments for GovTech with iNovah",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.systeminnovators.com/resources/secure-payments-for-govtech-with-inovah"
+   },
+   {
+    "date": "2019-04-18",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
+    "headline": "Ft. Worth Integrates iNovah with Accela",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.systeminnovators.com/resources/ft.-worth-integrates-inovah-with-accela"
+   }
+  ],
+  "state": "items"
  },
  "systems-definition-inc": {
   "checked_on": "2026-12-19",
@@ -190285,7 +191475,7 @@
   "items": [
    {
     "date": "2026-10-12",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "TIBA Parking Systems North America Appoints Jordan Schware",
     "kind": "leadership",
@@ -190294,7 +191484,7 @@
    },
    {
     "date": "2026-10-12",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "TIBA Parking Systems North America Appoints Jordan Schware",
     "kind": "leadership",
@@ -190303,7 +191493,7 @@
    },
    {
     "date": "2026-10-12",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "A Milestone Achievement at Houston Airport System",
     "kind": "press",
@@ -204887,7 +206077,7 @@
   "items": [
    {
     "date": "2026-12-03",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Informed Riders = Reduced Complaints",
     "kind": "press",
@@ -204896,7 +206086,7 @@
    },
    {
     "date": "2026-12-02",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Elevating the Transit Experience with Infotainment",
     "kind": "press",
@@ -204905,7 +206095,7 @@
    },
    {
     "date": "2026-06-18",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "RTPI Digital Signage is Changing the Rider Experience.",
     "kind": "press",
@@ -204914,7 +206104,7 @@
    },
    {
     "date": "2026-05-14",
-    "date_source": "feed",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Santa Clarita helps riders stay informed with Way Sine E-paper Real-Time Information Signs",
     "kind": "press",
@@ -207106,7 +208296,7 @@
     "url": "https://www.woodsandpoole.com/useful-web-tool-on-woods-poole-home-page/"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "wordly": {
   "checked_on": "2026-12-19",
@@ -209678,8 +210868,216 @@
  },
  "zoll-medical": {
   "checked_on": "2026-12-19",
-  "items": [],
-  "state": "none_found"
+  "items": [
+   {
+    "date": "2026-12-09",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "ZOLL Receives Innovative Technology Designation from Vizient for Zenix\u00ae Defibrillator/Monitor",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/12/09/zoll-receives-innovative-technology-designation-from-vizient-for-zenix-defibrillator-monitor"
+   },
+   {
+    "date": "2026-11-02",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "New PolySense\u2122 Accessories for WatchPAT\u00ae 400 Receive FDA Clearance",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/11/02/new-polysense-accessories-for-watchpat-400-receive-fda-clearance"
+   },
+   {
+    "date": "2026-09-29",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "ZOLL\u00ae Launches Anything Can Happen. Anyone Can Help.\u2122 in the UK to Encourage Bystanders to Help in Cardiac Emergencies",
+    "kind": "product",
+    "kind_rule": "Launches",
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/09/29/zoll-launches-anything-can-happen-anyone-can-help-in-the-uk-to-encourage-bystanders-to-help-in-cardi"
+   },
+   {
+    "date": "2026-05-28",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "ZOLL\u00ae Expands \u201cAnything Can Happen. Anyone Can Help.\u201d\u2122 to Strengthen Cardiac Emergency Readiness Across Youth Sports Nationwide",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/05/28/zoll-expands-anything-can-happen-anyone-can-help-to-strengthen-cardiac-emergency-readiness-across-yo"
+   },
+   {
+    "date": "2026-05-12",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "New Data: LifeVest\u00ae Wearable Defibrillator is Useful Tool for Quicker Beta-Blocker Optimization in Women",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/05/12/lifevest-wearable-defibrillator-useful-tool"
+   },
+   {
+    "date": "2026-03-23",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "Sudden Cardiac Death Risk and Heart Failure Management at ACC.26 \u2013 How ZOLL Innovations Redefine Protection",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/03/23/sudden-cardiac-death-risk-and-heart-failure-management-at-acc26-how-zoll-innovations-redefine-protec"
+   },
+   {
+    "date": "2026-02-10",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "New ZOLL Zenix Monitor/Defibrillator Receives MDR Approval",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/02/10/new-zoll-zenix-monitor-defibrillator-receives-mdr-approval"
+   },
+   {
+    "date": "2026-02-04",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "ZOLL Medical Appoints Eric Knudsen as New CEO",
+    "kind": "leadership",
+    "kind_rule": "as New CEO",
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/02/04/zoll-medical-appoints-eric-knudsen-as-new-ceo"
+   },
+   {
+    "date": "2026-02-02",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "This Heart Month, ZOLL LifeVest\u00ae Goes Red to Spotlight Women\u2019s Cardiac Health",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/02/02/this-heart-month-zoll-lifevest-goes-red-to-spotlight-womens-cardiac-health"
+   },
+   {
+    "date": "2026-01-12",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "ZOLL LifeVest\u00ae WCD saved 143 lives over the holiday season",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/01/12/zoll-lifevest-wcd-saved-143-lives-over-the-holiday-season"
+   },
+   {
+    "date": "2025-12-19",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "ZOLL Launches Fifth-Generation LifeVest\u00ae WCD",
+    "kind": "product",
+    "kind_rule": "Launches",
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2025/12/19/zoll-launches-fifth-generation-lifevest-wcd"
+   },
+   {
+    "date": "2025-12-04",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "PulsePoint and ZOLL Accelerate Growth of National Emergency AED Registry, Helping More Communities Locate and Use Devices When Seconds Count",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2025/12/04/pulsepoint-and-zoll-accelerate-growth-of-national-emergency-aed-registry-helping-more-communities"
+   },
+   {
+    "date": "2025-12-02",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "The Most Comfortable LifeVest\u00ae WCD Ever: ZOLL Completes Full U.S. Launch of Next Generation Garment",
+    "kind": "product",
+    "kind_rule": "Launch",
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2025/12/02/the-most-comfortable-lifevest-wcd-ever-zoll-completes-full-us-launch-of-next-generation-garment"
+   },
+   {
+    "date": "2025-09-30",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "New ZOLL Zenix Monitor/Defibrillator Receives FDA Approval",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2025/09/30/new-zoll-zenix-monitor-defibrillator-receives-fda-approval"
+   },
+   {
+    "date": "2025-09-23",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "New Survey Suggests Real-Time CPR \u201cCoaching\u201d May Help Close the Bystander Action Gap in Cardiac Emergencies",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2025/09/23/new-survey-suggests-real-time-cpr-coaching-may-help-close-bystander-action-gap-in-cardiac-emergencie"
+   },
+   {
+    "date": "2025-09-09",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "TPNS Technology Offered Only by ZOLL\u2019s rem ed\u0113 System Listed in Newly Released Guideline for the Treatment of Central Sleep Apnea",
+    "kind": "product",
+    "kind_rule": "Released",
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2025/09/09/tpns-technology-offered-only-by-zolls-remede-system-listed-in-newly-released-guideline-for-the-treatment-of-central-sleep-apnea"
+   },
+   {
+    "date": "2025-09-02",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "SCD-PROTECT publication: High SCD risk despite modern GDMT across 19,500+ LifeVest\u00ae patients",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2025/09/02/scd-protect-publication-high-scd-risk-despite-modern-gdmt-across-19500-lifevest-patients"
+   },
+   {
+    "date": "2025-06-04",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "ZOLL\u2019s Anything Can Happen Campaign and Simon\u2019s Heart Donate AEDs to 32 Youth Organizations Across the U.S.",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2025/06/04/zolls-anything-can-happen-campaign-and-simons-heart-donate-aeds-to-32-youth-organizations-across-the-us"
+   },
+   {
+    "date": "2025-05-19",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "High SCA treatment rates despite contemporary GDMT in 19,000+ consecutive LifeVest\u00ae patient study",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2025/05/19/high-sca-treatment-rates-despite-contemporary-gdmt-in-19000-consecutive-lifevest-patient-study"
+   },
+   {
+    "date": "2024-10-29",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "Studies Show Significant Unmet Need in Severe Heart Attack Patients and Cost-Effectiveness of SSO 2 Therapy",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2024/10/29/studies-show-significant-unmet-need-in-severe-heart-attack-patients-and-cost-effectiveness-sso2-ther?sc_lang=en"
+   },
+   {
+    "date": "2024-10-14",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "ZOLL Announces Closing of Acquisition of Select Vyaire Ventilator Product Lines",
+    "kind": "funding",
+    "kind_rule": "Acquisition of",
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2024/10/14/zoll-announces-closing-of-acquisition-of-select-vyaire-ventilator-product-lines?sc_lang=en"
+   },
+   {
+    "date": "2024-10-02",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "ZOLL AED Plus Received Approval for AEDs Under the EU Medical Device Regulation (MDR) Certification",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2024/10/02/zoll-aed-plus-received-approval-for-aeds-under-the-eu-medical-device-regulation-certification?sc_lang=en"
+   },
+   {
+    "date": "2024-10-01",
+    "date_source": "reader",
+    "first_seen": "2026-12-19",
+    "headline": "Pro Football Star Damar Hamlin and ZOLL Medical Launch National Movement to Help Save Lives: New Anything Can Happen. Anyone Can Help.\u2122 Campaign Debunks AED Myths and Empowers Heroes",
+    "kind": "product",
+    "kind_rule": "Launch",
+    "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2024/10/01/pro-football-star-damar-hamlin-and-zoll-medical-launch-national-movement-to-help-save-lives?sc_lang=en"
+   }
+  ],
+  "state": "items"
  },
  "zoobook-systems": {
   "checked_on": "2026-12-19",
@@ -210053,7 +211451,7 @@
     "url": "https://www.zscaler.com/press/crowdstrike-acquire-zscaler-bringing-network-security-and-zero-trust-falcon-platform"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "zum": {
   "checked_on": "2026-12-19",
