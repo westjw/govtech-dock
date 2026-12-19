@@ -22319,6 +22319,45 @@ def _groups_sheet_defaults_pinned(page: str, res: dict) -> int:
     return errors
 
 
+def check_news_index_skips_a_link_python_cannot_parse() -> int:
+    """A newsroom printed href="https://[link%20removed]"; urlsplit raises
+    ValueError on it and the whole nightly news sweep stopped (12-17/18).
+    One bad link must cost that link, not the run."""
+    import news
+    html = ('<ul><li><a href="https://[link%20removed]/x">Acme Transit Wins Big '
+            'County Contract Award</a> March 3, 2026</li>'
+            '<li><a href="/news/acme-opens-new-office-in-ohio">Acme Opens New '
+            'Office In Ohio Today</a> March 2, 2026</li></ul>')
+    # Python 3.12 (CI) raises on a bracketed host that is no IP address;
+    # 3.11 does not. Act as 3.12 does, so the check means the same anywhere.
+    import types
+    import urllib.parse as real
+
+    def strict(u, *a, **k):
+        r = real.urlsplit(u, *a, **k)
+        if "[" in (r.netloc or ""):
+            import ipaddress
+            ipaddress.ip_address((r.netloc.split("[", 1)[1]).split("]", 1)[0])
+        return r
+
+    shim = types.SimpleNamespace(**{k: getattr(real, k) for k in dir(real) if not k.startswith("__")})
+    shim.urlsplit = strict
+    shim.urljoin = lambda b, u, *a, **k: (strict(u), real.urljoin(b, u, *a, **k))[1]
+    keep = news.up
+    news.up = shim
+    try:
+        got = news.items_from_index(html, "https://acme.example/news")
+    except ValueError as e:
+        print(f"FAIL check_news_index_skips_a_link_python_cannot_parse: raised {e}")
+        return 1
+    finally:
+        news.up = keep
+    if not any("ohio" in (g.get("url") or "") for g in got):
+        print("FAIL check_news_index_skips_a_link_python_cannot_parse: the good link was lost", got)
+        return 1
+    return 0
+
+
 def check_news_extractor_refuses_undated() -> int:
     """A news item is a headline the site printed and a date the site stated.
 
@@ -127064,6 +127103,7 @@ def main() -> int:
     errors += check_group_placer_spends_only_what_it_may()
     errors += check_group_placer_review_sheet()
     errors += check_news_extractor_refuses_undated()
+    errors += check_news_index_skips_a_link_python_cannot_parse()
     errors += check_news_reader_pairs_each_headline_with_its_own_date()
     errors += check_news_reader_keeps_only_the_companys_own_links()
     errors += check_news_reader_spot_check_drops_the_company()

@@ -444,8 +444,15 @@ def items_from_index(html: str, base: str) -> list[dict]:
         hm = HREF.search(attrs)
         if not hm:
             continue
-        u = up.urljoin(base, htmllib.unescape(hm.group(2).strip()).split("#")[0])
-        parts = up.urlsplit(u)
+        # A link Python cannot parse - a page printed "https://[link removed]",
+        # and urlsplit throws on a bracketed host that is no IP address - is
+        # no article. Before this one page stopped the whole sweep (12-17).
+        try:
+            u = up.urljoin(base, htmllib.unescape(hm.group(2).strip()).split("#")[0])
+            parts = up.urlsplit(u)
+            _host(u)
+        except ValueError:
+            continue
         if parts.scheme not in ("http", "https") or _host(u) != host:
             continue
         if not fp.ARTICLE.search(parts.path or ""):
