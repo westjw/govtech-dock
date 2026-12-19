@@ -174,10 +174,15 @@ def items(body: str, base: str, shape: str | None = None) -> list[dict]:
     return out
 
 
-def read(url: str) -> tuple[list, bool, str]:
-    """(items, was_unchanged, note). A 304 is the cheap, common answer."""
+def read(url: str, may=None) -> tuple[list, bool, str]:
+    """(items, was_unchanged, note). A 304 is the cheap, common answer.
+
+    `may(u)`, when given, is asked of every hop before anything is sent to it
+    (ats.follow) and raises to refuse it: the newsroom probe's "still on the
+    company's own domain", so a feed that redirects to a wire service's host
+    is refused before that host - its robots.txt included - is asked."""
     try:
-        resp = ats._page(url)                      # asks robots.txt first
+        resp = ats._page(url, may=may)             # asks robots.txt first
     except Exception as exc:                       # ats raises its own type
         return [], False, str(exc)[:100]
     # ats._get hands back a _Cached on 304, which is how a watch sweep knows

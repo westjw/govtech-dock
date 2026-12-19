@@ -4147,11 +4147,29 @@ within 30 days unless `--id` names them.
     python3 scripts/fetch_profiles.py --probe-news --limit 10            # look only
     python3 scripts/fetch_profiles.py --probe-news --write --workers 4 --budget-seconds 3000
 
+Tightened after two blind reviews (2026-12-19). A redirect is taken only to a
+newsroom-shaped address (WordPress's slug guess sends /newsroom to /newsletter-signup/,
+which declares the site feed: not a newsroom), never to the front page in a language
+(/en/, /us/en-us/), and a page whose text is the homepage's (a catch-all server) is the
+homepage. Every request counts, a redirect hop too, so `PROBE_REQUESTS` is requests
+sent. Sitemaps are streamed and cut at `PROBE_SITEMAP_BYTES` or `ats.ANSWER_SECONDS`;
+a .gz one is not read. A 202 is a bot wall and stops a site like a 403 (and keeps a
+202 homepage off the worklist). A refusal anywhere stops the site: on a page the
+visit before the probe asked, on a feed, mid-hop. No feed is asked off the company's
+own domain (`feeds.read(may=)`), and after the hop at most `PROBE_FEEDS` new feeds.
+A probed newsroom survives later visits (`keep_probed_newsroom`: the desk's
+`--refetch` re-reads it, write_profiles keeps it; `index_entry` keeps
+`no_news_page` false), and the committed entry names a probed newsroom's `feeds`,
+which `revisit_news` re-reads in CI.
+
 Checks: `check_the_probe_*`, `check_a_refusal_stops_the_probe_at_that_site`,
+`check_a_refusal_anywhere_stops_the_probe`,
 `check_a_probe_keeps_what_the_record_already_held`,
+`check_a_probed_newsroom_survives_a_refetch_and_a_write_up`,
 `check_a_company_never_read_is_visited_before_it_is_probed`,
 `check_a_company_probed_within_thirty_days_is_skipped`,
-`check_the_watch_sweep_rereads_a_probed_newsroom_from_the_index`.
+`check_the_watch_sweep_rereads_a_probed_newsroom_from_the_index`,
+`check_the_watch_sweep_rereads_a_probed_feed`.
 
 ## For exhibitors: what a seller needs to get on a floor (owner, 2026-10-27)
 

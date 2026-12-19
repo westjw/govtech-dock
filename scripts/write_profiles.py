@@ -484,6 +484,9 @@ def main() -> int:
                 skipped.append((c.get("name"), "no readable pages on disk"))
             continue
         rec = fp.visit(c, news_depth=0)
+        # a newsroom the probe found is one visit() cannot see: kept, and the
+        # index entry is built on what it already held (fp.index_entry's prior)
+        rec = fp.keep_probed_newsroom(c, rec, fp.load(cid), idx.get(cid))
         if rec.get("unread") and was_readable:
             # A DEGRADED NIGHT IS NOT A FINDING ABOUT THE COMPANY. CLAUDE.md's
             # scar: two bad runs wrote 55 false "gave up after 75s" notes and
@@ -491,7 +494,7 @@ def main() -> int:
             skipped.append((c.get("name"), rec["unread"]))
             continue
         fp.save(rec)
-        idx[cid] = fp.index_entry(rec)
+        idx[cid] = fp.index_entry(rec, idx.get(cid))
         if not rec.get("unread"):
             fetched.append(c)
     if not a.dry_run and not no_fetch:
