@@ -125814,79 +125814,60 @@ def check_the_merge_keeps_reader_items_through_a_sweep() -> int:
     return errors
 
 
-def check_news_reader_splits_an_answer_cut_off() -> int:
-    """A CUT-OFF ANSWER IS ASKED AGAIN IN PIECES, NOT LOST.
+def check_news_reader_asks_a_cut_off_answer_once_more() -> int:
+    """A CUT-OFF ANSWER IS ASKED ONCE MORE WITH ALL THE ROOM, NOT LOST.
 
-    ZOLL Medical's newsroom (12-19) listed more dated items than one answer's
-    max_tokens holds: the JSON was cut off and the paid call came to nothing.
-    An answer cut off at max_tokens is asked again page by page, then in halves
-    of a page, and every piece's items meet the same door against the WHOLE
-    page. An answer that failed any other way is not asked again. A cap that
-    stops a piece stops the company (not_asked, read again later) and the run.
-    The seam's item, asked twice, is kept once, with its whole headline."""
+    ZOLL Medical's newsroom (12-19) prints 24 dated releases with 200-character
+    links: the answer took 3,813 tokens, past the old cap of 3,000, and the paid
+    call came to nothing. An answer cut off at max_tokens is asked once more at
+    llm.MAX_OUTPUT, the same question, and its items meet the same door. An
+    answer that failed any other way is not asked again; a second cut-off is a
+    no_answer, never a third call. A cap that stops the second question leaves
+    the company not_asked (read again later) and stops the run."""
     import llm
     import news_reader as nr
     errors = 0
-    words = ["Signal", "Harbor", "Ridge", "Canyon", "Meadow", "Summit", "Valley", "Prairie",
-             "Lantern", "Beacon", "Orchard", "Granite"]
-    heads = [f"Acme Brings {w} County A New Fare System" for w in words]
-    urls = [_nr_href(f"acme-brings-{w.lower()}-county-a-new-fare-system") for w in words]
-    filler = " Our teams work with transit agencies in every state, large and small." * 4
-    text = "News " + "".join(f"Dec {12 - i}, 2026 {h}.{filler} " for i, h in enumerate(heads))
-
-    def answer_for(piece):
-        return [{"headline": h, "date_as_printed": f"Dec {12 - i}, 2026", "url": u}
-                for i, (h, u) in enumerate(zip(heads, urls)) if h in piece]
-
-    for case in ("cut", "other", "cap"):
+    text, hrefs, answer = _nr_page()
+    for case in ("fits", "cut", "other", "cut twice", "cap"):
         with _nr_sandbox() as st:
             st["key"] = "x" * 8
-            st["pages"][_nr_href("")] = (text, urls)
+            st["pages"][_nr_href("")] = (text, hrefs)
+            caps = []
 
             def ask(system, user, kind, *, thinking, model=llm.DEFAULT_MODEL, max_tokens=4000, tools=None,
                     _case=case):
-                piece = user.split("PAGE TEXT:\n", 1)[1].split("\n\nLINKS", 1)[0]
-                st["asked"].append(piece)
+                caps.append(max_tokens)
                 llm._calls += 1
-                llm._spent += 0.06 if _case == "cap" else 0.0123
-                its = answer_for(piece)
-                if len(its) > 7:
-                    llm.LAST_STOP = "max_tokens" if _case != "other" else "refusal"
-                    return None
-                llm.LAST_STOP = "end_turn"
-                return {"items": its}
+                llm._spent += 0.35 if _case == "cap" else 0.0123
+                if _case == "fits" or (_case in ("cut", "cap") and max_tokens >= llm.MAX_OUTPUT):
+                    llm.LAST_STOP = "end_turn"
+                    return {"items": answer}
+                llm.LAST_STOP = "refusal" if _case == "other" else "max_tokens"
+                return None
             llm.ask = ask
             out = st["tmp"] / "stage.json"
             with contextlib.redirect_stdout(io.StringIO()):
-                nr.main(["--ids", "nr-acme", "--out", str(out), "--max-usd", "0.10"])
+                nr.main(["--ids", "nr-acme", "--out", str(out), "--max-usd", "0.40"])
             doc = json.loads(out.read_text()) if out.exists() else {}
             row = (doc.get("rows") or [{}])[0]
             kept = sorted(k["url"] for k in row.get("kept") or [])
-            if case == "cut":
-                if kept != sorted(urls) or len(st["asked"]) != 3 or len(row.get("pieces") or []) != 3:
-                    errors += fail(f"news reader split: kept {len(kept)} of {len(urls)} in "
-                                   f"{len(st['asked'])} question(s), pieces {row.get('pieces')}")
-                if any(len(a) >= len(text) for a in st["asked"][1:]):
-                    errors += fail("news reader split: a piece asked again was not smaller")
-            elif case == "other":
-                if row.get("outcome") != "no_answer" or len(st["asked"]) != 1:
-                    errors += fail(f"news reader split: an answer that was not cut off was asked again "
-                                   f"({len(st['asked'])} questions, {row.get('outcome')})")
-            elif row.get("outcome") != "not_asked" or row.get("kept") or not doc.get("stopped"):
-                errors += fail(f"news reader split: a cap mid-split left {row.get('outcome')}, "
-                               f"kept {len(kept)}, stopped {doc.get('stopped')!r}")
+            want = {"fits": ([nr.MAX_TOKENS], "items"), "cut": ([nr.MAX_TOKENS, llm.MAX_OUTPUT], "items"),
+                    "other": ([nr.MAX_TOKENS], "no_answer"),
+                    "cut twice": ([nr.MAX_TOKENS, llm.MAX_OUTPUT], "no_answer"),
+                    "cap": ([nr.MAX_TOKENS], "not_asked")}[case]
+            if (caps, row.get("outcome")) != want:
+                errors += fail(f"news reader, answer {case}: asked with {caps}, outcome "
+                               f"{row.get('outcome')}; want {want}")
+            if want[1] == "items" and kept != sorted(hrefs):
+                errors += fail(f"news reader, answer {case}: kept {kept}")
+            if case == "cap" and (row.get("kept") or not doc.get("stopped")):
+                errors += fail(f"news reader: a cap before the second question left kept "
+                               f"{kept}, stopped {doc.get('stopped')!r}")
+            if case == "cut" and round(row.get("dollars") or 0, 4) != round(2 * 0.0123, 4):
+                errors += fail(f"news reader: the row's dollars {row.get('dollars')} are not both calls'")
         errors += 1 if st.get("leaked") else 0
-    # the seam: a half that ended inside a headline gave a piece of it
-    u = urls[0]
-    got = nr.merge_pieces([{"headline": "Acme Brings Signal County", "date_as_printed": "Dec 12, 2026",
-                            "url": u}],
-                          [{"headline": heads[0], "date_as_printed": "Dec 12, 2026", "url": u},
-                           {"headline": heads[1], "date_as_printed": "Dec 11, 2026", "url": urls[1]}])
-    if [g["headline"] for g in got] != heads[:2]:
-        errors += fail(f"news reader split: the seam's item was not kept once, whole: {got}")
-    one = nr.merge_pieces([], [{"headline": heads[0], "url": u}, {"headline": heads[2], "url": u}])
-    if len(one) != 2:
-        errors += fail("news reader split: two headlines on one link within ONE piece were merged")
+    if nr.MAX_TOKENS < 4000 or nr.MAX_TOKENS >= llm.MAX_OUTPUT:
+        errors += fail(f"news reader: MAX_TOKENS {nr.MAX_TOKENS} - ZOLL's 24 items took 3,813")
     return errors
 
 
@@ -128403,7 +128384,7 @@ def main() -> int:
     errors += check_news_reader_lands_no_contact_details()
     errors += check_news_reader_land_merges_and_is_idempotent()
     errors += check_the_news_sweep_keeps_reader_items()
-    errors += check_news_reader_splits_an_answer_cut_off()
+    errors += check_news_reader_asks_a_cut_off_answer_once_more()
     errors += check_news_reader_with_no_key_asks_nothing()
     errors += check_the_probe_never_takes_the_homepage_as_a_newsroom()
     errors += check_the_probe_never_follows_a_newsroom_off_the_companys_domain()
