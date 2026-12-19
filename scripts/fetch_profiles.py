@@ -4,6 +4,7 @@
     python3 scripts/fetch_profiles.py                      # look only
     python3 scripts/fetch_profiles.py --write --limit 40
     python3 scripts/fetch_profiles.py --write --id verkada
+    python3 scripts/fetch_profiles.py --probe-news --limit 10   # newsrooms the homepage hid
 
 WHY THIS EXISTS. Two engines need the same thing and neither should fetch its
 own: the full company write-up the page is built for (what they sell, who buys
@@ -69,6 +70,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import admin                                                   # noqa: E402
 import ats                                                     # noqa: E402
+import robots                                                  # noqa: E402
 
 # ONE FILE PER COMPANY, GITIGNORED, AND A SMALL INDEX THAT IS NOT. The first
 # version kept every company's page text in a single committed JSON. At three
@@ -133,7 +135,20 @@ def index_entry(rec: dict, prior: dict | None = None) -> dict:
             entry[field] = prior[field]
     if not rec.get("website") and prior.get("website"):
         entry["website"] = prior["website"]
+    # WHAT THE NEWSROOM PROBE LEARNED IS KEPT BY EVERY LATER RUN. A watch sweep
+    # in CI holds no bodies, so its record carries none of these, and an entry
+    # rebuilt from that record alone would forget that the probe already
+    # looked (and re-probe inside the 30 days) and how the newsroom was found.
+    for field in PROBE_FIELDS:
+        if rec.get(field) is not None:
+            entry[field] = rec[field]
+        elif prior.get(field) is not None:
+            entry[field] = prior[field]
     return entry
+
+
+# set by probe_news (see THE NEWSROOM PROBE below); index_entry keeps them
+PROBE_FIELDS = ("news_probed_on", "news_probe_method", "news_probe_note", "homepage_unread")
 
 
 def save_index(idx: dict) -> None:
@@ -348,19 +363,28 @@ def _out_of_time() -> str | None:
     return None
 
 
-def grab(url: str, keep_html: bool = False, may=None) -> dict:
+def grab(url: str, keep_html: bool = False, may=None, report: dict | None = None) -> dict:
     """One page, as {url, text, chars, sha} or {url, unread: why}.
 
     `may(u)`, when given, is asked of every redirect hop before anything is
     sent to it (ats.follow) and raises to refuse it; a refused hop is a page
-    that did not read."""
+    that did not read.
+
+    `report`, when given, is filled with what the returned dict does not say:
+    `final`, the address the page was read at after its redirects, and
+    `error`, the exception a fetch that did not read raised (the newsroom
+    probe stops a site on a refusal, and tells one from a 404 by it)."""
     late = _out_of_time()
     if late:
         return {"url": url, "unread": late}
     try:
         resp = ats._page(url, may=may)            # asks robots.txt first
     except Exception as exc:                      # ats raises its own type
+        if report is not None:
+            report["error"] = exc
         return {"url": url, "unread": str(exc)[:120]}
+    if report is not None:
+        report["final"] = str(getattr(resp, "url", "") or url)
     body = getattr(resp, "text", "") or ""
     txt = text_of(body)
     if len(txt) < MIN_TEXT:
@@ -474,6 +498,86 @@ def revisit_news(company: dict, prior: dict, listed: dict | None = None) -> dict
     return out
 
 
+def same_page(a: str, b: str) -> bool:
+    """One page under two spellings: the same host give or take www, and the
+    same path give or take a trailing slash and case."""
+    pa, pb = up.urlsplit(a), up.urlsplit(b)
+    return ((pa.hostname or "").lower().removeprefix("www.")
+            == (pb.hostname or "").lower().removeprefix("www.")
+            and (pa.path or "/").rstrip("/").lower()
+            == (pb.path or "/").rstrip("/").lower())
+
+
+def article_links(html: str, index_url: str, keep=None) -> list[str]:
+    """The article-shaped links on one newsroom page, in page order, never the
+    page itself, at most NEWS_ITEMS. `keep(u)`, when given, must pass too."""
+    return [a for a in links(html, index_url)
+            if ARTICLE.search(up.urlsplit(a).path or "")
+            and not same_page(a, index_url)
+            and (keep is None or keep(a))][:NEWS_ITEMS]
+
+
+def hop_articles(out: dict, u: str, html: str, may=None, keep=None, report=None) -> None:
+    """THE SECOND HOP. An index page rarely carries a machine-readable date -
+    2 of the first 39 had <time datetime> - and the article itself usually
+    does (JSON-LD datePublished, article:published_time). So the articles an
+    index links to are fetched too, capped, and the extractor takes the date
+    from the article when the index has none. A headline with no date
+    anywhere is not an item. Read off the markup grab() already kept, not a
+    second fetch of the index.
+
+    `report`, when given, is passed to every grab; the hop stops at the first
+    article whose fetch set report["stop"] through `may` or a refusal."""
+    for a_ in article_links(html, u, keep):
+        if any(same_page(a_, x["url"]) for x in out["news"]):
+            continue
+        if report is not None and report.get("stop"):
+            break
+        if report is None:
+            art = grab(a_, keep_html=True)
+        else:
+            art = grab(a_, keep_html=True, may=may, report=report)
+            report["stop"] = report.get("stop") or stop_reason(report.pop("error", None))
+        art["from_index"] = u
+        out["news"].append(art)
+
+
+def read_feeds(out: dict, known: dict | None = None, ask: bool = True) -> None:
+    """THE FEED, IF THEY PUBLISH ONE. Read after the news pages because that is
+    where the <link rel="alternate"> lives, and stored beside them so
+    news.extract stays pure. An unchanged feed answers 304 through the same
+    conditional request every other fetch here uses, which is what makes a
+    sweep four times a day cost almost nothing.
+
+    `known`: {feed url: (items, unchanged, note)} already read by the caller
+    in this visit (the probe reads one to judge a page), not asked again;
+    with `ask` False only those are used and nothing is fetched."""
+    try:
+        import feeds as _feeds
+        seen_feeds: list[str] = []
+        for pg in out["news"]:
+            if not pg.get("html"):
+                continue
+            for fu in _feeds.feed_urls(pg["html"], pg["url"]):
+                if fu in seen_feeds:
+                    continue
+                seen_feeds.append(fu)
+                if not ask and fu not in (known or {}):
+                    continue
+                got, _unchanged, note = (known or {}).get(fu) or _feeds.read(fu)
+                if got:
+                    out.setdefault("feed", []).append(
+                        {"url": fu, "shape": _feeds.feed_shape(fu),
+                         "items": got,
+                         # the body is what check_news_item verifies the
+                         # headline against; capped like every other page here
+                         "body": " ".join(i["headline"] for i in got)})
+                elif note:
+                    out.setdefault("feed_notes", []).append({"url": fu, "note": note})
+    except Exception:                       # a feed must never fail a visit
+        pass
+
+
 def visit(company: dict, news_depth: int = 1) -> dict:
     """Everything one company's own site will tell us, or why it would not."""
     site = (company.get("website") or "").strip()
@@ -499,13 +603,6 @@ def visit(company: dict, news_depth: int = 1) -> dict:
     except Exception:
         body = ""
     found = links(body, site)
-    def same_page(a: str, b: str) -> bool:
-        pa, pb = up.urlsplit(a), up.urlsplit(b)
-        return ((pa.hostname or "").lower().removeprefix("www.")
-                == (pb.hostname or "").lower().removeprefix("www.")
-                and (pa.path or "/").rstrip("/").lower()
-                == (pb.path or "/").rstrip("/").lower())
-
     for u in pick(found, ABOUT):
         if same_page(u, site):
             continue
@@ -513,51 +610,10 @@ def visit(company: dict, news_depth: int = 1) -> dict:
     for u in pick(found, NEWS):
         pg = grab(u, keep_html=True)
         out["news"].append(pg)
-        # THE SECOND HOP. An index page rarely carries a machine-readable
-        # date - 2 of the first 39 had <time datetime> - and the article
-        # itself usually does (JSON-LD datePublished, article:published_time).
-        # So the articles an index links to are fetched too, capped, and the
-        # extractor takes the date from the article when the index has none.
-        # A headline with no date anywhere is not an item.
+        # the second hop: see hop_articles
         if news_depth and pg.get("html"):
-            # the index grab() just read, not a second fetch of it
-            inner = links(pg["html"], u)
-            arts = [a for a in inner if ARTICLE.search(up.urlsplit(a).path or "")
-                    and not same_page(a, u)][:NEWS_ITEMS]
-            for a_ in arts:
-                if any(same_page(a_, x["url"]) for x in out["news"]):
-                    continue
-                art = grab(a_, keep_html=True)
-                art["from_index"] = u
-                out["news"].append(art)
-
-    # THE FEED, IF THEY PUBLISH ONE. Read after the news pages because that is
-    # where the <link rel="alternate"> lives, and stored beside them so
-    # news.extract stays pure. An unchanged feed answers 304 through the same
-    # conditional request every other fetch here uses, which is what makes a
-    # sweep four times a day cost almost nothing.
-    try:
-        import feeds as _feeds
-        seen_feeds: list[str] = []
-        for pg in out["news"]:
-            if not pg.get("html"):
-                continue
-            for fu in _feeds.feed_urls(pg["html"], pg["url"]):
-                if fu in seen_feeds:
-                    continue
-                seen_feeds.append(fu)
-                got, _unchanged, note = _feeds.read(fu)
-                if got:
-                    out.setdefault("feed", []).append(
-                        {"url": fu, "shape": _feeds.feed_shape(fu),
-                         "items": got,
-                         # the body is what check_news_item verifies the
-                         # headline against; capped like every other page here
-                         "body": " ".join(i["headline"] for i in got)})
-                elif note:
-                    out.setdefault("feed_notes", []).append({"url": fu, "note": note})
-    except Exception:                       # a feed must never fail a visit
-        pass
+            hop_articles(out, u, pg["html"])
+    read_feeds(out)
 
     if not out["news"]:
         # A REAL FINDING, and the one the news engine must not paper over.
@@ -565,6 +621,493 @@ def visit(company: dict, news_depth: int = 1) -> dict:
         # first thing rather than the second.
         out["no_news_page"] = True
     return out
+
+
+# ------------------------------------------------------- the newsroom probe --
+# THE NEWSROOM PROBE (owner, 2026-12-19, after the first reader pass left 1,274
+# of 2,495 companies with no news: "push it when the tests pass. also thats
+# nothing"). visit() looks for a newsroom only where the HOMEPAGE links one in
+# its server-rendered markup. 516 companies with a website were filed
+# no_news_page that way - Axon among them, with a plain /newsroom - and 257
+# more never read at all, 70 of them because the homepage is drawn by script
+# and has no text until a browser runs it. A script-drawn homepage often sits
+# over a server-rendered /news.
+#
+# So the probe asks the site where its newsroom is, in the site's own words
+# first: the sitemaps its robots.txt names, then /sitemap.xml and
+# /sitemap_index.xml. Then the eleven addresses newsrooms live at. A page is
+# TAKEN only on evidence: it reads through grab() (robots.txt at every hop),
+# it lands on the company's own domain by the door's own rule
+# (news.own_domain), it is not the homepage (a /news that redirects home is no
+# newsroom), it has 200+ characters, and it links 3+ article-shaped pages of
+# the company's own or declares a feed with dated items. Then the article hop
+# and the feed exactly as visit() takes them.
+#
+# PLAIN CODE, NO MODEL: it costs nothing but the requests, at most
+# PROBE_REQUESTS a site before the article hop. A robots.txt refusal, a 403, a
+# 429, a 5xx or a host that will not connect STOPS THE SITE: no further
+# request goes to it, and the refusal is recorded, never retried around. A
+# site whose homepage already refused (403, 429, robots.txt) is not probed at
+# all: asking its /news instead would be getting around the refusal.
+PROBE_DAYS = 30                 # a company probed this recently is not asked again
+# per site, before the article hop: both sitemap guesses and all eleven paths
+# when nothing else answers. robots.txt is not counted: every fetch asks it
+# anyway, and robots.py keeps one host's answer a day.
+PROBE_REQUESTS = 13
+PROBE_MIN_ARTICLES = 3          # article-shaped own-domain links a newsroom shows
+PROBE_SITEMAP_READS = 4         # sitemap files read per site, children included
+PROBE_SITEMAP_CHILDREN = 2      # children of a sitemap index followed
+PROBE_SITEMAP_PAGES = 3         # newsroom addresses a sitemap names, tried
+PROBE_PATHS = ("/newsroom", "/news", "/press", "/press-releases", "/media",
+               "/company/news", "/about/news", "/about-us/news", "/news-events",
+               "/resources/news", "/blog")
+# a sitemap index's children worth opening: where a newsroom index or its
+# posts would be listed (WordPress lists /news itself in page-sitemap.xml)
+SITEMAP_CHILD = re.compile(r"news|press|media|post|blog|article|page", re.I)
+SITEMAP_CHILD_FIRST = re.compile(r"news|press|media", re.I)
+# a newsroom INDEX, as a sitemap lists it: the path ENDS in a newsroom word
+NEWSROOM_PATH = re.compile(r"/(news|newsroom|press|press-releases|press-room|"
+                           r"media|media-center|announcements|blog|insights|"
+                           r"news-events)/?$", re.I)
+# (as careers_rules._LOC: no two \s* in a row, which backtracks quadratically)
+LOC = re.compile(r"<loc>\s*(?:<!\[CDATA\[\s*)?(https?://[^<\]\s]{1,2000})", re.I)
+HOME_PATHS = {"", "/index.html", "/index.htm", "/index.php", "/home", "/default.aspx"}
+# what stops a site: a refusal, a request to slow down, a server error, a
+# host that will not connect. A 404 does not: most of PROBE_PATHS are absent
+# on most sites, and that is the point of asking.
+STOP_SAID = re.compile(r"\bHTTP (403|429|5\d\d)\b|robots\.txt|^network error", re.I)
+HOMEPAGE_REFUSED = re.compile(r"\bHTTP (403|429)\b|robots\.txt asks", re.I)
+
+
+class OffSite(ats.AtsError):
+    """A redirect hop off the company's own domain, refused before it is sent."""
+
+
+def own_domain(url: str, website: str) -> bool:
+    import news                     # (news imports this module; asked lazily)
+    return news.own_domain(url, website)
+
+
+def stop_reason(exc) -> str | None:
+    """Why a fetch's failure stops the whole site, or None when it does not."""
+    if exc is None or isinstance(exc, OffSite):
+        return None
+    if isinstance(exc, ats.RateLimited):
+        return "HTTP 429"
+    if isinstance(exc, ats.RobotsRefused):
+        said = str(exc)[:100]
+        return said if "robots.txt" in said else f"robots.txt: {said}"
+    said = str(exc)
+    m = STOP_SAID.search(said)
+    if not m:
+        return None
+    return f"HTTP {m.group(1)}" if m.group(1) else said[:100]
+
+
+def is_home(final: str, site: str) -> bool:
+    """A page that is the company's homepage under another address."""
+    pf = up.urlsplit(final)
+    if same_page(final, site):
+        return True
+    same_host = ((pf.hostname or "").lower().removeprefix("www.")
+                 == (up.urlsplit(site).hostname or "").lower().removeprefix("www."))
+    return same_host and (pf.path or "").rstrip("/").lower() in HOME_PATHS
+
+
+def probe_news(company: dict) -> dict:
+    """Look for one company's newsroom where its homepage did not point.
+
+    Returns {found, method, articles, feed, requests, stop, cut, why, news,
+    feed, feed_notes}: `found` the newsroom's address (None when nothing was
+    taken), `method` sitemap / path / feed, `news` the pages exactly as
+    visit() would hold them (the newsroom, then its articles flagged
+    from_index). Fetches; never writes."""
+    site = (company.get("website") or "").strip()
+    res = {"found": None, "method": None, "articles": 0, "feed": False,
+           "requests": 0, "stop": None, "cut": False, "why": "", "news": []}
+    if not site:
+        res["why"] = "no website on file"
+        return res
+    p = up.urlsplit(site)
+    root = f"{p.scheme}://{p.netloc.lower()}"
+    tried: list[str] = []
+    notes: list[str] = []
+    known_feeds: dict = {}
+    page: dict = {}
+
+    def stay(u: str):
+        if not own_domain(u, site):
+            raise OffSite(f"{u} is not on the company's own domain")
+
+    def spend() -> bool:
+        if res["stop"] or res["cut"] or res["requests"] >= PROBE_REQUESTS:
+            return False
+        if _out_of_time():
+            res["cut"] = True
+            return False
+        res["requests"] += 1
+        return True
+
+    def stopped(at: str, why: str | None) -> bool:
+        if why:
+            res["stop"] = why
+            res["why"] = f"stopped at {at}: {why}"
+        return bool(why)
+
+    def raw(url: str) -> str | None:
+        """One sitemap's text, read as any page is (robots.txt at every hop)."""
+        if not spend():
+            return None
+        try:
+            resp = ats._page(url, may=stay)
+        except Exception as exc:                   # ats raises its own type
+            stopped(url, stop_reason(exc))
+            return None
+        final = str(getattr(resp, "url", "") or url)
+        if not own_domain(final, site):
+            return None
+        return (getattr(resp, "text", "") or "")[:3_000_000]
+
+    def judge(url: str, method: str) -> bool:
+        if any(same_page(url, t) for t in tried) or not spend():
+            return False
+        tried.append(url)
+        where = up.urlsplit(url).path or "/"
+        r: dict = {}
+        pg = grab(url, keep_html=True, may=stay, report=r)
+        if str(pg.get("unread") or "").startswith("not fetched:"):
+            res["cut"] = True                      # the clock, not the site
+            return False
+        if stopped(url, stop_reason(r.get("error"))):
+            return False
+        if pg.get("unread"):
+            notes.append(f"{where}: {pg['unread'][:60]}")
+            return False
+        final = r.get("final") or url
+        if not own_domain(final, site):
+            notes.append(f"{where}: lands off the company's domain")
+            return False
+        if is_home(final, site):
+            notes.append(f"{where}: is the homepage")
+            return False
+        html = pg.get("html") or ""
+        arts = article_links(html, final, keep=lambda a: own_domain(a, site))
+        by_feed = False
+        if len(arts) < PROBE_MIN_ARTICLES:
+            import feeds as _feeds
+            for fu in [f for f in _feeds.feed_urls(html, final) if own_domain(f, site)][:1]:
+                if not spend():
+                    break
+                got = _feeds.read(fu)
+                known_feeds[fu] = got
+                if stopped(fu, stop_reason(ats.AtsError(got[2])) if got[2] else None):
+                    return False
+                by_feed = any(i.get("date") for i in got[0] or [])
+            if not by_feed:
+                notes.append(f"{where}: {len(arts)} article link(s), no dated feed")
+                return False
+        pg["url"] = final
+        page.update(pg)
+        res.update(found=final, method="feed" if by_feed else method,
+                   articles=len(arts))
+        return True
+
+    # 1. THE SITE'S OWN SITEMAPS. robots.txt is read once per host (robots.py
+    # keeps it a day) and the Sitemap lines it lists are kept beside its rules.
+    if not _out_of_time():
+        try:
+            ats.ask_robots(root + "/")
+        except Exception as exc:                   # noqa: BLE001
+            stopped(root + "/robots.txt", stop_reason(exc) or str(exc)[:100])
+    todo: list[str] = []
+    for u in [s for s in robots.sitemaps(root) if own_domain(s, site)][:2] + \
+            [root + "/sitemap.xml", root + "/sitemap_index.xml"]:
+        if u not in todo:
+            todo.append(u)
+    seen_maps: set = set()
+    cands: list[str] = []
+    while todo and len(seen_maps) < PROBE_SITEMAP_READS and not res["stop"]:
+        u = todo.pop(0)
+        if u in seen_maps:
+            continue
+        seen_maps.add(u)
+        xml = raw(u)
+        if not xml:
+            continue
+        locs = [x for x in dict.fromkeys(htmllib.unescape(m.group(1))
+                                         for m in LOC.finditer(xml))
+                if own_domain(x, site)]
+        if "<sitemapindex" in xml[:4000].lower():
+            kids = sorted((k for k in locs if SITEMAP_CHILD.search(up.urlsplit(k).path or "")),
+                          key=lambda k: 0 if SITEMAP_CHILD_FIRST.search(k) else 1)
+            todo = [k for k in kids[:PROBE_SITEMAP_CHILDREN] if k not in seen_maps] + todo
+            continue
+        for x in locs:
+            path = up.urlsplit(x).path or "/"
+            if NEWSROOM_PATH.search(path) and not NOT_A_PAGE.search(path) \
+                    and not any(same_page(x, c) for c in cands):
+                cands.append(x)
+        if cands:
+            break
+    cands.sort(key=lambda x: (len(up.urlsplit(x).path or "/"), x))
+    for u in cands[:PROBE_SITEMAP_PAGES]:
+        if judge(u, "sitemap"):
+            break
+
+    # 2. THE ADDRESSES NEWSROOMS LIVE AT, on the site's own host, in order,
+    # until one is taken or the site's requests are spent.
+    if not res["found"]:
+        for path in PROBE_PATHS:
+            if res["stop"] or res["cut"] or res["requests"] >= PROBE_REQUESTS:
+                break
+            if judge(root + path, "path"):
+                break
+
+    if not res["found"]:
+        if not res["why"]:
+            res["why"] = ("; ".join(notes[:4]) or "nothing answered") + \
+                f" ({res['requests']} request(s))"
+        return res
+
+    # 3. THE ARTICLE HOP AND THE FEED, exactly as visit() takes them.
+    out = {"news": [page]}
+    hop = {}
+    hop_articles(out, res["found"], page.get("html") or "", may=stay,
+                 keep=lambda a: own_domain(a, site), report=hop)
+    if hop.get("stop"):
+        res["stop"] = hop["stop"]            # kept what was read; the site said stop
+    if any(pg.get("unread") == BUDGET_SPENT for pg in out["news"]):
+        res["cut"] = True                    # the run's clock cut the hop short
+    # (after a stop, only a feed already read: no further request to the site)
+    read_feeds(out, known_feeds, ask=not res["stop"])
+    res["news"] = out["news"]
+    res["feed"] = bool(out.get("feed"))
+    for k in ("feed", "feed_notes"):
+        if out.get(k):
+            res[k] = out[k]
+    res["why"] = (f"newsroom {res['found']} ({res['method']}, {res['articles']} "
+                  f"article link(s), feed {'yes' if res['feed'] else 'no'})")
+    return res
+
+
+def probe_record(company: dict, body: dict | None, prior: dict | None,
+                 res: dict, today: str) -> tuple[dict, dict]:
+    """(body, committed index entry) for a probe that FOUND a newsroom, merged
+    into what is on file: the about pages, the website and every other field
+    stay; the news pages and feeds are the probe's."""
+    prior = prior or {}
+    rec = dict(body or {})
+    rec["id"] = company["id"]
+    rec["name"] = company.get("name") or rec.get("name")
+    rec["website"] = ((company.get("website") or "").strip() or rec.get("website")
+                      or prior.get("website"))
+    rec.setdefault("about", [])
+    rec["fetched_on"] = today
+    rec["news"] = res["news"]
+    for k in ("feed", "feed_notes"):
+        if res.get(k):
+            rec[k] = res[k]
+        else:
+            rec.pop(k, None)
+    rec["no_news_page"] = False
+    # A HOMEPAGE THAT DID NOT READ IS NOT A SITE THAT DID NOT. news.extract
+    # reads `unread` as "nothing on this site answered" and extracts nothing,
+    # so a newsroom found under a script-drawn homepage would be read and then
+    # thrown away. What the homepage said is kept, under its own name.
+    was = rec.get("unread") or prior.get("unread")
+    if was:
+        rec["homepage_unread"] = was
+    rec["unread"], rec["unread_on"] = None, None
+    rec["news_probed_on"] = today
+    rec["news_probe_method"] = res["method"]
+    rec["news_probe_note"] = res["why"][:200]
+    return rec, {**prior, **index_entry(rec, prior)}
+
+
+def probe_worklist(companies: list, idx: dict, today: dt.date,
+                   ids: list | None = None) -> tuple[list, dict]:
+    """(companies to probe, oldest probe first; {reason: count} left out).
+
+    A company with a website and NO news page on file: filed no_news_page, or
+    unread for any reason but having no website, or never read at all. Not
+    one hidden from the news (news_hidden), nor one whose website leads to
+    someone else's newsroom (build_board.newsroom_owner), nor one whose
+    homepage refused us (a 403, a 429, robots.txt). Not one probed within
+    PROBE_DAYS, unless --id names it."""
+    import collections
+    import build_board
+    left = collections.Counter()
+    rows = []
+    for c in companies:
+        cid = c.get("id")
+        if not cid or (ids and cid not in ids):
+            continue
+        if not (c.get("website") or "").strip():
+            left["no website"] += 1
+            continue
+        if c.get("news_hidden"):
+            left["news hidden"] += 1
+            continue
+        if build_board.newsroom_owner(c):
+            left["someone else's newsroom"] += 1
+            continue
+        e = idx.get(cid)
+        if e is not None:
+            why = str(e.get("unread") or "")
+            if e.get("news"):
+                left["has a news page"] += 1
+                continue
+            if why == "no website on file":
+                left["filed with no website"] += 1
+                continue
+            if HOMEPAGE_REFUSED.search(why):
+                left["homepage refused us"] += 1
+                continue
+            if not (e.get("no_news_page") or why):
+                left["read, nothing to probe"] += 1
+                continue
+            last = e.get("news_probed_on")
+            if last and not ids:
+                try:
+                    if (today - dt.date.fromisoformat(last)).days < PROBE_DAYS:
+                        left[f"probed within {PROBE_DAYS} days"] += 1
+                        continue
+                except ValueError:
+                    pass
+        rows.append(c)
+    rows.sort(key=lambda c: ((idx.get(c["id"]) or {}).get("news_probed_on") or "", c["id"]))
+    return rows, dict(left)
+
+
+def probe_one(c: dict, entry: dict | None) -> dict:
+    """One company: visit() first when it was never read, then the probe
+    when it still has no news page. Fetches; never writes."""
+    out = {"id": c["id"], "visited": None, "res": None}
+    if entry is None:
+        v = visit(c)
+        out["visited"] = v
+        if v.get("news") or v.get("unread") == "no website on file" \
+                or HOMEPAGE_REFUSED.search(str(v.get("unread") or "")) \
+                or any(pg.get("unread") == BUDGET_SPENT
+                       for pg in (v.get("news") or []) + (v.get("about") or [])) \
+                or str(v.get("unread") or "").endswith(BUDGET_SPENT):
+            return out
+    out["res"] = probe_news(c)
+    return out
+
+
+def probe_main(a, companies: list, idx: dict) -> int:
+    """--probe-news: one line a company; with --write, the bodies and the
+    committed index entry, as visit() writes them, and a total."""
+    import collections
+    import concurrent.futures as cf
+    today = dt.date.today()
+    rows, left_out = probe_worklist(companies, idx, today, a.id or None)
+    if a.limit:
+        rows = rows[:a.limit]
+    print(f"{len(rows)} company site(s) to probe for a newsroom"
+          f"{'' if a.write else ' -- LOOKING ONLY, nothing is saved'}")
+    if left_out:
+        print("  left out: " + ", ".join(f"{k} {v}" for k, v in sorted(left_out.items())))
+    print()
+    tally = collections.Counter()
+    deadline = time.monotonic() + a.budget_seconds if a.budget_seconds else None
+    _RUN_DEADLINE[0] = deadline
+    raised: list = []
+
+    def guarded(c):
+        _VISIT.until = time.monotonic() + VISIT_CAP
+        try:
+            return probe_one(c, idx.get(c["id"]))
+        except Exception as exc:                       # noqa: BLE001
+            raised.append((c["id"], f"{type(exc).__name__}: {exc}"[:200]))
+            return {"id": c["id"], "raised": True}
+        finally:
+            _VISIT.until = None
+
+    def results(pool):
+        todo, inflight = list(rows), set()
+        window = max(1, a.workers) * 2
+        while todo or inflight:
+            while todo and len(inflight) < window:
+                if deadline is not None and time.monotonic() >= deadline:
+                    tally["not reached (budget)"] += len(todo)
+                    todo.clear()
+                    break
+                inflight.add(pool.submit(guarded, todo.pop(0)))
+            if not inflight:
+                break
+            finished, _ = cf.wait(inflight, return_when=cf.FIRST_COMPLETED)
+            for fut in finished:
+                inflight.discard(fut)
+                yield fut.result()
+
+    stamp = today.isoformat()
+    by_id = {c["id"]: c for c in rows}
+    done = 0
+    try:
+        with cf.ThreadPoolExecutor(max_workers=max(1, a.workers)) as pool:
+            for got in results(pool):
+                cid = got["id"]
+                if got.get("raised"):
+                    tally["raised"] += 1
+                    continue
+                v, res = got.get("visited"), got.get("res")
+                entry = idx.get(cid)
+                body = None
+                if v is not None:
+                    if any(pg.get("unread") == BUDGET_SPENT
+                           for pg in (v.get("news") or []) + (v.get("about") or [])) \
+                            or str(v.get("unread") or "").endswith(BUDGET_SPENT):
+                        tally["cut by the budget"] += 1
+                        continue
+                    if v.get("unread"):
+                        v["unread_on"] = stamp
+                    entry = index_entry(v, None)
+                    body = v
+                    tally["read for the first time"] += 1
+                    if a.write:
+                        save(v)
+                        idx[cid] = entry
+                    if res is None:
+                        n = sum(1 for pg in v.get("news") or [] if not pg.get("from_index"))
+                        said = (f"visit: {n} news page(s) linked from the homepage" if n
+                                else f"visit: {v.get('unread') or 'nothing to probe'}")
+                        print(f"  {cid[:30]:32} {said[:110]}")
+                        continue
+                elif a.write:
+                    body = load(cid)
+                if res["cut"]:
+                    tally["cut by the budget"] += 1
+                    print(f"  {cid[:30]:32} cut by the run's budget; asked again next run")
+                    continue
+                if res["found"]:
+                    tally[f"found ({res['method']})"] += 1
+                    print(f"  {cid[:30]:32} FOUND {res['found'][:80]}  {res['method']}, "
+                          f"{res['articles']} article link(s), feed {'yes' if res['feed'] else 'no'}"
+                          f"{', then ' + res['stop'] if res['stop'] else ''}")
+                    if a.write:
+                        rec, idx[cid] = probe_record(by_id[cid], body, entry, res, stamp)
+                        save(rec)
+                else:
+                    tally["stopped by the site" if res["stop"] else "none found"] += 1
+                    print(f"  {cid[:30]:32} {'STOP ' if res['stop'] else 'none '} {res['why'][:110]}")
+                    if a.write and entry is not None:
+                        idx[cid] = {**entry, "news_probed_on": stamp,
+                                    "news_probe_note": res["why"][:200]}
+                done += 1
+                if a.write and done % 25 == 0:
+                    save_index(idx)
+    finally:
+        _RUN_DEADLINE[0] = None
+    if a.write:
+        save_index(idx)
+    print("\n  total: " + (", ".join(f"{k} {v}" for k, v in sorted(tally.items())) or "nothing"))
+    for cid, why in raised[:10]:
+        print(f"      raised, nothing recorded: {cid}: {why}")
+    if not a.write:
+        print("\n  Re-run with --write to save what was found. No model was asked.")
+    return 0
 
 
 def main() -> int:
@@ -583,6 +1126,13 @@ def main() -> int:
                          "runs, and it is the whole cost argument: 4,259 "
                          "index pages answering 304 costs almost nothing, "
                          "where a full visit re-reads every site from the top.")
+    ap.add_argument("--probe-news", action="store_true",
+                    help="THE NEWSROOM PROBE: for companies with a website and no "
+                         "news page on file, ask the site's own sitemaps and the "
+                         "usual newsroom addresses (/newsroom, /news, /press...). "
+                         "No model, robots.txt at every hop; a 403, 429, 5xx or "
+                         "robots.txt refusal stops that site. Look only without "
+                         "--write. See probe_news")
     ap.add_argument("--skip-unread-days", type=int, default=7,
                     help="do not re-ask a host that would not answer within N days")
     ap.add_argument("--workers", type=int, default=4,
@@ -602,6 +1152,8 @@ def main() -> int:
         companies = list(companies.values())
     idx = index()
     today = dt.date.today()
+    if a.probe_news:
+        return probe_main(a, companies, idx)
 
     rows = [c for c in companies if c.get("id")]
     if a.id:

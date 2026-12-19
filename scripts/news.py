@@ -690,9 +690,11 @@ def check_news_item(item: dict, texts: dict[str, str], company: dict,
     floor = str(company.get("year_founded") or 2000)
     if date[:4] < str(floor)[:4] and date[:4] < "2000":
         return f"2. date {date} is before {floor}"
-    site_host = _host(company.get("website") or "")
-    h = _host(url)
-    if not site_host or not (h == site_host or h.endswith("." + site_host)):
+    if not own_domain(url, company.get("website") or ""):
+        try:
+            h = _host(url)
+        except ValueError:
+            h = url[:80]
         return f"3. {h!r} is not the company's own domain"
     if len(head) < MIN_HEAD or len(head) > MAX_HEAD:
         return f"4. headline length {len(head)} is outside {MIN_HEAD}..{MAX_HEAD}"
@@ -725,6 +727,19 @@ def check_news_item(item: dict, texts: dict[str, str], company: dict,
 def _host(u: str) -> str:
     h = (up.urlsplit(u or "").hostname or "").lower()
     return h[4:] if h.startswith("www.") else h
+
+
+def own_domain(url: str, website: str) -> bool:
+    """Whether `url` is on the company's own domain: the website's host, or a
+    subdomain of it, with or without www. THE DOOR'S RULE 3, in one place, so
+    the newsroom probe (fetch_profiles.probe_news) takes no page the door
+    would refuse every item of. An address that will not parse is on nobody's
+    domain."""
+    try:
+        site_host, h = _host(website or ""), _host(url or "")
+    except ValueError:
+        return False
+    return bool(site_host) and bool(h) and (h == site_host or h.endswith("." + site_host))
 
 
 def _norm_url(u: str) -> str:

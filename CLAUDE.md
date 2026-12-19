@@ -4116,6 +4116,43 @@ resolver) keep the fresher record AND every item the other side added since the 
 Checks: `check_news_reader_*`, `check_the_news_sweep_keeps_reader_items` and
 `check_the_merge_keeps_reader_items_through_a_sweep` in selftest.py.
 
+### The newsroom probe: where the homepage hid it (owner, 2026-12-19)
+
+After the first reader pass the owner said, verbatim: "push it when the tests pass. also
+thats nothing" - far too few companies had news. `fetch_profiles.visit()` finds a newsroom
+only where the HOMEPAGE links one in its server-rendered markup, so sites with a plain
+/newsroom (Axon) were filed `no_news_page`, and script-drawn homepages were
+filed `unread`. `fetch_profiles.py --probe-news` (plain code, NO MODEL, free but for the
+requests) takes companies with a website and no news page on file - `no_news_page`,
+`unread` for any reason but "no website on file", or never read (those get the normal
+`visit()` first) - and asks, at most `PROBE_REQUESTS` (13, robots.txt not counted) a site
+before the article hop: the sitemaps robots.txt names, then /sitemap.xml and
+/sitemap_index.xml (a newsroom index path they list, the shortest first), then /newsroom,
+/news, /press, /press-releases, /media, /company/news, /about/news, /about-us/news,
+/news-events, /resources/news, /blog. A page is taken only when it reads through `grab()`
+(robots.txt at every hop), lands on the company's own domain by the door's rule
+(`news.own_domain`; an off-domain hop is refused before it is sent), is not the homepage,
+has 200+ characters and links 3+ own-domain article-shaped pages or declares an own-domain
+feed with dated items; then the article hop and feed exactly as `visit()`. A robots.txt
+refusal, a 403, a 429, a 5xx or a host that will not connect STOPS THE SITE - no further
+request - and is recorded, never retried around; a site whose homepage already refused
+(403, 429, robots.txt) is not probed. `--write` merges into the record (about pages,
+website, every field kept), sets `no_news_page` false, `news_probed_on`,
+`news_probe_method` (sitemap / path / feed), moves a homepage `unread` to
+`homepage_unread` (news.extract reads `unread` as "nothing answered"), and the committed
+index carries the newsroom, so news.yml's `--news` sweep and `news_reader.py` read it like
+any other. A probe that finds nothing records `news_probed_on`; nobody is probed again
+within 30 days unless `--id` names them.
+
+    python3 scripts/fetch_profiles.py --probe-news --limit 10            # look only
+    python3 scripts/fetch_profiles.py --probe-news --write --workers 4 --budget-seconds 3000
+
+Checks: `check_the_probe_*`, `check_a_refusal_stops_the_probe_at_that_site`,
+`check_a_probe_keeps_what_the_record_already_held`,
+`check_a_company_never_read_is_visited_before_it_is_probed`,
+`check_a_company_probed_within_thirty_days_is_skipped`,
+`check_the_watch_sweep_rereads_a_probed_newsroom_from_the_index`.
+
 ## For exhibitors: what a seller needs to get on a floor (owner, 2026-10-27)
 
 "What other info can we take and include on the page? including links to

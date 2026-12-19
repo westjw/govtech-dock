@@ -125850,6 +125850,503 @@ def check_news_reader_with_no_key_asks_nothing() -> int:
     return errors
 
 
+# ------------------------------------------------------- the newsroom probe --
+# fetch_profiles.probe_news (owner, 2026-12-19: "push it when the tests pass.
+# also thats nothing"). Every check runs inside _np_sandbox: a fake web behind
+# ats._get (the REAL follow, robots asking and grab run over it), robots.txt
+# answered from a fixture, requests itself refusing to send anything, the
+# index and the bodies in a throwaway folder, and the real data/ compared
+# before and after. Fixture hosts are not reserved names, so robots.txt IS
+# asked for them, as it is for a real site.
+_NP_A = "https://www.probe-acme-fixture.com"
+
+
+def _np_page(host: str, n: int, feed: str | None = None, title: str = "News") -> str:
+    """A newsroom page on `host` linking `n` article-shaped pages, with
+    enough text to read, and a declared feed when `feed` names one."""
+    head = (f'<link rel="alternate" type="application/rss+xml" href="{feed}">' if feed else "")
+    items = "".join(f'<li><a href="{host}/news/acme-wins-county-contract-{i}">Acme wins county '
+                    f'contract number {i} for transit</a> <span>Dec {i + 1}, 2026</span></li>'
+                    for i in range(n))
+    filler = ("Acme Transit Software builds dispatch and scheduling software for counties, "
+              "cities and transit agencies across the country. ") * 3
+    return (f"<html><head><title>{title}</title>{head}</head><body><h1>{title}</h1>"
+            f"<p>{filler}</p><ul>{items}</ul></body></html>")
+
+
+def _np_feed(host: str) -> str:
+    return ('<?xml version="1.0"?><rss><channel>'
+            f'<item><title>Acme Wins Big County Contract For Transit</title>'
+            f'<link>{host}/news/acme-wins-big-county</link>'
+            '<pubDate>Tue, 15 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>')
+
+
+def _np_company(cid: str = "np-acme", site: str = _NP_A, **kw) -> dict:
+    return {"id": cid, "name": "Acme Transit Software", "website": site, **kw}
+
+
+class _NpResp:
+    def __init__(self, status, text, headers, url):
+        self.status_code, self.text, self.headers, self.url = status, text, headers, url
+
+    def close(self):
+        pass
+
+
+@contextlib.contextmanager
+def _np_sandbox(companies: list | None = None, index: dict | None = None,
+                bodies: dict | None = None):
+    """Yields st: web {url: (status, body[, location])}, robots {base: text},
+    asked [urls, robots.txt included, in order], net [anything that reached
+    requests], tmp, and run(argv) -> printed text of fetch_profiles.main."""
+    import admin
+    import fetch_profiles as fp
+    import requests
+    before = _data_fingerprint()
+    real_index = (DATA / "site_pages_index.json").read_bytes() \
+        if (DATA / "site_pages_index.json").exists() else None
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-newsprobe-"))
+    st = {"web": {}, "robots": {}, "asked": [], "net": [], "tmp": tmp,
+          "companies": list(companies or [_np_company()])}
+    (tmp / "site_pages").mkdir()
+    (tmp / "index.json").write_text(json.dumps(index or {}))
+    for cid, b in (bodies or {}).items():
+        (tmp / "site_pages" / f"{cid}.json").write_text(json.dumps(b))
+
+    def fake_get(url, *, fresh=False, **kw):
+        st["asked"].append(url)
+        spec = st["web"].get(url)
+        if spec is None:
+            raise ats.AtsError(f"HTTP 404 for {url}")
+        status, body = spec[0], spec[1]
+        if status == 429:
+            raise ats.RateLimited(url, None)
+        if status in ats.REDIRECTS:
+            return _NpResp(status, "", {"Location": spec[2]}, url)
+        if status != 200:
+            raise ats.AtsError(f"HTTP {status} for {url}")
+        return _NpResp(200, body, {}, url)
+
+    def fake_rules(base, fetch=None):
+        def ask(u):
+            st["asked"].append(u)
+            txt = st["robots"].get(base)
+            return (200, txt) if txt is not None else (404, "")
+        return _ROBOTS_RULES(base, ask)
+
+    def no_network(*a, **k):
+        st["net"].append(str(a[:2])[:120])
+        raise AssertionError("a newsroom probe check reached for the network")
+
+    keep = dict(get=ats._get, rules=robots._rules, rg=requests.get, rs=requests.Session.request,
+                dir=fp.DIR, index=fp.INDEX, root=fp.ROOT, rc=admin.read_companies, argv=sys.argv,
+                cache=dict(robots._CACHE), maps=dict(robots._SITEMAPS))
+    ats._get, robots._rules = fake_get, fake_rules
+    requests.get, requests.Session.request = no_network, no_network
+    # (ROOT too: main() names the bodies' folder relative to it)
+    fp.DIR, fp.INDEX, fp.ROOT = tmp / "site_pages", tmp / "index.json", tmp
+    admin.read_companies = lambda: [dict(c) for c in st["companies"]]
+    robots._CACHE.clear()
+    robots._SITEMAPS.clear()
+
+    def run(*argv):
+        sys.argv = ["fetch_profiles.py", *argv]
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            rc = fp.main()
+        st["rc"] = rc
+        return said.getvalue()
+    st["run"] = run
+    st["index_now"] = lambda: json.loads((tmp / "index.json").read_text())
+    st["body"] = lambda cid: (json.loads((tmp / "site_pages" / f"{cid}.json").read_text())
+                              if (tmp / "site_pages" / f"{cid}.json").exists() else None)
+    try:
+        yield st
+    finally:
+        ats._get, robots._rules = keep["get"], keep["rules"]
+        requests.get, requests.Session.request = keep["rg"], keep["rs"]
+        fp.DIR, fp.INDEX, fp.ROOT, admin.read_companies, sys.argv = (
+            keep["dir"], keep["index"], keep["root"], keep["rc"], keep["argv"])
+        robots._CACHE.clear()
+        robots._CACHE.update(keep["cache"])
+        robots._SITEMAPS.clear()
+        robots._SITEMAPS.update(keep["maps"])
+        shutil.rmtree(tmp, ignore_errors=True)
+        st["leaked"] = []
+        if st["net"]:
+            st["leaked"].append(f"reached requests: {st['net'][:3]}")
+        if _data_fingerprint() != before or (
+                real_index is not None
+                and (DATA / "site_pages_index.json").read_bytes() != real_index):
+            st["leaked"].append("the real data/ changed")
+        for why in st["leaked"]:
+            fail(f"newsroom probe check: {why}")
+
+
+def _np_host(u: str) -> str:
+    return (up.urlsplit(u).hostname or "").lower()
+
+
+def check_the_probe_never_takes_the_homepage_as_a_newsroom() -> int:
+    """A /news THAT REDIRECTS HOME IS NOT A NEWSROOM. Plenty of sites answer an
+    address they do not have by sending the reader to the front page, and a
+    front page that lists its three latest posts looks exactly like a
+    newsroom to a link count. Taken, the homepage would be filed as the
+    company's newsroom and re-read four times a day for nothing."""
+    import fetch_profiles as fp
+    errors = 0
+    with _np_sandbox() as st:
+        st["web"].update({
+            f"{_NP_A}/": (200, _np_page(_NP_A, 5, title="Home")),
+            f"{_NP_A}/newsroom": (301, "", f"{_NP_A}/"),
+            f"{_NP_A}/news": (302, "", "/index.html"),
+            f"{_NP_A}/index.html": (200, _np_page(_NP_A, 5, title="Home")),
+        })
+        res = fp.probe_news(_np_company())
+        if res["found"]:
+            errors += fail(f"the probe took {res['found']} as a newsroom: a /news that "
+                           f"redirects to the homepage is the homepage")
+        if "homepage" not in res["why"]:
+            errors += fail(f"the probe's note does not say the page was the homepage: {res['why']!r}")
+    errors += len(st["leaked"])
+    return errors
+
+
+def check_the_probe_never_follows_a_newsroom_off_the_companys_domain() -> int:
+    """A REDIRECT OFF THE COMPANY'S OWN DOMAIN IS REFUSED BEFORE IT IS SENT. A
+    /newsroom that 301s to a wire service or a parent company is somebody
+    else's words, and the door (news.own_domain) refuses every item on it
+    anyway; asking that host for anything - its robots.txt included - is a
+    request at a stranger's expense for nothing."""
+    import fetch_profiles as fp
+    errors = 0
+    wire = "https://newswire-probe-fixture.com"
+    with _np_sandbox() as st:
+        st["web"].update({
+            f"{_NP_A}/newsroom": (301, "", f"{wire}/acme"),
+            f"{wire}/acme": (200, _np_page(wire, 6)),
+        })
+        res = fp.probe_news(_np_company())
+        if res["found"]:
+            errors += fail(f"the probe took {res['found']}, which is off the company's domain")
+        off = [u for u in st["asked"] if _np_host(u).endswith("newswire-probe-fixture.com")]
+        if off:
+            errors += fail(f"the probe sent {len(off)} request(s) to a host off the company's "
+                           f"domain ({off[:2]}); the hop must be refused before it is sent")
+    errors += len(st["leaked"])
+    return errors
+
+
+def check_a_refusal_stops_the_probe_at_that_site() -> int:
+    """A ROBOTS.TXT REFUSAL, A 403, A 429 OR A 5XX STOPS THE SITE: no further
+    request goes to it, and the refusal is recorded (owner's ruling: never get
+    around a robots.txt refusal, a 403 or a 429). A 404 does not stop it -
+    most newsroom addresses are absent on most sites. With --write the index
+    records that the probe looked and why it stopped, and no_news_page stays
+    as it was."""
+    errors = 0
+    hosts = {"robots": "https://www.probe-robots-fixture.com",
+             "403": "https://www.probe-forbidden-fixture.com",
+             "429": "https://www.probe-slowdown-fixture.com",
+             "503": "https://www.probe-down-fixture.com"}
+    cos = [_np_company(f"np-{k}", h) for k, h in hosts.items()]
+    idx = {c["id"]: {"website": c["website"], "no_news_page": True, "news": [], "about": [],
+                     "fetched_on": "2026-11-01", "unread": None, "unread_on": None} for c in cos}
+    with _np_sandbox(cos, idx) as st:
+        st["robots"][hosts["robots"]] = "User-agent: *\nDisallow: /news\n"
+        st["web"][f"{hosts['403']}/newsroom"] = (403, "")
+        st["web"][f"{hosts['429']}/newsroom"] = (429, "")
+        st["web"][f"{hosts['503']}/sitemap.xml"] = (503, "")
+        for h in hosts.values():               # a good newsroom one step further on
+            st["web"][f"{h}/news"] = (200, _np_page(h, 6))
+        said = st["run"]("--probe-news", "--write", "--workers", "2")
+        now = st["index_now"]()
+        for k, h in hosts.items():
+            mine = [u for u in st["asked"] if _np_host(u) == _np_host(h)]
+            refused_at = {"robots": None, "403": f"{h}/newsroom", "429": f"{h}/newsroom",
+                          "503": f"{h}/sitemap.xml"}[k]
+            if refused_at and (refused_at not in mine or mine[-1] != refused_at):
+                errors += fail(f"probe, {k}: requests after the refusal at {refused_at}: "
+                               f"{mine[mine.index(refused_at) + 1:] if refused_at in mine else mine}")
+            if any(u.endswith(("/news", "/press", "/blog")) for u in mine):
+                errors += fail(f"probe, {k}: the site refused and was asked again: {mine}")
+            e = now.get(f"np-{k}") or {}
+            want = {"robots": "robots.txt", "403": "HTTP 403", "429": "HTTP 429",
+                    "503": "HTTP 503"}[k]
+            if e.get("news_probed_on") != dt.date.today().isoformat() or \
+                    want not in (e.get("news_probe_note") or ""):
+                errors += fail(f"probe, {k}: the index does not record the refusal "
+                               f"({e.get('news_probed_on')!r}, {e.get('news_probe_note')!r})")
+            if e.get("no_news_page") is not True or e.get("news"):
+                errors += fail(f"probe, {k}: a refused probe changed the record: {e}")
+        if "stopped by the site 4" not in said:
+            errors += fail(f"probe: the total does not count four stopped sites: {said[-300:]!r}")
+    errors += len(st["leaked"])
+    return errors
+
+
+def check_the_probe_needs_three_article_links_or_a_dated_feed() -> int:
+    """A PAGE IS A NEWSROOM ON EVIDENCE. A /news with two article links and no
+    feed is a landing page, a teaser, a nav stub - not taken. Three or more
+    article-shaped links of the company's own, or a feed of its own with dated
+    items, is evidence; the feed case is recorded as method 'feed'."""
+    import fetch_profiles as fp
+    errors = 0
+    b = "https://www.probe-feedonly-fixture.com"
+    with _np_sandbox() as st:
+        st["web"].update({
+            f"{_NP_A}/newsroom": (200, _np_page(_NP_A, 2)),
+            f"{_NP_A}/news": (200, _np_page(_NP_A, 2)),
+            f"{_NP_A}/press": (200, _np_page(_NP_A, 1)),
+            f"{b}/newsroom": (200, _np_page(b, 2)),
+            f"{b}/news": (200, _np_page(b, 2, feed=f"{b}/news/feed.xml")),
+            f"{b}/news/feed.xml": (200, _np_feed(b)),
+        })
+        res = fp.probe_news(_np_company())
+        if res["found"]:
+            errors += fail(f"the probe took {res['found']}, a page with fewer than three article "
+                           f"links and no feed")
+        res = fp.probe_news(_np_company("np-b", b))
+        if res["found"] != f"{b}/news" or res["method"] != "feed":
+            errors += fail(f"a page of two article links with a dated feed of its own: found "
+                           f"{res['found']!r} by {res['method']!r}, not {b}/news by 'feed'")
+        st["web"][f"{_NP_A}/press"] = (200, _np_page(_NP_A, 3))
+        res = fp.probe_news(_np_company())
+        if res["found"] != f"{_NP_A}/press" or res["method"] != "path" or res["articles"] != 3:
+            errors += fail(f"a page of three article links: found {res['found']!r} by "
+                           f"{res['method']!r} with {res['articles']} link(s)")
+    errors += len(st["leaked"])
+    return errors
+
+
+def check_the_probe_prefers_the_newsroom_a_sitemap_names() -> int:
+    """THE SITE'S OWN WORD FIRST. A sitemap that robots.txt names is the site
+    saying where its pages are, which a guessed path is not: its newsroom
+    index (the shortest newsroom-shaped path it lists, from the news child of
+    a sitemap index) is tried before any of the usual addresses, and a found
+    one means the guesses are never asked."""
+    import fetch_profiles as fp
+    errors = 0
+    with _np_sandbox() as st:
+        st["robots"][_NP_A] = f"User-agent: *\nAllow: /\nSitemap: {_NP_A}/sitemap-index.xml\n"
+        st["web"].update({
+            f"{_NP_A}/sitemap-index.xml": (200, (
+                "<?xml version='1.0'?><sitemapindex>"
+                f"<sitemap><loc>{_NP_A}/product-sitemap.xml</loc></sitemap>"
+                f"<sitemap><loc>{_NP_A}/news-sitemap.xml</loc></sitemap></sitemapindex>")),
+            f"{_NP_A}/news-sitemap.xml": (200, (
+                "<?xml version='1.0'?><urlset>"
+                f"<url><loc>{_NP_A}/resources/company/newsroom</loc></url>"
+                f"<url><loc>{_NP_A}/company/newsroom/</loc></url>"
+                f"<url><loc>{_NP_A}/company/newsroom/acme-wins-county-deal</loc></url>"
+                f"<url><loc>{_NP_A}/about</loc></url></urlset>")),
+            f"{_NP_A}/company/newsroom/": (200, _np_page(_NP_A, 4)),
+            f"{_NP_A}/resources/company/newsroom": (200, _np_page(_NP_A, 4)),
+            f"{_NP_A}/newsroom": (200, _np_page(_NP_A, 8)),
+        })
+        res = fp.probe_news(_np_company())
+        if res["found"] != f"{_NP_A}/company/newsroom/" or res["method"] != "sitemap":
+            errors += fail(f"the probe found {res['found']!r} by {res['method']!r}; the newsroom "
+                           f"the sitemap names ({_NP_A}/company/newsroom/) comes first")
+        if f"{_NP_A}/newsroom" in st["asked"] or f"{_NP_A}/product-sitemap.xml" in st["asked"]:
+            errors += fail("the probe guessed /newsroom (or read a product sitemap) after the "
+                           "site's own sitemap had named its newsroom")
+        if res["requests"] > fp.PROBE_REQUESTS:
+            errors += fail(f"the probe spent {res['requests']} requests before the article hop")
+    errors += len(st["leaked"])
+    return errors
+
+
+def check_a_probe_keeps_what_the_record_already_held() -> int:
+    """THE PROBE MERGES, IT NEVER REPLACES. An existing record's about pages,
+    website and every other field survive, in the body and in the committed
+    index; no_news_page turns false, news_probed_on and news_probe_method are
+    recorded, and a homepage that did not read (a script-drawn page) is kept
+    as homepage_unread - not left as `unread`, which news.extract reads as
+    "this site answered nothing" and would throw the newsroom away."""
+    errors = 0
+    today = dt.date.today().isoformat()
+    about = [{"url": f"{_NP_A}/about", "chars": 900, "sha": "abc123"}]
+    idx = {"np-acme": {"website": _NP_A, "no_news_page": True, "news": [], "about": about,
+                       "fetched_on": "2026-10-01", "unread": None, "unread_on": None,
+                       "kept_field": "stays"},
+           "np-dark": {"website": "https://www.probe-dark-fixture.com", "no_news_page": False,
+                       "news": [], "about": [], "fetched_on": "2026-10-01",
+                       "unread": "homepage: only 0 chars of text", "unread_on": "2026-10-01"}}
+    body = {"id": "np-acme", "name": "Acme Transit Software", "website": _NP_A,
+            "about": [{"url": f"{_NP_A}/about", "text": "x" * 900, "chars": 900, "sha": "abc123"}],
+            "news": [], "no_news_page": True, "description_seed": "kept"}
+    dark = "https://www.probe-dark-fixture.com"
+    cos = [_np_company(), _np_company("np-dark", dark)]
+    # (the body main() saved when the homepage did not read says so too)
+    dark_body = {"id": "np-dark", "website": dark, "about": [], "news": [],
+                 "unread": "homepage: only 0 chars of text", "unread_on": "2026-10-01"}
+    with _np_sandbox(cos, idx, {"np-acme": body, "np-dark": dark_body}) as st:
+        st["web"][f"{_NP_A}/news"] = (200, _np_page(_NP_A, 4))
+        st["web"][f"{dark}/newsroom"] = (200, _np_page(dark, 3))
+        st["run"]("--probe-news", "--write", "--workers", "1")
+        e, rec = st["index_now"]().get("np-acme") or {}, st["body"]("np-acme") or {}
+        if e.get("about") != about or e.get("website") != _NP_A or e.get("kept_field") != "stays":
+            errors += fail(f"probe --write lost what the index held: {e}")
+        if (rec.get("about") or [{}])[0].get("text") != "x" * 900 or \
+                rec.get("description_seed") != "kept":
+            errors += fail("probe --write lost what the stored body held")
+        rooms = [p for p in e.get("news") or [] if not p.get("from_index")]
+        if e.get("no_news_page") is not False or [p["url"] for p in rooms] != [f"{_NP_A}/news"] \
+                or e.get("news_probed_on") != today or e.get("news_probe_method") != "path":
+            errors += fail(f"probe --write did not record the newsroom: no_news_page "
+                           f"{e.get('no_news_page')!r}, rooms {rooms}, probed "
+                           f"{e.get('news_probed_on')!r} by {e.get('news_probe_method')!r}")
+        if not any(p.get("from_index") == f"{_NP_A}/news" for p in e.get("news") or []):
+            errors += fail("probe --write took no article hop from the newsroom")
+        d = st["index_now"]().get("np-dark") or {}
+        if d.get("unread") or (st["body"]("np-dark") or {}).get("unread") or "0 chars" not in (d.get("homepage_unread") or "") or \
+                not d.get("news"):
+            errors += fail(f"a newsroom under a script-drawn homepage: unread {d.get('unread')!r}, "
+                           f"homepage_unread {d.get('homepage_unread')!r}; news.extract reads "
+                           f"`unread` as a site that answered nothing")
+    errors += len(st["leaked"])
+    return errors
+
+
+def check_a_company_never_read_is_visited_before_it_is_probed() -> int:
+    """A COMPANY NOT IN THE INDEX GETS THE NORMAL visit() FIRST: its homepage,
+    its about pages, the newsroom its homepage links. The probe runs only when
+    that visit still found no news page - a homepage that links /newsroom
+    needs no guessing."""
+    errors = 0
+    b = "https://www.probe-quiet-fixture.com"
+    cos = [_np_company(), _np_company("np-quiet", b)]
+    with _np_sandbox(cos, {}) as st:
+        st["web"].update({
+            _NP_A: (200, _np_page(_NP_A, 0, title="Home").replace(
+                "<ul>", f'<ul><li><a href="{_NP_A}/newsroom">Newsroom</a></li>'
+                        f'<li><a href="{_NP_A}/about">About us</a></li>')),
+            f"{_NP_A}/about": (200, _np_page(_NP_A, 0, title="About")),
+            f"{_NP_A}/newsroom": (200, _np_page(_NP_A, 4)),
+            f"{_NP_A}/news": (200, _np_page(_NP_A, 4)),
+            b: (200, _np_page(b, 0, title="Home")),
+            f"{b}/news": (200, _np_page(b, 3)),
+        })
+        st["run"]("--probe-news", "--write", "--workers", "1")
+        now = st["index_now"]()
+        a, q = now.get("np-acme") or {}, now.get("np-quiet") or {}
+        if f"{_NP_A}/news" in st["asked"] or f"{_NP_A}/sitemap.xml" in st["asked"]:
+            errors += fail("a company never read was probed although visit() found the newsroom "
+                           "its homepage links")
+        if not a.get("about") or not [p for p in a.get("news") or [] if p.get("url") == f"{_NP_A}/newsroom"]:
+            errors += fail(f"a company never read was not visited first: {a}")
+        if a.get("news_probed_on"):
+            errors += fail("a company whose visit found its newsroom is recorded as probed")
+        if b not in st["asked"] or [p["url"] for p in q.get("news") or [] if not p.get("from_index")] \
+                != [f"{b}/news"] or q.get("news_probe_method") != "path" or not q.get("about"):
+            errors += fail(f"a never-read company with no newsroom link was not visited and then "
+                           f"probed: {q}")
+    errors += len(st["leaked"])
+    return errors
+
+
+def check_a_company_probed_within_thirty_days_is_skipped() -> int:
+    """A PROBE THAT FOUND NOTHING IS NOT REPEATED FOR 30 DAYS, unless --id names
+    the company: news_probed_on is recorded on every probe, found or not, and
+    the worklist leaves out a company probed within PROBE_DAYS. Also out: a
+    company with a news page on file, one hidden from the news, one whose
+    website is someone else's newsroom, and one whose homepage refused us."""
+    import fetch_profiles as fp
+    errors = 0
+    today = dt.date.today()
+    recent = (today - dt.timedelta(days=5)).isoformat()
+    old = (today - dt.timedelta(days=40)).isoformat()
+
+    def e(**kw):
+        return {"website": _NP_A, "no_news_page": True, "news": [], "about": [], "unread": None,
+                **kw}
+    cos = [_np_company(f"np-{k}") for k in ("recent", "old", "never", "has", "hidden", "refused")]
+    cos[4]["news_hidden"] = True
+    cos.append(_np_company("np-hosted", "https://bigparent-probe-fixture.com/acme-transit"))
+    idx = {"np-recent": e(news_probed_on=recent), "np-old": e(news_probed_on=old),
+           "np-never": e(), "np-has": e(no_news_page=False, news=[{"url": f"{_NP_A}/news"}]),
+           "np-hidden": e(), "np-hosted": e(),
+           "np-refused": e(no_news_page=False, unread=f"homepage: HTTP 403 for {_NP_A}")}
+    rows, _left = fp.probe_worklist(cos, idx, today)
+    got = [c["id"] for c in rows]
+    if got != ["np-never", "np-old"]:
+        errors += fail(f"probe worklist: {got}; want the never-probed then the 40-day-old one")
+    rows, _left = fp.probe_worklist(cos, idx, today, ["np-recent"])
+    if [c["id"] for c in rows] != ["np-recent"]:
+        errors += fail("probe worklist: --id naming a company probed 5 days ago did not include it")
+    # and a probe that finds nothing records the day, so the next run skips it
+    with _np_sandbox([_np_company("np-never")], {"np-never": e()}) as st:
+        st["run"]("--probe-news", "--write")
+        first = st["index_now"]().get("np-never") or {}
+        n = len(st["asked"])
+        st["run"]("--probe-news", "--write")
+        if first.get("news_probed_on") != today.isoformat() or first.get("no_news_page") is not True:
+            errors += fail(f"a probe that found nothing recorded {first}")
+        if len(st["asked"]) != n:
+            errors += fail("a company probed today was probed again on the next run")
+    errors += len(st["leaked"])
+    return errors
+
+
+def check_the_watch_sweep_rereads_a_probed_newsroom_from_the_index() -> int:
+    """THE COMMITTED INDEX CARRIES THE PROBED NEWSROOM, so the watch sweep in
+    CI - which holds no bodies, only data/site_pages_index.json - re-reads it
+    like any other newsroom (revisit_news), keeps it in the --news worklist,
+    and a later write keeps what the probe recorded."""
+    import fetch_profiles as fp
+    errors = 0
+    with _np_sandbox() as st:
+        st["web"][f"{_NP_A}/news"] = (200, _np_page(_NP_A, 3))
+        st["run"]("--probe-news", "--write")
+        entry = st["index_now"]().get("np-acme") or {}
+        st["asked"].clear()
+        rec = fp.revisit_news(_np_company(), {}, entry)        # no body: the CI state
+        if f"{_NP_A}/news" not in st["asked"]:
+            errors += fail(f"revisit_news did not re-read the probed newsroom from the committed "
+                           f"index alone (asked {st['asked'][:4]})")
+        again = fp.index_entry(rec, entry)
+        if again.get("news_probe_method") != "path" or not again.get("news_probed_on"):
+            errors += fail(f"a watch sweep's index entry forgot the probe: {again}")
+        st["asked"].clear()
+        st["run"]("--news", "--refetch", "--write")
+        if f"{_NP_A}/news" not in st["asked"]:
+            errors += fail("fetch_profiles --news (news.yml's step) did not re-read the probed newsroom")
+    errors += len(st["leaked"])
+    return errors
+
+
+def check_the_probe_checks_touch_no_network_and_no_data() -> int:
+    """THE PROBE'S CHECKS ASK NOTHING OF THE WEB AND WRITE NOTHING REAL, and a
+    look-only run writes nothing at all. Every fetch in a probe goes through
+    ats (robots.txt at every hop), so with ats._get and robots.txt faked and
+    requests refusing to send, a request that reaches requests is a fetch
+    that skipped robots.txt; and a run that changes data/ wrote where only
+    the sandbox may."""
+    errors = 0
+    b = "https://www.probe-quiet-fixture.com"
+    cos = [_np_company(), _np_company("np-new", b)]
+    idx = {"np-acme": {"website": _NP_A, "no_news_page": True, "news": [], "about": [],
+                       "unread": None}}
+    with _np_sandbox(cos, idx) as st:
+        st["robots"][_NP_A] = f"User-agent: *\nAllow: /\nSitemap: {_NP_A}/sitemap.xml\n"
+        st["web"].update({f"{_NP_A}/sitemap.xml": (200, "<urlset></urlset>"),
+                          f"{_NP_A}/news": (200, _np_page(_NP_A, 3)),
+                          b: (200, _np_page(b, 0, title="Home")),
+                          f"{b}/press": (200, _np_page(b, 3))})
+        before = (st["tmp"] / "index.json").read_bytes()
+        said = st["run"]("--probe-news", "--workers", "2")
+        if (st["tmp"] / "index.json").read_bytes() != before or \
+                list((st["tmp"] / "site_pages").iterdir()):
+            errors += fail("probe without --write wrote the index or a body")
+        if "FOUND" not in said or "LOOKING ONLY" not in said:
+            errors += fail(f"probe look-only output: {said[-300:]!r}")
+        st["run"]("--probe-news", "--write", "--workers", "2")
+        if st["net"]:
+            errors += fail(f"the probe reached requests directly: {st['net'][:2]}")
+    errors += len(st["leaked"])
+    return errors
+
+
 def main() -> int:
     errors = 0
     # THE SUITE MUST NOT WRITE TO WHAT IT CHECKS. Two checks stub write_atomic
@@ -127111,6 +127608,16 @@ def main() -> int:
     errors += check_news_reader_land_merges_and_is_idempotent()
     errors += check_the_news_sweep_keeps_reader_items()
     errors += check_news_reader_with_no_key_asks_nothing()
+    errors += check_the_probe_never_takes_the_homepage_as_a_newsroom()
+    errors += check_the_probe_never_follows_a_newsroom_off_the_companys_domain()
+    errors += check_a_refusal_stops_the_probe_at_that_site()
+    errors += check_the_probe_needs_three_article_links_or_a_dated_feed()
+    errors += check_the_probe_prefers_the_newsroom_a_sitemap_names()
+    errors += check_a_probe_keeps_what_the_record_already_held()
+    errors += check_a_company_never_read_is_visited_before_it_is_probed()
+    errors += check_a_company_probed_within_thirty_days_is_skipped()
+    errors += check_the_watch_sweep_rereads_a_probed_newsroom_from_the_index()
+    errors += check_the_probe_checks_touch_no_network_and_no_data()
     errors += check_the_merge_keeps_reader_items_through_a_sweep()
     errors += check_a_web_competitor_needs_a_source_somebody_fetched()
     errors += check_the_watch_sweep_works_without_the_bodies()
