@@ -125983,6 +125983,31 @@ def check_news_reader_asks_again_only_on_its_own_cut() -> int:
     return errors
 
 
+def check_a_day_first_date_takes_its_ordinal() -> int:
+    """"5th October 2026" IS A DATE, AS "October 5th, 2026" ALWAYS WAS.
+
+    The day-first form refused an ordinal, so newsrooms printing "12th
+    November 2026" beside each release lost every item for "no date". The
+    forms that would need a guess stay refused: a two-digit year, a dotted or
+    dashed day and month (which comes first is the site's convention, not
+    printed), a month with no day, a day with no year."""
+    import news
+    errors = 0
+    want = {"5th October 2026": "2026-10-05", "1st of May, 2026": "2026-05-01",
+            "22nd Sep 2026": "2026-09-22", "3rd June 2026": "2026-06-03",
+            "October 5th, 2026": "2026-10-05", "5 October 2026": "2026-10-05",
+            "Published 12th November 2026 by Acme": "2026-11-12",
+            "12/5/25": None, "05.12.2026": None, "12-05-2026": None, "November 2026": None,
+            "Oct 5": None, "5th October": None, "31st February 2026": None}
+    for s, iso in want.items():
+        if news.parse_date(s) != iso:
+            errors += fail(f"news.parse_date({s!r}) is {news.parse_date(s)!r}, not {iso!r}")
+    head = news.LEAD_DATE.sub("", "5th October 2026 | Acme Opens A New Office In Ohio")
+    if head != "Acme Opens A New Office In Ohio":
+        errors += fail(f"news.LEAD_DATE left {head!r} in front of a headline")
+    return errors
+
+
 def check_news_reader_with_no_key_asks_nothing() -> int:
     """NO KEY IS NOT AN ERROR, AND IT COSTS NOTHING (llm.py's rule): a read with
     no key fetches nothing, asks nothing, writes no staging file and says so. A
@@ -128587,6 +128612,7 @@ def main() -> int:
     errors += check_the_news_sweep_keeps_reader_items()
     errors += check_news_reader_asks_a_cut_off_answer_once_more()
     errors += check_news_reader_asks_again_only_on_its_own_cut()
+    errors += check_a_day_first_date_takes_its_ordinal()
     errors += check_news_reader_with_no_key_asks_nothing()
     errors += check_the_probe_never_takes_the_homepage_as_a_newsroom()
     errors += check_the_probe_never_follows_a_newsroom_off_the_companys_domain()

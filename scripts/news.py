@@ -56,7 +56,10 @@ MONTHS = {m: i for i, m in enumerate(
     ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
 TEXT_DATE = re.compile(
     r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b"
-    r"|\b(\d{1,2})\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(\d{4})\b",
+    # THE DAY FIRST TAKES ITS ORDINAL TOO: "5th October 2026" and "1st of May, 2026"
+    # are printed as plainly as "October 5th, 2026", which always parsed. Found
+    # 12-19 on newsrooms the reader listed and the door refused for "no date".
+    r"|\b(\d{1,2})(?:st|nd|rd|th)?(?:\s+of)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,?\s+(\d{4})\b",
     re.I)
 # NOT \b AFTER THE DAY. A JSON-LD date is "2026-06-24T14:47:57+00:00", and
 # between "4" and "T" there is no word boundary, so every ISO timestamp on
@@ -361,7 +364,7 @@ INNER = re.compile(r"<[^>]+>")
 LEAD_DATE = re.compile(
     r"^(?:\d{1,2}/\d{1,2}/\d{2,4}|20\d\d-\d\d-\d\d|"
     r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+20\d\d|"
-    r"\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,?\s+20\d\d)"
+    r"\d{1,2}(?:st|nd|rd|th)?(?:\s+of)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,?\s+20\d\d)"
     r"[\s|·\u2013\u2014-]*", re.I)
 # "5 mins read", "7 min read" - a reading-time chip the card prints beside the
 # headline. It is not part of the story, and on sites that put it first it was
