@@ -4125,24 +4125,35 @@ only where the HOMEPAGE links one in its server-rendered markup, so sites with a
 filed `unread`. `fetch_profiles.py --probe-news` (plain code, NO MODEL, free but for the
 requests) takes companies with a website and no news page on file - `no_news_page`,
 `unread` for any reason but "no website on file", or never read (those get the normal
-`visit()` first) - and asks, at most `PROBE_REQUESTS` (13, robots.txt not counted) a site
+`visit()` first) - and asks, at most `PROBE_REQUESTS` (24, robots.txt not counted) a site
 before the article hop: the sitemaps robots.txt names, then /sitemap.xml and
-/sitemap_index.xml (a newsroom index path they list, the shortest first), then /newsroom,
-/news, /press, /press-releases, /media, /company/news, /about/news, /about-us/news,
-/news-events, /resources/news, /blog. A page is taken only when it reads through `grab()`
+/sitemap_index.xml (a newsroom index path they list, the shortest first), then the
+`PROBE_PATHS` (18, ordered by how often the index's homepage-linked newsrooms sit there:
+/newsroom, /news, /press, /press-releases, /blog, /insights, /resources/blog, then the
+subdomains, then /media ... /resources) and the `PROBE_SUBDOMAINS` blog., news., newsroom.,
+press. of the website's host without www. (asked at their roots, method `subdomain`). A
+blog or case-study list on the company's own site is news (owner, 2026-12-19: "keep
+blogs"). A page is taken only when it reads through `grab()`
 (robots.txt at every hop), lands on the company's own domain by the door's rule
-(`news.own_domain`; an off-domain hop is refused before it is sent), is not the homepage,
+(`news.own_domain`; an off-domain hop is refused before it is sent), is not the homepage
+(a subdomain's root "/" is not the homepage for its path; one with the homepage's text is),
 has 200+ characters and links 3+ own-domain article-shaped pages or declares an own-domain
 feed with dated items; then the article hop and feed exactly as `visit()`. A robots.txt
 refusal, a 403, a 429, a 5xx or a host that will not connect STOPS THE SITE - no further
 request - and is recorded, never retried around; a site whose homepage already refused
-(403, 429, robots.txt) is not probed. `--write` merges into the record (about pages,
+(403, 429, robots.txt) is not probed. A GUESSED SUBDOMAIN that is not there (no such name,
+connection refused, a certificate for another host, no connection in time: `absent_host`,
+and only when the failing hop is on that subdomain) is noted and the next address asked;
+its 202/403/429/5xx or robots.txt refusal (asked per host) stops the whole site. `--write` merges into the record (about pages,
 website, every field kept), sets `no_news_page` false, `news_probed_on`,
 `news_probe_method` (sitemap / path / feed), moves a homepage `unread` to
 `homepage_unread` (news.extract reads `unread` as "nothing answered"), and the committed
 index carries the newsroom, so news.yml's `--news` sweep and `news_reader.py` read it like
-any other. A probe that finds nothing records `news_probed_on`; nobody is probed again
-within 30 days unless `--id` names them.
+any other. A probe that finds nothing records `news_probed_on` and `news_probe_v`
+(`PROBE_VERSION`, 2 since the wider list; a PROBE_FIELD, kept by `--refetch` and
+write_profiles); nobody is probed again within 30 days unless `--id` names them - or an
+older probe (v1 or no stamp) found nothing and the site did not stop it (`reprobe`: never a
+"stopped at ..." or "visit stopped" note). On the 12-19 index that re-asks 497 of the 593.
 
     python3 scripts/fetch_profiles.py --probe-news --limit 10            # look only
     python3 scripts/fetch_profiles.py --probe-news --write --workers 4 --budget-seconds 3000
@@ -4169,7 +4180,12 @@ Checks: `check_the_probe_*`, `check_a_refusal_stops_the_probe_at_that_site`,
 `check_a_company_never_read_is_visited_before_it_is_probed`,
 `check_a_company_probed_within_thirty_days_is_skipped`,
 `check_the_watch_sweep_rereads_a_probed_newsroom_from_the_index`,
-`check_the_watch_sweep_rereads_a_probed_feed`.
+`check_the_watch_sweep_rereads_a_probed_feed`,
+`check_the_probe_finds_a_blog_on_its_own_subdomain`,
+`check_a_missing_subdomain_does_not_stop_the_probe`,
+`check_a_refusal_on_a_subdomain_stops_the_whole_site`,
+`check_the_worklist_reprobes_what_an_older_probe_missed`,
+`check_the_wider_probe_holds_its_request_cap`.
 
 ## For exhibitors: what a seller needs to get on a floor (owner, 2026-10-27)
 

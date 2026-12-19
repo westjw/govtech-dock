@@ -125981,6 +125981,10 @@ class _NpResp:
 def _np_sandbox(companies: list | None = None, index: dict | None = None,
                 bodies: dict | None = None):
     """Yields st: web {url: (status, body[, location])}, robots {base: text},
+    dead {host: the requests exception a connection to it raises - a name
+    that does not resolve, a refused connection, a bad certificate - raised
+    for its robots.txt and its pages alike; or {url: that exception} for one
+    address alone},
     asked [urls, robots.txt included, in order], net [anything that reached
     requests], read {url: bytes a streamed answer handed out}, tmp, and
     run(argv) -> printed text of fetch_profiles.main. Both of ats's senders
@@ -125994,8 +125998,13 @@ def _np_sandbox(companies: list | None = None, index: dict | None = None,
     real_index = (DATA / "site_pages_index.json").read_bytes() \
         if (DATA / "site_pages_index.json").exists() else None
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-newsprobe-"))
-    st = {"web": {}, "robots": {}, "asked": [], "net": [], "tmp": tmp, "read": {},
+    st = {"web": {}, "robots": {}, "dead": {}, "asked": [], "net": [], "tmp": tmp, "read": {},
           "companies": list(companies or [_np_company()])}
+
+    def dead(url):
+        exc = st["dead"].get(url) or st["dead"].get((up.urlsplit(url).hostname or "").lower())
+        if exc is not None:
+            raise ats.AtsError(f"network error: {exc}") from exc
     (tmp / "site_pages").mkdir()
     (tmp / "index.json").write_text(json.dumps(index or {}))
     for cid, b in (bodies or {}).items():
@@ -126003,6 +126012,7 @@ def _np_sandbox(companies: list | None = None, index: dict | None = None,
 
     def fake_get(url, *, fresh=False, **kw):
         st["asked"].append(url)
+        dead(url)
         spec = st["web"].get(url)
         if spec is None:
             raise ats.AtsError(f"HTTP 404 for {url}")
@@ -126018,6 +126028,7 @@ def _np_sandbox(companies: list | None = None, index: dict | None = None,
     def fake_one(url, **kw):
         # one request, no redirects followed, the status handed back as is
         st["asked"].append(url)
+        dead(url)
         spec = st["web"].get(url)
         if spec is None:
             return _NpResp(404, "", {}, url, st["read"])
@@ -126028,6 +126039,9 @@ def _np_sandbox(companies: list | None = None, index: dict | None = None,
     def fake_rules(base, fetch=None):
         def ask(u):
             st["asked"].append(u)
+            exc = st["dead"].get((up.urlsplit(u).hostname or "").lower())
+            if exc is not None:
+                raise exc
             txt = st["robots"].get(base)
             return (200, txt) if txt is not None else (404, "")
         return _ROBOTS_RULES(base, ask)
@@ -126361,7 +126375,8 @@ def check_a_company_probed_within_thirty_days_is_skipped() -> int:
     cos = [_np_company(f"np-{k}") for k in ("recent", "old", "never", "has", "hidden", "refused")]
     cos[4]["news_hidden"] = True
     cos.append(_np_company("np-hosted", "https://bigparent-probe-fixture.com/acme-transit"))
-    idx = {"np-recent": e(news_probed_on=recent), "np-old": e(news_probed_on=old),
+    idx = {"np-recent": e(news_probed_on=recent, news_probe_v=fp.PROBE_VERSION),
+           "np-old": e(news_probed_on=old),
            "np-never": e(), "np-has": e(no_news_page=False, news=[{"url": f"{_NP_A}/news"}]),
            "np-hidden": e(), "np-hosted": e(),
            "np-refused": e(no_news_page=False, unread=f"homepage: HTTP 403 for {_NP_A}")}
@@ -126460,6 +126475,14 @@ def _np_wp(host: str, title: str, posts: int = 0, feed: str | None = None) -> st
 
 def _np_mine(st: dict, host: str, robots_too: bool = False) -> list:
     return [u for u in st["asked"] if _np_host(u) == _np_host(host)
+            and (robots_too or not u.endswith("/robots.txt"))]
+
+
+def _np_own(st: dict, site: str, robots_too: bool = False) -> list:
+    """What was asked of the company's own domain: its host and every
+    subdomain of it (the probe's guessed blog., news. ... included)."""
+    import news
+    return [u for u in st["asked"] if news.own_domain(u, site)
             and (robots_too or not u.endswith("/robots.txt"))]
 
 
@@ -126787,17 +126810,20 @@ def check_the_probe_counts_every_request_and_caps_sitemaps() -> int:
     errors = 0
     with _np_sandbox() as st:
         res = fp.probe_news(_np_company())
-        if res["requests"] != fp.PROBE_REQUESTS or len(_np_mine(st, _NP_A)) != fp.PROBE_REQUESTS:
+        if res["requests"] != fp.PROBE_REQUESTS or len(_np_own(st, _NP_A)) != fp.PROBE_REQUESTS:
             errors += fail(f"probe, all 404: {res['requests']} counted, "
-                           f"{len(_np_mine(st, _NP_A))} sent; want {fp.PROBE_REQUESTS} of each")
+                           f"{len(_np_own(st, _NP_A))} sent; want {fp.PROBE_REQUESTS} of each")
     errors += len(st["leaked"])
     with _np_sandbox() as st:
         for p in fp.PROBE_PATHS + ("/sitemap.xml", "/sitemap_index.xml"):
             st["web"][_NP_A + p] = (301, "", f"{_NP_A}{p}-moved")
             st["web"][f"{_NP_A}{p}-moved"] = (301, "", f"{_NP_A}{p}-moved-again")
+        for u in fp.subdomain_roots(_NP_A):
+            st["web"][u] = (301, "", f"{u}moved")
+            st["web"][f"{u}moved"] = (301, "", f"{u}moved-again")
         res = fp.probe_news(_np_company())
-        if len(_np_mine(st, _NP_A)) > fp.PROBE_REQUESTS:
-            errors += fail(f"probe, redirect chains: {len(_np_mine(st, _NP_A))} requests sent "
+        if len(_np_own(st, _NP_A)) > fp.PROBE_REQUESTS:
+            errors += fail(f"probe, redirect chains: {len(_np_own(st, _NP_A))} requests sent "
                            f"(cap {fp.PROBE_REQUESTS}); a redirect hop is a request")
     errors += len(st["leaked"])
     with _np_sandbox() as st:
@@ -126835,6 +126861,285 @@ def check_the_probe_counts_every_request_and_caps_sitemaps() -> int:
         errors += len(st["leaked"])
     finally:
         fp.PROBE_SITEMAP_BYTES = cap
+    return errors
+
+
+_NP_BLOG = "https://blog.probe-acme-fixture.com"
+
+
+def _np_no_host(host: str, how: str = "dns"):
+    """The requests exception a connection to `host` raises when it is not
+    there: no such name, a refused connection, a certificate for another
+    host - in requests' own words."""
+    import requests
+    if how == "dns":
+        return requests.exceptions.ConnectionError(
+            f"HTTPSConnectionPool(host='{host}', port=443): Max retries exceeded with url: / "
+            f"(Caused by NameResolutionError(\"Failed to resolve '{host}' ([Errno 8] nodename "
+            f"nor servname provided, or not known)\"))")
+    if how == "refused":
+        return requests.exceptions.ConnectionError(
+            f"HTTPSConnectionPool(host='{host}', port=443): Max retries exceeded with url: / "
+            f"(Caused by NewConnectionError('Failed to establish a new connection: "
+            f"[Errno 61] Connection refused'))")
+    if how == "tls":
+        return requests.exceptions.SSLError(
+            f"HTTPSConnectionPool(host='{host}', port=443): Max retries exceeded with url: / "
+            f"(Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] "
+            f"certificate verify failed: Hostname mismatch, certificate is not valid for "
+            f"'{host}'.\")))")
+    return requests.exceptions.ReadTimeout(
+        f"HTTPSConnectionPool(host='{host}', port=443): Read timed out. (read timeout=20)")
+
+
+def check_the_probe_finds_a_blog_on_its_own_subdomain() -> int:
+    """A BLOG ON blog.<the company's domain> IS THE COMPANY'S NEWS (owner,
+    2026-12-19: "keep blogs"). The probe asks the subdomains newsrooms and
+    blogs live on - blog., news., newsroom., press. - at their roots, judged
+    exactly as a path is: robots.txt of THAT host asked first, own domain, not
+    the homepage, 200+ characters, 3+ own-domain article links. A subdomain's
+    root is not the homepage for having the path "/" - but one that answers
+    with the homepage's own text is, and one that redirects to the front page
+    is. With --write the record says how it was found (method 'subdomain')
+    and which probe looked (news_probe_v)."""
+    import fetch_profiles as fp
+    errors = 0
+    today = dt.date.today().isoformat()
+    root = f"{_NP_BLOG}/"
+    if root not in fp.subdomain_roots(_NP_A) or fp.is_home(root, _NP_A):
+        errors += fail(f"probe: {root} is not a subdomain guess for {_NP_A}, or is taken for "
+                       f"its homepage ({fp.subdomain_roots(_NP_A)})")
+    idx = {"np-acme": {"website": _NP_A, "no_news_page": True, "news": [], "about": [],
+                       "fetched_on": "2026-10-01", "unread": None, "unread_on": None}}
+    with _np_sandbox(index=idx) as st:
+        st["web"][root] = (200, _np_page(_NP_BLOG, 4, title="The Acme blog"))
+        res = fp.probe_news(_np_company())
+        if res["found"] != root or res["method"] != "subdomain" or res["articles"] != 4:
+            errors += fail(f"probe: a blog on {root} was not taken ({res['found']!r} by "
+                           f"{res['method']!r}: {res['why'][:160]})")
+        robots_at = f"{_NP_BLOG}/robots.txt"
+        if robots_at not in st["asked"] or st["asked"].index(robots_at) > st["asked"].index(root):
+            errors += fail(f"probe: the blog subdomain was read before its own robots.txt was "
+                           f"asked ({[u for u in st['asked'] if 'blog.' in u][:3]})")
+        if not any(p.get("from_index") == root and p["url"].startswith(_NP_BLOG)
+                   for p in res["news"]):
+            errors += fail("probe: no article hop from the blog on its subdomain")
+        st["asked"].clear()
+        st["run"]("--probe-news", "--write")
+        e = st["index_now"]().get("np-acme") or {}
+        rooms = [p["url"] for p in e.get("news") or [] if not p.get("from_index")]
+        if rooms != [root] or e.get("news_probe_method") != "subdomain" or \
+                e.get("no_news_page") is not False or e.get("news_probed_on") != today or \
+                e.get("news_probe_v") != fp.PROBE_VERSION:
+            errors += fail(f"probe --write: the subdomain blog is not recorded: rooms {rooms}, "
+                           f"{e.get('news_probe_method')!r}, v {e.get('news_probe_v')!r}")
+    errors += len(st["leaked"])
+    # the homepage under a subdomain's name is still the homepage
+    front = _np_page(_NP_A, 5, title="Home")
+    sha = hashlib.sha256(fp.text_of(front).encode("utf-8")).hexdigest()[:16]
+    paths = fp.PROBE_PATHS
+    try:
+        fp.PROBE_PATHS = ()                                # (the subdomains' notes alone)
+        with _np_sandbox() as st:
+            st["web"][root] = (200, front)                 # a catch-all: the front page's text
+            st["web"]["https://news.probe-acme-fixture.com/"] = (301, "", f"{_NP_A}/")
+            st["web"][f"{_NP_A}/"] = (200, front)
+            res = fp.probe_news(_np_company(), sha)
+            if res["found"] or "blog.probe-acme-fixture.com/: is the homepage" not in res["why"] \
+                    or "news.probe-acme-fixture.com/: is the homepage" not in res["why"]:
+                errors += fail(f"probe: a subdomain answering with the homepage (its text, or a "
+                               f"redirect to it) was taken: {res['found']!r} ({res['why'][:200]})")
+        errors += len(st["leaked"])
+    finally:
+        fp.PROBE_PATHS = paths
+    return errors
+
+
+def check_a_missing_subdomain_does_not_stop_the_probe() -> int:
+    """A GUESSED SUBDOMAIN THAT IS NOT THERE IS AN ANSWER, NOT A REFUSAL. Most
+    companies have no blog. or press. host: the name does not resolve, the
+    connection is refused, or the certificate names another host. Stopping
+    the site there (as a host that will not connect does) would end every
+    probe at its first subdomain guess, so the probe notes it and asks the
+    next address. A read that timed out is a host that is there and did not
+    answer: that still stops the site, and so does the site's OWN host
+    failing to connect."""
+    import fetch_profiles as fp
+    errors = 0
+    subs = [f"{k}.probe-acme-fixture.com" for k in ("blog", "news", "newsroom", "press")]
+    later = f"{_NP_A}/company/newsroom"
+    if fp.PROBE_PATHS.index("/company/newsroom") < fp.PROBE_SUBDOMAINS_AT:
+        errors += fail("probe: /company/newsroom is asked before the subdomains; this check "
+                       "needs a path after them")
+    with _np_sandbox() as st:
+        for h, how in zip(subs, ("dns", "refused", "tls", "dns")):
+            st["dead"][h] = _np_no_host(h, how)
+        st["web"][later] = (200, _np_page(_NP_A, 4))
+        res = fp.probe_news(_np_company())
+        if res["stop"] or res["found"] != later:
+            errors += fail(f"probe: a guessed subdomain that is not there stopped the site or "
+                           f"hid the newsroom after it (stop {res['stop']!r}, found "
+                           f"{res['found']!r}: {res['why'][:160]})")
+        for h in subs:
+            if f"https://{h}/robots.txt" not in st["asked"]:
+                errors += fail(f"probe: the subdomain {h} was never asked")
+    errors += len(st["leaked"])
+    # a subdomain that connected and then hung: it is there; the site stops
+    with _np_sandbox() as st:
+        st["dead"][subs[0]] = _np_no_host(subs[0], "timeout")
+        st["web"][later] = (200, _np_page(_NP_A, 4))
+        res = fp.probe_news(_np_company())
+        if not res["stop"] or res["found"] or later in st["asked"]:
+            errors += fail(f"probe: a read timeout on a guessed subdomain did not stop the site "
+                           f"(stop {res['stop']!r}, found {res['found']!r})")
+    errors += len(st["leaked"])
+    # a subdomain that redirects to the site's own host, where the connection
+    # fails: the failure is the site's own host's, and stops it
+    with _np_sandbox() as st:
+        moved = f"{_NP_A}/from-the-blog"
+        st["web"][f"{_NP_BLOG}/"] = (301, "", moved)
+        st["dead"][moved] = _np_no_host(_np_host(_NP_A), "refused")
+        st["web"][later] = (200, _np_page(_NP_A, 4))
+        res = fp.probe_news(_np_company())
+        if not res["stop"] or res["found"] or later in st["asked"]:
+            errors += fail(f"probe: the site's own host failing to connect, reached by a "
+                           f"subdomain's redirect, did not stop the site (stop {res['stop']!r})")
+    errors += len(st["leaked"])
+    # the site's own host failing to connect still stops it
+    with _np_sandbox() as st:
+        st["dead"][_np_host(_NP_A)] = _np_no_host(_np_host(_NP_A), "refused")
+        res = fp.probe_news(_np_company())
+        if not res["stop"] or len(_np_own(st, _NP_A, robots_too=True)) != 1:
+            errors += fail(f"probe: the company's own host refusing connections did not stop the "
+                           f"site at once (stop {res['stop']!r}, "
+                           f"{len(_np_own(st, _NP_A, robots_too=True))} request(s))")
+    errors += len(st["leaked"])
+    if not fp.absent_host(ats.AtsError("network error: robots.txt on blog.x.com did not "
+                                       "answer (ConnectionError)")) \
+            or fp.absent_host(ats.AtsError("HTTP 403 for https://blog.x.com/")) \
+            or fp.absent_host(None):
+        errors += fail("absent_host: robots.py's 'did not answer (ConnectionError)' is a host "
+                       "that is not there; a 403 or nothing at all is not")
+    return errors
+
+
+def check_a_refusal_on_a_subdomain_stops_the_whole_site() -> int:
+    """A SUBDOMAIN'S REFUSAL IS THE COMPANY'S REFUSAL. blog.<domain> answering
+    403, 429, a 5xx or a 202 wall, or its robots.txt refusing us, stops the
+    whole site exactly as the site's own host saying so would: no further
+    address, path or subdomain, is asked, and the reason is recorded."""
+    import fetch_profiles as fp
+    errors = 0
+    root = f"{_NP_BLOG}/"
+    later = f"{_NP_A}/company/newsroom"
+    for k in ("403", "429", "503", "202", "robots"):
+        with _np_sandbox() as st:
+            if k == "robots":
+                st["robots"][_NP_BLOG] = "User-agent: *\nDisallow: /\n"
+            else:
+                st["web"][root] = (int(k), "")
+            st["web"][later] = (200, _np_page(_NP_A, 4))
+            res = fp.probe_news(_np_company())
+            own = _np_own(st, _NP_A, robots_too=True)
+            want = "robots.txt" if k == "robots" else f"HTTP {k}"
+            after = own[own.index(f"{_NP_BLOG}/robots.txt") + (1 if k == "robots" else 2):] \
+                if f"{_NP_BLOG}/robots.txt" in own else own
+            if want not in str(res["stop"]) or res["found"] or after:
+                errors += fail(f"probe: blog subdomain {k}: the site was not stopped (stop "
+                               f"{res['stop']!r}, found {res['found']!r}, asked after: {after[:3]})")
+        errors += len(st["leaked"])
+    return errors
+
+
+def check_the_worklist_reprobes_what_an_older_probe_missed() -> int:
+    """THE WIDER PROBE ASKS AGAIN WHERE AN OLDER ONE FOUND NOTHING (owner,
+    2026-12-19: "keep going"). news_probe_v records which probe looked; a
+    company an older probe (or one before the field) found nothing for is on
+    the worklist inside PROBE_DAYS. Not one the site stopped ("stopped at
+    ...", "visit stopped: ..."), not one whose homepage refused us, not one
+    the current probe already looked at. The field survives --refetch and the
+    write-up run like the other probe fields."""
+    import fetch_profiles as fp
+    errors = 0
+    today = dt.date.today()
+    recent = (today - dt.timedelta(days=3)).isoformat()
+
+    def e(**kw):
+        return {"website": _NP_A, "no_news_page": True, "news": [], "about": [], "unread": None,
+                "news_probed_on": recent, **kw}
+    idx = {"np-old": e(news_probe_note="/newsroom: HTTP 404 for x; /news: HTTP 404 (13 request(s))"),
+           "np-old-v1": e(news_probe_v=1, news_probe_note="nothing answered (13 request(s))"),
+           "np-stopped": e(news_probe_note=f"stopped at {_NP_A}/press: HTTP 403"),
+           "np-visit": e(news_probe_note="visit stopped: HTTP 429"),
+           "np-fresh": e(news_probe_v=fp.PROBE_VERSION, news_probe_note="nothing answered"),
+           "np-refused": e(no_news_page=False, unread=f"homepage: HTTP 403 for {_NP_A}")}
+    cos = [_np_company(cid) for cid in idx]
+    rows, left = fp.probe_worklist(cos, idx, today)
+    got = sorted(c["id"] for c in rows)
+    if got != ["np-old", "np-old-v1"]:
+        errors += fail(f"probe worklist: {got} (left out {left}); want only the two an older "
+                       f"probe found nothing for - not the stopped, the refused or the fresh one")
+    # the field is kept by every later run, like the other probe fields
+    rec = {"id": "np-fresh", "website": _NP_A, "news": [], "about": []}
+    if fp.index_entry(rec, idx["np-fresh"]).get("news_probe_v") != fp.PROBE_VERSION:
+        errors += fail("index_entry: a later run forgot news_probe_v")
+    # and a run records the current version, so the next run skips it
+    with _np_sandbox([_np_company("np-old")], {"np-old": idx["np-old"]}) as st:
+        st["run"]("--probe-news", "--write")
+        first = st["index_now"]().get("np-old") or {}
+        n = len(st["asked"])
+        st["run"]("--probe-news", "--write")
+        if not n or first.get("news_probe_v") != fp.PROBE_VERSION or \
+                first.get("news_probed_on") != today.isoformat():
+            errors += fail(f"probe: the older probe's company was not probed again and stamped "
+                           f"({n} request(s), {first.get('news_probe_v')!r}, "
+                           f"{first.get('news_probed_on')!r})")
+        if len(st["asked"]) != n:
+            errors += fail("probe: a company the current probe looked at today was probed again")
+    errors += len(st["leaked"])
+    return errors
+
+
+def check_the_wider_probe_holds_its_request_cap() -> int:
+    """THE WIDER LIST STILL FITS ITS CAP, AND THE CAP HOLDS. Both sitemap
+    guesses, every path and every subdomain guess are 24 requests, written
+    out here (a cap raised in the code is the thing to catch); a site where
+    everything 404s is asked each exactly once and costs exactly that, its
+    subdomains counted with it. A site whose robots.txt lists two more
+    sitemaps reaches fewer addresses, never more requests; and a subdomain
+    that is not there costs its one counted request."""
+    import fetch_profiles as fp
+    errors = 0
+    places = len(fp.PROBE_PATHS) + len(fp.PROBE_SUBDOMAINS) + 2
+    if fp.PROBE_REQUESTS != 24 or places != 24:
+        errors += fail(f"probe: PROBE_REQUESTS {fp.PROBE_REQUESTS}, places {places}; want 24 of each")
+    with _np_sandbox() as st:
+        res = fp.probe_news(_np_company())
+        own = _np_own(st, _NP_A)
+        want = [f"{_NP_A}/sitemap.xml", f"{_NP_A}/sitemap_index.xml"] + \
+            [_NP_A + p for p in fp.PROBE_PATHS[:fp.PROBE_SUBDOMAINS_AT]] + \
+            fp.subdomain_roots(_NP_A) + [_NP_A + p for p in fp.PROBE_PATHS[fp.PROBE_SUBDOMAINS_AT:]]
+        if own != want or res["requests"] != 24:
+            errors += fail(f"probe, all 404: {res['requests']} counted; asked "
+                           f"{len(own)}, in order {own == want}; want each place once, in order")
+    errors += len(st["leaked"])
+    with _np_sandbox() as st:
+        st["robots"][_NP_A] = (f"User-agent: *\nAllow: /\nSitemap: {_NP_A}/a-sitemap.xml\n"
+                               f"Sitemap: {_NP_A}/b-sitemap.xml\n")
+        for h in [up.urlsplit(u).hostname for u in fp.subdomain_roots(_NP_A)]:
+            st["dead"][h] = _np_no_host(h)
+        res = fp.probe_news(_np_company())
+        # (a subdomain that is not there is asked only for its robots.txt, which
+        # fails: one counted request, nothing more sent)
+        sent = len(_np_own(st, _NP_A))
+        gone = [u for u in st["asked"] if u in [r + "robots.txt" for r in fp.subdomain_roots(_NP_A)]]
+        if res["requests"] != 24 or sent + len(gone) != 24 or len(gone) != 4 \
+                or f"{_NP_A}{fp.PROBE_PATHS[-1]}" in st["asked"] or res["stop"]:
+            errors += fail(f"probe, two more sitemaps and no subdomains: {res['requests']} "
+                           f"counted, {sent} sent and {len(gone)} absent subdomain(s), last path "
+                           f"asked {f'{_NP_A}{fp.PROBE_PATHS[-1]}' in st['asked']}, stop "
+                           f"{res['stop']!r}; the cap is 24")
+    errors += len(st["leaked"])
     return errors
 
 
@@ -128116,6 +128421,11 @@ def main() -> int:
     errors += check_a_refusal_anywhere_stops_the_probe()
     errors += check_the_probe_never_asks_off_domain_through_a_feed_or_an_article()
     errors += check_the_probe_counts_every_request_and_caps_sitemaps()
+    errors += check_the_probe_finds_a_blog_on_its_own_subdomain()
+    errors += check_a_missing_subdomain_does_not_stop_the_probe()
+    errors += check_a_refusal_on_a_subdomain_stops_the_whole_site()
+    errors += check_the_worklist_reprobes_what_an_older_probe_missed()
+    errors += check_the_wider_probe_holds_its_request_cap()
     errors += check_the_merge_keeps_reader_items_through_a_sweep()
     errors += check_a_web_competitor_needs_a_source_somebody_fetched()
     errors += check_the_watch_sweep_works_without_the_bodies()

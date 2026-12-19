@@ -166,7 +166,10 @@ def index_entry(rec: dict, prior: dict | None = None) -> dict:
 
 
 # set by probe_news (see THE NEWSROOM PROBE below); index_entry keeps them
-PROBE_FIELDS = ("news_probed_on", "news_probe_method", "news_probe_note", "homepage_unread")
+# (news_probe_v: which probe looked - PROBE_VERSION - so a wider probe asks
+# again where an older one found nothing)
+PROBE_FIELDS = ("news_probed_on", "news_probe_method", "news_probe_note", "homepage_unread",
+                "news_probe_v")
 
 
 def save_index(idx: dict) -> None:
@@ -711,7 +714,8 @@ def visit(company: dict, news_depth: int = 1) -> dict:
 #
 # So the probe asks the site where its newsroom is, in the site's own words
 # first: the sitemaps its robots.txt names, then /sitemap.xml and
-# /sitemap_index.xml. Then the eleven addresses newsrooms live at. A page is
+# /sitemap_index.xml. Then the addresses newsrooms and blogs live at, and the
+# subdomains they live on (blog., news., newsroom., press.). A page is
 # TAKEN only on evidence: it reads through grab() (robots.txt at every hop),
 # it lands on the company's own domain by the door's own rule
 # (news.own_domain), it is not the homepage (a /news that redirects home is no
@@ -726,10 +730,19 @@ def visit(company: dict, news_depth: int = 1) -> dict:
 # site whose homepage already refused (403, 429, robots.txt) is not probed at
 # all: asking its /news instead would be getting around the refusal.
 PROBE_DAYS = 30                 # a company probed this recently is not asked again
-# per site, before the article hop: both sitemap guesses and all eleven paths
-# when nothing else answers. robots.txt is not counted: every fetch asks it
-# anyway, and robots.py keeps one host's answer a day.
-PROBE_REQUESTS = 13
+# THE PROBE'S VERSION, recorded on every probe (news_probe_v). A company the
+# probe looked at and found nothing for is probed again, inside PROBE_DAYS,
+# when the probe that looked was an older one - it asked fewer places - but
+# never one the site stopped ("stopped at ...", "visit stopped: ..."): that
+# was a refusal, and a wider list is no reason to ask again sooner.
+# 1: the first probe (13 requests, eleven paths). 2: the wider list
+# (owner, 2026-12-19: "keep blogs ... and keep going").
+PROBE_VERSION = 2
+# per site, before the article hop: both sitemap guesses, every path and every
+# subdomain guess when nothing else answers (2 + 18 + 4). robots.txt is not
+# counted: every fetch asks it anyway, and robots.py keeps one host's answer a
+# day. A redirect hop is a request.
+PROBE_REQUESTS = 24
 PROBE_MIN_ARTICLES = 3          # article-shaped own-domain links a newsroom shows
 PROBE_SITEMAP_READS = 4         # sitemap files read per site, children included
 PROBE_SITEMAP_CHILDREN = 2      # children of a sitemap index followed
@@ -741,17 +754,42 @@ PROBE_SITEMAP_PAGES = 3         # newsroom addresses a sitemap names, tried
 # that drips is cut at ats.ANSWER_SECONDS. A .gz sitemap is not read at all.
 PROBE_SITEMAP_BYTES = 3_000_000
 PROBE_FEEDS = 2                 # new feeds asked after the article hop, at most
-PROBE_PATHS = ("/newsroom", "/news", "/press", "/press-releases", "/media",
-               "/company/news", "/about/news", "/about-us/news", "/news-events",
-               "/resources/news", "/blog")
+# WHERE NEWSROOMS AND BLOGS LIVE, most likely first. A blog or a case-study
+# list on the company's own site is news (owner, 2026-12-19: "keep blogs").
+# The order is measured, not guessed: the newsroom pages the homepages of the
+# committed index link (data/site_pages_index.json, 2026-12-19) sit at /blog
+# 813, /resources 734, /news 395, /press 105, /newsroom 94, /insights 72,
+# /resources/blog 70, /press-releases 49, /media 31, /category/news 24,
+# /resources/news 17, /company/news 17, /about/news 16, /company/newsroom 12,
+# /about/press 11, /en/news 11, /company/press 8, /en/blog 8; and on the
+# subdomain blog. 60 times. Press releases come first because they are what
+# the page is for, then the blog; /resources last, because a resource hub
+# lists webinars and data sheets beside the posts. (/about-us/news 5 and
+# /news-events 6 of the first list gave way to better-yielding ones.)
+PROBE_PATHS = ("/newsroom", "/news", "/press", "/press-releases", "/blog",
+               "/insights", "/resources/blog", "/media", "/category/news",
+               "/resources/news", "/company/news", "/about/news", "/company/newsroom",
+               "/about/press", "/en/news", "/company/press", "/en/blog", "/resources")
+# THE SUBDOMAINS A NEWSROOM OR A BLOG LIVES ON, each asked at its root
+# (https://blog.<base>/, base = the website's host without www.) and judged
+# exactly like a path. Asked after the first PROBE_SUBDOMAINS_AT paths: blog.
+# out-yields /media and everything after it. A guessed subdomain that does not
+# exist - no such name, connection refused, a certificate for another host -
+# is ABSENT, not a refusal: the site is not stopped and the next address is
+# asked. A 202, 403, 429, 5xx or robots.txt refusal FROM it stops the whole
+# site like any other (its robots.txt is asked, per host, at every hop).
+PROBE_SUBDOMAINS = ("blog", "news", "newsroom", "press")
+PROBE_SUBDOMAINS_AT = 7
 # a sitemap index's children worth opening: where a newsroom index or its
 # posts would be listed (WordPress lists /news itself in page-sitemap.xml)
 SITEMAP_CHILD = re.compile(r"news|press|media|post|blog|article|page", re.I)
 SITEMAP_CHILD_FIRST = re.compile(r"news|press|media", re.I)
 # a newsroom INDEX, as a sitemap lists it: the path ENDS in a newsroom word
-NEWSROOM_PATH = re.compile(r"/(news|newsroom|press|press-releases|press-room|"
-                           r"media|media-center|announcements|blog|insights|"
-                           r"news-events)/?$", re.I)
+# (not /resources: every site's sitemap lists one, and shortest-first it would
+# be tried before the /press-releases the same sitemap names; it is a path guess)
+NEWSROOM_PATH = re.compile(r"/(news|newsroom|press|press-releases|press-room|pressroom|"
+                           r"press-center|media|media-center|media-room|announcements|"
+                           r"blog|insights|news-events|news-and-events|newsandevents)/?$", re.I)
 # (as careers_rules._LOC: no two \s* in a row, which backtracks quadratically)
 LOC = re.compile(r"<loc>\s*(?:<!\[CDATA\[\s*)?(https?://[^<\]\s]{1,2000})", re.I)
 HOME_PATHS = {"", "/index.html", "/index.htm", "/index.php", "/home", "/default.aspx"}
@@ -771,8 +809,17 @@ NEWS_LANDING = re.compile(r"/(press-room|pressroom|press-center|media-center|med
 #
 # A 202 STOPS IT TOO. An empty 202 is a bot wall's answer (53 homepages in the
 # index said "HTTP 202"): the crawler's name is not being served, and asking
-# eleven more addresses of the same wall is getting around it, not reading.
+# more addresses of the same wall is getting around it, not reading.
 STOP_SAID = re.compile(r"\bHTTP (202|403|429|5\d\d)\b|robots\.txt|^network error", re.I)
+# A GUESSED SUBDOMAIN THAT IS NOT THERE, as the network says it (requests'
+# words, and robots.py's "did not answer (ConnectionError)"): no such name, a
+# refused connection, a certificate for another host, no connection in time.
+# Not a read that timed out: that host is there and did not answer.
+ABSENT_SAID = re.compile(r"NameResolution|Failed to resolve|Name or service not known|"
+                         r"nodename nor servname|getaddrinfo|No address associated|"
+                         r"Connection refused|NewConnectionError|SSLError|SSL: |"
+                         r"CERTIFICATE_VERIFY_FAILED|certificate verify failed|"
+                         r"ConnectTimeout|\((ConnectionError|SSLError|ConnectTimeout)\)", re.I)
 HOMEPAGE_REFUSED = re.compile(r"\bHTTP (202|403|429)\b|robots\.txt asks", re.I)
 
 
@@ -804,6 +851,39 @@ def stop_reason(exc) -> str | None:
     if not m:
         return None
     return f"HTTP {m.group(1)}" if m.group(1) else said[:100]
+
+
+def absent_host(exc) -> bool:
+    """Whether a fetch failed because its host is not there at all - no such
+    name, a refused connection, a certificate for another host, no connection
+    in time - as against a host that answered and said no (a status, a
+    robots.txt refusal) or connected and then hung (a read timeout). Only
+    ever asked of a GUESSED subdomain: on the site's own host the same
+    failure stops the site."""
+    if exc is None or not str(stop_reason(exc) or "").startswith("network error"):
+        return False
+    import requests
+    e, seen = exc, 0
+    while e is not None and seen < 8:
+        if isinstance(e, requests.exceptions.ReadTimeout):
+            return False
+        if isinstance(e, requests.exceptions.ConnectionError):
+            return True
+        e, seen = e.__cause__ or e.__context__, seen + 1
+    return bool(ABSENT_SAID.search(str(exc)))
+
+
+def subdomain_roots(site: str) -> list[str]:
+    """https://blog.<base>/ and its kin for one website (base: its host
+    without www.), in PROBE_SUBDOMAINS order. None for a host that is an
+    address, carries a port, has one label, or already is such a subdomain."""
+    p = up.urlsplit(site or "")
+    host = (p.hostname or "").lower().rstrip(".")
+    base = host.removeprefix("www.")
+    if not base or "." not in base or p.port or re.fullmatch(r"[\d.]+|\[?[0-9a-f:]+\]?", base) \
+            or base.split(".")[0] in PROBE_SUBDOMAINS:
+        return []
+    return [f"{p.scheme or 'https'}://{s}.{base}/" for s in PROBE_SUBDOMAINS]
 
 
 def is_home(final: str, site: str) -> bool:
@@ -948,15 +1028,32 @@ def probe_news(company: dict, home: str | None = None) -> dict:
         raw_bytes = bytes(buf[:PROBE_SITEMAP_BYTES])
         return raw_bytes.decode(ats.best_charset(raw_bytes, ctype, None), "replace")
 
-    def judge(url: str, method: str) -> bool:
+    def judge(url: str, method: str, guess: bool = False) -> bool:
+        """`guess`: `url` is a guessed subdomain's root, where a host that is
+        not there (absent_host) is an answer - none here - not a stop."""
         if any(same_page(url, t) for t in tried) or not spend():
             return False
         tried.append(url)
         where = up.urlsplit(url).path or "/"
+        if guess:
+            where = (up.urlsplit(url).hostname or url) + where
         r: dict = {}
-        pg = grab(url, keep_html=True, may=counted, report=r)
+        hops: list = []
+
+        def hop(u: str):
+            counted(u)                             # raises before anything is sent
+            hops.append(u)
+        pg = grab(url, keep_html=True, may=hop, report=r)
         if str(pg.get("unread") or "").startswith("not fetched:"):
             res["cut"] = True                      # the clock, not the site
+            return False
+        # A GUESSED SUBDOMAIN THAT IS NOT THERE: the failure came on the
+        # guessed host itself (the last hop asked was on it - a redirect from
+        # it to the site's own host that will not connect still stops the
+        # site), and it is no such name, no connection, no certificate.
+        if guess and hops and (up.urlsplit(hops[-1]).hostname or "").lower() \
+                == (up.urlsplit(url).hostname or "").lower() and absent_host(r.get("error")):
+            notes.append(f"{where}: no such host")
             return False
         if stopped(url, stop_reason(r.get("error"))):
             return False
@@ -1038,13 +1135,17 @@ def probe_news(company: dict, home: str | None = None) -> dict:
         if judge(u, "sitemap"):
             break
 
-    # 2. THE ADDRESSES NEWSROOMS LIVE AT, on the site's own host, in order,
-    # until one is taken or the site's requests are spent.
+    # 2. THE ADDRESSES NEWSROOMS AND BLOGS LIVE AT, on the site's own host,
+    # and the subdomains they live on (after the first PROBE_SUBDOMAINS_AT
+    # paths), in order, until one is taken or the site's requests are spent.
     if not res["found"]:
-        for path in PROBE_PATHS:
+        places = [(root + path, "path", False) for path in PROBE_PATHS]
+        places[PROBE_SUBDOMAINS_AT:PROBE_SUBDOMAINS_AT] = [
+            (u, "subdomain", True) for u in subdomain_roots(site)]
+        for u, method, guess in places:
             if res["stop"] or res["cut"] or res["requests"] >= PROBE_REQUESTS:
                 break
-            if judge(root + path, "path"):
+            if judge(u, method, guess):
                 break
 
     if not res["found"]:
@@ -1109,6 +1210,7 @@ def probe_record(company: dict, body: dict | None, prior: dict | None,
     rec["news_probed_on"] = today
     rec["news_probe_method"] = res["method"]
     rec["news_probe_note"] = res["why"][:200]
+    rec["news_probe_v"] = PROBE_VERSION
     return rec, {**prior, **index_entry(rec, prior)}
 
 
@@ -1153,6 +1255,21 @@ def keep_probed_newsroom(company: dict, rec: dict, body: dict | None,
     return rec
 
 
+def reprobe(entry: dict) -> bool:
+    """Whether a company an OLDER probe looked at is asked again by this one
+    inside PROBE_DAYS: it found nothing (no newsroom on file, which the
+    worklist has already checked), and the site did not stop it - a
+    refusal ("stopped at ...: HTTP 403", "visit stopped: ...") is never
+    asked again sooner because there are more places to ask."""
+    try:
+        v = int(entry.get("news_probe_v") or 1)
+    except (TypeError, ValueError):
+        v = 1
+    note = str(entry.get("news_probe_note") or "")
+    return v < PROBE_VERSION and not entry.get("news_probe_method") \
+        and not note.startswith(("stopped at ", "visit stopped"))
+
+
 def probe_worklist(companies: list, idx: dict, today: dt.date,
                    ids: list | None = None) -> tuple[list, dict]:
     """(companies to probe, oldest probe first; {reason: count} left out).
@@ -1162,7 +1279,9 @@ def probe_worklist(companies: list, idx: dict, today: dt.date,
     one hidden from the news (news_hidden), nor one whose website leads to
     someone else's newsroom (build_board.newsroom_owner), nor one whose
     homepage refused us (a 403, a 429, robots.txt). Not one probed within
-    PROBE_DAYS, unless --id names it."""
+    PROBE_DAYS, unless --id names it - or an older probe (news_probe_v below
+    PROBE_VERSION, or none) looked and found nothing, and the site did not
+    stop it: the wider list asks places that probe never did."""
     import collections
     import build_board
     left = collections.Counter()
@@ -1196,7 +1315,7 @@ def probe_worklist(companies: list, idx: dict, today: dt.date,
                 left["read, nothing to probe"] += 1
                 continue
             last = e.get("news_probed_on")
-            if last and not ids:
+            if last and not ids and not reprobe(e):
                 try:
                     if (today - dt.date.fromisoformat(last)).days < PROBE_DAYS:
                         left[f"probed within {PROBE_DAYS} days"] += 1
@@ -1215,7 +1334,7 @@ def probe_one(c: dict, entry: dict | None) -> dict:
     A SITE THAT REFUSED THE VISIT IS NOT PROBED. Any page visit() asked - the
     homepage, an about page, a news page - that answered 202, 403, 429, a 5xx
     or a robots.txt refusal, or a host that would not connect, stops the site
-    for this run: thirteen more addresses after a 429 on /about is getting
+    for this run: two dozen more addresses after a 429 on /about is getting
     around it (review of 2026-12-19). The reason is returned as `stop`."""
     out = {"id": c["id"], "visited": None, "res": None, "stop": None}
     site = (c.get("website") or "").strip()
@@ -1313,6 +1432,7 @@ def probe_main(a, companies: list, idx: dict) -> int:
                         tally["stopped by the site"] += 1
                         entry["news_probed_on"] = stamp
                         entry["news_probe_note"] = f"visit stopped: {got['stop']}"[:200]
+                        entry["news_probe_v"] = PROBE_VERSION
                     if a.write:
                         save(v)
                         idx[cid] = entry
@@ -1342,7 +1462,8 @@ def probe_main(a, companies: list, idx: dict) -> int:
                     print(f"  {cid[:30]:32} {'STOP ' if res['stop'] else 'none '} {res['why'][:110]}")
                     if a.write and entry is not None:
                         idx[cid] = {**entry, "news_probed_on": stamp,
-                                    "news_probe_note": res["why"][:200]}
+                                    "news_probe_note": res["why"][:200],
+                                    "news_probe_v": PROBE_VERSION}
                 done += 1
                 if a.write and done % 25 == 0:
                     save_index(idx)
@@ -1376,8 +1497,9 @@ def main() -> int:
                          "where a full visit re-reads every site from the top.")
     ap.add_argument("--probe-news", action="store_true",
                     help="THE NEWSROOM PROBE: for companies with a website and no "
-                         "news page on file, ask the site's own sitemaps and the "
-                         "usual newsroom addresses (/newsroom, /news, /press...). "
+                         "news page on file, ask the site's own sitemaps, the "
+                         "usual newsroom and blog addresses (/newsroom, /news, "
+                         "/press, /blog...) and subdomains (blog., news.). "
                          "No model, robots.txt at every hop; a 403, 429, 5xx or "
                          "robots.txt refusal stops that site. Look only without "
                          "--write. See probe_news")
