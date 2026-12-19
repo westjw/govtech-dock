@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Fund a Short-Term Rental Program Responsibly",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cloudpermit.com/blog/how-to-fund-a-short-term-rental-program-responsibly"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://cloudpermit.com/blog/why-permitting-capacity-matters-for-housing-growth"
-  },
-  {
-   "date": "2026-09-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-11",
-   "headline": "Small Municipalities Should Think Bigger",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cloudpermit.com/blog/small-municipalities-should-think-bigger-about-technology"
   }
  ],
  "profile": {

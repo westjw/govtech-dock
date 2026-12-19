@@ -1,4 +1,42 @@
 {
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "ARTEX Automated the Hardest Job in a Cyberattack: Running It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.halcyon.ai/blog/artex-agentic-offensive-frameworks"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Is This the New Normal? What the Latest Government Cyberattacks Tell Us",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.halcyon.ai/blog/ai-cyberattacks-government-new-normal"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "After FIFA, Every Cyberattack Is a Continuity Test",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.halcyon.ai/blog/fifa-cyberattack-continuity-test"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Ransom Got Cheaper, The Cleanup Didn't",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.halcyon.ai/blog/ransom-got-cheaper-cleanup-didnt"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Halcyon sells an anti-ransomware technology platform combined with a 24/7 managed ransomware response service. The platform defends across every stage of an attack, from an endpoint agent that blocks known threats to data exfiltration protection and key material capture for decryption. A Ransomware Operations Center staffs the service around the clock, handling detection, response and recovery on the customer's behalf at no extra cost.",

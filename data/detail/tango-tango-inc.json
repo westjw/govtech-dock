@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-10-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Tango Tango 4.1 - hydrant locations, live weather, emergency button & more",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tangotango.net/blog/tango-tango-4-1---hydrant-locations-live-weather-emergency-button-more"
+  },
+  {
+   "date": "2026-05-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Tango Tango 4.0 Release",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tangotango.net/blog/version-4-release"
+  },
+  {
+   "date": "2026-05-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "New in Tango Tango 4.0: Alerts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tangotango.net/blog/new-in-tango-tango-4-0-alerts"
+  },
+  {
+   "date": "2026-05-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "New in Tango Tango 4.0: Tab Customization",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tangotango.net/blog/new-in-tango-tango-4-0-menu-customization"
+  },
+  {
+   "date": "2025-09-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Version 3.0 - Full-Featured Messaging is here",
+   "kind": "product",
+   "kind_rule": "Version 3",
+   "url": "https://tangotango.net/blog/version-3-release"
+  },
+  {
+   "date": "2025-09-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Tango Tango raises $5.8M, chosen to present at Venture Atlanta",
+   "kind": "funding",
+   "kind_rule": "raises $5.8M",
+   "url": "https://tangotango.net/blog/tango-tango-chosen-as-presenter-at-venture-atlanta"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Tango Tango offers a response platform that lets teams receive alerts the moment an incident occurs and talk using phones and two-way radios on a unified network, with a live map showing relevant information. The platform works across iOS, Android, and web, and is positioned as a replacement for pagers and a complement to existing radios, with features such as CAD alerts, push-to-talk, GPS tracking, and hydrant locations. Plans range from a base tier with alerts and phone-to-phone push-to-talk up to tiers with radio channel integration, LTE radios, multiple alert feeds, live weather, and transcription of push-to-talk traffic.",

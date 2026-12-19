@@ -1,4 +1,78 @@
 {
+ "news": [
+  {
+   "date": "2026-10-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Benefits of Outdoor Musical Instruments in Playground Design",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://playgroundguardian.com/news-articles/news-articles-playground-musical-instruments/"
+  },
+  {
+   "date": "2026-09-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Public Playground Safety: A Guide to Safer Playgrounds",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://playgroundguardian.com/news-articles/public-playground-safety-guide-2/"
+  },
+  {
+   "date": "2026-08-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Nature Play Trails Help Children Build Confidence and Develop Key Skills",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://playgroundguardian.com/news-articles/nature-play-trails-build-confidence/"
+  },
+  {
+   "date": "2026-08-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Inspect a Playground After a Storm: A Post-Storm Safety Guide for Schools and Parks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://playgroundguardian.com/news-articles/how-to-inspect-a-playground-after-a-storm-a-post-storm-safety-guide-for-schools-and-parks/"
+  },
+  {
+   "date": "2026-06-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Understanding Head Injury Criterion (HIC): What Your School Needs to Know About Impact Testing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://playgroundguardian.com/news-articles/impact-testing-school-playground/"
+  },
+  {
+   "date": "2026-06-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Loose-Fill vs. Poured-In-Place Playground Surfacing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://playgroundguardian.com/news-articles/loose-fill-vs-poured-in-place-playground-surfacing/"
+  },
+  {
+   "date": "2026-06-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Professional Playground Inspections Protect Your Investment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://playgroundguardian.com/news-articles/professional-playground-inspections/"
+  },
+  {
+   "date": "2026-06-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why Park and Recreation Month Matters for Communities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://playgroundguardian.com/news-articles/park-safety-park-recreation-month/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Playground Guardian sells onsite safety inspection of playground equipment and surfacing, checking that they meet safety standards. The company also sells Park Protector, a playground inspection and asset management application that runs on a computer or mobile device. Playground Guardian is based in Charlotte, North Carolina.",

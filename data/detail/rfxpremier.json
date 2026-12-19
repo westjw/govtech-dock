@@ -1,4 +1,42 @@
 {
+ "news": [
+  {
+   "date": "2025-04-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Is Category Management in Procurement?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rfxpremier.org/what-is-category-management-in-procurement/"
+  },
+  {
+   "date": "2025-03-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Is Procurement Compliance?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rfxpremier.org/procurement-compliance/"
+  },
+  {
+   "date": "2025-03-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Is Digital Procurement?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rfxpremier.org/digital-procurement/"
+  },
+  {
+   "date": "2024-11-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Is IT Procurement?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rfxpremier.org/what-is-it-procurement-rfxpremier/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "RFxPremier is a cooperative contracting organization, and its home page headline offers public procurement solutions. The about page states that the organization is newly formed and that it works collaboratively with NASPO ValuePoint, the cooperative contracting division of NASPO.",

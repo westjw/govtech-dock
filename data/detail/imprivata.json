@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Navigating new cyber risks: Imprivata experts share their 2027 predictions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imprivata.com/blog/navigating-new-cyber-risks-imprivata-experts-share-their-2027-predictions"
+  },
+  {
    "date": "2026-12-09",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Identity Security Signals: Autonomous cyberattacks, ransomware resilience, and the urgency of securing access",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-04",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Who should have access to criminal justice information? Rethinking access control in public safety",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Keep care moving: Fast, secure access for independent hospitals, medical practices, and specialty clinics",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "What the reported NCIC security incident means for law enforcement agencies",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "This everyday task may be costing your organization thousands of working hours",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-11-05",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "Identity Security Signals: AI-powered threats, access governance gaps, authentication friction, and the growing need for cyber resilience",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-10-29",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Make the secure choice the default for AI agents",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-10-28",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "CJIS compliance: 5 priorities agencies need to address before October 2027",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.imprivata.com/blog/five-years-evolution-future-imprivata-privileged-access"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "card-date",
-   "first_seen": "2026-10-20",
-   "headline": "Make secure access easier wherever work happens",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.imprivata.com/blog/make-secure-access-easier-wherever-work-happens"
   }
  ],
  "profile": {

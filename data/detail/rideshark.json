@@ -1,4 +1,105 @@
 {
+ "news": [
+  {
+   "date": "2025-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "CarpoolCO is Now Available for Boulderites to Find Carpool Partners and Mobility Choices",
+   "kind": "product",
+   "kind_rule": "Now Available",
+   "url": "https://www.rideshark.com/post/carpoolco-is-now-available-for-boulderites-to-find-carpool-partners-and-mobility-choices"
+  },
+  {
+   "date": "2022-01-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Achieving Equity in Transportation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rideshark.com/post/achieving-equity-in-transportation"
+  },
+  {
+   "date": "2021-02-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "RideShark Corporation Partners with County of Renfrew and Ontario to Develop World\u2019s First Winterized On-Demand Community Transit Network",
+   "kind": "contract",
+   "kind_rule": "Partners with County",
+   "url": "https://www.rideshark.com/post/rideshark-corporation-partners-with-county-of-renfrew-and-ontario-to-develop-world-s-first-winterize"
+  },
+  {
+   "date": "2020-12-03",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "RideShark et Blaise s\u2019associent pour tirer parti des avantages du transport en commun \u00e0 la demande et de la mobilit\u00e9 urbaine int\u00e9gr\u00e9e",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rideshark.com/post/rideshark-et-blaise-s-associent-pour-tirer-parti-des-avantages-du-transport-en-commun-%C3%A0-la-demande-e"
+  },
+  {
+   "date": "2020-12-03",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "RideShark and Blaise partner to leverage benefits of on-demand transit and multimodal Mobility-as-a-Service",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rideshark.com/post/rideshark-and-blaise-partner-to-leverage-benefits-of-on-demand-transit-and-multimodal-mobility-as-a"
+  },
+  {
+   "date": "2020-12-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Electric and Autonomous Shuttles for the First and Last Mile",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rideshark.com/post/electric-and-autonomous-shuttles-for-the-first-and-last-mile"
+  },
+  {
+   "date": "2020-11-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "RideShark Presenting on Mobility-as-a-Service (MaaS) at the CUTA Virtual Conference 2020",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rideshark.com/post/rideshark-presenting-on-mobility-as-a-service-maas-at-the-cuta-virtual-conference-2020"
+  },
+  {
+   "date": "2020-10-30",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "RideShark Partnering on First On-road Low-Speed Automated Shuttle (LSAS) Trial in Ontario, Canada",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rideshark.com/post/rideshark-partnering-on-first-on-road-low-speed-automated-shuttle-lsas-trial-in-ontario-canada"
+  },
+  {
+   "date": "2020-10-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Data Privacy and Cybersecurity - What Transportation Professionals need to Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rideshark.com/post/data-privacy-and-cybersecurity-what-transportation-professionals-need-to-know"
+  },
+  {
+   "date": "2020-08-12",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "RideShark Showcasing Unified Mobility\u2122 at TU Automotive Conference",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rideshark.com/post/rideshark-showcasing-unified-mobility-at-tu-automotive-conference"
+  },
+  {
+   "date": "2020-07-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "RideShark Corporation Welcomes Elliot Siemiatycki as Vice President of Innovation and Strategic Initiatives",
+   "kind": "leadership",
+   "kind_rule": "as Vice President",
+   "url": "https://www.rideshark.com/post/rideshark-corporation-welcomes-elliot-siemiatycki-as-vice-president-of-innovation-and-strategic-init"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "RideShark sells a commute management platform that its pages call Unified Mobility, defined as integrated technology that connects people to transportation options within their community. Listed features include a transit trip planner with multimodal results, parking platform integration, dynamic and passive trip logging, a reward program, and reporting with auditable data. Solutions are grouped on the site as Government Solution, Corporate Solution and Campus Solution.",

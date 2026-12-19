@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why is employee engagement important to your business?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dailypay.com/resource-center/blog/why-is-employee-engagement-important/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Modern pay and employee retention: Why on-demand pay is essential",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dailypay.com/resource-center/blog/on-demand-pay-employee-retention/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-10-20",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dailypay.com/resource-center/blog/small-business-saturday-2026/"
-  },
-  {
-   "date": "2026-10-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-19",
-   "headline": "How does on-demand pay work? A complete guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.dailypay.com/resource-center/blog/how-does-on-demand-pay-work/"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-08",
-   "headline": "Financial wellness benefits for your employees",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.dailypay.com/resource-center/blog/financial-wellness-benefits-for-your-employees/"
   }
  ],
  "profile": {

@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2026-03-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "From the silver screen to the job site: OpenUSD is rewriting the rules of 3D collaboration",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trimble.com/en/blog/trimble/article/openusd-3d-model-bim-digital-twin-collaboration#page-content"
+  },
+  {
+   "date": "2025-09-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Baker\u2019s Construction Services scores big at Bristol Motor Speedway",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trimble.com/en/resources/construction/customer-story/bakers-construction-services-scores-big-at-bristol-motor-speedway#page-content"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Trimble is a global technology company that connects the physical and digital worlds, transforming the ways work gets done. With innovation in precise positioning, modeling and data analytics, the company enables essential industries including construction, geospatial and transportation. The company offers purpose-built technology for the construction industry, along with 3D modeling and BIM software for architects, engineers and contractors.",

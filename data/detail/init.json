@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2017-03-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CDTA partners with INIT for modern ITMS",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.initse.com/ende/news-resources/knowledge-database/press-releases/2017/cdta/"
+  },
+  {
+   "date": "2017-01-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "OCTA partners with INIT for mobile ticketing project",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.initse.com/ende/news-resources/knowledge-database/press-releases/2017/170110-octa/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "INIT is a supplier of IT solutions for public transport, selling to operators around the world. Its systems cover all operational processes within a fully integrated ITS system.",

@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Common assessment rollout: Indianapolis's second try",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wayground.com/blog/common-assessment-rollout-indianapolis"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "How to start a CTE program that earns readiness credit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wayground.com/blog/how-to-start-a-cte-program"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "How one kindergarten teacher made common formative assessments work for early learners",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wayground.com/blog/how-one-kindergarten-teacher-made-common-formative-assessments-work-for-early-learners"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "How Mason County Central Schools Built a Check-In Habit Into Every Lesson",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wayground.com/blog/how-mason-county-central-schools-built-a-check-in-habit-into-every-lesson"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "When Students Refuse Reading Accommodations: What One Teacher Learned",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wayground.com/blog/when-students-refuse-reading-accommodations"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Block schedule teaching strategies for a 95-minute class",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wayground.com/blog/block-schedule-teaching-strategies"
+  },
+  {
+   "date": "2026-11-02",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "How to get teachers using new district technology: Hernando's model",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wayground.com/blog/teachers-using-new-district-technology"
+  },
+  {
+   "date": "2026-10-09",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Find your way | Admins and Leaders Edition \u2022 September '26 Copy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wayground.com/blog/find-your-way-admins-and-leaders-edition-september-26-copy"
+  },
+  {
+   "date": "2026-10-09",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Find your way | Teacher Edition \u2022 September '26",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wayground.com/blog/find-your-way-teacher-edition-september-26"
+  },
+  {
+   "date": "2026-10-08",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "How Wayground met Altoona's needs for a districtwide rollout",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wayground.com/blog/how-wayground-met-altoonas-needs-for-a-districtwide-rollout?cta_id=valueprops-case_study_altoona"
+  },
+  {
+   "date": "2026-08-31",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Signs of excellent teaching in Alabama's classrooms",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wayground.com/blog/signs-of-excellent-teaching-in-alabamas-classrooms"
+  },
+  {
+   "date": "2026-08-31",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Signs of excellent teaching in Arizona's classrooms",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wayground.com/blog/signs-of-excellent-teaching-in-arizonas-classrooms"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Wayground turns curriculum and other teaching materials into interactive activities that students can complete and that show teachers, schools, and districts what each student needs next. Teachers can run one activity live, at a student's own pace, as homework, as a game, or as a locked-down test, with 20+ question types including formats that mirror state tests.",

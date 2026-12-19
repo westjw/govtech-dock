@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-12-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "\u00dcberlebensfrage Skalierbarkeit: Warum digitale Workflows \u00fcber die Zukunft der Netzbetreiber entscheiden",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cleanpower.com/2026/uberlebensfrage-skalierbarkeit-warum-digitale-workflows-uber-die-zukunft-der-netzbetreiber-entscheiden/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Status im Griff: Wie Verteilnetzbetreiber mit PowerClerk\u00ae-Dashboards Netzanschluss-Backlogs strategisch & operativ steuern",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cleanpower.com/2026/status-im-griff-wie-verteilnetzbetreiber-mit-powerclerk-dashboards-netzanschluss-backlogs-strategisch-und-operativ-steuern/"
+  },
+  {
+   "date": "2026-09-21",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Optimierung von Netzanschlusszeiten: Vom Antrag bis zur Inbetriebnahme",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cleanpower.com/2026/optimierung-von-netzanschlusszeiten-vom-antrag-bis-zur-inbetriebnahme/"
+  },
+  {
+   "date": "2026-09-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Research update: Innovation that drives the energy transition",
+   "kind": "product",
+   "kind_rule": "update",
+   "url": "https://www.cleanpower.com/2026/research-update-innovation-that-drives-the-energy-transition/"
+  },
+  {
+   "date": "2026-07-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Create your first PowerClerk\u00ae Web Connector",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cleanpower.com/2026/create-your-first-powerclerk-web-connector/"
+  },
+  {
+   "date": "2026-06-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Scaling Renewables Reliably Across the Atlantic",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cleanpower.com/2026/scaling-renewables-reliably-across-the-atlantic/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Clean Power Research provides software for utilities and energy agencies covering energy program automation, distributed energy resource planning, customer engagement and solar data. Its offerings include tools to automate workflow processes, provide DER data for grid planning, and deliver global solar irradiance data for resource assessment and forecasting. The company also exposes its data through APIs that customers can use to build custom applications.",

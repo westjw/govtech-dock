@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2026-03-25",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "TAPCO Acquires MS2 to Power Infrastructure of Connected Transportation Systems",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://www.ms2soft.com/blog/ms2-joins-tapco/"
+  },
+  {
+   "date": "2026-03-06",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "The MS2 Team Grows",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ms2soft.com/blog/the-ms2-team-grows-1/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "MS2 provides a cloud-based Transportation Data Management System made up of multiple software modules for managing transportation data. The Traffic Count Database System module maps, manages, analyzes and visualizes vehicle traffic count data, importing data from equipment such as Diamond, HiStar, JAMAR, Miovision, Peek/Oriux, and Wavetronix. Other modules cover turning movement counts, nonmotorized data, highway performance monitoring, crash location analysis, equipment status tracking, traffic signal management, road sign management, and work order tracking.",

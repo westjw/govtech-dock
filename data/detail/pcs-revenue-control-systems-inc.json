@@ -1,4 +1,42 @@
 {
+ "news": [
+  {
+   "date": "2026-11-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Connect Menu Planning with Kitchen Inventory",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pcsrcs.com/connect-menu-planning-with-kitchen-inventory/"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Help Families Stay Connected to School Meals",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pcsrcs.com/help-families-stay-connected-to-school-meals/"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "A Smoother Start to the School Lunch Line",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pcsrcs.com/a-smoother-start-to-the-school-lunch-line/"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Unlocking Efficiency with PCS Solutions for K-12 Schools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pcsrcs.com/unlocking-efficiency-with-pcs-solutions-for-k-12-schools/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "PCS Revenue Control Systems sells school food and nutrition technology to the K-12 market, offering products and services across that one segment. The product offering covers prepayments on the web, free and reduced application processing, meal accountability, claims reporting, menu nutrition analysis, food purchases and inventory control. Services sold alongside the software include project management, training, webinars, continuing maintenance, upgrades, and support.",

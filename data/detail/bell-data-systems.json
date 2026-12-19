@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2023-11-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What is Case Management in Social Services?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://belldatasystems.com/blog/case-management-solutions/what-is-case-management-in-social-services/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Bell Data Systems provides software for nonprofits and government agencies to coordinate social services business operations into a single scalable solution. Its Homeless Management Information System is built to manage, deliver, and track homeless housing and services. The case management software offers customization and client-centric features for service delivery and reporting.",

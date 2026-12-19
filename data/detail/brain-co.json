@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Helping Underwriters Win Competitive Quotes with AI Policy Comparison",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://brain.co/blog/helping-underwriters-win-competitive-quotes-with-ai-policy-comparison"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "City of St. Marys Partners with Brain Co. on AI Plan Review",
+   "kind": "contract",
+   "kind_rule": "City of St. Marys Partners with",
+   "url": "https://brain.co/blog/city-of-st-marys-partners-with-brain-co-on-ai-plan-review"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -11,7 +29,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "The Hidden Tax on Human Ambition",
    "kind": "press",
@@ -19,8 +37,8 @@
    "url": "https://brain.co/blog/the-hidden-tax-on-human-ambition"
   },
   {
-   "date": "2026-12-08",
-   "date_source": "index-text",
+   "date": "2026-12-02",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "We Built Our Own Document Parser. Here's How It Stacks Up.",
    "kind": "press",
@@ -28,8 +46,8 @@
    "url": "https://brain.co/blog/we-built-our-own-document-parser"
   },
   {
-   "date": "2026-12-02",
-   "date_source": "index-text",
+   "date": "2026-11-18",
+   "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "How We Build, Ship, and Support Software with AI Agents",
    "kind": "press",
@@ -37,8 +55,8 @@
    "url": "https://brain.co/blog/how-we-build-ship-and-support-software-with-ai-agents"
   },
   {
-   "date": "2026-11-18",
-   "date_source": "index-text",
+   "date": "2026-11-11",
+   "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Tishman Speyer Builds on AI Strategy Through Partnership with Brain Co.",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://brain.co/blog/knighthead-life-selects-brain-co-to-power-annuity-operations"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-06",
-   "headline": "Authorship Over Output Sep 15, 2026 How we rebuilt the design career ladder, headcount, and hiring bar at Brain Co. around a single principle: authorship over output.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://brain.co/blog/authorship-over-output"
-  },
-  {
-   "date": "2026-09-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-12",
-   "headline": "My Summer as a Platform Engineering Intern at Brain Co.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://brain.co/blog/summer-platform-engineering-intern-brain-co"
   }
  ],
  "profile": {

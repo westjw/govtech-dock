@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2026-12-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Your Community Already has a Safety Net. Can You See It?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.champsoftware.com/2026/12/02/your-community-already-has-a-safety-net-can-you-see-it/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Champ Software builds Nightingale Notes, an electronic health records system designed to serve the unique needs of community health agencies. The system helps agencies track care delivery, outcomes, billing and reporting at the individual, family or community health level. It also provides reports and dashboards built for the needs of public health agencies to demonstrate results to stakeholders.",

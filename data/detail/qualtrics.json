@@ -1,4 +1,105 @@
 {
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Qualtrics appoints Lou Yeck as Chief Information Security Officer",
+   "kind": "leadership",
+   "kind_rule": "as Chief",
+   "url": "https://www.qualtrics.com/news/qualtrics-appoints-lou-yeck-chief-information-security-officer/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Qualtrics appoints Gabriele \u201cG\u201d Masili as Chief Customer Officer",
+   "kind": "leadership",
+   "kind_rule": "as Chief",
+   "url": "https://www.qualtrics.com/news/qualtrics-appoints-gabriele-g-masili-chief-customer-officer/"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Reliability remains healthcare\u2019s greatest opportunity, Qualtrics XM Institute finds",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.qualtrics.com/news/state-patient-experience-2026/"
+  },
+  {
+   "date": "2026-11-02",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "HX27: Shape the future of healthcare experience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.qualtrics.com/news/hx27-healthcare-conference/"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Qualtrics appoints Mike Potter as Chief Technology Officer to power its next wave of AI innovation across Experience Management",
+   "kind": "leadership",
+   "kind_rule": "as Chief",
+   "url": "https://www.qualtrics.com/news/qualtrics-appoints-mike-potter-chief-technology-officer/"
+  },
+  {
+   "date": "2026-09-23",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Qualtrics Introduces Healthcare XM: Press Ganey Data, Analytics and Solutions on the XM Data & AI Platform",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://www.qualtrics.com/news/qualtrics-unveils-healthcare-xm/"
+  },
+  {
+   "date": "2026-09-09",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Qualtrics Unveils XM Data & AI, Expanding Experience Management to Simulate, Predict and Deliver Trusted Outcomes",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://www.qualtrics.com/news/qualtrics-unveils-xm-data-ai/?utm_lp=news-featured-articles"
+  },
+  {
+   "date": "2026-08-11",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Qualtrics appoints Matt Gilmartin as General Counsel to accelerate secure AI adoption, innovation, and outcomes with Experience Management",
+   "kind": "leadership",
+   "kind_rule": "appoints",
+   "url": "https://www.qualtrics.com/news/qualtrics-appoints-matt-gilmartin-general-counsel/"
+  },
+  {
+   "date": "2026-07-13",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Qualtrics names Adam Block, former Medallia and Motive revenue leader, as Chief Sales Officer to help customers win with Experience Management",
+   "kind": "leadership",
+   "kind_rule": "as Chief",
+   "url": "https://www.qualtrics.com/news/qualtrics-names-adam-block-former-medallia-and-motive-revenue-leader-chief-sales-officer-help/"
+  },
+  {
+   "date": "2026-05-04",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Qualtrics authorized to handle sensitive data across U.S. Federal Government",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.qualtrics.com/news/qualtrics-dod-impact-level-4-authorization-data/"
+  },
+  {
+   "date": "2026-03-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "The New Experience Gap",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.qualtrics.com/news/new-experience-gap/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Qualtrics sells experience management software that collects signals from surveys, calls, digital channels and service interactions. The platform applies automated text analytics to that feedback, surfacing themes, sentiment and risk rather than leaving the responses as raw scores. It also sells research tooling, including synthetic audiences used to test direction, messaging and creative before a launch.",

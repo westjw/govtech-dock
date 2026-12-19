@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2020-04-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Visionaire Introduces Our New V-II Series!",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://visionairelighting.com/visionaire-introduces-our-new-v-ii-series/"
+  },
+  {
+   "date": "2020-01-13",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Visionaire Introduces Our New Lusso Series!",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://visionairelighting.com/visionaire-introduces-our-new-lusso-series/"
+  },
+  {
+   "date": "2019-11-08",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Visionaire Introduces Our PG Sonce Fixtures!",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://visionairelighting.com/visionaire-introduces-our-pg-sonce-fixtures/"
+  },
+  {
+   "date": "2019-10-30",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Visionaire Lighting on Fox Business News\u2019 \u201cInside The Blueprint\u201d",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://visionairelighting.com/visionaire-lighting-on-fox-business-news-inside-the-blueprint/"
+  },
+  {
+   "date": "2019-09-30",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Visionaire Introduces Our New VLX-XL Array Luminaire!",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://visionairelighting.com/visionaire-introduces-our-new-vlx-xl-array-luminaire/"
+  },
+  {
+   "date": "2019-09-25",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Visionaire Introduces Our New V-Flood Fixtures!",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://visionairelighting.com/visionaire-introduces-our-new-v-flood-fixtures/"
+  },
+  {
+   "date": "2018-10-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Visionaire at Light Show West in Las Vegas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://visionairelighting.com/visionaire-at-light-show-west-in-las-vegas/"
+  },
+  {
+   "date": "2018-06-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "New Brand Identity & Website for Visionaire Lighting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://visionairelighting.com/new-website-new-branding-for-visionaire-lighting/"
+  },
+  {
+   "date": "2018-02-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Introducing The LED Array From Visionaire",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://visionairelighting.com/introducing-array/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Visionaire Lighting has been bringing outdoor lighting technology to the marketplace since 2000, designing, testing, and producing a broad array of LED products. The company provides lighting solutions to markets including university parking lots, office complexes, shopping centers, auto dealerships, sporting complexes, and street lighting. Its catalog includes concrete bollards such as the Endurascape series, which are designed for walkways, entrances, promenades, plazas, courtyards, driveways, bridges and landscaped areas.",

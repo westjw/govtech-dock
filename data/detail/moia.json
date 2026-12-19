@@ -1,4 +1,78 @@
 {
+ "news": [
+  {
+   "date": "2026-09-23",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Autonomous Mobility for the Last Mile: The Potential of Transport as a Service",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moia.io/en/blog/transport-as-a-service-autonomous-delivery"
+  },
+  {
+   "date": "2026-08-03",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "The MOIA AD Academy: Building Competencies for Autonomous Mobility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moia.io/en/blog/moia-ad-academy-building-skills-autonomous-mobility"
+  },
+  {
+   "date": "2026-07-22",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Autonomous Mobility in Hamburg: MOIA Launches Test Phase with Passengers",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.moia.io/en/blog/testing-autonomous-mobility-in-hamburg"
+  },
+  {
+   "date": "2026-07-07",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "From Virtual Testing to Public Roads: How MOIA Tests Autonomous Vehicles",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moia.io/en/blog/autonomous-vehicles-testing"
+  },
+  {
+   "date": "2026-05-20",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "From Vision to Operations: Successfully Bringing Autonomous Mobility to Life with MOIA",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moia.io/en/blog/operator-enablement-with-moia"
+  },
+  {
+   "date": "2026-04-22",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Change as an Opportunity: Becoming a Safety Driver for Autonomous Mobility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moia.io/en/blog/becoming-a-safety-driver"
+  },
+  {
+   "date": "2026-03-20",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "How simulations make autonomous mobility plannable",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moia.io/en/blog/interview-mobility-consulting"
+  },
+  {
+   "date": "2026-02-27",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "How MOIA Creates Societal Value with Autonomous Mobility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moia.io/en/blog/societal-benefits-autonomous-mobility"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "MOIA America is described on its homepage as more than a technology provider, offering autonomous vehicles, software and operations support as the tools to bring autonomous mobility to life. The about page states that the integrated platform combines autonomous vehicle technology, Mobility-as-a-Service (MaaS) software, and operational services. The MOIA Turnkey Solution is presented as a combination of purpose-built vehicles, software, and operational expertise aimed at autonomous, on-demand technology.",

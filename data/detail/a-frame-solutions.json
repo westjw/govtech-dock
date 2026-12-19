@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Year in Review December 2026 \u00b7 6 min read",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aframesolutions.com/blog/federal-acquisition-2026-year-in-review"
+  },
+  {
    "date": "2026-11-27",
    "date_source": "json-ld",
    "first_seen": "2026-11-27",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://www.aframesolutions.com/blog/super-intelligence-federal-contracts"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "card-date",
-   "first_seen": "2026-10-06",
-   "headline": "A-Frame Solutions Awarded State of Montana Contract to Provide A-Frame One to State Agencies",
-   "kind": "contract",
-   "kind_rule": "Awarded State of Montana Contract",
-   "url": "https://www.aframesolutions.com/news/montana-ai-contract"
   }
  ],
  "profile": {

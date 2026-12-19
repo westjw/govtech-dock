@@ -1,4 +1,105 @@
 {
+ "news": [
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Read an Odometer for Fleets",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lytx.com/blog/how-to-read-an-odometer"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Is OBD (On-Board Diagnostics)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lytx.com/blog/what-is-obd"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Fleets Learned in 2026, and What Comes Next",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lytx.com/blog/what-fleets-learned-in-2026-and-what-comes-next"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Fast Isn\u2019t the Same as Right: AI as a Tool Rather than a Strategy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lytx.com/blog/fast-isnt-the-same-as-right-ai-as-a-tool-rather-than-a-strategy"
+  },
+  {
+   "date": "2026-11-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Is a Fleet Vehicle?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lytx.com/blog/what-is-a-fleet-vehicle"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "ATRI's 2026 Top Industry Issues: What Fleet Management Leaders Should Take from the Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lytx.com/blog/atri-s-2026-top-industry-issues-what-fleet-management-leaders-should-take-from-the-results"
+  },
+  {
+   "date": "2026-10-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "DEF (Diesel Exhaust Fluid): What it is, How it Works, and Why it Matters for Fleets",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lytx.com/blog/what-is-diesel-exhaust-fluid-def-for-fleets"
+  },
+  {
+   "date": "2026-10-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Is GPS & How Does GPS Tracking Work?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lytx.com/blog/what-is-gps-tracking-and-how-does-it-work"
+  },
+  {
+   "date": "2026-10-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Drowsy Driving Detection: A Strategic Priority for Fleets",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lytx.com/blog/drowsy-driving-detection-a-strategic-priority-for-fleets"
+  },
+  {
+   "date": "2026-09-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "5 Forces Rewriting the Rules of Waste Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lytx.com/blog/5-forces-rewriting-the-rules-of-waste-operations"
+  },
+  {
+   "date": "2026-08-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "As Scrutiny of Fleet Technology Grows, Lytx Doubles Down on Configurable Privacy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lytx.com/blog/as-scrutiny-of-fleet-technology-grows-lytx-doubles-down-on-configurable-privacy"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Lytx sells video safety and telematics products to fleets. The platform identifies distracted, drowsy, and risky driving behaviors before collisions. Alerts and coaching workflows are offered to reduce incidents and insurance costs. The company states that it has helped more than 7,000 organizations over more than 27 years.",

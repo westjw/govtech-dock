@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2023-11-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "SchoolPass and PowerSchool: A Powerful Integration",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schoolpass.com/schoolpass-and-powerschool/"
+  },
+  {
+   "date": "2023-09-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "10 Advantages of a Modern Visitor Management System",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schoolpass.com/10-advantages-of-a-modern-visitor-management-system/"
+  },
+  {
+   "date": "2023-08-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "5 Ways Modernizing Private School Operations Improves Campus Safety and Efficiency",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schoolpass.com/5-ways-modernizing-private-school-operations-improves-campus-safety-and-efficiency/"
+  },
+  {
+   "date": "2022-05-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "St. Elizabeth \u2013 Video Case Study",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schoolpass.com/st-elizabeth-video-case-study/"
+  },
+  {
+   "date": "2022-05-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Montessori in Redlands, CA Case Study",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schoolpass.com/montessori-in-redlands-ca-case-study/"
+  },
+  {
+   "date": "2022-05-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Downtown Portland School Secures Campus Using SchoolPass",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schoolpass.com/downtown-portland-school-secures-campus-using-schoolpass/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "SchoolPass sells a K-12 campus operations and safety platform that combines student safety, attendance, dismissal and parent engagement in one system. The company describes the product as an all-in-one platform built for schools, covering campus security, operations and communication.",

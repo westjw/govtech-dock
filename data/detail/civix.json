@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Mississippi Secretary of State Launches New UCC Filing System, their First Go Register Module to Go Live",
+   "kind": "contract",
+   "kind_rule": "State Launches",
+   "url": "https://gocivix.com/news/new-ucc-filing-system-to-go-live/"
+  },
+  {
+   "date": "2026-08-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Civix Consulting Group Launches Link, a Grants Management Solution Built for HUD Programs",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://gocivix.com/news/civix-consulting-group-launches-link-a-grants-management-solution-built-for-hud-programs/"
+  },
+  {
+   "date": "2026-07-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Election Technology Built for\u00a0Resilience and\u00a0Regulatory Readiness",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gocivix.com/news/election-technology-built-for-resilience-and-regulatory-readiness/"
+  },
+  {
+   "date": "2026-07-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Civix Celebrates Launch of Kentucky\u2019s New Electronic Lobbyist Reporting System",
+   "kind": "product",
+   "kind_rule": "Launch",
+   "url": "https://gocivix.com/news/civix-celebrates-launch-of-kentuckys-new-electronic-lobbyist-reporting-system/"
+  },
+  {
+   "date": "2026-06-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "CCG Spotlight:\u00a0 Baldwin County Homeownership Assistance Program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gocivix.com/news/ccg-spotlight-baldwin-county-homeownership-assistance-program/"
+  },
+  {
+   "date": "2026-04-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Guide to Competing for FEMA\u2019s $1B BRIC Funding",
+   "kind": "funding",
+   "kind_rule": "$1B BRIC Funding",
+   "url": "https://gocivix.com/news/guide-to-competing-for-femas-1b-bric-funding/"
+  },
+  {
+   "date": "2026-04-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Preparing\u00a0for WCAG 2.1\u00a0AA Alignment Across the\u00a0Civix\u00a0Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gocivix.com/news/civix-accessibility-readiness-update/"
+  },
+  {
+   "date": "2026-04-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Civix Partners with Oklahoma Ethics Commission to Advance Campaign Finance Transparency",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gocivix.com/news/civix-partners-with-oklahoma-ethics-commission-to-advance-campaign-finance-transparency/"
+  },
+  {
+   "date": "2026-03-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Civix Achieves SOC 2 Type 2 Compliance for Go Elect and Go Grants, Expanding Security Transparency for Government Partners",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gocivix.com/news/civix_completes_soc2/"
+  },
+  {
+   "date": "2026-03-03",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Supporting Proactive Oversight with Filer Analytics",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gocivix.com/news/supporting-proactive-oversight-with-anomalous-data-detection/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Civix provides software for election management, including a module that simplifies polling station setup, voting, and reporting. The platform also empowers election officials to accumulate, report, and securely share election results in real time, and supports voter registration activities including absentee ballot functionality and voter portals. Civix integrates GIS to manage registered voters through a spatially-enabled street file.",

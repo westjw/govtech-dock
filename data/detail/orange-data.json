@@ -1,4 +1,33 @@
 {
+ "news": [
+  {
+   "date": "2024-05-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Future of Work: Adapting HR Practices for Remote Teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.orangedata.com/post/future-of-work-adapting"
+  },
+  {
+   "date": "2024-05-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Unlocking Potential: Strategies for Effective Employee Development",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.orangedata.com/post/unlocking-potential-strategies-for-effective-employee-development"
+  },
+  {
+   "date": "2024-05-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Navigating Diversity: Best Practices for Inclusive Hiring",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.orangedata.com/post/navigating-diversity"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Orange Data sells three services to local government departments, described on its own site as a way to automate third-party data requests, reduce manual work, and improve fee collection. The first, Lien Search Fulfillment, covers the lien search process from request to delivery. A second service, Lien Settlement, works with property owners to settle code liens. Public Records Management accepts, tracks, and delivers public records requests through a single portal.",

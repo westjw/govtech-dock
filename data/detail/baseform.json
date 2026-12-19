@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Sprinkler water is not lost water \u2013 so where does it belong?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.baseform.com/np4/sprinkler-water-is-not-lost-water-so-where-does-it-belong.html"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The camera can only go so far \u2013 where should it go next?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.baseform.com/np4/the-camera-can-only-go-so-far-where-should-it-go-next.html"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "A sector always produces a number.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.baseform.com/np4/a-sector-always-produces-a-number.html"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Congratulations to our newest team member, Margarida Loureiro!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.baseform.com/np4/congratulations-to-our-newest-team-member-margarida-loureiro.html"
+  },
+  {
+   "date": "2026-11-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Today\u2019s worst pipes are not always tomorrow\u2019s.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.baseform.com/np4/today-s-worst-pipes-are-not-always-tomorrow-s.html"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Rain is forecast \u2013 how will each basin respond?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.baseform.com/np4/rain-is-forecast-how-will-each-basin-respond.html"
+  },
+  {
+   "date": "2026-10-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Meet the Baseform AI Assistant.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.baseform.com/np4/presenting_ai.html"
+  },
+  {
+   "date": "2026-10-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Baseform is not affected by the PHP2Shell vulnerabilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.baseform.com/np4/PHP2Shell.html"
+  },
+  {
+   "date": "2026-10-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "An aging meter doesn't fail \u2014 it just quietly under-reports.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.baseform.com/np4/an-aging-meter-doesn-t-fail-it-just-quietly-under-reports.html"
+  },
+  {
+   "date": "2026-09-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Data integration & interoperability: on the fly.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.baseform.com/np4/data-integration-interoperability-on-the-fly.html"
+  },
+  {
+   "date": "2026-09-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "One Live System, Every Team, Every Device.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.baseform.com/np4/one-live-system-every-team-every-device.html"
+  },
+  {
+   "date": "2026-09-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "A flow spike at 9pm: pipe break, pool, or just sprinklers?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.baseform.com/np4/a-flow-spike-at-9pm-pipe-break-pool-or-just-sprinklers.html"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Baseform makes software for networked water infrastructures, sold to utilities as analytics and planning tools. The product is presented as end-to-end software for the operational management of a water or wastewater system.",

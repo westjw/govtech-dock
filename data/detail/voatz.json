@@ -1,0 +1,76 @@
+{
+ "news": [
+  {
+   "date": "2026-10-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why We Rebuilt voatz.com Without a Server",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://voatz.com/2026/10/29/why-we-rebuilt-voatz-com-without-a-server/"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Statement from the Voatz Chief Security Office on a Web Voter Portal Finding",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://voatz.com/2026/10/26/statement-from-the-voatz-chief-security-office-on-a-web-voter-portal-finding/"
+  },
+  {
+   "date": "2026-10-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Statement on the PHP2Shell Vulnerabilities and the eMudhra Certificate Compromise",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://voatz.com/2026/10/23/statement-on-the-php2shell-vulnerabilities-and-the-emudhra-certificate-compromise/"
+  },
+  {
+   "date": "2026-10-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Voatz Speaks at the United Nations on the Future of Trust in Digital Infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://voatz.com/2026/10/03/voatz-speaks-at-the-united-nations-on-the-future-of-trust-in-digital-infrastructure/"
+  },
+  {
+   "date": "2026-05-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Voatz Selected by 51 Ontario Municipalities for the 2026 Municipal Elections",
+   "kind": "contract",
+   "kind_rule": "Selected by",
+   "url": "https://voatz.com/2026/05/05/voatz-selected-by-51-ontario-municipalities-for-the-2026-municipal-elections/"
+  },
+  {
+   "date": "2024-12-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Voatz Successfully Completes Its 2024 Elections in Canada, US and Mexico",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://voatz.com/2024/12/27/voatz-successfully-completes-its-2024-elections-in-canada-us-and-mexico/"
+  },
+  {
+   "date": "2024-11-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Voatz @ AfricaTech Fest\u201924",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://voatz.com/2024/11/15/voatz-is-showcased-at-the-us-dta-pavilion-during-the-2024-africa-tech-festival/"
+  },
+  {
+   "date": "2024-09-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Voatz Powers Historic 2024 Federal Elections in Mexico",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://voatz.com/2024/09/01/voatz-powers-historic-2024-federal-elections-in-mexico/"
+  }
+ ]
+}

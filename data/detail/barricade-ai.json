@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2026-07-01",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "AI laws and policy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://barricade.tech/insights/ai-laws-and-policy"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Barricade AI sells multimodal agentic AI that analyzes incidents and investigations for law enforcement. The platform combines audio transcription, visual analysis, metadata and CAD integration rather than transcription alone. One platform supports patrol through command staff and integrates with records and evidence systems.",

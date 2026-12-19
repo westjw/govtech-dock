@@ -1,4 +1,51 @@
 {
+ "news": [
+  {
+   "date": "2026-11-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Staffing Expectations Are Changing. What Does That Mean for Your Organization?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hotbsoftware.com/staffing-expectations-are-changing-what-does-that-mean-for-your-organization/"
+  },
+  {
+   "date": "2026-08-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Strengthening Healthcare Data Security: What Organizations Need to Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hotbsoftware.com/strengthening-healthcare-data-security-what-organizations-need-to-know/"
+  },
+  {
+   "date": "2025-12-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "What Makes a Down Payment Assistance Program Actually Work?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hotbsoftware.com/what-makes-a-down-payment-assistance-program-actually-work/"
+  },
+  {
+   "date": "2025-10-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "ACHC Partners With HOTB to Simplify Accreditation and Support Continuous Improvement in Ambulatory Surgery Centers.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hotbsoftware.com/achc-partners-with-hotb-to-simplify-accreditation-and-support-continuous-improvement-in-ambulatory-surgery-centers/"
+  },
+  {
+   "date": "2025-06-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "How Technology Is Modernizing Compliance in Healthcare facilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hotbsoftware.com/how-technology-is-modernizing-compliance-in-healthcare-facilities/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "HOTB provides cloud-based SaaS platforms and operational services that power large-scale government and healthcare programs, covering everything from funding disbursement to compliance oversight. The product line includes a centralized platform to manage the complete grant lifecycle from application intake through award, disbursement, and final reporting. Other offerings include a loan reservation system and down payment assistance tool with real-time tracking and fund allocation, plus structured workflows for energy assistance program delivery.",

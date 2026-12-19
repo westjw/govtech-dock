@@ -1,4 +1,105 @@
 {
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why Better Network Planning Starts with IT and Facilities Collaboration",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tellabs.com/it-and-facilities-collaboration-network-planning/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Design Network Infrastructure for Modern Video Surveillance Systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tellabs.com/video-surveillance-network-infrastructure/"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Airport Outages Are a Wake-Up Call for Infrastructure Modernization",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tellabs.com/airport-outages-network-infrastructure-modernization/"
+  },
+  {
+   "date": "2026-11-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Does a Network Outage Really Cost Your Organization?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tellabs.com/cost-of-network-downtime/"
+  },
+  {
+   "date": "2026-10-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Should Senior Living Facilities Consider When Planning for Growing Technology Demands?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tellabs.com/senior-living-network-considerations/"
+  },
+  {
+   "date": "2026-10-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Network Complexity Trap: When More Technology Delivers Less Value",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tellabs.com/enterprise-network-complexity-trap/"
+  },
+  {
+   "date": "2026-10-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Is the Difference Between Fiber and Copper Networking?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tellabs.com/fiber-and-copper-networking-comparison/"
+  },
+  {
+   "date": "2026-09-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Can Airports Modernize Their Networks Without Adding More Complexity?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tellabs.com/airport-network-modernization-simplified/"
+  },
+  {
+   "date": "2026-09-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Hidden Budget Killer: Death by a Thousand License Fees",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tellabs.com/hidden-budget-killer-traditional-network-license-fees/"
+  },
+  {
+   "date": "2026-08-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Is \u201cWe\u2019ve Always Done It This Way\u201d Driving Your Next Network Refresh?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tellabs.com/network-modernization-beyond-the-way-its-always-been-done/"
+  },
+  {
+   "date": "2026-08-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Massive Reach of Passive Optical Networking",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tellabs.com/the-massive-reach-of-passive-optical-networking/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Tellabs sells Optical LAN systems, a fiber-based enterprise network solution built to simplify the design, build and operation of local area networks. The company also sells Broadband access equipment that lets service providers converge and modernize their networks using existing infrastructure. Its product catalog includes optical network terminals and FlexSym OLT hardware and software packages for building these networks.",

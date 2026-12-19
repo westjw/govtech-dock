@@ -1,4 +1,33 @@
 {
+ "news": [
+  {
+   "date": "2026-08-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Virginia and Hart Celebrate a New VVSG 2.0 Chapter with Verity Vanguard \u00ae",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hartintercivic.com/virginia-and-hart-celebrate-a-new-vvsg-2-0-chapter-with-verity-vanguard/"
+  },
+  {
+   "date": "2026-04-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Hart InterCivic\u2019s Verity Vanguard\u2122 Voting System Earns State Certification in Texas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hartintercivic.com/hart-intercivics-verity-vanguard-voting-system-earns-state-certification-in-texas/"
+  },
+  {
+   "date": "2026-01-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Washington Sets National Benchmark with First Vanguard\u2122 Certification and First County Adoptions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hartintercivic.com/washington-sets-national-benchmark-with-first-vanguard-certification-and-first-county-adoptions/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Hart InterCivic sells voting systems and election services to the officials who run elections. In one configuration, voters mark a paper ballot with a pen and the ballot is scanned to capture the vote digitally. A hybrid option combines touchscreen voting with a voter-verifiable paper trail. Absentee and mail ballots are handled through central scanning.",

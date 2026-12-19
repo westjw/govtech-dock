@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Utility Inspections in 2026: Key Lessons and What\u2019s Ahead in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.buzzsolutions.com/utility-inspections-2026-2027/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Southern Company Automates Inspection Workflow to Address Worst Performing Feeders",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.buzzsolutions.com/southern-company-inspection-workflow/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Beyond Defect Detection: How PowerAI Helps Utilities Unlock Greater Value From Inspection Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.buzzsolutions.com/powerai-beyond-defect-detection/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "From Inspection to Reliability: How Digital Intelligence Transforms Utility Asset Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.buzzsolutions.com/inspection-to-reliability-digital-intelligence/"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Getting Drone Inspections Right: How Utilities Can Turn Aerial Data Into Proactive Asset Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.buzzsolutions.com/utility-drone-inspections/"
+  },
+  {
+   "date": "2026-11-11",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Finding What Humans Miss: How Drones and Visual AI Help Dominion Energy Improve Grid Reliability",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.buzzsolutions.com/dominion-energy-drones-visual-ai/"
+  },
+  {
+   "date": "2026-11-04",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Next Evolution of Utility Inspections: How Dock Drones and AI Support Proactive Asset Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.buzzsolutions.com/dock-drones-utility-inspections/"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Beyond Points on a Map: How GIS and Visual AI Improve Utility Asset Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.buzzsolutions.com/gis-visual-ai-utility-asset-management/"
+  },
+  {
+   "date": "2026-10-23",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "From data to drivers: Integrating GIS and visual AI to propel proactive asset management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.buzzsolutions.com/integrating-gis-visual-ai/"
+  },
+  {
+   "date": "2025-01-02",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Buzz Solutions: A Year of Growth, Innovation, and Impact",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.buzzsolutions.com/buzz-solutions-a-year-of-growth-innovation-and-impact/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Buzz Solutions sells PowerAI, a visual intelligence platform that turns drone and camera imagery of grid infrastructure into operational insights. The platform processes large volumes of inspection images quickly and comes with pre-trained detection models ready to use. It covers multiple asset types including transmission towers, distribution poles, substations, and solar installations.",

@@ -1,4 +1,69 @@
 {
+ "news": [
+  {
+   "date": "2024-10-30",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Utilismart\u2019s 20th Annual Golf Classic: Raising $21,100 for Cancer Research",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.utilismartcorp.com/utilismart-20th-annual-golf-classic/"
+  },
+  {
+   "date": "2023-10-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Record-breaking Funds for Mental Health Raised at Utilismart Golf Event",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.utilismartcorp.com/record-breaking-funds-for-mental-health-raised-at-utilismart-golf-event/"
+  },
+  {
+   "date": "2022-09-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Utilismart\u2019s 18th Annual Golf Classic Raises Thousands for Mental Health",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.utilismartcorp.com/18th-golf-classic/"
+  },
+  {
+   "date": "2022-08-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Green Button Market Expansion, Leading Solutions, Certified Implementations Featured at DistribuTECH",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.utilismartcorp.com/green-button-market-expansion-leading-solutions-certified-implementations-featured-at-distributech/"
+  },
+  {
+   "date": "2022-04-21",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Lakefront Utilities Inc. Announces Advancement for Green Button Initiative",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.utilismartcorp.com/lakefront-utilities-inc-announces-advancement-for-green-button-initiative/"
+  },
+  {
+   "date": "2022-03-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Ontario\u2019s Green Button MYTH BUSTERS",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.utilismartcorp.com/ontarios-green-button-myth-busters/"
+  },
+  {
+   "date": "2022-03-04",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Utilismart Collaborates with Itron to Bring End-to-End Metering Solution for Canadian and U.S. Utilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.utilismartcorp.com/itron-utilismart-collaboration/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Utilismart Corporation provides advanced meter data management driven analytics along with a range of Advanced Metering Infrastructure software solutions and data services for utilities, municipalities, industrial, commercial and residential customers. The company assists small and medium-sized utilities with system reliability, operational efficiency and reducing distribution system management costs, covering meter data management, outage management, engineering analysis, billing, asset management, grid visualization, rate analysis and energy management. Products run on a secure, cloud-based Meter Data Management System operated by the company along with a range of AMI data services.",

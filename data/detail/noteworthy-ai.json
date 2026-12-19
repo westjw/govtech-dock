@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-12-14",
+   "date_source": "byline",
+   "first_seen": "2026-12-19",
+   "headline": "Big Expectations, Small Crews: Keeping Up With System Health as an RUS Borrower",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noteworthy.ai/blog/keeping-up-with-system-health-as-an-rus-borrower"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "dateline",
+   "first_seen": "2026-12-19",
+   "headline": "Noteworthy AI Partners with MEUA to Bring Grid Intelligence to New York State\u2019s 40 Publicly-Owned Municipal Utilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noteworthy.ai/blog/noteworthy-ai-partners-with-meua-to-bring-grid-intelligence-to-new-york-states-40-publicly-owned-municipal-utilities"
+  },
+  {
+   "date": "2026-10-15",
+   "date_source": "dateline",
+   "first_seen": "2026-12-19",
+   "headline": "Noteworthy AI Statewide Grid Intelligence Program Now Available to 32 Municipal Utilities",
+   "kind": "product",
+   "kind_rule": "Now Available",
+   "url": "https://www.noteworthy.ai/blog/noteworthy-ai-statewide-grid-intelligence-program-now-available-to-32-municipal-utilities"
+  },
+  {
+   "date": "2026-08-06",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "From Reactive to Proactive: How AI Is Changing the Way Utilities Maintain Their Grid",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noteworthy.ai/blog/from-reactive-to-proactive"
+  },
+  {
+   "date": "2026-07-07",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Build vs. Buy with Andy Quick: How Asking the Wrong Questions Leads to the Wrong Answers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noteworthy.ai/blog/build-vs-buy-with-andy-quick"
+  },
+  {
+   "date": "2026-07-01",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Noteworthy AI Achieves SOC 2\u00ae Type II Compliance, Reinforcing Commitment to Secure AI for Critical Utility Infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noteworthy.ai/blog/noteworthy-ai-achieves-soc-2-r-type-ii-compliance-reinforcing-commitment-to-secure-ai-for-critical-utility-infrastructure"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Noteworthy AI mounts smart cameras on existing fleet vehicles to automatically identify pole defects and inventory components. The core offering, Noteworthy Inspect, evaluates the condition of the distribution grid at scale using vehicle-mounted cameras and artificial intelligence software. The system can geolocate and inventory pole-top assets, digitize asset tags and ratings, and identify idle transformers, as well as detect pole conditions such as crossarm damage, deteriorating pole tops, leaning poles, and double poles.",

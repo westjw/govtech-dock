@@ -1,4 +1,105 @@
 {
+ "news": [
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Utility Timesheet Approvals: What Should Supervisors Verify Before Payroll?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://journyx.com/resources/blog/utility-timesheet-approvals-what-should-supervisors-verify-before-payroll/"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Track Labor Costs on Grant-Funded Utility Projects",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://journyx.com/resources/blog/how-to-track-labor-costs-on-grant-funded-utility-projects/"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Utility Crew Time Tracking: How to Capture Accurate Labor Costs from Field to Finance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://journyx.com/resources/blog/utility-crew-time-tracking-how-to-capture-accurate-labor-costs-from-field-to-finance/"
+  },
+  {
+   "date": "2026-11-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Dynamics GP to Dynamics 365: What Happens to Your Time Tracking?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://journyx.com/resources/blog/dynamics-gp-to-dynamics-365-what-happens-to-your-time-tracking/"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "DCAA Timekeeping Requirements: 7 Controls to Review Before Your Next Audit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://journyx.com/resources/blog/dcaa-timekeeping-requirements-7-controls-to-review-before-your-next-audit/"
+  },
+  {
+   "date": "2026-10-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "FEMA Reimbursement for Utilities: What Labor Documentation Do You Need?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://journyx.com/resources/blog/fema-reimbursement-for-utilities-what-labor-documentation-do-you-need/"
+  },
+  {
+   "date": "2026-06-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How Energy Contractors Can Turn Field Time into Faster Billing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://journyx.com/resources/blog/how-energy-contractors-can-turn-field-time-into-faster-billing/"
+  },
+  {
+   "date": "2026-05-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why Utilities Need Defensible Labor Data During Capital Expansion",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://journyx.com/resources/blog/why-utilities-need-defensible-labor-data-during-capital-expansion/"
+  },
+  {
+   "date": "2026-04-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why Labor Cost Visibility and Auditability Matter More Than Most Utilities Realize",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://journyx.com/resources/blog/why-labor-cost-visibility-and-auditability-matter-more-than-most-utilities-realize/"
+  },
+  {
+   "date": "2025-07-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "*New* The Definitive Buyer\u2019s Guide to Time Tracking for the Energy and Utilities Sectors",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://journyx.com/resources/blog/the-definitive-buyers-guide-to-time-tracking-for-energy-and-utilities/"
+  },
+  {
+   "date": "2024-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Timesheet Software and Healthcare Staffing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://journyx.com/resources/blog/timesheet-software-and-healthcare-staffing/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Journyx provides time tracking software for businesses that need both simple employee time entry and sophisticated analysis of costs, profitability, and payroll. The product supports project time tracking as well as time and attendance for payroll, with flexible entry methods including web, mobile, badge swipe, and biometric time clocks. It streamlines employee time tracking, project cost accounting, and client billing so organizations can see where time and money are being spent.",

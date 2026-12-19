@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-11-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "EIDO: An Idea Whose Time Has Come",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://resilientlink.com/blog/eido-an-idea-whose-time-has-come-2026/"
+  },
+  {
+   "date": "2026-09-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "EIDO, the Stanley Cup, and the Center of the Ice",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://resilientlink.com/blog/eido-stanley-cup-center-of-the-ice-2026/"
+  },
+  {
+   "date": "2026-08-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "EIDO: Making Interoperability Operational",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://resilientlink.com/blog/eido-making-interoperability-operational/"
+  },
+  {
+   "date": "2026-07-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "EIDO at NENA 2026 in Columbus",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://resilientlink.com/blog/eido-at-nena-2026/"
+  },
+  {
+   "date": "2026-02-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "DistribuTECH 2026 in San Diego",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://resilientlink.com/blog/distributech-san-diego-feb-5th-8th-2026-by-chris-flynn/"
+  },
+  {
+   "date": "2026-01-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Resilient Link Blog NENA",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://resilientlink.com/blog/nena-sbp-2026/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Resilient Link provides an Incident Data Exchange built on NENA's EIDO standard that analyzes call flows, flags mobile carrier disruptions, and shares incident data across PSAPs and outside agencies. The platform keeps a live, shared picture of each incident and delivers the right data to the right agency according to each agency's own sharing policies, working alongside existing CAD and call handling equipment rather than replacing it. Beyond the exchange itself, the company offers 911 disruption detection, automated outside-agency notifications, and call-flow analytics that can run independently or on top of the IDX.",

@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2026-11-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "CrowdStrike to Acquire Zscaler, Bringing Network Security and Zero Trust to the Falcon Platform",
+   "kind": "funding",
+   "kind_rule": "to Acquire",
+   "url": "https://www.zscaler.com/press/crowdstrike-acquire-zscaler-bringing-network-security-and-zero-trust-falcon-platform"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Zscaler operates a cloud native Zero Trust Exchange platform that secures connections between users, devices, and applications in any location. The platform sits inline on every connection, limiting each entity to only what it is authorized to reach so the attack surface disappears. It also extends to securing AI agents and models alongside users and data, aiming to help security operations centers respond to threats quickly.",

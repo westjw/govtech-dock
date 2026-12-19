@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Growth Works Here: One Seller\u2019s Journey to Sales Leadership in the Age of Agentic AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eightfold.ai/blog/growth-works-here-one-sellers-journey-to-sales-leadership/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Build the workforce your future demands. Meet Workforce Intelligence.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eightfold.ai/blog/meet-workforce-intelligence/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "EU AI Act Article 50(2): How Eightfold marks AI-generated content for machines to detect",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eightfold.ai/blog/eu-ai-act-article-50-2-ai-watermarking/"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Every vendor\u2019s RFP answer sounds confident. A scorecard is how you find out which ones earned it.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eightfold.ai/blog/ai-hiring-vendor-evaluation-scorecard/"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How to evaluate an AI interviewer vendor: The complete RFP checklist",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eightfold.ai/blog/ai-interviewer-rfp-checklist/"
+  },
+  {
+   "date": "2026-11-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Humans Behind Our Innovations: Teaching AI When to Say \u201cI Don\u2019t Know\u201d.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eightfold.ai/blog/teaching-ai-interviewer-when-to-say-i-dont-know/"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Stop Managing AI Agents. Meet AI Recruiting Teammate.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eightfold.ai/blog/meet-ai-recruiting-teammate/"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Eightfold named a Strategic Leader for Talent & People Success",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eightfold.ai/blog/eightfold-named-a-strategic-leader-for-talent-people-success/"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Extending Workday Recruiting with deeper candidate insights.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eightfold.ai/blog/extending-workday-recruiting-with-deeper-candidate-insights/"
+  },
+  {
+   "date": "2026-10-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How AI Interviewer fits into healthcare recruiting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eightfold.ai/blog/ai-interviewer-workflows-healthcare-recruiting/"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Eightfold AI New CEO",
+   "kind": "leadership",
+   "kind_rule": "New CEO",
+   "url": "https://eightfold.ai/company/press/press-releases/eightfold-ai-welcomes-joe-korngiebel-as-ceo-to-lead-its-next-chapter-of-growth/"
+  },
+  {
+   "date": "2026-08-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Eightfold AI Named \u201cAgentic AI HR Solution of the Year\u201d in 2026 HR Tech Breakthrough Awards Program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eightfold.ai/company/press/press-releases/eightfold-ai-named-agentic-ai-hr-solution-of-the-year-in-2026-hr-tech-breakthrough-awards-program/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Eightfold builds a talent intelligence platform that combines enterprise data, market trends, and work signals to model skills, capabilities, and aspirations across a workforce. On top of that platform the company offers products spanning talent acquisition, talent management, workforce exchange, and resource management.",

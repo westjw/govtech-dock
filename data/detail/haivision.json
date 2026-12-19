@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-12-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Managing the Growing Volume of Live Video Sources",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.haivision.com/blog/all/managing-growing-live-video-sources/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Powering Live News and Election Coverage",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.haivision.com/blog/all/powering-live-news-and-election-coverage/"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Live Video Contribution over LEO Satellites: 5 FAQs Answered",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.haivision.com/blog/all/live-video-contribution-leo-satellites-faq/"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How Falkon Is Redefining 5G Video Contribution for Live Production",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.haivision.com/blog/all/haivision-falkon-5g-video-contribution/"
+  },
+  {
+   "date": "2026-10-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Turning ISR Video into Actionable Intelligence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.haivision.com/blog/government-video-solutions/turning-isr-video-into-actionable-intelligence/"
+  },
+  {
+   "date": "2026-10-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Connecting Dispatch Centers, RTCCs, and Field Responders",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.haivision.com/blog/all/dispatch-centers-rtcc/"
+  },
+  {
+   "date": "2026-09-29",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Role of Live Video in TAK Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.haivision.com/blog/all/live-video-in-tak-operations/"
+  },
+  {
+   "date": "2026-09-23",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Haivision at IBC2026: Advancing Live Video Contribution",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.haivision.com/blog/all/haivision-ibc2026-recap/"
+  },
+  {
+   "date": "2026-09-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "New Updates Across the ISR Portfolio",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://www.haivision.com/blog/all/haivision-isr-updates/"
+  },
+  {
+   "date": "2026-07-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Building Situational Awareness at the Tactical Edge with ISR",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.haivision.com/blog/all/tactical-edge-isr-situational-awareness/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Haivision makes video encoders, decoders, and mobile transmitters that carry live video over networks for broadcast and other demanding applications. Its Makito product line includes encoders and decoders supporting 4K UHD and HD video with HEVC and H.264 codecs, used for live production and remote broadcast workflows. The Makito ONE platform offers configurable dual-channel encoding and decoding with SDI and ST 2110 interfaces for multi-camera production workflows.",

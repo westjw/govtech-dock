@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Funding Decision Lessons From Washington\u2019s Cybersecurity Grant Cycle",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.decisionlens.com/blog/funding-decision-lessons-from-washingtons-cybersecurity-grant-cycle"
+  },
+  {
+   "date": "2026-09-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "From Trust to Impact: Where Mission Meets the American Public",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.decisionlens.com/blog/from-trust-to-impact-where-mission-meets-the-american-public"
+  },
+  {
+   "date": "2025-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "From Insight to Outcome: Powering Modern Decision Intelligence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.decisionlens.com/blog/from-insight-to-outcome-powering-modern-decision-intelligence"
+  },
+  {
+   "date": "2025-11-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Next Era of Decision Science",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.decisionlens.com/blog/the-next-era-of-decision-science"
+  },
+  {
+   "date": "2025-11-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Government Is Changing. Decision Intelligence Is How We Stay Ahead.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.decisionlens.com/blog/government-is-changing.-decision-intelligence-is-how-we-stay-ahead"
+  },
+  {
+   "date": "2025-10-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Enabling Better Decisions at the Speed of Mission: What IL6 Means for the Air & Space Force",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.decisionlens.com/blog/enabling-better-decisions-il6-air-space-force"
+  },
+  {
+   "date": "2025-10-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Transforming VA Planning: From PRO Veterans Act to Real Impact",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.decisionlens.com/blog/transforming-va-planning-pro-veterans-act"
+  },
+  {
+   "date": "2025-09-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "A Repeatable, Cost-Effective Path to Modern TIP Development",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.decisionlens.com/blog/repeatable-cost-effective-modern-tip-development-mpo"
+  },
+  {
+   "date": "2025-07-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "FY26 NDAA Chairman's Mark: Why Now is the Time to Embrace Decision Intelligence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.decisionlens.com/blog/fy26-ndaa-chairmans-mark-why-now-is-the-time-to-embrace-decision-intelligence"
+  },
+  {
+   "date": "2025-07-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Opinion: True PPBE Reform Starts with the 2026 NDAA",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.decisionlens.com/blog/opinion-true-ppbe-reform-starts-with-the-2026-ndaa"
+  },
+  {
+   "date": "2025-07-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "The Future is Now: Why COTS SaaS is the Strategic Choice for Government Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.decisionlens.com/blog/why-cots-saas-is-the-strategic-choice-for-government-software"
+  },
+  {
+   "date": "2025-05-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Best Practices for Navigating Partial Funding Complexity in Government Portfolios",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.decisionlens.com/blog/navigating-partial-funding-government-portfolios"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Decision Lens sells a decision intelligence platform that helps government organizations make resource and funding decisions by applying AI-based analysis and optimization within a structured planning framework. The platform relies on a decision analytic framework of value, cost, risk, and balance to structure inputs and produce prioritized lists that align spending with strategic goals. It also supports budget construction, scenario planning, and tracking of planned versus actual spend so leaders can monitor execution against approved budgets.",

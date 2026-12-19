@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Permission to Celebrate: How looking at what went right in Semester 1 can fuel Semester 2 gains and boost teacher morale",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kamiapp.com/blog/boost-teacher-morale-second-semester/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "La profondeur des connaissances (DOK) expliqu\u00e9e : guide pratique pour les enseignants",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kamiapp.com/blog/la-profondeur-des-connaissances-dok-expliquee-guide-pratique-pour-les-enseignants/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Comment approfondir la r\u00e9flexion des \u00e9l\u00e8ves gr\u00e2ce au Cycle d\u2019apprentissage",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kamiapp.com/blog/cycle-apprentissage-profondeur-connaissances/"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "End of year classroom activities that make December meaningful",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kamiapp.com/blog/end-of-year-classroom-activities/"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "C\u00f3mo profundizar el pensamiento de los estudiantes con el Ciclo de Aprendizaje",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kamiapp.com/blog/profundizar-pensamiento-estudiantes/"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Desmitificando la profundidad del conocimiento (DOK): gu\u00eda pr\u00e1ctica para docentes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kamiapp.com/blog/desmitificando-la-profundidad-del-conocimiento-dok-guia-practica-para-docentes/"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "ELL strategies that make grade-level work accessible, not easier",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kamiapp.com/blog/ell-strategies-accessibility-tools/"
+  },
+  {
+   "date": "2026-11-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Assistive technology for dyslexia: a classroom guide to reading support | Kami",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kamiapp.com/blog/assistive-technology-for-dyslexia/"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "ADA Title II and classroom tools: what school districts need to know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kamiapp.com/blog/ada-title-ii-school-districts/"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Text to speech Chrome extension for school: how AT teams evaluate one",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kamiapp.com/blog/text-to-speech-chrome-extension/"
+  },
+  {
+   "date": "2026-11-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "From Purchase to Practice: How Districts Drive EdTech Adoption",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kamiapp.com/blog/edtech-adoption-strategies/"
+  },
+  {
+   "date": "2026-10-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Author study ideas you can run in a 30-minute block",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kamiapp.com/blog/author-study-activities/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Kami offers a family of classroom products including Kami App, Kami Companion, Book Creator, and Kami Coach, each addressing a different part of instruction, access, and expression. Kami App turns teaching materials such as PDFs, worksheets, and slides into interactive lessons with built-in accessibility and real-time engagement. Kami Companion is a separate learning accessibility product that removes barriers to web-based learning with scaffolds like read aloud, translation, and voice typing.",

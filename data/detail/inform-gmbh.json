@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-10-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Rabobank boosts fraud prevention with real-time AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.inform-software.com/en/news/riskshield/rabobank-boosts-fraud-prevention-with-real-time-ai"
+  },
+  {
+   "date": "2026-10-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "INFORM: Security Information on Current PHP Vulnerabilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.inform-software.com/en/news/inform/inform-security-information-on-current-php-vulnerabilities"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "International Experts Honor INFORM Founder for His Life\u2019s Work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.inform-software.com/en/news/inform/international-experts-honor-inform-founder-for-his-lifes-work"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "INFORM Launches Aviation Software for Passenger Assistance Operations",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.inform-software.com/en/news/groundstar/inform-launches-aviation-software-for-passenger-assistance-operations"
+  },
+  {
+   "date": "2026-09-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Ferrovalle and INFORM Partner to Advance AI-Powered Intermodal Operations in Mexico City",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.inform-software.com/en/news/syncrotess/ferrovalle-and-inform-partner-to-advance-ai-powered-intermodal-operations-in-mexico-city"
+  },
+  {
+   "date": "2026-07-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "INFORM EVOTESS GmbH Launches as New Company for Optimized Building Materials Logistics",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.inform-software.com/en/news/inform/inform-evotess-gmbh-launches-as-new-company-for-optimized-building-materials-logistics"
+  },
+  {
+   "date": "2026-07-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "INFORM Connector for SAP BTP Achieves SAP\u00ae Certified Integration with SAP S/4HANA Cloud Public Edition",
+   "kind": "product",
+   "kind_rule": "Integration with",
+   "url": "https://www.inform-software.com/en/news/addone/inform-connector-for-sap-btp-achieves-sap-r-certified-integration-with-sap-s-4hana-cloud-public-edition"
+  },
+  {
+   "date": "2026-05-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "INFORM Enables High-Performance Hybrid Operations at PSA Antwerp\u2019s Europa Terminal",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.inform-software.com/en/news/syncrotess/inform-enables-high-performance-hybrid-operations-at-psa-antwerps-europa-terminal"
+  },
+  {
+   "date": "2026-05-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "In Memoriam Prof. Dr. Dr. h.c. mult. Hans-J\u00fcrgen Zimmermann",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.inform-software.com/en/news/inform/in-memoriam-prof-dr-dr-h-c-mult-hans-jurgen-zimmermann"
+  },
+  {
+   "date": "2026-05-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "INFORM to Present RiskShield at Money20/20 Europe",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.inform-software.com/en/news/riskshield/inform-at-money20-20-europe-riskshield"
+  },
+  {
+   "date": "2026-04-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Rising Complexity Becomes Defining Challenge in Vehicle Logistics, INFORM Study Finds",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.inform-software.com/en/news/syncrotess/rising-complexity-becomes-defining-challenge-in-vehicle-logistics-inform-study-finds"
+  },
+  {
+   "date": "2026-03-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "INFORM Launches YMSlite to Simplify Yard Management for Smaller Logistics Facilities",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.inform-software.com/en/news/syncrotess/inform-launches-ymslite-to-simplify-yard-management-for-smaller-logistics-facilities"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "INFORM makes optimization software, and its aviation line sells to operators who want to streamline ground operations while reducing costs and holding service quality. One solution area covers gates, stands and fixed airport resources such as baggage belts and check-in counters.",

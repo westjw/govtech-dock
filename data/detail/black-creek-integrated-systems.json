@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-20",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Choosing the Right Video Management System for a Corrections Facility: Recording is Only the Beginning",
    "kind": "press",

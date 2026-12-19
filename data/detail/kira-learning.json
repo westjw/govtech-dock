@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-09",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "How Kira Designs Curriculum",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kira-learning.com/blog/how-kira-designs-curriculum"
+  },
+  {
+   "date": "2026-10-27",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "New in Kira: A Thought Partner for Teachers, a Control Center for Districts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kira-learning.com/blog/kira-updates-sep2026"
+  },
+  {
+   "date": "2026-10-20",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Turning Learning Gaps into Personalized Next Steps",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kira-learning.com/blog/turn-learning-gaps-into-practice"
+  },
+  {
+   "date": "2026-09-10",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "New in Kira: Personalization That Runs All the Way Through",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kira-learning.com/blog/kira-updates-aug2026"
+  },
+  {
+   "date": "2026-08-05",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Personalized Learning Built Automatically",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kira-learning.com/blog/kira-latest-platform-updates-k12-instruction"
+  },
+  {
+   "date": "2026-07-31",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "5 Ways to Personalize Learning This Fall",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kira-learning.com/blog/5-ways-to-personalize-learning"
+  },
+  {
+   "date": "2026-05-07",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "New Faces on Kira's GTM Team",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kira-learning.com/blog/meet-gtm-team"
+  },
+  {
+   "date": "2026-04-30",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Welcome Fabiana Kondo, General Manager, Brazil",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kira-learning.com/blog/welcome-fabiana-kondo"
+  },
+  {
+   "date": "2026-04-28",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Your entire class's learning picture in one dynamic view with Class Atlas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kira-learning.com/blog/class-atlas"
+  },
+  {
+   "date": "2026-04-28",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Welcome Tracy Rahman, VP of Marketing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kira-learning.com/blog/tracy-rahman-vp-marketing"
+  },
+  {
+   "date": "2026-04-17",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Kira just made the activity type menu obsolete",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kira-learning.com/blog/action-tiles"
+  },
+  {
+   "date": "2026-04-02",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Welcome Jenna Persico, VP of District Sales",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kira-learning.com/blog/welcome-jenna-persico-vp-of-district-sales"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Kira runs instruction, assessment, and intervention as one connected system, intended to replace the tool sprawl that keeps educators from focusing on what actually works. The platform connects planning, teaching, assessment, and insight into one continuous loop, eliminating handoffs between tools and teams. It covers curriculum and course creation, assessment and mastery tracking, intervention and MTSS, multilingual and special populations support, and career and workforce pathways.",

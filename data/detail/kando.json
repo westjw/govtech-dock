@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2026-12-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Wastewater monitoring and source investigation FAQ",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kando.eco/wastewater-monitoring-and-source-investigation-faq/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "AI wastewater monitoring: from baselines to useful alerts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kando.eco/ai-wastewater-monitoring-baselines-alerts/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How can utilities monitor unusual industrial discharges in sewer networks?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kando.eco/monitor-industrial-discharges-sewer-networks/"
+  },
+  {
+   "date": "2024-12-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Kando in Action: Phoenix Water Partnership Featured in Innovate PHX",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kando.eco/kando-in-action-phoenix-water-partnership-featured-in-innovate-phx/"
+  },
+  {
+   "date": "2024-05-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Leveraging AI and ML for Advanced Data Processing and Analysis in Wastewater Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kando.eco/large-language-model/"
+  },
+  {
+   "date": "2023-11-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How smart sewers can stop disgusting UK sewage spills",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kando.eco/how-smart-sewers-can-stop-disgusting-uk-sewage-spills/"
+  },
+  {
+   "date": "2023-11-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Exploring the Depths of Corporate Culture and Wastewater Challenges with Kando on \u2018The Water Entrepreneur\u2019 Podcast, Hosted by Paul Gagliardo",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kando.eco/water-entrepreneur/"
+  },
+  {
+   "date": "2023-10-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "El Paso Water\u2019s Wastewater Quality Transformation towards its Wastewater Recovery Journey",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kando.eco/waterreuse-versus-waterwaste/"
+  },
+  {
+   "date": "2023-05-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Decoding Sewer Networks through Insights into Wastewater Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kando.eco/decoding-sewer-networks-through-insights-into-wastewater-data/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Kando is described on its own site as a wastewater intelligence company that applies artificial intelligence and data analytics to the wastewater ecosystem. The site presents the offering as a wastewater intelligence platform that combines hardware, software, and expert services and is reached through a voice assistant. Kando states that the platform uses IoT devices, AI, and LLM to identify upstream wastewater quality discharges and to protect WWTP processes.",

@@ -1,4 +1,42 @@
 {
+ "news": [
+  {
+   "date": "2026-11-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Boomi World 2027 Call for Presentations: Submit Your Breakout Session Proposal by December 9",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://boomi.com/blog/boomi-world-call-for-presentations/"
+  },
+  {
+   "date": "2026-11-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Boomi Named a Visionary in First-Ever Gartner\u00ae Magic Quadrant\u2122 for AI Agent Management Platforms",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://boomi.com/blog/boomi-visionary-gartner-mq-ai-amp/"
+  },
+  {
+   "date": "2026-09-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Boomi Debuts as a Leader in Forrester Wave\u2122 Adaptive Process Orchestration Software, Q3 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://boomi.com/blog/boomi-forrester-wave-apos-2026/"
+  },
+  {
+   "date": "2026-07-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Economics Always Wins by Steve Lucas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://boomi.com/resources/resources-library/economics-always-wins-by-steve-lucas/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Boomi sells an enterprise platform that connects applications, data, and AI agents through integration, API management, and automation tools. The platform includes prebuilt connectors, API design and publishing tools, data integration and hub products, and file transfer and B2B/EDI exchange capabilities. It also offers agent-building tools such as Agentstudio and an AI Gateway that observes and governs AI model and tool interactions.",

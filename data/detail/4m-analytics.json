@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Here's What's New in 4M: November 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.4manalytics.com/blog/heres-whats-new-in-4m-november-2026"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why does a design locate take a week before you see a utility map?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.4manalytics.com/blog/why-does-a-design-locate-take-a-week-before-you-see-a-utility-map"
+  },
+  {
+   "date": "2026-11-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why relying on utility records leads to change orders",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.4manalytics.com/blog/why-relying-on-utility-records-leads-to-change-orders"
+  },
+  {
+   "date": "2026-11-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Here's What's New in 4M: October 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.4manalytics.com/blog/heres-whats-new-in-4m-october-2026"
+  },
+  {
+   "date": "2026-10-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Here's What's New in 4M: September 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.4manalytics.com/blog/heres-whats-new-in-4m-september-2026"
+  },
+  {
+   "date": "2026-09-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Trust But Verify: A Veteran Engineer\u2019s Take on AI in Infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.4manalytics.com/blog/trust-but-verify-a-veteran-engineers-take-on-ai-in-infrastructure"
+  },
+  {
+   "date": "2025-08-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Transforming Infrastructure with Advanced Utility Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.4manalytics.com/blog/transforming-infrastructure-with-advanced-utility-data"
+  },
+  {
+   "date": "2025-07-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Utility AI Mapping vs Traditional Utility Mapping",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.4manalytics.com/blog/utility-ai-mapping-vs-traditional-utility-mapping"
+  },
+  {
+   "date": "2025-06-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Here's What's New in 4M: May 2025",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.4manalytics.com/blog/may-roundup-2025"
+  },
+  {
+   "date": "2025-05-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Smarter Infrastructure Planning with Utility Intelligence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.4manalytics.com/blog/smarter-infrastructure-planning-with-utility-intelligence"
+  },
+  {
+   "date": "2025-04-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Utility AI Mapping: Better Data and Better Decisions with Amir Hofman",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.4manalytics.com/blog/utility-ai-mapping-better-data-and-better-decisions"
+  },
+  {
+   "date": "2025-01-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Future of Utility Mapping, AI Innovations, and Winning with 4M",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.4manalytics.com/blog/4m-vision-2025-product-roadmap"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "4M compiles millions of scattered public utility records into a single map that users can access throughout planning, design, and pre-construction. The platform shows utility owner and line details, above-ground utility objects, and site context such as land ownership and floodplains. Data is collected from GIS servers, as-builts, permits, and satellite imagery, then conflated into one map and validated through AI object detection and geospatial experts.",

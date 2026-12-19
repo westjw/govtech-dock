@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Oregon VDC Program Picks Cumulus",
+   "kind": "contract",
+   "kind_rule": "Picks",
+   "url": "https://cumulus.care/news/2026-12-04/oregon-vdc-program-picks-cumulus"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Boston Senior Home Care Selects Cumulus to Modernize Care Coordination and Claims Workflows",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://cumulus.care/news/2026-10-05/boston-senior-home-care-selects-cumulus-to-modernize-care-coordination-and-claims-workflows"
+  },
+  {
+   "date": "2026-09-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Cumulus Expands Platform to Support Older Americans Act Programs and OAAPS Reporting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cumulus.care/news/2026-09-18/cumulus-expands-platform-to-support-older-americans-act-programs-and-oaaps-reporting"
+  },
+  {
+   "date": "2026-09-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Vermont Community Care Hub Selects Cumulus for Strategic Technology Modernization",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://cumulus.care/news/2026-09-11/vermont-community-care-hub-selects-cumulus-for-strategic-technology-modernization"
+  },
+  {
+   "date": "2026-08-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Caddo Council on Aging Selects Cumulus for Veteran Directed Care",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://cumulus.care/news/2026-08-25/caddo-council-on-aging-selects-cumulus-for-veteran-directed-care"
+  },
+  {
+   "date": "2026-08-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Cumulus Expands Platform to Support Financial Management Services",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cumulus.care/news/2026-08-17/cumulus-expands-platform-to-support-financial-management-services"
+  },
+  {
+   "date": "2026-08-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Cumulus to Present at HCBS 2026 in Baltimore",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cumulus.care/news/2026-08-09/cumulus-to-present-at-hcbs-2026-in-baltimore"
+  },
+  {
+   "date": "2026-07-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Cumulus Proudly Sponsors the 2026 USAging Aging Innovations & Achievement Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cumulus.care/news/2026-07-14/cumulus-proudly-sponsors-the-2026-usaging-aging-innovations--achievement-awards"
+  },
+  {
+   "date": "2026-07-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Cumulus Heads to USAging 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cumulus.care/news/2026-07-10/cumulus-heads-to-usaging-2026"
+  },
+  {
+   "date": "2026-06-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "South Carolina VDC Program Selects Cumulus",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://cumulus.care/news/2026-06-18/south-carolina-vdc-program-selects-cumulus"
+  },
+  {
+   "date": "2026-06-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Minnesota VDC Program Picks Cumulus",
+   "kind": "contract",
+   "kind_rule": "Picks",
+   "url": "https://cumulus.care/news/2026-06-17/minnesota-vdc-program-picks-cumulus"
+  },
+  {
+   "date": "2026-05-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Iowa Community Care Hub Selects Cumulus",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://cumulus.care/news/2026-05-27/iowa-community-care-hub-selects-cumulus"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Cumulus sells software that helps community-based care organizations advance whole-person health. Community care hubs, state and regional networks, healthcare partners, and community-based organizations use it to manage referrals, services, programs, partner networks, reporting, and outcomes within one connected platform.",

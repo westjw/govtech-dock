@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What to Do When a Developer Sends an Unsolicited Offer Letter for Your Land",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.landapp.com/post/what-to-do-when-a-developer-sends-an-unsolicited-offer-letter-for-your-land"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.landapp.com/post/best-apps-for-landowners-in-2026"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-15",
-   "headline": "Top Solar Companies Leasing Land in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.landapp.com/post/top-solar-companies-leasing-land-in-2026"
   }
  ],
  "profile": {

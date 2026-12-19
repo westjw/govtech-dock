@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2022-04-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Greg Marmulak and Gail Rubin Discuss EverArk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everark.io/cemetery-software-interview.html"
+  },
+  {
+   "date": "2022-03-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Connecting Directors Live with Greg Marmulak",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everark.io/cemetery-software-launch.html"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "EverArk sells cemetery management software for handling plots, maps, sales and memorials. It is aimed at cemetery managers who want to move operations onto online maps and digital records.",

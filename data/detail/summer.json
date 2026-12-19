@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "The people behind the balance: Real borrower stories and how tackling student debt can make life more affordable",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.meetsummer.com/post/the-people-behind-the-balance-a-conversation-with-ann-keating-on-borrower-stories-and-how-tackling-student-debt-can-make-life-more-affordable"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "index-text",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.meetsummer.com/post/spotlight-new-york-city-administration-for-childrens-services"
-  },
-  {
-   "date": "2026-04-13",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "The Earlier, The Better: How NYC Parents Can Help Their Kids Avoid Student Loan Debt",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.meetsummer.com/post/the-earlier-the-better-how-nyc-parents-can-help-their-kids-avoid-student-loan-debt"
   }
  ],
  "profile": {

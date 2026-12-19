@@ -1,4 +1,51 @@
 {
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Bamboo Health Helps Telehealth Prescribers Prepare for New DEA Multistate PDMP Check Requirements",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bamboohealth.com/press-release/telehealth-prescribers-prepare-for-new-dea-multistate-pdmp-check-requirements/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "5 Healthcare Shifts That Defined 2026, and What to Do About Them Before 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bamboohealth.com/blog/2026/12/16/5-healthcare-shifts-that-defined-2026-and-what-to-do-about-them-before-2027/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Who Supports the Patient After Discharge? The Follow-Up Gap No One Budgets For",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bamboohealth.com/blog/2026/12/07/who-supports-the-patient-after-discharge-the-follow-up-gap-no-one-budgets-for/"
+  },
+  {
+   "date": "2026-05-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Beyond the Grant: Financial and Operational Considerations for Sustainable Rural Health Transformation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bamboohealth.com/blog/2026/05/20/beyond-the-grant-financial-and-operational-considerations-for-sustainable-rural-health-transformation/"
+  },
+  {
+   "date": "2026-05-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Missing Link in Medicare Advantage Risk Capture",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bamboohealth.com/blog/2026/05/06/the-missing-link-in-medicare-advantage-risk-capture/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Bamboo Health sells software that joins behavioral and physical health data into a longitudinal patient record and places it inside the systems clinicians already work in. Its audiences include community and behavioral health providers and federally qualified health centers. Accountable care organizations and other provider groups are addressed separately.",

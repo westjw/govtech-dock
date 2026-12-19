@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-11-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "5 Easy Steps to Getting Started with Virtual Labs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.labster.com/blog/5-easy-steps-to-getting-started-with-virtual-labs"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Federal Funding Sources That Can Pay for Virtual Labs: A Guide for Higher Ed Grant Administrators",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.labster.com/blog/federal-funding-sources-for-virtual-labs"
+  },
+  {
+   "date": "2026-10-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Does a Science Lab Program Actually Cost? A Total Cost of Ownership Breakdown",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.labster.com/blog/science-lab-program-total-cost-of-ownership"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "From Consideration to Enrollment: What Online STEM Students Want",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.labster.com/blog/from-consideration-to-enrollment-what-online-stem-students-want"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why Student Confidence Matters More Than Ever in STEM Education",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.labster.com/blog/why-student-confidence-matters-more-than-ever-in-stem-education"
+  },
+  {
+   "date": "2026-09-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Securing Trust: Labster Renews SOC 2 Type 2 Compliance for 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.labster.com/blog/soc-2"
+  },
+  {
+   "date": "2026-07-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "New Labster Research Reveals a Confidence Gap Threatening Online STEM Program Retention, Points to Missing Experiential Learning as a Fixable Cause",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.labster.com/news/labster-research-reveals-a-confidence-gap"
+  },
+  {
+   "date": "2026-07-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "New Webinar and Guide Address Leak in Pre-Nursing Student Pipeline as STEM Prerequisites Weed Out Future Healthcare Workers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.labster.com/news/healthcare-student-pipeline"
+  },
+  {
+   "date": "2026-03-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "TechStrong TV Interviews Labster CPTO Bjorn Toft Madsen",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.labster.com/news/techstrong-tv"
+  },
+  {
+   "date": "2025-07-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Labster Named to Global EdTech Prize Shortlist",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.labster.com/news/global-edtech-prize-shortlist"
+  },
+  {
+   "date": "2025-05-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Labster Strengthens Leadership Team with Distinguished Healthcare and Education Experts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.labster.com/news/labster-strengthens-leadership-team"
+  },
+  {
+   "date": "2025-05-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Labster CEO Shawn Boom Featured on CEO.com Podcast",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.labster.com/news/ceo-podcast"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Labster provides immersive virtual science lab simulations intended to give every student opportunities to experiment, practice, and master STEM subjects. The platform integrates directly with learning management systems so educators can assign labs, track results, and sync grades without leaving their existing course tools.",

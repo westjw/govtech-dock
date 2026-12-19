@@ -7486,3 +7486,15 @@
 {"at": "2026-12-19T08:51:13+00:00", "in": 2087, "kind": "news-read", "model": "claude-sonnet-5", "ok": true, "out": 511, "stop": "end_turn", "usd": 0.0093}
 {"at": "2026-12-19T08:51:46+00:00", "in": 2808, "kind": "news-read", "model": "claude-sonnet-5", "ok": true, "out": 9, "stop": "end_turn", "usd": 0.0057}
 {"at": "2026-12-19T08:52:31+00:00", "in": 12764, "kind": "news-read", "model": "claude-sonnet-5", "ok": true, "out": 2271, "stop": "end_turn", "usd": 0.0482}
+{"at": "2026-12-19T12:20:05+00:00", "in": 4673, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 292, "stop": "end_turn", "usd": 0.0061}
+{"at": "2026-12-19T12:20:10+00:00", "in": 4643, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 230, "stop": "end_turn", "usd": 0.0058}
+{"at": "2026-12-19T12:20:20+00:00", "in": 3107, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 733, "stop": "end_turn", "usd": 0.0068}
+{"at": "2026-12-19T12:20:55+00:00", "in": 2377, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 83, "stop": "end_turn", "usd": 0.0028}
+{"at": "2026-12-19T12:21:06+00:00", "in": 5025, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 277, "stop": "end_turn", "usd": 0.0064}
+{"at": "2026-12-19T12:21:38+00:00", "in": 5396, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 100, "stop": "end_turn", "usd": 0.0059}
+{"at": "2026-12-19T12:22:03+00:00", "in": 4516, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 670, "stop": "end_turn", "usd": 0.0079}
+{"at": "2026-12-19T12:22:27+00:00", "in": 3091, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 93, "stop": "end_turn", "usd": 0.0036}
+{"at": "2026-12-19T12:22:33+00:00", "in": 2875, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 104, "stop": "end_turn", "usd": 0.0034}
+{"at": "2026-12-19T12:24:47+00:00", "in": 4029, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 833, "stop": "end_turn", "usd": 0.0082}
+{"at": "2026-12-19T12:28:06+00:00", "in": 1750, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 43, "stop": "end_turn", "usd": 0.002}
+{"at": "2026-12-19T12:28:16+00:00", "in": 1740, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 41, "stop": "end_turn", "usd": 0.0019}

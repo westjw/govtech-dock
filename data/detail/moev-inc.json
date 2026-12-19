@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-07-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV Inc. is excited to exhibit at the 2026 CALACT Maintenance Conference",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news"
+  },
+  {
+   "date": "2026-07-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Machine Learning Engineer (AWS/MLOps) - Job Description",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-36---job-opening"
+  },
+  {
+   "date": "2026-02-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV Inc. was featured in Reliable Business Arena\u2019s market report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-35"
+  },
+  {
+   "date": "2025-11-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV participated with an exhibit booth at the California Transit Association\u2019s Fall Conference & Expo",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-34"
+  },
+  {
+   "date": "2025-10-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV participated with an exhibit booth at CALACT",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-33"
+  },
+  {
+   "date": "2025-09-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV participated with an exhibit booth at APTA TRANSform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-32"
+  },
+  {
+   "date": "2025-05-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV Inc is excited to exhibit at the 2025 CTAA EXPO and CALACT Spring Meeting Bus Show in San Diego!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-31"
+  },
+  {
+   "date": "2025-04-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV Inc is excited to exhibit at ACT Expo in Anaheim",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-30"
+  },
+  {
+   "date": "2025-02-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV to Present AI-Powered Transit Bus Fleet Charging Solution at California Energy Commission\u2019s EPIC Showcase",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-28"
+  },
+  {
+   "date": "2024-12-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV Inc. Listed as one of \"10 EV charging companies gaining steam\"",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-27"
+  },
+  {
+   "date": "2024-12-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV is listed in the \"Top Companies in the EV-Charging Network Market\"",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-26"
+  },
+  {
+   "date": "2024-09-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV is Exhibiting its AI platform, MOEV.AI\u2122, at APTA Transform 2024!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-25"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "MOEV.AI is a cloud-native platform built with artificial intelligence and machine learning, purpose-built for bus and truck fleet operators, delivering coordinated charging, yard management, and dispatch in one system. The platform dynamically schedules and balances EV charging across a depot to reduce energy costs and demand charges while keeping every vehicle ready for service. It also analyzes real-time telematics, terrain, driver behavior, traffic, and weather data to predict vehicle range and automatically dispatch the optimal vehicle for each route.",

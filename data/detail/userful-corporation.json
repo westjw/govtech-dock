@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2025-08-06",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "The Top 5 Priorities for Building Smarter and Better Connected Airports",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.userful.com/blog/the-top-5-priorities-for-building-smarter-and-better-connected-airports?hsLang=en"
+  },
+  {
+   "date": "2025-07-09",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "A Beginner\u2019s Guide: How Industry 4.0 Enables Data-Driven Decision-Making",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.userful.com/blog/how-industry-4-enables-data-driven-decision-making?hsLang=en"
+  },
+  {
+   "date": "2024-09-25",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Optimize Operations with New Hypervisor Integrations and Global Management in Userful\u2019s Infinity Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.userful.com/blog/optimize-operations-with-new-hypervisor-integrations-and-global-av-management-in-userfuls-infinity-platform?hsLang=en"
+  },
+  {
+   "date": "2024-03-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Userful\u2019s Latest Release Revolutionizes the IT Industry With Cutting-Edge Advancements",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.userful.com/blog/enterprise-display-management-new-integrations-end-point-monitoring-and-more-0?hsLang=en"
+  },
+  {
+   "date": "2023-10-31",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Userful\u2019s Latest Advancements: Enterprise Display Management, New Integrations, End-Point Monitoring, and More.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.userful.com/blog/enterprise-display-management-new-integrations-end-point-monitoring-and-more?hsLang=en"
+  },
+  {
+   "date": "2023-05-15",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Transforming Core Enterprise Operations: A Multi-Application Approach to Signage",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.userful.com/blog/a-multi-application-approach-to-signage?hsLang=en"
+  },
+  {
+   "date": "2023-02-15",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "6 Trends That Will Change Operation Centers and Control Rooms in 2023",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.userful.com/blog/six-trends-that-will-change-operation-centers-and-control-rooms?hsLang=en"
+  },
+  {
+   "date": "2022-10-03",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Userful and UCalgary helping bring Silicon Valley to Canada",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.userful.com/blog/userful-and-ucalgary-helping-bring-silicon-valley-to-canada?hsLang=en"
+  },
+  {
+   "date": "2022-05-11",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Information Overload: Distributing Data to the Right People at the Right time",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://userful.com/blog/distributing-data-to-the-right-people-at-the-right-time?hsLang=en"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Userful offers the Infinity Platform, a software-based system for managing video walls, operator workstations, and data sources in control rooms and operations centers. The platform includes applications such as Decisions for monitoring multiple data sources on canvases, and uConduct, a soft-KVM tool allowing operators to control multiple sources from a single workstation without proprietary hardware. It can be scaled from small control rooms to large, multi-site Global Security Operations Centers, and supports deployment on-premise, in virtual machines, or in the cloud.",

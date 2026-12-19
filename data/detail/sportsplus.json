@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-12-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Create Your Sports Club's First Website",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sportsplus.app/blog/232/how-to-create-your-sports-clubs-first-website"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Choose a Website Builder for Your Sports Club",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sportsplus.app/blog/231/how-to-choose-a-website-builder-for-your-sports-club"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "10 Parent Questions Your Sports Club Website Should Answer",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sportsplus.app/blog/230/10-parent-questions-your-sports-club-website-should-answer"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "SportsPlus vs Generic Website Builders for Sports Clubs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sportsplus.app/blog/229/sportsplus-vs-generic-website-builders-for-sports-clubs"
+  },
+  {
+   "date": "2026-11-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why Every Youth Sports Club Needs a Customized Website (2026)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sportsplus.app/blog/228/why-every-youth-sports-club-needs-a-customized-website-(2026)"
+  },
+  {
+   "date": "2024-01-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How American sports programs compare to European sports programs.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sportsplus.app/blog/100/how-american-sports-programs-compare-to-european-sports-programs."
+  },
+  {
+   "date": "2023-12-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "10 Best Basketball Quotes On Self-Motivation And Teamwork",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sportsplus.app/blog/46/10-best-basketball-quotes-on-self-motivation-and-teamwork"
+  },
+  {
+   "date": "2023-12-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Top 6 Golf Online Stores",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sportsplus.app/blog/43/top-6-golf-online-stores"
+  },
+  {
+   "date": "2023-12-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Top 5 Tennis Online Stores",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sportsplus.app/blog/21/top-5-tennis-online-stores"
+  },
+  {
+   "date": "2023-12-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Top 5 Soccer Online Stores",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sportsplus.app/blog/20/top-5-soccer-online-stores"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "SportsPlus sells software for running sports organizations, with registration, payments, scheduling, teams and a shop handled on one platform. The product opens and controls online registration and collects payments online. Scheduling generates league games and tournament brackets and manages seasons, games, practices and events.",

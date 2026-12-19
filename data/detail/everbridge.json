@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "75% fewer risk alerts to review. 60% less time to coordinate incident response.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everbridge.com/blog/75-fewer-risk-alerts-to-review-60-less-time-to-coordinate-incident-response/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How a composite organization achieved 375% ROI with Everbridge CEM",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everbridge.com/blog/how-a-composite-organization-achieved-375-roi-with-everbridge-cem/"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.everbridge.com/blog/the-security-gap-most-mid-size-companies-dont-see-coming/"
-  },
-  {
-   "date": "2026-10-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Physical controls in information security: An assessment guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.everbridge.com/blog/physical-controls-in-information-security-an-assessment-guide/"
-  },
-  {
-   "date": "2026-10-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "What access schedule and role-based access control design works for labs, offices, and restricted zones?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.everbridge.com/blog/what-access-schedule-and-role-based-access-control-design-works-for-labs-offices-and-restricted-zones/"
   }
  ],
  "profile": {

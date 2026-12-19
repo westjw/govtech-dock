@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-11-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Using College Campus Foot Traffic Data to Understand Finals Week Demand",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trafsys.com/using-college-campus-foot-traffic-data-to-understand-finals-week-demand/"
+  },
+  {
+   "date": "2026-10-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Start Planning for the Holidays Now: What Your Store Traffic Can Tell You",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trafsys.com/start-planning-for-the-holidays-now-what-your-store-traffic-can-tell-you/"
+  },
+  {
+   "date": "2026-09-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "People Counting Without Surveillance: How Privacy-First Technology Measures Occupancy Without Identification",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trafsys.com/people-counting-without-surveillance/"
+  },
+  {
+   "date": "2026-08-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Is It Time to Upgrade Your People Counting System?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trafsys.com/is-it-time-to-upgrade-your-people-counting-system/"
+  },
+  {
+   "date": "2026-07-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Common Myths About People Counting Technology And the Truth Behind Them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trafsys.com/common-myths-about-people-counting-technology-and-the-truth-behind-them/"
+  },
+  {
+   "date": "2026-06-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Use Foot Traffic Data to Predict Staffing, Inventory, and Space Demand",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trafsys.com/how-to-use-foot-traffic-data-to-predict-staffing-inventory-and-space-demand/"
+  },
+  {
+   "date": "2026-05-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Library People Counters Help Measure Community Engagement Throughout the Year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trafsys.com/how-library-people-counters-help-measure-community-engagement-throughout-the-year/"
+  },
+  {
+   "date": "2026-04-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "5 Questions You Need to Answer About Your Customer Counting System",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trafsys.com/5-questions-you-need-to-answer-about-your-customer-counting-system/"
+  },
+  {
+   "date": "2026-03-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Accurate Door Counter Devices Improve Church Attendance Tracking and Service Planning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trafsys.com/how-accurate-door-counter-devices-improve-church-attendance-tracking-and-service-planning/"
+  },
+  {
+   "date": "2026-02-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "From Entry to Engagement: Using Occupancy Sensor Data to Improve Visitor Experience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trafsys.com/from-entry-to-engagement-using-occupancy-sensor-data-to-improve-visitor-experience/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Traf-Sys Inc. offers people counter systems made of electronic sensor devices that count people entering a facility or zone, paired with VisiCount software that separates and analyzes the door counts. Its product line includes overhead sensors, horizontal beam-type counters, and wireless devices such as the Direct Count One, which can be mounted at an entrance to measure foot traffic. The company also sells SafeEntry, a cloud-based occupancy counter compatible with tablets, phones, or computers for live occupancy monitoring.",

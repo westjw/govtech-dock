@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Data Centers Have an Electrical Distribution Challenge. We Have the Solution.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sandc.com/en/gridtalk/data-centers-have-an-electrical-distribution-challenge.-we-have-the-solution/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "S&C Earns NEMA Make It American\u00ae Certification, Highlighting the Role of U.S. Manufacturing in Grid Resilience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sandc.com/en/news/sc-news/sc-earns-nema-make-it-american-certification-highlighting-the-role-of-u.s.-manufacturing-in-grid-resilience/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Automation and Hardening Lead Five-Year Distribution Grid Investment Outlook, Survey Finds",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sandc.com/en/news/sc-news/automation-and-hardening-lead-five-year-distribution-grid-investment-outlook-survey-finds/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Improving Storm Restoration Through Distribution Grid Resilience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sandc.com/en/gridtalk/improving-storm-restoration-through-distribution-grid-resilience/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "It\u2019s Time to Address the Elephant in the Electrical Room",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sandc.com/en/gridtalk/its-time-to-address-the-elephant-in-the-electrical-room/"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The people who power grid resilience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sandc.com/en/news/sc-news/the-people-who-power-grid-resilience/"
+  },
+  {
+   "date": "2026-10-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "S&C Expands U.S. Manufacturing Footprint to Meet Growing Demand for Grid Resilience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sandc.com/en/news/sc-news/sc-expands-u.s.-manufacturing-footprint-to-meet-growing-demand-for-grid-resilience/"
+  },
+  {
+   "date": "2026-09-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "S&C Electric Company Report Reveals a Resilience Gap for North American Utilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sandc.com/en/news/sc-news/new-research-reveals-a-resilience-gap-for-north-american-utilities/"
+  },
+  {
+   "date": "2026-08-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "S&C Electric Company and Argonne National Laboratory Expand Research to Turn Scientific Discovery into Grid Solutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sandc.com/en/news/sc-news/argonne-grid-research-partnership/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "S&C Electric offers equipment for electric distribution and transmission systems, including switching equipment, fusing equipment, reclosers, and metal-enclosed switchgear for outdoor and indoor use. The company also provides automation products covering communication, control and software, along with named systems such as the IntelliRupter PulseCloser Fault Interrupter and the IntelliTeam SG Automatic Restoration System. Beyond equipment, S&C lists services including Consulting & Analytical Services, Service Centers & Field Support, and Parts & Tech Support.",

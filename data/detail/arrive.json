@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2025-04-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How remote parking gives the best first impression of your business",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://arrive.com/en/newsroom/case-study/how-remote-parking-gives-the-best-first-impression-of-your-business"
+  },
+  {
+   "date": "2025-04-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "EasyPark Group Selects Google Cloud to Advance AI Journey and Accelerate Global Expansion",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://arrive.com/en/newsroom/news/easypark-group-selects-google-cloud-to-advance-ai-journey-and-accelerate-global-expansion"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Arrive sells urban mobility technology to city governments, parking operators and businesses. On the parking side that means demand insight and digital payments for parking and EV charging.",

@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-10-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Video Grading Deep Dive",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.timelygrader.ai/blog-articles/video-grading-deep-dive"
+  },
+  {
+   "date": "2026-10-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Co-Designing AI Oral Defence with the Singapore Institute of Technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.timelygrader.ai/blog-articles/co-designing-ai-oral-defence-with-the-singapore-institute-of-technology"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "New for Hugo: Dynamic Thinking and a Continue Button for Long Tasks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.timelygrader.ai/blog-articles/timelygrader-october-1st-update-improvement-of-hugo-bot"
+  },
+  {
+   "date": "2026-09-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Visit TimelyGrader at EDUCAUSE 2026: AI-Assisted Grading at Booth T11",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.timelygrader.ai/blog-articles/hugo-is-waiting-for-you-at-educause-bothh-11"
+  },
+  {
+   "date": "2026-09-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Give Feedback A Next Step: To Move Students from a Completion Strategy to a Learning Strategy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.timelygrader.ai/blog-articles/give-feedback-a-next-step"
+  },
+  {
+   "date": "2026-09-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "See You at EDUCAUSE 2026! (Booth T11)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.timelygrader.ai/blog-articles/see-you-at-educause-2026-booth-t11"
+  },
+  {
+   "date": "2026-09-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Is Your Rubric Ready? 5 Checks Before You Start Grading",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.timelygrader.ai/blog-articles/before-you-start-grading-is-your-rubric-ready"
+  },
+  {
+   "date": "2026-09-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Section Filtering and Grading Workflow Improvements",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.timelygrader.ai/blog-articles/timelygrader-september-17th-update"
+  },
+  {
+   "date": "2026-09-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Assignment Roll-Over, Unscored Rubrics, and Smarter Feedback Controls",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.timelygrader.ai/blog-articles/timelygrader-major-update-sept-10th-2026"
+  },
+  {
+   "date": "2026-09-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "TimelyGrader Privacy Update: Your Content Stays Yours",
+   "kind": "product",
+   "kind_rule": "Update",
+   "url": "https://www.timelygrader.ai/blog-articles/important-we-are-updating-timelygraders-terms-of-service"
+  },
+  {
+   "date": "2026-09-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Comparison of Seven AI Grading Tools for Higher Education In 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.timelygrader.ai/blog-articles/7-best-ai-grading-tools-for-higher-education-in-2026-ranked"
+  },
+  {
+   "date": "2026-08-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "TimelyGrader Recreating An Existing Rubric From A File Upload Or Pasted Text",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.timelygrader.ai/blog-articles/timelygrader-august-27th-update"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "TimelyGrader provides an AI grading assistant that gives first-pass suggestions and feedback on student work so instructors can reimagine assessment as personalized and scalable. The platform analyzes student assignments against instructor-defined rubrics and generates draft feedback, which instructors then review and finalize before grades are returned. It is designed for use across written assignments, videos, and other formats, and is built to integrate with institutional learning management systems.",

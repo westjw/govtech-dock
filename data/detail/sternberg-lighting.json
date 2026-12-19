@@ -1,4 +1,69 @@
 {
+ "news": [
+  {
+   "date": "2026-08-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "RYZE: Elevated by Design",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sternberglighting.com/news/75/ryze-elevated-by-design"
+  },
+  {
+   "date": "2025-09-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Lumca USA and Sternberg Joining Forces to Create Lumca by Sternberg",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sternberglighting.com/news/70/lumca-usa-and-sternberg-joining-forces-to-create-lumca-by-sternberg"
+  },
+  {
+   "date": "2024-03-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Sternberg Unveils New Branding and Upcoming Revamped Showroom",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://www.sternberglighting.com/news/63/sternberg-unveils-new-branding-and-upcoming-revamped-showroom"
+  },
+  {
+   "date": "2023-12-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Sternberg Welcomes Lighting Digest",
+   "kind": "leadership",
+   "kind_rule": "Welcomes",
+   "url": "https://www.sternberglighting.com/news/62/sternberg-welcomes-lighting-digest"
+  },
+  {
+   "date": "2023-09-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Sternberg welcomes Pacific Lighting - Las Vegas",
+   "kind": "leadership",
+   "kind_rule": "welcomes",
+   "url": "https://www.sternberglighting.com/news/58/sternberg-welcomes-pacific-lighting-las-vegas"
+  },
+  {
+   "date": "2023-08-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Sternberg welcomes Crown Lighting Group",
+   "kind": "leadership",
+   "kind_rule": "welcomes",
+   "url": "https://www.sternberglighting.com/news/51/sternberg-welcomes-crown-lighting-group"
+  },
+  {
+   "date": "2023-05-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Sternberg welcomes the Diversified Group",
+   "kind": "leadership",
+   "kind_rule": "welcomes",
+   "url": "https://www.sternberglighting.com/news/47/sternberg-welcomes-the-diversified-group"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Sternberg supplies decorative outdoor luminaires, poles and smart city solutions, and traces its founding to 1923. Its specification grade products are described as featured design elements in downtowns, parks, campuses, roadways and retail centers across North America. Precision optics, LEDs and controls are integrated to address environmental sustainability and energy conservation.",

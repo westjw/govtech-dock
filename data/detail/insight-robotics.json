@@ -1,4 +1,78 @@
 {
+ "news": [
+  {
+   "date": "2019-02-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Insight Robotics Announces New Distributor Partnership with Woodtech, Aligning to its Global Growth Strategy",
+   "kind": "product",
+   "kind_rule": "Announces New",
+   "url": "https://www.insightrobotics.com/press_releases/announces-new-distributor-partnership-with-woodtech/?utm_source=rss&utm_medium=rss&utm_campaign=announces-new-distributor-partnership-with-woodtech"
+  },
+  {
+   "date": "2019-02-20",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Insight Robotics Announces Purpose-built Wildfire Detection System for North America, South America and European Markets",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.insightrobotics.com/press_releases/announces-purpose-built-wildfire-detection-system/?utm_source=rss&utm_medium=rss&utm_campaign=announces-purpose-built-wildfire-detection-system"
+  },
+  {
+   "date": "2018-05-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Insight Robotics Expands its Footprint in Mexico, Portugal and Spain Through Strategic Distribution Partnership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.insightrobotics.com/press_releases/expands-footprint-in-mexico-portugal-and-spain/?utm_source=rss&utm_medium=rss&utm_campaign=expands-footprint-in-mexico-portugal-and-spain"
+  },
+  {
+   "date": "2018-05-12",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Beyond Ventures and Linear Capital lead US$9m investment in Insights Robotics",
+   "kind": "funding",
+   "kind_rule": "Ventures and Linear Capital lead US$9m investment in",
+   "url": "https://www.insightrobotics.com/press_releases/beyond-ventures-and-linear-capital-lead-us9m-investment-in-insights-robotics/?utm_source=rss&utm_medium=rss&utm_campaign=beyond-ventures-and-linear-capital-lead-us9m-investment-in-insights-robotics"
+  },
+  {
+   "date": "2015-02-26",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Insight Robotics Named Entrepreneur of the Year at IBM SmartCamp Global Finals",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.insightrobotics.com/press_releases/insight-robotics-named-entrepreneur-of-the-year/?utm_source=rss&utm_medium=rss&utm_campaign=insight-robotics-named-entrepreneur-of-the-year"
+  },
+  {
+   "date": "2014-11-29",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Insight Robotics Closes $2 Million in Series A Funding",
+   "kind": "funding",
+   "kind_rule": "Closes $2 Million in Series A",
+   "url": "https://www.insightrobotics.com/press_releases/insight-robotics-closes-series-a-funding/?utm_source=rss&utm_medium=rss&utm_campaign=insight-robotics-closes-series-a-funding"
+  },
+  {
+   "date": "2014-11-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Insight Robotics Wins IBM SmartCamp Asia Pacific Regional Competition",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.insightrobotics.com/press_releases/insight-robotics-wins-ibm-smartcamp/?utm_source=rss&utm_medium=rss&utm_campaign=insight-robotics-wins-ibm-smartcamp"
+  },
+  {
+   "date": "2012-01-13",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Insight Robotics Launched Early Wildfire Detection Network: A Joint Pilot Run with Qingyuan Forestry, Guangdong",
+   "kind": "product",
+   "kind_rule": "Launched",
+   "url": "https://www.insightrobotics.com/press_releases/joint-pilot-run-with-qingyuan-forestry/?utm_source=rss&utm_medium=rss&utm_campaign=joint-pilot-run-with-qingyuan-forestry"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Insight Robotics is described on its homepage as a forestry-focused risk management company that mitigates threats by making sense of data. The wildfire detection system pairs EO/IR sensors with algorithms that detect wildfires within minutes of ignition. A separate aerial survey service is offered for early detection of natural and man-made threats.",

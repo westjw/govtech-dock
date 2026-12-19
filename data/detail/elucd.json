@@ -1,0 +1,112 @@
+{
+ "news": [
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Incentive fulfillment reconciliation processes ensure payment accuracy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://elucd.com/posts/incentive-fulfillment-reconciliation-processes-ensure-payment-accuracy/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Data processing agreements for qualitative research vendors",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://elucd.com/posts/data-processing-agreements-for-qualitative-research-vendors/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Transcription vendor confidentiality audits follow the recording",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://elucd.com/posts/transcription-vendor-confidentiality-audits-follow-the-recording/"
+  },
+  {
+   "date": "2026-12-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Knowledge manager role responsibilities in audience research",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://elucd.com/posts/knowledge-manager-role-responsibilities-in-audience-research/"
+  },
+  {
+   "date": "2026-12-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Panel provider scorecards updated annually keep data comparable",
+   "kind": "product",
+   "kind_rule": "updated",
+   "url": "https://elucd.com/posts/panel-provider-scorecards-updated-annually-keep-data-comparable/"
+  },
+  {
+   "date": "2026-12-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Vendor onboarding security questionnaires verify data safeguards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://elucd.com/posts/vendor-onboarding-security-questionnaires-verify-data-safeguards/"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Audience Research Methods for Clearer Decisions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://elucd.com/posts/audience-research-methods-for-clearer-decisions/"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to reduce research bias for better data quality",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://elucd.com/posts/how-to-reduce-research-bias-for-better-data-quality/"
+  },
+  {
+   "date": "2026-11-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Research panel quality standards and definitions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://elucd.com/posts/research-panel-quality-standards-and-definitions/"
+  },
+  {
+   "date": "2026-08-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How AI is finally helping us find the human stories in data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://elucd.com/posts/how-ai-is-finally-helping-us-find-the-human-stories-in-data/"
+  },
+  {
+   "date": "2025-08-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Real Time Insights for Smarter Decisions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://elucd.com/posts/real-time-insights-for-smarter-decisions/"
+  },
+  {
+   "date": "2025-08-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Scalable Insights That Drive Meaningful Outcomes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://elucd.com/posts/scalable-insights-that-drive-meaningful-outcomes/"
+  }
+ ]
+}

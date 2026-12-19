@@ -1,4 +1,51 @@
 {
+ "news": [
+  {
+   "date": "2026-04-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Ferrara Showcases Latest Apparatus at FDIC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ferrarafire.com/ferrara-showcases-latest-apparatus-at-fdic/"
+  },
+  {
+   "date": "2025-05-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "REV Group Announces Annual Training Conference for Emergency Vehicle Technicians",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ferrarafire.com/rev-group-announces-annual-training-conference-for-emergency-vehicle-technicians/"
+  },
+  {
+   "date": "2025-04-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Ferrara Fire Showcases Latest Apparatus at FDIC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ferrarafire.com/ferrara-fire-showcases-latest-apparatus-at-fdic/"
+  },
+  {
+   "date": "2025-04-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "REV Fire Group to Exhibit 14 Fire Apparatus Including The All-Electric Vector at FDIC 2025",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ferrarafire.com/rev-fire-group-to-exhibit-14-fire-apparatus-including-the-all-electric-vector-at-fdic-2025/"
+  },
+  {
+   "date": "2025-02-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Safe Industries Sets Up its \u2018Service First\u2019 Offering in Texas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ferrarafire.com/safe-industries-sets-up-its-service-first-offering-in-texas/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Ferrara Fire Apparatus manufactures custom, heavy-duty fire trucks. Its line covers pumpers, aerials, industrial, wildland, and rescue apparatus. The company works hands-on with municipal and industrial fire departments.",

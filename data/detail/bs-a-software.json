@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-11-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "BS&A ENGAGE Annual Customer Conference Draws Record Attendance & Puts Customer Ideas at the Center",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bsasoftware.com/resources/news-announcements/bsa-engage-annual-customer-conference-draws-record-attendance-puts-customer-ideas-at-the-center/"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "BS&A Software Appoints Christian Merkel as Vice President of Information Technology and Security",
+   "kind": "leadership",
+   "kind_rule": "as Vice President",
+   "url": "https://www.bsasoftware.com/resources/news-announcements/bsa-software-appoints-christian-merkel-as-vice-president-of-information-technology-and-security/"
+  },
+  {
+   "date": "2026-09-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "BS&A Software Appoints Gabe Graham as Senior Vice President",
+   "kind": "leadership",
+   "kind_rule": "Appoints",
+   "url": "https://www.bsasoftware.com/resources/news-announcements/bsa-software-appoints-gabe-graham-as-senior-vice-president/"
+  },
+  {
+   "date": "2026-09-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "BS&A Software Appoints Rajitha Chaparala as Chief Product Officer",
+   "kind": "leadership",
+   "kind_rule": "as Chief",
+   "url": "https://www.bsasoftware.com/resources/news-announcements/bsa-software-appoints-rajitha-chaparala-as-chief-product-officer/"
+  },
+  {
+   "date": "2026-04-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "BS&A Software Appoints Jason Harrington as Chief Executive Officer",
+   "kind": "leadership",
+   "kind_rule": "as Chief",
+   "url": "https://www.bsasoftware.com/resources/news-announcements/bsa-software-appoints-jason-harrington-as-chief-executive-officer/"
+  },
+  {
+   "date": "2026-03-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "BS&A Software Named to 2026 GovTech 100 for Second Consecutive Year for SaaS Innovation and Outstanding Service to Local Government",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bsasoftware.com/resources/news-announcements/bsa-software-named-to-2026-govtech-100-for-second-consecutive-year-for-saas-innovation-and-outstanding-service-to-local-government/"
+  },
+  {
+   "date": "2026-01-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "BS&A Software Introduces AI Assistant to its SaaS Platform for Local Governments",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://www.bsasoftware.com/resources/news-announcements/bsa-software-introduces-ai-assistant-to-its-saas-platform-for-local-governments/"
+  },
+  {
+   "date": "2025-02-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "BS&A Expands Municipal ERP Leadership with Acquisition of Boyce Systems, Strengthening Its Presence in Indiana and the Midwest",
+   "kind": "funding",
+   "kind_rule": "Acquisition of",
+   "url": "https://www.bsasoftware.com/resources/news-announcements/resources-news-announcements-bsa-expands-municipal-erp-leadership-with-acquisition-of-boyce-systems-strengthening-its-presence-in-indiana-and-the-midwest/"
+  },
+  {
+   "date": "2025-01-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "BS&A Software Recognized in 2025 GovTech 100 List",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bsasoftware.com/resources/news-announcements/bsa-software-recognized-in-2025-govtech-100-list/"
+  },
+  {
+   "date": "2024-10-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "BS&A Software Appoints Kellie Kucik as Head of Payments to Lead Expansion of Integrated Payments Platform",
+   "kind": "leadership",
+   "kind_rule": "as Head of",
+   "url": "https://www.bsasoftware.com/resources/news-announcements/bsa-software-appoints-kellie-kucik-as-head-of-payments-to-lead-expansion-of-integrated-payments-platform/"
+  },
+  {
+   "date": "2024-05-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "BS&A Attracts Significant Growth Investment From Serent Capital",
+   "kind": "funding",
+   "kind_rule": "Investment From",
+   "url": "https://www.bsasoftware.com/resources/news-announcements/bsa-attracts-significant-growth-investment-from-serent-capital/"
+  },
+  {
+   "date": "2024-01-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "BS&A Software Appoints New Executives to Lead the Way",
+   "kind": "leadership",
+   "kind_rule": "Appoints",
+   "url": "https://www.bsasoftware.com/resources/news-announcements/bsa-software-appoints-new-executives-to-lead-the-way/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "BS&A Software builds municipal software for local governments and states that it has served over 2,100 of them since 1987. The software is meant to manage and operate municipal budgets, tax assessments, ordinances, contracts, construction and licenses.",

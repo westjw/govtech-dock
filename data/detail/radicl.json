@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Signal & Noise: The NemesIIS Incident",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://radicl.com/resources/signal-noise-the-nemesiis-incident"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Agentic AI and Cybersecurity: Understanding the Risks of AI Agents",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://radicl.com/resources/agentic-ai-and-cybersecurity-understanding-the-risks-of-ai-agents"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "EP 137 \u2014 Blue Ops' Barry Hinckley On Why Uncrewed Surface Vessels Need The Boat Right First",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://radicl.com/resources/blue-ops-barry-hinckley-uncrewed-boats-boat-first"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://radicl.com/resources/asio-technologies-tomer-malchi-combat-proven-tech-for-every-soldier"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "EP 132 \u2014 Alto Cirra\u2019s Andrew Verda On Using Defense Drone Tech To Cut Years Of R&D And Fly Inside Storms",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://radicl.com/resources/alto-cirra-andrew-verda-defense-drone-tech-cloud-seeding"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "EP 131 \u2014 Red Cat Aerial's Mitch McDonald On Why Scaling Army Drones Past Prototype Volumes Runs Through The Supply Chain",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://radicl.com/resources/red-cat-mitch-mcdonald-scaling-army-drones"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "Eight outages. Six days. No attacker named.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://radicl.com/resources/eight-outages.-six-days.-no-attacker-named"
   }
  ],
  "profile": {

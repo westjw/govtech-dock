@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2026-11-20",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Protecting Southern California Homes with Jenkins Plumbing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frontlinewildfire.com/wildfire-news-and-resources/protecting-southern-california-homes-with-jenkins-plumbing/"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Why Wildfire Home Protection Is Also Firefighter Protection",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frontlinewildfire.com/wildfire-news-and-resources/why-wildfire-home-protection-is-also-firefighter-protection/"
+  },
+  {
+   "date": "2026-09-24",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Partner Spotlight: Golden Bear Solar",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frontlinewildfire.com/wildfire-news-and-resources/partner-spotlight-golden-bear-solar/"
+  },
+  {
+   "date": "2026-08-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Hidden Fuel Nobody\u2019s Talking About",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frontlinewildfire.com/wildfire-news-and-resources/the-hidden-fuel-nobodys-talking-about/"
+  },
+  {
+   "date": "2026-08-26",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Employee Spotlight: Danica Frisina",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frontlinewildfire.com/wildfire-news-and-resources/employee-spotlight-danica-frisina/"
+  },
+  {
+   "date": "2026-07-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Employee Spotlight: Todd Bischoff",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frontlinewildfire.com/wildfire-news-and-resources/employee-spotlight-todd-bischoff/"
+  },
+  {
+   "date": "2026-07-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Wildfire Across the Four Corners",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frontlinewildfire.com/wildfire-news-and-resources/wildfire-across-the-four-corners/"
+  },
+  {
+   "date": "2026-06-23",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Nothing in Nature Happens Once: Wildfire Returns to the Same Areas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frontlinewildfire.com/wildfire-news-and-resources/wildfire-returns-to-the-same-areas/"
+  },
+  {
+   "date": "2026-06-12",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Partner Spotlight: Big Sky Protection with Montana Wildfire Sprinkler Systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frontlinewildfire.com/wildfire-news-and-resources/partner-spotlight-montana-wildfire-sprinkler-systems/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Frontline Wildfire Defense sells exterior sprinkler systems and companion software that defend homes and businesses against wildfire. The company describes its mission as providing faster, safer and more precise ways to protect homes, families, businesses and communities from wildfire.",

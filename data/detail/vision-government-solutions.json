@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2022-01-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Seven Ways Assessors Can Communicate About Rapidly-Rising Housing Prices",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vgsi.com/2022/01/27/seven-ways-assessors-can-communicate-about-rapidly-rising-housing-prices/"
+  },
+  {
+   "date": "2022-01-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Vision Analytics: A Vision Government Solutions Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vgsi.com/2022/01/27/vision-analytics-a-vision-government-solutions-platform/"
+  },
+  {
+   "date": "2021-10-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Reducing Assessment Appeals in Williamsburg, VA",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vgsi.com/2021/10/18/reducing-assessment-appeals-in-williamsburg-va/"
+  },
+  {
+   "date": "2021-01-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Moving Into Vision CAMA is Like Moving to a New Home",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vgsi.com/2021/01/28/moving-into-vision-cama-is-like-moving-to-a-new-home/"
+  },
+  {
+   "date": "2021-01-25",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Lake County FL Property Appraiser Partners with Vision on CAMA Implementation",
+   "kind": "contract",
+   "kind_rule": "County FL Property Appraiser Partners with",
+   "url": "https://www.vgsi.com/2021/01/25/lake-county-florida-signs-for-vision-sunshine-cama/"
+  },
+  {
+   "date": "2020-08-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Vision is Thrilled to Welcome Tom Madden, Formerly of Harris Govern\u2019s Aumentum Technologies to the Vision Family",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vgsi.com/2020/08/17/vision-is-thrilled-to-welcome-tom-madden-formerly-of-harris-governs-aumentum-technologies-to-the-vision-family/"
+  },
+  {
+   "date": "2020-03-20",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Vision Web Hosting Update",
+   "kind": "product",
+   "kind_rule": "Update",
+   "url": "https://www.vgsi.com/2020/03/20/vision-web-hosting-update/"
+  },
+  {
+   "date": "2020-02-24",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Chesapeake Virginia Uses Vision CAMA to Achieve the IAAO CEAA",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vgsi.com/2020/02/24/the-city-of-chesapeake-joins-the-elite-group-of-assessors-offices-who-have-achieved-the-iaaos-ceaa/"
+  },
+  {
+   "date": "2020-02-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "City of Waynesboro, VA \u2013  Vision CAMA Implementation Review",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vgsi.com/2020/02/18/city-of-waynesboro-va-vision-cama-implementation-review/"
+  },
+  {
+   "date": "2020-02-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Vision is Thrilled to Welcome David Hickman, Formerly of Thomson Reuters, to the Vision Family",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vgsi.com/2020/02/10/vision-is-thrilled-to-welcome-david-hickman-formerly-of-thomson-reuters-to-the-vision-family/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Vision Government Solutions sells a CAMA platform, marketed under the name Vision CAMA. The company frames that product around assessing work, calling it the digital future of the field.",

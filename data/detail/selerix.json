@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "NJ ACA State Filing: What Employers Need to Send the Division of Taxation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://selerix.com/blog/new-jersey-aca-reporting/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "California ACA Reporting: What Employers Need to File with the FTB",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://selerix.com/blog/california-aca-reporting/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "ACA Minimum Value: What the 60% Standard Means for Employers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://selerix.com/blog/aca-minimum-value/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Rhode Island ACA Reporting for Employers: Who Files, What, and When",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://selerix.com/blog/rhode-island-aca-reporting/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "District of Columbia ACA Reporting for Employers: Who Files, What, and When",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://selerix.com/blog/dc-aca-reporting/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "ACA Codes Cheat Sheet: What Every Employer Needs to Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://selerix.com/blog/aca-codes/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why Employees Keep Asking the Same Benefits Questions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://selerix.com/blog/why-employees-keep-asking-the-same-benefits-questions/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Employee Spotlight: Rebecca Hook, Manager, Client Success",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://selerix.com/blog/employee-spotlight-rebecca-hook-manager-client-success/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Public Sector Open Enrollment: Why Six Months Is Shorter Than You Think",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://selerix.com/blog/public-sector-open-enrollment-why-six-months-is-shorter-than-you-think/"
+  },
+  {
+   "date": "2026-11-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Selerix Opens Early Access to ACA Express, a New Solution f\u2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://selerix.com/blog/selerix-opens-early-access-to-aca-express/"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Selerix Launches Build Assist to Transform Setup of Employe\u2026",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://selerix.com/blog/selerix-launches-build-assist-to-transform-setup-of-employer-benefits-programs/"
+  },
+  {
+   "date": "2026-09-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Selerix Relocates Headquarters to Expanded Plano Office to\u2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://selerix.com/blog/selerix-relocates-headquarters-to-expanded-plano-office-to-support-next-phase-of-growth/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Selerix provides a benefits administration platform called BenSelect that manages enrollment, eligibility, and the full benefits lifecycle for employers. The platform includes decision support and education tools to help employees choose and understand their benefits. It also connects with payroll, HRIS, and carrier systems to keep eligibility, elections, and deductions synchronized.",

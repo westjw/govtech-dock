@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2026-11-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The importance of accountability in court-ordered supervision and reentry programs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corrisoft.com/the-importance-of-accountability-in-court-ordered-supervision-and-reentry-programs/"
+  },
+  {
+   "date": "2026-10-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "One Platform, Multiple Tools: A Wraparound Approach for Treatment Professionals",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corrisoft.com/one-platform-multiple-tools-a-wraparound-approach-for-treatment-professionals/"
+  },
+  {
+   "date": "2026-09-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Real Heroes in Supervision: You",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corrisoft.com/the-real-heroes-in-supervision-you/"
+  },
+  {
+   "date": "2026-08-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Breathe In, Breathe Out: Track Sobriety Goals with AIR Thrive Breath Alcohol Monitoring",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corrisoft.com/breathe-in-breathe-out-track-sobriety-goals-with-air-thrive-breath-alcohol-monitoring/"
+  },
+  {
+   "date": "2026-07-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Technology Builds Connections in Supervision Programs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corrisoft.com/how-technology-builds-connections-in-supervision-programs/"
+  },
+  {
+   "date": "2026-07-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Reliable supervision tools with powerful case management integrations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corrisoft.com/reliable-supervision-tools-with-powerful-case-management-integrations/"
+  },
+  {
+   "date": "2026-04-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Financial Literacy and Community Supervision",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corrisoft.com/financial-literacy-and-community-supervision/"
+  },
+  {
+   "date": "2026-03-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Power of Connection in Recovery",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corrisoft.com/the-power-of-connection-in-recovery/"
+  },
+  {
+   "date": "2026-02-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Power of Communication in Monitoring Programs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corrisoft.com/the-power-of-communication-in-monitoring-programs/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Corrisoft is a supervision technology company that sells electronic monitoring tools to the agencies responsible for people serving sentences in the community. Its buyers are agencies running probation, treatment courts, pretrial release, and residential reentry programs. The company builds its offering around the AIR suite, which it says started with AIR Mobile, the first smartphone-based supervision solution.",

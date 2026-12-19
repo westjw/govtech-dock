@@ -1,4 +1,69 @@
 {
+ "news": [
+  {
+   "date": "2026-03-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "CENTERS, LLC and DoubleSpot Announce Strategic Partnership to Advance AI-Powered Campus Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://doublespot.com/posts/centers-and-doublespot-announce-strategic-partnership-to-advance-ai-powered-campus-operations"
+  },
+  {
+   "date": "2025-04-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "DoubleSpot at ACCED-I 2025: AI-Driven Innovation for Campuses",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://doublespot.com/posts/doublespot-at-acced-i-2025-ai-driven-innovation-for-campuses"
+  },
+  {
+   "date": "2025-02-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "2025 IAPD/IPRA Annual Conference: Shaping the Future of Parks and Recreation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://doublespot.com/posts/2025-iapd-ipra-annual-conference-shaping-the-future-of-parks-and-recreation"
+  },
+  {
+   "date": "2025-01-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Integration with Visix Digital Signage via Our New API",
+   "kind": "product",
+   "kind_rule": "Integration with",
+   "url": "https://doublespot.com/posts/integration-with-visix-digital-signage-via-our-new-api"
+  },
+  {
+   "date": "2024-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "From Campus Innovation to Industry Disruptor: DoubleSpot\u2019s Journey",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://doublespot.com/posts/from-campus-innovation-to-industry-disruptor-doublespots-journey"
+  },
+  {
+   "date": "2024-11-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "UI Student Startup DoubleSpot Lands Partnership with SCD",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://doublespot.com/posts/ui-student-startup-doublespot-lands-partnership-with-scd"
+  },
+  {
+   "date": "2024-01-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "RST Student Startup Built to Help Venues Stay Booked",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://doublespot.com/posts/rst-student-startup-built-to-help-venues-stay-booked"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "DoubleSpot offers a single platform meant to replace multiple separate systems used in recreation operations. The platform covers memberships, programs, and facility rentals as core functions in one place. The system is described as powered by AI rather than built from manual or disconnected tools.",

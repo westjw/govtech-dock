@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "New Sora Guide Equips Utah Districts to Support 73,000 English Learners with Grade-Level Reading Solutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://company.overdrive.com/2026/12/16/new-sora-guide-equips-utah-districts-to-support-73000-english-learners-with-grade-level-reading-solutions/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Kanopy Reveals Its Most-Watched Titles of 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://company.overdrive.com/2026/12/10/kanopy-reveals-its-most-watched-titles-of-2026/"
+  },
+  {
+   "date": "2026-10-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Sora Releases Texas-Specific Guide to Empower 1.26 Million Emergent Bilinguals Through Student-Driven Literacy",
+   "kind": "product",
+   "kind_rule": "Releases",
+   "url": "https://company.overdrive.com/2026/10/29/sora-releases-texas-specific-guide-to-empower-1-26-million-emergent-bilinguals-through-student-driven-literacy/"
+  },
+  {
+   "date": "2026-10-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ITVS and Kanopy Partner on Direct-To-Platform Distribution Opportunity for Independent Filmmakers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://company.overdrive.com/2026/10/06/itvs-and-kanopy-partner-on-direct-to-platform-distribution-opportunity-for-independent-filmmakers/"
+  },
+  {
+   "date": "2026-09-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "New White Paper from Sora Highlights Shift Toward Independent Reading for Multilingual Learners",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://company.overdrive.com/2026/09/15/new-white-paper-from-sora-highlights-shift-toward-independent-reading-for-multilingual-learners/"
+  },
+  {
+   "date": "2026-08-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "OverDrive Names Liz Carrasco Chief Technology Officer",
+   "kind": "leadership",
+   "kind_rule": "Names",
+   "url": "https://company.overdrive.com/2026/08/25/overdrive-names-liz-carrasco-chief-technology-officer/"
+  },
+  {
+   "date": "2026-08-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "OverDrive Acquires divibib, Bringing Onleihe Libraries onto Libby through Partnership with ekz-Group",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://company.overdrive.com/2026/08/11/overdrive-acquires-divibib-bringing-onleihe-libraries-onto-libby-through-partnership-with-ekz-group/"
+  },
+  {
+   "date": "2026-07-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Libby and Perlego Announce Partnership to Increase Accessibility to Academic and Professional Resources within Institutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://company.overdrive.com/2026/07/30/libby-and-perlego-announce-partnership-to-increase-accessibility-to-academic-and-professional-resources-within-institutions/"
+  },
+  {
+   "date": "2026-07-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "POV and Kanopy Partner to Launch \u201cThe Road to 40 \u2013 A Journey into POV\u2019s Documentary Legacy\u201d",
+   "kind": "product",
+   "kind_rule": "Launch",
+   "url": "https://company.overdrive.com/2026/07/29/pov-and-kanopy-partner-to-launch-the-road-to-40-a-journey-into-povs-documentary-legacy/"
+  },
+  {
+   "date": "2026-07-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Libby and TNT Bring \u201cThe Librarians: The Next Chapter\u201d to Life With Free Public Screenings and Curated Reading Collection",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://company.overdrive.com/2026/07/22/libby-and-tnt-bring-the-librarians-the-next-chapter-to-life-with-free-public-screenings-and-curated-reading-collection/"
+  },
+  {
+   "date": "2026-06-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "OverDrive Founder Steve Potash to Lead Next Chapter of Global Literacy Advocacy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://company.overdrive.com/2026/06/24/overdrive-founder-steve-potash-to-lead-next-chapter-of-global-literacy-advocacy/"
+  },
+  {
+   "date": "2026-06-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "OverDrive Appoints Marc DeBevoise Chief Executive Officer; Founder Steve Potash Named Chairman of the Board",
+   "kind": "leadership",
+   "kind_rule": "Appoints",
+   "url": "https://company.overdrive.com/2026/06/23/overdrive-appoints-marc-debevoise-chief-executive-officer/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "OverDrive distributes digital content to libraries and schools, with a catalog of ebooks, audiobooks and other digital media. Formats offered to library and school customers include ebooks, audiobooks, magazines and streaming video reaching beyond an organization's physical walls. School use runs from interactive Read-Along ebooks for a kindergartner to digital class sets for ELA for middle and high schoolers to career and test prep for college hopefuls.",

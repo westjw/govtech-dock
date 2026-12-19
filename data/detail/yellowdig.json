@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-11-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Noticing Who Goes Quiet : A Yellowdig Story",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://yellowdig.co/2026/11/18/noticing-who-goes-quiet-a-yellowdig-story/"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Stop Treating It Like a Discussion Board : A Yellowdig Story",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://yellowdig.co/2026/11/18/stop-treating-it-like-a-discussion-board-a-yellowdig-story/"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Be a Real Person First : A Yellowdig Story",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://yellowdig.co/2026/11/18/be-a-real-person-first-a-yellowdig-story/"
+  },
+  {
+   "date": "2026-10-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "When Orientation Stops Being a Download : A Yellowdig Story",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://yellowdig.co/2026/10/09/when-orientation-stops-being-a-download-a-yellowdig-story/"
+  },
+  {
+   "date": "2026-10-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Lifeboat Through the Whole Journey : A Yellowdig Story",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://yellowdig.co/2026/10/09/the-lifeboat-through-the-whole-journey-a-yellowdig-story/"
+  },
+  {
+   "date": "2026-09-02",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "When Engagement Becomes a Choice : A Yellowdig Story",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://yellowdig.co/2026/09/02/when-engagement-becomes-a-choice-a-yellowdig-story/"
+  },
+  {
+   "date": "2026-09-02",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "When Students Feel Something, They Stay : A Yellowdig Story",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://yellowdig.co/2026/09/02/when-students-feel-something-they-stay-a-yellowdig-story/"
+  },
+  {
+   "date": "2026-07-29",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "When Online Feels Like a Classroom : A Yellowdig Story",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://yellowdig.co/2026/07/29/when-online-feels-like-a-classroom-a-yellowdig-story/"
+  },
+  {
+   "date": "2026-07-29",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "When Faculty Say Yes : A Yellowdig Story",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://yellowdig.co/2026/07/29/when-faculty-say-yes-a-yellowdig-story/"
+  },
+  {
+   "date": "2026-06-29",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Seeing The Students Before They Fall : A Yellowdig Story",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://yellowdig.co/2026/06/29/seeing-the-students-before-they-fall-a-yellowdig-story/"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Turning Isolation into Community: How NC State Faculty Bring Connection to Asynchronous Courses",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://yellowdig.co/news/turning-isolation-into-community-how-nc-state-faculty-bring-connection-to-asynchronous-courses/"
+  },
+  {
+   "date": "2025-04-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "THE EDTECH AWARDS 2025 | Navigating a New Era of Learning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://yellowdig.co/news/the-edtech-awards-2025-navigating-a-new-era-of-learning/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Yellowdig is a student community platform that runs inside a college's learning management system for course, program and campus discussion. Inside a community, students post questions, vote, react and reply with text, video or images, and earn points when classmates respond to their posts. The platform also gives faculty an Action Center to review and join conversations and gives student success staff a way to search student conversations for themes.",

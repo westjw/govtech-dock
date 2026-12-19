@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2026-10-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "2026 PHP Vulnerability Security Notice",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tybera.com/2026/10/26/tybera-2026-php-vulnerability-security-notice/"
+  },
+  {
+   "date": "2023-09-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tybera Development Group Achieves SOC 2 Type II Compliance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tybera.com/2023/09/26/tybera-development-group-achieves-soc-2-type-ii-compliance/"
+  },
+  {
+   "date": "2016-12-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Law Firms as an Electronic Filing Service Provider",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tybera.com/2016/12/16/law-firms-as-an-electronic-filing-service-provider/"
+  },
+  {
+   "date": "2016-05-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Connecticut-Probate Court selects Tybera to develop payment portal",
+   "kind": "contract",
+   "kind_rule": "selects",
+   "url": "https://www.tybera.com/2016/05/06/connecticut-probate-court-selects-tybera-to-develop-payment-portal/"
+  },
+  {
+   "date": "2016-01-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tybera partners with Cott Systems to provide efiling to Northumberland Co. PA",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tybera.com/2016/01/13/tybera-partners-with-cott-systems-to-provide-efiling-to-northumberland-co-pa/"
+  },
+  {
+   "date": "2016-01-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "11th Judicial District Court of Nevada",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tybera.com/2016/01/06/11th-judicial-district-court-of-nevada/"
+  },
+  {
+   "date": "2015-07-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Iowa Completes Statewide eFiling Implementation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tybera.com/2015/07/01/iowa-completes-statewide-efiling-implementation/"
+  },
+  {
+   "date": "2015-06-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Mahoning County Selects Tybera to Implement eFiling System",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://www.tybera.com/2015/06/14/mahoning-county-selects-tybera-to-implement-efiling-system/"
+  },
+  {
+   "date": "2014-09-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Alamance County Wins Award for Domestic Violence eFiling Wizard",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tybera.com/2014/09/01/alamance-county-wins-award-for-domestic-violence-efiling-wizard/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Tybera Development Group is a Utah-based company that provides electronic filing, case management and document management software for attorneys, courts and government agencies. The about page says the company was founded in 2001 and supports all court types and all filing types. Its technology may be acquired by license, subscription, or per transaction.",

@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2024-03-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Data-Driven Grantmaking: Insights and Strategies for Utilizing ZoomGrants Reporting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoomgrants.com/data-driven-grantmaking-insights-and-strategies-for-utilizing-zoomgrants-reporting/"
+  },
+  {
+   "date": "2023-12-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Evolution of Grant Management: Embracing Technology for Greater Impact",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoomgrants.com/the-evolution-of-grant-management-embracing-technology-for-greater-impact/"
+  },
+  {
+   "date": "2023-08-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Select Grantmaking Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoomgrants.com/how-to-select-grantmaking-software/"
+  },
+  {
+   "date": "2023-05-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Is Grant Management Software?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoomgrants.com/what-is-grant-management-software/"
+  },
+  {
+   "date": "2023-05-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ZoomGrants: Streamlining Your Grant Management Process",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoomgrants.com/zoomgrants-streamlining-your-grant-management-process/"
+  },
+  {
+   "date": "2023-01-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Is An Example Of Online Application Management Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoomgrants.com/what-is-an-example-of-online-application-management-software/"
+  },
+  {
+   "date": "2023-01-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Common Grant Management Pitfalls and How To Avoid Them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoomgrants.com/common-grant-management-pitfalls-and-how-to-avoid-them/"
+  },
+  {
+   "date": "2022-12-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why You Need A Scholarship Management System",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoomgrants.com/why-you-need-a-scholarship-management-system/"
+  },
+  {
+   "date": "2022-11-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why Do Corporate Giving Programs Need Grant & Scholarship Software?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoomgrants.com/why-do-corporate-giving-programs-need-grant-scholarship-software/"
+  },
+  {
+   "date": "2022-11-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Best Scholarship Management Software 2022",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoomgrants.com/best-scholarship-management-software-2022/"
+  },
+  {
+   "date": "2022-11-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Grant Management Best Practices",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoomgrants.com/grant-management-best-practices/"
+  },
+  {
+   "date": "2022-11-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How To Manage Grants For Non-profit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoomgrants.com/how-to-manage-grants-for-non-profit/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "ZoomGrants offers a cloud-based platform that allows organizations to manage their grant programs from start to finish, including application submission, review, and award tracking. The system includes an automated scoring process to help identify qualified applicants along with reporting tools to track program progress.",

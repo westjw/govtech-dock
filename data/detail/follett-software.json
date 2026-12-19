@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Operational Excellence Starts with Leadership: How Facilities Directors Create Clarity When Teams Are Stretched Thin",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://follettsoftware.com/resource/operational-excellence-starts-with-leadership-how-facilities-directors-create-clarity-when-teams-are-stretched-thin/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Use Circulation Data for K-12 Library Collection Development",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://follettsoftware.com/resource/how-to-use-circulation-data-for-k-12-library-collection-development/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Justify Library Spending in a K-12 School District",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://follettsoftware.com/resource/how-to-justify-library-spending-in-a-k-12-school-district/"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Use Library Reporting in Destiny to Guide K-12 Decisions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://follettsoftware.com/resource/how-to-use-library-reporting-in-destiny-to-guide-k-12-decisions/"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Technology Trends Should K-12 Technology Directors Plan For?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://follettsoftware.com/resource/what-technology-trends-should-k-12-technology-directors-plan-for/"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Choose a K-12 Library Scanner",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://follettsoftware.com/resource/how-to-choose-a-k-12-library-scanner/"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How K-12 IT and Facilities Teams Share Asset Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://follettsoftware.com/resource/how-k-12-it-and-facilities-teams-share-asset-data/"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Ready-to-Use AI Assistant Prompts for Destiny Resource Manager",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://follettsoftware.com/resource/ready-to-use-ai-assistant-prompts-for-destiny-resource-manager/"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Clean Up Library Barcodes Before a K-12 System Migration",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://follettsoftware.com/resource/how-to-clean-up-library-barcodes-before-a-k-12-system-migration/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Follett Software sells K-12 school districts operational suites for library, technology, and facilities work, meant to give a district a clear, defensible view of all its assets. The pitch to districts is that they should stop paying twice for assets they already own.",

@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-06-24",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Arcos Announces EMPOWER 2026 Conference for Utility Leaders",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.arcos-inc.com/about/news/arcos-announces-empower-2026-conference-for-utility-leaders"
+  },
+  {
+   "date": "2026-03-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What\u2019s New in Arcos: Accelerate Line Construction",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.arcos-inc.com/resources/insights/whats-new-in-arcos-accelerate-line-construction?hsLang=en"
+  },
+  {
+   "date": "2026-03-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Arcos Introduces New Construction and Rostering Capabilities to Accelerate Utility Operations",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://www.arcos-inc.com/about/news/arcos-introduces-new-construction-and-rostering-capabilities-to-accelerate-utility-operations"
+  },
+  {
+   "date": "2026-01-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Arcos and OverIT Announce Integration and Distribution Partnership to Streamline Utility Field Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.arcos-inc.com/about/news/arcos-and-overit-announce-integration-and-distribution-partnership-to-streamline-utility-field-operations"
+  },
+  {
+   "date": "2025-09-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Reducing Vegetation Risk, One Span At A Time",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.arcos-inc.com/resources/insights/reducing-vegetation-risk-one-span-at-a-time"
+  },
+  {
+   "date": "2025-09-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "ARCOS Brings Convoy Tracking to Crew Manager, Giving Utilities Real-Time Visibility into Mutual Aid Crew Location",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.arcos-inc.com/about/news/arcos-brings-convoy-tracking-to-crew-manager-giving-utilities-real-time-visibility-into-mutual-aid-crew-location"
+  },
+  {
+   "date": "2025-09-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What\u2019s New In Arcos: Track Crews from Callout to Closeout",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.arcos-inc.com/resources/insights/whats-new-in-arcos-track-crews-from-callout-to-closeout?hsLang=en"
+  },
+  {
+   "date": "2025-07-31",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "ARCOS Introduces Native Two-way Crew Communication and Announces Exclusive Integration with HelmsBriscoe's Incident Response Team",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://www.arcos-inc.com/about/news/arcos-introduces-native-two-way-crew-communication-and-announces-exclusive-integration-with-helmsbriscoes-incident-response-team"
+  },
+  {
+   "date": "2025-07-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What\u2019s New in Arcos: Features to Improve Connections with Field Crews",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.arcos-inc.com/resources/insights/whats-new-in-arcos-features-to-improve-connections-with-field-crews?hsLang=en"
+  },
+  {
+   "date": "2025-06-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "ARCOS Announces New Strategic Growth Investment from Bain Capital",
+   "kind": "funding",
+   "kind_rule": "Announces New Strategic Growth Investment from",
+   "url": "https://www.arcos-inc.com/about/news/arcos-announces-new-strategic-growth-investment-from-bain-capital"
+  },
+  {
+   "date": "2025-03-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "ARCOS Launches Partner Network to Drive Collaboration and Innovation in Utility Workforce Management",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.arcos-inc.com/about/news/arcos-launches-partner-network-to-drive-collaboration-and-innovation-in-utility-workforce-management"
+  },
+  {
+   "date": "2024-10-31",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "ARCOS Acquires Clearion: Enhancing Workforce Management Solutions",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://www.arcos-inc.com/about/news/arcos-acquires-clearion-expanding-its-workforce-management-solutions-portfolio"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Arcos provides an AI-powered operational platform that brings together crews, work, schedules, and assets for electric, gas, water, airline, and other critical infrastructure operators. The suite automates crew callouts by applying union, regulatory, and business rules so qualified crews can be assembled quickly for both routine work and emergency response. It also covers crew and event logistics, tracking native, contractor, and mutual aid crews with two-way communication, lodging coordination, and convoy tracking during major events.",

@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-11-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "EPA DERA National Grants 2026: $180M to Replace and Retrofit Diesel Fleets",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getavila.ai/dera-grant"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Forest Service Landscape Scale Restoration Grants: $11.34M for Non-Federal Forest Lands",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getavila.ai/landscape-scale-restoration-grant"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "USGS Landslide Hazard Mapping and Assessment Grants: $1M for FY 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getavila.ai/landslide-hazard-grant"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "EDA Build to Scale FY 2027 Grants: $145M for Technology Commercialization",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getavila.ai/build-to-scale-grant"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "WaterSMART Enhancing Water Resources Projects: Up to $3M for Multi-Benefit Watershed Work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getavila.ai/watersmart-enhancing-water-resources-grant"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "NHTSA Innovative Traffic Safety Enforcement Grants: $20M for New Enforcement Models",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getavila.ai/itse-grant"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "FY 2025-2026 Congestion Relief Program: $100M for Big-Metro Congestion Projects",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getavila.ai/congestion-relief-grant"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "FY 2027 Crash Causal Factors Program: $7M for Heavy-Truck Crash Investigations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getavila.ai/crash-causal-factors-grant"
+  },
+  {
+   "date": "2026-10-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "FY 2026 Flood Mitigation Assistance: $400M for NFIP-Insured Flood Risk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getavila.ai/fma-grant-2026"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Wildlife Crossings Pilot Program: $80M in the Final FY 2026 Round",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getavila.ai/wildlife-crossings-grant"
+  },
+  {
+   "date": "2026-09-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Second Chance Act Youth Reentry: $12.4M to Cut Juvenile Recidivism",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getavila.ai/second-chance-youth-reentry-grant"
+  },
+  {
+   "date": "2026-09-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PROTECT Grants: $787M for Resilient Roads, FYs 2024\u201326",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getavila.ai/protect-grant"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Avila sells an AI grant platform aimed at local government. The site says it finds the opportunities an agency qualifies for and writes its proposals. It also says it helps governments, schools and nonprofits discover and apply for funding.",

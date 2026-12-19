@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-09-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Meet Us at WEFTEC 2026: See the Next Generation of SOLO",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://redzone.com/nr/weftec-2026-solo/"
+  },
+  {
+   "date": "2026-07-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The ROI of Better Data: Why Data Quality Is a Financial Decision",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://redzone.com/nr/nr-roi-of-better-data/"
+  },
+  {
+   "date": "2026-06-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Come meet RedZone Robotics at WEFTEC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://redzone.com/nr/come-meet-redzone-robotics-at-weftec/"
+  },
+  {
+   "date": "2026-05-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Above-Flow Sewer Inspection: LiDAR, Structured Light, or Photogrammetry?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://redzone.com/nr/above-flow-sewer-inspection/"
+  },
+  {
+   "date": "2026-05-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Better Data, Faster: Inside P3D \u2013 Mapping Underground with Precision",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://redzone.com/nr/better-data-faster-inside-p3d-mapping-underground-with-precision/"
+  },
+  {
+   "date": "2026-04-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Protect Your Pipes: Advancing Small Diameter Sewer Inspection",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://redzone.com/nr/small-diameter-sewer-inspection/"
+  },
+  {
+   "date": "2026-03-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Better Data, Faster: How Advanced Inspection Enabled an Award-Winning Sewer Rehabilitation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://redzone.com/nr/better-data-faster-how-advanced-inspection-enabled-an-award-winning-sewer-rehabilitation/"
+  },
+  {
+   "date": "2026-03-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Better Data, Faster: Transforming Infrastructure Inspections",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://redzone.com/nr/better-data-faster-transforming-infrastructure-inspections/"
+  },
+  {
+   "date": "2026-02-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Where Do We Go From Here? Turning Sewer Inspection Data into Smarter Capital Planning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://redzone.com/nr/sewer-inspection-data-captial-planning/"
+  },
+  {
+   "date": "2026-02-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Come meet RedZone Robotics at IFAT 2026 \u2013 Munich, Germany",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://redzone.com/nr/come-meet-redzone-robotics-at-ifat-2026-munich-germany/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "RedZone Robotics sells robotic sewer inspection, large-diameter cleaning, and asset management for underground wastewater infrastructure. Robots carrying cameras and sensors are sent into pipes to perform pipeline and sewer assessments. The data collected is uploaded to cloud-based software that the customer accesses to assess an entire pipeline and decide on maintenance.",

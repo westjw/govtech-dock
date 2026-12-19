@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-09-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DeTect Radar Supports Live BVLOS Airspace Management at Oklahoma Spaceport",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://detect-inc.com/2026/09/04/detect-radar-flighthorizon-tempo-oklahoma-spaceport/"
+  },
+  {
+   "date": "2026-08-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DeTect Awarded Contract to Supply MERLIN\u2122 True3D\u00ae Bird Detection Radar to the Soekarno-Hatta Airport in Jakarta",
+   "kind": "contract",
+   "kind_rule": "Awarded Contract",
+   "url": "https://detect-inc.com/2026/08/05/detect-merlin-radar-jakarta-soekarno-hatta-airport/"
+  },
+  {
+   "date": "2026-05-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Update: Vigilant Aerospace Deploys Airspace Safety System with Radars at Oklahoma Air & Space Port",
+   "kind": "product",
+   "kind_rule": "Update",
+   "url": "https://detect-inc.com/2026/05/21/oklahoma-bvlos-airspace-project/"
+  },
+  {
+   "date": "2026-04-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DroneWatcher\u2122 teams With Law Enforcement to Protect Airspace Around Gulf Coast Salute Air Show",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://detect-inc.com/2026/04/13/dronewatcher-teams-with-law-enforcement-to-protect-airspace-around-gulf-coast-salute-air-show/"
+  },
+  {
+   "date": "2026-04-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Vigilant Aerospace Deploys Airspace Safety System with Radars at Oklahoma Air & Space Port",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://detect-inc.com/2026/04/07/vigilant-aerospace-deploys-airspace-safety-system-with-radars-at-oklahoma-air-space-port/"
+  },
+  {
+   "date": "2026-03-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DeTect Forms Three Global Regions to Support its Worldwide Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://detect-inc.com/2026/03/26/detect-forms-three-global-regions-to-support-its-worldwide-operations/"
+  },
+  {
+   "date": "2025-08-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "UND conducts joint C-UAS and LVC training event in collaboration with North Dakota Air and Army National Guard, and Grand Forks AFB",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://detect-inc.com/2025/08/21/und-gorman-field/"
+  },
+  {
+   "date": "2025-08-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DeTect and Hanseo University Deepen Collaboration with Radar Deployment at the Taean Flight Education Center",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://detect-inc.com/2025/08/21/radar-deployment-south-korea/"
+  },
+  {
+   "date": "2025-06-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DeTect Inc. Partners with UND and North Dakota National Guard to Advance Counter-UAS Training",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://detect-inc.com/2025/06/02/detect-inc-collaborates-with-und-and-north-dakota-national-guard-to-advance-counter-uas-training/"
+  },
+  {
+   "date": "2025-05-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DeTect Awarded Membership of the Flight Safety Foundation Organization",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://detect-inc.com/2025/05/01/detect-awarded-membership-of-the-flight-safety-foundation-organization/"
+  },
+  {
+   "date": "2025-04-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DeTect and Ocergy Successfully Deploy 3D Radar on Blue Oracle Buoy for Bird Migration Monitoring\u200b",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://detect-inc.com/2025/04/23/detect-and-ocergy-successfully-deploy-3d-radar-on-blue-oracle-buoy-for-bird-migration-monitoring/"
+  },
+  {
+   "date": "2025-02-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "12th Flying Training Wing safety office deploys new drone detection system",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://detect-inc.com/2025/02/27/12th-flying-training-wing-safety-office-deploys-new-drone-detection-system-2/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "DeTect, Inc builds 2D and True3D radar and related remote sensing systems for aviation safety, security and surveillance, drone defense and environmental protection. The company describes itself as the leader in bird radar for real-time aircraft bird strike avoidance, wind energy bird mortality risk assessment and industrial bird control.",

@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2025-08-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ATAC is a Winner in the FAA\u2019s 2024 Aviation Safety Data Transformation Challenge",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.atac.com/atac-is-a-winner-in-the-faas-2024-aviation-safety-data-transformation-challenge/"
+  },
+  {
+   "date": "2024-11-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ATAC is a 2024 FAA Safety Data Transformation Challenge Participant",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.atac.com/atac-is-a-2024-faa-safety-data-transformation-challenge-participant/"
+  },
+  {
+   "date": "2024-11-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ATAC acquires the I-SIM (Integrated Simulation) software suite from Kongsberg Geospatial",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.atac.com/atac-acquires-the-i-sim-integrated-simulation-software-suite-from-kongsberg-geospatial/"
+  },
+  {
+   "date": "2020-06-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "NASA 2020 Small Business Innovation Research (SBIR) Phase 1 Projects",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.atac.com/nasa-2020-small-business-innovation-research-sbir-phase-1-projects/"
+  },
+  {
+   "date": "2019-08-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "40 Years of Excellence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.atac.com/40-years-of-excellence/"
+  },
+  {
+   "date": "2019-05-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "NASA 2018 Small Business Innovation Research (SBIR) Phase 2 Projects",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.atac.com/nasa-2018-small-business-innovation-research-sbir-phase-2-projects/"
+  },
+  {
+   "date": "2019-01-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ATAC Research Support To The FAA Highlighted in the 2019 Federal Laboratories Consortium Planner",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.atac.com/atac-research-support-to-the-faa-highlighted-in-the-2019-federal-laboratories-consortium-planner/"
+  },
+  {
+   "date": "2018-07-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Supporting the ATO\u2019s Center of Excellence for Technical Training and Human Performance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.atac.com/supporting-the-atos-center-of-excellence-for-technical-training-and-human-performance/"
+  },
+  {
+   "date": "2018-06-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "NASA SimLabs III Contract",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.atac.com/nasa-simlabs-iii-contract/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "ATAC describes itself as a firm of aviation analysis experts. Its staff is presented as a deep bench of data analysis and subject matter experts in aviation and aerospace. The site says the company has been supporting government clients for over 45 years. International air navigation service providers are named among the audiences it serves.",

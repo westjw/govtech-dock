@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Local Governments Look to Simplify the Business of Getting Paid",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellipay.com/local-governments-look-to-simplify-the-business-of-getting-paid/"
+  },
+  {
+   "date": "2026-10-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Payment Report Doesn\u2019t Match Bank Deposit? How to Reconcile",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellipay.com/payment-report-vs-bank-deposit/"
+  },
+  {
+   "date": "2026-10-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Who Pays When Interchange Rises? How Government Fee Models Decide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellipay.com/interchange-increases-government-fee-models/"
+  },
+  {
+   "date": "2026-09-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Vendor Payment Fraud and BEC: Internal Controls for Small Government Finance Offices",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellipay.com/vendor-payment-fraud-and-bec-internal-controls-for-small-government-finance-offices/"
+  },
+  {
+   "date": "2026-09-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Cybersecurity Basics for Small Government Agencies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellipay.com/cybersecurity-basics-for-small-government-agencies/"
+  },
+  {
+   "date": "2026-09-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Understanding ACH Payments: A Business Owners Guide September 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellipay.com/the-business-owners-guide-to-ach-payments/"
+  },
+  {
+   "date": "2026-08-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Government Payment Fraud Prevention: Stop BEC & ACH Scams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellipay.com/government-payment-fraud-prevention/"
+  },
+  {
+   "date": "2026-08-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ACH Payments in 2026: Government Volume Rebounds, Same Day Cap Rising to $10M in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellipay.com/ach-payments-in-2026-government-volume-rebounds-same-day-cap-rising-to-10m-in-2027/"
+  },
+  {
+   "date": "2026-08-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Do Embedded Payment Forms Affect PCI Compliance for Local Governments?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellipay.com/do-embedded-payment-forms-affect-pci-compliance-for-local-governments/"
+  },
+  {
+   "date": "2026-08-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Writing a Payment Processor RFP? Get the Fee Language Right the First Time",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellipay.com/writing-a-payment-processor-rfp-get-the-fee-language-right-the-first-time/"
+  },
+  {
+   "date": "2026-08-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How debit rewards are reshaping Gen Z consumer behavior",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellipay.com/debit-rewards-consumer-behavior/"
+  },
+  {
+   "date": "2026-07-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Surcharging Compliance Best Practices: Build a Program That Survives an Audit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellipay.com/surcharging-compliance-best-practices-build-a-program-that-survives-an-audit/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "IntelliPay sells card and ACH payment processing together with a payment gateway. The platform handles in-person, online, mobile, and recurring payments for every location from a single dashboard. Accepted types include credit and debit cards, digital wallets, and ACH across in-person, online, and mobile channels.",

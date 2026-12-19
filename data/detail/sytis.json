@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-02-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Fortify. A Practical Roadmap to a More Resilient U.S. Grid",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sytis.com/articles/fortify-a-practical-roadmap-to-a-more-resilient-u-s-grid/"
+  },
+  {
+   "date": "2026-02-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Leading. \u201cThe Last Word With\u2026 Darryl Mendivil\u201d",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sytis.com/articles/leading-the-last-word-with-darryl-mendivil/"
+  },
+  {
+   "date": "2026-01-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Response. San Francisco Substation Failure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sytis.com/articles/response-san-francisco-substation-failure/"
+  },
+  {
+   "date": "2025-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Spotlighted. SYTIS and Morro Bay Fire Highlight Thermal Safety Initiative",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sytis.com/articles/spotlighted-sytis-and-morro-bay-fire-highlight-thermal-safety-initiative/"
+  },
+  {
+   "date": "2025-11-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Optimizing. Condition-Based Maintenance Using Remote Infrared Camera Systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sytis.com/articles/optimizing-condition-based-maintenance-using-remote-infrared-camera-systems/"
+  },
+  {
+   "date": "2025-10-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Advancing. SYTIS Expands AI-Driven Fire Detection in Morro Bay",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sytis.com/articles/advancing-sytis-expands-ai-driven-fire-detection-in-morro-bay/"
+  },
+  {
+   "date": "2025-10-29",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Precision. Optimizing Thermal Performance Through High-Resolution Innovation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sytis.com/articles/precision-optimizing-thermal-performance-through-high-resolution-innovation/"
+  },
+  {
+   "date": "2025-10-24",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Community. SYTIS Advances Morro Bay Fire and Marine Safety with Thermal Camera Donation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sytis.com/articles/community-sytis-advances-morro-bay-fire-and-marine-safety-with-thermal-camera-donation/"
+  },
+  {
+   "date": "2025-10-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Empowering. New Thermal Imaging Cameras to Detect Fires, Help First Responders in Morro Bay",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sytis.com/articles/empowering-new-thermal-imaging-cameras-to-detect-fires-help-first-responders-in-morro-bay/"
+  },
+  {
+   "date": "2025-10-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Scaling. SYTIS Donates Thermal Cameras to Morro Bay Fire Department",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sytis.com/articles/scaling-sytis-donates-thermal-cameras-to-morro-bay-fire-department/"
+  },
+  {
+   "date": "2025-02-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Read the full case study",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sytis.com/articles/case-study-applying-continuous-infrared-camera-technology-and-software-at-puget-sound-energy"
+  },
+  {
+   "date": "2024-12-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Limitations. Current Solar Farm and Solar Array Inspections",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sytis.com/articles/limitations-current-solar-farm-and-solar-array-inspections"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "SYTIS builds continuous thermal monitoring systems that pair embedded thermal cameras with AI-driven analytics to detect temperature anomalies before failures occur. The product line includes the TC-90 thermal camera for electrical cabinets and switchgear, the GridSafe skid system for substations and remote power sites, and a fire detection system for early wildfire spotting. All systems feed into the InfraSpec software dashboard, which turns thermal data into alerts and reports for operators.",

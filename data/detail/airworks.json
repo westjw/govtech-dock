@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-12-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Partner Spotlight: FlyGuys and AirWorks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.airworks.io/blog-post/partner-spotlight-flyguys-and-airworks"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Better Field Data: The Secret to Broadband Permitting Excellence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.airworks.io/blog-post/better-field-data-the-secret-to-broadband-permitting-excellence"
+  },
+  {
+   "date": "2026-11-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Partner Spotlight: Eagleview and AirWorks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.airworks.io/blog-post/partner-spotlight-eagleview-and-airworks"
+  },
+  {
+   "date": "2026-10-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "AirWorks Successfully Completes SOC 2 Type II Audit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.airworks.io/blog-post/airworks-successfully-completes-soc-2-type-ii-audit"
+  },
+  {
+   "date": "2026-09-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Partner Spotlight: Esri and AirWorks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.airworks.io/blog-post/partner-spotlight-esri-and-airworks"
+  },
+  {
+   "date": "2026-08-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Impact of Proper Data Consolidation \u2013 More Project Data Shouldn\u2019t Mean More Work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.airworks.io/blog-post/the-impact-of-proper-data-consolidation---more-project-data-shouldnt-mean-more-work"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "AirWorks turns raw field data into mapping deliverables that engineering teams can work from. Its customers are teams in the telecom, power and civil sectors.",

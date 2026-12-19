@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-10-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tryout Season Is Just the Beginning: Running a Soccer or Volleyball Club",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.byga.net/tryout-season-is-just-the-beginning-running-a-soccer-or-volleyball-club"
+  },
+  {
+   "date": "2025-05-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Elite NorCal ECNL Club Marin FC Partners with Byga",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.byga.net/elite-norcal-ecnl-club-marin-fc-partners-with-byga"
+  },
+  {
+   "date": "2025-02-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Sacramento United Selects Byga as Club Management Technology Platform",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://www.byga.net/sacramento-united-soccer-club-selects-byga-as-club-management-technology-platform"
+  },
+  {
+   "date": "2025-01-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Byga Welcomes Former US Club Soccer Executive Leo Garcia as VP of Business Development",
+   "kind": "leadership",
+   "kind_rule": "as VP",
+   "url": "https://www.byga.net/byga-welcomes-former-us-club-soccer-executive-leo-garcia-as-vp-of-business-development"
+  },
+  {
+   "date": "2025-01-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "NorCal Premier Soccer Selects Byga as its Official Club Technology Partner",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://www.byga.net/norcal-premier-soccer-selects-byga-as-its-official-club-technology-partner"
+  },
+  {
+   "date": "2024-11-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Grand Strand Juniors Volleyball Chooses Byga",
+   "kind": "contract",
+   "kind_rule": "Chooses",
+   "url": "https://www.byga.net/grand-strand-juniors-volleyball-chooses-byga"
+  },
+  {
+   "date": "2024-11-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Union City Premier Partners with Byga",
+   "kind": "contract",
+   "kind_rule": "City Premier Partners with",
+   "url": "https://www.byga.net/union-city-premier-partners-with-byga"
+  },
+  {
+   "date": "2024-11-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "LAFC SoCal Santa Clarita Valley Partners with Byga",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.byga.net/lafc-socal-santa-clarita-valley-partners-with-byga"
+  },
+  {
+   "date": "2024-07-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "360 Sports Academy Partners with Byga",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.byga.net/360-sports-academy-partners-with-byga"
+  },
+  {
+   "date": "2024-06-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Partner Spotlight: American River FC and Byga",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.byga.net/american-river-fc-and-byga"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Byga makes software for running youth sports organizations. It is built for club leadership, coaches, and families rather than one of the three. The workflows follow a club from preseason through postseason.",

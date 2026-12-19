@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Food Processing Use Cases",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/resources/food-processing-use-cases"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lvt.com/press/lvt-strengthens-seattle-area-footprint"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "The Auto-Tracking Spotlight: A Deterrent That Follows Bad Actors",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/blog/auto-tracking-spotlight-follows-bad-actors"
   }
  ],
  "profile": {

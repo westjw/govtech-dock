@@ -1,4 +1,78 @@
 {
+ "news": [
+  {
+   "date": "2025-10-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Media Resources and Outdoorlink Announce Global Partnership to Advance Sustainable DOOH Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://outdoorlink.com/media-resources-and-outdoorlink-announce-global-partnership-to-advance-sustainable-dooh-operations/"
+  },
+  {
+   "date": "2024-10-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "International Growth \u2013 A New Outdoorlink Focus",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://outdoorlink.com/international-growth-a-new-outdoorlink-focus/"
+  },
+  {
+   "date": "2024-07-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Outdoorlink is Proven Essential for OOH and Place-Based Ad Displays During Recent CrowdStrike Outage",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://outdoorlink.com/outdoorlink-is-proven-essential-for-ooh-and-place-based-ad-displays-during-recent-crowdstrike-outage/"
+  },
+  {
+   "date": "2020-03-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Outdoorlink Releases SL-2-DC for Managing Solar Amenities",
+   "kind": "product",
+   "kind_rule": "Releases",
+   "url": "https://outdoorlink.com/outdoorlink-releases-sl-2-dc-for-managing-solar-amenities/"
+  },
+  {
+   "date": "2020-01-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Best Hacker Prevention?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://outdoorlink.com/the-best-hacker-prevention/"
+  },
+  {
+   "date": "2019-10-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Billboard Insider on Cutting Out of Home Utility Costs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://outdoorlink.com/billboard-insider-on-cutting-out-of-home-utility-costs/"
+  },
+  {
+   "date": "2019-10-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Detroit Installs Solar Powered Real-Time Signs with SmartLink Management System at Bus Stops",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://outdoorlink.com/detroit-installs-solar-powered-real-time-signs-with-smartlink-management-system-at-bus-stops/"
+  },
+  {
+   "date": "2019-09-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "KCATA Reduces Carbon Footprint with Digital Wayfinding and SmartLink Remote Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://outdoorlink.com/kcata-reduces-carbon-footprint-with-digital-wayfinding-and-smartlink-remote-management/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Outdoorlink sells remote monitoring and control for outdoor electrical systems and displays, managed from one central platform. The homepage names a Smart Controller for remote asset monitoring, Vantage for detecting screen issues on digital ads, and an LED Luminaire sold on reduced energy cost. The listed uses run to lights, locks, signs, water features, Wifi and digital out-of-home displays.",

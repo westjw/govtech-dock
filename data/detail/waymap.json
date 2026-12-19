@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2025-11-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Waymap now live in Austin, Texas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://waymapnav.com/news/waymap-now-live-in-austin-texas"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Waymap is a navigation platform that venues license to provide audio turn-by-turn wayfinding through buildings, stations, and campuses, indoors, outdoors, and underground. The system works without beacons, WiFi, or other fixed infrastructure, and is always free for the people using it to navigate. It operates on a SaaS model in which the venue pays for the license while riders and visitors navigate at no cost.",

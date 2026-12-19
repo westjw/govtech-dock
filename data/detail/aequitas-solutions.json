@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Early Interventions for Chronic Absenteeism: How MTSS Helps Schools Respond Faster",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myaequitas.com/blog/mtss-chronic-absenteeism/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The K-12 Leader\u2019s Guide to Smarter School Budgeting: Steps for Financial Planning & Resource Allocation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myaequitas.com/blog/school-budgeting/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "6 Strategies to Improve Attendance by Boosting Student Wellness",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myaequitas.com/blog/attendance-student-wellness/"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Social-Emotional Learning in K-12: A Guide for Schools and Districts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myaequitas.com/blog/social-emotional-learning-k12/"
+  },
+  {
+   "date": "2026-11-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Complete vs. Connected Student Information System: One Student\u2019s Day",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myaequitas.com/blog/complete-student-information-system/"
+  },
+  {
+   "date": "2026-10-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "K-12 Cybersecurity & SIS Data Recovery: A 2026-27 School Year Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myaequitas.com/blog/sis-data-recovery/"
+  },
+  {
+   "date": "2026-10-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Simplify Your District\u2019s CALPADS Fall 1 Reporting in 2026-27",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myaequitas.com/blog/calpads-fall-reporting/"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "California SB 122 and K-12 Student Information Systems: What to Know Before January 1, 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myaequitas.com/blog/sb-122/"
+  },
+  {
+   "date": "2026-09-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "National vs. California-Built SIS: Why Local Support Matters for K-12 Districts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myaequitas.com/blog/local-support/"
+  },
+  {
+   "date": "2026-08-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Tips for Meeting CALPADS Compliance Requirements for the 2026-27 School Year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myaequitas.com/blog/calpads-compliance-requirements/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Aequitas Solutions offers Q Student Information System, built to put students at the center of a district's operations. The system centralizes attendance, grades, scheduling, and records, and includes modules for applications and lotteries, forms and surveys, data insights, and intervention coordination. It also includes support for school choice processes and nutrition program management.",

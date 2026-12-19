@@ -1,4 +1,33 @@
 {
+ "news": [
+  {
+   "date": "2025-11-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Empowering First Responders: Download Our Essential App",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.respondermap.com/post/empowering-first-responders-download-our-essential-app"
+  },
+  {
+   "date": "2025-11-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Real-Time Road Monitoring for First Responders and Citizens",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.respondermap.com/post/real-time-road-monitoring-for-first-responders-and-citizens"
+  },
+  {
+   "date": "2025-11-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Enhancing Response Times with Real-Time Hazard Updates",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://www.respondermap.com/post/enhancing-response-times-with-real-time-hazard-updates"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "ResponderMap provides real-time updates on road closures and hazards, connecting emergency services with citizens. The app links multiple departments within a municipality so that road closure and hazard information can be shared instantly across them. It was designed to connect Fire, EMS, Police, Dispatch, Maintenance, Parks, and City Government onto the same information during severe weather events or other road-closing incidents.",

@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-10-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How San Diego Creates a Shared View of the Right-of-Way",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://atom-ai.com/how-san-diego-creates-a-shared-view-of-the-right-of-way/"
+  },
+  {
+   "date": "2026-03-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Modern Technology Is Essential to Attracting the Next Generation Public Infrastructure Workforce",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://atom-ai.com/modern-technology-public-infrastructure-workforce/"
+  },
+  {
+   "date": "2026-01-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Right-of-Way Coordination: Essential to Effective Asset Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://atom-ai.com/right-of-way-coordination-essential-to-effective-asset-management/"
+  },
+  {
+   "date": "2025-08-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "From Field to Finance: How Worker-First Design Strengthens Public Infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://atom-ai.com/from-field-to-finance-how-worker-first-design-strengthens-public-infrastructure/"
+  },
+  {
+   "date": "2025-06-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Unleashing 21st Century Potential: Public Agencies Face a Critical Decision for Asset Management Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://atom-ai.com/unleashing-21st-century-potential-public-agencies-face-a-critical-decision-for-asset-management-software/"
+  },
+  {
+   "date": "2025-06-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How AI Is Reshaping the Government Technology Landscape",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://atom-ai.com/how-ai-is-reshaping-the-government-technology-landscape/"
+  },
+  {
+   "date": "2025-03-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Modernizing Parks and Recreation: Smarter Asset and Maintenance Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://atom-ai.com/modernizing-parks-and-recreation-smarter-asset-and-maintenance-management/"
+  },
+  {
+   "date": "2025-03-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Growing Importance of ITS and Traffic Signal Asset Management in State and Local Government",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://atom-ai.com/the-growing-importance-of-its-and-traffic-signal-asset-management-in-state-and-local-government/"
+  },
+  {
+   "date": "2025-01-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Atom Team Is Assisting The Railroad Industry with FRA Compliance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://atom-ai.com/the-atom-team-is-assisting-the-railroad-industry-with-fra-compliance-2/"
+  },
+  {
+   "date": "2024-09-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Alaska Railroad Selects Atom for Locomotive Inspections, Rolling Stock Management, and Regulatory Compliance",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://atom-ai.com/alaska-railroad-selects-atom-for-locomotive-inspections-rolling-stock-management-and-regulatory-compliance/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "AtomAI Solutions sells a suite of software that agencies use to manage assets, work orders, project and utility coordination, permitting, and safety. Its two flagship products are Atom, an asset and maintenance management platform, and Coordinate, formerly dotMaps, a right-of-way and project coordination tool used by state and local agencies across the country.",

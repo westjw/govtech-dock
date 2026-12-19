@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2025-02-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Harlingen police using QR codes on tickets to show violations.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.newinblue.com/harlingen/"
+  },
+  {
+   "date": "2025-01-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Weatherford PD Awarded Carey Ramirez with the Review The Blue \u201cPublic Appreciation Award\u201d for 2024.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wp.newinblue.com/weatherford/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "New in Blue sells technology platforms for law enforcement. The company is led by a retired chief of police and municipal executive.",

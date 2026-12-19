@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2024-04-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ESO Solutions & IamResponding team up",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://iamresponding.com/eso-solutions-iamresponding-team-up/"
+  },
+  {
+   "date": "2024-01-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Reflections on Transforming Situational Awareness: 2023 in Review",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://iamresponding.com/2023-in-review/"
+  },
+  {
+   "date": "2024-01-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Getting data into the hands of first responders",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://iamresponding.com/ready23-getting-data-to-field-responders/"
+  },
+  {
+   "date": "2023-12-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Putting real-time emergency data directly into the hands of field responders",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://iamresponding.com/real-time-data-to-field-responders/"
+  },
+  {
+   "date": "2023-12-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Up to the second incident data helps field responders",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://iamresponding.com/incident-data-helps-field-responders/"
+  },
+  {
+   "date": "2023-11-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "East Palestine Train Derailment: Data is vital",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://iamresponding.com/east-palestine-train-detrailment/"
+  },
+  {
+   "date": "2023-11-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Situational Awareness is crucial",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://iamresponding.com/situational-awareness/"
+  },
+  {
+   "date": "2023-08-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Testimonial: Solving For Priority Notifications",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://iamresponding.com/testimonial-solving-for-priority-notifications/"
+  },
+  {
+   "date": "2023-07-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Meet Our Team at APCO 2023",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://iamresponding.com/meet-our-team-at-apco-2023/"
+  },
+  {
+   "date": "2023-07-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Q&A with IamResponding President Daniel Seidberg",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://iamresponding.com/qa-with-iamresponding-president-daniel-seidberg/"
+  },
+  {
+   "date": "2023-06-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Enhancing Situational Awareness with IamResponding & RapidSOS Premium",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://iamresponding.com/webinar-recap-enhancing-situational-awareness-with-iamresponding-rapidsos-premium/"
+  },
+  {
+   "date": "2023-06-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The importance of caller location and incident data for emergency response",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://iamresponding.com/iamresponding-and-rapidsos-the-importance-of-caller-location-and-incident-data/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "IamResponding sells an end-to-end emergency response system for first responders. The system is described as covering dispatch communication, incident coordination and department management.",

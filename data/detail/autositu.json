@@ -1,0 +1,67 @@
+{
+ "news": [
+  {
+   "date": "2026-11-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Can It Be Built the Way It's Drawn?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://autositu.com/blog/can-it-be-built-the-way-its-drawn"
+  },
+  {
+   "date": "2026-10-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Preconstruction Meeting Is Too Late to Start Looking",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://autositu.com/blog/preconstruction-meeting-is-too-late-to-start-looking"
+  },
+  {
+   "date": "2026-08-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "AutoSitu Joins the Robinhood Ventures Fund II Portfolio",
+   "kind": "leadership",
+   "kind_rule": "Joins the",
+   "url": "https://autositu.com/blog/autositu-joins-robinhood-ventures-fund-ii-portfolio"
+  },
+  {
+   "date": "2026-04-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Divisions Nobody Had Time to Take Off",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://autositu.com/blog/the-divisions-nobody-had-time-to-take-off"
+  },
+  {
+   "date": "2026-02-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Hidden Burden: How Carrying Costs Are Quietly Draining Developer Profits",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://autositu.com/blog/how-carrying-costs-drain-developer-profits"
+  },
+  {
+   "date": "2025-01-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Accelerating Future of Building",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://autositu.com/blog/the-accelerating-future-of-building"
+  },
+  {
+   "date": "2025-01-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Tax Base You're Losing to the Next City Over",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://autositu.com/blog/tax-base-you-are-losing-to-the-next-city-over"
+  }
+ ]
+}

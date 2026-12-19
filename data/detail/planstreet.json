@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "When the Shelter Is Full: How to Manage Winter Overflow Beds and Check-Ins",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.planstreet.com/winter-shelter-overflow-beds-check-ins"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Medicaid Behavioral Health Documentation: Connecting Treatment Plans, Progress Notes, and Claims",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.planstreet.com/medicaid-behavioral-health-documentation"
+  },
+  {
+   "date": "2026-11-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Beyond Attendance: Measuring Meaningful Progress in Behavioral Health Programs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.planstreet.com/measuring-progress-in-behavioral-health-programs"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Maintaining Continuity of Care During Staff Turnover: Building Client Records That Support Seamless Case Manager Transitions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.planstreet.com/continuity-of-care-staff-turnover"
+  },
+  {
+   "date": "2026-11-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "StreetRCM: Connecting Justice-Involved Treatment and Reentry Case Management with Medicaid Billing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.planstreet.com/streetrcm-reentry-case-management-medicaid-billing"
+  },
+  {
+   "date": "2026-10-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Reducing Administrative Burnout in Behavioral Health: How Smarter Workflows Give Clinicians More Time for Care",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.planstreet.com/reducing-administrative-burnout-behavioral-health"
+  },
+  {
+   "date": "2026-10-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Documenting Care Beyond the Office: Technology for Street Outreach Teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.planstreet.com/mobile-hmis-street-outreach-documentation"
+  },
+  {
+   "date": "2026-10-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The First 90 Days After a Housing Grant: A Readiness Checklist for Veteran Service Providers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.planstreet.com/veteran-housing-grant-readiness-checklist"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Supporting Medicaid Continuity: How Homeless Services Providers Can Use Technology to Help Keep Clients Covered",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.planstreet.com/medicaid-coverage-continuity-homeless-services"
+  },
+  {
+   "date": "2026-09-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "$1.17 Billion in VA Homelessness Funding: What Providers Need to Manage at Scale",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.planstreet.com/va-homelessness-funding-2027"
+  },
+  {
+   "date": "2026-09-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "HMIS Data Sharing Across Agencies: Balancing Care Coordination, Privacy, and Data Governance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.planstreet.com/hmis-data-sharing-across-agencies"
+  },
+  {
+   "date": "2026-09-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The CCBHC Technology Stack: Connecting Behavioral Health, Medications, Referrals, and Outcomes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.planstreet.com/ccbhc-technology-stack"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "PlanStreet sells cloud-based case management software that organizations use to run programs, cases, and referrals. The software covers client registration, assessment, service delivery, and changes to case plans. Intake forms can be picked from a supplied database or designed by the organization, with data validation and conditionality.",

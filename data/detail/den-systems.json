@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2026-08-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "NCEM CRIS Kit Training",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.densystems.com/blog/2026/08/31/ncem-cris-kit-training/"
+  },
+  {
+   "date": "2026-07-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DLX PACE Case Drop-Off & Training in New Hanover",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.densystems.com/blog/2026/07/31/dlx-pace-case-drop-off-training-in-new-hanover/"
+  },
+  {
+   "date": "2026-07-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "2026 Disaster Resilience Across the Chattahoochee Valley Conference",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.densystems.com/blog/2026/07/30/2026-disaster-resilience-across-the-chattahoochee-valley-conference/"
+  },
+  {
+   "date": "2026-07-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "TF10 Greenville Fire/Rescue Training & Drop-off",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.densystems.com/blog/2026/07/27/tf10-greenville-fire-rescue-drop-off-training/"
+  },
+  {
+   "date": "2026-07-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DXL PACE Case Delivery to TF9",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.densystems.com/blog/2026/07/16/dxl-pace-case-delivery-to-tf9/"
+  },
+  {
+   "date": "2026-07-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DLX PACE Case TF8 Delivery & Training",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.densystems.com/blog/2026/07/14/dlx-pace-case-tf8-delivery-training/"
+  },
+  {
+   "date": "2026-07-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "America 250 | July 4th, 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.densystems.com/blog/2026/07/04/america-250-july-4th-2026/"
+  },
+  {
+   "date": "2026-06-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Attending AAEM Conference 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.densystems.com/blog/2026/06/04/attending-aaem-conference-2026/"
+  },
+  {
+   "date": "2026-06-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "EMAG, EMAT and Gov Conference Recap 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.densystems.com/blog/2026/06/03/emag-emat-and-gov-conference-recap-2026/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "DEN is a fully managed software and hardware solution that helps public safety agencies improve situational awareness and incident response while sharing data and forming a common operating picture. Web-based applications are hosted on a tiny server inside DEN, and can be accessed within WiFi range even when an Internet connection is not available. The unit is light-weight, can run on battery power for days, and is housed in a submersible, shock-resistant Pelican Storm iM2450 case for use in the field.",

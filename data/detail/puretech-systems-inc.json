@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-11-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PureTech Systems Unveils Enhanced PureActiv\u00ae Integration with Genetec\u2122 Security Center, Delivering Unmatched Perimeter Protection",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://www.puretechsystems.com/news/puretech-systems-unveils-enhanced-pureactiv%C2%AE-integration-with-genetec%E2%84%A2-security-center-delivering-unmatched-perimeter-protection"
+  },
+  {
+   "date": "2026-11-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PureTech Systems Showcases Autonomous Perimeter Protection at SOFEX 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.puretechsystems.com/news/puretech-systems-showcases-autonomous-perimeter-protection-at-sofex-2026"
+  },
+  {
+   "date": "2026-05-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What the Denver Airport incident tells us about perimeter security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.puretechsystems.com/news/what-the-denver-airport-incident-tells-us-about-perimeter-security"
+  },
+  {
+   "date": "2026-05-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PureTech Systems Featured in Wall Street Journal Coverage on Autonomous Border and Critical Infrastructure Protection",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.puretechsystems.com/news/puretech-systems-featured-in-wall-street-journal-coverage-on-ai-driven-border-security"
+  },
+  {
+   "date": "2026-04-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Autonomy Software Powering National Security Solutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.puretechsystems.com/news/the-autonomy-software-driving-cbp-certified-border-surveillance"
+  },
+  {
+   "date": "2025-08-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PureTech Systems: Smarter Perimeter Security for a Safer World",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.puretechsystems.com/news/puretech-systems%3A-smarter-perimeter-security-for-a-safer-world"
+  },
+  {
+   "date": "2025-08-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Advancing Border Security: PureTech Powers the Next Phase of Mobile Surveillance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.puretechsystems.com/news/advancing-border-security%3A-puretech-powers-the-next-phase-of-mobile-surveillance"
+  },
+  {
+   "date": "2025-08-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PureTech Systems to Showcase Innovative Solutions at Leidos Supplier Innovation & Technology Symposium",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.puretechsystems.com/news/puretech-systems-to-showcase-innovative-solutions-at-leidos-supplier-innovation-%26-technology-symposium"
+  },
+  {
+   "date": "2025-07-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Celebrating Innovation: PureTech CEO Larry Bowe Named 2025 Security Innovator",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.puretechsystems.com/news/celebrating-innovation%3A-puretech-ceo-larry-bowe-named-2025-security-innovator"
+  },
+  {
+   "date": "2025-05-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PurifAI for TMA's Dispatch Spring Edition",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.puretechsystems.com/news/purifai-for-tma's-dispatch-spring-edition"
+  },
+  {
+   "date": "2025-05-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PurifAI | Immix Integration",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.puretechsystems.com/news/purifai-%7C-immix-integration"
+  },
+  {
+   "date": "2025-05-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Expanding Horizons, Protecting Perimeters",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.puretechsystems.com/news/expanding-horizons%2C-protecting-perimeters"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "PureTech Systems sells automation software that protects facilities, critical infrastructure, and borders. PureActiv, the product line, delivers automated detection, verification, alerting, and deterrence of safety and security threats. Auto-verification covers intrusion detections taken from video, radar, and fence sensors.",

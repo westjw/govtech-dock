@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-10-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Bring Your Own Data to Your First Arriving Dashboard",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://firstarriving.com/news/bring-your-own-data-first-arriving-dashboard"
+  },
+  {
+   "date": "2026-10-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why Digital Signage Needs Dedicated Hardware",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://firstarriving.com/news/why-digital-signage-needs-dedicated-hardware"
+  },
+  {
+   "date": "2026-10-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why Station Dashboards Work, and How We're Growing Them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://firstarriving.com/news/why-station-dashboards-work"
+  },
+  {
+   "date": "2026-10-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Group Text Is Not a Communications Plan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://firstarriving.com/news/the-group-text-is-not-a-communications-plan"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Did Your Message Actually Land?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://firstarriving.com/news/did-your-message-actually-land"
+  },
+  {
+   "date": "2026-09-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Officer Is Your Communication Hub",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://firstarriving.com/news/the-officer-is-your-communication-hub"
+  },
+  {
+   "date": "2026-09-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The AI Feature Is Not the Product",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://firstarriving.com/news/the-ai-feature-is-not-the-product"
+  },
+  {
+   "date": "2026-09-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Reaching the Members Who Aren't at the Station",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://firstarriving.com/news/reaching-members-who-arent-at-the-station"
+  },
+  {
+   "date": "2026-09-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Public Safety Needs Platforms That Work Together",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://firstarriving.com/news/public-safety-platforms-that-work-together"
+  },
+  {
+   "date": "2026-08-31",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "One Message, Too Many Channels",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://firstarriving.com/news/one-message-too-many-channels"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "First Arriving sells a real-time information platform that connects the critical systems an agency already runs. The site claims 1400+ Fire, EMS, Law Enforcement & Local Government Agencies as users. The same information shows up at the station on the big screen, in the office on a desktop, and on a tablet in the field.",

@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-08-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Johnston County, North Carolina, Moves Forward with Andrews Technology to Streamline Workforce Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://andrewstechnology.com/johnston-county-north-carolina-moves-forward-with-andrews-technology-to-streamline-workforce-management/"
+  },
+  {
+   "date": "2026-07-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "City of Tipton, Indiana Selects Andrews Technology for Workforce Management Solution",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://andrewstechnology.com/city-of-tipton-indiana-selects-andrews-technology-for-workforce-management-solution/"
+  },
+  {
+   "date": "2026-06-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Andrews Technology Selected by City of Sapulpa, Oklahoma for Workforce Management Implementation",
+   "kind": "contract",
+   "kind_rule": "Selected by",
+   "url": "https://andrewstechnology.com/andrews-technology-selected-by-city-of-sapulpa-oklahoma-for-workforce-management-implementation/"
+  },
+  {
+   "date": "2026-05-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Andrews Technology Welcomes Yolo County, California",
+   "kind": "leadership",
+   "kind_rule": "Welcomes",
+   "url": "https://andrewstechnology.com/andrews-technology-welcomes-yolo-county-california/"
+  },
+  {
+   "date": "2026-03-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Town of Cumberland Partners with Andrews Technology",
+   "kind": "contract",
+   "kind_rule": "Town of Cumberland Partners with",
+   "url": "https://andrewstechnology.com/town-of-cumberland-partners-with-andrews-technology/"
+  },
+  {
+   "date": "2026-01-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Guam Visitors Bureau Awards Andrews Technology for Time & Attendance Partnership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://andrewstechnology.com/guam-visitors-bureau-awards-andrews-technology-for-time-attendance-partnership/"
+  },
+  {
+   "date": "2025-12-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Town of New Boston, NH Partners with Andrews Technology",
+   "kind": "contract",
+   "kind_rule": "Town of New Boston, NH Partners with",
+   "url": "https://andrewstechnology.com/the-town-of-new-boston-nh-partners-with-andrews-technology/"
+  },
+  {
+   "date": "2025-12-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The City of Rushville, IN Selects Andrews Technology for Timekeeping Software",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://andrewstechnology.com/the-city-of-rushville-in-selects-andrews-technology-for-timekeeping-software/"
+  },
+  {
+   "date": "2025-11-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Andrews Technology welcomes Moon Township, Pennsylvania as a New Client",
+   "kind": "leadership",
+   "kind_rule": "welcomes",
+   "url": "https://andrewstechnology.com/andrews-technology-welcomes-moon-township-pennsylvania-as-a-new-client/"
+  },
+  {
+   "date": "2025-10-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Byron Park District, IL Joins Andrews Technology Family",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://andrewstechnology.com/byron-park-district-il-joins-andrews-technology-family/"
+  },
+  {
+   "date": "2025-10-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "We\u2019re excited to welcome the Town of Princes Lakes, Indiana as a new client of Andrews Technology.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://andrewstechnology.com/were-excited-to-welcome-the-town-of-princes-lakes-indiana-as-a-new-client-of-andrews-technology/"
+  },
+  {
+   "date": "2025-08-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "New Client Spotlight: Town of Highland, Indiana",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://andrewstechnology.com/new-client-spotlight-town-of-highland-indiana/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Andrews Technology sells time and attendance systems that collect and report workforce data in real time. It resells two product lines rather than building its own, representing UKG Ready and NOVAtime. A buyer wanting web-based timesheets or biometric hardware is offered either.",

@@ -1,4 +1,42 @@
 {
+ "news": [
+  {
+   "date": "2026-11-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "As CEP Participation Changes, Is Your District Ready for What Comes Next?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.i3verticals.com/as-cep-participation-changes-is-your-district-ready-for-what-comes-next/"
+  },
+  {
+   "date": "2026-10-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Built for the Long Haul: Nacogdoches County Shares Its Experience with i3 Verticals",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.i3verticals.com/built-for-the-long-haul-nacogdoches-county-shares-its-experience-with-i3-verticals/"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "i3 Verticals Unifies Montana\u2019s Motor Carrier Services",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.i3verticals.com/i3-verticals-unifies-montanas-motor-carrier-services/"
+  },
+  {
+   "date": "2026-08-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "i3 Unify 360: Comprehensive Solutions for Municipal Utility Billing and Customer Engagement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.i3verticals.com/i3-unify-360-comprehensive-solutions-for-municipal-utility-billing-and-customer-engagement/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "i3 Verticals sells integrated software to public sector customers. The portfolio is described as specialized platforms, each meant to work as a system of record for one domain of government operations. The site groups those platforms into transportation, justice, public utilities, public administration, and education.",

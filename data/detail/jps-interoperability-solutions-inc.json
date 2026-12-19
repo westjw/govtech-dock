@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-12-03",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Z-Series 4.11.1 Updates for DFSI, Radio, SIP, and More",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://jps.com/z-sw-411-1/"
+  },
+  {
+   "date": "2026-11-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Z-Series Connects Wildfire Crews and Agencies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://jps.com/z-series-connects-wildfire-crews-and-agencies/"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "STR-Z3 Connecting Cellular PoC to DFSI Dispatch Consoles",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://jps.com/str-z3-connecting-cellular-poc-to-dfsi-dispatch-consoles/"
+  },
+  {
+   "date": "2026-08-23",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Z-Series 4.11 and New STR-Z3 High-Density Streaming Gateway",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://jps.com/z-sw-411/"
+  },
+  {
+   "date": "2026-08-23",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "SNV-12 Voter Comparator Firmware Updates Available",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://jps.com/snv-12-fw-tx-enable/"
+  },
+  {
+   "date": "2026-04-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Z-Series 4.10 with Rapid Recall, Visibility Profiles, & Mindshare Integration",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://jps.com/z-sw-410/"
+  },
+  {
+   "date": "2026-04-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "JPS Case Study: Extending Regional Reach",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://jps.com/jps-case-study-extending-regional-reach/"
+  },
+  {
+   "date": "2025-12-03",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Z-Series 4.9.0 Introduces DFSI and Supports New Hardware Platform",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://jps.com/z-sw-490/"
+  },
+  {
+   "date": "2025-10-29",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Stadium Coverage: JPS Gets Drafted for High-Profile Event",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://jps.com/public-safety-event-2025/"
+  },
+  {
+   "date": "2025-10-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Z-Series 4.8.1 Introduces RoIP+ and Adds New Operability",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://jps.com/z-sw-481/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "JPS designs communications infrastructure products, having invented Radio over IP technology to expand Land Mobile Radio capabilities. The company also makes gateways that bridge push-to-talk over cellular solutions with radio systems. Its devices connect different communications technologies together regardless of the systems in use.",

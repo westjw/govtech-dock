@@ -1,4 +1,33 @@
 {
+ "news": [
+  {
+   "date": "2025-09-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Signature Athletics Acquires iSport360 and Launches Signature Media: Ushering in a New Era for Youth Sports Content",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://isport360.com/signature-athletics-acquires-isport360-and-launches-signature-media/"
+  },
+  {
+   "date": "2024-04-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Washington Youth Soccer partners with iSport360",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://isport360.com/washington-youth-soccer-partners-with-isport360/"
+  },
+  {
+   "date": "2024-03-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "iSport360 Adds Flag Football As 10th Team Sport on Its Youth Sport Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://isport360.com/flagfootball-launch/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "iSport360 sells a youth sports platform that its home page sets apart from player registration software, describing the product as focused on team development and culture. The platform runs player evaluations and player self evals, deploys ongoing feedback and sticker rewards, and sets goals the page says are in line with the sports National Governing Bodies. A Virtual Team Locker Room lets players share, chat and connect in what the page calls an environment compliant with SafeSport and COPPA child privacy laws.",

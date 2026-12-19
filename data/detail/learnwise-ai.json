@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2026-12-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Scaling Practice, Feedback, and Skill Mastery with AI at UMass Global",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.learnwise.ai/customer-story/scaling-practice-feedback-and-skill-mastery-with-ai-at-umass-global"
+  },
+  {
+   "date": "2026-09-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "JISC pilots AI-powered support services for students across 15 institutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.learnwise.ai/customer-story/jisc-pilots-ai-powered-support-services-for-students-across-15-institutions"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "LearnWise AI sells an AI layer for higher education that works inside the platforms an institution already uses. The company frames the product as AI that supports students, faculty, and campus teams. Named products include AI Campus Support, which the homepage describes as answering every question from enrollment to graduation on any platform.",

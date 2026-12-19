@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Verkada\u2019s latest research reveals nearly 30% of Americans have avoided a healthcare facility over safety concerns",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verkada.com/blog/verkadas-latest-research-reveals-nearly-30-of-americans-have-avoided-a-healthcare-facility-over-safety-concerns/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "index-text",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.verkada.com/blog/open-platform-updates-september-2026/"
-  },
-  {
-   "date": "2026-09-16",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "Introducing the AW33 Wireless Access Controller",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://www.verkada.com/blog/introducing-the-aw33-wireless-access-controller/"
   }
  ],
  "profile": {

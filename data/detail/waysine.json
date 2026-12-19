@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Informed Riders = Reduced Complaints",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.waysine.com/post/informed-riders-reduced-complaints"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Elevating the Transit Experience with Infotainment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.waysine.com/post/elevating-the-transit-experience-with-infotainment"
+  },
+  {
+   "date": "2026-06-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "RTPI Digital Signage is Changing the Rider Experience.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.waysine.com/post/rtpi-digital-signage-is-changing-the-rider-experience"
+  },
+  {
+   "date": "2026-05-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Santa Clarita helps riders stay informed with Way Sine E-paper Real-Time Information Signs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.waysine.com/post/santa-clarita-helps-riders-stay-informed-with-way-sine-e-paper-real-time-information-signs"
+  },
+  {
+   "date": "2026-04-30",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Signature Custom Bus Shelter Collaboration for Dallas Area Rapid Transit (DART)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.waysine.com/post/signature-custom-bus-shelter-collaboration-for-dallas-area-rapid-transit-dart"
+  },
+  {
+   "date": "2026-03-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Way Sine transit solutions at the University of Minnesota",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.waysine.com/post/way-sine-transit-solutions-at-the-university-of-minnesota"
+  },
+  {
+   "date": "2026-02-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Bridging the Gap: Enhancing the Transit Rider Experience for Agencies of All Sizes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.waysine.com/post/bridging-the-gap-enhancing-the-transit-rider-experience-for-agencies-of-all-sizes"
+  },
+  {
+   "date": "2026-02-12",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Metropolitan Transit Authority of Harris County (METRO) and GMV partner with Way Sine to deploy Solar Powered LED Real-time information signs through Houston TX",
+   "kind": "contract",
+   "kind_rule": "Authority of Harris County (METRO) and GMV partner with",
+   "url": "https://www.waysine.com/post/metropolitan-transit-authority-of-harris-county-metro-and-gmv-partner-with-way-sine-to-deploy-sola"
+  },
+  {
+   "date": "2026-02-03",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "LA DOT, GMV, and Way Sine provide  Solar powered Real-time information signs throughout Los Angeles",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.waysine.com/post/la-dot"
+  },
+  {
+   "date": "2026-01-20",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Urban Setting with Limited Solar? No Problem!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.waysine.com/post/urban-setting-with-limited-solar-no-problem-1"
+  },
+  {
+   "date": "2026-01-08",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Retrofit Bus Shelters with Solar-Powered Real-Time Arrival Information Displays",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.waysine.com/post/enhancing-bus-shelters-with-solar-powered-real-time-arrival-information-displays"
+  },
+  {
+   "date": "2026-01-08",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Gatineau, Quebec - Don't Let Ice And Snow Stop Real-Time Bus Arrival Information!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.waysine.com/post/ice-and-snow-shouldn-t-stop-your-bus-service-or-your-riders-real-time-arrival-information"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Way Sine provides real-time signage solutions for the public transit industry, aiming to enhance the commuting experience for passengers and streamline operations for transit authorities. The product portfolio includes solar-powered LED signs for shelters and poles, E-paper displays, on-bus LED and infotainment systems, and voice announcement systems. The company also offers custom signage design and electronics design, prototyping and manufacturing capabilities.",

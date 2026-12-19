@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "post \u00b7 December 14, 2026 Autonomy Levels Read more \u2192",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sandtech.com/blog/autonomy-levels"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "post \u00b7 December 14, 2026 rApps and the future of autonomous telecom networks Read more \u2192",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sandtech.com/blog/rapps-autonomous-telecom-networks"
+  },
+  {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "post \u00b7 December 5, 2026 The Five-Layer Decision Stack Read more \u2192",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sandtech.com/blog/five-layer-decision-stack"
+  },
+  {
+   "date": "2026-12-05",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "post \u00b7 December 5, 2026 AI brings precision to mass balancing in the oil and gas/energy industry Read more \u2192",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sandtech.com/blog/mass-balancing-oil-and-gas"
+  },
+  {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "post \u00b7 December 5, 2026 What it takes to implement ML in wastewater Read more \u2192",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sandtech.com/blog/ml-in-wastewater"
+  },
+  {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "post \u00b7 December 5, 2026 SB 555 water loss compliance: A roadmap for California utilities Read more \u2192",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sandtech.com/blog/sb-555-what-water-utilities-need-to-know"
+  },
+  {
+   "date": "2026-11-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "post \u00b7 November 29, 2026 AI models and real-time monitoring improve energy pipeline health Read more \u2192",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sandtech.com/blog/ai-models-pipeline-health"
+  },
+  {
+   "date": "2026-11-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "post \u00b7 November 29, 2026 Consequence models: The missing layer between prediction and decision Read more \u2192",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sandtech.com/blog/consequence-models"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "post \u00b7 November 18, 2026 What power utilities told us in 2026 Read more \u2192",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sandtech.com/blog/power-what-utilities-told-us"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "post \u00b7 November 17, 2026 What agriculture ministries told us in 2026 Read more \u2192",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sandtech.com/blog/agriculture-what-ministries-told-us"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "SAND builds Symmetri, which it describes as a control layer for the infrastructure systems a society depends on. The company presents it as a single operating system for managing and controlling complex infrastructure, meant to be deployed at scale in weeks. The sectors it names are government, water, energy, telecom, and healthcare.",

@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-10-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Choose ePCR Software for EMS in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://traumasoft.com/blog-post-how-to-choose-epcr-software-for-ems/"
+  },
+  {
+   "date": "2026-10-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "6 Considerations for ePCR Software for EMS Agencies in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://traumasoft.com/blog-post-epcr-software-for-ems-agencies-in-2026/"
+  },
+  {
+   "date": "2026-09-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "5 Ways EMS Scheduling Software Helps Keep Your Team Happier",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://traumasoft.com/blog-post-ems-scheduling-software/"
+  },
+  {
+   "date": "2026-09-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "EMS Reporting Software Gives Leaders the Insight to Move With Confidence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://traumasoft.com/blog-post-ems-reporting-software/"
+  },
+  {
+   "date": "2026-08-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "EMS Burnout Is an Operational and Workflow Issue",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://traumasoft.com/ems-burnout-is-an-operational-issue/"
+  },
+  {
+   "date": "2026-08-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "EMS Retention Starts With Making the Job Easier to Do",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://traumasoft.com/ems-retention-what-paramedics-want-survey/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Traumasoft provides a cloud-native platform that unites CAD, ePCR, billing, and crew management for EMS operations. The platform validates charts before billing to reduce denied claims and accelerate reimbursement cycles.",

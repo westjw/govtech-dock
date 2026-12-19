@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-10",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "What the 2026 State of Towing Report Means for Your Tow Business in 2027",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "What Towing Pros Told Us About 2026: Insurance, Drivers, New Rules, AI and More",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "4 Things Top Tow Operators and Business Owners Do Differently",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-10-07",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-07",
    "headline": "Fall 2026 Towing, Public Safety, and Auto Recycling Events: Where to Find Autura",
    "kind": "press",

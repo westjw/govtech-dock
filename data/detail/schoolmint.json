@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2026-12-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "A Year of Renewed Focus: SchoolMint\u2019s Commitment to Schools, Families, and Enrollment Growth",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schoolmint.com/a-year-of-renewed-focus-schoolmints-commitment-to-schools-families-and-enrollment-growth/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "SchoolMint Recognized with Brandon Hall Group\u2122 Gold Excellence in EdTech Award\u2122 and Silver Award for Company Culture",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schoolmint.com/schoolmint-recognized-with-brandon-hall-group-gold-excellence-in-edtech-award-and-silver-award-for-company-culture/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Evaluating K-12 Enrollment Software: SIS Integrations, Security, and Technical Requirements",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schoolmint.com/evaluating-k-12-enrollment-software-sis-integrations-security-and-technical-requirements/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Beyond Basic Reports: Evaluating In-Platform Enrollment Reporting and Analytics",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schoolmint.com/beyond-basic-reports-evaluating-in-platform-enrollment-reporting-and-analytics/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What to Look for in a K-12 Student Registration Software: Essential Features, Smooth SIS Integration, and More",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schoolmint.com/what-to-look-for-in-a-k-12-student-registration-software-essential-features-smooth-sis-integration-and-more/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What\u2019s New at SchoolMint: A More Accessible Enrollment Experience for Every Family",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schoolmint.com/whats-new-at-schoolmint-a-more-accessible-enrollment-experience-for-every-family/"
+  },
+  {
+   "date": "2026-11-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Preparing for a Successful Lottery Day: A Lottery Launch Readiness Checklist",
+   "kind": "product",
+   "kind_rule": "Launch",
+   "url": "https://schoolmint.com/preparing-for-a-successful-lottery-day-a-lottery-launch-readiness-checklist/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Evaluating K-12 Lottery Software: Seat Offers, Waitlist Management, and Placement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schoolmint.com/evaluating-k-12-lottery-software-seat-offers-waitlist-management-and-placement/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Evaluating K-12 Lottery Software: Accuracy, Transparency, and Trust",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schoolmint.com/evaluating-k-12-lottery-software-accuracy-transparency-and-trust/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "SchoolMint sells enrollment software to K-12 schools and districts. Customers range from whole school systems down to a single campus.",

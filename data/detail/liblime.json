@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-03-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "LibLime Will Be Exhibiting At Computers in Libraries 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://liblime.com/2026/03/11/liblime-will-be-exhibiting-at-computers-in-libraries-2026/"
+  },
+  {
+   "date": "2025-06-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "LibLime Presents SmartSearch and BiblioRaise at ALA Annual 2025",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://liblime.com/2025/06/24/liblime-presents-smartsearch-and-biblioraise-at-ala-annual-2025/"
+  },
+  {
+   "date": "2025-05-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Missouri Public Library Goes Live on Bibliovation 7.4",
+   "kind": "contract",
+   "kind_rule": "Goes Live on",
+   "url": "https://liblime.com/2025/05/30/missouri-public-library-goes-live-on-bibliovation-7-4/"
+  },
+  {
+   "date": "2025-03-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "LibLime Will Be Presenting BiblioRaise and SmartSearch at ACRL 2025",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://liblime.com/2025/03/24/liblime-will-be-presenting-biblioraise-and-smartsearch-at-acrl-2025/"
+  },
+  {
+   "date": "2025-03-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "See LibLime\u2019s SmartSearch in Action at Computers in Libraries 2025",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://liblime.com/2025/03/17/see-liblimes-smartsearch-in-action-at-computers-in-libraries-2025/"
+  },
+  {
+   "date": "2025-01-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "LibLime Will Be Presenting Bibliovation SmartSearch at ALA LibLearnX 2025",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://liblime.com/2025/01/22/liblime-will-be-presenting-bibliovation-smartsearch-at-ala-liblearnx-2025/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "LibLime sells Bibliovation, a Library Services Platform offered as a SaaS solution. The platform is presented as 100% web-based and cloud-hosted open development software. Buyers can select individual system components such as Acquisitions, MARC21 Cataloging Editor, Discovery Layer and the Digital Content Management module, or take the entire suite of services. The Digital Content Management module delivers a digital document repository that ingests scanned and born digital documents.",

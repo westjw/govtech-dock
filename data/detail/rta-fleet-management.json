@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "AI Fleet Management Software: Reports, Actions & Agents",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rtafleet.com/blog/ai-fleet-management-software"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "index-text",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://rtafleet.com/blog/what-is-epact-fleet-compliance-requirements-credits-and-options-for-state-fleets"
-  },
-  {
-   "date": "2026-10-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-16",
-   "headline": "Fleet Maintenance KPIs: Which Metrics Actually Matter?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://rtafleet.com/blog/fleet-maintenance-kpis-which-metrics-actually-matter"
   }
  ],
  "profile": {

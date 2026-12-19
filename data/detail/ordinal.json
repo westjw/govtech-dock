@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Don't Be Afraid of It: How One Small-Town Administrator Uses AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ordinalforgov.com/blog-post/dont-be-afraid-of-it-how-one-small-town-administrator-uses-ai"
+  },
+  {
+   "date": "2026-09-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Comparing Land-Use Frameworks: Euclidean Zoning, Form-Based Codes, and Data-Driven Planning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ordinalforgov.com/blog-post/comparing-land-use-frameworks-euclidean-zoning-form-based-codes-and-data-driven-planning"
+  },
+  {
+   "date": "2026-06-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Planning in a Political Room Without Losing Your Integrity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ordinalforgov.com/blog-post/planning-in-a-political-room-without-losing-your-integrity"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "The Invisible Drain: The High Cost of Losing Institutional Knowledge in Local Government",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ordinalforgov.com/blog-post/the-invisible-drain-the-high-cost-of-losing-institutional-knowledge-in-local-government"
+  },
+  {
+   "date": "2026-05-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Decisions That Hold Up When the Room Gets Loud",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ordinalforgov.com/blog-post/decisions-that-hold-up-when-the-room-gets-loud"
+  },
+  {
+   "date": "2026-04-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Growing Smart: How Fast-Growing Small and Rural Cities Can Build an Interconnected Transportation Future",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ordinalforgov.com/blog-post/growing-smart-how-fast-growing-small-and-rural-cities-can-build-an-interconnected-transportation-future"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Ordinal is an AI platform built for local government, providing tools that help city staff streamline operations using approved documents and data. Its core offering is a research assistant that answers staff questions using only municipal code, GIS data, policies, and procedures, with a citation attached to every answer. A companion public-facing chatbot, Ordinal Connect, answers resident questions in plain language directly on a city website, drawing from the same approved sources.",

@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-12-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Replacing Legacy CAD and RMS Software: A Practical Guide for Law Enforcement Agencies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.smartcop.com/replacing-legacy-cad-rms-software/"
+  },
+  {
+   "date": "2026-11-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Electronic Citation Software for Law Enforcement: A Faster Way to Issue Traffic Citations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.smartcop.com/electronic-citation-software-for-law-enforcement-a-faster-way-to-issue-traffic-citations/"
+  },
+  {
+   "date": "2026-10-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CAD Software Buyer\u2019s Guide: What Public Safety Agencies Should Evaluate",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.smartcop.com/cad-software-buyers-guide/"
+  },
+  {
+   "date": "2026-09-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Public Safety Data Security: A Proven Framework for Protecting Agency Infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.smartcop.com/public-safety-data-security/"
+  },
+  {
+   "date": "2026-08-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Complete Guide to Law Enforcement Records Management Systems in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.smartcop.com/the-complete-guide-to-law-enforcement-records-management-systems-in-2026/"
+  },
+  {
+   "date": "2026-07-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CJIS Compliant Public Safety Software: How SmartCOP Protects Your Agency\u2019s Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.smartcop.com/cjis-compliant-public-safety-software/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "SmartCOP offers a suite of public safety software products including computer aided dispatch, records management, jail management, mobile computing, analytics, and web-based public access portals. SmartCAD is dispatch software for managing emergency calls and resources, while SmartJAIL tracks and manages every part of an inmate's stay in a correctional facility. SmartRMS is a records management system built for capturing, indexing, storing, and tracking information in compliance with state and federal reporting standards.",

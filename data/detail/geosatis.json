@@ -1,4 +1,33 @@
 {
+ "news": [
+  {
+   "date": "2024-10-24",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "TOP SATELLITE COMMUNICATION COMPANIES AND STARTUPS IN SWITZERLAND (2021)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://geo-satis.com/en/top-satellite-communication-companies-and-startups-in-switzerland-2021/"
+  },
+  {
+   "date": "2024-10-24",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Use of offender electronic monitoring expands during pandemic",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://geo-satis.com/en/use-of-offender-electronic-monitoring-expands-during-pandemic/"
+  },
+  {
+   "date": "2024-10-24",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Better technology in Public-Private Partnerships allow cost-savings for government",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://geo-satis.com/en/better-technology-in-public-private-partnerships-allow-cost-savings-for-government/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "GEOSATIS makes a GPS ankle bracelet called the ODIN-i. The company presents itself as a supplier of monitoring solutions aimed at public safety.",

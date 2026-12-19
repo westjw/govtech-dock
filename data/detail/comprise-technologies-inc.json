@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2022-04-08",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "San Pablo Public Library",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://comprisetechnologies.com/san-pablo-public-library/"
+  },
+  {
+   "date": "2022-01-25",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Round Rock Public Library, TX",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://comprisetechnologies.com/round-rock-county-library-tx/"
+  },
+  {
+   "date": "2021-11-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Buncombe County Library Asheville NC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://comprisetechnologies.com/buncombe-county-library-asheville-nc/"
+  },
+  {
+   "date": "2021-11-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Prose of a Traveling Man: Richland Library Main Branch Columbia, SC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://comprisetechnologies.com/the-prose-of-a-traveling-man-richland-library-main-branch-columbia-sc/"
+  },
+  {
+   "date": "2021-11-08",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Prose of a Traveling Man:  Charlotte Mecklenburg \u2013 South County Regional Library, NC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://comprisetechnologies.com/the-prose-of-a-traveling-man-charlotte-mecklenburg-south-county-regional-library-nc/"
+  },
+  {
+   "date": "2021-10-29",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Prose of a Traveling Man: Libbie Mill Library, Henrico County, VA",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://comprisetechnologies.com/the-prose-of-a-traveling-man-libbie-mill-library-henrico-county-va/"
+  },
+  {
+   "date": "2021-10-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Prose of a Traveling Man: Fairfield Library Henrico County, VA",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://comprisetechnologies.com/the-prose-of-a-traveling-man-fairfield-library-henrico-county-va/"
+  },
+  {
+   "date": "2021-10-25",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Prose of a Traveling Man:  Enoch-Pratt Free Library",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://comprisetechnologies.com/the-prose-of-a-traveling-man-enoch-pratt-free-library/"
+  },
+  {
+   "date": "2021-10-21",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "AACPL & Discoveries | Prose of a Traveling Man",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://comprisetechnologies.com/aacpl-discoveriesprose-of-a-traveling-man/"
+  },
+  {
+   "date": "2021-10-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Prose of a Traveling Man: Middletown Township Public Library",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://comprisetechnologies.com/the-prose-of-a-traveling-man-middletown-township-public-library/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Comprise Technologies designs, builds, and markets public-use technology for libraries, school districts, and municipal government agencies. The stated aim is to reduce staff involvement while improving data security and privacy protection.",

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "2026, Unwrapped: Our Year in Deathcare",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://plotbox.com/blog/2026-our-year-in-deathcare"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://plotbox.com/blog/dr-hannah-gould-on-the-secret-life-of-ashes"
-  },
-  {
-   "date": "2026-05-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Future of Deathcare: PlotBox\u2019s 5 Key Takeaways from ICCFA 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://plotbox.com/blog/the-future-of-deathcare-plotboxs-5-key-takeaways-from-iccfa-2026"
   }
  ],
  "profile": {

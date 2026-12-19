@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Hernando County Adopts Its Community Appearance Code Rewrite, 5-0",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.swiftbuild.ai/hernando-sun-community-appearance-code"
+  },
+  {
+   "date": "2026-09-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "AI Permitting Is Finally Becoming a Reality",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.swiftbuild.ai/plot-daily-ai-permitting-becoming-a-reality"
+  },
+  {
+   "date": "2026-07-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why Red Tape Reform Is Key To Solving the Housing Shortage",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.swiftbuild.ai/red-tape-reform-housing-shortage"
+  },
+  {
+   "date": "2026-06-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Cities turn to AI to lower housing costs amid backlash against data centers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.swiftbuild.ai/cities-turn-to-ai-to-lower-housing-costs"
+  },
+  {
+   "date": "2026-06-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Jacksonville Daily Record Highlights SwiftGov's Role in Jacksonville AI Permitting Initiative",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.swiftbuild.ai/jacksonville-daily-record-swiftgov-ai-permitting"
+  },
+  {
+   "date": "2026-05-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "After the Storm: How AI Is Transforming the Way Florida Processes Building Permits",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.swiftbuild.ai/propmodo-florida-ai-permits"
+  },
+  {
+   "date": "2026-05-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Florida cities are using AI to streamline building permits",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.swiftbuild.ai/axios-florida-ai-permits"
+  },
+  {
+   "date": "2026-03-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Fla. Startup's AI Tool Helps Local Governments Handle Growth",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.swiftbuild.ai/fla-startups-ai-tool-helps-local-governments-handle-growth"
+  },
+  {
+   "date": "2026-02-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Hernando County Launches GeoHub GIS Map to Centralize Land-Use Data",
+   "kind": "contract",
+   "kind_rule": "County Launches",
+   "url": "https://www.swiftbuild.ai/hernando-county-launches-geohub-gis-map-to-centralize-land-use-data"
+  },
+  {
+   "date": "2026-02-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Artificial Intelligence presented as key to future of development",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.swiftbuild.ai/artificial-intelligence-presented-as-key-to-future-of-development"
+  },
+  {
+   "date": "2026-02-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Hernando Receives National Award for AI-Native Planning and Permitting Innovation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.swiftbuild.ai/hernando-county-receives-national-award-of-excellence-for-ai-native-planning-and-permitting-innovation"
+  },
+  {
+   "date": "2025-11-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Local Governments Turn to AI to Streamline Housing Development",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.swiftbuild.ai/local-governments-turn-to-ai-to-streamline-housing-development"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "SwiftGov is presented as an AI-native operating system for local government, built to strengthen permit and plan review, compliance, knowledge, data, and service delivery. The platform automates intake processing, flags potential code conflicts before they become resubmittals, and standardizes reviewer comments. The products listed for the Hernando County engagement are SwiftGov, Development Services Transformation, GIS Services, and Swift Analytics.",

@@ -1,4 +1,33 @@
 {
+ "news": [
+  {
+   "date": "2025-01-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Idaho Selects Amira Learning to Provide Required Idaho Reading Indicator Test",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://www.amiralearning.com/newsroom/idaho-assessment-approval.html"
+  },
+  {
+   "date": "2024-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Amira Learning Receives Top Endorsement for K-2 Dyslexia Screening in California",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.amiralearning.com/newsroom/ca-dyslexia-screening-approval.html"
+  },
+  {
+   "date": "2024-11-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Amira Learning Unveils AI-Powered Intelligent Growth Engine",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://www.amiralearning.com/newsroom/amira-learning-unveils-ai-powered-intelligent-growth-engine.html"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Teachers use the product with students to assess reading skills, give explicit feedback in real time, and use evidence to inform instruction and practice. During a session, audio is processed only to understand how a student is reading, and the resulting data surfaces evidence of performance and recommended next steps while the educator makes the decision.",

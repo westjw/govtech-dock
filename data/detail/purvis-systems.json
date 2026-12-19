@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-10-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PURVIS Systems Awarded $59.5M SeaPort-NxG Task Order by NUWC Division Newport",
+   "kind": "contract",
+   "kind_rule": "Awarded $59.5M SeaPort-NxG Task Order",
+   "url": "https://www.purvis.com/purvis-systems-awarded-59-5m-seaport-nxg-task-order-by-nuwc-division-newport/"
+  },
+  {
+   "date": "2026-09-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PURVIS Awarded Five-Year SeaPort-NxG Task Order",
+   "kind": "contract",
+   "kind_rule": "Awarded Five-Year SeaPort-NxG Task Order",
+   "url": "https://www.purvis.com/purvis-awarded-five-year-seaport-nxg-task-order/"
+  },
+  {
+   "date": "2025-10-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PURVIS Awarded New Contract for AIST",
+   "kind": "contract",
+   "kind_rule": "Awarded New Contract",
+   "url": "https://www.purvis.com/purvis-awarded-new-contract-for-aist/"
+  },
+  {
+   "date": "2025-07-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PURVIS Systems Achieves CMMC Level 2 Certification With Perfect Assessment Score",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.purvis.com/purvis-systems-achieves-cmmc-level-2-certification-with-perfect-assessment-score/"
+  },
+  {
+   "date": "2025-04-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PURVIS Systems Secures $19.9M Contract with NUWC Newport",
+   "kind": "contract",
+   "kind_rule": "Secures $19.9M Contract",
+   "url": "https://www.purvis.com/purvis-systems-secures-19-9m-contract-with-nuwc-newport/"
+  },
+  {
+   "date": "2024-12-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PURVIS Continues Longstanding Partnership with FDNY",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.purvis.com/purvis-continues-longstanding-partnership-with-fdny/"
+  },
+  {
+   "date": "2024-09-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PURVIS\u2019 Scott Mogar awarded the NIH\u2019s Office of Research Services Director\u2019s Award for Leadership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.purvis.com/purvis-scott-mogar-awarded-the-nihs-office-of-research-services-directors-award-for-leadership/"
+  },
+  {
+   "date": "2024-06-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PURVIS Systems Awarded a $37.3M Contract to Support Special Submarine Augmentation Systems",
+   "kind": "contract",
+   "kind_rule": "Awarded a $37.3M Contract",
+   "url": "https://www.purvis.com/purvis-awarded-submarine-augmentation-contract/"
+  },
+  {
+   "date": "2024-01-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Waco Fire Upgrades to PURVIS Alerting System After 20 Years",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.purvis.com/waco-fire-upgrades-to-purvis-alerting-system/"
+  },
+  {
+   "date": "2023-11-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Dorchester County Launches PURVIS Fire Station Alerting System",
+   "kind": "contract",
+   "kind_rule": "County Launches",
+   "url": "https://www.purvis.com/dorchester-county-fire-station-alerting-system-goes-live/"
+  },
+  {
+   "date": "2023-03-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PURVIS Systems Awarded a $48.7M Contract for Life Cycle Support for Torpedoes, Underwater Weapons, Test Equipment and Laboratory Facilities",
+   "kind": "contract",
+   "kind_rule": "Awarded a $48.7M Contract",
+   "url": "https://www.purvis.com/purvis-systems-awarded-a-48-7m-contract-for-life-cycle-support-for-torpedoes-underwater-weapons-test-equipment-and-laboratory-facilities/"
+  },
+  {
+   "date": "2022-10-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PURVIS Awarded by Providence Business News as One of the Fastest Growing Companies in Rhode Island",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.purvis.com/purvis-awarded-one-of-the-fastest-growing-companies-in-rhode-island/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "PURVIS Systems develops, implements, and maintains mission-critical solutions for federal and local governments. Its Fire Station Alerting System automates the process of dispatching fire and rescue personnel, enhancing communications, and decreasing response times. The same page lists engineering services covering the design, development, and modernization of hardware, software, and systems integration.",

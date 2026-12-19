@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-11-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CyberKey Blue 4 Wins 2026 Vision Award",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cyberlock.com/cyberkey-blue-4-wins-2026-vision-award/"
+  },
+  {
+   "date": "2026-09-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Dynamic Audit Events Wins 2026 Security Today NPOY Award",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cyberlock.com/dynamic-audit-events-wins-2026-security-today-npoy-award/"
+  },
+  {
+   "date": "2026-07-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CyberKey Blue 4 and Dynamic Audit Events Win 2026 Secure Campus Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cyberlock.com/cyberkey-blue-4-and-dynamic-audit-events-win-2026-secure-campus-awards/"
+  },
+  {
+   "date": "2026-07-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CyberKey Blue 4 and Dynamic Audit Events Win 2026 ESX Innovation Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cyberlock.com/cyberkey-blue-4-and-dynamic-audit-events-win-2026-esx-innovation-awards/"
+  },
+  {
+   "date": "2026-05-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CyberKey Blue 4 and Dynamic Audit Events Win 2026 Govies Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cyberlock.com/cyberkey-blue-4-and-dynamic-audit-events-win-2026-govies-awards/"
+  },
+  {
+   "date": "2026-04-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CyberKey Blue 4 Wins SIA NPS Award",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cyberlock.com/cyberkey-blue-4-wins-sia-nps-award/"
+  },
+  {
+   "date": "2025-09-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ValidiKey Pro and CyberAudit Enroller Win NPOY Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cyberlock.com/validikey-pro-cyberaudit-enroller-npoy-awards/"
+  },
+  {
+   "date": "2025-04-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CyberAudit Enroller and ValidiKey Pro Win Govies Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cyberlock.com/cyberaudit-enroller-and-validikey-pro-win-govies-awards/"
+  },
+  {
+   "date": "2025-04-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CyberLock Receives NPS Merit Award",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cyberlock.com/cyberlock-receives-nps-merit-award/"
+  },
+  {
+   "date": "2025-04-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ValidiKey Pro Wins SIA NPS Award",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cyberlock.com/validikey-pro-wins-sia-nps-award/"
+  },
+  {
+   "date": "2024-08-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CyberBox Wins Multiple Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cyberlock.com/cyberbox-wins-multiple-awards/"
+  },
+  {
+   "date": "2024-08-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "FlexLock Wins Platinum Award",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cyberlock.com/flexlock-wins-platinum-award/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "CyberLock, Inc. sells a key-centric electronic access control system meant to increase security, accountability and key control across an organization. Its electronic cylinders retrofit into existing door hardware without power or wiring.",

@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2026-06-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Texas HB 2253: When a Disaster Can Change a Bond Election",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://epollbooks.app/texas-hb-2253-when-a-disaster-can-change-a-bond-election/"
+  },
+  {
+   "date": "2026-06-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Texas SB 506: Ballot Proposition Language and Local Election Planning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://epollbooks.app/texas-sb-506-ballot-proposition-language-and-local-election-planning/"
+  },
+  {
+   "date": "2026-06-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Texas HB 1661: Ballot Supply Planning Is Now a Bigger Readiness Issue",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://epollbooks.app/texas-hb-1661-ballot-supply-planning-is-now-a-bigger-readiness-issue/"
+  },
+  {
+   "date": "2026-06-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Texas HB 521: New Curbside Voting Procedures and Pollworker Training Considerations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://epollbooks.app/texas-hb-521-new-curbside-voting-procedures-and-pollworker-training-considerations/"
+  },
+  {
+   "date": "2026-06-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Texas SB 2216: Why Equipment Security, Inventory, and Seal Documentation Matter",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://epollbooks.app/texas-sb-2216-why-equipment-security-inventory-and-seal-documentation-matter/"
+  },
+  {
+   "date": "2026-06-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Texas SB 2166: New Testing Requirements for Voting Systems and ePollbooks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://epollbooks.app/texas-sb-2166-new-testing-requirements-for-voting-systems-and-epollbooks/"
+  },
+  {
+   "date": "2026-05-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Texas SB 1209: A Bill Worth Knowing About",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://epollbooks.app/texas-sb-1209-a-bill-worth-knowing-about/"
+  },
+  {
+   "date": "2026-05-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Texas SB 1541: What It Proposed, How Far It Got, and What It Means for Election Offices",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://epollbooks.app/texas-sb-1541-what-it-proposed-how-far-it-got-and-what-it-means-for-election-offices/"
+  },
+  {
+   "date": "2026-05-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Understanding SB 2753: What Continuous Voting Means for Election Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://epollbooks.app/understanding-sb-2753-what-continuous-voting-means-for-election-operations/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "ContentActive sells ePollBooks, voter check-in technology built around election security, integrity, and efficiency. The company says the product was designed by the team that worked with one of the largest counties in the largest election in US history. Poll workers use an iPad app, while administrators watch a portal that shows check-ins and other live voter events.",

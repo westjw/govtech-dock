@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "PrePass CTO Chas Wurster Appointed to Help Shape ATRI\u2019s Trucking Industry Research Priorities",
+   "kind": "leadership",
+   "kind_rule": "Appointed",
+   "url": "https://prepass.com/news/prepass-cto-chas-wurster-appointed-to-help-shape-atris-trucking-industry-research-priorities/"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why the Retired PrePass ELD App Was Removed from FMCSA\u2019s Registry, and What It Means for You",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prepass.com/blog/why-the-retired-prepass-eld-app-was-removed-from-fmcsas-registry-and-what-it-means-for-you/"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Access mobile bypass at 19 new Oregon weigh stations.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prepass.com/blog/access-mobile-bypass-at-19-new-oregon-weigh-stations/"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "New Mexico mobile bypass available at 23 more sites.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prepass.com/blog/new-mexico-mobile-bypass-available-23-more-sites/"
+  },
+  {
+   "date": "2026-11-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "2027 Toll rate updates: What fleets need to know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prepass.com/blog/2027-toll-rate-updates-what-fleets-need-to-know/"
+  },
+  {
+   "date": "2026-11-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "See the bigger picture across bypass and tolls.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prepass.com/blog/bigger-picture-across-bypass-and-tolls/"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Turn toll data into intelligence you can act on.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prepass.com/blog/turn-toll-data-into-intelligence-you-can-act-on/"
+  },
+  {
+   "date": "2026-10-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "PrePass Launches PrePass Intelligence to Reveal New Value From Fleet Bypass, Toll and Safety Data",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://prepass.com/press-release/prepass-launches-prepass-intelligence-to-reveal-new-value-from-fleet-bypass-toll-and-safety-data/"
+  },
+  {
+   "date": "2026-10-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Get more intelligence from every bypass.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prepass.com/blog/get-more-intelligence-from-every-bypass/"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Building the future of connected transportation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prepass.com/blog/building-the-future-of-connected-transportation/"
+  },
+  {
+   "date": "2026-10-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Truck driver pre-employment screening: Close compliance gaps before day one.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prepass.com/blog/truck-driver-pre-employment-screening/"
+  },
+  {
+   "date": "2026-10-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Build a stronger fleet safety program by turning data into action.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prepass.com/blog/build-a-stronger-fleet-safety-program/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "PrePass operates a weigh station bypass and toll payment service for trucking fleets across North America. The service is built for private fleets, for-hire carriers, and owner-operators, offering bundled toll billing and electronic pre-screening. Fleets can use transponders or mobile apps to bypass weigh stations and avoid toll plaza delays.",

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "The Safety Layers Behind a May Mobility Ride",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://maymobility.com/en/news/the-safety-layers-behind-a-may-mobility-ride"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "index-text",
    "first_seen": "2026-12-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://maymobility.com/en/news/edge-case-completes-independent-safety-assessment-of-may-mobilitys-safety-case-framework"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-19",
-   "headline": "Investor Materials May Mobility and ACP Holdings Acquisition Corp Business Combination Investor Presentation",
-   "kind": "funding",
-   "kind_rule": "Business Combination",
-   "url": "https://maymobility.com/en/resources/may-mobility-and-acp-holdings-acquisition-corp-business-combination-investor-presentation"
   }
  ],
  "profile": {

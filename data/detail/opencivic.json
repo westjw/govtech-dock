@@ -1,4 +1,42 @@
 {
+ "news": [
+  {
+   "date": "2026-07-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Is the ROAD to Housing Act? The New Federal Housing Law, Explained",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.opencivic.io/insights/road-to-housing-act"
+  },
+  {
+   "date": "2026-07-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Can I Build an ADU in California? The State Rules That Override Local Zoning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.opencivic.io/insights/california-adu-rules"
+  },
+  {
+   "date": "2026-07-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Is SB 9? California's Duplex and Lot-Split Law, Explained",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.opencivic.io/insights/what-is-sb-9-california"
+  },
+  {
+   "date": "2026-07-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Housing Accountability Act: When a City Can't Say No to Housing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.opencivic.io/insights/housing-accountability-act-explained"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "OpenCivic offers two linked products for planning and zoning: Vantage, which answers applicants, and Planalyze, which runs the department's internal workspace. Vantage lets anyone open a parcel map and ask a plain-English zoning question, with answers cited to the jurisdiction's own ordinance section by section. The platform also includes permit history read live from existing systems, a line-item fee estimate, and staff modules covering site plan review, CEQA screening, resident alerts, and accessibility checks.",

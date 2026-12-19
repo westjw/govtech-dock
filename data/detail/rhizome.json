@@ -1,4 +1,105 @@
 {
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Former Eversource COO Werner Schweiger Joins Rhizome as Advisor",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rhizomedata.com/post/former-eversource-coo-werner-schweiger-joins-rhizome-as-advisor"
+  },
+  {
+   "date": "2026-10-21",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Rhizome Partners with Unitil to Prioritize Resilience Investments in New Hampshire and Massachusetts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rhizomedata.com/post/rhizome-partners-with-unitil-to-prioritize-resilience-investments-in-new-hampshire-and-massachusetts"
+  },
+  {
+   "date": "2026-03-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Rhizome Deploys AI-Powered Grid Planning Solution for Horizon Networks in New Zealand",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rhizomedata.com/post/rhizome-deploys-in-new-zealand"
+  },
+  {
+   "date": "2025-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "National Grid Launches AI-Powered Wildfire Risk Initiative with Rhizome",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.rhizomedata.com/post/national-grid-launches-ai-powered-wildfire-risk-initiative-with-rhizome"
+  },
+  {
+   "date": "2025-09-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Welcoming David Wright to Our Board of Advisors",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rhizomedata.com/post/welcoming-david-wright-to-our-board-of-advisors"
+  },
+  {
+   "date": "2025-05-21",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Rhizome Raises $6.5M in Seed Funding to Transform Grid Resilience Planning",
+   "kind": "funding",
+   "kind_rule": "Raises $6.5M in Seed Funding",
+   "url": "https://www.rhizomedata.com/post/seed-raise-announcement"
+  },
+  {
+   "date": "2024-08-29",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Riding the Wave of Federal Action on Climate Resilience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rhizomedata.com/post/riding-the-wave-of-federal-action-on-climate-resilience"
+  },
+  {
+   "date": "2024-07-24",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Introducing Rhizome's Wildfire Intelligence Platform: gridFIRM",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://www.rhizomedata.com/post/introducing-rhizomes-wildfire-intelligence-platform-gridfirm"
+  },
+  {
+   "date": "2024-07-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "AI's impact is Front and Center at EEI Annual Meeting in Las Vegas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rhizomedata.com/post/ais-impact-is-front-and-center-at-eei-annual-meeting-in-las-vegas"
+  },
+  {
+   "date": "2024-02-05",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "The Path to Grid Resilience: Coupling Asset Fragility & Weather",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rhizomedata.com/post/the-path-to-grid-resilience-coupling-asset-fragility-weather"
+  },
+  {
+   "date": "2023-09-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "The elusive 'value of resilience': Why every utility is asking for it and why it's so hard to pin down",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rhizomedata.com/post/the-elusive-value-of-resilience-why-every-utility-is-asking-for-it-and-why-its-so-hard-to-pin-down"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Rhizome provides a grid planning platform built on forward-looking climate modeling and asset-level investment prioritization, intended for utilities facing aging infrastructure and escalating climate threats. The platform, called Aspen, brings together grid, climate models, asset data, and equity metrics into one adaptive system so utilities can see what is coming and prioritize investments. Aspen depicts asset risk through machine learning modeling to identify vulnerabilities from extreme weather and incorporates high resolution weather and climate data sets to characterize hazards.",

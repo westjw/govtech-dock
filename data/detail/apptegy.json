@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "New research from SchoolCEO, published by Apptegy, Finds 54% of Families Chose a School Outside of Their Assigned Zone",
+   "kind": "contract",
+   "kind_rule": "Chose",
+   "url": "https://www.apptegy.com/press-release-a-district-of-choice/"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Apptegy Earns Dual Honors with the 2027 GovWire 150 and the 2027 GSV 150",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.apptegy.com/apptegy-earns-dual-honors-with-the-2027-govwire-150-and-the-2027-gsv-150/"
+  },
+  {
+   "date": "2026-10-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Apptegy's 2026 SchoolCEO Conference Draws 300+ K-12 Leaders to Dallas; Frisco ISD's Jacque Ballent Named Excellence in School Marketing Award Winner",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.apptegy.com/apptegy-s-2026-schoolceo-conference-draws-300-k-12-leaders-to-dallas/"
+  },
+  {
+   "date": "2026-09-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Apptegy Launches Content Pro, Bringing AI-Powered Content Creation and Accessibility to Every K-12 District",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.apptegy.com/apptegy-launches-content-pro-bringing-ai-powered-content-creation-and-accessibility-to-every-k-12-district/"
+  },
+  {
+   "date": "2026-09-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Apptegy Partners With Level Access to Bring Accessibility Personalization to K-12 District Websites",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.apptegy.com/apptegy-partners-with-level-access-to-bring-accessibility-personalization-to-k-12-district-websites/"
+  },
+  {
+   "date": "2026-07-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Apptegy Congratulates 114 School District Partners Honored With Nearly 400 NSPRA Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.apptegy.com/apptegy-congratulated-114-2026-nspra-award-winners/"
+  },
+  {
+   "date": "2026-04-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Apptegy Wins Best Administrative Solution in the 2026 EdTech Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.apptegy.com/apptegy-wins-best-administrative-solution-in-the-2026-edtech-awards/"
+  },
+  {
+   "date": "2026-03-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Apptegy Launches Community Experience",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.apptegy.com/apptegy-launches-community-experience/"
+  },
+  {
+   "date": "2026-02-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Apptegy Partners with Givebacks to Bring Integrated K-12 Payments into District-Branded Mobile Apps",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.apptegy.com/apptegy-partners-with-givebacks/"
+  },
+  {
+   "date": "2026-02-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Apptegy Launches Attendance Pro",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.apptegy.com/apptegy-announces-attendance-pro/"
+  },
+  {
+   "date": "2026-01-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Apptegy Announces Community Experience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.apptegy.com/apptegy-announces-community-experience/"
+  },
+  {
+   "date": "2025-11-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "97% of School Leaders Have Experimented with AI, But Most Still Lack a Policy, New SchoolCEO Report Finds",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.apptegy.com/survey-of-superintendents-and-school-communicators-reveals-ai-is-reshaping-how-schools-work/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Apptegy sells a communications platform to K-12 school districts, gathering the tools and training that district staff use to reach families. The pitch to district leaders is that the school brand stays at the front of every message.",

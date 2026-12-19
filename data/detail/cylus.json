@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "What MITRE's 2026 CWE Top 25 Means for Rail OT",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cylus.com/post/what-mitre-2026-cwe-top-25-means-for-rail-ot"
+  },
+  {
    "date": "2026-11-02",
    "date_source": "index-text",
    "first_seen": "2026-11-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cylus.com/post/new-rails-old-mistakes-the-cybersecurity-gap-in-greenfield-projects"
-  },
-  {
-   "date": "2025-07-24",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "The Impact of AI on the Railway Cybersecurity Threat Landscape",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.cylus.com/post/the-impact-of-ai-on-railway-cybersecurity-threat-landscape"
   }
  ],
  "profile": {

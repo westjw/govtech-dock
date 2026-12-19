@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "ESO Names New Operations and Revenue Leaders, Deepening Its EMS and Healthcare Expertise",
+   "kind": "leadership",
+   "kind_rule": "Names",
+   "url": "https://www.eso.com/news/press-releases/eso-names-new-operations-and-revenue-leaders-deepening-its-ems-and-healthcare-expertise/"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "ESO Launches Pre-Bill Assist to Streamline and Scale EMS Billing",
    "kind": "product",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-05",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "ESO Appoints Three Associate Chief Medical Officers Across EMS, Education and Trauma",
    "kind": "leadership",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-10-14",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-14",
    "headline": "ESO Data Collaborative Powers 12 Abstracts at EMS World Expo and ACEP26 Scientific Assembly",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-10-07",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-07",
    "headline": "University Hospitals Expands ESO Service Arrangement to Deliver Prehospital Intelligence Across Northern Ohio",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-07-14",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "ESO Launches Logis Billing Intelligent Lockbox Assistant, the First AI-Powered Lockbox Solution for EMS Billing",
    "kind": "product",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.eso.com/news/press-releases/eso-launches-prehospital-intelligence-to-reduce-length-of-stay-and-strengthen-ems-hospital-collaboration/"
-  },
-  {
-   "date": "2026-06-03",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "ESO Closes NFIRS Era with 2026 Fire Service Index, Sets the Stage for Richer Data Under NERIS Reporting Standard",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.eso.com/news/press-releases/eso-closes-nfirs-era-with-2026-fire-service-index-sets-the-stage-for-richer-data-under-neris-reporting-standard/"
   }
  ],
  "profile": {

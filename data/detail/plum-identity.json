@@ -1,4 +1,42 @@
 {
+ "news": [
+  {
+   "date": "2019-03-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Blog Post Title One",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.plumidentity.com/blog/blog-post-title-one-7nglc"
+  },
+  {
+   "date": "2019-03-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Blog Post Title Two",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.plumidentity.com/blog/blog-post-title-two-d4dck"
+  },
+  {
+   "date": "2019-03-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Blog Post Title Three",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.plumidentity.com/blog/blog-post-title-three-wcc9y"
+  },
+  {
+   "date": "2019-03-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Blog Post Title Four",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.plumidentity.com/blog/blog-post-title-four-jdmf5"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Plum Identity uses behavioral analytics to validate identities at the time of application, without the use of Personally Identifiable Information. The system calculates a risk score using tens of thousands of data points to identify stolen and synthetic identities, bots, drophouses, mules, suspicious devices, and foreign and domestic fraud organizations, all prior to payment. The company positions itself as built to government standards and serving clients that require fraud prevention solutions respecting privacy.",

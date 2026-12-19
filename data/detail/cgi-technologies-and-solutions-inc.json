@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-11-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "CGI Federal launches SI Workforce Development Coalition, accelerating next-generation human-SI workforce readiness with AWS",
+   "kind": "product",
+   "kind_rule": "launches",
+   "url": "https://www.cgi.com/us/en-us/news/federal-government/cgi-federal-launches-si-workforce-development-coalition-aws"
+  },
+  {
+   "date": "2026-10-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "CGI selected to join PCI Security Standards Council Global Executive Assessor Roundtable",
+   "kind": "contract",
+   "kind_rule": "selected to",
+   "url": "https://www.cgi.com/us/en-us/news/retail-banking-and-consumer-finance/cgi-joins-pci-ssc-global-executive-assessor-roundtable"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "CGI Federal announces Momentum\u00ae 8.4, expanding automation, AI and built-in compliance capabilities for federal agencies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cgi.com/us/en-us/news/federal-government/cgi-federal-momentum-84-expanding-automation-ai-builtin-compliance"
+  },
+  {
+   "date": "2026-09-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "CGI named a Leader in the 2026 IDC MarketScape vendor assessment of worldwide trade finance systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cgi.com/us/en-us/news/cgi-trade360/cgi-leader-2026-idc-marketscape-vendor-assessment-worldwide-trade-finance-systems"
+  },
+  {
+   "date": "2026-09-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "CGI Federal launches AI Agent Catalog to help federal agencies accelerate mission outcomes",
+   "kind": "product",
+   "kind_rule": "launches",
+   "url": "https://www.cgi.com/us/en-us/news/federal-government/ai-agent-catalog-accelerate-federal-agencies-mission-outcomes"
+  },
+  {
+   "date": "2026-09-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "CGI Federal enters into an applied research agreement with the Defense Logistics Agency and the University of Tennessee, Knoxville",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cgi.com/us/en-us/news/federal-government/cgi-federal-applied-research-agreement-defense-agency-university-tennessee-knoxville"
+  },
+  {
+   "date": "2026-09-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "CGI Trade360 platform earns three global industry recognitions for trade finance technology leadership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cgi.com/us/en-us/news/cgi-trade360/cgi-trade360-platform-earns-three-global-industry-recognitions-for-trade-finance-technology-leadership"
+  },
+  {
+   "date": "2026-09-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "CGI acquires Callibrity, strengthening presence in Cincinnati and expanding production-ready AI and platform engineering capabilities",
+   "kind": "funding",
+   "kind_rule": "acquires",
+   "url": "https://www.cgi.com/us/en-us/news/mergers/cgi-acquires-callibrity-cincinnati-ai-production-platform-engineering-capabilities"
+  },
+  {
+   "date": "2026-08-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "CGI and AgVantis announce strategic partnership to modernize technology across the Farm Credit System",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cgi.com/us/en-us/news/it-outsourcing-services/agvantis-strategic-partnership-modernize-technology"
+  },
+  {
+   "date": "2025-09-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "CGI partners with Barclays to integrate multi-bank trade finance platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cgi.com/us/en-us/news/cgi-trade360/cgi-partners-barclays-integrate-multi-bank-trade-finance-platform"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "CGI is a technology and professional services company that has served clients for nearly 50 years, combining global insights with local experts to deliver IT services and solutions. One offering, CGI All Payments, is a modular, cloud-proven platform that powers real-time, high-value, and bulk payments with support for schemes including FedNow, TCH RTP, SEPA Instant, Swift and CHAPS.",

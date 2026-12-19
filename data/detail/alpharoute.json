@@ -1,4 +1,42 @@
 {
+ "news": [
+  {
+   "date": "2026-04-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "5 Meaningful Ways to Thank Your School Bus Driver",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://alpharoute.com/insights/5-meaningful-ways-to-thank-your-school-bus-driver"
+  },
+  {
+   "date": "2024-09-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Latest in Paratransit: Optimizing the Use of Non-Dedicated Service Providers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://alpharoute.com/insights/the-latest-in-paratransit-optimizing-the-use-of-non-dedicated-service-providers"
+  },
+  {
+   "date": "2024-06-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Using ESSER Funding Before it Expires to Enhance Transportation Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://alpharoute.com/insights/using-esser-funding-before-it-expires-to-enhance-transportation-operations"
+  },
+  {
+   "date": "2023-11-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Myth-Busting the Driver Shortage",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://alpharoute.com/insights/myth-busting-the-driver-shortage"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "AlphaRoute provides software, advanced analytics and consulting support to help transportation teams move away from spreadsheets and manage routing challenges. The platform includes routing algorithms, transportation management software, an AI data analytics assistant, what-if scenario modeling, and bell and ride time optimization for school districts. For transit agencies, the company offers tools such as non-dedicated service provider optimization, driver shift optimization, and a microtransit planner API.",

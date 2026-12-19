@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-09-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Before You Choose a Microfilm Conversion Partner, Ask for a Tour",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellinetics.com/company/resources/before-you-choose-a-microfilm-conversion-partner-ask-for-a-tour"
+  },
+  {
+   "date": "2026-09-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Do You Have a Volume Problem or a Process Problem?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellinetics.com/company/resources/do-you-have-a-volume-problem-or-a-process-problem"
+  },
+  {
+   "date": "2026-09-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "When Experience Matters More Than the Scanner",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellinetics.com/company/resources/when-experience-matters-more-than-the-scanner"
+  },
+  {
+   "date": "2026-09-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why Student Records Need More Than a Shared Drive",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellinetics.com/company/resources/student-records-more-than-shared-drive"
+  },
+  {
+   "date": "2026-09-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What to Do With the Boxes You Inherited From the Last Person Who Had Your Job",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellinetics.com/company/resources/what-to-do-with-the-boxes-you-inherited-from-the-last-person-who-had-your-job"
+  },
+  {
+   "date": "2026-09-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Recognize Quality in a Microfilm Conversion Project",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellinetics.com/company/resources/how-to-recognize-quality-in-a-microfilm-conversion-project"
+  },
+  {
+   "date": "2026-08-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Security Questions Most Organizations Forget to Ask During Microfilm Conversion",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellinetics.com/company/resources/security-questions-most-organizations-forget-to-ask-during-microfilm-conversion"
+  },
+  {
+   "date": "2026-08-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Your Microfilm Isn't the Only Thing at Risk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellinetics.com/company/resources/your-microfilm-isnt-the-only-thing-at-risk"
+  },
+  {
+   "date": "2026-07-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Paper Records Actually Cost a School District",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellinetics.com/company/resources/what-paper-records-really-cost-a-school-district"
+  },
+  {
+   "date": "2026-07-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How Crystal Lake D47 Went Paperless with YellowFolder",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellinetics.com/company/resources/how-crystal-lake-d47-went-paperless-with-yellowfolder"
+  },
+  {
+   "date": "2026-07-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Is Your Microfilm in a Pickle or Does It Just Smell That Way? Microfilm has a reputation for lasting hundreds of years, but only under the right conditions. Learn how to recognize the warning signs of",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellinetics.com/company/resources/is-your-microfilm-in-a-pickle-or-does-it-just-smell-that-way"
+  },
+  {
+   "date": "2026-07-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Three Back-to-School Budget Conversations That Get Easier with FiscalVue",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellinetics.com/company/resources/three-back-to-school-budget-conversations-that-get-easier-with-fiscalvue"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Intellinetics provides a SaaS platform that connects documents, workflows, financial processes, and personnel records into a single digital ecosystem. Its solutions span document management, intelligent document processing, AP automation, and budget visibility tools. A dedicated budget analytics tool, FiscalVue, sits on top of fund accounting systems to translate ERP financial data into usable insight.",

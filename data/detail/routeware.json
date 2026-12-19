@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Routeware 2026 in Review, How 100 Customer Visits Shaped Our Year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://routeware.com/blog/routeware-2026-in-review/"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://routeware.com/resources/news/routeware-puts-ai-to-work-in-waste-and-recycling-from-the-back-office-to-the-curb/"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "index-text",
-   "first_seen": "2026-11-13",
-   "headline": "Digital Waste Tracking: What It Means for UK Councils, and How to Be Ready",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://routeware.com/blog/digital-waste-tracking-uk/"
   }
  ],
  "profile": {

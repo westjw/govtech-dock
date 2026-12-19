@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-07-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Are Outdoor Warning Sirens Making a Comeback?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hqesystems.com/are-outdoor-warning-sirens-making-a-comeback/"
+  },
+  {
+   "date": "2026-06-26",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Up in Smoke: What the Boyle Heights Fire Reveals About Hidden Industrial Vulnerabilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hqesystems.com/up-in-smoke-boyle-heights-fire/"
+  },
+  {
+   "date": "2026-06-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The White House UFC Drone Plot and LA28 Challenge: What the Intercept Proves About Global Event Security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hqesystems.com/the-world-cup-and-la28-challenge-what-the-white-house-lawn-intercept-proves-about-global-event-security/"
+  },
+  {
+   "date": "2026-01-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "SiSA: The Alerting Software That Can Be Customized for Every Community",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hqesystems.com/sisa-the-alerting-software-that-can-be-customized-for-every-community/"
+  },
+  {
+   "date": "2025-12-04",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "CalVet Awards Communication System Upgrade Contract to HQE Systems",
+   "kind": "contract",
+   "kind_rule": "Awards Communication System Upgrade Contract",
+   "url": "https://hqesystems.com/calvet-awards-communication-system-upgrade-contract-to-hqe-systems/"
+  },
+  {
+   "date": "2025-11-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "SiSA Delivers One Platform That Activates Indoor, Outdoor, and Digital Alerts with One Button",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hqesystems.com/sisa-delivers-one-platform-that-activates-indoor-outdoor-and-digital-alerts-with-one-button/"
+  },
+  {
+   "date": "2025-11-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Service, Strength, and Purpose: The Veterans Behind HQE Systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hqesystems.com/service-strength-and-purpose-the-veterans-behind-hqe-systems/"
+  },
+  {
+   "date": "2025-10-31",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "When Typhoon Halong Hit Alaska, Lights Went Out, Cell Towers Fell Silent, and Thousands Were Left Waiting for Help",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hqesystems.com/when-typhoon-halong-hit-alaska-lights-went-out-cell-towers-fell-silent-and-thousands-were-left-waiting-for-help/"
+  },
+  {
+   "date": "2025-10-02",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "When Alerts Fail: Lessons from L.A. County\u2019s Wildfire Response",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hqesystems.com/when-alerts-fail-lessons-from-l-a-countys-wildfire-response/"
+  },
+  {
+   "date": "2025-09-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Press Release: City of Roanoke, TX Enhances Emergency Alerting with HQE Systems\u2019 LS120 Intelligent Voice Outdoor Warning Siren Installation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hqesystems.com/press-release-city-of-roanoke-tx-enhances-emergency-alerting-with-hqe-systems-ls120-intelligent-voice-outdoor-warning-siren-installation/"
+  },
+  {
+   "date": "2025-09-08",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "SiSA\u2122: The Future of AI-Enabled Unified Mass Notification",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hqesystems.com/sisa-the-future-of-ai-enabled-unified-mass-notification/"
+  },
+  {
+   "date": "2025-08-25",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "With our kids back to school, it is a reminder that school shootings are still happening. Is your school prepared?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hqesystems.com/with-our-kids-back-to-school-it-is-a-reminder-that-school-shootings-are-still-happening-is-your-school-prepared/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "HQE Systems builds an AI-native operating system along with mass-notification and electronic-security hardware manufactured in the United States. Its proprietary solutions include SiSA mass notification software, AI-powered outdoor warning sirens, a standalone resilient communications network, a security and geo-fencing platform, an electronic security suite, and a unified operating system called QRM. The company positions this as a single system replacing many disconnected tools used for operations, alerting, evacuation and access control.",

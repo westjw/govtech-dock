@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How Flock built leading safety and accountability tools into the product",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.flocksafety.com/blog/how-flock-built-leading-safety-and-accountability-tools-into-the-product"
+  },
+  {
    "date": "2026-12-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Updating Flock\u2019s LPR and Video Audit Log Retention",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-11",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "Flock and Getac: Why Agencies Deserve Open, Connected Tools With Privacy Built In",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "How Flock Helps Police, Texas EquuSearch Find Missing Children Faster",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.flocksafety.com/blog/what-we-heard-at-iacp-2026-leadership-feedback-shaping-flocks-next-steps"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "DFR Technology Helps O\u2019Fallon Police Apprehend Suspect in Under 15 Minutes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.flocksafety.com/blog/dfr-technology-helps-ofallon-police-apprehend-suspect-in-under-15-minutes"
   }
  ],
  "profile": {

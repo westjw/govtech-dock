@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Five Lessons from Sustaining Cyber Across the Fleet",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.steelcloud.com/five-lessons-from-sustaining-cyber-across-the-fleet/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DISA STIG Viewer: What It Is, How It Works and Where It Falls Short",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.steelcloud.com/stig-viewer/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Hundreds of Man-Hours on STIGs, and 30 Other Priorities Waiting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.steelcloud.com/hundreds-of-man-hours-on-stigs-and-30-other-priorities-waiting/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why Execution Is the Largest Gap in Cybersecurity Compliance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.steelcloud.com/why-execution-is-the-largest-gap-in-cybersecurity-compliance/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Warship Where Nobody Knew What CCB Stood For",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.steelcloud.com/the-warship-where-nobody-knew-what-ccb-stood-for/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Silent Threat of Configuration Drift: What Causes It and How to Stop It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.steelcloud.com/configuration-drift/"
+  },
+  {
+   "date": "2026-11-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Finite People, Finite Time, Infinite Threat",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.steelcloud.com/finite-people-finite-time-infinite-threat/"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Is an Authority to Operate (ATO)? How Authorization Works and How to Sustain It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.steelcloud.com/what-is-authority-to-operate-ato/"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Dopamine of Passing the Audit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.steelcloud.com/the-dopamine-of-passing-the-audit/"
+  },
+  {
+   "date": "2026-11-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Compliance Status Is Not a Readiness Report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.steelcloud.com/compliance-status-is-not-a-readiness-report/"
+  },
+  {
+   "date": "2026-11-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CMMC Level 2 Requirements During the Phase II Suspension: Getting the Self-Assessment Right",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.steelcloud.com/cmmc-level-2-requirements-self-assessment/"
+  },
+  {
+   "date": "2026-10-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Simplifying STIG Compliance Across NIPR and University Environments with Automation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.steelcloud.com/simplifying-stig-compliance-across-nipr-and-university-environments-with-automation/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "SteelCloud sells ConfigOS, a platform its pages describe as automating system hardening, remediation, continuous monitoring and compliance reporting. The stated scope is policy compliance work against STIG, CIS and CMMC, applied in any environment and for either private or public cybersecurity effort.",

@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DTN Announces Agreement to Divest Ag and Weather Businesses to Cultura Technologies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dtn.com/dtn-announces-agreement-to-divest-ag-and-weather-businesses-to-cultura-technologies/"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DTN Announces Three Key Executive Appointments To Drive Innovation and Growth",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dtn.com/dtn-announces-three-key-executive-appointments-to-drive-innovation-and-growth/"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Field Origin Helps Biofuel Producers Simplify Field-to-Fuel Compliance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dtn.com/field-origin-helps-biofuel-producers-simplify-field-to-fuel-compliance/"
+  },
+  {
+   "date": "2026-08-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DTN Named Most Accurate Enterprise Forecaster Across North America, Europe and Asia Pacific by ForecastWatch",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dtn.com/dtn-named-most-accurate-enterprise-forecaster-across-north-america-europe-and-asia-pacific-by-forecastwatch/"
+  },
+  {
+   "date": "2026-07-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Manuel Zepeda Named Chief Executive Officer of DTN",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dtn.com/manuel-zepeda-named-chief-executive-officer-of-dtn/"
+  },
+  {
+   "date": "2026-05-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Event Industry Study Finds 90% of Weather Decisions Happen Last Minute",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dtn.com/event-industry-study-finds-90-of-weather-decisions-happen-last-minute/"
+  },
+  {
+   "date": "2026-03-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DTN Selected as Official Weather Intelligence Provider for the DP World Tour to Support Global Tournament Weather Risk Management",
+   "kind": "contract",
+   "kind_rule": "Selected as",
+   "url": "https://www.dtn.com/dtn-selected-as-official-weather-intelligence-provider-for-the-dp-world-tour-to-support-global-tournament-weather-risk-management/"
+  },
+  {
+   "date": "2026-02-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DTN Launches Fuel Operations Hub to Help Downstream Teams Act Faster and Reduce Operational Risk",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.dtn.com/dtn-launches-fuel-operations-hub-to-help-downstream-teams-act-faster-and-reduce-operational-risk/"
+  },
+  {
+   "date": "2026-02-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DTN Launches Ag Hub Platform for Supply-Demand Analysis and Farmer Engagement",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.dtn.com/dtn-launches-ag-hub-platform-for-supply-demand-analysis-and-farmer-engagement/"
+  },
+  {
+   "date": "2026-02-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DTN Weather Hub Strengthens Utility Outage Response and Grid Reliability",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dtn.com/dtn-weather-hub-strengthens-utility-outage-response-and-grid-reliability/"
+  },
+  {
+   "date": "2026-01-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DTN Launches Weather Hub to Help Outdoor Safety Leaders Act Faster When Lives Are on the Line",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.dtn.com/dtn-launches-weather-hub-to-help-outdoor-safety-leaders-act-faster-when-lives-are-on-the-line/"
+  },
+  {
+   "date": "2026-01-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DTN Launches Weather Hub to Power Faster, More Confident Operational Decisions",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.dtn.com/dtn-launches-weather-hub-to-power-faster-more-confident-operational-decisions/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "DTN sells forecasting and risk planning for organizations whose operations turn on weather. Refined fuel markets are another line of business, with real-time visibility, pricing and supply chain intelligence.",

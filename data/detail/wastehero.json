@@ -1,4 +1,78 @@
 {
+ "news": [
+  {
+   "date": "2026-07-31",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to reduce waste collection costs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wastehero.io/blog/reduce-waste-collection-costs-guide"
+  },
+  {
+   "date": "2026-07-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Extended Producer Responsibility: a plain-language guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wastehero.io/blog/extended-producer-responsibility-explained"
+  },
+  {
+   "date": "2026-07-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Municipal recycling programs: best practices that work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wastehero.io/blog/municipal-recycling-best-practices"
+  },
+  {
+   "date": "2026-07-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Smart bin sensors: how fill-level monitoring works",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wastehero.io/blog/smart-bin-sensors-how-they-work"
+  },
+  {
+   "date": "2026-07-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Waste route optimization, explained for operators",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wastehero.io/blog/waste-collection-route-optimization-explained"
+  },
+  {
+   "date": "2026-07-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What is dynamic waste collection? Needs-based pickups explained",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wastehero.io/blog/what-is-dynamic-waste-collection"
+  },
+  {
+   "date": "2026-05-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "7 high-tech innovations in waste management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wastehero.io/blog/high-tech-innovations-in-waste-management"
+  },
+  {
+   "date": "2026-05-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The hidden consequences of poor recycling",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wastehero.io/blog/hidden-consequences-of-poor-recycling"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "WasteHero sells WasteOS, a platform that unifies routing, fleet, tickets, billing and self-service into one data model for waste operations. The platform includes a pricing and catalog engine that lets an operator describe services once and have every quote, ticket, agreement and invoice resolve from the same rules. An operations module runs routes, live tracking, tickets, billing, CRM and inventory on a single record so field events update every module without re-entry.",

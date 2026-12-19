@@ -1,7 +1,7 @@
 {
  "news": [
   {
-   "date": "2026-12-16",
+   "date": "2026-12-18",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "Law Office of Joel Chorny: A modern defense practice takes on digital discovery",
@@ -10,13 +10,22 @@
    "url": "https://justicetext.com/blog/joel-chorny"
   },
   {
-   "date": "2026-12-16",
+   "date": "2026-12-18",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "What we learned in Des Moines from Iowa's public defenders",
    "kind": "press",
    "kind_rule": null,
    "url": "https://justicetext.com/blog/iowa-public-defenders"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Meet Yasmin: Bringing a public defender's perspective to everything we build",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://justicetext.com/blog/bringing-a-public-defenders-perspective"
   },
   {
    "date": "2026-12-14",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://justicetext.com/blog/justice-innovation-prize"
-  },
-  {
-   "date": "2026-05-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Reflections from our first-ever team retreat in Mexico City as a fully remote startup",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://justicetext.com/blog/mexico-city-retreat-2023"
   }
  ],
  "profile": {

@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-10-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How Veridian Credit Union Scales Training Across a Distributed Workforce",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.class.com/resources/how-veridian-credit-union-scales-training-webinar/"
+  },
+  {
+   "date": "2026-10-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "3 Blind Spots Holding Back Live Virtual Training Webinar",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.class.com/resources/3-blind-spots-holding-back-live-virtual-training-webinar/"
+  },
+  {
+   "date": "2026-04-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Class Recognized Amongst TIME\u2019s Top 10 EdTech Companies of 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.class.com/newsroom/class-americas-top-edtech-companies-2026/"
+  },
+  {
+   "date": "2026-04-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Seeing What Matters in VILT: New Research on Improving Live Virtual Training",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.class.com/resources/seeing-what-matters-in-live-virtual-training-webinar/"
+  },
+  {
+   "date": "2026-02-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "New Research: How Virtual Instructor-Led Training Is Taking Shape in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.class.com/newsroom/state-of-live-virtual-training-2026/"
+  },
+  {
+   "date": "2026-02-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The State of Live Virtual Training in 2026: Overcoming Barriers to Training Success",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.class.com/resources/virtual-training-report-2026/"
+  },
+  {
+   "date": "2026-01-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "A Look Back at 2025: Advancing Virtual Instructor-Led Learning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.class.com/newsroom/year-in-review-2025/"
+  },
+  {
+   "date": "2025-10-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Make Small Group Work Actually Work in Virtual Training",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.class.com/blog/small-group-work-breakout-rooms-virtual-training/"
+  },
+  {
+   "date": "2025-09-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Post-Training Engagement: How to Keep Learners Engaged After the Session Ends",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.class.com/blog/post-training-engagement/"
+  },
+  {
+   "date": "2025-09-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why Build on Zoom and Teams? A Smarter Way to Improve Virtual Training",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.class.com/blog/improve-virtual-training-zoom-and-microsoft-teams/"
+  },
+  {
+   "date": "2025-09-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Reducing Cognitive Load in Virtual Instructor-Led Training",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.class.com/blog/reducing-cognitive-load-virtual-instructor-led-training/"
+  },
+  {
+   "date": "2025-08-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How Virtual Instructor\u2011Led Training Helps Companies Become Career Development Champions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.class.com/blog/virtual-instructor-led-training-career-development/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Class sells a virtual classroom platform that integrates with a customer's LMS and is built for Microsoft Teams and Zoom. The platform includes course templates, breakout room monitoring, interactive recordings, engagement analytics, attendance and ID verification, and LMS data passback. It is marketed across education and corporate markets, with messaging aimed at improving learner engagement, expanding access to instruction, and building community in remote or hybrid settings.",

@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2026-10-07",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Read the Press Note",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sew.ai/blog/from-digital-infrastructure-to-vertical-ai"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Smart Energy Water provides a connected platform for energy, water, and gas utilities that brings together customer, operations, grid, and workforce functions. Its Customer Experience platform covers digital billing, outage management, eMobility, and smart home technology for utility customers. A separate Payment Experience offering modernizes the utility payment journey as part of the same ecosystem.",

@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2026-09-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "That's a Wrap: ForceMetrics at the 2026 NRTCCA Conference",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.forcemetrics.com/blog/when-the-drone-docks"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "ForceMetrics sells Velocity, a search and analytics platform for public safety agencies that pulls CAD, RMS and other records systems into one search covering people, locations, vehicles and events. Officers, analysts and command staff get structured records, narratives and unstructured content back in under a second, with filters that surface connections across CAD, RMS, JMS and regional data.",

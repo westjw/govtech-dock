@@ -1,10 +1,19 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How residents are using AI to interact with their local governments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://civicmarketplace.com/news/how-residents-are-using-ai-to-interact-with-their-local-governments"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
-   "headline": "How a Texas Municipality Built a Data-Driven Roadmap to Strengthen Its P-Card Program with Calyptus Consulting Group",
+   "headline": "How a Texas municipality built a data-driven roadmap to strengthen its P-Card program with Calyptus Consulting Group",
    "kind": "press",
    "kind_rule": null,
    "url": "https://civicmarketplace.com/news/texas-municipality-strengthens-p-card-program-with-calyptus"
@@ -13,7 +22,7 @@
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
-   "headline": "Answer on time. Get seen first",
+   "headline": "Answer on time. Get seen first.",
    "kind": "press",
    "kind_rule": null,
    "url": "https://civicmarketplace.com/news/responsive-supplier-badge"
@@ -58,7 +67,7 @@
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
-   "headline": "How Coastal Carolina University Is Using Word Wizards to Deliver Accessible STEM Course Materials Before Semester Launch",
+   "headline": "How Coastal Carolina University Is using Word Wizards to deliver accessible STEM course materials before semester launch",
    "kind": "press",
    "kind_rule": null,
    "url": "https://civicmarketplace.com/news/how-coastal-carolina-university-is-using-word-wizards-to-deliver-accessible-stem-course-materials-before-semester-launch"
@@ -94,19 +103,10 @@
    "date": "2026-10-30",
    "date_source": "json-ld",
    "first_seen": "2026-10-30",
-   "headline": "New for Agencies: 7 Updates to Help You Find and Buy What You Need, Faster",
+   "headline": "New for Agencies: 7 updates to help you find and buy what you need, faster",
    "kind": "product",
-   "kind_rule": "Updates",
+   "kind_rule": "updates",
    "url": "https://civicmarketplace.com/news/new-for-agencies-7-updates-to-help-you-find-and-buy-what-you-need-faster"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "Make It Easy to Say Yes: Takeaways from TXShare Office Hours Session 3 Winning Your First Cooperative Quote",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://civicmarketplace.com/news/make-it-easy-to-say-yes-takeaways-from-txshare-office-hours-session-3-winning-your-first-cooperative-quote"
   }
  ],
  "profile": {

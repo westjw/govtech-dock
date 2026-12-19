@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Upgrade Aras Innovator with high-res CAD visualization.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kisters.net/cad-visualzation-aras-innovator-plm/"
+  },
+  {
+   "date": "2026-11-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Measuring water level and flood risk at low-water crossings",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kisters.net/hydrostatic-pressure-sensors-water-level-data/"
+  },
+  {
+   "date": "2026-11-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "HailSens Edge, KISTERS edge computing hail sensor deploying.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kisters.net/hailsens-edge-computing-hail-sensor/"
+  },
+  {
+   "date": "2026-10-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Early flood awareness with autonomous rain gauge station.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kisters.net/flood-aware-rain-gauge-station/"
+  },
+  {
+   "date": "2026-09-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Take SWE measurements over snow depth data when possible.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kisters.net/snow-water-equivalent-measurements/"
+  },
+  {
+   "date": "2026-09-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Embed feature rich CAD Visualization in low code Mendix.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kisters.net/teamcenter-plm-3d-visualization-integration/"
+  },
+  {
+   "date": "2026-07-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CAD visualization enhances supply chain communication.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kisters.net/cad-visualzation-supply-chair-efficiency/"
+  },
+  {
+   "date": "2026-06-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Future Guardians: Students connect with local waterways.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kisters.net/canoemobile-connects-students-with-local-waterways/"
+  },
+  {
+   "date": "2026-05-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Enrich Teamcenter Siemens PLM with CAD Visualization.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kisters.net/teamcenter-plm-3d-visualization-integration-2/"
+  },
+  {
+   "date": "2026-05-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Leadership transition at KISTERS Australia \u2013 Chris Tornatore appointed General Manager of Instrumentation.",
+   "kind": "leadership",
+   "kind_rule": "appointed",
+   "url": "https://www.kisters.net/leadership-transition-at-kisters-australia/"
+  },
+  {
+   "date": "2026-04-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "KISTERS launches HyQuant Edge. A compact sensor-sized hydrological radar station.",
+   "kind": "product",
+   "kind_rule": "launches",
+   "url": "https://www.kisters.net/kisters-launches-hyquant-edge/"
+  },
+  {
+   "date": "2026-03-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Strengthen CAD Data Security for Modern Manufacturing.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kisters.net/cad-data-security-modern-manufacturing/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "KISTERS describes itself as a company of experts in environmental monitoring, data, IT and sensors. The homepage dates the company at 60 years and its local presence in the U.S. and Canada at 20 years.",

@@ -1,4 +1,42 @@
 {
+ "news": [
+  {
+   "date": "2026-03-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "FASTER Asset Solutions Expands Access to Fleet Technology Through Florida Sheriffs Association Cooperative Purchasing Program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fasterasset.com/press/faster-asset-solutions-expands-access-to-fleet-technology-through-florida-sheriffs-association-cooperative-purchasing-program"
+  },
+  {
+   "date": "2025-10-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Transit Technologies to Unveil New Innovations at TMAC 2025, Advancing the Future of Transit Operations",
+   "kind": "product",
+   "kind_rule": "Unveil",
+   "url": "https://fasterasset.com/press/transit-technologies-to-unveil-new-innovations-at-tmac-2025"
+  },
+  {
+   "date": "2024-03-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Transit Technologies Announces Strategic Acquisition to Enhance Mobility Solutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fasterasset.com/press/transit-technologies-announces-strategic-acquisition-to-enhance-mobility-solutions"
+  },
+  {
+   "date": "2022-11-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "FASTER Asset Solutions Reveals Exciting Announcements About the Future of FASTER",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fasterasset.com/press/faster-asset-solutions-reveals-exciting-announcements-about-the-future-of-faster"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "FASTER sells fleet management and asset maintenance software for organizations that keep vehicles and equipment running. Its customers manage university fleets, transit agencies, city vehicles, and utility trucks.",

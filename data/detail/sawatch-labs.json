@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The 2027 Fleet Electrification Outlook: Lessons From 2026 and What Comes Next",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sawatchlabs.com/industry-insights/2027-fleet-electrification-outlook"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Fleet Forward Conference 2026: Five Key Takeaways for Fleet Leaders",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sawatchlabs.com/industry-insights/fleet-forward-conference-2026-takeaways"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How Telematics and AI Stop Fleet Fuel Fraud in Mixed-Energy Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sawatchlabs.com/industry-insights/preventing-fleet-fuel-fraud"
+  },
+  {
+   "date": "2026-11-13",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "School Bus Electrification: How Sawatch Labs Is Helping School Fleets Confidently Go Electric",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sawatchlabs.com/industry-insights/school-bus-electrification"
+  },
+  {
+   "date": "2026-10-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "First Steps for Fleets Transitioning to Electric Vehicles",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sawatchlabs.com/industry-insights/first-steps-for-fleets-transitioning-to-electric-vehicles"
+  },
+  {
+   "date": "2026-09-25",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Cold Chain Fleet Optimization: Evaluating Real-World eTRU Viability",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sawatchlabs.com/industry-insights/cold-chain-fleet-optimization"
+  },
+  {
+   "date": "2026-08-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Integrating Fuel Card Data into Your Fleet Electrification Strategy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sawatchlabs.com/industry-insights/fuel-card-data-integration-fleet-electrification-strategy"
+  },
+  {
+   "date": "2026-08-24",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Is a Long-Range EV Battery Worth the Extra Cost?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sawatchlabs.com/industry-insights/is-long-range-ev-battery-worth-the-extra-cost"
+  },
+  {
+   "date": "2026-07-30",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How Enterprise AI Powers the Next Generation of Fleet Technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sawatchlabs.com/industry-insights/driving-operational-innovation"
+  },
+  {
+   "date": "2026-06-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Real-World Utility of Ford F-150 Lightning Towing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sawatchlabs.com/industry-insights/examining-f-150-lightning-performance-towing-v2l"
+  },
+  {
+   "date": "2026-04-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "ICLEI USA Insights & Exchange Series Electric Vehicle Adoption",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sawatchlabs.com/industry-insights/iclei-electric-vehicle-adoption"
+  },
+  {
+   "date": "2026-04-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How EV Fleet Cost Savings Scale with Fuel Price Volatility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sawatchlabs.com/industry-insights/ev-fleet-cost-savings-fuel-price-volatility"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Sawatch Labs sells fleet electrification software that uses mile-by-mile predictive analytics to determine EV suitability, cost modeling, infrastructure planning, vehicle management, and emissions reporting. The inputs are individual vehicle telematics data, which fleet managers use as the foundation for making data-driven decisions. Since 2017 the company has supported fleets in all 50 states.",

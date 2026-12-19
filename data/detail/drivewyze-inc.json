@@ -1,4 +1,33 @@
 {
+ "news": [
+  {
+   "date": "2024-09-09",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Bestpass-Fleetworthy Solutions Announces Rebrand, Changes Name to Fleetworthy",
+   "kind": "leadership",
+   "kind_rule": "Name",
+   "url": "https://drivewyze.com/newsroom/drivewyze-fleetworthy-bestpass-united/"
+  },
+  {
+   "date": "2024-05-02",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Drivewyze Receives Innovation Showcase Award from ITS America",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://drivewyze.com/newsroom/drivewyze-receives-innovation-showcase-award-from-its-america/"
+  },
+  {
+   "date": "2024-02-14",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "\u201cDrivewyze Free\u201d Safety Service Unveiled At Geotab Connect 2024",
+   "kind": "product",
+   "kind_rule": "Unveiled",
+   "url": "https://drivewyze.com/newsroom/drivewyze-free-safety-service-unveiled-at-geotab-connect-2024/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Drivewyze provides weigh station bypass services that let commercial trucks skip scales at sites across North America. The service works with existing in-cab hardware through partnerships with telematics and ELD providers, requiring minimal setup. Drivewyze PreClear is the exclusive bypass provider in several states and provinces, offering expanded coverage over competitors.",

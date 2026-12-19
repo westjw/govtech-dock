@@ -1,4 +1,33 @@
 {
+ "news": [
+  {
+   "date": "2026-10-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Bringing Apple Pay to More Users",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.grantstreet.com/gs-journal/bringing-apple-pay-to-more-users"
+  },
+  {
+   "date": "2026-10-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Ohio Treasurer of State and Secretary of State Offices Launch Cryptocurrency Payments Through Buckeye Billfold",
+   "kind": "product",
+   "kind_rule": "Launch",
+   "url": "https://www.grantstreet.com/gs-journal/ohio-treasurer-of-state-and-secretary-of-state-offices-launch-cryptocurrency-payments-through-buckeye-billfold"
+  },
+  {
+   "date": "2026-10-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Austin and Randall Counties Streamline In-Person Payments with PaymentExpress",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.grantstreet.com/gs-journal/austin-and-randall-counties-streamline-in-person-payments-with-paymentexpress"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Grant Street Group sells software to government entities covering tax calculation, billing, collection and distribution, along with payment processing and online auctions. The company describes those products as secure government cloud solutions for tax collection, e-payment and financial auction services.",

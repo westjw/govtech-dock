@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2023-06-07",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "Another important achievement for our company",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aesys.com/news/another-important-achievement.html"
+  },
+  {
+   "date": "2019-10-14",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "Aesys is ready for Brussels: Busworld 2019 is just around the corner.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aesys.com/news/aesys-is-ready-for-brussels-busworld-2019-is-just-around-the-corner.html"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Aesys builds passenger information displays for intercity, regional and metropolitan rail. It also makes variable message signs carrying traffic and safety information on highways, in tunnels and in cities. At airports its flight information displays run from the runway to the baggage area. A further line covers industrial displays made to hold up in harsh environments.",

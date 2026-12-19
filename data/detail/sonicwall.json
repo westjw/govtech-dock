@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Is Your Firewall Still Configured for Today's Threats? Introducing SonicWall Secure Check",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sonicwall.com/blog/is-your-firewall-still-configured-for-today-s-threats-introducing-sonicwall-secure-check"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "PARTNER POWER NEWS December 2026: Move Customers to Gen 8. Open New Security Conversations.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sonicwall.com/blog/partner-power-news-december-2026-move-customers-to-gen-8-open-new-security-conversations"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Quantum-Safe Encryption: How SonicWall is Preparing Your Network",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sonicwall.com/blog/quantum-safe-encryption-how-sonicwall-is-preparing-your-network"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "SonicWall Named Overall Winner in Network Security for CRN\u2019s 2026 Products of the Year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sonicwall.com/blog/sonicwall-named-overall-winner-in-network-security-for-crn-s-2026-products-of-the-year"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "SonicWall\u2019s Generation 8 (Gen 8) Virtual Firewalls are Honored With CRN 2026 Products of the Year Award",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sonicwall.com/news/sonicwall-s-generation-8-gen-8-virtual-firewalls-are-honored-with-crn-2026-products-of-the-year-award"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "The Lights May Be Flashing, But the Patches Have Stopped: Gen 6 Firewalls Are Putting Your Whole Business at Risk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sonicwall.com/blog/the-lights-may-be-flashing-but-the-patches-have-stopped-gen-6-firewalls-are-putting-your-whole-business-at-risk"
+  },
+  {
+   "date": "2026-11-04",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Apograph taps SonicWall for next-gen firewall cybersecurity after multi-year review of other vendors",
+   "kind": "contract",
+   "kind_rule": "taps",
+   "url": "https://www.sonicwall.com/news/apograph-taps-sonicwall-for-next-gen-firewall-cybersecurity-after-multi-year-review-of-other-vendors"
+  },
+  {
+   "date": "2026-10-22",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "SonicWall Opens New Pune Office, Strengthening India\u2019s Role in Global Cybersecurity Innovation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sonicwall.com/news/sonicwall-opens-new-pune-office-strengthening-india-s-role-in-global-cybersecurity-innovation"
+  },
+  {
+   "date": "2026-10-20",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "SonicWall Research Finds State, Local and Education (SLED) Cyber Attacks Surge 242% in First Half of 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sonicwall.com/news/sonicwall-research-finds-state-local-and-education-sled-cyber-attacks-surge-242-in-first-half-of-2026"
+  },
+  {
+   "date": "2026-10-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Russian Airline Aeroflot Hit By Cyberattack, Grounding Flights",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sonicwall.com/news/wwcs-achieves-sonicwall-gold-status-after-less-than-a-year-of-partnership"
+  },
+  {
+   "date": "2026-08-10",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "SonicWall Sweeps the 2026 CRN Annual Report Card Awards in Enterprise Network Security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sonicwall.com/blog/sonicwall-sweeps-the-2026-crn-annual-report-card-awards-in-enterprise-network-security"
+  },
+  {
+   "date": "2026-07-30",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Defenders Deserve Better AI Too",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sonicwall.com/blog/defenders-deserve-better-ai-too"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "SonicWall sells firewalls designed for businesses of every size, from small offices to large enterprises. The firewall lineup spans the TZ Series for small to mid-size business or branch offices, the NSa Series, the NSsp Series for large distributed enterprises and data centers, and the NSv virtual firewall series for hybrid and multi-cloud environments.",

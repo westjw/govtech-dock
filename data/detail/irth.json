@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Don\u2019t Let Damage Prevention Work Fall Through the Cracks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://irthsolutions.com/blog/dont-let-damage-prevention-work-fall-through-the-cracks-blog-irth?hsLang=en"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "BAAJA Is Law: Is Your Stakeholder Engagement Record Ready?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://irthsolutions.com/blog/baaja-stakeholder-engagement-record-readiness?hsLang=en"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Irth Has Entered a Definitive Agreement to Acquire Mipela GeoSolutions",
+   "kind": "funding",
+   "kind_rule": "Agreement to Acquire",
+   "url": "https://irthsolutions.com/blog/irth-signs-agreement-to-acquire-mipela-in-australia?hsLang=en"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Irth Acquires AI Stakeholder Sentiment Technology from ENGIE",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://irthsolutions.com/blog/irth-acquires-ai-stakeholder-sentiment-technology-from-engie"
+  },
+  {
+   "date": "2026-11-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Future of Pipeline Integrity Runs on Shared Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://irthsolutions.com/blog/shared-data?hsLang=en"
+  },
+  {
+   "date": "2026-11-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Excavation Ticket Management: How Risk Prioritization Works",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://irthsolutions.com/blog/excavation-ticket-management-how-risk-prioritization-works?hsLang=en"
+  },
+  {
+   "date": "2026-10-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Irth Acquires NetBenefit Software, Adding Socioeconomic Impact Capabilities for Stakeholder & Land Management",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://irthsolutions.com/blog/irth-acquires-netbenefit-software?hsLang=en"
+  },
+  {
+   "date": "2026-10-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Which Corrosion Growth Method is \"Right\"?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://irthsolutions.com/blog/which-corrosion-growth-method-is-right?hsLang=en"
+  },
+  {
+   "date": "2026-10-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Improve Utility Locate Efficiency Across the Entire Workflow",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://irthsolutions.com/blog/how-to-improve-utility-locate-efficiency-across-the-entire-workflow?hsLang=en"
+  },
+  {
+   "date": "2026-09-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Four Sessions, One Question: Can You Trust the Model?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://irthsolutions.com/blog/ipc-2026-presentations?hsLang=en"
+  },
+  {
+   "date": "2026-09-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Build a Susceptibility Model for a Threat Your Inspection Tools Can't Fully See",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://irthsolutions.com/blog/how-to-build-a-susceptibility-model?hsLang=en"
+  },
+  {
+   "date": "2026-08-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Seven Ways to Close the PHMSA Compliance Gap",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://irthsolutions.com/blog/closing-the-phmsa-compliance-gap/?hsLang=en"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Irth sells software for 811 ticket management as the foundation of its damage prevention offering, alongside tools for remote monitoring, standbys, locate audits, locator training, and locate performance evaluation. It also provides a stakeholder and land management solution that centralizes agreements, engagement, and compliance obligations for land and stakeholder managers. For pipeline operators, Irth offers asset integrity software covering asset planning and analysis, dig management, and threat monitoring using machine learning and data science.",

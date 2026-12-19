@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2025-06-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "From Hiring Struggles to Success: A Tele-Optometry Solution",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://digitaloptometrics.com/from-hiring-struggles-to-success-a-tele-optometry-solution/"
+  },
+  {
+   "date": "2024-09-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "No Fear, No Limits: Dr. Howard Fried",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://digitaloptometrics.com/no-fear-no-limits-dr-howard-fried/"
+  },
+  {
+   "date": "2024-04-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DigitalOptometrics Surpasses 2 Million Remote Eye Exams, Marking a Major Milestone in Remote Eyecare",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://digitaloptometrics.com/digitaloptometrics-surpasses-2-million-remote-eye-exams-marking-a-major-milestone-in-remote-eyecare/"
+  },
+  {
+   "date": "2024-03-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Future of Eye Care Series: Tele-Optometry with Dr. Howard Fried",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://digitaloptometrics.com/the-future-of-eye-care-series-tele-optometry-with-dr-howard-fried/"
+  },
+  {
+   "date": "2024-01-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DigitalOptometrics Revolutionizes Eye Care by Launching \u201cDOT\u201d (DigitalOptometrics Translate). Now, you can speak your patients\u2019 language with DigitalOptometrics Translate",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://digitaloptometrics.com/digitaloptometrics-revolutionizes-eye-care-by-launching-dot-digitaloptometrics-translate-now-you-can-speak-your-patients-language-with-digitaloptometrics-translate/"
+  },
+  {
+   "date": "2024-01-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Digital Optometrics supports Georgia Lions telehealth solution",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://digitaloptometrics.com/georgia-lions-lighthouse-foundation-evening-in-the-end-zone-2023/"
+  },
+  {
+   "date": "2024-01-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DigitalOptometrics Wins Coveted 2023 EyeVote Award For Telehealth Solutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://digitaloptometrics.com/digitaloptometrics-wins-coveted-2023-eyevote-award-for-telehealth-solutions/"
+  },
+  {
+   "date": "2023-03-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Voice Translation Now Available With DigitalOptometrics Remote Eye Exams",
+   "kind": "product",
+   "kind_rule": "Now Available",
+   "url": "https://digitaloptometrics.com/voice-translation-now-available-with-digitaloptometrics-remote-eye-exams/"
+  },
+  {
+   "date": "2023-03-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tele-optometry is a \u201cTele-opportunity,\u201d Experts Argue",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://digitaloptometrics.com/tele-optometry-is-a-tele-opportunity-experts-argue/"
+  },
+  {
+   "date": "2023-03-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Alex D. Louw Joins DigitalOptometrics as Chief Operating Officer",
+   "kind": "leadership",
+   "kind_rule": "as Chief",
+   "url": "https://digitaloptometrics.com/alex-d-louw-joins-digitaloptometrics-as-chief-operating-officer/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "DigitalOptometrics is a technology company whose software lets a patient sitting in an optical exam location receive a comprehensive eye examination from a licensed optometrist working somewhere else. The exam and the prescription are meant to be done in under 30 minutes.",

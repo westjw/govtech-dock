@@ -1,4 +1,105 @@
 {
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Cleveland Utilities Selects Tantalus for Fiber-Based AMI 2.0 Deployment Across Its Entire Electric Service Territory",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://tantalus.com/2026/12/15/cleveland-utilities-selects-tantalus-for-fiber-based-ami-2-0/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tantalus Brings Real-Time Power Quality Visibility to the Grid Edge with TRUGrid\u2122 Awareness",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tantalus.com/2026/12/10/trugrid_awareness/"
+  },
+  {
+   "date": "2026-11-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tantalus Systems Holding Inc. Announces Third Quarter 2026 Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tantalus.com/2026/11/11/tantalus-systems-holding-inc-announces-third-quarter-2026-results/"
+  },
+  {
+   "date": "2026-10-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "TANTALUS TO REPORT THIRD QUARTER 2026 FINANCIAL RESULTS ON NOVEMBER 11, 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tantalus.com/2026/10/20/tantalustoreportthirdquarter2026/"
+  },
+  {
+   "date": "2026-09-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tantalus Systems Added to Nasdaq OMX Clean Edge Smart Grid Infrastructure Index and First Trust Smart Grid Infrastructure ETF (Nasdaq: GRID)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tantalus.com/2026/09/24/addedtonasdaqomxcleanedgesmartgrid/"
+  },
+  {
+   "date": "2026-08-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tantalus Systems and Calix to Leverage Fiber Networks for AMI Deployments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tantalus.com/2026/08/27/fiber-networks-for-ami/"
+  },
+  {
+   "date": "2026-08-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tantalus Systems Holding Inc. Delivers Record Revenue Results During Second Quarter 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tantalus.com/2026/08/05/q2_2026-financial/"
+  },
+  {
+   "date": "2026-07-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tantalus to Report Second Quarter 2026 Financial Results on August 5, 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tantalus.com/2026/07/16/tantalus-to-report-second-quarter-2026-financial-results/"
+  },
+  {
+   "date": "2026-06-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tantalus Systems Announces Debt Restructuring",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tantalus.com/2026/06/30/debt-restructuring/"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tantalus Systems Announces Voting Results for Annual General Meeting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tantalus.com/2026/06/09/tantalus-systems-announces-voting-results-for-annual-general-meeting-2026/"
+  },
+  {
+   "date": "2026-05-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tantalus Announces New AI-Enabled Data Analytics Solutions to Help Utilities Accelerate Grid Modernization",
+   "kind": "product",
+   "kind_rule": "Announces New",
+   "url": "https://tantalus.com/2026/05/12/ai-enabled-grid-data-analytics/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Tantalus is a technology company selling grid modernization systems to public power and electric cooperative utilities. It has been delivering data-centric products to that market for more than 35 years.",

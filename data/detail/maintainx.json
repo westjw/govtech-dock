@@ -1,10 +1,28 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Commercial Vehicle Maintenance Log Template: FMCSA-Ready Records for Your Fleet",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getmaintainx.com/blog/commercial-vehicle-maintenance-log-template"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Maintenance Request Form Template: Get Requests Your Team Can Act On",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getmaintainx.com/blog/maintenance-request-form-template"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
-   "headline": "TPM Metrics: Complete Guide to Measuring TPM Success",
+   "headline": "TPM Metrics: How To Measure Total Productive Maintenance",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.getmaintainx.com/blog/tpm-metrics"
@@ -22,7 +40,7 @@
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
-   "headline": "Answering the Internet\u2019s Top-10 Questions About Predictive Maintenance",
+   "headline": "Answering The Most Common Questions About Predictive Maintenance",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.getmaintainx.com/blog/most-common-questions-about-predictive-maintenance"
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.getmaintainx.com/blog/solar-farm-maintenance-checklist"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "Mining Equipment Maintenance Checklist: Get Your Free Template Now",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/mining-equipment-maintenance-checklist"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-01",
-   "headline": "The Knowledge We Never Documented",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/tribal-knowledge-maintenance"
   }
  ],
  "profile": {

@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "All-in-One Fire Department Software: What It Is and How to Choose the Right Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/all-in-one-fire-department-software-what-it-is-and-how-to-choose-the-right-platform"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Is Pre-Arrival Information?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/what-is-pre-arrival-information"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Fire Department Situational Awareness: Building a Clear Operational Picture",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/fire-department-situational-awareness-building-a-clear-operational-picture"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Fire Department Shift Accountability: Keeping Nothing Lost Between Crews",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/fire-department-shift-accountability-keeping-nothing-lost-between-crews"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Best Software for Multi-Station Fire Departments: How to Choose",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/best-software-for-multi-station-fire-departments-how-to-choose"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Apparatus Out-of-Service and Work Order Tracking: A Practical Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/apparatus-out-of-service-and-work-order-tracking-a-practical-guide"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Is a Fire Truck Check? A Simple Explainer",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/what-is-a-fire-truck-check-a-simple-explainer"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Paper vs Digital Truck Checks: An Honest Comparison",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/paper-vs-digital-truck-checks-an-honest-comparison"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "NFPA 1911 Inspection Checklist: What the Standard Requires (Now NFPA 1910)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/nfpa-1911-inspection-checklist-what-the-standard-requires-now-nfpa-1910"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Daily Apparatus Check Template (Free, Ready to Use)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/daily-apparatus-check-template-free-ready-to-use"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How Volunteer Fire Departments Can Do More With a Tight Budget",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/how-volunteer-fire-departments-can-do-more-with-a-tight-budget"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Free Fire Department Software for Small Departments: What to Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/free-fire-department-software-for-small-departments-what-to-know"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Astral8 is an operational platform for fire departments that connects incidents, personnel, equipment, and response activity into one system. The platform includes digital checklists for apparatus checks and daily station routines, replacing paper-based tracking. It also covers equipment and inventory management, tracking gear such as SCBA and medical kits across stations and apparatus.",

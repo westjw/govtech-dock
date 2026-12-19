@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2025-05-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DigiCap Acquires PAIRIN, an Award-Winning, AI-powered Workforce Development Software Company",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://www.pairin.com/digicap-acquires-pairin-an-award-winning-ai-powered-workforce-development-software-company/"
+  },
+  {
+   "date": "2025-01-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Built In Honors PAIRIN as a 2025 Best Places To Work Award Winner",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pairin.com/built-in-honors-pairin-as-a-2025-best-places-to-work-award-winner/"
+  },
+  {
+   "date": "2024-03-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Workmorphis Podcast Features PAIRIN\u2019s Dr. Shannon Block",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pairin.com/workmorphis-podcast-features-pairins-dr-shannon-block/"
+  },
+  {
+   "date": "2024-01-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Michael Simpson Featured on the Darius Gant Podcast",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pairin.com/michael-simpson-featured-on-the-darius-gant-podcast/"
+  },
+  {
+   "date": "2024-01-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PAIRIN Named Among Built In\u2019s Best Places to Work in the U.S.A.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pairin.com/pairin-named-among-built-ins-best-places-to-work-in-the-u-s-a/"
+  },
+  {
+   "date": "2023-11-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Former Denver Zoo, Rocky Mountain Cancer Centers CEO joins tech startup as chief strategy officer",
+   "kind": "leadership",
+   "kind_rule": "as chief",
+   "url": "https://www.pairin.com/former-denver-zoo-rocky-mountain-cancer-centers-ceo-joins-tech-startup-as-chief-strategy-officer/"
+  },
+  {
+   "date": "2023-11-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Nationally Renowned Executive and Global Leader Dr. Shannon Block Joins PAIRIN as Chief Strategy Officer",
+   "kind": "leadership",
+   "kind_rule": "as Chief",
+   "url": "https://www.pairin.com/nationally-renowned-executive-and-global-leader-dr-shannon-block-joins-pairin-as-chief-strategy-officer/"
+  },
+  {
+   "date": "2023-11-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Michael Simpson\u2019s Journey: From No where to Tech CEO",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pairin.com/tech-business-roundtable-with-michael-simpson/"
+  },
+  {
+   "date": "2023-10-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "FOUNDER\u2019S FIVE: An interview with Michael Simpson of PAIRIN",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pairin.com/founders-five-an-interview-with-michael-simpson-of-pairin/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "PAIRIN sells My Journey, a platform for personalized workforce and education connections for students and job seekers. The company describes career and education matching, labor exchange and case management that connect the people an organization serves to careers, programs and jobs. My Journey is presented as connecting user data across systems for a unified learning and employment record with customizable workflows.",

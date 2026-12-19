@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Blumira - Your year in security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blumira.com/blog/blumira-your-year-in-security"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "NemesIIS and IIS2Bleed: Blumira Sees Active Exploitation of IIS Servers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blumira.com/blog/iis2bleed-cve-2026-145705-blumira-sees-active-exploitation-of-iis-servers"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Small Business Myth: Nobody is too small to be hacked",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blumira.com/blog/the-small-business-myth-nobody-is-too-small-to-be-hacked"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "November 2026 Release Notes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blumira.com/blog/november-2026-release-notes"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Speed Over Distance: Rethinking Impossible Travel",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blumira.com/blog/rethinking-impossible-travel-alerts-blumira"
+  },
+  {
+   "date": "2026-11-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "October 2026 Release Notes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blumira.com/blog/october-2026-release-notes"
+  },
+  {
+   "date": "2026-11-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "September 2026 Release Notes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blumira.com/blog/september-2026-release-notes"
+  },
+  {
+   "date": "2026-10-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "ConnectWise Cloud Backup (SkyKick) compromise: disable this app in every Microsoft 365 tenant you manage",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blumira.com/blog/connectwise-cloud-backup-skykick-compromise"
+  },
+  {
+   "date": "2026-10-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "By the time ClickFix hits your sign-in logs, the stealer is done. Look here instead.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blumira.com/blog/clickfix-finger-attack"
+  },
+  {
+   "date": "2026-09-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "ON-DEMAND: Meet Hearth, the Command Center That Knows Your Whole Stack",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blumira.com/blog/meet-hearth-your-command-center"
+  },
+  {
+   "date": "2026-09-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "At Your Service: Guidelines and Best Practices for Non-Human Service Accounts in your Environment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blumira.com/blog/service-accounts-guidelines"
+  },
+  {
+   "date": "2026-08-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "CMMC Phase 2 Is Paused, Not Cancelled. Here's What That Actually Means for You",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blumira.com/blog/cmmc-phase-2-pause"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Blumira offers a cloud SIEM and XDR security operations platform built to help IT teams detect and respond to threats without requiring a full in-house security team. The platform combines log ingestion from dozens of integrations, pre-built threat detection rules, automated response actions, and guided playbooks, backed by a 24/7 security operations team.",

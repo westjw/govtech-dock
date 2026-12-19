@@ -1,4 +1,78 @@
 {
+ "news": [
+  {
+   "date": "2026-04-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "UConn Had a Parking Problem. SmartBoots Fixed It.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://paylock.com/2026/04/08/uconn-had-a-parking-problem-smartboots-fixed-it/"
+  },
+  {
+   "date": "2022-07-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PayLock Participates in IPMI Conference in New Orleans",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://paylock.com/2022/07/27/paylock-participates-in-2022-ipmi-parking-and-mobility-conference-and-expo/"
+  },
+  {
+   "date": "2020-02-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "STAMFORD \u2013 The smart boot excels at its job.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://paylock.com/2020/02/11/stamford-the-smart-boot-excels-at-its-job/"
+  },
+  {
+   "date": "2019-12-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "New Orleans implements Self-Release Booting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://paylock.com/2019/12/09/new-orleans-implements-self-release-booting/"
+  },
+  {
+   "date": "2019-11-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PayLock Self-Release Boot Patent Reissued by US Patent Office",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://paylock.com/2019/11/05/paylock-self-release-boot-patent-reissued-by-us-patent-office/"
+  },
+  {
+   "date": "2019-03-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "12 years of PayLock success in Syracuse",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://paylock.com/2019/03/18/12-years-of-paylock-success-in-syracuse/"
+  },
+  {
+   "date": "2007-05-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Denver, CO Hires PayLock",
+   "kind": "leadership",
+   "kind_rule": "Hires",
+   "url": "https://paylock.com/2007/05/07/denver-co-hires-paylock/"
+  },
+  {
+   "date": "2007-05-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Norwalk, CT Hires PayLock",
+   "kind": "leadership",
+   "kind_rule": "Hires",
+   "url": "https://paylock.com/2007/05/03/norwalk-ct-hires-paylock/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "PayLock provides a self-release vehicle boot that can be removed by the motorist without waiting for staff to return. The company also sells digital parking permits that let permit holders get approval online instead of visiting a service center. Additional offerings include license plate recognition enforcement tools, a scofflaw-location analytics tool called Opti-Route, and a real-time dashboard called Stat-Trak.",

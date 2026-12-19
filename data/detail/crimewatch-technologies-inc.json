@@ -1,4 +1,69 @@
 {
+ "news": [
+  {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "DeLand PD apprehend fleeing individual",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/fl/volusia/deland-pd/42614/post/deland-pd-apprehend-fleeing-individual"
+  },
+  {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Thank you Keystone Ford and Keystone Rural Health Center!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/franklin/chambersburg-pd/21193/post/thank-you-keystone-ford-and-keystone-rural-health-center"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Bucks County Detectives Uncover Decade-Long Staged Crash and Theft Scheme, DA Khan Announces",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/bucks/da/29567/post/bucks-county-detectives-uncover-decade-long-staged-crash-and-theft-scheme-da-khan"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Congratulations to Our Newest Officer!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/lancaster/susquehanna-regional-pd/41059/post/congratulations-our-newest-officer"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "DPD, DPAL surprise DeLand Middle with Christmas donations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/fl/volusia/deland-pd/42614/post/dpd-dpal-surprise-deland-middle-christmas-donations"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "SHPD Participates in Crime Alert Berks County's Annual Shop with a Cop Event",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/berks/south-heidelberg-twp-pd/53263/post/shpd-participates-crime-alert-berks-countys-annual-shop-cop-event"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Run, run, as fast as you can!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/chester/kennett-square-pd/14864/post/run-run-fast-you-can"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "CRIMEWATCH runs public-facing portals and a communications platform for police agencies. The platform is built for law enforcement and is described as CJIS-ready. Residents use it to find a local public safety portal, where agency updates and active warrants from across the network are posted.",

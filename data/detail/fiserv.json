@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2025-09-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How embedded finance helps banks, merchants and fintechs expand reach",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fiserv.com/en/insights/articles-and-blogs/how-embedded-finance-helps.html"
+  },
+  {
+   "date": "2023-05-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Meeting Consumer Demand With Better Bill Pay",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fiserv.com/en/insights/articles-and-blogs/meeting-consumer-demand-with-better-bill-pay.html"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Fiserv provides payments and financial solutions aimed at government, education and utility customers. The company also serves merchants and corporates with commerce, billing and payment solutions, including all-in-one systems to accept payments and manage a business.",

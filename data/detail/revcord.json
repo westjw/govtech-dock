@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2026-11-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Four products reached general availability on a single day \u2014 MMS 13.3, RevDoc, RevTrain and RevCell \u2014 together with the launch of the Revcord Demo and Training Academy",
+   "kind": "product",
+   "kind_rule": "launch",
+   "url": "https://revcord.com/revcord-history/#2-november-2026"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Revcord sells multimedia call recording, voice logging, and AI-driven data analysis software marketed to public safety and government agencies. Its ReVI platform provides automated transcription, redaction, QA scoring, and speaker and emotion analysis for recorded communications. RevSync+ connects existing logging systems to the Revcord Cloud for data conversion, redundancy, and AI analytics without replacing current infrastructure.",

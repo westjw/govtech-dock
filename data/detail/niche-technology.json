@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-12-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Finding purpose in public safety records",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://nicherms.com/news-events/10418/"
+  },
+  {
+   "date": "2026-06-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "South Yorkshire Police Chooses NicheRMS365 to Drive Next-Generation Policing",
+   "kind": "contract",
+   "kind_rule": "Chooses",
+   "url": "https://nicherms.com/news-events/south-yorkshire-police-chooses-nicherms365-to-drive-next-generation-policing/"
+  },
+  {
+   "date": "2026-06-11",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Durham Constabulary Selects NicheRMS365 to Power Smarter, Safer, and More Connected Policing",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://nicherms.com/news-events/durham-constabulary-selects-nicherms365-to-power-smarter-safer-and-more-connecte/"
+  },
+  {
+   "date": "2026-05-13",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Warwickshire Police Selects NicheRMS365 to Power Smarter, Safer, and More Connected Policing",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://nicherms.com/news-events/warwickshire-police-selects-nicherms365-to-power-smarter-safer-and-more-connecte/"
+  },
+  {
+   "date": "2025-12-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Collaboration, Confidence, and Community: Celebrating the International Association of Women in Police (IAWP)\u2019s 2025 Civilian of the Year Award Recipient, Emma Hamilton from Ontario Provincial Police",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://nicherms.com/news-events/collaboration-confidence-and-community/"
+  },
+  {
+   "date": "2025-10-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Orange County Earns National Recognition for Public Safety Innovation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://nicherms.com/news-events/orange-county-earns-national-recognition-for-public-safety-innovation/"
+  },
+  {
+   "date": "2025-09-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Niche Technology Celebrates 10 Years of Partnership With the National Organization of Black Law Enforcement Executives (NOBLE)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://nicherms.com/news-events/niche-technology-celebrates-10-years-of-partnership-with-the-national-organizati/"
+  },
+  {
+   "date": "2025-08-11",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "NicheRMS365 selected as RMS of choice for the Toronto Police Service",
+   "kind": "contract",
+   "kind_rule": "selected as",
+   "url": "https://nicherms.com/news-events/nicherms365-selected-as-rms-of-choice-for-the-toronto-police-service/"
+  },
+  {
+   "date": "2025-03-07",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Niche Celebrates International Women\u2019s Day!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://nicherms.com/news-events/niche-celebrates-international-womens-day/"
+  },
+  {
+   "date": "2025-02-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Orange County Transforms Law Enforcement with Public Safety Technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://nicherms.com/news-events/orange-county-transforms-law-enforcement-with-public-safety-technology/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Niche Technology sells NicheRMS365, a records management system for police agencies, which use it to share information and eliminate siloed systems. The company says the system captures every aspect of policing from the front line to the courtroom. It describes the product as designed for multi-agency use and calls large projects its specialty.",

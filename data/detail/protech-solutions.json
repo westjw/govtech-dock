@@ -1,4 +1,51 @@
 {
+ "news": [
+  {
+   "date": "2026-04-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Big news: Ethan McKinney has joined Protech Solutions as VP of Business Development and Corporate Strategy.",
+   "kind": "leadership",
+   "kind_rule": "as VP",
+   "url": "https://www.protechsolutions.com/big-news-ethan-mckinney-has-joined-protech-solutions-as-vp-of-business-development-and-corporate-strategy/"
+  },
+  {
+   "date": "2026-02-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Giving Back When It Matters Most",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.protechsolutions.com/giving-back-when-it-matters-most/"
+  },
+  {
+   "date": "2025-12-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Spreading Holiday Joy: PACSS Teams Come Together to Support Foster Children",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.protechsolutions.com/spreading-holiday-joy-pacss-teams-come-together-to-support-foster-children/"
+  },
+  {
+   "date": "2025-11-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Honoring Tribal Child Support Programs During Native American Heritage Month",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.protechsolutions.com/honoring-tribal-child-support-programs-during-native-american-heritage-month/"
+  },
+  {
+   "date": "2025-10-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Quick Wins, Big Results: A Smarter Path to Modernization",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.protechsolutions.com/quick-wins-big-results-a-smarter-path-to-modernization/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Protech Solutions, Inc. is headquartered in Little Rock, Arkansas, and has developed enterprise-level systems for large, statewide agencies for 30 years. The stated focus is child support systems, homelessness, corrections, and fatherhood programs, with enterprise-level systems provided to government agencies worldwide. The pages describe an international child support system built in collaboration with The Hague Convention.",

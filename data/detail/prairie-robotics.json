@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-10-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Waste Hauler ROI: How AI Camera Systems Reduce Contamination Costs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prairierobotics.com/blogs/waste-hauler-roi-how-ai-camera-systems-reduce-contamination-costs"
+  },
+  {
+   "date": "2026-09-29",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Colorado EPR: What Municipalities and Haulers Need to Know in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prairierobotics.com/blogs/colorado-epr-what-municipalities-and-haulers-need-to-know-in-2026"
+  },
+  {
+   "date": "2026-03-11",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "From Contamination Data to Behaviour Change: Inside Prairie's Feedback Loop",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prairierobotics.com/blogs/from-contamination-data-to-behaviour-change-inside-prairies-feedback-loop"
+  },
+  {
+   "date": "2026-02-26",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How Haulers Use AI Contamination Data to Protect Contracts and Reduce Penalties",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prairierobotics.com/blogs/how-haulers-use-ai-contamination-data-to-protect-contracts-and-reduce-penalties"
+  },
+  {
+   "date": "2025-05-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Smarter Recycling Starts Here: Lessons from Oregon's Contamination Study",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prairierobotics.com/blogs/smarter-recycling-starts-here-lessons-from-oregons-contamination-study"
+  },
+  {
+   "date": "2025-02-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Ontario-Michigan Waste Management Crisis: A Looming Challenge",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prairierobotics.com/blogs/ontario-michigan-waste-management-crisis-a-looming-challenge"
+  },
+  {
+   "date": "2025-02-12",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Recycling Programs in Florida: Balancing Environmental Impact with Economic Viability",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prairierobotics.com/blogs/recycling-programs-in-florida-balancing-environmental-impact-with-economic-viability"
+  },
+  {
+   "date": "2025-01-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Overview of Oregon's Recycling Modernization Act: Key Changes and Implementation in 2025",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prairierobotics.com/blogs/overview-of-oregons-recycling-modernization-act-key-changes-and-implementation-in-2025"
+  },
+  {
+   "date": "2025-01-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How Contamination Disrupts Composting: Impacts on Quality, Costs, and the Environment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prairierobotics.com/blogs/how-contamination-disrupts-composting-impacts-on-quality-costs-and-the-environment"
+  },
+  {
+   "date": "2024-12-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "EPR simplified: What does it mean for me?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prairierobotics.com/blogs/epr-simplified-what-does-it-mean-for-me"
+  },
+  {
+   "date": "2023-08-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Cost of Contamination: Loraas Recycle on EPR",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prairierobotics.com/blogs/cost-contamination-of-contamination-loraas-recycle-on-epr"
+  },
+  {
+   "date": "2023-08-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Cost of Contamination: Loraas Recycle on Hazardous Waste",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prairierobotics.com/blogs/cost-contamination-of-contamination-loraas-recycle-on-hazardous-waste"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Prairie Robotics provides a smart camera platform installed on waste collection trucks that automatically captures data from each home or business serviced. The platform identifies contamination in recycling and organics streams and feeds that information into an education pipeline that sends postcards and escalated notices to residents. It also helps reduce missed collection disputes by giving back office staff photo evidence of service, and it can identify pay-as-you-throw bag compliance.",

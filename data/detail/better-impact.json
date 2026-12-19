@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Volunteer Belonging: The Missing Piece in Volunteer Retention",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.betterimpact.com/blog/volunteer-belonging-the-missing-piece-in-volunteer-retention"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Member Spotlight: 30 Years of Volunteer Engagement at Point Defiance Zoo & Aquarium",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.betterimpact.com/blog/member-spotlight-point-defiance-zoo-aquarium"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Member Spotlight: Role Models, Robots and Lots of Pipe Cleaners at Scientific Adventures for Girls",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.betterimpact.com/blog/member-spotlight-scientific-adventures-for-girls"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Every Hour Counts: H.R.1 Medicaid Volunteer Hours Webinar",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.betterimpact.com/blog/hr1-medicaid-volunteer-hours-webinar"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Member Spotlight: From Service Dogs to Seniors\u2019 Care, Paula Bildfell\u2019s Volunteer Journey",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.betterimpact.com/blog/member-spotlight-paula-bildfell-volunteer-journey"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "From Volunteer Shift to Verified Hours: How H.R.1 Volunteer Verification Can Work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.betterimpact.com/blog/hr1-medicaid-volunteer-hours-verification"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Member Spotlight: How Josie Connell Tripled Her Volunteer Program With Structure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.betterimpact.com/blog/member-spotlight-josie-connell"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Member Spotlight: How Birmingham Christmas Shelter Makes Christmas Happen With 450 Volunteers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.betterimpact.com/blog/member-spotlight-birmingham-christmas-shelter"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Volunteer Management Made Simple with Better Impact: Webinar Recording",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.betterimpact.com/blog/webinar-recording-volunteer-management-made-simple"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Nonprofit Marketing for Volunteer Recruitment: Webinar Recording",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.betterimpact.com/blog/webinar-recording-nonprofit-marketing-volunteer-recruitment"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Better Impact sells volunteer management software used by organizations to automate scheduling, track hours and communicate with volunteers. A membership product manages member profiles, automates renewals and supports engagement across the member lifecycle. A client product works alongside the volunteer system to coordinate volunteer and client interactions.",

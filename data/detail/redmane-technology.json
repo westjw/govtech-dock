@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-11-30",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Intelligent Human Services Agency: Better Systems & Better Organizations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.redmane.com/the-intelligent-human-services-agency-better-systems-and-better-organizations/"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "RedMane and South Dakota DSS Advance Benefits Modernization with Child Care Assistance Launch",
+   "kind": "product",
+   "kind_rule": "Launch",
+   "url": "https://www.redmane.com/redmane-and-south-dakota-dss-advnce-benefits-modernization-with-child-care-assistance-launch/"
+  },
+  {
+   "date": "2026-10-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "From Visibility to Action: Finding the Right Starting Point for Intelligent Modernization",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.redmane.com/from-visibility-to-action-finding-the-right-starting-point-for-intelligent-modernization/"
+  },
+  {
+   "date": "2026-09-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "RedMane Brings Human-Centered Modernization and AI to ISM 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.redmane.com/redmane-brings-human-centered-modernization-and-ai-to-ism-2026/"
+  },
+  {
+   "date": "2026-09-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Building Intelligence Around Human Services Systems: Making Expertise More Accessible Without Replacing Core Systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.redmane.com/building-intelligence-around-human-services-systems-making-expertise-more-accessible-without-replacing-core-systems/"
+  },
+  {
+   "date": "2026-08-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Modernization That Respects Experience: The Future of Human Services Depends on Scaling Expertise, Not Replacing It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.redmane.com/modernization-that-respects-experience-the-future-of-human-services-depends-on-scaling-expertise-not-replacing-it/"
+  },
+  {
+   "date": "2026-07-29",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "South Dakota OLA Expands Modernized Licensing & Accreditation System to Support Foster Care and Kinship Care",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.redmane.com/south-dakota-ola-expands-modernized-licensing-accreditation-system-to-support-foster-care-and-kinship-care/"
+  },
+  {
+   "date": "2026-07-08",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Medicaid\u2019s Future May Be Operational, Not Policy-Driven: Why the Next Major Challenge for States Is Administrative Execution, Not Legislative Change",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.redmane.com/medicaids-future-may-be-operational-not-policy-driven-why-the-next-major-challenge-for-states-is-administrative-execution-not-legislative-change/"
+  },
+  {
+   "date": "2026-07-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Florida Agency for Persons with Disabilities (APD) Launches Statewide Incident Management System on mCase",
+   "kind": "contract",
+   "kind_rule": "Agency for Persons with Disabilities (APD) Launches",
+   "url": "https://www.redmane.com/florida-agency-for-persons-with-disabilities-apd-launches-statewide-incident-management-system-on-mcase/"
+  },
+  {
+   "date": "2026-06-03",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "RedMane Technology Appoints John Murray as Chief Executive Officer",
+   "kind": "leadership",
+   "kind_rule": "as Chief",
+   "url": "https://www.redmane.com/redmane-technology-appoints-john-murray-as-chief-executive-officer/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "RedMane provides software solutions and systems integration services for human services organizations, covering eligibility, child support, child welfare and case management systems. The company builds modern case management tools intended to help caseworkers serve vulnerable children and families. It also offers analytics solutions aimed at helping organizations reduce costs, increase revenue and improve service.",

@@ -1,10 +1,28 @@
 {
  "news": [
   {
-   "date": "2026-12-11",
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "25 hours a month back for one planning team",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govwell.com/resources/case-study-planning-and-zoning"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "80% fewer walk-ins, with zero drop in service quality",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govwell.com/resources/case-study-community-assistant"
+  },
+  {
+   "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
-   "headline": "Carlin, NV Proves That Small Towns Can Deliver Big-City Service",
+   "headline": "Carlin, Nevada Proves That Small Towns Can Deliver Big-City Service",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govwell.com/resources/carlin-nv-community-story"
@@ -26,6 +44,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govwell.com/resources/perinton-new-york"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-28",
+   "headline": "What Is a Certificate of Occupancy?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govwell.com/resources/what-is-a-certificate-of-occupancy"
   },
   {
    "date": "2026-10-26",
@@ -55,58 +82,31 @@
    "url": "https://www.govwell.com/resources/what-is-community-development-software"
   },
   {
-   "date": "2026-09-22",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "What Is a Certificate of Occupancy?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.govwell.com/resources/what-is-a-certificate-of-occupancy"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "index-text",
-   "first_seen": "2026-09-09",
-   "headline": "Twinsburg, Ohio Issues Building Permits in 2 Days",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.govwell.com/resources/twinsburg-ohio-issues-building-permits-in-2-days"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "index-text",
-   "first_seen": "2026-09-09",
-   "headline": "Perinton, New York is Setting a New Standard for Permitting",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.govwell.com/resources/perinton-new-york-is-setting-a-new-standard-for-permitting"
-  },
-  {
-   "date": "2026-09-09",
+   "date": "2026-10-20",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "Hands-on support cut planning turnaround by 33%",
+   "headline": "Four Things Municipal Permitting Software Gets Wrong About Special Districts",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.govwell.com/resources/case-study-deployment"
+   "url": "https://www.govwell.com/resources/special-district-software"
   },
   {
-   "date": "2026-09-09",
+   "date": "2026-10-20",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "25 hours a month back for one planning team",
+   "headline": "The Government Software Request for Proposal (RFP) Guide for Community Development Departments",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.govwell.com/resources/case-study-planning-and-zoning"
+   "url": "https://www.govwell.com/resources/the-government-software-request-for-proposal-rfp-guide"
   },
   {
-   "date": "2026-09-09",
+   "date": "2026-10-20",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "80% fewer walk-ins, with zero drop in service quality",
+   "headline": "How Florida HB 803 Changes Building Permits",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.govwell.com/resources/case-study-community-assistant"
+   "url": "https://www.govwell.com/resources/how-florida-hb-803-changes-building-permits"
   }
  ],
  "profile": {

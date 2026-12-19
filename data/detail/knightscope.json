@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-11-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Executive Protection Should Follow the Person, Not the Calendar",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://knightscope.com/blog/executive-protection-should-follow-the-person-not-the-calendar-1"
+  },
+  {
+   "date": "2026-07-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why Our Security Agents Are Owners",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://knightscope.com/blog/why-our-security-agents-are-owners"
+  },
+  {
+   "date": "2026-06-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Meet the Autonomous Security Force",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://knightscope.com/blog/meet-the-autonomous-security-force"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Who Owns Your Security Provider",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://knightscope.com/blog/who-owns-your-security-provider"
+  },
+  {
+   "date": "2026-05-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "One Throat to Choke: The Operating Model Physical Security Forgot to Build",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://knightscope.com/blog/what-is-a-managed-service-provider"
+  },
+  {
+   "date": "2026-03-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "When Security Coverage Stops Scaling",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://knightscope.com/blog/when-security-coverage-stops-scaling"
+  },
+  {
+   "date": "2026-03-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why Guards Aren\u2019t Enough \u2013 and Technology Isn\u2019t Either",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://knightscope.com/blog/security-guards-technology-challenge"
+  },
+  {
+   "date": "2026-03-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Knightscope Acquires Event Risk to Accelerate Autonomous Security Force Strategy",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://knightscope.com/blog/knightscope-acquires-event-risk"
+  },
+  {
+   "date": "2026-02-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What is an Autonomous Security Force?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://knightscope.com/blog/what-is-autonomous-security-force"
+  },
+  {
+   "date": "2026-01-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "5 Questions to Ask Before Deploying Blue Light Emergency Phones",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://knightscope.com/blog/5-questions-to-ask-before-deploying-blue-light-emergency-phones"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Knightscope builds autonomous security robots, emergency communication devices, and sensors that patrol sites continuously, paired with an AI orchestration platform called Signals that logs every patrol and sensor check. The company also supplies licensed Augmented Security Agents, armed and unarmed, who work in the field alongside AI-enabled analysts in a remote operations center, all connected through the Signals platform.",

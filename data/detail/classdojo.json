@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-06-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Your district tells a story every day. Is your website telling it?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://essential.classdojo.com/your-district-tells-a-story-every-day-is-your-website-telling-it/"
+  },
+  {
+   "date": "2026-03-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "5 Leadership Patterns Emerging Across Districts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://essential.classdojo.com/5-leadership-patterns-emerging-across-districts/"
+  },
+  {
+   "date": "2026-03-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "District communications: What they really say",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://essential.classdojo.com/district-communications-shape-reputation/"
+  },
+  {
+   "date": "2026-03-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "A modern framework for district communication",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://essential.classdojo.com/a-modern-framework/"
+  },
+  {
+   "date": "2026-02-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Turning everyday school updates into stories families actually see",
+   "kind": "product",
+   "kind_rule": "updates",
+   "url": "https://essential.classdojo.com/canva-partnership/"
+  },
+  {
+   "date": "2026-01-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The biggest myth in K\u201312 communication: Classroom tools can\u2019t scale",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://essential.classdojo.com/the-myth-classroom-tools-cant-scale/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "ClassDojo is an app for keeping teachers, families, and kids connected around a classroom. For teachers it is free, forever. The company says it is used by teachers and families in 90% of U.S. schools.",

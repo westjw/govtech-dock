@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "GameChanger Holiday Gift Guide 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gc.com/post/gamechanger-holiday-gift-guide-2026"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Portable Camera Live Streaming in Real Life",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gc.com/post/portable-camera-live-streaming-setups"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Career Profiles on GameChanger",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gc.com/post/athlete-profiles-on-gamechanger"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Introducing GameChanger Premium Gift Subscriptions",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://gc.com/post/introducing-gamechanger-premium-gift-subscriptions"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "GameChanger for Basketball Clubs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gc.com/post/introducing-gamechanger-for-basketball-clubs"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "10+ GameChanger Basketball Features to Explore This Fall",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gc.com/post/10-gamechanger-basketball-features-to-explore-this-fall"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Lineup Sharing Now Available Pre-Game",
+   "kind": "product",
+   "kind_rule": "Now Available",
+   "url": "https://gc.com/post/softball-baseball-lineup-sharing"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "New Messaging Controls for GameChanger Team Chat",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gc.com/post/gamechanger-team-chat-messaging-controls"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Opponent Scorekeeping for GameChanger Basketball",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gc.com/post/opponent-scorekeeping-for-basketball"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Making Film Study Work: A Youth Basketball Coach's Guide to Success",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gc.com/post/making-film-study-work-a-youth-basketball-coachs-guide-to-success"
+  },
+  {
+   "date": "2026-09-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What can families do with a GameChanger Career Profile?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gc.com/post/gamechanger-athlete-profile"
+  },
+  {
+   "date": "2026-07-14",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "GameChanger Team Announcements for coaches and staff",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gc.com/post/team-announcements-gamechanger"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "GameChanger sells a youth sports app that athletes, coaches, and families use to stay connected through live streaming, scorekeeping, team management, and developmental resources. The app is free for coaches on teams where they are listed as staff.",

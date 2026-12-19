@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-11-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Innovation, Collaboration, and Connection: Celebrating the Inaugural Economic Development Tech Summit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://giswebtech.com/blog-2026-tech-summit.php"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "GIS WebTech Announces 2026 Technology Leadership Award Winners",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://giswebtech.com/blog-2026-tech-leadership-award-winners.php"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Next Generation of GURU Is Here! GIS WebTech Unveils GURU NextGen at IEDC 2026",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://giswebtech.com/blog-nextgen-announcement.php"
+  },
+  {
+   "date": "2026-08-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Drives Engagement with Online Property Listings? New Data Reveals the Biggest Opportunities for EDOs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://giswebtech.com/blog-what-drives-engagement-with-online-property-listings.php"
+  },
+  {
+   "date": "2026-08-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "City of Warner Robins Recognized as a GURU Trailblazer for Small Business Support",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://giswebtech.com/blog-city-of-warner-robins.php"
+  },
+  {
+   "date": "2026-07-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Nominations Open for the 8th Annual GIS WebTech Technology Leadership Award",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://giswebtech.com/blog-nominations-open-for-the-8th-annual.php"
+  },
+  {
+   "date": "2026-06-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Ocala Metro CEP Recognized as a GURU Trailblazer for Strategic Property Marketing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://giswebtech.com/blog-ocala-metro-cep-recognized-as-guru.php"
+  },
+  {
+   "date": "2026-06-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Empire State Development Selects GURU Site Selection to Support New York\u2019s Economic Development Mission",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://giswebtech.com/blog-empire-state-development.php"
+  },
+  {
+   "date": "2026-05-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "GIS WebTech Selected for Esri State and Local Government Specialty",
+   "kind": "contract",
+   "kind_rule": "Selected for",
+   "url": "https://giswebtech.com/blog-gis-esri-state-and-local-government-specialty.php"
+  },
+  {
+   "date": "2026-05-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Navigating Opportunity Zones 2.0 with Data & Strategy: Key Takeaways from Our Quarter 2 Let\u2019s Talk Tech Webinar",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://giswebtech.com/blog-key-takeaways-from-our-quarter-2.php"
+  },
+  {
+   "date": "2026-05-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Choose Columbus Recognized as GURU Trailblazer for Advanced Mapping in Site Selection",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://giswebtech.com/blog-choose-columbus-recognized.php"
+  },
+  {
+   "date": "2026-04-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Introducing GURU\u2019s Configurable Tabs Feature: A Smarter Way to Showcase Properties",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://giswebtech.com/blog-introducing-gurus-configurable-tabs-feature.php"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "GIS WebTech builds technology for economic development and site selection on the Esri ArcGIS platform. Its GURU platform combines GIS technology with data to simplify site searches and showcase community advantages, including 3D building experiences, virtual tours, mapping tools and property analytics. GURU gives organizations tools to attract investment through immersive building experiences and interactive mapping.",

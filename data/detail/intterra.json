@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-11-04",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "State of Alaska Selects AwareAK to Deliver Authoritative Public Safety Information Statewide",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://www.intterra.io/blog/state-of-alaska-selects-awareak-to-deliver-authoritative-public-safety-information-statewide"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Western Fire Chiefs Association Supports Launch of AwareCA, Connecting Californians Directly with Trusted Public Safety Information",
+   "kind": "product",
+   "kind_rule": "Launch",
+   "url": "https://www.intterra.io/blog/western-fire-chiefs-association-awareca"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Los Angeles Area Fire Chiefs Urge Southern California Residents to Download AwareCA, the State's New Official Emergency Information App",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.intterra.io/blog/los-angeles-area-fire-chiefs-southern-california-download-awareca"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "AwareCA Launches in the Apple App Store and Google Play",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.intterra.io/blog/awareca-launches-in-the-app-store-and-google-play"
+  },
+  {
+   "date": "2026-08-10",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Reclaiming your authoritative voice [Webinar]",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.intterra.io/blog/reclaiming-your-authoritative-voice-cal-fire-wfca-intterra"
+  },
+  {
+   "date": "2026-06-03",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Intterra and Genasys Establish Strategic Partnership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.intterra.io/blog/intterra-genasys-partnership-evacuation-information-awareca"
+  },
+  {
+   "date": "2026-05-19",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Intterra resolves trademark litigation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.intterra.io/blog/intterra-resolves-trademark-litigation"
+  },
+  {
+   "date": "2026-01-06",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "CAL FIRE selects Intterra-developed \u201cAwareCA\u201d",
+   "kind": "contract",
+   "kind_rule": "selects",
+   "url": "https://www.intterra.io/blog/cal-fire-selects-intterra-awareca"
+  },
+  {
+   "date": "2025-12-17",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Safety is not a subscription",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.intterra.io/blog/safety-is-not-a-subscription"
+  },
+  {
+   "date": "2025-12-05",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Why public safety must own its voice",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.intterra.io/blog/why-public-safety-must-own-its-voice"
+  },
+  {
+   "date": "2025-11-10",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "CalChiefs Annual Conference: 2025 Intterra Recap",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.intterra.io/blog/calchiefs-annual-conference"
+  },
+  {
+   "date": "2025-10-17",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Jim Wolf: 40 Years of impact in forestry, fire, and tech",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.intterra.io/blog/jim-wolf-40-years-of-impact"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Intterra builds the Aware platform, which helps public safety agencies securely connect their data, operations, and communications. The platform includes an Intel Hub that unifies and visualizes data for decision support, and a Field app for first responders with two-way communications and authenticated logins. Aware also powers community-facing mobile apps such as AwareCA, which deliver real-time alerts and situational awareness drawn from participating agencies.",

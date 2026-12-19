@@ -1,4 +1,33 @@
 {
+ "news": [
+  {
+   "date": "2021-08-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Rio Tinto Selects omnicore Enterprise Dispatch",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://www.omnitronicsworld.com/rio-tinto-selects-omnicore-dispatch/"
+  },
+  {
+   "date": "2020-10-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Top 5 Things to Consider When Replacing Button-Based Radio Dispatch Consoles",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.omnitronicsworld.com/top-5-things-to-consider-when-replacing-button-based-radio-dispatch-consoles/"
+  },
+  {
+   "date": "2020-04-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Connecting Communications with Unicast IP Lines",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.omnitronicsworld.com/connecting-communications-with-unicast-ip-lines/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Omnitronics provides radio dispatch software, Radio over IP gateways and interoperability products that connect multiple radio vendors, protocols and sites. Its product range includes the omnicore Enterprise Dispatch System, omni core Essentials Radio Dispatch Software, omnicore Express Radio Dispatch Console, and hardware gateways such as the IPR 400 S2 and IPR 110+. The company also offers RoIP gateways and SIP consoles for connecting analog and digital radio networks, including the 619 EI and 619 DSRI interoperability gateways.",

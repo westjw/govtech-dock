@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-07-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Hamilton Permitting System Milestone Continues Ontario Momentum for POSSE PLS",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.computronix.com/hamilton-permitting-system-milestone-continues-ontario-momentum-for-posse-pls/"
+  },
+  {
+   "date": "2026-06-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "State of Louisiana Selects POSSE System for Regulatory Modernization",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://www.computronix.com/state-of-louisiana-selects-posse-system-for-regulatory-modernization/"
+  },
+  {
+   "date": "2026-04-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Arkansas DFA Selects POSSE ABC Solution from CX",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://www.computronix.com/arkansas-department-of-finance-administration-selects-posse-abc-solution-from-cx-computronix-for-lems-modernization/"
+  },
+  {
+   "date": "2025-10-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Liquor, Gaming and Cannabis Authority of Manitoba selects POSSE ABC for Regulatory Assurance Solution",
+   "kind": "contract",
+   "kind_rule": "selects",
+   "url": "https://www.computronix.com/liquor-gaming-and-cannabis-authority-of-manitoba-selects-posse-abc-for-regulatory-assurance-solution/"
+  },
+  {
+   "date": "2025-08-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "City of Hamilton Selects POSSE PLS System",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://www.computronix.com/city-of-hamilton-selects-posse-pls-system/"
+  },
+  {
+   "date": "2025-03-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Edmonton, Halifax, Calgary receive Top 5 Ranking in National CHBA Study",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.computronix.com/edmonton-halifax-calgary-receive-top-5-ranking-in-national-chba-study/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Computronix sells off-the-shelf software solutions for permitting, licensing, alcoholic beverage control, and gaming control. Those products run on POSSE, a web-based platform for automating permitting, licensing, enforcement and compliance workflows.",

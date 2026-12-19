@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Oklahoma State Department of Education Approves STEMscopes Science Oklahoma 3D for Statewide Adoption",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://info.acceleratelearning.com/news/oklahoma-approves-stemscopes-science-ok-3d"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "National Certificate for STEM Teaching Wins THE Journal 2026 Product of the Year Award",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://info.acceleratelearning.com/news/national-certificate-for-stem-teaching-wins-2026-product-award"
+  },
+  {
+   "date": "2026-09-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "STEMscopes Math from Accelerate Learning Wins Best of STEM for Mathematics in the Educators Pick Best of STEM 2026 Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://info.acceleratelearning.com/news/stemscopes-math-wins-2026-best-of-stem-award-for-mathematics"
+  },
+  {
+   "date": "2026-09-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Accelerate Learning and Next Gen Math Partner to Bring Together Research-Proven Math Content with a Dynamic Assessment and Reporting System for California Educators",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://info.acceleratelearning.com/news/new-partnership-with-next-gen-math-innovative-assessment-solutions-for-california-educators"
+  },
+  {
+   "date": "2026-08-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Florida Department of Education Approves Accelerate Learning\u2019s Math Nation Florida in K\u201312 Mathematics Instructional Materials Adoption",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://info.acceleratelearning.com/news/math-nation-florida-approved-for-k-12-adoption-2026-2027"
+  },
+  {
+   "date": "2026-08-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Kentucky High Schools Using Math Nation+ Increase Proficiency Rates on Kentucky Summative Assessment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://info.acceleratelearning.com/news/kentucky-high-schools-increase-math-proficiency-with-math-nation-plus"
+  },
+  {
+   "date": "2026-07-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "National Institute for STEM Education Certifies Its 10,000th Teacher for STEM Teaching",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://info.acceleratelearning.com/news/10k-teachers-certified-in-stem-teaching-by-nise-ncst-program"
+  },
+  {
+   "date": "2026-04-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "STEMscopes Math Is Listed on Evidence for ESSA for Improving Student Success in Math",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://info.acceleratelearning.com/news/stemscopes-math-essa-achievements-levels-2-and-3"
+  },
+  {
+   "date": "2026-02-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Meet Our New Supplemental Math Product: On-Ramp Math. Address Unfinished Learning and Prepare Every Student for Grade-Level Math Instruction.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://info.acceleratelearning.com/on-ramp-math-addressing-unfinished-learning"
+  },
+  {
+   "date": "2026-02-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "New Research Shows Significant Student Achievement Gains in Schools Using Accelerate Learning\u2019s STEM Education Solutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://info.acceleratelearning.com/significant-student-achievement-gains-with-stem-education-solutions-accelerate-learning"
+  },
+  {
+   "date": "2026-01-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Mississippi Department of Education Approves STEMscopes Science for Statewide Adoption",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://info.acceleratelearning.com/mississippi-approves-stemscopes-science-curriculum-accelerate-learning"
+  },
+  {
+   "date": "2026-01-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Accelerate Learning Releases Free Guide to Help Educators Put the California Mathematics Framework into Practice",
+   "kind": "product",
+   "kind_rule": "Releases",
+   "url": "https://info.acceleratelearning.com/free-math-program-evaluation-guide-for-k-12-california-math-adoption-2025"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Accelerate Learning offers STEM curriculum and professional development programs for PreK-12 classrooms, including science, engineering, math, and early childhood offerings. Its math programs span grades K through Algebra 1 and include video tutorials, interactive tools, and personalized learning resources. The company also offers an early childhood STEM program built around imaginative play and hands-on exploration.",

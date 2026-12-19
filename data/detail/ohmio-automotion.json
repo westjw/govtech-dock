@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2026-11-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tampere Service Hits 20,000 Passengers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ohmio.com/news/tampere-service-hits-20-000-passengers"
+  },
+  {
+   "date": "2026-07-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Ohmio Riverside Platooning in Action",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ohmio.com/news/ohmio-riverside-platooning-in-action"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Ohmio designs and delivers autonomous transport solutions for smart cities, airports, and more, according to the company home page. The home page pitches an autonomous shuttle designed for efficiency and sustainability.",

@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2025-03-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "10 Ways to Have the Best Small Business Week Ever",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sizeup.com/2025/03/18/10-ways-to-have-the-best-small-business-week-ever/"
+  },
+  {
+   "date": "2025-02-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "10 Smart Ideas for Economic Developers in 2025",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sizeup.com/2025/02/06/10-smart-ideas-for-economic-developers-in-2025/"
+  },
+  {
+   "date": "2025-01-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "New Economic Development Priorities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sizeup.com/2025/01/16/new-economic-development-priorities/"
+  },
+  {
+   "date": "2024-09-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Impact of \u201cShop Local\u201d Campaigns and How to Implement Them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sizeup.com/2024/09/25/the-impact-of-shop-local-campaigns-and-how-to-implement-them/"
+  },
+  {
+   "date": "2024-06-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Ritz-Carlton Director Discusses the Value of SizeUp Nassau",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sizeup.com/2024/06/12/ritz-carlton-director-discusses-the-value-of-sizeup-nassau/"
+  },
+  {
+   "date": "2024-05-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Strategies for Economic Development Organizations to Support Small Businesses",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sizeup.com/2024/05/08/nurturing-success-strategies-and-programs-for-economic-development-organizations-to-support-small-businesses/"
+  },
+  {
+   "date": "2024-04-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "New Analytics Software Lets Delaware Small Businesses Benchmark for Smarter Decision-making",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sizeup.com/2024/04/30/new-analytics-software-lets-delaware-small-businesses-benchmark-for-smarter-decision-making/"
+  },
+  {
+   "date": "2024-04-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why Economic Developers Need to Think Like Software Developers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sizeup.com/2024/04/18/why-economic-developers-need-to-think-like-software-developers/"
+  },
+  {
+   "date": "2024-01-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Beaumont Launches Tool to Help Local Entrepreneurs Get Started",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.sizeup.com/2024/01/16/beaumont-launches-tool-to-help-local-entrepreneurs-get-started/"
+  },
+  {
+   "date": "2023-11-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "National Economic Development Leader Cecilia Harry Joins SizeUp",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sizeup.com/2023/11/28/national-economic-development-leader-joins-sizeup/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "SizeUp sells market research and business intelligence software that helps organizations serve their small business customers. Financial service companies use the product to help small and medium enterprise customers succeed, acquire new customers, retain existing ones, and introduce banking products at key decision-making moments. Economic development organizations use it to help small businesses grow, scale beyond traditional retention and expansion programs, and serve disadvantaged small, minority, women, and veteran-owned companies.",

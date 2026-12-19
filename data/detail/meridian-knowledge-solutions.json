@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "LMS Strategy Isn\u2019t an IT Decision Alone",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://meridianks.com/blog/lms-strategy-isnt-an-it-decision-alone/"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://meridianks.com/blog/managing-credential-lifecycles-at-scale/"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "Why Associations Outgrow Education-First LMS Platforms",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://meridianks.com/blog/why-associations-outgrow-education-first-lms-platforms/"
   }
  ],
  "profile": {

@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2025-11-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Easymetering Announce AMI 2.0 Breakthrough: Smart Metering with Grid-Edge AI for use cases In Front of and Behind the Meter",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easymetering.com/2025/11/06/easymetering-announce-ami-2-0-breakthrough-smart-metering-with-grid-edge-ai-for-use-cases-in-front-of-and-behind-the-meter-with-support-for-global-spectrum-bands-used-by-utilities/"
+  },
+  {
+   "date": "2025-08-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Lucy Panel fue presentada en Guayaquil",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easymetering.com/2025/08/19/lucy-panel-fue-presentada-en-guayaquil/"
+  },
+  {
+   "date": "2025-08-08",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Easymetering Announces Strategic Collaboration with Qualcomm to Drive Innovation into Energy-Smart Usage",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easymetering.com/2025/08/08/easymetering-announces-strategic-collaboration-with-qualcomm-to-drive-innovation-into-energy-smart-usage/"
+  },
+  {
+   "date": "2025-03-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Evolution of the Power Sector with an Interoperable Smarter Grid Using Digital Insfrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easymetering.com/2025/03/18/the-evolution-of-the-power-sector-with-an-interoperable-smarter-grid-using-digital-infrastructure/"
+  },
+  {
+   "date": "2023-12-08",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Revolutionizing the Electric Grid: EASYMETERING\u2019s Role in the Renewable Energy Transition",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easymetering.com/2023/12/08/revolutionizing-the-electric-grid-easymeterings-role-in-the-renewable-energy-transition/"
+  },
+  {
+   "date": "2023-09-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Future of Energy: An Insight into Smart Grids",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easymetering.com/2023/09/27/the-future-of-energy-an-insight-into-smart-grids/"
+  },
+  {
+   "date": "2023-09-11",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Navigating the Duck Curve: Grid Optimization in the Age of Electric Vehicles (EVs)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easymetering.com/2023/09/11/navigating-the-duck-curve-grid-optimization-in-the-age-of-electric-vehicles-evs-2/"
+  },
+  {
+   "date": "2023-07-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Revolutionizing Utilities: How Broadband Smart Meters Drive Efficiency and Sustainability \u2013 Part 3",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easymetering.com/2023/07/19/revolutionizing-utilities-how-broadband-smart-meters-drive-efficiency-and-sustainability-part-3/"
+  },
+  {
+   "date": "2023-07-11",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Revolutionizing Utilities: How Broadband Smart Meters Drive Efficiency and Sustainability \u2013 Part 2",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easymetering.com/2023/07/11/part-2-revolutionizing-utilities-how-broadband-smart-meters-drive-efficiency-and-sustainability/"
+  },
+  {
+   "date": "2023-06-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Revolutionizing Utilities: How Broadband Smart Meters Drive Efficiency and Sustainability \u2013 Part 1",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easymetering.com/2023/06/27/broadband-smart-meters-drive-efficiency-and-sustainability-part-1-revolutionizing-utilities-how/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Easymetering offers an AMI 2.0 software and edge AI platform for grid management, covering grid operations, energy loss detection, DER orchestration, and smart meters.",

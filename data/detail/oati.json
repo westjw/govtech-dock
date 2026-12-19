@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "OATI\u2019s Threads of Connectivity episode is shortlisted for a Lens Award",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.oati.com/news/threads-of-connectivity-lens-award-shortlist/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Sasan Mokhtari opens OATI\u2019s first Executive Summit: \u201cThey are turning [the] power grid upside down\u201d",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.oati.com/insights/ec26-executive-summit-sasan-mokhtari-grid-upside-down/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Start with the problem, not the AI: California ISO and Brookfield on where AI earns its keep",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.oati.com/insights/ec26-ai-for-energy-california-iso-brookfield/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "\u2018One set of people paying the bills\u2019: Tri-State\u2019s Lisa Tiffin on running the grid as one",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.oati.com/insights/ec26-one-grid-tri-state-lisa-tiffin/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Electric cooperatives detail first steps of DERMS implementation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.oati.com/news/renewable-energy-world-cooperatives-derms-first-steps/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Flying home for the holidays? Look for OATI at O\u2019Hare and Hartsfield-Jackson",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.oati.com/news/oati-airport-campaign-ohare-atlanta/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Build it or flex around it: utility leaders on affordability in the load growth era",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.oati.com/insights/build-it-or-flex-around-it-utility-leaders-on-affordability-in-the-load-growth-era/"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Fourteen years without an outage: Colusa\u2019s Ken Ahmann on what tribal energy ownership teaches the grid",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.oati.com/insights/ec26-keynote-ken-ahmann-colusa-tribal-energy/"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "SPP and MISO execs on large loads, interconnection and the seams between them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.oati.com/insights/ec26-market-movements-spp-miso-large-loads-seams/"
+  },
+  {
+   "date": "2026-11-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What we heard at DTECH Northeast 2026: affordability, flexibility and AI a utility can defend",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.oati.com/insights/dtech-northeast-2026-takeaways/"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Minnesota Star Tribune covers the University of Minnesota Morris zinc battery pilot",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.oati.com/news/star-tribune-umn-morris-zinc-battery/"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "UAMPS and Basin Electric win the OATI AI Use Case Challenge",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.oati.com/news/ai-use-case-challenge-winners/?cta=home_now_ai_use_case_winners"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "OATI builds software that runs the power grid, spanning distributed energy resource management, microgrid and asset controls, transmission and reliability tools, energy markets and risk software, and smart metering. The company also offers an energy-native AI platform intended to improve processing speed and situational awareness for grid operators. Its DERMS and asset controller technology is used to enable frequency response and dispatchable reserves from residential and commercial distributed energy resources.",

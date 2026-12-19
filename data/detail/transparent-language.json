@@ -1,4 +1,69 @@
 {
+ "news": [
+  {
+   "date": "2017-01-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Transparent Language Online Receives Platinum Award for Second Year in a Row",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.transparent.com/about/pressdocs/2017/transparent-language-online-platinum-award-mla-2017"
+  },
+  {
+   "date": "2016-03-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Transparent Language Launches Major Update to Premier U.S. Government Language Training System",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.transparent.com/about/pressdocs/2016/new-cl-150-update"
+  },
+  {
+   "date": "2015-12-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Transparent Language Online Receives Platinum in 2016 Modern Library Awards from LibraryWorks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.transparent.com/about/pressdocs/2015/transparent-language-online-platinum-award-mla-2016"
+  },
+  {
+   "date": "2015-07-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "SIL International Partners with 7000 Languages Project",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.transparent.com/about/pressdocs/2015/sil-7000-partnership-announcement"
+  },
+  {
+   "date": "2015-05-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Transparent Language Launches Major Update to Premier Language-Learning System",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.transparent.com/about/pressdocs/2015/new-transparent-language-online-update"
+  },
+  {
+   "date": "2015-03-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Transparent Language Enhances Online Learning Programs with Addition of 2 New English Pairings",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.transparent.com/about/pressdocs/2015/two-new-english-pairings"
+  },
+  {
+   "date": "2015-01-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Leading Language-Learning Company Adds Balinese Language to its \"Daily Habit\" Learning Resource",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.transparent.com/about/pressdocs/2015/new-balinese-word-of-the-day"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Transparent Language sells online language learning that organizations license for their members, students or staff. Public and academic libraries license a version that gives their communities materials in more than 100 languages. Businesses, state and local government agencies and non-profits license the same catalog. A separate platform called CL-150 serves U.S. federal government and partner nation agencies. A schools edition lets K-12 and higher-ed teachers manage classes and report on student activity.",

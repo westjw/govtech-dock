@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-11-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Simple Higher Ed Completes ESSA Level IV Logic Model for Simple Prep, Validated by Instructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simplehighered.com/simple-higher-ed-completes-essa-level-iv-logic-model-for-simple-prep-validated-by-instructure/"
+  },
+  {
+   "date": "2026-11-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Simple Higher Ed Awarded Tarrant County College RFP No. 26-011 for Syllabus Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simplehighered.com/simple-higher-ed-awarded-tarrant-county-college-rfp-no-26-011-for-syllabus-software/"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Simple Higher Ed awarded College of DuPage RFP 2026-R0022 for syllabus management system",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simplehighered.com/simple-higher-ed-awarded-college-of-dupage-rfp-2026-r0022-for-syllabus-management-system/"
+  },
+  {
+   "date": "2026-09-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Simple Syllabus reaches 3 million syllabi published, representing an estimated 2.85 million hours saved",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simplehighered.com/simple-syllabus-reaches-3-million-syllabi-published-representing-an-estimated-2-85-million-hours-saved/"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "National Student Survey Highlights Growing Demand for Timely, Course-Specific Academic Support",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simplehighered.com/national-student-survey-highlights-growing-demand-for-timely-course-specific-academic-support/"
+  },
+  {
+   "date": "2026-05-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Simple Higher Ed Launches LMS Accessibility Scanner to Help Review LMS Accessibility at Scale",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://simplehighered.com/simple-higher-ed-launches-lms-accessibility-scanner/"
+  },
+  {
+   "date": "2026-05-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Simple Higher Ed Awarded SUNY Empire State University RFP #ESU-20346041 for a Syllabus Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simplehighered.com/simple-higher-ed-awarded-suny-empire-state-university-rfp-esu-20346041-for-a-syllabus-platform/"
+  },
+  {
+   "date": "2026-04-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Simple Higher Ed Launches Simple TA, an AI Teaching Assistant Built for Scaling Instructional Support and strong Data Governance",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://simplehighered.com/simple-higher-ed-launches-simple-ta-an-ai-teaching-assistant-built-for-scaling-instructional-support-and-strong-data-governance/"
+  },
+  {
+   "date": "2026-04-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Simple Higher Ed Awarded Walters State Community College RFP 26-001 for Syllabus System",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simplehighered.com/simple-higher-ed-awarded-walters-state-community-college-rfp-26-001-for-syllabus-system/"
+  },
+  {
+   "date": "2026-01-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Simple Higher Ed Awarded Purdue University RFP for a Syllabus Manager Software Solution",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simplehighered.com/simple-higher-ed-awarded-purdue-university-rfp-for-a-syllabus-manager-software-solution/"
+  },
+  {
+   "date": "2026-01-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Simple Higher Ed Launches Prep Step, a Guided Course Review Experience Inside Simple Prep",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://simplehighered.com/simple-higher-ed-launches-prep-step-a-guided-course-review-experience-inside-simple-prep/"
+  },
+  {
+   "date": "2025-10-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Simple Higher Ed Launches Clean Up Feature to Declutter LMS Platforms in Minutes",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://simplehighered.com/clean-up-tool-to-declutter-lms-platforms/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Simple Higher Ed sells a connected suite of three products for colleges and universities: Simple Syllabus, Simple Prep, and Simple TA. Simple Syllabus is a template-driven platform that lets instructors personalize and publish interactive class syllabi within the LMS. Simple Prep is a course readiness tool for institutions, covering course quality in and outside of the LMS. Simple TA is an AI teaching assistant that delivers real-time, course-aligned support powered by syllabus and LMS data.",

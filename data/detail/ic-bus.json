@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-09-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why Total Cost of Ownership Matters More Than Purchase Price",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.icbus.com/blog/2026/why-total-cost-of-ownership-matters-more-than-purchase-price"
+  },
+  {
+   "date": "2026-04-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Setting Drivers Up For Success",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.icbus.com/blog/2026/setting-drivers-up-for-success"
+  },
+  {
+   "date": "2026-02-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What School Bus Drivers Need to Know: Driver Training Fundamentals",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.icbus.com/blog/2026/what-school-bus-drivers-need-to-know"
+  },
+  {
+   "date": "2025-10-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "250,000 Units Mark Moment in Deep IC Bus History",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.icbus.com/blog/2025/tulsa-bus-plant-250000-unit-milestone"
+  },
+  {
+   "date": "2025-01-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Electric Bus Myths and Facts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.icbus.com/blog/2024/electric-bus-myths-and-facts"
+  },
+  {
+   "date": "2024-12-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Everything You Need to Know about Adding an EV Bus to Your Fleet",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.icbus.com/blog/2024/everything-you-need-to-know-about-adding-an-ev-bus-to-your-fleet"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "IC Bus builds buses, and says it has been moving students to and from school for more than 90 years. The lineup is organized in series, among them the CE Series school bus. Commercial versions are sold as well, such as the RE Series commercial bus.",

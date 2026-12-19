@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2026-07-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "EQMS-BEM JV II IDIQ MATOC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bemsys.com/eqms-bem-jv-ii-idiq-matoc/"
+  },
+  {
+   "date": "2026-03-04",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "BEM Systems Partners with North Carolina Department of Transportation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bemsys.com/bem-ncdot-row/"
+  },
+  {
+   "date": "2026-02-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "BEM Receives 2025 EBJ Business Achievement Award",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bemsys.com/ebj-2025/"
+  },
+  {
+   "date": "2026-01-21",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "BEM Systems, Inc. Leaders Recognized with ESGR Patriot Award",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bemsys.com/esgr_patriot_award/"
+  },
+  {
+   "date": "2025-12-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "BEM Systems Partners with Washington State Department of Transportation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bemsys.com/bem-wsdot-row/"
+  },
+  {
+   "date": "2025-12-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Rescue of 752 New Jersey Indigenous Fish",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bemsys.com/rescued_nj_fish/"
+  },
+  {
+   "date": "2025-09-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "BEM Announcement \u2013 Kevin Thomas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bemsys.com/senior_env_strategic_advisor_2025/"
+  },
+  {
+   "date": "2025-07-30",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "BEM Achieves SOC 2 Type 2 Compliance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bemsys.com/bem_soc-2_type-ii/"
+  },
+  {
+   "date": "2025-06-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "BEM Systems, Inc. Promotes Two Senior Leaders to Vice President Roles",
+   "kind": "leadership",
+   "kind_rule": "Promotes",
+   "url": "https://bemsys.com/bem-promotes-senior-leaders/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "BEM Systems offers a family of software solutions to simplify the management of complex infrastructure projects and operations. It partnered with the Texas Department of Transportation to implement PAECETrak for Statewide Real Estate Services Software. It also partnered with the North Carolina Department of Transportation to implement PAECETrak for a Right-of-Way Workflow Tracking System, and the Wisconsin Department of Transportation upgraded to PAECETrak V2 after years of use.",

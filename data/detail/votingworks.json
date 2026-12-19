@@ -1,4 +1,105 @@
 {
+ "news": [
+  {
+   "date": "2026-09-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Built for Boring Elections",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.voting.works/blog/votingworks-news-1/built-for-boring-elections-26"
+  },
+  {
+   "date": "2026-04-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Helping Maine select the best possible voting system",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.voting.works/blog/votingworks-news-1/helping-maine-select-the-best-possible-voting-system-25"
+  },
+  {
+   "date": "2025-10-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Public Trust Demands Open-Source Voting Systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.voting.works/blog/votingworks-news-1/public-trust-demands-open-source-voting-systems-22"
+  },
+  {
+   "date": "2025-10-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "VotingWorks Strengthens Board with Two New Appointments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.voting.works/blog/votingworks-news-1/votingworks-strengthens-board-with-two-new-appointments-24"
+  },
+  {
+   "date": "2025-05-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Accessibility in Modern Voting Systems \u2013 Our Letter to the EAC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.voting.works/blog/votingworks-news-1/accessibility-in-modern-voting-systems-our-letter-to-the-eac-19"
+  },
+  {
+   "date": "2024-05-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "All software is vulnerable \u2013 the question is how you manage it",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.voting.works/blog/votingworks-news-1/all-software-is-vulnerable-the-question-is-how-you-manage-it-20"
+  },
+  {
+   "date": "2021-12-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Road to VVSG 2.0 Certification",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.voting.works/blog/votingworks-news-1/the-road-to-vvsg-2-0-certification-23"
+  },
+  {
+   "date": "2020-11-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "VotingWorks Partners with Security Compass to Secure Risk-Limiting Audit Software Arlo",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.voting.works/blog/votingworks-news-1/votingworks-partners-with-security-compass-to-secure-risk-limiting-audit-software-arlo-18"
+  },
+  {
+   "date": "2020-11-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Georgia\u2019s 2020 audit is complete",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.voting.works/blog/votingworks-news-1/georgia-s-2020-audit-is-complete-16"
+  },
+  {
+   "date": "2020-11-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Georgia 2020 Risk-Limiting Audit with VotingWorks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.voting.works/blog/votingworks-news-1/the-georgia-2020-risk-limiting-audit-with-votingworks-17"
+  },
+  {
+   "date": "2020-08-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Dr. Matt Bernhard joins the team to work on RLAs & platform security",
+   "kind": "leadership",
+   "kind_rule": "joins the",
+   "url": "https://www.voting.works/blog/votingworks-news-1/dr-matt-bernhard-joins-the-team-to-work-on-rlas-platform-security-15"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "VotingWorks is a nonpartisan nonprofit that builds election technology for the officials who run American elections. There are two products. VxSuite is a complete voting system designed to the latest federal standard. The organization calls it the only open-source voting system used in United States elections. Arlo is an open-source application for auditing vote tabulation after an election.",

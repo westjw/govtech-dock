@@ -1,4 +1,42 @@
 {
+ "news": [
+  {
+   "date": "2014-02-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "RELM Wireless to Host Fourth Quarter & Full Year 2013",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bktechnologies.com/relm-wireless-to-host-fourth-quarter-full-year-2013/"
+  },
+  {
+   "date": "2014-02-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "RELM Wireless Receives State and Municipal Public Safety Orders Totaling $1.6 Million",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bktechnologies.com/relm-wireless-receives-state-and-municipal-public-safety-orders-totaling-1-6-million/"
+  },
+  {
+   "date": "2014-01-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "RELM Wireless CEO, David Storey, to present at the Noble Financial Capital Markets Equity Conference",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bktechnologies.com/relm-wireless-ceo-david-storey-to-present-at-the-noble-financial-capital-markets-equity-conference/"
+  },
+  {
+   "date": "2014-01-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "RELM Wireless Announces Resignation of Warren N. Romine From the Company\u2019s Board of Directors",
+   "kind": "leadership",
+   "kind_rule": "Board of Directors",
+   "url": "https://www.bktechnologies.com/relm-wireless-announces-resignation-of-warren-n-romine-from-the-companys-board-of-directors/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "BK Technologies sells communications equipment for public safety professionals and government agencies. Its product line includes mobile and portable radios, base stations, and repeaters. The company has manufactured digital two-way radio communications equipment compliant with APCO Project 25 specifications for over 70 years.",

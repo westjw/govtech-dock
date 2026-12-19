@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Layer of Government Services Agencies Control",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simpligov.com/blogs/government-service-delivery-workflow-layer"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Signed and Stuck: Why the Workflow Often Stalls the Moment the Document Is Signed",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simpligov.com/blogs/signature-workflow-automation"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "7 Cybersecurity Steps for Government Agencies in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simpligov.com/blogs/7-cybersecurity-steps-for-government-agencies-in-2027"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Convert Government PDF Forms Into Accessible Web Forms for ADA Title II",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simpligov.com/blogs/convert-pdf-forms-accessible-web-forms"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Government Approval Process: The Permit Backlog",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simpligov.com/blogs/building-permit-backlog-visibility"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Happens After a QA Finding in County Human Services",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simpligov.com/blogs/county-human-services-qa-after-finding"
+  },
+  {
+   "date": "2026-11-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why Government Agencies End Up with Disconnected Systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simpligov.com/blogs/disconnected-government-systems-process-layer"
+  },
+  {
+   "date": "2026-10-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Lot Split Process: Why It Stalls and How Counties Fix It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simpligov.com/blogs/lot-split-process"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "When Permits Move at the Speed of Email: The Operational Failures Building Officials See Every Day",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simpligov.com/blogs/permit-tracking-software"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Digital Forms and ADA Compliance: Moving the Needle",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simpligov.com/blogs/digital-forms-and-ada-compliance-moving-the-needle"
+  },
+  {
+   "date": "2026-10-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "6 Features to Look for in a Government Digital Forms Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simpligov.com/blogs/government-digital-forms-platform-features"
+  },
+  {
+   "date": "2026-10-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What to Look for in Government Workflow Automation Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simpligov.com/blogs/what-to-look-for-government-workflow-automation-software"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "SimpliGov sells a workflow platform for government agencies, built around the applications, approvals and casework that programs run on. Its stated scope is anything that moves through approvals, whatever the department.",

@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2013-10-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Jackalope User Group Forum Open",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hdtraf.com/jackalope-user-group-forum-open/"
+  },
+  {
+   "date": "2013-08-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Welcome to High Desert Traffic",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hdtraf.com/welcome-to-high-desert-traffic/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "High Desert Traffic provides expert support and maintenance for traffic data management systems, helping teams regardless of what system they currently use. Their Jackalope software was built on decades of industry experience along with input from FHWA and feedback from users across many states. The company frames the product as a way to avoid the costly consequences of incorrect traffic data reporting.",

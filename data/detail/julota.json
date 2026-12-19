@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Closed-Loop Referrals: How MIH-CP Programs Keep Patients Out of the ER",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.julota.com/news/closed-loop-referrals-mih-cp/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "What Is a CIT Officer? The Role, the Training, and Where Co-Responders Fit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.julota.com/news/what-is-a-cit-officer-the-role-the-training-and-where-co-responders-fit/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.julota.com/news/interagency-service-coordination/"
-  },
-  {
-   "date": "2026-11-07",
-   "date_source": "index-text",
-   "first_seen": "2026-12-14",
-   "headline": "What Is a CIT Officer? The Role, the Training, and Where Co-Responders Fit",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.julota.com/news/what-is-a-cit-officer-the-role-the-training-and-where-co-responders-fit/"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-05",
-   "headline": "6 Key Ways Cities Reduce Emergency Department Use",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.julota.com/news/6-key-ways-cities-reduce-emergency-department-use/"
   }
  ],
  "profile": {

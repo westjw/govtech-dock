@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Newsela ELA for Texas Grades 2\u20135 Earns Official Texas State Board of Education Approval",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://newsela.com/blog/read/newsela-ela-for-texas-grades-2-5-earns-official-texas-state-board-of-education-approval"
+  },
+  {
+   "date": "2026-10-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Schoolytics by EveryDay Labs launches integrated solution to streamline attendance, MTSS, and student data into actionable insights",
+   "kind": "product",
+   "kind_rule": "launches",
+   "url": "https://newsela.com/blog/read/introducing-schoolytics-by-everyday-labs"
+  },
+  {
+   "date": "2026-07-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Newsela Wins 2026 CODiE Awards for Balanced Assessment by Formative and Newsela Social Studies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://newsela.com/blog/read/newsela-wins-2026-codie-awards"
+  },
+  {
+   "date": "2026-06-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Newsela STEM Awarded \u201cSTEM Reading Solution of the Year\u201d in 2026 EdTech Breakthrough Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://newsela.com/blog/read/newsela-stem-awarded-stem-reading-solution-of-the-year-in-2026-edtech-breakthrough-awards"
+  },
+  {
+   "date": "2026-03-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "EveryDay Labs Joins Schoolytics by Newsela to Unify Academic and Attendance Improvement Tools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://newsela.com/blog/read/everyday-labs-joins-schoolytics-by-newsela-to-unify-academic-and-attendance-improvement-tools"
+  },
+  {
+   "date": "2026-01-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Newsela Acquires Schoolytics To Help Educators Turn Fragmented Student Data Into Insight and Action",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://newsela.com/blog/read/newsela-acquires-schoolytics-to-help-educators-turn-fragmented-student-data-into-insight-and-action"
+  },
+  {
+   "date": "2025-10-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Newsela Writing Wins 2025 CODiE Award for Excellence in Best AI Solution for ELA/Writing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://newsela.com/blog/read/newsela-writing-wins-2025-codie-award-for-excellence-in-best-ai-solution-for-ela-writing"
+  },
+  {
+   "date": "2025-10-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Newsela STEM with Generation Genius launches to cultivate critical thinking with real-world, standards-aligned science lessons and videos",
+   "kind": "product",
+   "kind_rule": "launches",
+   "url": "https://newsela.com/blog/read/newsela-stem-launches"
+  },
+  {
+   "date": "2025-09-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Formative by Newsela Wins Tech & Learning Awards of Excellence: Back to School 2025",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://newsela.com/blog/read/formative-wins-tech-learning-award"
+  },
+  {
+   "date": "2025-06-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Formative by Newsela Named \u201cTest Prep Solution of the Year\u201d in 7th Annual EdTech Breakthrough Awards Program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://newsela.com/blog/read/formative-named-test-prep-solution-of-the-year"
+  },
+  {
+   "date": "2025-02-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Newsela Acquires Generation Genius to Enhance Real-World Connections in Science and Math",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://newsela.com/blog/read/newsela-acquires-generation-genius"
+  },
+  {
+   "date": "2020-02-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Newsela Awarded Research-Based Design Product Certification",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://newsela.com/blog/read/newsela-awarded-research-based-design-product-certification"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Newsela offers a cross-curricular learning suite spanning ELA, Social Studies, STEM, and Writing, combining content, scaffolds, and reporting. The content library includes differentiated texts, videos, simulations, and data sets drawn from many content partners. Social studies materials include primary sources, maps, and current event articles, with state-specific editions for places like Texas, New York, and California.",

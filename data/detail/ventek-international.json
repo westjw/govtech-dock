@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2024-03-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Heading to Great Smoky Mountains National Park? Why you\u2019ll need a parking tag and when you can skip it",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ventek-intl.com/heading-to-great-smoky-mountains-national-park-why-youll-need-a-parking-tag-and-when-you-can-skip-it/"
+  },
+  {
+   "date": "2024-02-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "First day of new Metra fares sees long lines at downtown terminal ticket machines",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ventek-intl.com/first-day-of-new-metra-fares-sees-long-lines-at-downtown-terminal-ticket-machines/"
+  },
+  {
+   "date": "2024-01-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Major changes to Metra ticketing set to begin this week",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ventek-intl.com/major-changes-to-metra-ticketing-set-to-begin-this-week/"
+  },
+  {
+   "date": "2024-01-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Metra overhauling fares, eliminating ticket windows",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ventek-intl.com/metra-overhauling-fares-eliminating-ticket-windows/"
+  },
+  {
+   "date": "2023-12-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "2023 A Look Back: Meter Maid Award",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ventek-intl.com/2023-a-look-back-meter-maid-award/"
+  },
+  {
+   "date": "2023-10-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Edmonton transit goes to full-time Arc fares starting Wednesday, decommissions older machines",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ventek-intl.com/edmonton-transit-goes-to-full-time-arc-fares-starting-wednesday-decommissions-older-machines/"
+  },
+  {
+   "date": "2022-05-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Mark Twain Lake installs new fee machines",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ventek-intl.com/mark-twain-lake-installs-new-fee-machines/"
+  },
+  {
+   "date": "2022-04-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Automated Fee Machines Installed at Lake Red Rock",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ventek-intl.com/automated-fee-machines-installed-at-lake-red-rock/"
+  },
+  {
+   "date": "2022-03-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Cash is no longer king at Nashville District lakes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ventek-intl.com/cash-is-no-longer-king-at-nashville-district-lakes/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "VenTek International manufactures automated payment processing and compliance enforcement systems for parking, transit ticketing and parks and recreation permitting. Its parking offerings include pay stations and meters for on-street systems, mobile payment options, permitting tools, and enforcement technology such as TicketManager and license plate recognition cameras. The company also builds transit ticketing solutions for bus, light rail, heavy rail and bus rapid transit, along with automated fee machines for national and regional parks, camping and boat launches.",

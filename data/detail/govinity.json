@@ -1,4 +1,51 @@
 {
+ "news": [
+  {
+   "date": "2026-10-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Govinity Tenure: Boards and Commissions Management, Live in Communities Across the Nation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govinity.com/news/tenure-communities-nationwide"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Alachua County Goes Live County-Wide with Govinity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govinity.com/news/alachua-county-wide-live"
+  },
+  {
+   "date": "2026-07-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Alachua County, Florida Goes Live with Govinity Tenure, Marking First Major Milestone in County-Wide Legislative Management Modernization",
+   "kind": "contract",
+   "kind_rule": "Goes Live with",
+   "url": "https://www.govinity.com/news/alachua-tenure-live"
+  },
+  {
+   "date": "2026-06-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "City of Salina, Kansas Goes Live with Govinity AgendaCycle and Tenure",
+   "kind": "contract",
+   "kind_rule": "Goes Live with",
+   "url": "https://www.govinity.com/news/salina-goes-live"
+  },
+  {
+   "date": "2026-06-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "AI where it matters: our approach to AI in government",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govinity.com/news/ai-where-it-matters"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Govinity sells a legislative management platform that connects boards, agendas, meetings, and the public record in one system, with AI applied to specific tasks. The platform is organized as three products covering the full legislative lifecycle, usable individually or together. One product manages board and commission seat terms and appointments, another handles item submission and agenda assembly, and a third covers live meetings, votes, transcripts, and minutes.",

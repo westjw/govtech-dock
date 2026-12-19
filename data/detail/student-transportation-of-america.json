@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-11-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "STA Honors Top-Performing School Bus Terminals with Safety Excellence Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridesta.com/sta-honors-top-performing-school-bus-terminals-with-safety-excellence-awards/"
+  },
+  {
+   "date": "2026-09-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Sunrise Transportation Joins the STA Family of Brands Expanding Footprint in IL and CT",
+   "kind": "leadership",
+   "kind_rule": "Joins the",
+   "url": "https://ridesta.com/sunrise-transportation-joins-the-sta-family-of-brands-expanding-footprint-in-il-and-ct/"
+  },
+  {
+   "date": "2026-08-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Student Transportation of America Achieves Safer Driving Through Recognition with Netradyne",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridesta.com/student-transportation-of-america-achieves-safer-driving-through-recognition-with-netradyne/"
+  },
+  {
+   "date": "2026-07-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Student Transportation of Canada Acquires G&L Stevenson Transport Ltd.",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://ridesta.com/student-transportation-of-canada-acquires-gl-stevenson-transport-ltd/"
+  },
+  {
+   "date": "2026-07-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "STA makes TIME Magazine\u2019s List of \u201cAmerica\u2019s Best Private Companies\u201d for 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridesta.com/student-transportation-of-america-named-19-on-time-magazines-list-of-americas-best-private-companies-for-2026/"
+  },
+  {
+   "date": "2026-07-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Student Transportation of America Welcomes Tremblay\u2019s Bus Company to the STA Family of Brands",
+   "kind": "leadership",
+   "kind_rule": "Welcomes",
+   "url": "https://ridesta.com/student-transportation-of-america-welcomes-tremblays-bus-company-to-the-sta-family-of-brands/"
+  },
+  {
+   "date": "2026-04-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "STA\u2019s Southland Transportation Location Supports the Los Amigos Project with Vehicle Donation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridesta.com/stas-southland-transportation-location-supports-the-los-amigos-project-with-vehicle-donation/"
+  },
+  {
+   "date": "2026-04-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "STA\u2019s Standard Bus Yukon Location Supports 2026 Arctic Winter Game",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridesta.com/stas-standard-bus-yukon-location-supports-2026-arctic-winter-game/"
+  },
+  {
+   "date": "2025-10-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Student Transportation of America Recognizes Six Terminals with Regional Safety Challenge Award",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridesta.com/student-transportation-of-america-recognizes-six-terminals-with-regional-safety-challenge-award/"
+  },
+  {
+   "date": "2025-10-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Student Transportation of America Achieves $100M+ in Growth as Strategic Acquisitions and Market Expansions Accelerate",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridesta.com/sta-achieves-100m-in-growth-as-strategic-acquisitions-and-market-expansions-accelerate/"
+  },
+  {
+   "date": "2025-09-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Electric school buses roll out in Chicago Heights: A cleaner ride for students",
+   "kind": "product",
+   "kind_rule": "roll out",
+   "url": "https://ridesta.com/electric-school-buses-roll-out-in-chicago-heights-a-cleaner-ride-for-students/"
+  },
+  {
+   "date": "2025-09-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Harwinton bus driver celebrates 20 years of perfect attendance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridesta.com/harwinton-bus-driver-celebrates-20-years-of-perfect-attendance/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Student Transportation of America is a contracted student transportation company operating across North America. The company states that it employs 23,500 employees and operates more than 22,000 vehicles across North America. Pages describing the company say it transports 1.25 million students each day.",

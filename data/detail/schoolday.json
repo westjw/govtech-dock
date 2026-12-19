@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Free to Schools. Valuable to Families. Built for Student Privacy.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.schoolday.com/free-to-school-edtech-student-data-privacy/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Many EdTech Apps Does Your District Use? SchoolDay Can Help You Find Out",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.schoolday.com/edtech-app-inventory-school-districts/"
+  },
+  {
+   "date": "2026-11-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Your District Approved the App but Who\u2019s Governing the Data?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.schoolday.com/your-district-approved-the-app-but-whos-governing-the-data/"
+  },
+  {
+   "date": "2026-10-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Differentiate Your EdTech Product with Tokenized Student Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.schoolday.com/differentiate-your-edtech-product-with-tokenized-student-data/"
+  },
+  {
+   "date": "2026-10-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Hidden Cost of \u201cConsent by Contract\u201d in K\u201312",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.schoolday.com/the-hidden-cost-of-consent-by-contract-in-k-12/"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Less Student Data Exposure Means Faster District Approvals",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.schoolday.com/less-student-data-exposure-means-faster-district-approvals/"
+  },
+  {
+   "date": "2026-10-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Cybersecurity Awareness Month: Reduce Student Data Exposure, Not Just Unauthorized Access",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.schoolday.com/k12-cybersecurity-reduce-student-data-exposure/"
+  },
+  {
+   "date": "2026-09-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "K-12 Governance Checklist for Protecting Student Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.schoolday.com/k-12-governance-checklist-for-protecting-student-data/"
+  },
+  {
+   "date": "2026-09-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "BBC Learning Hub: World-Class Content, Ready When You Are",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.schoolday.com/bbc-learning-hub-world-class-content-ready-when-you-are/"
+  },
+  {
+   "date": "2026-08-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Back to School, Not Back to Breaches: How K-12 Schools Can Secure Student Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.schoolday.com/back-to-school-not-back-to-breaches-how-k-12-schools-can-secure-student-data/"
+  },
+  {
+   "date": "2026-08-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "From EdTech Chaos to a Governed Digital Ecosystem: Taking Back Control of Student Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.schoolday.com/governed-digital-ecosystem/"
+  },
+  {
+   "date": "2026-08-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why Bulk SIS Exports and \u201cCopy & Sync\u201d Are About to Cost EdTech Vendors Deals",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.schoolday.com/bulk-sis-exports-cost-vendors/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "SchoolDay sells a zero-trust ecosystem orchestration platform that connects edtech apps without sharing student data. The platform covers discovery, assessment, procurement, provisioning, integration and governance of apps across the ecosystem. The about page describes a secure, private data exchange that safeguards the Personally Identifiable Information of students, educators, and staff across K-12 educational institutions.",

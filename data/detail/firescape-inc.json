@@ -1,4 +1,69 @@
 {
+ "news": [
+  {
+   "date": "2026-09-24",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "Wildfire Risk in the Northeast",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.firescape.ai/blog/firescape-featured-northeast-wildfire-risk"
+  },
+  {
+   "date": "2026-09-09",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "What a Wildfire Mitigation Plan Now Has to Prove",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.firescape.ai/blog/wildfire-mitigation-plans-legal-instruments"
+  },
+  {
+   "date": "2026-07-30",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "High Consequence Fire Modeling",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.firescape.ai/blog/high-consequence-fire-modeling"
+  },
+  {
+   "date": "2026-01-28",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "Firescape Featured by U.S. Department of Energy for FireMap Wildfire Risk Technology Powering Grid Resilience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.firescape.ai/blog/firescape-featured-by-doe-firemap"
+  },
+  {
+   "date": "2025-09-23",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "Firescape Selected as Finalist for PG&E's 2025 Pitch Fest",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.firescape.ai/blog/firescape-pge-pitchfest-finalist"
+  },
+  {
+   "date": "2025-04-04",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "Firescape Wins Avangrid Startup Pitch Competition, Earns Pilot to Bring Wildfire Risk Intelligence to the Grid",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.firescape.ai/blog/firescape-wins-avangrid-pitch-competition"
+  },
+  {
+   "date": "2024-01-15",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "Addressing the Increasing Threat of Wildfires",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.firescape.ai/blog/addressing-wildfire-threat"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Firescape provides a wildfire risk intelligence platform built for electric utilities that turns wildfire, weather, vegetation, and infrastructure data into decisions aimed at reducing ignitions. The platform integrates real-time data, weather forecasting, and infrastructure analysis to give utilities situational awareness and early warning alerts of escalating risk conditions. Named tools include the FLARE engine for predicting where to apply mitigation at the sub-circuit level, the GridWatch dashboard for real-time monitoring, and the VALOR simulator for testing mitigation investment scenarios.",

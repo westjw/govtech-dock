@@ -1,4 +1,33 @@
 {
+ "news": [
+  {
+   "date": "2025-09-25",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "SMS Terms and Conditions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://solutions.ncsisafe.com/sms-terms-conditions/"
+  },
+  {
+   "date": "2025-08-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Civic Organization & Parks and Rec Associations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://solutions.ncsisafe.com/by-organization/civic-organizations-and-park-and-rec-association/"
+  },
+  {
+   "date": "2025-08-05",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Education and Employment Check",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://solutions.ncsisafe.com/education-and-employment-check/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "National Center for Safety Initiatives, or NCSI, sells background screening and policy guidance to organizations working to create safer environments. The site frames that work as helping organizations minimize their liability and meet strict legal mandates.",

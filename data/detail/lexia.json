@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2025-09-23",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Administrators Who Listen: Expanding Literacy With Professional Learning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lexialearning.com/resources/infographics"
+  },
+  {
+   "date": "2025-09-23",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Administrators Who Listen: Expanding Literacy With Professional Learning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lexialearning.com/resources/case-studies"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Lexia provides science of reading-based solutions that support every student and educator, with a suite of professional learning, curriculum, and embedded assessment products. Its product line includes literacy acceleration for students in Pre-K through grade 5, literacy acceleration for grades 6-12, and English Language Development for emergent bilingual students in grades K-6. Lexia also offers LETRS professional learning for educators, instructional leaders, and early childhood educators, along with coaching to turn LETRS knowledge into action.",

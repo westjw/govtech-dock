@@ -1,4 +1,51 @@
 {
+ "news": [
+  {
+   "date": "2026-08-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "OneWorldSIS Selected by Ogden-Weber Technical College to Modernize Student Success Lifecycle",
+   "kind": "contract",
+   "kind_rule": "Selected by",
+   "url": "https://www.oneworldsis.com/2026/08/10/oneworldsis-selected-by-growing-u-s-technical-college-to-modernize-student-success-lifecycle/"
+  },
+  {
+   "date": "2026-06-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Pan-Atlantic University Selects OneWorldSIS to Digitally Transform Student and Institutional Operations",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://www.oneworldsis.com/2026/06/19/pan-atlantic-university-selects-oneworldsis-to-digitally-transform-student-and-institutional-operations/"
+  },
+  {
+   "date": "2026-01-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "OneWorldSIS Partners with Happiest Minds Technologies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.oneworldsis.com/2026/01/09/oneworldsis-partners-with-happiest-minds-technologies/"
+  },
+  {
+   "date": "2025-10-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Educational Institutions Need Evolving Future-Proof Technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.oneworldsis.com/2025/10/03/educational-institutions-need-evolving-future-proof-technology/"
+  },
+  {
+   "date": "2025-07-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Microsoft Continues to Enhance AI Logic for your Student System",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.oneworldsis.com/2025/07/18/microsoft-continues-to-enhance-ai-logic-for-your-student-system/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "OneWorldSIS sells a student information system engineered on the Microsoft Dynamics Power Platform. The system covers recruitment, admissions, student achievement, alumni engagement and financials across all stages of the student lifecycle. Microsoft Copilot, optimized by ChatGPT, is offered to bring AI into the student information system.",

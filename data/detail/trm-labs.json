@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Assessing Indirect Exposure for Sanctions: Valid and Invalid Paths",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trmlabs.com/resources/blog/indirect-exposure-valid-invalid-paths"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "EU\u2019s 22nd Sanctions Package Targets Crypto Businesses, including KuCoin, and Applies Its Third-Country Crypto Ban to Kyrgyzstan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trmlabs.com/resources/blog/eu-s-22nd-sanctions-package-targets-crypto-businesses-including-kucoin-and-applies-its-third"
+  },
+  {
    "date": "2026-12-14",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "A Record Year for Crypto Hacks, With Nearly USD 9 Billion Stolen",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "product",
    "kind_rule": "Releases",
    "url": "https://www.trmlabs.com/resources/blog/november-2026-product-and-blockchain-intelligence-releases"
-  },
-  {
-   "date": "2026-11-30",
-   "date_source": "card-date",
-   "first_seen": "2026-11-30",
-   "headline": "Building Trust in the AI Economy",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trmlabs.com/resources/blog/building-trust-in-the-ai-economy"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "time",
-   "first_seen": "2026-11-25",
-   "headline": "TRM Labs Appoints Maria Tsani, Former AWS Policy Leader, as Head of Policy, EMEA",
-   "kind": "leadership",
-   "kind_rule": "as Head of",
-   "url": "https://www.trmlabs.com/resources/blog/trm-labs-appoints-maria-tsani-former-aws-policy-leader-as-head-of-policy-emea"
   }
  ],
  "profile": {

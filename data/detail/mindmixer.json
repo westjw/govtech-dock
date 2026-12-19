@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-04-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Social Assurance Acquires Engagement Platform MindMixer",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://mindmixer.com/news/social-assurance-acquires-engagement-platform-mindmixer/"
+  },
+  {
+   "date": "2025-12-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Class Intercom Announces New AI-Powered Survey & Engagement Suite for Schools",
+   "kind": "product",
+   "kind_rule": "Announces New",
+   "url": "https://mindmixer.com/news/class-intercom-announces-new-ai-powered-survey-engagement-suite-for-schools/"
+  },
+  {
+   "date": "2025-10-31",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Class Intercom to Add Survey & Engagement Functionality Following MindMixer Acquisition",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mindmixer.com/news/class-intercom-to-add-survey-engagement-functionality-following-mindmixer-acquisition/"
+  },
+  {
+   "date": "2025-07-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Get Good Social Media Photos & Videos with an iPhone",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mindmixer.com/blog/how-to-get-good-social-media-photos-videos-with-an-iphone/"
+  },
+  {
+   "date": "2025-02-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Essential Social Media Image Size Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mindmixer.com/blog/the-essential-social-media-image-size-guide/"
+  },
+  {
+   "date": "2024-12-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "All About Bluesky: What Government Social Teams Need to Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mindmixer.com/blog/all-about-bluesky-what-government-social-teams-need-to-know/"
+  },
+  {
+   "date": "2024-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Threads Updates Relevant to Government Social Media Teams",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://mindmixer.com/blog/threads-updates-relevant-to-government-social-media-teams/"
+  },
+  {
+   "date": "2024-10-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Six Ways to Use Tasks & Project Management Tools for Government Social Media",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mindmixer.com/blog/six-ways-to-use-tasks-project-management-tools-for-government-social-media/"
+  },
+  {
+   "date": "2024-09-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Answers to Common Questions about Government Social Media Moderation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mindmixer.com/blog/answers-to-common-questions-about-government-social-media-moderation/"
+  },
+  {
+   "date": "2024-09-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Instagram\u2019s New Grid Updates: What Government Social Media Managers Need to Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mindmixer.com/blog/instagrams-new-grid-updates-what-government-social-media-managers-need-to-know/"
+  },
+  {
+   "date": "2024-09-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Which Social Media Channels Should Cities, Historic Sites & Other Government Offices Be On?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mindmixer.com/blog/which-social-media-channels-should-financial-brands-be-on/"
+  },
+  {
+   "date": "2024-07-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Social Media & Content Marketing Tips for Compliance & the Summer Games",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mindmixer.com/blog/social-media-content-marketing-tips-for-compliance-the-summer-games/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "MindMixer sells one platform that combines social media management, community engagement surveys, and archiving for government communications teams. Content and workflow features cover campaign planning, collaboration on content, approval tracking, and automatic archiving, so teams manage messages in one place. The social media tools schedule and publish across accounts, monitor and moderate comments, and capture every interaction for compliance.",

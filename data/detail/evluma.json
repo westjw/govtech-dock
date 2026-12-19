@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-11-04",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Evluma\u2019s RoadMax Edge Roadway Luminaires Earn DarkSky Approved Status",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://evluma.com/evlumas-roadmax-edge-roadway-luminaires-earn-darksky-approved-status/"
+  },
+  {
+   "date": "2026-10-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Evluma to Exhibit at Street & Area Lighting Conference (SALC) Phoenix, AZ, November 8-11, 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://evluma.com/evluma-to-exhibit-at-street-area-lighting-conference-salc-phoenix-az-november-8-11-2026/"
+  },
+  {
+   "date": "2026-07-24",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Giving Back on the Clock: Evluma\u2019s Annual Volunteer Days",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://evluma.com/giving-back-on-the-clock-evlumas-paid-volunteer-day/"
+  },
+  {
+   "date": "2026-02-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Evluma Launches RoadMax Edge Streetlight Series, Advancing Urban Illumination and Energy Efficiency",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://evluma.com/evluma-launches-roadmax-edge-streetlight-series-advancing-urban-illumination-and-energy-efficiency/"
+  },
+  {
+   "date": "2026-01-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Evluma to Exhibit at TechAdvantage Nashville, TN March 9-11, 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://evluma.com/evluma-to-exhibit-at-techadvantage-nashville-tn-march-9-11-2026/"
+  },
+  {
+   "date": "2025-12-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Evluma to Exhibit at DistribuTECH San Deigo, CA February 2-5, 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://evluma.com/evluma-to-exhibit-at-distributech-san-deigo-ca-february-2-5-2026/"
+  },
+  {
+   "date": "2025-07-29",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Evluma to Exhibit at The Utility Expo, Louisville, KY,  October 7-9, 2025",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://evluma.com/evluma-to-exhibit-at-the-utility-expo-louisville-ky-october-7-9-2025/"
+  },
+  {
+   "date": "2025-06-25",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Evluma to Exhibit at Street & Area Lighting Conference (SALC) New Orleans, LA, September 21-24th, 2025",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://evluma.com/evluma-to-exhibit-at-street-area-lighting-conference-salc-new-orleans-la-september-21-24th-2025/"
+  },
+  {
+   "date": "2025-06-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Evluma and LED Roadway Lighting Ltd. Join Forces to Drive Innovation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://evluma.com/evluma-and-led-roadway-lighting-ltd-join-forces-to-drive-innovation/"
+  },
+  {
+   "date": "2025-04-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Lights over Fires \u2013 Illuminating the Omak Volunteer Fire Department",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://evluma.com/lights-over-fires-areamax-sheds-light-on-omak-volunteer-fire-department/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Evluma makes LED lighting for streets, roadways and outdoor areas. Its area light is pitched at utilities as the standard fixture for that job.",

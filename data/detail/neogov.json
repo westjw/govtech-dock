@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "NEOGOV Unveils Redesigned Websites Across its Family of Public Sector Brands",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://www.neogov.com/newsroom/neogov-unveils-new-websites-for-family-of-brands"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "time",
    "first_seen": "2026-12-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.neogov.com/newsroom/neogov-capterra-best-for-public-sector-distinction"
-  },
-  {
-   "date": "2026-06-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Public Sector Digital Transformation: Replacing Legacy Systems in Government",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.neogov.com/blog/public-sector-digital-transformation"
   }
  ],
  "profile": {

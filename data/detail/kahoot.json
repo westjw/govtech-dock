@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Learn how AI can help teacher expertise shine in Educate AI Magazine",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kahoot.com/kahoot-news/learn-how-ai-can-help-teacher-expertise-shine-in-educate-ai-magazine/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "World Scholar\u2019s Cup gold medalist made studying playful with Kahoot!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kahoot.com/kahoot-news/world-scholars-cup-gold-medalist-made-studying-playful-with-kahoot/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Kahoot! Impact: How game-based learning can help more students engage with math",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kahoot.com/blog/2026/12/17/kahoot-impact-game-based-learning-students-engage-math/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Vietnam Post engages new employees in training with a Kahoot! competition",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kahoot.com/kahoot-news/vietnam-post-engages-new-employees-in-training-with-a-kahoot-competition/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Kahoot! is recommended as a top app for hosting a family or office knowledge competition",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kahoot.com/kahoot-news/kahoot-is-recommended-as-a-top-app-for-hosting-a-family-or-office-knowledge-competition/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Forbes highlights Kahoot! research on how workplace culture is challenging Gen Z",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kahoot.com/kahoot-news/forbes-highlights-kahoot-research-on-how-workplace-culture-is-challenging-gen-z/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Formula 1 used Kahoot! to engage the world\u2019s fastest drivers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kahoot.com/blog/2026/12/14/formula-1-kahoot-engage-drivers/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How educators can spark deeper thinking with game-based learning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kahoot.com/blog/2026/12/14/depth-of-knowledge-game-based-learning-beyond-recall/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Explore why evidence should drive decisions about EdTech in District Administration",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kahoot.com/kahoot-news/explore-why-evidence-should-drive-decisions-about-edtech-in-district-administration/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Kahoot! Impact: Marathoners, sprinters, and strategists. What makes an effective learner?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kahoot.com/blog/2026/12/10/kahoot-impact-marathoners-sprinters-and-strategists-what-makes-an-effective-learner/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Kahoot! Impact: How game-based learning supports hands-on training in aircraft maintenance education",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kahoot.com/blog/2026/12/08/kahoot-impact-how-game-based-learning-supports-training-aircraft-maintenance-education/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why corporate training and higher ed class sessions should be interactive from the start",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kahoot.com/blog/2026/12/07/why-corporate-training-and-higher-ed-class-sessions-should-be-interactive-from-the-start/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Kahoot! offers a toolkit for individuals, teachers and students that helps educators create engaging lessons and enables students to study smarter. A separate plan provides a workforce engagement platform aimed at turning training, meetings and events into sessions teams act on. The company positions its tools for use across meetings, presentations, conferences, polls, workshops, review sessions and lectures.",

@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Beyond Innovation: What it Takes to Make Transportation Technology Work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verramobility.com/beyond-innovation-what-it-takes-to-make-transportation-technology-work/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Four Trends Shaping Fleet Toll Costs in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verramobility.com/four-trends-shaping-fleet-toll-costs-in-2027/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "California\u2019s Speed Safety Programs Expand as Early Results Show Drivers Are Slowing Down",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verramobility.com/californias-speed-safety-programs-expand/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Four Technology Trends Shaping Transportation in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verramobility.com/four-technology-trends-shaping-transportation-in-2027/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Verra Mobility \u2013 Learnings and Insights from 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verramobility.com/verra-mobility-learnings-and-insights-from-2026/"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "City of San Jose Partners with Verra Mobility to Launch Speed Safety Program",
+   "kind": "contract",
+   "kind_rule": "City of San Jose Partners with",
+   "url": "https://www.verramobility.com/city-of-san-jose-partners-with-verra-mobility-to-launch-speed-safety-program/"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Planning for 2027: Toll Changes That Could Affect Your Fleet",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verramobility.com/planning-for-2027-toll-changes-that-could-affect-your-fleet/"
+  },
+  {
+   "date": "2026-11-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Verra Mobility Wins 2026 GovTech Breakthrough Award for Innovation in Government Technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verramobility.com/verra-mobility-wins-2026-govtech-award/"
+  },
+  {
+   "date": "2026-11-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Connected Vehicles are Becoming an Everyday Expectation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verramobility.com/connected-vehicles-are-becoming-an-everyday-expectation/"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Verra Mobility expands road safety enforcement options with Halo 2.5 and NK9",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verramobility.com/verra-mobility-expands-road-safety-enforcement-options-with-halo-2-5-and-nk9/"
+  },
+  {
+   "date": "2026-10-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Verra Mobility Expands Title & Registration Coverage to 18 States, Helping Fleets Reduce Registration Complexity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verramobility.com/verra-mobility-expands-title-registration-coverage-to-18-states-helping-fleets-reduce-registration-complexity/"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Verra Mobility Appoints Jon Newhard as Chief Executive Officer",
+   "kind": "leadership",
+   "kind_rule": "as Chief",
+   "url": "https://www.verramobility.com/verra-mobility-appoints-jon-newhard-as-chief-executive-officer/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Verra Mobility sells to government customers, specifically municipalities and school districts. A separate business serves rental car companies, fleet management companies, and large fleet operators.",

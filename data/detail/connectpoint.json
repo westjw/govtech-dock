@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2026-10-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Connectpoint Launches Its Next Chapter with Expanded Executive Leadership Team",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://connectpoint.com/wp-content/uploads/2026/10/Press-Release-9.30_26_FINAL.pdf"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Connectpoint makes digital signage for transit, placed indoors and outdoors at bus stops, shelters, stations, and transit hubs. Its core product is a solar and battery-powered ePaper display showing real-time passenger information. The company describes itself as a provider of solar-powered ePaper signage across the U.S.",

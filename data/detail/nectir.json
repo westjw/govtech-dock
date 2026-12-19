@@ -1,4 +1,105 @@
 {
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Nectir on GSV TV: AI Improves Student Outcomes When Faculty Shape It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nectir.io/blog/nectir-on-gsv-tv-ai-improves-student-outcomes-when-faculty-shape-it"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Five Lessons From 14 Conferences This Fall",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nectir.io/blog/five-lessons-from-14-conferences-this-fall"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Meet Nectir\u2019s New Customer Success Manager \u2013 Mike!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nectir.io/blog/meet-nectirs-new-customer-success-manager-mike"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Mission First: 3 Lessons From St. Joseph by-the-Sea",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nectir.io/blog/st-josephs-ai-catholic-schools-webinar-recap"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How Catholic High Schools Can Introduce AI on Their Own Terms",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nectir.io/blog/how-catholic-high-schools-can-introduce-ai-on-their-own-terms"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Set Apart Students Who Landed Internships With AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nectir.io/blog/what-set-apart-students-who-landed-internships-with-ai"
+  },
+  {
+   "date": "2026-10-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "MapperGPT: From California to Community Colleges Nationwide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nectir.io/blog/mappergpt-from-california-to-community-colleges-nationwide"
+  },
+  {
+   "date": "2026-10-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Meet Nectir\u2019s New Head of People - Eric!",
+   "kind": "leadership",
+   "kind_rule": "New Head of",
+   "url": "https://www.nectir.io/blog/meet-nectirs-new-head-of-people---eric"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Meet Nectir\u2019s New Chief Operating Officer - Andrew!",
+   "kind": "leadership",
+   "kind_rule": "New Chief",
+   "url": "https://www.nectir.io/blog/meet-nectirs-new-chief-operating-officer---andrew"
+  },
+  {
+   "date": "2026-04-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Is Your Campus AI FERPA-Compliant? What Education Leaders Need to Know About AI and Student Data Privacy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nectir.io/blog/is-your-campus-ai-ferpa-compliant-what-education-leaders-need-to-know-about-ai-and-student-data-privacy"
+  },
+  {
+   "date": "2025-08-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How Los Angeles Pacific University Increased Student GPA by 7.5% (Peer-Reviewed Study)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nectir.io/blog/lapu-research-shows-nectir-increased-student-gpa-by-7-5-study"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Nectir provides custom AI assistants built from a school's own content, paired with a support team that trains and assists staff. For higher education, the assistants include Course Assistants, Career Coaches, and campus support tools tied to course material and the learning management system. For high schools, the product is an AI Assistant for every class, built by teachers and shaped by the school's own standards and values.",

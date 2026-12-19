@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Lowering the First Step in Career Exploration with Joe Fiveash",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.maialearning.com/blog/lowering-the-first-step-in-career-exploration-with-joe-fiveash"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Every Student Needs a College Application Strategy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.maialearning.com/blog/every-student-needs-a-college-application-strategy"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Helping Students Tell Their Stories and Take Ownership of Their Futures with Marnie Stockman and Nick Coniglio",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.maialearning.com/blog/helping-students-tell-their-stories-and-take-ownership-of-their-futures-with-marnie-stockman-and-nick-coniglio"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Understanding the Nuances of In-Demand Jobs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.maialearning.com/blog/understanding-the-nuances-of-in-demand-jobs"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Early Decision: A Strategic Advantage for Students Applying to Reach Schools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.maialearning.com/blog/early-decision-a-strategic-advantage-for-students-applying-to-reach-schools"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Employer-Sponsored College and Innovative Pathways to Success with Josh Hayes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.maialearning.com/blog/employer-sponsored-college-and-innovative-pathways-to-success-with-josh-hayes"
+  },
+  {
+   "date": "2026-11-03",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Early Action at several other institutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.maialearning.com/blog/early-action-is-becoming-the-new-normal-for-college-application-deadlines"
+  },
+  {
+   "date": "2026-07-23",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "AIM Framework Read more \ue809 Resources",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.maialearning.com/blog/aim-framework"
+  },
+  {
+   "date": "2026-01-08",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "MAP-IT Ebook Read more \ue809 Resources",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.maialearning.com/blog/map-it-ebook"
+  },
+  {
+   "date": "2025-10-07",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Checklist: Cut Your Cost of Attending College",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.maialearning.com/blog/checklist-cut-your-cost-of-attending-college"
+  },
+  {
+   "date": "2025-09-18",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Counseling Students Who Are Seeking Alternatives to 4-Year College",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.maialearning.com/blog/counseling-students-who-are-seeking-alternatives-to-4-year-college"
+  },
+  {
+   "date": "2025-09-04",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "MAP-IT Overview Read more \ue809 Resources",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.maialearning.com/blog/map-it"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "MaiaLearning offers a college and career readiness platform that provides students with personalized resources for education and career planning, including support for college applications, resume building, financial aid guidance, and academic planning tools. For schools and districts, the platform equips counselors with tools to track students and connects them with colleges and universities through virtual events. A related product called Pathfinders extends the offering into early career exploration for younger students.",

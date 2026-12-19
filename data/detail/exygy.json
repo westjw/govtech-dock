@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2025-08-20",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "What Government Agencies Need to Know About USWDS and Why Action Can\u2019t Wait",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://exygy.com/blog/what-government-agencies-need-to-know-about-uswds-and-why-action-cant-wait"
+  },
+  {
+   "date": "2025-05-06",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Open by Design: Building Better Government Through Open Source",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://exygy.com/blog/open-by-design"
+  },
+  {
+   "date": "2025-05-01",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Continuing to Do Good in Civic Tech During Challenging Times",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://exygy.com/blog/continuing-to-do-good-in-civic-tech-during-challenging-times"
+  },
+  {
+   "date": "2025-04-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Trauma-Informed Design with Rachael Dietkus",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://exygy.com/blog/trauma-informed-design-with-rachael-dietkus"
+  },
+  {
+   "date": "2025-03-31",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "How to Ask Better Questions with Mike Gifford",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://exygy.com/blog/how-to-ask-better-questions-with-mike-gifford"
+  },
+  {
+   "date": "2025-03-25",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Fair Housing in the Age of GenAI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://exygy.com/blog/mitigating-bias-and-discrimination-fair-housing-in-the-age-of-genai"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Exygy builds public sector solutions intended to simplify government technology for the people it serves. The company offers a way to access and administer government services, alongside a separate tool for finding and applying for affordable housing. Its first product, Bloom Housing, grew out of earlier work improving affordable housing access and now supports that work in more than one hundred cities nationwide.",

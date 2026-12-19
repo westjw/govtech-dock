@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "2027 healthcare outlook: Six priorities for health system leaders",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.infor.com/blog/2027-healthcare-outlook-six-priorities-for-health-system-leaders"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "og:published",
    "first_seen": "2026-12-14",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "Why technology flexibility is becoming hospitality's competitive advantage",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Growing without limits through Internal Mobility",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Moving healthcare interoperability from connection to action",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "Your most experienced employees are your AI advantage",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/resources/infor-pathway-case-management"
-  },
-  {
-   "date": "2026-12-06",
-   "date_source": "index-text",
-   "first_seen": "2026-12-06",
-   "headline": "Multi-entity finance: Why your spreadsheet is doing the job your software should be doing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.infor.com/blog/multi-entity-finance-management"
   }
  ],
  "profile": {

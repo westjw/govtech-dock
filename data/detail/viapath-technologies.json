@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-11-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "ViaPath Technologies, National PAL, and CypherWorx Partner on Trauma-Informed Training for Adults Supporting Justice-Impacted Youth",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.viapath.com/viapath-technologies-national-pal-and-cypherworx-partner-on-trauma-informed-training-for-adults-supporting-justice-impacted-youth/"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "ViaPath Technologies Partners with R1 Learning to Expand Access to Evidence-Based Education and Reentry Programming",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.viapath.com/viapath-technologies-partners-with-r1-learning-to-expand-access-to-evidence-based-education-and-reentry-programming/"
+  },
+  {
+   "date": "2026-10-20",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "From Access to Progress: How Purpose-Built Technology Supports Education and Rehabilitation in Corrections",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.viapath.com/from-access-to-progress-how-purpose-built-technology-supports-education-and-rehabilitation-in-corrections/"
+  },
+  {
+   "date": "2026-09-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "ViaPath Technologies Launches Threat Alert\u2122 to Help Correctional Facilities Improve Staff Safety and Emergency Response",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.viapath.com/viapath-technologies-launches-threat-alert-to-help-correctional-facilities-improve-staff-safety-and-emergency-response/"
+  },
+  {
+   "date": "2026-09-23",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "ViaPath Foundation Expands Support for Reentry, Education, and Safer Communities Through Grants to 22 Organizations Across 14 States",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.viapath.com/viapath-foundation-expands-support-for-reentry-education-and-safer-communities-through-grants-to-22-organizations-across-14-states/"
+  },
+  {
+   "date": "2026-08-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "ViaPath Technologies Expands Corrections Technology Portfolio with ViaPath Premises\u2122 Officer Device Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.viapath.com/viapath-technologies-expands-corrections-technology-portfolio-with-viapath-premises-officer-device-platform/"
+  },
+  {
+   "date": "2026-07-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "ViaPath Technologies Intelligence Services Supports ODRC Investigations Disrupting Drone-Assisted Contraband Operation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.viapath.com/viapath-technologies-intelligence-services-supports-odrc-investigations-disrupting-drone-assisted-contraband-operation/"
+  },
+  {
+   "date": "2026-06-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "ViaPath Technologies and CareerSafe Partner to Expand Safety and Job Training in Corrections Facilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.viapath.com/viapath-technologies-and-careersafe-partner-to-expand-safety-and-job-training-in-corrections-facilities/"
+  },
+  {
+   "date": "2026-06-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "From Phone Provider to Strategic Partner",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.viapath.com/from-phone-provider-to-strategic-partner/"
+  },
+  {
+   "date": "2026-05-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How Jessica Artz Built a Career Around HR That Earns Its Seat at the Table",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.viapath.com/how-jessica-artz-built-a-career-around-hr-that-earns-its-seat-at-the-table/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "ViaPath Technologies sells technology to correctional facilities, aimed at helping them operate more safely and effectively. The people it serves are incarcerated and formerly incarcerated individuals, their families, and the corrections sector.",

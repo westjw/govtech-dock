@@ -1,4 +1,42 @@
 {
+ "news": [
+  {
+   "date": "2026-10-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Improve Your Use-of-Force Reporting: 5 Lessons from a Ninth Circuit Ruling",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eforcesoftware.com/improving-use-of-force-reporting/"
+  },
+  {
+   "date": "2026-09-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Evaluating Public Safety AI Tools for RMS",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eforcesoftware.com/ai-buyers-checklist/"
+  },
+  {
+   "date": "2026-09-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Officer-in-the-Loop: Keep the Narrative Yours",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eforcesoftware.com/officer-in-the-loop-ai/"
+  },
+  {
+   "date": "2023-09-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why AI is here to stay, and what that means for your department.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eforcesoftware.com/why-ai-is-here-to-stay/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "EFORCE Software sells web-based software to law enforcement agencies, built to raise productivity and improve record quality. It also offers tools for corrections staff, which the company says were built by corrections staff. A further set of tools serves municipal courts. The company says it built its own suite of web-based software from the ground up on the idea that law enforcement software should be advanced but easy to use.",

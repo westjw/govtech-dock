@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-04-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Emphasys University, Evolved: An AI\u2011powered platform to reinforce learning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://emphasyspha.com/emphasys-university-evolved-an-ai-powered-platform-to-reinforce-learning/"
+  },
+  {
+   "date": "2025-02-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Emphasys Software Achieves SOC 2 Type 2 Compliance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://emphasyspha.com/emphasys-software-achieves-soc-2-type-2-compliance/"
+  },
+  {
+   "date": "2024-06-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Breaking News: HUD to revise HIP implementation schedule",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://emphasyspha.com/breaking-news-hud-to-revise-hip-implementation-schedule/"
+  },
+  {
+   "date": "2024-06-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Breaking News: NSPIRE-V Compliance Extended to October 1, 2025",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://emphasyspha.com/breaking-news-nspire-v-compliance-extended-to-october-1-2025/"
+  },
+  {
+   "date": "2024-03-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Jeff Cook Named General Manager and CEO at Emphasys Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://emphasyspha.com/jeff-cook-named-general-manager-and-ceo-at-emphasys-software/"
+  },
+  {
+   "date": "2024-02-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Emphasys Software Announces the Launch of the MyHousing Landlord Portal",
+   "kind": "product",
+   "kind_rule": "Announces the",
+   "url": "https://emphasyspha.com/emphasys-software-announces-the-launch-of-the-myhousing-landlord-portal/"
+  },
+  {
+   "date": "2023-11-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Emphasys Software Introduces Elite Insight Analytics",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://emphasyspha.com/emphasys-software-introduces-elite-insight-analytics/"
+  },
+  {
+   "date": "2023-06-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Emphasys Software Launches Mobile Work Order App for Apple and Android Devices",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://emphasyspha.com/emphasys-software-launches-mobile-work-order-app-for-apple-and-android-devices/"
+  },
+  {
+   "date": "2023-01-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Emphasys Launches a Learning Management Platform for the Public Housing Authority (PHA) Workforce",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://emphasyspha.com/emphasys-launches-a-learning-management-platform-for-the-public-housing-authority-pha-workforce/"
+  },
+  {
+   "date": "2022-09-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Emphasys Releases Mobile HQS: Inspections for iOS and Android",
+   "kind": "product",
+   "kind_rule": "Releases",
+   "url": "https://emphasyspha.com/emphasys-releases-mobile-hqs-inspections-for-ios-and-android/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Emphasys Software provides business software for public housing authorities dealing with complex HUD programs. Its product suite automates voucher issuance, tracks increment funding, and submits required HUD forms. A Property Management Suite handles housing offers, unit matching, rent runs, correspondence tracking, and certifications.",

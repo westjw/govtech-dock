@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "You\u2019ve adopted a new math program. Now what?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amplify.com/blog/educator-resources/youve-adopted-a-new-math-program-now-what/"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Early Literacy Progress Stalls: K\u20132 Reading Scores Unchanged from Last Year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amplify.com/blog/early-education-literacy/early-literacy-progress-stalls-k-2-reading-scores-unchanged-from-last-year/"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "A guide to data-informed 6\u20138 literacy instruction",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amplify.com/blog/middle-school-literacy/a-guide-to-data-informed-6-8-literacy-instruction/"
+  },
+  {
+   "date": "2026-10-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How to use an MTSS to support students with dyslexia",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amplify.com/blog/mtss/how-to-use-an-mtss-to-support-students-with-dyslexia/"
+  },
+  {
+   "date": "2026-10-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Six adaptive teaching tactics for classrooms that support all learners",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amplify.com/blog/educator-resources/six-adaptive-teaching-tactics-for-classrooms-that-support-all-learners/"
+  },
+  {
+   "date": "2026-10-08",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How problem-based learning can transform the math classroom",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amplify.com/blog/problem-based-learning/how-problem-based-learning-can-transform-the-math-classroom-new/"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "5 data signals that it\u2019s time to change your literacy curriculum",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amplify.com/blog/science-of-reading/5-data-signals-that-its-time-to-change-your-literacy-curriculum/"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Building a classroom that supports adolescent literacy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amplify.com/blog/middle-school-literacy/building-a-classroom-that-supports-adolescent-literacy/"
+  },
+  {
+   "date": "2026-09-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "K\u20135 literacy: How assessment data and classroom observations work together",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amplify.com/blog/assessment-intervention/k-5-literacy-how-assessment-data-and-classroom-observations-work-together/"
+  },
+  {
+   "date": "2024-12-31",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Science or literacy instruction? You don\u2019t ha...",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amplify.com/blog/science-or-literacy-instruction-you-dont-have-to-choose/"
+  },
+  {
+   "date": "2024-12-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Learning to read digitally vs. in print",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amplify.com/blog/learning-to-read-digitally-vs-in-print/"
+  },
+  {
+   "date": "2024-12-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Aligning MTSS to the Science of Reading: Five...",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amplify.com/blog/aligning-mtss-to-the-science-of-reading-five-critical-elements-of-a-research-based-system/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Amplify offers a set of K-12 literacy programs built around the Science of Reading, including core curriculum, screening, and intervention. Its catalog spans specific named programs for reading, Spanish literacy, middle school English, math, and science, each tied to grade bands such as PreK-5, K-8, or 3-5. The science offering combines investigations, literacy activities, and digital tools for K-8 classrooms.",

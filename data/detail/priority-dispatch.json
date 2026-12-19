@@ -1,4 +1,105 @@
 {
+ "news": [
+  {
+   "date": "2026-05-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Preparing EMS Agencies for Large-Scale International Events: Lessons from the FIFA World Cup, Qatar 2022",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prioritydispatch.net/blog/world-cup-in-qatar/?utm_source=rss&utm_medium=rss&utm_campaign=world-cup-in-qatar"
+  },
+  {
+   "date": "2025-09-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "A Year of Success with Protocol 41: How Four Centers Are Using It to Promote Compassion, Connection, and Change",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prioritydispatch.net/blog/success-protocol-41/?utm_source=rss&utm_medium=rss&utm_campaign=success-protocol-41"
+  },
+  {
+   "date": "2025-09-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Answering the Call: How Protocol 41 Is Transforming Suicide Prevention in Emergency Dispatch",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prioritydispatch.net/blog/protocol-41-transforming-emergency-dispatch/?utm_source=rss&utm_medium=rss&utm_campaign=protocol-41-transforming-emergency-dispatch"
+  },
+  {
+   "date": "2025-08-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "AI SkillLab: How It Works and How to Make it Work for Your Agency",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prioritydispatch.net/blog/how-ai-skilllab-works/?utm_source=rss&utm_medium=rss&utm_campaign=how-ai-skilllab-works"
+  },
+  {
+   "date": "2025-02-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "5 Emergency Call Center Best Practices",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prioritydispatch.net/blog/emergency-call-center-best-practices/?utm_source=rss&utm_medium=rss&utm_campaign=emergency-call-center-best-practices"
+  },
+  {
+   "date": "2025-02-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What is a PSAP? (Public Safety Answering Point)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prioritydispatch.net/blog/what-is-a-psap/?utm_source=rss&utm_medium=rss&utm_campaign=what-is-a-psap"
+  },
+  {
+   "date": "2025-01-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "4 Fire Dispatch Updates in FPDS v8.0 You Won\u2019t Want To Miss",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://prioritydispatch.net/blog/fire-dispatch-updates-fpds-8/?utm_source=rss&utm_medium=rss&utm_campaign=fire-dispatch-updates-fpds-8"
+  },
+  {
+   "date": "2024-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Fire Department Calltaking Systems: Full Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prioritydispatch.net/blog/fire-department-calltaking-systems/?utm_source=rss&utm_medium=rss&utm_campaign=fire-department-calltaking-systems"
+  },
+  {
+   "date": "2024-11-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "911 Software Your Communications Center Needs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prioritydispatch.net/blog/911-software-communications-center-needs/?utm_source=rss&utm_medium=rss&utm_campaign=911-software-communications-center-needs"
+  },
+  {
+   "date": "2024-10-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Support Our Heroes (And Their Hounds)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prioritydispatch.net/blog/how-support-heroes-hounds/?utm_source=rss&utm_medium=rss&utm_campaign=how-support-heroes-hounds"
+  },
+  {
+   "date": "2024-09-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "3 Ways PPDS Encourages a Better Relationship with Law Enforcement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prioritydispatch.net/blog/ppds-better-relationship-communication-law-enforcement/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Priority Dispatch sells ProQA, software for the Emergency Dispatch process, and the protocols that software runs on. Those protocols come from the International Academies of Emergency Dispatch, and the homepage lists current versions of MPDS, FPDS, PPDS and ECNS.",
