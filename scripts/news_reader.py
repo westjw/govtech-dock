@@ -371,10 +371,7 @@ def pool(companies: list, store: dict, idx: dict) -> tuple[list, dict]:
     return [(cid, g) for g in ("none_found", "unread") for cid in sorted(groups[g])], out_why
 
 
-def staged_ids(paths) -> set:
-    """Companies a staging file already read (not those a cap stopped or the model
-    failed to answer for, which are read again)."""
-    out = set()
+def _staged_rows(paths):
     files = []
     for p in paths or []:
         p = pathlib.Path(p)
@@ -385,9 +382,25 @@ def staged_ids(paths) -> set:
         except (OSError, ValueError):
             continue
         for row in (doc.get("rows") or []) if isinstance(doc, dict) else []:
-            if isinstance(row, dict) and row.get("id") and row.get("outcome") in READ_OUTCOMES:
-                out.add(row["id"])
-    return out
+            if isinstance(row, dict) and row.get("id"):
+                yield row
+
+
+def staged_ids(paths) -> set:
+    """Companies a staging file already read (not those a cap stopped or the model
+    failed to answer for, which are read again)."""
+    return {row["id"] for row in _staged_rows(paths) if row.get("outcome") in READ_OUTCOMES}
+
+
+def staged_cuts(paths) -> set:
+    """Companies whose answer a staging file shows CUT OFF at MAX_TOKENS: their
+    question is known not to fit, so a re-read asks it at llm.MAX_OUTPUT from the
+    start. Without this, a company whose second question a cap stopped (not_asked,
+    read again later) paid for the same cut-off call once more on every re-read
+    (review of 2026-12-19)."""
+    return {row["id"] for row in _staged_rows(paths)
+            if any(isinstance(a, dict) and a.get("tokens") == MAX_TOKENS
+                   and a.get("stop") == "max_tokens" for a in row.get("asks") or [])}
 
 
 # ------------------------------------------------------------------- a read --
@@ -412,7 +425,7 @@ def estimate(user: str, out_tokens: int = MAX_TOKENS) -> float:
     return llm.price(llm.DEFAULT_MODEL, (len(SYSTEM) + len(user)) // CHARS_PER_TOKEN + 1, out_tokens)
 
 
-def ask_once_more(c: dict, user: str, room) -> tuple:
+def ask_once_more(c: dict, user: str, room, first: int = MAX_TOKENS) -> tuple:
     """(items or None, why a cap stopped it or "", [{tokens, outcome, stop}] per call).
 
     ONE QUESTION, AND ONE MORE ONLY WHEN ITS ANSWER DID NOT FIT. ZOLL Medical's
@@ -421,27 +434,45 @@ def ask_once_more(c: dict, user: str, room) -> tuple:
     paid call came to nothing. Halving the page did not help (the link list, not
     the text, is most of the question, and a half still listed every link): nine
     calls, $0.48, nothing. The answer's size is bounded by its 25 items, so a cut-off
-    answer is asked once more with all the room llm.py allows, never in pieces."""
+    answer is asked once more with all the room llm.py allows, never in pieces.
+
+    `first`: llm.MAX_OUTPUT for a company a staging file already shows cut off at
+    MAX_TOKENS (staged_cuts) - one question, at the size known to be needed.
+
+    THIS CALL'S STOP REASON, NEVER THE LAST ONE'S. llm.ask sets LAST_STOP only when
+    an answer comes back; a call that failed on the network or the HTTP status left
+    the previous company's "max_tokens" in place, which paid for a second question
+    nobody needed and filed an overloaded API as a cut-off (review of 2026-12-19).
+    It is cleared before every call. And llm.py's own caps (MAX_CALLS, MAX_SPEND)
+    refusing the second question are a cap like room()'s: the row keeps the first
+    call's cost and the pages it saved, and is not_asked."""
     log = []
-    for cap in (MAX_TOKENS, llm.MAX_OUTPUT):
+    for cap in dict.fromkeys((first, llm.MAX_OUTPUT)):
         stop = room(estimate(user, cap))
         if stop:
             log.append({"tokens": cap, "outcome": "not_asked"})
             return None, stop, log
-        ans = llm.ask(SYSTEM, user, KIND, thinking=False, max_tokens=cap)
+        llm.LAST_STOP = ""
+        try:
+            ans = llm.ask(SYSTEM, user, KIND, thinking=False, max_tokens=cap)
+        except llm.Refused as exc:                # llm.py's own caps
+            log.append({"tokens": cap, "outcome": "not_asked"})
+            return None, str(exc), log
+        said = llm.LAST_STOP or ""
         items = ans.get("items") if isinstance(ans, dict) else None
         if isinstance(items, list):
             log.append({"tokens": cap, "outcome": "answered", "items": len(items)})
             return items, "", log
-        log.append({"tokens": cap, "outcome": "no_answer", "stop": llm.LAST_STOP})
-        if llm.LAST_STOP != "max_tokens":
+        log.append({"tokens": cap, "outcome": "no_answer", "stop": said})
+        if said != "max_tokens":
             break
     return None, "", log
 
 
-def read_company(c: dict, idx: dict, today: str, room) -> dict:
+def read_company(c: dict, idx: dict, today: str, room, first: int = MAX_TOKENS) -> dict:
     """One company: its newsrooms fetched, one question, the door, the spot check.
-    `room(est)` says why the next call may not be made, or ""."""
+    `room(est)` says why the next call may not be made, or "". `first`: the
+    question's output budget (ask_once_more)."""
     row = {"id": c["id"], "name": c.get("name"), "website": c.get("website"), "pages": [],
            "side": None, "kept": [], "dropped": [], "spot": [], "outcome": "",
            "calls": 0, "dollars": 0.0}
@@ -469,17 +500,19 @@ def read_company(c: dict, idx: dict, today: str, room) -> dict:
     user = prompt(c, pages, hrefs)
     before = llm.spent()
     try:
-        items, why, asks = ask_once_more(c, user, room)
+        items, why, asks = ask_once_more(c, user, room, first)
     finally:
         after = llm.spent()
         row["calls"], row["dollars"] = after[0] - before[0], round(after[1] - before[1], 4)
-    if len(asks) > 1:
+    # every question but a single one that fit is on the row: a cut at MAX_TOKENS is
+    # what staged_cuts reads, so a re-read does not pay for the same cut again
+    if len(asks) > 1 or (asks and asks[0].get("tokens") != MAX_TOKENS):
         row["asks"] = asks
     if why:                                   # a cap stopped the question: read it again later
         row["outcome"], row["why"] = "not_asked", why
         return row
     if items is None:
-        row["outcome"], row["stop"] = "no_answer", asks[-1].get("stop") or llm.LAST_STOP
+        row["outcome"], row["stop"] = "no_answer", asks[-1].get("stop") or ""
         return row
     row["answer"] = items
     g = ground(items, row["saved"]["texts"], row["saved"]["hrefs"], c, today)
@@ -504,7 +537,10 @@ def _save(doc: dict, out: pathlib.Path) -> None:
     os.replace(tmp, out)
 
 
-def run(ids: list, by_id: dict, idx: dict, out: pathlib.Path, max_usd: float, meta: dict) -> int:
+def run(ids: list, by_id: dict, idx: dict, out: pathlib.Path, max_usd: float, meta: dict,
+        cut: set | None = None) -> int:
+    """`cut`: companies a staging file shows cut off at MAX_TOKENS (staged_cuts),
+    asked at llm.MAX_OUTPUT from the start."""
     today = dt.date.today().isoformat()
     base = llm.spent()
     doc = {"tool": "news_reader", "format": FORMAT,
@@ -530,7 +566,8 @@ def run(ids: list, by_id: dict, idx: dict, out: pathlib.Path, max_usd: float, me
             row = {"id": cid, "outcome": "not_asked", "why": doc["stopped"]}
         else:
             try:
-                row = read_company(c, idx, today, room)
+                row = read_company(c, idx, today, room,
+                                   llm.MAX_OUTPUT if cid in (cut or ()) else MAX_TOKENS)
             except llm.Refused as exc:            # llm.py's own caps
                 row = {"id": cid, "outcome": "not_asked", "why": str(exc)}
             if row["outcome"] == "not_asked":
@@ -678,7 +715,8 @@ def main(argv: list | None = None) -> int:
     ap.add_argument("--size", type=int, default=10, help="companies in a batch (default 10)")
     ap.add_argument("--out", help="the staging file a read writes, outside the repository")
     ap.add_argument("--skip-staged", dest="skip_staged", nargs="+", metavar="PATH", default=[],
-                    help="leave out companies these staging files (or folders of them) already read")
+                    help="leave out companies these staging files (or folders of them) already read; "
+                         "one they show cut off is asked at the full output budget")
     ap.add_argument("--max-usd", dest="max_usd", help=f"dollars this read may spend (default {MAX_USD:.2f})")
     ap.add_argument("--write", action="store_true", help="with --land: write data/news.json")
     a = ap.parse_args(argv)
@@ -750,7 +788,7 @@ def main(argv: list | None = None) -> int:
               "and no staging file was written")
         return 0
     print(f"{meta['label']}: {len(ids)} companies, at most ${max_usd:.2f}")
-    return run(ids, by_id, idx, out, max_usd, meta)
+    return run(ids, by_id, idx, out, max_usd, meta, staged_cuts(a.skip_staged))
 
 
 if __name__ == "__main__":

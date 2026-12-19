@@ -125871,6 +125871,118 @@ def check_news_reader_asks_a_cut_off_answer_once_more() -> int:
     return errors
 
 
+def check_news_reader_asks_again_only_on_its_own_cut() -> int:
+    """THE SECOND QUESTION IS DECIDED BY THIS CALL, PRICED AT ITS OWN SIZE, AND PAID
+    FOR ONCE (review of 2026-12-19).
+
+    - llm.ask sets LAST_STOP only when an answer comes back. A call that failed on
+      the network, with the last company's "max_tokens" still in LAST_STOP, is
+      asked once, and its row does not say it was cut off.
+    - The cap check for the second question is priced at llm.MAX_OUTPUT, not at
+      MAX_TOKENS: room for 6,000 tokens and not for 8,000 asks nothing more.
+    - llm.py's own cap refusing the second question leaves the row not_asked
+      WITH the first call's cost and the pages it saved.
+    - A staging file showing a cut at MAX_TOKENS: a re-read with --skip-staged asks
+      at llm.MAX_OUTPUT from the start, one call."""
+    import llm
+    import news_reader as nr
+    errors = 0
+    keep_stop = llm.LAST_STOP
+    text, hrefs, answer = _nr_page()
+    user = "COMPANY: Acme\n" + "x" * 4000
+    try:
+        # a stale cut-off from the last company: one call, no cut on the log
+        caps = []
+
+        def failed(system, user, kind, *, thinking, model=llm.DEFAULT_MODEL, max_tokens=4000, tools=None):
+            caps.append(max_tokens)
+            return None                                    # LAST_STOP untouched, as llm.ask does
+        keep_ask = llm.ask
+        try:
+            llm.ask = failed
+            llm.LAST_STOP = "max_tokens"
+            items, why, log = nr.ask_once_more(_nr_company(), user, lambda est: "")
+        finally:
+            llm.ask = keep_ask
+        if caps != [nr.MAX_TOKENS] or any(a.get("stop") == "max_tokens" for a in log):
+            errors += fail(f"news reader: a failed call read the last company's cut-off: asked "
+                           f"{caps}, log {log}")
+        # room for the first question's size and not the second's: nothing more is asked
+        fits = nr.estimate(user, nr.MAX_TOKENS)
+        if not fits < nr.estimate(user, llm.MAX_OUTPUT):
+            errors += fail("news reader: the second question's estimate is no bigger than the first's")
+        caps = []
+
+        def cut(system, user, kind, *, thinking, model=llm.DEFAULT_MODEL, max_tokens=4000, tools=None):
+            caps.append(max_tokens)
+            llm.LAST_STOP = "max_tokens"
+            return None
+        try:
+            llm.ask = cut
+            items, why, log = nr.ask_once_more(_nr_company(), user,
+                                               lambda est: "" if est <= fits + 1e-9 else "over the cap")
+        finally:
+            llm.ask = keep_ask
+        if caps != [nr.MAX_TOKENS] or why != "over the cap" or \
+                [a.get("outcome") for a in log] != ["no_answer", "not_asked"]:
+            errors += fail(f"news reader: the second question was priced at the first's size: asked "
+                           f"{caps}, why {why!r}, log {log}")
+        # llm.py's cap on the second question; then a re-read of the staged cut
+        for case in ("refused", "reread"):
+            with _nr_sandbox() as st:
+                st["key"] = "x" * 8
+                st["pages"][_nr_href("")] = (text, hrefs)
+                caps = []
+
+                def ask(system, user, kind, *, thinking, model=llm.DEFAULT_MODEL, max_tokens=4000,
+                        tools=None, _case=case):
+                    caps.append(max_tokens)
+                    if _case == "refused" and max_tokens >= llm.MAX_OUTPUT:
+                        raise llm.Refused(f"{llm.MAX_CALLS} calls this run, at the cap of {llm.MAX_CALLS}")
+                    llm._calls += 1
+                    llm._spent += 0.0123
+                    if max_tokens >= llm.MAX_OUTPUT:
+                        llm.LAST_STOP = "end_turn"
+                        return {"items": answer}
+                    llm.LAST_STOP = "max_tokens"
+                    return None
+                llm.ask = ask
+                first = st["tmp"] / "first.json"
+                if case == "reread":
+                    # what a capped read staged: cut at MAX_TOKENS, then not asked
+                    first.write_text(json.dumps({"rows": [{
+                        "id": "nr-acme", "outcome": "not_asked", "why": "past --max-usd",
+                        "asks": [{"tokens": nr.MAX_TOKENS, "outcome": "no_answer", "stop": "max_tokens"},
+                                 {"tokens": llm.MAX_OUTPUT, "outcome": "not_asked"}]}]}))
+                    if nr.staged_cuts([st["tmp"]]) != {"nr-acme"} or nr.staged_ids([first]):
+                        errors += fail("news reader: staged_cuts does not find the staged cut, or "
+                                       "staged_ids takes a not_asked row as read")
+                out = st["tmp"] / "stage.json"
+                argv = ["--ids", "nr-acme", "--out", str(out), "--max-usd", "1"]
+                if case == "reread":
+                    argv += ["--skip-staged", str(first)]
+                with contextlib.redirect_stdout(io.StringIO()):
+                    nr.main(argv)
+                doc = json.loads(out.read_text()) if out.exists() else {}
+                row = (doc.get("rows") or [{}])[0]
+                if case == "refused":
+                    if caps != [nr.MAX_TOKENS, llm.MAX_OUTPUT] or row.get("outcome") != "not_asked" \
+                            or row.get("calls") != 1 or round(row.get("dollars") or 0, 4) != 0.0123 \
+                            or not (row.get("saved") or {}).get("texts") \
+                            or "calls this run" not in str(row.get("why")) or not doc.get("stopped"):
+                        errors += fail(f"news reader: llm.py's cap on the second question lost the "
+                                       f"first call's row: asked {caps}, {row.get('outcome')}, calls "
+                                       f"{row.get('calls')}, ${row.get('dollars')}, why {row.get('why')!r}")
+                elif caps != [llm.MAX_OUTPUT] or row.get("outcome") != "items" \
+                        or [a.get("tokens") for a in row.get("asks") or []] != [llm.MAX_OUTPUT]:
+                    errors += fail(f"news reader: a staged cut was paid for again: asked {caps}, "
+                                   f"{row.get('outcome')}, asks {row.get('asks')}")
+            errors += 1 if st.get("leaked") else 0
+    finally:
+        llm.LAST_STOP = keep_stop
+    return errors
+
+
 def check_news_reader_with_no_key_asks_nothing() -> int:
     """NO KEY IS NOT AN ERROR, AND IT COSTS NOTHING (llm.py's rule): a read with
     no key fetches nothing, asks nothing, writes no staging file and says so. A
@@ -126869,6 +126981,22 @@ def _np_no_host(host: str, how: str = "dns"):
             f"(Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] "
             f"certificate verify failed: Hostname mismatch, certificate is not valid for "
             f"'{host}'.\")))")
+    # A HOST THAT IS THERE AND TURNS THE CRAWLER AWAY, built as requests and
+    # urllib3 build them: it took the connection and reset it, hung up without
+    # an answer, or broke off the TLS handshake
+    import http.client
+    import ssl
+    import urllib3.exceptions as u3
+    if how == "reset":
+        return requests.exceptions.ConnectionError(u3.ProtocolError(
+            "Connection aborted.", ConnectionResetError(54, "Connection reset by peer")))
+    if how == "hangup":
+        return requests.exceptions.ConnectionError(u3.ProtocolError(
+            "Connection aborted.", http.client.RemoteDisconnected(
+                "Remote end closed connection without response")))
+    if how == "alert":
+        return requests.exceptions.SSLError(u3.MaxRetryError(None, "/", u3.SSLError(ssl.SSLError(
+            1, "[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure"))))
     return requests.exceptions.ReadTimeout(
         f"HTTPSConnectionPool(host='{host}', port=443): Read timed out. (read timeout=20)")
 
@@ -126890,6 +127018,12 @@ def check_the_probe_finds_a_blog_on_its_own_subdomain() -> int:
     if root not in fp.subdomain_roots(_NP_A) or fp.is_home(root, _NP_A):
         errors += fail(f"probe: {root} is not a subdomain guess for {_NP_A}, or is taken for "
                        f"its homepage ({fp.subdomain_roots(_NP_A)})")
+    # a website already on such a subdomain, or an address, gets no guesses
+    # (blog.news.<x>, news.10.0.0.1 would be counted requests for nothing)
+    for site in (_NP_BLOG, "https://news.probe-acme-fixture.com/", "https://10.0.0.1",
+                 "https://probe-acme-fixture.com:8443/", "https://localhost/"):
+        if fp.subdomain_roots(site):
+            errors += fail(f"probe: {site} gets subdomain guesses {fp.subdomain_roots(site)}")
     idx = {"np-acme": {"website": _NP_A, "no_news_page": True, "news": [], "about": [],
                        "fetched_on": "2026-10-01", "unread": None, "unread_on": None}}
     with _np_sandbox(index=idx) as st:
@@ -126965,15 +127099,21 @@ def check_a_missing_subdomain_does_not_stop_the_probe() -> int:
             if f"https://{h}/robots.txt" not in st["asked"]:
                 errors += fail(f"probe: the subdomain {h} was never asked")
     errors += len(st["leaked"])
-    # a subdomain that connected and then hung: it is there; the site stops
-    with _np_sandbox() as st:
-        st["dead"][subs[0]] = _np_no_host(subs[0], "timeout")
-        st["web"][later] = (200, _np_page(_NP_A, 4))
-        res = fp.probe_news(_np_company())
-        if not res["stop"] or res["found"] or later in st["asked"]:
-            errors += fail(f"probe: a read timeout on a guessed subdomain did not stop the site "
-                           f"(stop {res['stop']!r}, found {res['found']!r})")
-    errors += len(st["leaked"])
+    # a subdomain that connected and then hung, reset the connection, hung up
+    # without an answer, or broke off the TLS handshake: it is there and turned
+    # us away (a bot wall does exactly this); the site stops. requests calls
+    # every one of them a ConnectionError, so the class alone cannot say
+    # (review of 2026-12-19: a reset was filed 'no such host').
+    for how in ("timeout", "reset", "hangup", "alert"):
+        with _np_sandbox() as st:
+            st["dead"][subs[0]] = _np_no_host(subs[0], how)
+            st["web"][later] = (200, _np_page(_NP_A, 4))
+            res = fp.probe_news(_np_company())
+            if not res["stop"] or res["found"] or later in st["asked"] \
+                    or any(h in u for h in subs[1:] for u in st["asked"]):
+                errors += fail(f"probe: a guessed subdomain that is there and said no ({how}) did "
+                               f"not stop the site (stop {res['stop']!r}, found {res['found']!r})")
+        errors += len(st["leaked"])
     # a subdomain that redirects to the site's own host, where the connection
     # fails: the failure is the site's own host's, and stops it
     with _np_sandbox() as st:
@@ -126995,12 +127135,73 @@ def check_a_missing_subdomain_does_not_stop_the_probe() -> int:
                            f"site at once (stop {res['stop']!r}, "
                            f"{len(_np_own(st, _NP_A, robots_too=True))} request(s))")
     errors += len(st["leaked"])
-    if not fp.absent_host(ats.AtsError("network error: robots.txt on blog.x.com did not "
-                                       "answer (ConnectionError)")) \
+    def chained(exc):
+        try:
+            raise ats.AtsError("network error: robots.txt on blog.x.com did not answer "
+                               f"({type(exc).__name__})") from exc
+        except ats.AtsError as e:
+            return e
+    for how, want in (("dns", True), ("refused", True), ("tls", True), ("timeout", False),
+                      ("reset", False), ("hangup", False), ("alert", False)):
+        if fp.absent_host(chained(_np_no_host("blog.x.com", how))) is not want:
+            errors += fail(f"absent_host: robots.py's verdict over a {how} said "
+                           f"{not want}, want {want}")
+    # robots.py's bare words with nothing under them do not say which: the site stops
+    if fp.absent_host(ats.AtsError("network error: robots.txt on blog.x.com did not "
+                                   "answer (ConnectionError)")) \
             or fp.absent_host(ats.AtsError("HTTP 403 for https://blog.x.com/")) \
             or fp.absent_host(None):
-        errors += fail("absent_host: robots.py's 'did not answer (ConnectionError)' is a host "
-                       "that is not there; a 403 or nothing at all is not")
+        errors += fail("absent_host: a bare '(ConnectionError)', a 403 or nothing at all is "
+                       "taken for a host that is not there")
+    return errors
+
+
+def check_a_site_that_spends_its_own_clock_is_recorded_as_probed() -> int:
+    """THE SITE'S OWN CLOCK IS NOT THE RUN'S DEADLINE. A probe the run's deadline
+    cut is not a look at the site: nothing is recorded and it is asked again
+    next run. But a site slow enough to spend its own VISIT_CAP share would spend
+    it on every run - asked two dozen requests each time and never recorded
+    (review of 2026-12-19). A probe that asked anything before its site's clock
+    ran out is recorded as looked at (news_probed_on, news_probe_v, a note that
+    says so); one that asked nothing (the visit used the share) is not."""
+    import fetch_profiles as fp
+    errors = 0
+    today = dt.date.today().isoformat()
+    site_said = f"not fetched: this site had used its {fp.VISIT_CAP}s of the sweep"
+    keep = fp._out_of_time
+    idx = {"np-acme": {"website": _NP_A, "no_news_page": True, "news": [], "about": [],
+                       "fetched_on": "2026-10-01", "unread": None, "unread_on": None}}
+    try:
+        for case in ("site", "run", "site at once"):
+            with _np_sandbox(index=idx) as st:
+                said = fp.BUDGET_SPENT if case == "run" else site_said
+                after = 0 if case == "site at once" else 6
+                fp._out_of_time = lambda: said if len(st["asked"]) >= after else None
+                st["web"][f"{_NP_A}/company/newsroom"] = (200, _np_page(_NP_A, 4))
+                res = fp.probe_news(_np_company())
+                if res["found"] or (case == "run") != res["cut"] or \
+                        (case == "run") == bool(res["clock"]):
+                    errors += fail(f"probe, {case} clock: found {res['found']!r}, cut {res['cut']}, "
+                                   f"clock {res['clock']!r}")
+                if case == "site" and (not res["requests"] or "were spent" not in res["why"]):
+                    errors += fail(f"probe: a site whose clock ran out does not say so "
+                                   f"({res['requests']} request(s): {res['why'][:120]})")
+                st["asked"].clear()
+                st["run"]("--probe-news", "--write")
+                e = st["index_now"]().get("np-acme") or {}
+                stamped = e.get("news_probed_on") == today and e.get("news_probe_v") == fp.PROBE_VERSION
+                if stamped is not (case == "site"):
+                    errors += fail(f"probe --write, {case} clock: recorded as probed {stamped} "
+                                   f"(on {e.get('news_probed_on')!r}, v {e.get('news_probe_v')!r}, "
+                                   f"note {str(e.get('news_probe_note'))[:80]!r})")
+                if case == "site" and "were spent" not in str(e.get("news_probe_note")):
+                    errors += fail(f"probe --write: the note does not say the site's clock ran out "
+                                   f"({e.get('news_probe_note')!r})")
+                if case == "site" and fp.reprobe(e):
+                    errors += fail("probe: a site whose own clock ran out is re-probed at once")
+            errors += len(st["leaked"])
+    finally:
+        fp._out_of_time = keep
     return errors
 
 

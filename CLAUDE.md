@@ -4098,7 +4098,8 @@ Drops are reason codes (`url_not_on_page`, `url_is_home_page`, `url_shared`,
 
 TWO STEPS, ONLY THE FIRST COSTS MONEY. A read (`--batch N --size 10 --out FILE` or `--ids
 a,b --out FILE`, `--max-usd`, default $1.00, never past llm.py's caps; `--skip-staged
-DIR` leaves out companies already staged) writes a staging file OUTSIDE the repository
+DIR` leaves out companies already staged, and asks one whose staged answer was cut off at
+`MAX_TOKENS` at `llm.MAX_OUTPUT` from the start) writes a staging file OUTSIDE the repository
 - the flattened page texts, links, the raw answer, kept/dropped, side, spot results,
 calls and dollars from `llm.spent()` - and never touches data/. With no key it fetches
 and asks nothing and says so. `--land FILE...` (look first; `--write` to write) asks no
@@ -4144,7 +4145,12 @@ request - and is recorded, never retried around; a site whose homepage already r
 (403, 429, robots.txt) is not probed. A GUESSED SUBDOMAIN that is not there (no such name,
 connection refused, a certificate for another host, no connection in time: `absent_host`,
 and only when the failing hop is on that subdomain) is noted and the next address asked;
-its 202/403/429/5xx or robots.txt refusal (asked per host) stops the whole site. `--write` merges into the record (about pages,
+"not there" is read from the connect phase under the failure, never from requests'
+ConnectionError class, so a subdomain that resets the connection, hangs up, times out on
+the read or breaks off the TLS handshake (a bot wall) stops the site like its
+202/403/429/5xx or robots.txt refusal (asked per host). A site whose OWN `VISIT_CAP`
+share ran out mid-probe is recorded as probed (note "the site's 300s were spent"); only the
+run's deadline, or a share the visit before it used up, leaves it unrecorded. `--write` merges into the record (about pages,
 website, every field kept), sets `no_news_page` false, `news_probed_on`,
 `news_probe_method` (sitemap / path / feed), moves a homepage `unread` to
 `homepage_unread` (news.extract reads `unread` as "nothing answered"), and the committed
@@ -4185,7 +4191,8 @@ Checks: `check_the_probe_*`, `check_a_refusal_stops_the_probe_at_that_site`,
 `check_a_missing_subdomain_does_not_stop_the_probe`,
 `check_a_refusal_on_a_subdomain_stops_the_whole_site`,
 `check_the_worklist_reprobes_what_an_older_probe_missed`,
-`check_the_wider_probe_holds_its_request_cap`.
+`check_the_wider_probe_holds_its_request_cap`,
+`check_a_site_that_spends_its_own_clock_is_recorded_as_probed`.
 
 ## For exhibitors: what a seller needs to get on a floor (owner, 2026-10-27)
 

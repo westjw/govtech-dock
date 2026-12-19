@@ -811,15 +811,24 @@ NEWS_LANDING = re.compile(r"/(press-room|pressroom|press-center|media-center|med
 # index said "HTTP 202"): the crawler's name is not being served, and asking
 # more addresses of the same wall is getting around it, not reading.
 STOP_SAID = re.compile(r"\bHTTP (202|403|429|5\d\d)\b|robots\.txt|^network error", re.I)
-# A GUESSED SUBDOMAIN THAT IS NOT THERE, as the network says it (requests'
-# words, and robots.py's "did not answer (ConnectionError)"): no such name, a
-# refused connection, a certificate for another host, no connection in time.
-# Not a read that timed out: that host is there and did not answer.
+# A GUESSED SUBDOMAIN THAT IS NOT THERE, as the network says it in the CONNECT
+# PHASE: no such name, a refused connection, a certificate for another host, no
+# connection in time. Decided from the exceptions under the fetch's failure
+# (absent_host), and from their words only where no type tells. NOT requests'
+# ConnectionError as such: that class also covers a host that took the
+# connection and then reset it or hung up, and a TLS handshake the host broke
+# off - which is how many bot walls turn a crawler away (review of
+# 2026-12-19). Those are a host that is there and said no: THERE_SAID, and
+# they stop the site.
 ABSENT_SAID = re.compile(r"NameResolution|Failed to resolve|Name or service not known|"
                          r"nodename nor servname|getaddrinfo|No address associated|"
-                         r"Connection refused|NewConnectionError|SSLError|SSL: |"
+                         r"Connection refused|NewConnectionError|"
                          r"CERTIFICATE_VERIFY_FAILED|certificate verify failed|"
-                         r"ConnectTimeout|\((ConnectionError|SSLError|ConnectTimeout)\)", re.I)
+                         r"ConnectTimeout|Connection to \S+ timed out", re.I)
+THERE_SAID = re.compile(r"Connection aborted|Connection reset|RemoteDisconnected|"
+                        r"closed connection without response|Read timed out|ReadTimeout|"
+                        r"ProtocolError|ProxyError|Unable to connect to proxy|"
+                        r"_ALERT_|handshake failure|Broken pipe", re.I)
 HOMEPAGE_REFUSED = re.compile(r"\bHTTP (202|403|429)\b|robots\.txt asks", re.I)
 
 
@@ -853,24 +862,70 @@ def stop_reason(exc) -> str | None:
     return f"HTTP {m.group(1)}" if m.group(1) else said[:100]
 
 
+def _failure_chain(exc, most: int = 24) -> list:
+    """Every exception under one failure: its cause and context, urllib3's
+    MaxRetryError.reason, and an exception handed to another as an argument
+    (requests' ConnectionError(MaxRetryError), urllib3's
+    ProtocolError('Connection aborted.', ConnectionResetError))."""
+    out, todo, seen = [], [exc], set()
+    while todo and len(out) < most:
+        e = todo.pop(0)
+        if not isinstance(e, BaseException) or id(e) in seen:
+            continue
+        seen.add(id(e))
+        out.append(e)
+        todo += [e.__cause__, e.__context__, getattr(e, "reason", None)]
+        todo += [x for x in getattr(e, "args", ()) if isinstance(x, BaseException)]
+    return out
+
+
+def _connect_types() -> tuple[tuple, tuple]:
+    """(the types that say a host is there - it took the connection, or broke
+    off the TLS handshake - and the types that say it is not)."""
+    import http.client
+    import socket
+    import ssl
+    import requests
+    import urllib3.exceptions as u3
+    there = (requests.exceptions.ReadTimeout, u3.ReadTimeoutError, u3.ProtocolError,
+             ConnectionResetError, ConnectionAbortedError, BrokenPipeError,
+             http.client.RemoteDisconnected, requests.exceptions.ProxyError, u3.ProxyError)
+    # (NameResolutionError is urllib3 2's; under 1.26 a DNS failure is a NewConnectionError)
+    gone = (socket.gaierror, getattr(u3, "NameResolutionError", u3.NewConnectionError), u3.NewConnectionError,
+            u3.ConnectTimeoutError, requests.exceptions.ConnectTimeout,
+            ConnectionRefusedError, ssl.SSLCertVerificationError)
+    return there, gone
+
+
 def absent_host(exc) -> bool:
     """Whether a fetch failed because its host is not there at all - no such
     name, a refused connection, a certificate for another host, no connection
     in time - as against a host that answered and said no (a status, a
-    robots.txt refusal) or connected and then hung (a read timeout). Only
-    ever asked of a GUESSED subdomain: on the site's own host the same
-    failure stops the site."""
+    robots.txt refusal), took the connection and then reset it, hung up or
+    hung (a read timeout), or broke off the TLS handshake. Only ever asked of
+    a GUESSED subdomain: on the site's own host the same failure stops the
+    site.
+
+    DECIDED BY THE CONNECT PHASE, never by requests' ConnectionError class:
+    that class also covers a reset, a remote disconnect and every SSL error,
+    and a bot wall that resets the crawler's connection was filed as 'no such
+    host' while the probe asked fifteen more addresses (review of
+    2026-12-19). Anything in the chain saying a connection was made wins; a
+    failure with no type that tells is read by its words, and one whose words
+    do not tell either (robots.py's bare "(ConnectionError)") stops the site."""
     if exc is None or not str(stop_reason(exc) or "").startswith("network error"):
         return False
-    import requests
-    e, seen = exc, 0
-    while e is not None and seen < 8:
-        if isinstance(e, requests.exceptions.ReadTimeout):
+    import ssl
+    chain = _failure_chain(exc)
+    there, gone = _connect_types()
+    for e in chain:
+        if isinstance(e, there) or (isinstance(e, ssl.SSLError)
+                                    and not isinstance(e, ssl.SSLCertVerificationError)):
             return False
-        if isinstance(e, requests.exceptions.ConnectionError):
-            return True
-        e, seen = e.__cause__ or e.__context__, seen + 1
-    return bool(ABSENT_SAID.search(str(exc)))
+    if any(isinstance(e, gone) for e in chain):
+        return True
+    said = " | ".join(str(e) for e in chain)
+    return not THERE_SAID.search(said) and bool(ABSENT_SAID.search(said))
 
 
 def subdomain_roots(site: str) -> list[str]:
@@ -939,14 +994,16 @@ def probe_news(company: dict, home: str | None = None) -> dict:
     `home`: the homepage text's sha when one is on file (home_sha); a page
     with the same text is the homepage, whatever address answered with it.
 
-    Returns {found, method, articles, feed, requests, stop, cut, why, news,
-    feed, feed_notes}: `found` the newsroom's address (None when nothing was
-    taken), `method` sitemap / path / feed, `news` the pages exactly as
+    Returns {found, method, articles, feed, requests, stop, cut, clock, why,
+    news, feed, feed_notes}: `found` the newsroom's address (None when
+    nothing was taken), `cut` the run's deadline cut it, `clock` what the
+    site's own VISIT_CAP share said when it ran out, `method` sitemap /
+    path / feed, `news` the pages exactly as
     visit() would hold them (the newsroom, then its articles flagged
     from_index). Fetches; never writes."""
     site = (company.get("website") or "").strip()
     res = {"found": None, "method": None, "articles": 0, "feed": False,
-           "requests": 0, "stop": None, "cut": False, "why": "", "news": []}
+           "requests": 0, "stop": None, "cut": False, "clock": "", "why": "", "news": []}
     if not site:
         res["why"] = "no website on file"
         return res
@@ -971,14 +1028,25 @@ def probe_news(company: dict, home: str | None = None) -> dict:
             raise Spent(f"the probe's {PROBE_REQUESTS} requests for this site are spent")
         res["requests"] += 1
 
+    # TWO CLOCKS, TOLD APART. The run's deadline (BUDGET_SPENT) cutting a probe
+    # is not a look at the site: `cut`, nothing recorded, asked again next run.
+    # The SITE'S OWN share (VISIT_CAP) running out is: a site slow enough to use
+    # it up would use it up on every run, and was asked two dozen requests a run
+    # and never recorded (review of 2026-12-19). That is `clock`, and a probe
+    # that asked anything before it ran out is recorded as looked at.
+    def timed_out(said) -> bool:
+        said = str(said or "")
+        if said == BUDGET_SPENT:
+            res["cut"] = True
+        elif said.startswith("not fetched:"):
+            res["clock"] = res["clock"] or said
+        return bool(res["cut"] or res["clock"])
+
     def spend() -> bool:
         """Whether another address may be asked (counted() counts it)."""
-        if res["stop"] or res["cut"] or res["requests"] >= PROBE_REQUESTS:
+        if res["stop"] or res["cut"] or res["clock"] or res["requests"] >= PROBE_REQUESTS:
             return False
-        if _out_of_time():
-            res["cut"] = True
-            return False
-        return True
+        return not timed_out(_out_of_time())
 
     def stopped(at: str, why: str | None) -> bool:
         if why:
@@ -1045,7 +1113,7 @@ def probe_news(company: dict, home: str | None = None) -> dict:
             hops.append(u)
         pg = grab(url, keep_html=True, may=hop, report=r)
         if str(pg.get("unread") or "").startswith("not fetched:"):
-            res["cut"] = True                      # the clock, not the site
+            timed_out(pg["unread"])                # a clock, not the site
             return False
         # A GUESSED SUBDOMAIN THAT IS NOT THERE: the failure came on the
         # guessed host itself (the last hop asked was on it - a redirect from
@@ -1107,7 +1175,7 @@ def probe_news(company: dict, home: str | None = None) -> dict:
             todo.append(u)
     seen_maps: set = set()
     cands: list[str] = []
-    while todo and len(seen_maps) < PROBE_SITEMAP_READS and not res["stop"]:
+    while todo and len(seen_maps) < PROBE_SITEMAP_READS and not res["stop"] and spend():
         u = todo.pop(0)
         if u in seen_maps:
             continue
@@ -1143,7 +1211,7 @@ def probe_news(company: dict, home: str | None = None) -> dict:
         places[PROBE_SUBDOMAINS_AT:PROBE_SUBDOMAINS_AT] = [
             (u, "subdomain", True) for u in subdomain_roots(site)]
         for u, method, guess in places:
-            if res["stop"] or res["cut"] or res["requests"] >= PROBE_REQUESTS:
+            if res["stop"] or res["cut"] or res["clock"] or res["requests"] >= PROBE_REQUESTS:
                 break
             if judge(u, method, guess):
                 break
@@ -1152,6 +1220,8 @@ def probe_news(company: dict, home: str | None = None) -> dict:
         if not res["why"]:
             res["why"] = ("; ".join(notes[:4]) or "nothing answered") + \
                 f" ({res['requests']} request(s))"
+            if res["clock"]:
+                res["why"] = f"the site's {VISIT_CAP}s were spent: {res['why']}"
         return res
 
     # 3. THE ARTICLE HOP AND THE FEED, exactly as visit() takes them.
@@ -1445,9 +1515,12 @@ def probe_main(a, companies: list, idx: dict) -> int:
                         continue
                 elif a.write:
                     body = load(cid)
-                if res["cut"]:
-                    tally["cut by the budget"] += 1
-                    print(f"  {cid[:30]:32} cut by the run's budget; asked again next run")
+                if res["cut"] or (res.get("clock") and not res["requests"] and not res["found"]):
+                    # (a site whose share the visit used up was not probed at all:
+                    # asked again next run, with no visit before it)
+                    tally["cut by the budget" if res["cut"] else "cut by the site's clock"] += 1
+                    print(f"  {cid[:30]:32} cut by the {'run' if res['cut'] else 'site'}'s "
+                          f"clock; asked again next run")
                     continue
                 if res["found"]:
                     tally[f"found ({res['method']})"] += 1
@@ -1458,7 +1531,9 @@ def probe_main(a, companies: list, idx: dict) -> int:
                         rec, idx[cid] = probe_record(by_id[cid], body, entry, res, stamp)
                         save(rec)
                 else:
-                    tally["stopped by the site" if res["stop"] else "none found"] += 1
+                    tally["stopped by the site" if res["stop"]
+                          else "none found (site clock spent)" if res.get("clock")
+                          else "none found"] += 1
                     print(f"  {cid[:30]:32} {'STOP ' if res['stop'] else 'none '} {res['why'][:110]}")
                     if a.write and entry is not None:
                         idx[cid] = {**entry, "news_probed_on": stamp,
