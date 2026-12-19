@@ -125814,6 +125814,82 @@ def check_the_merge_keeps_reader_items_through_a_sweep() -> int:
     return errors
 
 
+def check_news_reader_splits_an_answer_cut_off() -> int:
+    """A CUT-OFF ANSWER IS ASKED AGAIN IN PIECES, NOT LOST.
+
+    ZOLL Medical's newsroom (12-19) listed more dated items than one answer's
+    max_tokens holds: the JSON was cut off and the paid call came to nothing.
+    An answer cut off at max_tokens is asked again page by page, then in halves
+    of a page, and every piece's items meet the same door against the WHOLE
+    page. An answer that failed any other way is not asked again. A cap that
+    stops a piece stops the company (not_asked, read again later) and the run.
+    The seam's item, asked twice, is kept once, with its whole headline."""
+    import llm
+    import news_reader as nr
+    errors = 0
+    words = ["Signal", "Harbor", "Ridge", "Canyon", "Meadow", "Summit", "Valley", "Prairie",
+             "Lantern", "Beacon", "Orchard", "Granite"]
+    heads = [f"Acme Brings {w} County A New Fare System" for w in words]
+    urls = [_nr_href(f"acme-brings-{w.lower()}-county-a-new-fare-system") for w in words]
+    filler = " Our teams work with transit agencies in every state, large and small." * 4
+    text = "News " + "".join(f"Dec {12 - i}, 2026 {h}.{filler} " for i, h in enumerate(heads))
+
+    def answer_for(piece):
+        return [{"headline": h, "date_as_printed": f"Dec {12 - i}, 2026", "url": u}
+                for i, (h, u) in enumerate(zip(heads, urls)) if h in piece]
+
+    for case in ("cut", "other", "cap"):
+        with _nr_sandbox() as st:
+            st["key"] = "x" * 8
+            st["pages"][_nr_href("")] = (text, urls)
+
+            def ask(system, user, kind, *, thinking, model=llm.DEFAULT_MODEL, max_tokens=4000, tools=None,
+                    _case=case):
+                piece = user.split("PAGE TEXT:\n", 1)[1].split("\n\nLINKS", 1)[0]
+                st["asked"].append(piece)
+                llm._calls += 1
+                llm._spent += 0.06 if _case == "cap" else 0.0123
+                its = answer_for(piece)
+                if len(its) > 7:
+                    llm.LAST_STOP = "max_tokens" if _case != "other" else "refusal"
+                    return None
+                llm.LAST_STOP = "end_turn"
+                return {"items": its}
+            llm.ask = ask
+            out = st["tmp"] / "stage.json"
+            with contextlib.redirect_stdout(io.StringIO()):
+                nr.main(["--ids", "nr-acme", "--out", str(out), "--max-usd", "0.10"])
+            doc = json.loads(out.read_text()) if out.exists() else {}
+            row = (doc.get("rows") or [{}])[0]
+            kept = sorted(k["url"] for k in row.get("kept") or [])
+            if case == "cut":
+                if kept != sorted(urls) or len(st["asked"]) != 3 or len(row.get("pieces") or []) != 3:
+                    errors += fail(f"news reader split: kept {len(kept)} of {len(urls)} in "
+                                   f"{len(st['asked'])} question(s), pieces {row.get('pieces')}")
+                if any(len(a) >= len(text) for a in st["asked"][1:]):
+                    errors += fail("news reader split: a piece asked again was not smaller")
+            elif case == "other":
+                if row.get("outcome") != "no_answer" or len(st["asked"]) != 1:
+                    errors += fail(f"news reader split: an answer that was not cut off was asked again "
+                                   f"({len(st['asked'])} questions, {row.get('outcome')})")
+            elif row.get("outcome") != "not_asked" or row.get("kept") or not doc.get("stopped"):
+                errors += fail(f"news reader split: a cap mid-split left {row.get('outcome')}, "
+                               f"kept {len(kept)}, stopped {doc.get('stopped')!r}")
+        errors += 1 if st.get("leaked") else 0
+    # the seam: a half that ended inside a headline gave a piece of it
+    u = urls[0]
+    got = nr.merge_pieces([{"headline": "Acme Brings Signal County", "date_as_printed": "Dec 12, 2026",
+                            "url": u}],
+                          [{"headline": heads[0], "date_as_printed": "Dec 12, 2026", "url": u},
+                           {"headline": heads[1], "date_as_printed": "Dec 11, 2026", "url": urls[1]}])
+    if [g["headline"] for g in got] != heads[:2]:
+        errors += fail(f"news reader split: the seam's item was not kept once, whole: {got}")
+    one = nr.merge_pieces([], [{"headline": heads[0], "url": u}, {"headline": heads[2], "url": u}])
+    if len(one) != 2:
+        errors += fail("news reader split: two headlines on one link within ONE piece were merged")
+    return errors
+
+
 def check_news_reader_with_no_key_asks_nothing() -> int:
     """NO KEY IS NOT AN ERROR, AND IT COSTS NOTHING (llm.py's rule): a read with
     no key fetches nothing, asks nothing, writes no staging file and says so. A
@@ -128022,6 +128098,7 @@ def main() -> int:
     errors += check_news_reader_lands_no_contact_details()
     errors += check_news_reader_land_merges_and_is_idempotent()
     errors += check_the_news_sweep_keeps_reader_items()
+    errors += check_news_reader_splits_an_answer_cut_off()
     errors += check_news_reader_with_no_key_asks_nothing()
     errors += check_the_probe_never_takes_the_homepage_as_a_newsroom()
     errors += check_the_probe_never_follows_a_newsroom_off_the_companys_domain()

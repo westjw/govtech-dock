@@ -86,6 +86,9 @@ SPOT = 2                      # kept articles opened per company
 SPOT_DAYS = 1                 # a stated date this far from ours is a time zone
 PAUSE = 1.0                   # seconds between two fetches of one site
 FORMAT = 2                    # the staging file's shape (2: each link saved with its words)
+SPLIT_DEPTH = 3               # an answer cut off at max_tokens is asked again in halves, this deep
+MIN_PIECE = 2_000             # characters; a piece of a page this short is not halved again
+SEAM = 400                    # characters both halves share, so an item on the cut is in one whole
 
 SYSTEM = """You read ONE company's own newsroom / press page, given as plain text plus the
 list of links on it. List the press releases and news items the page itself prints WITH A
@@ -412,6 +415,84 @@ def estimate(user: str) -> float:
     return llm.price(llm.DEFAULT_MODEL, (len(SYSTEM) + len(user)) // CHARS_PER_TOKEN + 1, MAX_TOKENS)
 
 
+def halves(text: str) -> list:
+    """A page's text in two, cut at the line (else the space) nearest the middle,
+    each half carrying SEAM characters of the other."""
+    mid = len(text) // 2
+    cut = text.rfind("\n", 0, mid + 1)
+    if cut < mid // 2:
+        cut = text.rfind(" ", 0, mid + 1)
+    if cut < mid // 2:
+        cut = mid
+    return [text[:min(len(text), cut + SEAM)], text[max(0, cut - SEAM):]]
+
+
+def ask_pieces(c: dict, parts: list, hrefs: dict, room, depth: int) -> tuple:
+    """(items or None, why a cap stopped it or "", [{chars, outcome, stop}] per call).
+    `parts` are [{"text"}]; an answer cut off at max_tokens is asked again split:
+    page by page while there are pages, then halves of a page."""
+    user = prompt(c, parts, hrefs)
+    stop = room(estimate(user))
+    chars = sum(len(p["text"]) for p in parts)
+    if stop:
+        return None, stop, [{"chars": chars, "outcome": "not_asked"}]
+    ans = llm.ask(SYSTEM, user, KIND, thinking=False, max_tokens=MAX_TOKENS)
+    items = ans.get("items") if isinstance(ans, dict) else None
+    if isinstance(items, list):
+        return items, "", [{"chars": chars, "outcome": "answered", "items": len(items)}]
+    said = llm.LAST_STOP
+    log = [{"chars": chars, "outcome": "no_answer", "stop": said}]
+    if said != "max_tokens" or depth >= SPLIT_DEPTH:
+        return None, "", log
+    if len(parts) > 1:
+        split = [[p] for p in parts]
+    elif chars >= MIN_PIECE:
+        split = [[{"text": h}] for h in halves(parts[0]["text"])]
+    else:
+        return None, "", log
+    got, answered = [], False
+    for sub in split:
+        its, why, more = ask_pieces(c, sub, hrefs, room, depth + 1)
+        log += more
+        if why:
+            return None, why, log
+        if its is not None:
+            answered = True
+            got = merge_pieces(got, its)
+    return (got if answered else None), "", log
+
+
+def merge_pieces(got: list, its: list) -> list:
+    """One piece's items added to the pieces' before. THE SEAM'S ITEM IS ASKED TWICE,
+    and a half can end (or start) inside its headline: the same answer twice is kept
+    once, and where two pieces give one link a headline and a piece of it, the whole
+    headline is kept, so the door's one-link-two-headlines rule (a list page) is not
+    set off by the cut. Within one piece nothing is merged."""
+    def key(it):
+        return json.dumps(it, sort_keys=True) if isinstance(it, dict) else repr(it)
+
+    def head(it):
+        return flat(str(it.get("headline") or "")).lower()
+
+    out, have = list(got), {key(it) for it in got}
+    for it in its:
+        if key(it) in have:
+            continue
+        if isinstance(it, dict) and it.get("url"):
+            u, h = news._norm_url(str(it["url"])), head(it)
+            twin = next((i for i, o in enumerate(out) if isinstance(o, dict) and o.get("url")
+                         and o is not it and news._norm_url(str(o["url"])) == u
+                         and h and head(o) and (h in head(o) or head(o) in h)), None)
+            if twin is not None and len(got) > twin:   # a twin from an EARLIER piece
+                if len(h) > len(head(out[twin])):
+                    out[twin] = it
+                    have.add(key(it))
+                continue
+        have.add(key(it))
+        out.append(it)
+    return out
+
+
 def read_company(c: dict, idx: dict, today: str, room) -> dict:
     """One company: its newsrooms fetched, one question, the door, the spot check.
     `room(est)` says why the next call may not be made, or ""."""
@@ -439,18 +520,26 @@ def read_company(c: dict, idx: dict, today: str, room) -> dict:
     # each link WITH ITS WORDS, so the land step can tell which item a link opens
     row["saved"] = {"texts": {p["url"]: flat(p["text"]) for p in pages},
                     "hrefs": {h: flat(t) for h, t in hrefs.items()}}
-    user = prompt(c, pages, hrefs)
-    stop = room(estimate(user))
-    if stop:
-        row["outcome"], row["why"] = "not_asked", stop
-        return row
+    # ONE QUESTION, AND IN PIECES ONLY WHEN ITS ANSWER DID NOT FIT. A long newsroom
+    # (ZOLL Medical's, 12-19) lists more dated items than one answer's max_tokens
+    # holds, the JSON is cut off, and the whole paid call came to nothing. A cut-off
+    # answer is asked again page by page, then each page in halves (sharing SEAM
+    # characters, so an item on the cut is whole in one of them), at most
+    # SPLIT_DEPTH deep. Every piece is held to the same door below, against the
+    # WHOLE saved pages, so a split changes what is asked, never what is kept.
     before = llm.spent()
-    ans = llm.ask(SYSTEM, user, KIND, thinking=False, max_tokens=MAX_TOKENS)
-    after = llm.spent()
-    row["calls"], row["dollars"] = after[0] - before[0], round(after[1] - before[1], 4)
-    items = ans.get("items") if isinstance(ans, dict) else None
-    if not isinstance(items, list):
-        row["outcome"], row["stop"] = "no_answer", llm.LAST_STOP
+    try:
+        items, why, pieces = ask_pieces(c, [{"text": p["text"]} for p in pages], hrefs, room, 0)
+    finally:
+        after = llm.spent()
+        row["calls"], row["dollars"] = after[0] - before[0], round(after[1] - before[1], 4)
+    if len(pieces) > 1:
+        row["pieces"] = pieces
+    if why:                                   # a cap stopped a piece: read it all again later
+        row["outcome"], row["why"] = "not_asked", why
+        return row
+    if items is None:
+        row["outcome"], row["stop"] = "no_answer", pieces[-1].get("stop") or llm.LAST_STOP
         return row
     row["answer"] = items
     g = ground(items, row["saved"]["texts"], row["saved"]["hrefs"], c, today)
