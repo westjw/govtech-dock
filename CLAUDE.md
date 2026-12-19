@@ -4057,6 +4057,54 @@ four beside them, `check_the_ci_facts_*`, `check_the_facts_stage_*`,
 `check_the_floor_stage_files_intake_only_on_a_readers_verdict_without_the_key` in
 selftest.py.
 
+## Press releases: a model reads the newsroom, the code keeps what it prints (owner, 2026-12-17)
+
+The owner's request, verbatim: "can you use api credits now, to start getting press
+releases up for all companies. start in batches report in batches of 10 and report the
+api cost. API CRDITS ONLY PLEASE!"
+
+`scripts/news_reader.py` reads the newsrooms the parser (`news.py`) could not date - a
+newsroom on file whose page yielded nothing dated (`none_found`) first, then sites that
+did not answer the sweep (`unread`); `news_hidden` companies and those whose website
+leads to someone else's newsroom (`build_board.newsroom_owner`, the board's
+`hosts_news`) are never read and never landed. It fetches up to two newsroom pages
+through `read_page.read` (40,000 characters each) and asks the model ONCE per company
+(kind `news-read`, thinking off) for `{items: [{headline, date_as_printed, url}]}`. The
+model decides nothing; news.py's ruling still holds ("parser plus door plus kill
+switch", NO DATE, NO ITEM). THE DOOR (`news_reader.ground`, the same function at read
+and at land) keeps an item only when:
+
+- its url is one of the page's own links and on the company's own domain - so wires
+  such as PR Newswire or Business Wire STAY OFF: the ruling is the company's own domain;
+- its headline is on the page word for word;
+- its date parses (`news.parse_date`) and equals the date printed nearest the headline,
+  within `news.NEAR`, on THE PAGE'S OWN SIDE: before or after the headline, whichever
+  most of the reader's dates match (a date printed under its headline sits nearer the
+  next headline's top than its own). A tie in sides keeps nothing;
+- `news.check_news_item` passes;
+- THE SPOT CHECK: up to two kept articles are opened, and where one states its own date
+  more than ONE day from ours (a day is a time zone), nothing from that company is kept.
+
+Drops are reason codes (`url_not_on_page`, `headline_not_on_page`, `no_date`, `no_side`,
+`no_date_on_side`, `date_not_nearest`, `door_*`, `spot_disagrees`, `contact_in_headline`,
+`parser_has_it`, `not_kept_at_read`), never prose.
+
+TWO STEPS, ONLY THE FIRST COSTS MONEY. A read (`--batch N --size 10 --out FILE` or `--ids
+a,b --out FILE`, `--max-usd`, default $1.00, never past llm.py's caps; `--skip-staged
+DIR` leaves out companies already staged) writes a staging file OUTSIDE the repository
+- the flattened page texts, links, the raw answer, kept/dropped, side, spot results,
+calls and dollars from `llm.spent()` - and never touches data/. With no key it fetches
+and asks nothing and says so. `--land FILE...` (look first; `--write` to write) asks no
+model and fetches nothing: it runs the door again on the SAVED texts (only items the
+read itself kept can land), drops a company whose spot check disagreed, drops a headline
+carrying an e-mail address or phone (`privacy.contact_in`), and merges through
+`news.merge_items` - the one merge `news.py --write` uses: a stored url keeps its
+first_seen, nothing stored is removed, the 25 newest are kept, `date_source: "reader"`.
+A url the parser already holds stays the parser's. Landing twice changes nothing but
+checked_on. The nightly sweep keeps reader items (it merges); where the parser later
+reads the same url, its headline and date win, first_seen unchanged. Checks:
+`check_news_reader_*` and `check_the_news_sweep_keeps_reader_items` in selftest.py.
+
 ## For exhibitors: what a seller needs to get on a floor (owner, 2026-10-27)
 
 "What other info can we take and include on the page? including links to

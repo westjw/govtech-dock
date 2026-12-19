@@ -125239,6 +125239,449 @@ def check_the_scrub_runs_all_four_stages_end_to_end() -> int:
     return errors
 
 
+# ------------------------------------------------------ the news reader --
+# scripts/news_reader.py: a model lists a newsroom's dated items, the CODE keeps
+# only what the page prints, and --land merges the staged reads into news.json.
+# Every check runs on invented pages: nothing is fetched, nothing is asked, and
+# the real data/ is fingerprinted before and after.
+_NR_TODAY = "2026-12-18"
+_NR_SITE = "https://acmetransit.example"
+
+
+def _nr_company(cid: str = "nr-acme", **kw) -> dict:
+    return {"id": cid, "name": "Acme Transit Software", "website": _NR_SITE, **kw}
+
+
+def _nr_href(slug: str) -> str:
+    return f"{_NR_SITE}/news/{slug}"
+
+
+@contextlib.contextmanager
+def _nr_sandbox(companies: list | None = None, store: dict | None = None):
+    """news_reader with every way out of the process stubbed: news.STORE and
+    llm.LOG in a throwaway folder, admin.read_companies a fixture, every fetch
+    and every model call a recorder that refuses the network. Yields a dict:
+    tmp, fetched (urls read_page/grab were asked for), asked (prompts)."""
+    import admin
+    import fetch_profiles as fp
+    import llm
+    import news
+    import news_reader as nr
+    import read_page
+    before = _data_fingerprint()
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-news-reader-"))
+    if store is not None:
+        (tmp / "news.json").write_text(json.dumps(store))
+    st = {"tmp": tmp, "fetched": [], "asked": [], "pages": {}, "articles": {}, "answer": None,
+          "key": "", "cost": 0.0123}
+
+    def fake_read(url, max_chars=12000, links=True, keep_to=""):
+        st["fetched"].append(url)
+        pg = st["pages"].get(url)
+        if not pg:
+            return {"url": url, "status": "http_404", "text": "", "chars": 0, "whole": False,
+                    "links": [], "why": "not in the fixture"}
+        text, hrefs = pg
+        return {"url": url, "title": "", "text": text, "chars": len(text), "whole": True,
+                "links": [{"href": h, "text": "", "onsite": True} for h in hrefs], "status": "ok"}
+
+    def fake_grab(url, keep_html=False, may=None):
+        st["fetched"].append(url)
+        h = st["articles"].get(url)
+        return {"html": h} if h else {"unread": "not in the fixture"}
+
+    def fake_ask(system, user, kind, *, thinking, model=llm.DEFAULT_MODEL, max_tokens=4000, tools=None):
+        if not llm.key():
+            return None
+        st["asked"].append(user)
+        llm._calls += 1
+        llm._spent += st["cost"]
+        return st["answer"]
+
+    def no_network(*a, **k):
+        raise AssertionError("the news reader's checks reached for the network")
+
+    keep = dict(store=news.STORE, log=llm.LOG, rc=admin.read_companies, idx=fp.index, grab=fp.grab,
+                read=read_page.read, ask=llm.ask, key=llm.key, post=llm.requests.post,
+                calls=llm._calls, spent=llm._spent, pause=nr.PAUSE)
+    news.STORE, llm.LOG = tmp / "news.json", tmp / "llm_log.jsonl"
+    cos = list(companies if companies is not None else [_nr_company()])
+    admin.read_companies = lambda: [dict(c) for c in cos]
+    fp.index = lambda: {c["id"]: {"news": [{"url": _nr_href("")}]} for c in cos}
+    fp.grab, read_page.read, llm.ask = fake_grab, fake_read, fake_ask
+    llm.key = lambda: st["key"]
+    llm.requests.post = no_network
+    nr.PAUSE = 0
+    try:
+        yield st
+    finally:
+        news.STORE, llm.LOG = keep["store"], keep["log"]
+        admin.read_companies, fp.index, fp.grab = keep["rc"], keep["idx"], keep["grab"]
+        read_page.read, llm.ask, llm.key = keep["read"], keep["ask"], keep["key"]
+        llm.requests.post = keep["post"]
+        llm._calls, llm._spent, nr.PAUSE = keep["calls"], keep["spent"], keep["pause"]
+        shutil.rmtree(tmp, ignore_errors=True)
+        if _data_fingerprint() != before:
+            print("FAIL: a news reader check changed the real data/")
+            st["leaked"] = True
+
+
+def _nr_items(*rows) -> list:
+    return [{"headline": h, "date_as_printed": d, "url": u} for h, d, u in rows]
+
+
+def check_news_reader_pairs_each_headline_with_its_own_date() -> int:
+    """A DATE BELONGS TO THE HEADLINE IT IS PRINTED WITH, ON THE PAGE'S OWN SIDE.
+
+    A newsroom prints each date above its headline or below it, and the side
+    is the page's, not the item's: printed below, a date sits nearer the NEXT
+    headline's top than its own. So the reader's date must be the one printed
+    nearest the headline on the side most of its dates match, within news.NEAR.
+    Taken from either side, "the nearest date" pairs an item with its
+    neighbour's, and the reader made exactly that mistake on real pages in the
+    pilot. Both layouts are here, each with a reader that borrowed the
+    neighbour's date; a page whose dates match as often before as after says
+    nothing about its layout and keeps nothing; and a card printing "Aug" "28"
+    "2026" on three lines, or a headline broken by a <br>, reads as the words a
+    person sees."""
+    import news_reader as nr
+    errors = 0
+    co = _nr_company()
+    a, b, g = ("Acme Opens New Regional Office In Ohio",
+               "Acme Launches Fare Payment Platform For Cities",
+               "Acme Signs Contract With Metro Transit Agency")
+    ua, ub, ug = _nr_href("office"), _nr_href("fare"), _nr_href("metro")
+    hrefs = [ua, ub, ug]
+    # DATES ABOVE: Fare's own date sits behind a label, Metro's right after it
+    above = (f"News Dec 10, 2026 {a} Dec 3, 2026 | Press Release | {b} Nov 20, 2026 {g} "
+             "Subscribe for updates")
+    r = nr.ground(_nr_items((a, "Dec 10, 2026", ua), (b, "Nov 20, 2026", ub), (g, "Nov 20, 2026", ug)),
+                  {_nr_href(""): above}, hrefs, co, _NR_TODAY)
+    kept = {k["url"] for k in r["kept"]}
+    if r["side"] != "before" or kept != {ua, ug}:
+        errors += fail(f"news reader, dates above: side {r['side']!r}, kept {sorted(kept)}; the date "
+                       "printed after Fare is Metro's, and Fare must be dropped")
+    if not any(d["url"] == ub and d["code"] == "date_not_nearest" for d in r["dropped"]):
+        errors += fail(f"news reader, dates above: Fare not dropped as date_not_nearest: {r['dropped']}")
+    # DATES BELOW: Office's date sits right before Fare's headline
+    below = (f"{a} Dec 10, 2026 {b}. Riders pay by phone on every route we run. Dec 3, 2026 "
+             f"{g} Nov 20, 2026 Subscribe for updates")
+    r = nr.ground(_nr_items((a, "Dec 10, 2026", ua), (b, "Dec 10, 2026", ub), (g, "Nov 20, 2026", ug)),
+                  {_nr_href(""): below}, hrefs, co, _NR_TODAY)
+    kept = {k["url"] for k in r["kept"]}
+    if r["side"] != "after" or kept != {ua, ug}:
+        errors += fail(f"news reader, dates below: side {r['side']!r}, kept {sorted(kept)}; the date "
+                       "printed before Fare is Office's, and Fare must be dropped")
+    # A TIE IN SIDES keeps nothing
+    pad = " Our teams work with transit agencies in every state." * 3
+    tie = f"Dec 10, 2026 {a}.{pad} {b} Dec 3, 2026"
+    r = nr.ground(_nr_items((a, "Dec 10, 2026", ua), (b, "Dec 3, 2026", ub)),
+                  {_nr_href(""): tie}, hrefs, co, _NR_TODAY)
+    if r["side"] is not None or r["kept"] or {d["code"] for d in r["dropped"]} != {"no_side"}:
+        errors += fail(f"news reader: a page whose dates match one before and one after kept "
+                       f"{[k['headline'] for k in r['kept']]} (side {r['side']!r}); a tie keeps nothing")
+    # SPLIT OVER LINES
+    split = "Latest\n\nAug\n28\n2026\n\nAcme Opens New\nRegional Office In Ohio\n\nRead more"
+    r = nr.ground(_nr_items((a, "Aug 28, 2026", ua)), {_nr_href(""): split}, hrefs, co, _NR_TODAY)
+    if [(k["url"], k["date"]) for k in r["kept"]] != [(ua, "2026-08-28")]:
+        errors += fail(f"news reader: a date and a headline printed over several lines were not read "
+                       f"as one: kept {r['kept']}, dropped {r['dropped']}")
+    if r["kept"] and (r["kept"][0].get("date_source") != "reader" or not r["kept"][0].get("kind")):
+        errors += fail(f"news reader: a kept item does not say it is the reader's: {r['kept'][0]}")
+    return errors
+
+
+def check_news_reader_keeps_only_the_companys_own_links() -> int:
+    """THE URL IS A LINK ON THE PAGE, ON THE COMPANY'S OWN DOMAIN, AND THE
+    HEADLINE IS THE PAGE'S OWN WORDS.
+
+    The ruling is news.py's: a headline and a date the company's own site
+    printed, on a url on the company's own domain. A wire copy (PR Newswire,
+    Business Wire) is somebody else's page, so a reader's url on one is dropped
+    by the door; a url the page does not link is the reader's invention; a
+    headline it reworded is not on the page. Each is dropped by its own code."""
+    import news_reader as nr
+    errors = 0
+    co = _nr_company()
+    a, b, g, e = ("Acme Opens New Regional Office In Ohio",
+                  "Acme Launches Fare Payment Platform For Cities",
+                  "Acme Signs Contract With Metro Transit Agency",
+                  "Acme Earns Safety Certification For Its Platform")
+    ua, ub, ug, ue = (_nr_href("office"), "https://www.prnewswire.com/news-releases/acme-fare-301.html",
+                      _nr_href("metro-not-linked"), _nr_href("safety"))
+    page = f"Dec 10, 2026 {a} Dec 3, 2026 {b} Nov 20, 2026 {g} Nov 2, 2026 {e}"
+    r = nr.ground(_nr_items((a, "Dec 10, 2026", ua), (b, "Dec 3, 2026", ub), (g, "Nov 20, 2026", ug),
+                            ("Acme Earns A Safety Certification For Its Platform", "Nov 2, 2026", ue)),
+                  {_nr_href(""): page}, [ua, ub, ue], co, _NR_TODAY)
+    codes = {d["url"]: d["code"] for d in r["dropped"]}
+    if [k["url"] for k in r["kept"]] != [ua]:
+        errors += fail(f"news reader kept {[k['url'] for k in r['kept']]}; only the own-domain, "
+                       "linked, verbatim item may stay")
+    for url, code, what in ((ub, "door_not_own_domain", "a wire's url"),
+                            (ug, "url_not_on_page", "a url the page does not link"),
+                            (ue, "headline_not_on_page", "a reworded headline")):
+        if codes.get(url) != code:
+            errors += fail(f"news reader: {what} was dropped as {codes.get(url)!r}, not {code}")
+    return errors
+
+
+def _nr_article(date: str) -> str:
+    return ('<html><head><script type="application/ld+json">{"@type": "NewsArticle", '
+            f'"datePublished": "{date}T15:00:00Z"}}</script></head><body><h1>x</h1></body></html>')
+
+
+def _nr_page() -> tuple:
+    a, b = "Acme Opens New Regional Office In Ohio", "Acme Launches Fare Payment Platform For Cities"
+    ua, ub = _nr_href("office"), _nr_href("fare")
+    text = f"News Dec 10, 2026 {a} Dec 3, 2026 {b} Subscribe for updates and more " * 1
+    text += " Our teams work with transit agencies in every state." * 6
+    return text, [ua, ub], _nr_items((a, "Dec 10, 2026", ua), (b, "Dec 3, 2026", ub))
+
+
+def check_news_reader_spot_check_drops_the_company() -> int:
+    """AN ARTICLE'S OWN DATE OUTRANKS THE PAGE'S PAIRING.
+
+    Up to two kept articles are opened, and where one states its own date
+    (JSON-LD, og:published, a date meta) more than a day from ours, the page's
+    dates were paired off by one and NOTHING from that company is kept - not
+    the one item, every item, because the same pairing dated them all. One day
+    apart is a time zone (an article stamped in UTC the evening it went up).
+    The land step asks the staged spot results again, so a staged company whose
+    articles disagreed lands nothing."""
+    import news_reader as nr
+    errors = 0
+    text, hrefs, answer = _nr_page()
+    for said, keep in (("2026-12-11", True), ("2026-11-30", False)):
+        with _nr_sandbox() as st:
+            st["key"], st["answer"] = "x" * 8, {"items": answer}
+            st["pages"][_nr_href("")] = (text, hrefs)
+            st["articles"][hrefs[0]] = _nr_article(said)
+            out = st["tmp"] / "stage.json"
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = nr.main(["--ids", "nr-acme", "--out", str(out), "--max-usd", "1"])
+            doc = json.loads(out.read_text()) if out.exists() else {}
+            row = (doc.get("rows") or [{}])[0]
+            kept = [k["url"] for k in row.get("kept") or []]
+            if rc != 0 or len(st["asked"]) != 1:
+                errors += fail(f"news reader spot check: rc {rc}, {len(st['asked'])} question(s)")
+            if keep and kept != hrefs:
+                errors += fail(f"news reader: an article stamped one day from ours ({said}) dropped "
+                               f"the company: kept {kept}, spot {row.get('spot')}")
+            if not keep and (kept or {d["code"] for d in row.get("dropped") or []} != {"spot_disagrees"}):
+                errors += fail(f"news reader: an article stating {said} for an item we dated "
+                               f"2026-12-10 left {kept} kept; one disagreement drops every item")
+            if doc.get("calls") != 1 or abs(float(doc.get("dollars") or 0) - st["cost"]) > 1e-9:
+                errors += fail(f"news reader: the staging file says {doc.get('calls')} call(s), "
+                               f"${doc.get('dollars')}, not llm.spent()'s 1 and ${st['cost']}")
+        errors += 1 if st.get("leaked") else 0
+    # AT LAND: a staged row that kept its items but whose spot check disagreed
+    with _nr_sandbox(store={}) as st:
+        g = nr.ground(answer, {_nr_href(""): text}, hrefs, _nr_company(), _NR_TODAY)
+        row = {"id": "nr-acme", "saved": {"texts": {_nr_href(""): text}, "hrefs": hrefs},
+               "answer": answer, "kept": g["kept"], "outcome": "items",
+               "spot": [{"url": hrefs[0], "said": "2026-11-30", "ours": "2026-12-10"}]}
+        stage = st["tmp"] / "stage.json"
+        stage.write_text(json.dumps({"rows": [row]}))
+        with contextlib.redirect_stdout(io.StringIO()):
+            nr.land([str(stage)], True, today=_NR_TODAY)
+        got = (json.loads((st["tmp"] / "news.json").read_text()) if (st["tmp"] / "news.json").exists()
+               else {}).get("nr-acme")
+        if got and got.get("items"):
+            errors += fail(f"news reader --land: a company whose spot check disagreed landed "
+                           f"{len(got['items'])} item(s)")
+    errors += 1 if st.get("leaked") else 0
+    return errors
+
+
+def check_news_reader_lands_no_contact_details() -> int:
+    """THE REPOSITORY IS PUBLIC: a headline carrying an e-mail address or a
+    phone number is not landed, whoever printed it. Press pages print "Media
+    contact: <name> | <address> | <phone>" after a headline, and the reader
+    copies a headline verbatim, so the screen (privacy.contact_in) is at land,
+    on the exact words that would be written."""
+    import news_reader as nr
+    errors = 0
+    at = chr(64)
+    mail = "pat.rivera" + at + "acmetransitpress" + ".net"
+    phone = "".join(map(str, (6, 0, 2))) + " " + "".join(map(str, (5, 5, 5))) + " " + \
+        "".join(map(str, (0, 1, 8, 7)))
+    a = "Acme Opens New Regional Office In Ohio"
+    b = f"Acme Names New Finance Chief Media contact {mail}"
+    c2 = f"Acme Wins Statewide Fare Contract Call {phone}"
+    ua, ub, uc = _nr_href("office"), _nr_href("cfo"), _nr_href("fare-contract")
+    text = f"Dec 10, 2026 {a} Dec 3, 2026 {b} Nov 20, 2026 {c2}"
+    answer = _nr_items((a, "Dec 10, 2026", ua), (b, "Dec 3, 2026", ub), (c2, "Nov 20, 2026", uc))
+    with _nr_sandbox(store={}) as st:
+        g = nr.ground(answer, {_nr_href(""): text}, [ua, ub, uc], _nr_company(), _NR_TODAY)
+        if len(g["kept"]) != 3:
+            errors += fail(f"news reader contact check: the fixture kept {len(g['kept'])} of 3 at the door")
+        stage = st["tmp"] / "stage.json"
+        stage.write_text(json.dumps({"rows": [{"id": "nr-acme", "answer": answer, "kept": g["kept"],
+                                               "saved": {"texts": {_nr_href(""): text},
+                                                         "hrefs": [ua, ub, uc]}}]}))
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            nr.land([str(stage)], True, today=_NR_TODAY)
+        raw = (st["tmp"] / "news.json").read_text() if (st["tmp"] / "news.json").exists() else ""
+        items = (json.loads(raw).get("nr-acme") or {}).get("items") if raw else []
+        if [i["url"] for i in items or []] != [ua]:
+            errors += fail(f"news reader --land: landed {[i['url'] for i in items or []]}; a headline "
+                           "with an address or a phone number must not land")
+        for what in (mail, phone):
+            if what in raw or what in said.getvalue():
+                errors += fail("news reader --land: a contact detail reached the store or the printout")
+    errors += 1 if st.get("leaked") else 0
+    return errors
+
+
+def check_news_reader_land_merges_and_is_idempotent() -> int:
+    """--land MERGES, AS news.py --write DOES, THROUGH THE SAME FUNCTION.
+
+    What is stored is never removed, a stored url keeps its first_seen, the 25
+    newest are kept, and the record says state 'items' and checked_on today.
+    Landing the same files twice changes nothing but checked_on. Without
+    --write nothing is written. A company hidden since the read, or whose
+    website now leads to someone else's newsroom, lands nothing."""
+    import news
+    import news_reader as nr
+    errors = 0
+    text, hrefs, answer = _nr_page()
+    ua, ub = hrefs
+    old = [{"url": _nr_href(f"old-{i}"), "headline": f"Acme Old Item Number {i} Is Here",
+            "date": f"2020-01-{i + 1:02d}", "date_source": "json-ld", "first_seen": "2025-01-01",
+            "kind": "press", "kind_rule": None} for i in range(24)]
+    prior = {"url": ua, "headline": "Acme Opens New Regional Office In Ohio", "date": "2026-12-10",
+             "date_source": "reader", "first_seen": "2026-12-01", "kind": "press", "kind_rule": None}
+    store = {"nr-acme": {"checked_on": "2026-12-01", "state": "items", "items": old + [prior]},
+             "nr-other": {"checked_on": "2026-12-01", "state": "none_found", "items": []}}
+    cos = [_nr_company(), _nr_company("nr-hidden", news_hidden=True),
+           _nr_company("nr-hosted", website="https://bigparent.example/acme-transit")]
+    with _nr_sandbox(cos, store=store) as st:
+        g = nr.ground(answer, {_nr_href(""): text}, hrefs, _nr_company(), _NR_TODAY)
+        rows = [{"id": cid, "answer": answer, "kept": g["kept"], "outcome": "items",
+                 "saved": {"texts": {_nr_href(""): text}, "hrefs": hrefs}}
+                for cid in ("nr-acme", "nr-hidden", "nr-hosted")]
+        stage = st["tmp"] / "stage.json"
+        stage.write_text(json.dumps({"rows": rows}))
+        path = st["tmp"] / "news.json"
+        first = path.read_bytes()
+        with contextlib.redirect_stdout(io.StringIO()):
+            nr.main(["--land", str(stage)])
+        if path.read_bytes() != first:
+            errors += fail("news reader --land without --write changed the store")
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            nr.land([str(stage)], True, today=_NR_TODAY)
+        one = json.loads(path.read_text())
+        rec = one.get("nr-acme") or {}
+        by = {i["url"]: i for i in rec.get("items") or []}
+        if rec.get("state") != "items" or rec.get("checked_on") != _NR_TODAY:
+            errors += fail(f"news reader --land: record says {rec.get('state')!r} {rec.get('checked_on')!r}")
+        if len(by) != news.KEEP or _nr_href("old-0") in by or _nr_href("old-1") not in by:
+            errors += fail(f"news reader --land: {len(by)} items kept; the 25 newest stay, the oldest goes")
+        if (by.get(ua) or {}).get("first_seen") != "2026-12-01" or \
+                (by.get(ub) or {}).get("first_seen") != _NR_TODAY:
+            errors += fail(f"news reader --land: first_seen {(by.get(ua) or {}).get('first_seen')!r} for "
+                           f"the stored url, {(by.get(ub) or {}).get('first_seen')!r} for the new one")
+        if (by.get(ub) or {}).get("date_source") != "reader" or (by.get(ub) or {}).get("date") != "2026-12-03":
+            errors += fail(f"news reader --land: the new item is {by.get(ub)}")
+        if one.get("nr-other") != store["nr-other"]:
+            errors += fail("news reader --land touched a company it did not read")
+        for cid in ("nr-hidden", "nr-hosted"):
+            if cid in one:
+                errors += fail(f"news reader --land: {cid} (hidden / someone else's newsroom) landed")
+        if "total: 2 item(s) for 1 company" not in said.getvalue():
+            errors += fail(f"news reader --land: the total line is wrong: {said.getvalue()[-200:]!r}")
+        with contextlib.redirect_stdout(io.StringIO()):
+            nr.land([str(stage)], True, today="2026-12-19")
+        two = json.loads(path.read_text())
+        if {**two["nr-acme"], "checked_on": _NR_TODAY} != one["nr-acme"] or \
+                two["nr-acme"]["checked_on"] != "2026-12-19" or two.get("nr-other") != one.get("nr-other"):
+            errors += fail("news reader --land twice changed more than checked_on")
+    errors += 1 if st.get("leaked") else 0
+    return errors
+
+
+def check_the_news_sweep_keeps_reader_items() -> int:
+    """THE NIGHTLY SWEEP KEEPS WHAT THE READER LANDED. news.py --write runs four
+    times a day over every newsroom and finds nothing dated on the pages the
+    reader was needed for; it merges (news.merge_items), so a sweep after a land
+    leaves the reader's items where they are. Where the parser itself reads one
+    of those urls, the parser's headline and date win - today's reading, as for
+    any stored item - and first_seen stays the day the item was first shown."""
+    import fetch_profiles as fp
+    import news
+    import news_reader as nr
+    errors = 0
+    text, hrefs, answer = _nr_page()
+    ua, ub = hrefs
+    html_page = (f'<html><body><h1>News</h1><ul><li><a href="{ua}">Acme Opens Its New Regional Office '
+                 'In Ohio Today</a> <span>Dec 11, 2026</span></li></ul></body></html>')
+    with _nr_sandbox(store={"nr-acme": {"checked_on": "2026-12-01", "state": "none_found",
+                                        "items": []}}) as st:
+        g = nr.ground(answer, {_nr_href(""): text}, hrefs, _nr_company(), _NR_TODAY)
+        stage = st["tmp"] / "stage.json"
+        stage.write_text(json.dumps({"rows": [{"id": "nr-acme", "answer": answer, "kept": g["kept"],
+                                               "saved": {"texts": {_nr_href(""): text}, "hrefs": hrefs}}]}))
+        with contextlib.redirect_stdout(io.StringIO()):
+            nr.land([str(stage)], True, today="2026-12-12")
+        # news.py names the file it wrote relative to its ROOT: the sandbox is the root here
+        keep_load, keep_argv, keep_root = fp.load, sys.argv, news.ROOT
+        for page in ("<html><body><p>Nothing dated here at all.</p></body></html>", html_page):
+            fp.load = lambda cid, _p=page: {"news": [{"url": _nr_href(""), "html": _p}]}
+            sys.argv, news.ROOT = ["news.py", "--write", "--id", "nr-acme"], st["tmp"]
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    news.main()
+            finally:
+                fp.load, sys.argv, news.ROOT = keep_load, keep_argv, keep_root
+            rec = json.loads((st["tmp"] / "news.json").read_text()).get("nr-acme") or {}
+            by = {i["url"]: i for i in rec.get("items") or []}
+            if (by.get(ub) or {}).get("date_source") != "reader":
+                errors += fail(f"news.py --write after a land lost the reader's item: {sorted(by)}")
+            a = by.get(ua) or {}
+            want = ("reader", "2026-12-10") if page != html_page else ("index-text", "2026-12-11")
+            if (a.get("date_source"), a.get("date")) != want or a.get("first_seen") != "2026-12-12":
+                errors += fail(f"news.py --write: the shared url is {a}; want source/date {want} and "
+                               "first_seen the land's day")
+    errors += 1 if st.get("leaked") else 0
+    return errors
+
+
+def check_news_reader_with_no_key_asks_nothing() -> int:
+    """NO KEY IS NOT AN ERROR, AND IT COSTS NOTHING (llm.py's rule): a read with
+    no key fetches nothing, asks nothing, writes no staging file and says so. A
+    --max-usd that is not a plain number of dollars is refused, never read as
+    the default, and a cap the next call could pass stops the read before the
+    question is asked, not after it is paid for."""
+    import news_reader as nr
+    errors = 0
+    text, hrefs, answer = _nr_page()
+    with _nr_sandbox() as st:
+        st["answer"] = {"items": answer}
+        st["pages"][_nr_href("")] = (text, hrefs)
+        out = st["tmp"] / "stage.json"
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            rc = nr.main(["--ids", "nr-acme", "--out", str(out)])
+        if rc != 0 or st["fetched"] or st["asked"] or out.exists():
+            errors += fail(f"news reader with no key: rc {rc}, fetched {st['fetched']}, "
+                           f"asked {len(st['asked'])}, staging file {out.exists()}")
+        if "no ANTHROPIC_API_KEY" not in said.getvalue():
+            errors += fail("news reader with no key did not say so")
+        st["key"] = "x" * 8
+        for bad in ("1e3", "abc", "-1", "30"):
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                rc = nr.main(["--ids", "nr-acme", "--out", str(out), "--max-usd", bad])
+            if rc != 2 or st["asked"] or out.exists():
+                errors += fail(f"news reader: --max-usd {bad!r} was not refused (rc {rc})")
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = nr.main(["--ids", "nr-acme", "--out", str(out), "--max-usd", "0.001"])
+        row = (json.loads(out.read_text()).get("rows") or [{}])[0] if out.exists() else {}
+        if st["asked"] or row.get("outcome") != "not_asked":
+            errors += fail(f"news reader: a $0.001 cap let {len(st['asked'])} question(s) through "
+                           f"(outcome {row.get('outcome')!r})")
+    errors += 1 if st.get("leaked") else 0
+    return errors
+
+
 def main() -> int:
     errors = 0
     # THE SUITE MUST NOT WRITE TO WHAT IT CHECKS. Two checks stub write_atomic
@@ -126492,6 +126935,13 @@ def main() -> int:
     errors += check_group_placer_spends_only_what_it_may()
     errors += check_group_placer_review_sheet()
     errors += check_news_extractor_refuses_undated()
+    errors += check_news_reader_pairs_each_headline_with_its_own_date()
+    errors += check_news_reader_keeps_only_the_companys_own_links()
+    errors += check_news_reader_spot_check_drops_the_company()
+    errors += check_news_reader_lands_no_contact_details()
+    errors += check_news_reader_land_merges_and_is_idempotent()
+    errors += check_the_news_sweep_keeps_reader_items()
+    errors += check_news_reader_with_no_key_asks_nothing()
     errors += check_a_web_competitor_needs_a_source_somebody_fetched()
     errors += check_the_watch_sweep_works_without_the_bodies()
     errors += check_the_company_page_says_which_kind_of_no_news()

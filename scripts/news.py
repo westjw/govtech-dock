@@ -860,30 +860,51 @@ def main() -> int:
                 break
 
     if a.write:
-        store = json.loads(STORE.read_text()) if STORE.exists() else {}
+        store = read_store()
         for cid, r in results.items():
-            cur = store.get(cid) or {"items": []}
-            have = {_norm_url(x["url"]): x for x in cur.get("items") or []}
-            for x in r["items"]:
-                k = _norm_url(x["url"])
-                # FIRST_SEEN IS OURS AND NEVER MOVES. Everything else is what
-                # the company's page says, and if we read it better today then
-                # today's reading is the accurate one.
-                #
-                # This used to skip a URL already stored, which protected the
-                # date correctly and the HEADLINE by accident - so a parser fix
-                # could never reach anything already published. CenterEdge kept
-                # "... Joins CenterEdge as COO Media contact: Sherry Howell |
-                # showell@... | 336.598.5940" on its public page after the trim
-                # that removes exactly that had shipped, because the item was
-                # stored the day before.
-                have[k] = {**x, "first_seen": (have.get(k) or {}).get("first_seen", today)}
-            items = sorted(have.values(), key=lambda x: x["date"], reverse=True)[:KEEP]
-            store[cid] = {"checked_on": today, "state": r["state"] if items or r["state"] != "items" else "items",
-                          "items": items}
-        STORE.write_text(json.dumps(store, indent=1, sort_keys=True))
+            merge_items(store, cid, r["items"], r["state"], today)
+        write_store(store)
         print(f"\nwrote {STORE.relative_to(ROOT)}: {len(store)} companies")
     return 0
+
+
+# ------------------------------------------------------------------ store --
+# ONE MERGE, TWO WRITERS. This sweep and the model reader's land step
+# (news_reader.py --land) both put items into data/news.json, and they put
+# them in the same way, through these three functions: what is stored is
+# never removed, a stored url keeps its first_seen, the 25 newest are kept.
+# STORE is read at call time, so a check can point it at a sandbox.
+def read_store() -> dict:
+    return json.loads(STORE.read_text()) if STORE.exists() else {}
+
+
+def merge_items(store: dict, cid: str, found: list[dict], state: str, today: str) -> dict:
+    """Merge one company's newly read items into `store` (in place) and return
+    its new record: {checked_on: today, state, items}."""
+    cur = store.get(cid) or {"items": []}
+    have = {_norm_url(x["url"]): x for x in cur.get("items") or []}
+    for x in found:
+        k = _norm_url(x["url"])
+        # FIRST_SEEN IS OURS AND NEVER MOVES. Everything else is what
+        # the company's page says, and if we read it better today then
+        # today's reading is the accurate one.
+        #
+        # This used to skip a URL already stored, which protected the
+        # date correctly and the HEADLINE by accident - so a parser fix
+        # could never reach anything already published. CenterEdge kept
+        # "... Joins CenterEdge as COO Media contact: Sherry Howell |
+        # showell@... | 336.598.5940" on its public page after the trim
+        # that removes exactly that had shipped, because the item was
+        # stored the day before.
+        have[k] = {**x, "first_seen": (have.get(k) or {}).get("first_seen", today)}
+    items = sorted(have.values(), key=lambda x: x["date"], reverse=True)[:KEEP]
+    store[cid] = {"checked_on": today, "state": state if items or state != "items" else "items",
+                  "items": items}
+    return store[cid]
+
+
+def write_store(store: dict) -> None:
+    STORE.write_text(json.dumps(store, indent=1, sort_keys=True))
 
 
 if __name__ == "__main__":
