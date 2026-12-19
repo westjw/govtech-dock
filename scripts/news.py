@@ -377,8 +377,8 @@ LEAD_LABEL = re.compile(
 
 # WHERE A HEADLINE STOPS. A press release runs its media-contact block into
 # the same text node as the story, so anchor text and og:title came back as
-# "Natasa Kipper Joins CenterEdge as COO Media contact: Sherry Howell |
-# CenterEdge Software | showell@... | 336.598.5940" - a real headline with a
+# "<new hire> Joins <company> as COO Media contact: <person> |
+# <company> | <address> | <phone>" - a real headline with a
 # named person's address and phone number welded to the end, published on a
 # public company page. The headline is the part before the boilerplate.
 TAIL = re.compile(
@@ -892,8 +892,8 @@ def merge_items(store: dict, cid: str, found: list[dict], state: str, today: str
         # This used to skip a URL already stored, which protected the
         # date correctly and the HEADLINE by accident - so a parser fix
         # could never reach anything already published. CenterEdge kept
-        # "... Joins CenterEdge as COO Media contact: Sherry Howell |
-        # showell@... | 336.598.5940" on its public page after the trim
+        # "... Joins <company> as COO Media contact: <person> |
+        # <address> | <phone>" on its public page after the trim
         # that removes exactly that had shipped, because the item was
         # stored the day before.
         have[k] = {**x, "first_seen": (have.get(k) or {}).get("first_seen", today)}
