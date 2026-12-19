@@ -4076,18 +4076,25 @@ and at land) keeps an item only when:
 
 - its url is one of the page's own links and on the company's own domain - so wires
   such as PR Newswire or Business Wire STAY OFF: the ruling is the company's own domain;
-- its headline is on the page word for word;
+- the url is not the home page, is claimed by no other headline (a list page), and does
+  not name another listed item instead (its saved link words are another headline, or
+  its address shares no word with this headline and 4+ with another's);
+- its headline - after news.py's own trim (`news.cut_tail`: "Media contact: <name> |
+  ..." welded to a title is cut, as the parser cuts it) - is on the page word for word;
 - its date parses (`news.parse_date`) and equals the date printed nearest the headline,
   within `news.NEAR`, on THE PAGE'S OWN SIDE: before or after the headline, whichever
   most of the reader's dates match (a date printed under its headline sits nearer the
-  next headline's top than its own). A tie in sides keeps nothing;
+  next headline's top than its own). A tie in sides keeps nothing, and a date with
+  another listed headline between it and this one is that item's date
+  (`date_across_headline`), so an undated item never borrows a neighbour's;
 - `news.check_news_item` passes;
 - THE SPOT CHECK: up to two kept articles are opened, and where one states its own date
   more than ONE day from ours (a day is a time zone), nothing from that company is kept.
 
-Drops are reason codes (`url_not_on_page`, `headline_not_on_page`, `no_date`, `no_side`,
-`no_date_on_side`, `date_not_nearest`, `door_*`, `spot_disagrees`, `contact_in_headline`,
-`parser_has_it`, `not_kept_at_read`), never prose.
+Drops are reason codes (`url_not_on_page`, `url_is_home_page`, `url_shared`,
+`headline_not_on_page`, `no_date`, `no_side`, `no_date_on_side`, `date_not_nearest`,
+`date_across_headline`, `url_names_other_item`, `door_*`, `spot_disagrees`,
+`contact_in_headline`, `parser_has_it`, `not_kept_at_read`), never prose.
 
 TWO STEPS, ONLY THE FIRST COSTS MONEY. A read (`--batch N --size 10 --out FILE` or `--ids
 a,b --out FILE`, `--max-usd`, default $1.00, never past llm.py's caps; `--skip-staged
@@ -4102,8 +4109,12 @@ carrying an e-mail address or phone (`privacy.contact_in`), and merges through
 first_seen, nothing stored is removed, the 25 newest are kept, `date_source: "reader"`.
 A url the parser already holds stays the parser's. Landing twice changes nothing but
 checked_on. The nightly sweep keeps reader items (it merges); where the parser later
-reads the same url, its headline and date win, first_seen unchanged. Checks:
-`check_news_reader_*` and `check_the_news_sweep_keeps_reader_items` in selftest.py.
+reads the same url, its headline and date win, first_seen unchanged. A land and a sweep
+meeting in a MERGE (`merge_data.merge_news`: the desk publisher, a workflow's rebase
+resolver) keep the fresher record AND every item the other side added since the base -
+"the later read is the truth" would erase reader items, which no sweep re-derives.
+Checks: `check_news_reader_*`, `check_the_news_sweep_keeps_reader_items` and
+`check_the_merge_keeps_reader_items_through_a_sweep` in selftest.py.
 
 ## For exhibitors: what a seller needs to get on a floor (owner, 2026-10-27)
 

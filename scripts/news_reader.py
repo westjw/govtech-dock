@@ -20,13 +20,17 @@ the CODE before it is kept:
 
   - its url is one of the page's own links, and on the company's own domain
     (news.check_news_item rule 3: wires such as PR Newswire stay off);
-  - its headline is on the page word for word;
+  - it is not the home page, no other headline claims it (a list page), and its
+    saved link words or its address do not name another listed item instead;
+  - its headline, after news.py's own trim (news.cut_tail: a "Media contact: <name>"
+    block welded to a title is cut), is on the page word for word;
   - the date it gave parses (news.parse_date) and is the date printed NEAREST that
     headline, within news.NEAR, on THE PAGE'S OWN SIDE: the side - before or after the
     headline - that most of the reader's dates match. A page printing each date under
     its headline puts that date nearer the NEXT headline's top than its own, so
     "nearest on either side" pairs every item with its neighbour's date. A tie in
-    sides keeps nothing;
+    sides keeps nothing, and a date with another listed headline between it and this
+    one is that item's (an undated item never borrows a neighbour's date);
   - news.check_news_item passes (a story, not navigation; not in the future);
   - A SPOT CHECK opens up to two kept articles, and where an article states its own
     date (news.item_from_article) more than a day from ours, the page's pairing is not
@@ -58,6 +62,7 @@ import re
 import sys
 import tempfile
 import time
+import urllib.parse as up
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -80,7 +85,7 @@ CHARS_PER_TOKEN = 3           # an estimate that errs high, for the cap only
 SPOT = 2                      # kept articles opened per company
 SPOT_DAYS = 1                 # a stated date this far from ours is a time zone
 PAUSE = 1.0                   # seconds between two fetches of one site
-FORMAT = 1                    # the staging file's shape
+FORMAT = 2                    # the staging file's shape (2: each link saved with its words)
 
 SYSTEM = """You read ONE company's own newsroom / press page, given as plain text plus the
 list of links on it. List the press releases and news items the page itself prints WITH A
@@ -120,8 +125,9 @@ def _at(text: str, head: str) -> list[int]:
 
 
 def sides(text: str, head: str) -> tuple:
-    """((iso, dist) of the nearest parseable date printed BEFORE the headline,
-    the same AFTER it), over every occurrence of the headline, within news.NEAR."""
+    """((iso, dist, lo, hi) of the nearest parseable date printed BEFORE the
+    headline, the same AFTER it), over every occurrence of the headline, within
+    news.NEAR. text[lo:hi] is what lies between that date and the headline."""
     before = after = None
     for i in _at(text, head):
         j = i + len(head)
@@ -130,10 +136,52 @@ def sides(text: str, head: str) -> tuple:
             if not iso:
                 continue
             if m.end() <= i and (before is None or i - m.end() < before[1]):
-                before = (iso, i - m.end())
+                before = (iso, i - m.end(), m.end(), i)
             elif m.start() >= j and (after is None or m.start() - j < after[1]):
-                after = (iso, m.start() - j)
+                after = (iso, m.start() - j, j, m.start())
     return before, after
+
+
+# words a url or a link's text shares with every headline, so never evidence of which
+STOP = frozenset("""the and for with its our from into new news read more press release releases
+learn view full story article blog post posts html htm php aspx index page see details click here
+announces announced announcement update updates latest media""".split())
+
+
+def _words(s: str, skip: frozenset = frozenset()) -> set:
+    return {w for w in re.findall(r"[a-z0-9]+", (s or "").lower())
+            if len(w) >= 3 and not w.isdigit() and w not in STOP and w not in skip}
+
+
+def url_words(url: str, text: str = "", skip: frozenset = frozenset()) -> set:
+    """What a link says it opens: its own words on the page (where they were saved)
+    and the last segment of its address."""
+    seg = [x for x in up.urlsplit(url).path.split("/") if x]
+    slug = re.sub(r"\.[a-z0-9]{2,5}$", "", seg[-1].lower()) if seg else ""
+    return _words(text, skip) | _words(slug, skip)
+
+
+SLUG_WORDS = 4                # address words another item's headline must share
+
+
+def names_other(url: str, link_text: str, head: str, others: list, hw: dict, skip) -> bool:
+    """THE URL OPENS ANOTHER LISTED ITEM, NOT THIS ONE: the reader paired a headline
+    with its neighbour's link. Two signs, each strong enough alone:
+      - the link's own words on the page (saved since FORMAT 2) are another listed
+        headline, or a part of one, and not this one's;
+      - its address shares no word with this headline and SLUG_WORDS or more with
+        another's ("meescan-celebrates-platinum-distinction-..." under "Meescan goes
+        snowshoeing"). A blog's address often words its story differently, so one
+        or two shared words say nothing; the real staged reads were measured."""
+    lt = flat(link_text).strip().lower()
+    h = head.lower()
+    if len(_words(lt)) >= 2 and not (h in lt or lt in h):
+        if any(o.lower() in lt or lt in o.lower() for o in others):
+            return True
+    sw = url_words(url, "", skip)
+    if sw & hw.get(h, set()):
+        return False
+    return any(len(sw & hw.get(o.lower(), set())) >= SLUG_WORDS for o in others)
 
 
 def names_of(c: dict) -> list:
@@ -145,16 +193,30 @@ def ground(answer, texts: dict, hrefs, company: dict, today: str) -> dict:
     """{side, kept, dropped}: the reader's answer, held to what the saved pages print.
 
     The same function at read and at land, on the same saved texts and links, so what
-    lands is what this door says today."""
+    lands is what this door says today. `hrefs` is {url: the link's words} (or, in a
+    staging file written before the words were saved, a list of urls)."""
     texts = {str(k): flat(str(v)) for k, v in (texts or {}).items()}
     text = flat(" ".join(texts.values()))
-    links = set(str(h) for h in (hrefs or []))
+    if isinstance(hrefs, dict):
+        said = {str(h): flat(str(t or "")) for h, t in hrefs.items()}
+    else:
+        said = {str(h): "" for h in (hrefs or [])}
+    links = set(said)
+    # THE HOME PAGE IS NOBODY'S STORY. (A newsroom on file is sometimes an article
+    # itself, printing its own headline and date, so the page read is not refused
+    # as such; a list is caught by its url being claimed by two headlines.)
+    home = news._norm_url(str(company.get("website") or "")) if company.get("website") else None
+    skip = frozenset(w for n in names_of(company) for w in _words(str(n or "")))
     cands, dropped = [], []
     for it in (answer if isinstance(answer, list) else []):
         if not isinstance(it, dict):
             dropped.append({"headline": "", "url": "", "code": "not_an_item"})
             continue
-        head = flat(str(it.get("headline") or "")).strip()
+        # THE PARSER'S TRIM, BEFORE ANY TEST: a press page welds "Media contact:
+        # <a person's name> | ..." to a title, the reader copies it verbatim as told,
+        # and a name alone is no e-mail or phone for privacy.contact_in to catch. The
+        # part before the boilerplate is still on the page word for word.
+        head = news.cut_tail(flat(str(it.get("headline") or ""))).strip()
         iso = news.parse_date(str(it.get("date_as_printed") or ""))
         url = str(it.get("url") or "").strip()
         b, f = sides(text, head)
@@ -165,12 +227,25 @@ def ground(answer, texts: dict, hrefs, company: dict, today: str) -> dict:
     vb = sum(1 for _, iso, _, b, _ in cands if iso and b and b[0] == iso)
     va = sum(1 for _, iso, _, _, f in cands if iso and f and f[0] == iso)
     side = "before" if vb > va else "after" if va > vb else None
+    heads = {h.lower(): h for h, *_ in cands if h}
+    hw = {h.lower(): _words(h, skip) for h in heads.values()}
+    claims: dict = {}
+    for h, _, u, _, _ in cands:
+        if u and h:
+            claims.setdefault(news._norm_url(u), set()).add(h.lower())
     kept, seen = [], set()
     for head, iso, url, b, f in cands:
         near = b if side == "before" else f if side == "after" else None
+        others = [h for k, h in heads.items() if k != head.lower()]
         code, extra = "", {}
         if url not in links:
             code = "url_not_on_page"
+        elif news._norm_url(url) == home:
+            code = "url_is_home_page"
+        # ONE LINK, TWO HEADLINES: it opens one of them at most (or neither - a list
+        # page, "Read the news" on every card), and nothing says which
+        elif len(claims.get(news._norm_url(url), ())) > 1:
+            code = "url_shared"
         elif not _at(text, head):
             code = "headline_not_on_page"
         elif not iso:
@@ -181,11 +256,20 @@ def ground(answer, texts: dict, hrefs, company: dict, today: str) -> dict:
             code = "no_date_on_side"
         elif near[0] != iso:
             code, extra = "date_not_nearest", {"near": near[0]}
+        # A DATE IS ITS NEIGHBOUR'S WHEN ANOTHER LISTED HEADLINE SITS BETWEEN THEM: an
+        # undated item takes the date of the item next to it, on the right side and
+        # within NEAR. A page that prints one date over a day's items says so nowhere
+        # the code can read, so it keeps only the item the date is printed against.
+        elif any(near[2] <= p and p + len(h) <= near[3] for h in others for p in _at(text, h)):
+            code = "date_across_headline"
         else:
-            why = news.check_news_item({"url": url, "headline": head, "date": iso,
-                                        "date_source": "reader"}, texts, company, today)
-            if why:
-                code = DOOR.get(why.split(".")[0], "door")
+            if names_other(url, said.get(url, ""), head, others, hw, skip):
+                code = "url_names_other_item"
+            else:
+                why = news.check_news_item({"url": url, "headline": head, "date": iso,
+                                            "date_source": "reader"}, texts, company, today)
+                if why:
+                    code = DOOR.get(why.split(".")[0], "door")
         k = news._norm_url(url) if url else head
         if not code and k in seen:
             code = "duplicate"
@@ -352,7 +436,9 @@ def read_company(c: dict, idx: dict, today: str, room) -> dict:
         for ln in p.get("links") or []:
             if ln.get("href"):
                 hrefs.setdefault(ln["href"], ln.get("text") or "")
-    row["saved"] = {"texts": {p["url"]: flat(p["text"]) for p in pages}, "hrefs": list(hrefs)}
+    # each link WITH ITS WORDS, so the land step can tell which item a link opens
+    row["saved"] = {"texts": {p["url"]: flat(p["text"]) for p in pages},
+                    "hrefs": {h: flat(t) for h, t in hrefs.items()}}
     user = prompt(c, pages, hrefs)
     stop = room(estimate(user))
     if stop:
@@ -453,7 +539,7 @@ def land_row(row: dict, by_id: dict, store: dict, today: str) -> dict:
         return res
     saved = row.get("saved") if isinstance(row.get("saved"), dict) else {}
     texts, hrefs, answer = saved.get("texts"), saved.get("hrefs"), row.get("answer")
-    if not isinstance(texts, dict) or not isinstance(hrefs, list) or not isinstance(answer, list):
+    if not isinstance(texts, dict) or not isinstance(hrefs, (list, dict)) or not isinstance(answer, list):
         res["code"] = "nothing_saved"
         return res
     g = ground(answer, texts, hrefs, c, today)

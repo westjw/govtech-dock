@@ -289,7 +289,9 @@ SHAPED = ("manual.json", "task_notes.json", "submissions.json", "logic_notes.jso
 # sides reading the same company is not a disagreement: the later read is the
 # truth (a desk "check their news now" against news.yml's sweep; a website
 # saved at the desk, which looks for its board, against discovery.yml's weekly
-# sweep - discovery_log.json records the attempt, not a ruling).
+# sweep - discovery_log.json records the attempt, not a ruling). news.json is
+# merged by merge_news: the fresher record plus the items the other side added,
+# because the model reader's items are ones no later sweep finds again.
 FRESHEST = {"news.json": "checked_on", "site_pages_index.json": "fetched_on",
             "discovery_log.json": "on"}
 
@@ -310,6 +312,50 @@ def merge_freshest(base: dict, ours: dict, theirs: dict, stamp: str) -> dict:
             continue
         if str((o or {}).get(stamp) or "") > str((t or {}).get(stamp) or ""):
             out[k] = o
+    return out
+
+
+def merge_news(base: dict, ours: dict, theirs: dict) -> dict:
+    """news.json: the fresher record of a company, PLUS every item the other side
+    added that the fresher side does not hold.
+
+    "The later read is the truth" held while every item was the parser's: a later
+    sweep of the same newsroom found again what an earlier one had. The model
+    reader's items (news_reader.py --land) are on newsrooms the parser finds
+    nothing dated on, so a sweep can never find them again, and a land meeting a
+    same-day sweep (a tie goes to theirs) or a sweep replayed after midnight (the
+    later checked_on) erased them without a conflict. Nothing stored is ever
+    removed by either writer (news.merge_items), so an item one side added since
+    the base and the other side lacks is one it never saw, not one it removed; an
+    item in the base that the fresher side dropped stays dropped. A url both hold
+    is the fresher side's (today's reading); first_seen stays the item's own; the
+    KEEP newest are kept; state and checked_on are the fresher record's."""
+    import news
+    out = merge_freshest(base, ours, theirs, "checked_on")
+
+    def urls(rec) -> set:
+        return {news._norm_url(str(i["url"])) for i in (rec or {}).get("items") or []
+                if isinstance(i, dict) and i.get("url")} if isinstance(rec, dict) else set()
+
+    for k in [k for k in ours if k in theirs]:
+        o, t, b = ours[k], theirs[k], base.get(k)
+        w = out.get(k)
+        if o == t or o == b or t == b or not all(isinstance(x, dict) for x in (o, t, w)):
+            continue
+        other = t if w is o else o
+        have = urls(b) | urls(w)
+        extra = []
+        for i in other.get("items") or []:
+            if not (isinstance(i, dict) and i.get("url") and i.get("date")):
+                continue
+            u = news._norm_url(str(i["url"]))
+            if u not in have:
+                have.add(u)
+                extra.append(i)
+        if extra:
+            items = sorted(list(w.get("items") or []) + extra,
+                           key=lambda x: str(x.get("date") or ""), reverse=True)[:news.KEEP]
+            out[k] = {**w, "items": items}
     return out
 
 
@@ -369,6 +415,8 @@ def merge_text(path: str, base: str | None, ours: str | None,
     scrub = _scrub_shape(path, name, b, o, t)
     if scrub is not None:
         merged, conflicts = scrub
+    elif name == "news.json" and isinstance(o, dict) and isinstance(t, dict):
+        merged, conflicts = merge_news(b if isinstance(b, dict) else {}, o, t), []
     elif name in FRESHEST and isinstance(o, dict) and isinstance(t, dict):
         merged, conflicts = merge_freshest(b if isinstance(b, dict) else {}, o, t,
                                            FRESHEST[name]), []

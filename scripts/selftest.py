@@ -125372,6 +125372,23 @@ def check_news_reader_pairs_each_headline_with_its_own_date() -> int:
     if r["side"] != "after" or kept != {ua, ug}:
         errors += fail(f"news reader, dates below: side {r['side']!r}, kept {sorted(kept)}; the date "
                        "printed before Fare is Office's, and Fare must be dropped")
+    # AN UNDATED ITEM BETWEEN TWO DATED ONES takes no neighbour's date: the date the
+    # reader gave is the nearest on the page's side, but another listed headline
+    # sits between them, so it is the other item's date (both layouts)
+    m = "Acme Featured In County Trade Magazine Profile"
+    um = _nr_href("profile")
+    for layout, page, md in (
+            ("above", f"News Dec 10, 2026 {a} Read more {m} Read more Dec 3, 2026 {b} Read more",
+             "Dec 10, 2026"),
+            ("below", f"News {a} Dec 10, 2026 Read more {m} Read more {b} Dec 3, 2026 Read more",
+             "Dec 3, 2026")):
+        r = nr.ground(_nr_items((a, "Dec 10, 2026", ua), (m, md, um), (b, "Dec 3, 2026", ub)),
+                      {_nr_href(""): page}, [ua, um, ub], co, _NR_TODAY)
+        kept = {k["url"] for k in r["kept"]}
+        if kept != {ua, ub} or not any(d["url"] == um and d["code"] == "date_across_headline"
+                                       for d in r["dropped"]):
+            errors += fail(f"news reader, dates {layout}: an undated item took its neighbour's date "
+                           f"({md}): kept {sorted(kept)}, dropped {r['dropped']}")
     # A TIE IN SIDES keeps nothing
     pad = " Our teams work with transit agencies in every state." * 3
     tie = f"Dec 10, 2026 {a}.{pad} {b} Dec 3, 2026"
@@ -125422,6 +125439,35 @@ def check_news_reader_keeps_only_the_companys_own_links() -> int:
                             (ue, "headline_not_on_page", "a reworded headline")):
         if codes.get(url) != code:
             errors += fail(f"news reader: {what} was dropped as {codes.get(url)!r}, not {code}")
+    # THE URL OPENS THAT ITEM. The reader swapped two items' links: the link's own
+    # words on the page are the OTHER headline (saved since FORMAT 2) ...
+    page = f"Dec 10, 2026 {a} Dec 3, 2026 {b} Nov 20, 2026 {g}"
+    uo, uf, um = _nr_href("p-101"), _nr_href("p-102"), _nr_href("p-103")
+    words = {uo: b, uf: a, um: "Read more"}
+    r = nr.ground(_nr_items((a, "Dec 10, 2026", uo), (b, "Dec 3, 2026", uf), (g, "Nov 20, 2026", um)),
+                  {_nr_href(""): page}, words, co, _NR_TODAY)
+    codes = {d["url"]: d["code"] for d in r["dropped"]}
+    if [k["url"] for k in r["kept"]] != [um] or codes.get(uo) != "url_names_other_item" \
+            or codes.get(uf) != "url_names_other_item":
+        errors += fail(f"news reader: two items whose links' own words are each other's headlines "
+                       f"were kept {[k['url'] for k in r['kept']]} (dropped {r['dropped']}); a link "
+                       "that says it opens 'Read more' still lands")
+    # ... or, in a staging file with no link words, its address words another item
+    sa, sb = _nr_href("acme-launches-fare-payment-platform-for-cities"), \
+        _nr_href("acme-opens-new-regional-office-in-ohio")
+    r = nr.ground(_nr_items((a, "Dec 10, 2026", sa), (b, "Dec 3, 2026", sb), (g, "Nov 20, 2026", um)),
+                  {_nr_href(""): page}, [sa, sb, um], co, _NR_TODAY)
+    if [k["url"] for k in r["kept"]] != [um] or \
+            {d["code"] for d in r["dropped"]} != {"url_names_other_item"}:
+        errors += fail(f"news reader: two items with swapped addresses were kept "
+                       f"{[k['url'] for k in r['kept']]} (dropped {r['dropped']})")
+    # one link claimed by two headlines (a list page), and the home page, open neither
+    r = nr.ground(_nr_items((a, "Dec 10, 2026", _nr_href("")), (b, "Dec 3, 2026", _nr_href("")),
+                            (g, "Nov 20, 2026", _NR_SITE + "/")),
+                  {_nr_href(""): page}, [_nr_href(""), _NR_SITE + "/"], co, _NR_TODAY)
+    if r["kept"] or [d["code"] for d in r["dropped"]] != ["url_shared", "url_shared", "url_is_home_page"]:
+        errors += fail(f"news reader: a shared link or the home page was kept as a story: "
+                       f"kept {r['kept']}, dropped {r['dropped']}")
     return errors
 
 
@@ -125464,6 +125510,9 @@ def check_news_reader_spot_check_drops_the_company() -> int:
             kept = [k["url"] for k in row.get("kept") or []]
             if rc != 0 or len(st["asked"]) != 1:
                 errors += fail(f"news reader spot check: rc {rc}, {len(st['asked'])} question(s)")
+            if sorted((row.get("saved") or {}).get("hrefs") or []) != sorted(hrefs) or \
+                    not isinstance((row.get("saved") or {}).get("hrefs"), dict):
+                errors += fail("news reader: the staging file does not save each link with its words")
             if keep and kept != hrefs:
                 errors += fail(f"news reader: an article stamped one day from ours ({said}) dropped "
                                f"the company: kept {kept}, spot {row.get('spot')}")
@@ -125506,27 +125555,44 @@ def check_news_reader_lands_no_contact_details() -> int:
     phone = "".join(map(str, (6, 0, 2))) + " " + "".join(map(str, (5, 5, 5))) + " " + \
         "".join(map(str, (0, 1, 8, 7)))
     a = "Acme Opens New Regional Office In Ohio"
-    b = f"Acme Names New Finance Chief Media contact {mail}"
+    b = f"Acme Names New Finance Chief Write To {mail}"
     c2 = f"Acme Wins Statewide Fare Contract Call {phone}"
     ua, ub, uc = _nr_href("office"), _nr_href("cfo"), _nr_href("fare-contract")
     text = f"Dec 10, 2026 {a} Dec 3, 2026 {b} Nov 20, 2026 {c2}"
     answer = _nr_items((a, "Dec 10, 2026", ua), (b, "Dec 3, 2026", ub), (c2, "Nov 20, 2026", uc))
+    # A NAME ALONE in the media-contact block: no address, no phone for the screen
+    # to see. The parser's trim (news.cut_tail) comes first, as it does for the
+    # parser, so what is stored is the headline before the boilerplate.
+    who = "".join(map(chr, (82, 111, 119, 97, 110))) + " " + "".join(map(chr, (86, 101, 108, 100, 116)))
+    d = "Acme Hires A New Chief Technology Officer"
+    dd = f"{d} Media contact: {who} | Acme Transit Software"
+    ud = _nr_href("cto")
+    text += f" Nov 2, 2026 {dd}"
+    answer += _nr_items((dd, "Nov 2, 2026", ud))
     with _nr_sandbox(store={}) as st:
-        g = nr.ground(answer, {_nr_href(""): text}, [ua, ub, uc], _nr_company(), _NR_TODAY)
-        if len(g["kept"]) != 3:
-            errors += fail(f"news reader contact check: the fixture kept {len(g['kept'])} of 3 at the door")
+        g = nr.ground(answer, {_nr_href(""): text}, [ua, ub, uc, ud], _nr_company(), _NR_TODAY)
+        if [k["headline"] for k in g["kept"] if k["url"] == ud] != [d]:
+            errors += fail(f"news reader: a headline welded to its media contact was not trimmed: "
+                           f"{[k['headline'] for k in g['kept'] if k['url'] == ud]}")
+        g["kept"] = [k for k in g["kept"] if k["url"] != ud] + [{**k, "headline": dd} for k in g["kept"]
+                                                                 if k["url"] == ud]
+        if len(g["kept"]) != 4:
+            errors += fail(f"news reader contact check: the fixture kept {len(g['kept'])} of 4 at the door")
         stage = st["tmp"] / "stage.json"
         stage.write_text(json.dumps({"rows": [{"id": "nr-acme", "answer": answer, "kept": g["kept"],
                                                "saved": {"texts": {_nr_href(""): text},
-                                                         "hrefs": [ua, ub, uc]}}]}))
+                                                         "hrefs": [ua, ub, uc, ud]}}]}))
         with contextlib.redirect_stdout(io.StringIO()) as said:
             nr.land([str(stage)], True, today=_NR_TODAY)
         raw = (st["tmp"] / "news.json").read_text() if (st["tmp"] / "news.json").exists() else ""
         items = (json.loads(raw).get("nr-acme") or {}).get("items") if raw else []
-        if [i["url"] for i in items or []] != [ua]:
+        if [i["url"] for i in items or []] != [ua, ud]:
             errors += fail(f"news reader --land: landed {[i['url'] for i in items or []]}; a headline "
                            "with an address or a phone number must not land")
-        for what in (mail, phone):
+        if [i["headline"] for i in items or [] if i["url"] == ud] != [d]:
+            errors += fail("news reader --land: a staged headline welded to its media contact landed "
+                           "untrimmed")
+        for what in (mail, phone, who):
             if what in raw or what in said.getvalue():
                 errors += fail("news reader --land: a contact detail reached the store or the printout")
     errors += 1 if st.get("leaked") else 0
@@ -125643,6 +125709,69 @@ def check_the_news_sweep_keeps_reader_items() -> int:
                 errors += fail(f"news.py --write: the shared url is {a}; want source/date {want} and "
                                "first_seen the land's day")
     errors += 1 if st.get("leaked") else 0
+    return errors
+
+
+def check_the_merge_keeps_reader_items_through_a_sweep() -> int:
+    """A LAND AND A SWEEP MEETING IN A MERGE KEEP THE READER'S ITEMS.
+
+    merge_data.merge_text resolves news.json by company, and "the later read is
+    the truth" took one record whole: the later checked_on, theirs on a tie. A
+    sweep stamps today on every newsroom it reads, the reader's companies too,
+    and finds nothing dated there, so a land carried onto a same-day sweep (the
+    desk publisher; a rebase) and a sweep replayed onto the land the next day
+    (news.yml's resolver) both erased the land without a conflict. Both orders,
+    both days: the reader's item stays with its own first_seen, the fresher
+    record's state and checked_on win, a url both sides hold is the fresher
+    side's, an item the fresher side dropped from the base stays dropped, and the
+    25 newest are kept."""
+    import merge_data as M
+    import news
+    errors = 0
+
+    def j1(x):
+        return json.dumps(x, indent=1, sort_keys=True)
+
+    def it(slug, date, src="reader", seen="2026-12-18", head=None):
+        return {"url": _nr_href(slug), "headline": head or f"Acme Story {slug}", "date": date,
+                "date_source": src, "first_seen": seen, "kind": "press", "kind_rule": None}
+    gone = it("withdrawn", "2026-06-01", "json-ld", "2026-06-02")
+    base = {"x": {"checked_on": "2026-12-17", "state": "none_found", "items": [gone]},
+            "y": {"checked_on": "2026-12-17", "state": "none_found", "items": []}}
+    land = {"x": {"checked_on": "2026-12-18", "state": "items",
+                  "items": [it("fare", "2026-12-03"), it("both", "2026-11-01"), gone]},
+            "y": base["y"]}
+    for day in ("2026-12-18", "2026-12-19"):
+        sweep = {"x": {"checked_on": day, "state": "none_found",
+                       "items": [it("both", "2026-11-02", "json-ld", day, head="Parser Words")]},
+                 "y": {"checked_on": day, "state": "none_found", "items": []}}
+        for label, ours, theirs in (("land onto the sweep", land, sweep), ("sweep onto the land", sweep, land)):
+            text, conf = M.merge_text("data/news.json", j1(base), j1(ours), j1(theirs))
+            rec = (json.loads(text or "{}").get("x") or {})
+            by = {i["url"]: i for i in rec.get("items") or []}
+            fresher = sweep["x"] if day > "2026-12-18" or theirs is sweep else land["x"]
+            if conf or (by.get(_nr_href("fare")) or {}).get("first_seen") != "2026-12-18":
+                errors += fail(f"news.json merge, {label} ({day}): the reader's item was lost "
+                               f"({sorted(by)}, conflicts {conf})")
+            if (rec.get("checked_on"), rec.get("state")) != (fresher["checked_on"], fresher["state"]):
+                errors += fail(f"news.json merge, {label} ({day}): record says "
+                               f"{rec.get('checked_on')} {rec.get('state')}, not the fresher read's")
+            want_both = "Parser Words" if fresher is sweep["x"] else "Acme Story both"
+            if (by.get(_nr_href("both")) or {}).get("headline") != want_both:
+                errors += fail(f"news.json merge, {label} ({day}): a url both hold is not the fresher "
+                               f"side's: {by.get(_nr_href('both'))}")
+            if fresher is sweep["x"] and _nr_href("withdrawn") in by:
+                errors += fail(f"news.json merge, {label} ({day}): an item the fresher side removed "
+                               "came back")
+    # the 25 newest, whichever side holds them
+    many = {"x": {"checked_on": "2026-12-18", "state": "items",
+                  "items": [it(f"r{i}", f"2026-10-{i + 1:02d}") for i in range(20)]}}
+    more = {"x": {"checked_on": "2026-12-19", "state": "items",
+                  "items": [it(f"p{i}", f"2026-11-{i + 1:02d}", "json-ld") for i in range(20)]}}
+    text, conf = M.merge_text("data/news.json", j1({}), j1(many), j1(more))
+    got = [i["date"] for i in (json.loads(text or "{}").get("x") or {}).get("items") or []]
+    if conf or len(got) != news.KEEP or got != sorted(got, reverse=True) or min(got) != "2026-10-16":
+        errors += fail(f"news.json merge: {len(got)} items kept, not the {news.KEEP} newest")
     return errors
 
 
@@ -126942,6 +127071,7 @@ def main() -> int:
     errors += check_news_reader_land_merges_and_is_idempotent()
     errors += check_the_news_sweep_keeps_reader_items()
     errors += check_news_reader_with_no_key_asks_nothing()
+    errors += check_the_merge_keeps_reader_items_through_a_sweep()
     errors += check_a_web_competitor_needs_a_source_somebody_fetched()
     errors += check_the_watch_sweep_works_without_the_bodies()
     errors += check_the_company_page_says_which_kind_of_no_news()
