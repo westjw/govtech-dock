@@ -132,6 +132,7 @@ jobs:
       - name: Review the company, then propose the entry
         id: propose
         env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
           SUBMITTED_URL: ${{ steps.url.outputs.url }}
           REVIEWS_TODAY: ${{ steps.gate.outputs.today }}
           GATE: ${{ steps.gate.outputs.review }}
@@ -166,6 +167,7 @@ jobs:
         # No --review on this pass: one model call a submission.
         if: steps.propose.outputs.status == '0'
         env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
           SUBMITTED_URL: ${{ steps.url.outputs.url }}
         run: |
           set +e

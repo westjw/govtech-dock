@@ -55,7 +55,7 @@ import sweep_exhibitors as sw                                  # noqa: E402
 
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36 "
-      "(compatible; govtech-dock/1.0; +https://github.com/westjw/govtech-dock)")
+      "(compatible; govtech-dock/1.0; +https://sledjobs.com/crawler)")
 MORE = re.compile(r"^\s*(show|view|see|load)\s+(all|more)\b", re.I)
 # a floor of a thousand loads "Load More Results" four or five times, after a
 # press or two spent on controls that redraw the same batch

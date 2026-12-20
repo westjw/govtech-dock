@@ -49,8 +49,26 @@ robots._rules = lambda base, fetch=None: _ROBOTS_RULES(base, fetch or (lambda ur
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
+# THE CRAWLER'S SIGNING KEY IS THE ONE OTHER SECRET A WORKFLOW MAY NAME
+# (Web Bot Auth, owner 2026-12-19): handed to each crawling step as exactly
+# this line, it signs requests and spends nothing. The checks that hold a
+# workflow to "the model key once and no other secret" read the file without
+# these lines - only this exact form; any other spelling still counts.
+_BOT_KEY_LINE = re.compile(r"^[ \t]*WEB_BOT_AUTH_KEY: \$\{\{ secrets\.WEB_BOT_AUTH_KEY \}\}[ \t]*$", re.M)
+
+
+def _sans_bot_key(text: str) -> str:
+    return _BOT_KEY_LINE.sub("", text)
+
 STATUSES = {"Yes", "Sales (non-AE)", "None found", "Unknown"}
 import ats  # noqa: E402
+
+# NO CHECK SIGNS WITH THE OWNER'S KEY (Web Bot Auth, 2026-12-19). ats.py
+# installs the signing hook on import; on the owner's Mac it would find his
+# key file and sign every request a check sends. Off here, for every check;
+# the Web Bot Auth checks hand bot_auth a throwaway key of their own.
+import bot_auth  # noqa: E402
+bot_auth.use_key(None)
 
 # NO CHECK ASKS WHETHER THE OWNER'S MAC IS READING WORKDAY (review of
 # 2026-11-28). The wiring door asks no Workday host while
@@ -3623,7 +3641,9 @@ def check_job_hunter_signs_in_with_sled_jobs() -> int:
     open_now = sorted(["/admin/api/whoami", "/admin/api/login", "/api/whoami", "/signin", "/signin/email",
                        "/signin/check", "/signin/code", "/signin/link", "/signin/out", "/signin/theme",
                        "/signin/google", "/signin/google/callback",
-                       "/oidc/authorize", "/oidc/token", "/oidc/jwks", "/.well-known/openid-configuration"])
+                       "/oidc/authorize", "/oidc/token", "/oidc/jwks", "/.well-known/openid-configuration",
+                       # the crawler's page and key directory (Web Bot Auth, 2026-12-19)
+                       "/crawler", "/.well-known/http-message-signatures-directory"])
     if o.get("open_set") != open_now:
         errors += fail(f"the gate's OPEN set is not the sign-in's paths and Job Hunter's four: {o.get('open_set')}")
     for p, c in (o.get("gate_open") or {}).items():
@@ -34188,7 +34208,7 @@ def check_the_role_review_workflow_follows_the_refresh_and_holds_the_key() -> in
             or "--limits" in (keyed[0].get("run") or "") or keyed[0].get("id") != "review" \
             or '--github-output "$GITHUB_OUTPUT"' not in (keyed[0].get("run") or "") \
             or keyed[0]["env"]["ANTHROPIC_API_KEY"] != "${{ secrets.ANTHROPIC_API_KEY }}" \
-            or yml.count("secrets.") != 1:
+            or _sans_bot_key(yml).count("secrets.") != 1:
         errors += fail(f"role-review.yml hands the key to {[k.get('name') for k in keyed]}: one step, the "
                        f"review itself (id review, --require-key, its landed output for the steps after it), "
                        f"and no other secret anywhere in the file")
@@ -108847,7 +108867,7 @@ def check_page_read_trial_is_inert_and_holds_no_text() -> int:
     keyed = [st for st in steps if "ANTHROPIC_API_KEY" in (st.get("env") or {})]
     if len(keyed) != 1 or keyed[0].get("name") != "Read the sampled pages" \
             or "page_reader.py --trial" not in (keyed[0].get("run") or "") \
-            or yml.count("secrets.") != 1 or "secrets.ANTHROPIC_API_KEY" not in str(keyed[0]["env"]):
+            or _sans_bot_key(yml).count("secrets.") != 1 or "secrets.ANTHROPIC_API_KEY" not in str(keyed[0]["env"]):
         errors += fail(f"page-read-trial.yml hands the key to {[k.get('name') for k in keyed]}, or "
                        f"names another secret: the one step that runs the trial, and no other "
                        f"(not the step that prints the cost, not an upload action)")
@@ -118442,7 +118462,7 @@ def _cs_workflow_problems(yml: str) -> list:
     # `secrets` IN ANY FORM (secrets.X, secrets['X'], toJSON(secrets)) on a line that is
     # not a comment: once, and that once the scrub step's key (round-2 review: the count
     # of "secrets." alone passed a key handed to every step in bracket form)
-    if len(re.findall(r"\bsecrets\b", code)) != 1 or k.get("id") != "scrub" \
+    if len(re.findall(r"\bsecrets\b", _sans_bot_key(code))) != 1 or k.get("id") != "scrub" \
             or (k.get("env") or {}).get("ANTHROPIC_API_KEY") != "${{ secrets.ANTHROPIC_API_KEY }}" \
             or not all(_cs_flat(x) in krun for x in (
                 "python scripts/conference_scrub.py --require-key", '--work "$RUNNER_TEMP/scrub"',
@@ -127650,6 +127670,527 @@ def check_rippling_api_404_falls_back_and_a_challenge_is_unreadable() -> int:
 
 
 
+# ---- WEB BOT AUTH (owner, 2026-12-19: "set up the Cloudflare verified bot for Gusto") ----
+#
+# scripts/bot_auth.py signs every crawler request so a site behind Cloudflare
+# that lets verified bots through can tell it is us. Every check here runs
+# offline with a throwaway Ed25519 key made at run time; none reads the
+# owner's key.
+
+def _wba_key():
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    return Ed25519PrivateKey.generate()
+
+
+def _wba_pem(k) -> str:
+    from cryptography.hazmat.primitives import serialization
+    return k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                           serialization.NoEncryption()).decode("ascii")
+
+
+def _wba_verify(k, headers: dict, auth: str) -> str | None:
+    """What is wrong with one request's three headers for `auth` (None = right):
+    Cloudflare's form exactly, and a signature that verifies with k's public key."""
+    import base64
+    import bot_auth
+    si = headers.get("Signature-Input") or ""
+    m = re.fullmatch(r'sig1=\("@authority" "signature-agent"\);created=(\d+);expires=(\d+);'
+                     r'keyid="([A-Za-z0-9_-]{43})";alg="ed25519";nonce="([A-Za-z0-9+/]{86}==)";'
+                     r'tag="web-bot-auth"', si)
+    if not m:
+        return f"Signature-Input is not Cloudflare's form: {si!r}"
+    if int(m.group(2)) - int(m.group(1)) != 300:
+        return f"the signature lives {int(m.group(2)) - int(m.group(1))} s, not 300"
+    if m.group(3) != bot_auth.keyid(k):
+        return "keyid is not the key's JWK thumbprint"
+    if len(base64.b64decode(m.group(4))) != 64:
+        return "the nonce is not 64 random bytes"
+    if headers.get("Signature-Agent") != '"https://sledjobs.com"':
+        return f"Signature-Agent is {headers.get('Signature-Agent')!r}, not the bare quoted string"
+    sm = re.fullmatch(r"sig1=:([A-Za-z0-9+/=]+):", headers.get("Signature") or "")
+    if not sm:
+        return f"Signature is not sig1=:<base64>: ({headers.get('Signature')!r})"
+    base = (f'"@authority": {auth}\n"signature-agent": "https://sledjobs.com"\n'
+            f'"@signature-params": {si[len("sig1="):]}')
+    try:
+        k.public_key().verify(base64.b64decode(sm.group(1)), base.encode())
+    except Exception:                                    # noqa: BLE001
+        return f"the signature does not verify for @authority {auth}"
+    return None
+
+
+def check_web_bot_auth_keyid_is_the_jwk_thumbprint() -> int:
+    """The keyid Cloudflare looks a key up by is the RFC 7638 SHA-256 JWK
+    thumbprint, base64url without padding: RFC 8037 Appendix A.3's own test
+    vector, and the published key's (its public JWK, from the directory)."""
+    import bot_auth
+    errors = 0
+    rfc = {"crv": "Ed25519", "kty": "OKP", "x": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"}
+    if bot_auth.thumbprint(rfc) != "kPrK_qmxVWaYVA9wwBF6Iuo3vVzz7TxHCTwXBygrS4k":
+        errors += fail(f"bot_auth.thumbprint gives {bot_auth.thumbprint(rfc)} for RFC 8037 A.3's key, "
+                       f"not kPrK_qmxVWaYVA9wwBF6Iuo3vVzz7TxHCTwXBygrS4k")
+    ours = {"crv": "Ed25519", "kty": "OKP", "x": "ZXTwPJWzaPqlf1DC_S6wC8bAvzFLG080bEFMOllpDHI"}
+    if bot_auth.thumbprint(ours) != "LYmt3xTMNmKFFKHReX24SjhkN8qjsSfoam8yKNlo9nY":
+        errors += fail("bot_auth.thumbprint does not give the published key's keyid")
+    k = _wba_key()
+    if bot_auth.keyid(k) != bot_auth.thumbprint(bot_auth.public_jwk(k)) or set(bot_auth.public_jwk(k)) != {"crv", "kty", "x"}:
+        errors += fail(f"bot_auth.public_jwk is not a bare Ed25519 public JWK: {sorted(bot_auth.public_jwk(k))}")
+    return errors
+
+
+def check_web_bot_auth_signs_a_request_as_cloudflare_reads_it() -> int:
+    """One request's Signature-Agent, Signature-Input and Signature, byte for
+    byte as Cloudflare reads them (its docs, 2026-12-19; a hand-signed request
+    in this form got 401 "unknown public key" from crawltest.com, so the form
+    is accepted): the bare quoted Signature-Agent, never the dictionary form;
+    the components "@authority" and "signature-agent" and no others; created,
+    expires 300 s on, keyid, alg, a 64-byte nonce, tag web-bot-auth, in that
+    order and nothing else (no req, sf, bs, key or name). The base is three
+    lines with no trailing newline, and it verifies with the public key. The
+    authority is the host, lowercase, with a port only when it is not the
+    scheme's own."""
+    import base64
+    import bot_auth
+    errors = 0
+    k = _wba_key()
+    kid = bot_auth.keyid(k)
+    nonce = base64.b64encode(bytes(range(64))).decode()
+    h = bot_auth.sign_request_headers("https://Jobs.Gusto.com/boards/acme?x=1", k=k, now=1_700_000_000, nonce=nonce)
+    want_input = (f'sig1=("@authority" "signature-agent");created=1700000000;expires=1700000300;'
+                  f'keyid="{kid}";alg="ed25519";nonce="{nonce}";tag="web-bot-auth"')
+    if set(h) != {"Signature-Agent", "Signature-Input", "Signature"}:
+        errors += fail(f"a signed request carries {sorted(h)}, not exactly the three headers")
+    if h.get("Signature-Input") != want_input:
+        errors += fail(f"Signature-Input is {h.get('Signature-Input')!r}, not {want_input!r}")
+    if h.get("Signature-Agent") != '"https://sledjobs.com"':
+        errors += fail(f"Signature-Agent is {h.get('Signature-Agent')!r}: Cloudflare takes the bare quoted "
+                       f"string and rejects sig1=\"...\"")
+    base = bot_auth.request_base("jobs.gusto.com", want_input[len("sig1="):])
+    if base != ('"@authority": jobs.gusto.com\n"signature-agent": "https://sledjobs.com"\n'
+                f'"@signature-params": {want_input[len("sig1="):]}'):
+        errors += fail(f"the signature base is not the three lines, no trailing newline: {base!r}")
+    why = _wba_verify(k, h, "jobs.gusto.com")
+    if why:
+        errors += fail(f"https://Jobs.Gusto.com: {why}")
+    for bad in (";req", ";sf", ";bs", ";key=", ";name=", "@query-params", "@status", "@path", "@method"):
+        if bad in h.get("Signature-Input", ""):
+            errors += fail(f"Signature-Input names {bad!r}, which Cloudflare's form does not")
+    for url, auth in (("http://127.0.0.1:8443/p", "127.0.0.1:8443"), ("https://example.com:443/", "example.com"),
+                      ("http://example.com:80/", "example.com"), ("https://example.com:8080/a", "example.com:8080"),
+                      ("http://example.com:443/", "example.com:443"), ("http://[::1]:9000/", "[::1]:9000")):
+        got = bot_auth.authority(url)
+        if got != auth:
+            errors += fail(f"@authority of {url} is {got!r}, not {auth!r}")
+        why = _wba_verify(k, bot_auth.sign_request_headers(url, k=k), auth)
+        if why:
+            errors += fail(f"{url}: {why}")
+    # fresh each time: a new nonce, created now
+    a, b = bot_auth.sign_request_headers("https://x.example/", k=k), bot_auth.sign_request_headers("https://x.example/", k=k)
+    if a["Signature-Input"] == b["Signature-Input"]:
+        errors += fail("two requests carry the same nonce")
+    m = re.search(r"created=(\d+)", a["Signature-Input"])
+    if not m or abs(int(m.group(1)) - time.time()) > 5:
+        errors += fail("created is not the time of the request")
+    return errors
+
+
+def check_web_bot_auth_signs_every_crawler_request_and_nothing_else() -> int:
+    """The hook ats.py installs on import (requests' HTTPAdapter.send) signs
+    every request the crawler sends, through the real fetch paths against two
+    local servers: requests.get with ats.UA, a Session, ats._get, robots.py's
+    own fetch, and a redirect from one host to another, whose second hop is
+    signed again for ITS authority (a hop carrying the first host's signature
+    would not verify there). Never signed: a request without the crawler's
+    User-Agent, or one to an API we call - the model, the mail provider,
+    GitHub, Cloudflare - even with it, and a redirect hop that leaves for one
+    drops the signature it carried."""
+    import http.server
+    import requests
+    import requests.adapters
+    import bot_auth
+    errors = 0
+    if not getattr(requests.adapters.HTTPAdapter.send, "_bot_auth", False):
+        errors += fail("importing ats did not install the signing hook on requests' HTTPAdapter.send")
+    seen = []
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            seen.append((self.server.server_address[1], self.path, dict(self.headers)))
+            if self.path.startswith("/hop"):
+                self.send_response(302)
+                self.send_header("Location", f"http://localhost:{port_b}/landed")
+                self.end_headers()
+                return
+            body = b"User-agent: *\nAllow: /\n" if self.path == "/robots.txt" else b"ok"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *a):
+            pass
+    a_srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    b_srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    port_a, port_b = a_srv.server_address[1], b_srv.server_address[1]
+    for s in (a_srv, b_srv):
+        threading.Thread(target=s.serve_forever, args=(0.01,), daemon=True).start()
+    k = _wba_key()
+    keep = bot_auth._KEY
+    bot_auth.use_key(k)
+    keep_cache = ats.HTTP_CACHE
+    ats.HTTP_CACHE = False
+    try:
+        def last(path):
+            for port, p, hdrs in reversed(seen):
+                if p == path:
+                    return port, hdrs
+            return None, {}
+        requests.get(f"http://127.0.0.1:{port_a}/plain", headers=ats.UA, timeout=10)
+        _, hdrs = last("/plain")
+        why = _wba_verify(k, hdrs, f"127.0.0.1:{port_a}")
+        if why:
+            errors += fail(f"requests.get with the crawler's User-Agent: {why}")
+        with requests.Session() as s:
+            s.get(f"http://127.0.0.1:{port_a}/session", headers=ats.UA, timeout=10)
+        why = _wba_verify(k, last("/session")[1], f"127.0.0.1:{port_a}")
+        if why:
+            errors += fail(f"a requests.Session with the crawler's User-Agent: {why}")
+        try:
+            ats._get(f"http://127.0.0.1:{port_a}/via-ats")
+        except Exception as exc:                          # noqa: BLE001
+            errors += fail(f"ats._get could not read a local page: {exc}")
+        why = _wba_verify(k, last("/via-ats")[1], f"127.0.0.1:{port_a}")
+        if why:
+            errors += fail(f"ats._get: {why}")
+        robots._ask(f"http://127.0.0.1:{port_a}/robots.txt")
+        why = _wba_verify(k, last("/robots.txt")[1], f"127.0.0.1:{port_a}")
+        if why:
+            errors += fail(f"robots.py's robots.txt fetch: {why}")
+        requests.get(f"http://127.0.0.1:{port_a}/hop", headers=ats.UA, timeout=10)
+        why = _wba_verify(k, last("/hop")[1], f"127.0.0.1:{port_a}")
+        if why:
+            errors += fail(f"the first hop of a redirect: {why}")
+        port, hdrs = last("/landed")
+        why = _wba_verify(k, hdrs, f"localhost:{port_b}") if port == port_b else "the redirect was not followed"
+        if why:
+            errors += fail(f"the redirect's second hop, on another host: {why}")
+        requests.get(f"http://127.0.0.1:{port_a}/not-ours", headers={"User-Agent": "python-requests/2"}, timeout=10)
+        if any(n.lower().startswith("signature") for n in last("/not-ours")[1]):
+            errors += fail("a request without the crawler's User-Agent was signed")
+        # an API is never signed, whatever User-Agent it is sent with
+        for url in ("https://api.anthropic.com/v1/messages", "https://api.resend.com/emails",
+                    "https://api.github.com/repos/x/y/issues", "https://api.cloudflare.com/client/v4/zones",
+                    "https://raw.githubusercontent.com/x/y/main/z"):
+            req = requests.Request("POST", url, headers=dict(ats.UA)).prepare()
+            bot_auth.sign_prepared(req)
+            if any(n.lower().startswith("signature") for n in req.headers):
+                errors += fail(f"a request to {url} was signed: an API is not a page we crawl")
+        # a redirect hop to one drops the signature the hop before it carried
+        req = requests.Request("GET", "https://careers.example.com/", headers=dict(ats.UA)).prepare()
+        bot_auth.sign_prepared(req)
+        req.url = "https://api.github.com/x"
+        bot_auth.sign_prepared(req)
+        if any(n.lower().startswith("signature") for n in req.headers):
+            errors += fail("a redirect hop to an API kept the signature of the hop before it")
+        req = requests.Request("GET", "https://careers.example.com/", headers=dict(ats.UA)).prepare()
+        bot_auth.sign_prepared(req)
+        req.url = "https://jobs.example.org/x"
+        bot_auth.sign_prepared(req)
+        why = _wba_verify(k, dict(req.headers), "jobs.example.org")
+        if why:
+            errors += fail(f"a hop to another host re-signed with the first host's authority: {why}")
+    finally:
+        bot_auth.use_key(keep)
+        ats.HTTP_CACHE = keep_cache
+        for s in (a_srv, b_srv):
+            s.shutdown()
+            s.server_close()
+    return errors
+
+
+def check_web_bot_auth_is_off_without_a_key_or_cryptography() -> int:
+    """No key, or no cryptography package: nothing is signed, nothing raises,
+    and the crawl is what it was. The key is read from WEB_BOT_AUTH_KEY (the
+    GitHub secret's PEM text, its newlines escaped or not), else
+    ~/.config/sledjobs/web_bot_auth_ed25519.pem; a key that will not load
+    says so in a line that never quotes it."""
+    import contextlib
+    import io
+    import requests
+    import bot_auth
+    errors = 0
+    k = _wba_key()
+    pem = _wba_pem(k)
+    with tempfile.TemporaryDirectory() as home:
+        if bot_auth.load_key(environ={}, home=home) is not None:
+            errors += fail("a key loaded with no WEB_BOT_AUTH_KEY and no key file")
+        if bot_auth.sign_request_headers("https://example.com/", k=None) != {}:
+            errors += fail("sign_request_headers with no key returned headers")
+        got = bot_auth.load_key(environ={"WEB_BOT_AUTH_KEY": pem}, home=home)
+        if got is None or bot_auth.keyid(got) != bot_auth.keyid(k):
+            errors += fail("WEB_BOT_AUTH_KEY's PEM text did not load as the key")
+        got = bot_auth.load_key(environ={"WEB_BOT_AUTH_KEY": pem.replace("\n", "\\n")}, home=home)
+        if got is None or bot_auth.keyid(got) != bot_auth.keyid(k):
+            errors += fail("a WEB_BOT_AUTH_KEY pasted with its newlines escaped did not load")
+        path = pathlib.Path(home) / bot_auth.KEY_FILE
+        path.parent.mkdir(parents=True)
+        path.write_text(pem)
+        got = bot_auth.load_key(environ={}, home=home)
+        if got is None or bot_auth.keyid(got) != bot_auth.keyid(k):
+            errors += fail("the key file under HOME did not load")
+        bad = "-----BEGIN PRIVATE " + "KEY-----\nTk9UQUtFWQ==\n-----END PRIVATE " + "KEY-----\n"
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(err):
+            got = bot_auth.load_key(environ={"WEB_BOT_AUTH_KEY": bad}, home=home)
+        if got is not None or "Tk9UQUtFWQ" in err.getvalue() or "BEGIN" in err.getvalue():
+            errors += fail(f"a key that does not load was used, or quoted in what was printed: {err.getvalue()!r}")
+        # no cryptography: off, whatever is set
+        keep_mods = {n: m for n, m in sys.modules.items() if n == "cryptography" or n.startswith("cryptography.")}
+        try:
+            for n in keep_mods:
+                sys.modules[n] = None
+            sys.modules["cryptography"] = None
+            if bot_auth.load_key(environ={"WEB_BOT_AUTH_KEY": pem}, home=home) is not None:
+                errors += fail("a key loaded with the cryptography package missing")
+        finally:
+            sys.modules.pop("cryptography", None)
+            sys.modules.update(keep_mods)
+    # through the hook, signing off: the request goes out bare, and nothing raises
+    keep = bot_auth._KEY
+    bot_auth.use_key(None)
+    try:
+        req = requests.Request("GET", "https://careers.example.com/", headers=dict(ats.UA)).prepare()
+        bot_auth.sign_prepared(req)
+        if any(n.lower().startswith("signature") for n in req.headers):
+            errors += fail("a request was signed with signing off")
+    except Exception as exc:                              # noqa: BLE001
+        errors += fail(f"signing off raised: {exc!r}")
+    finally:
+        bot_auth.use_key(keep)
+    return errors
+
+
+def check_the_key_directory_is_signed_and_not_near_expiry() -> int:
+    """functions/_bot_directory.js, which `python3 scripts/bot_auth.py
+    --sign-directory` writes on the owner's Mac: the published key (no private
+    member), its thumbprint, and a Signature-Input in the directory's form
+    whose signature verifies with that key for @authority sledjobs.com.
+    Cloudflare refuses a directory whose signature has expired, so this fails
+    45 days before it does."""
+    import bot_auth
+    errors = 0
+    d = bot_auth.read_directory()
+    if not d:
+        return fail("functions/_bot_directory.js is missing or unreadable: run "
+                    "`python3 scripts/bot_auth.py --sign-directory` on the owner's Mac")
+    for p in bot_auth.verify_directory(d):
+        errors += fail(f"functions/_bot_directory.js: {p}")
+    if d.get("jwk") != {"crv": "Ed25519", "kty": "OKP", "x": "ZXTwPJWzaPqlf1DC_S6wC8bAvzFLG080bEFMOllpDHI"}:
+        errors += fail(f"the directory publishes {d.get('jwk')}, not the key registered with Cloudflare; "
+                       f"a new key must be registered again (CLAUDE.md, Web Bot Auth)")
+    if '"d"' in bot_auth.DIRECTORY_FILE.read_text():
+        errors += fail("functions/_bot_directory.js holds a private member (\"d\")")
+    left = (int(d.get("expires") or 0) - time.time()) / 86400
+    if left < bot_auth.DIRECTORY_WARN_DAYS:
+        errors += fail(f"the key directory's signature runs out in {left:.0f} days: re-run "
+                       f"`python3 scripts/bot_auth.py --sign-directory` on the owner's Mac and commit "
+                       f"functions/_bot_directory.js")
+    # and the check itself: a directory signed for another host, or tampered, is refused
+    k = _wba_key()
+    good = bot_auth.sign_directory(k)
+    if bot_auth.verify_directory(good):
+        errors += fail(f"a fresh directory signature does not verify: {bot_auth.verify_directory(good)}")
+    forged = dict(good, signature_input=good["signature_input"].replace("created=", "created=1"))
+    if not bot_auth.verify_directory(forged):
+        errors += fail("verify_directory passed a Signature-Input that is not what was signed")
+    other = dict(good, jwk=bot_auth.public_jwk(_wba_key()))
+    if not bot_auth.verify_directory(other):
+        errors += fail("verify_directory passed a signature made by another key")
+    return errors
+
+
+def check_the_key_directory_and_crawler_page_are_served_open() -> int:
+    """Through the real root middleware, signed out (scripts/bot_auth_harness.mjs):
+    /.well-known/http-message-signatures-directory answers 200 with
+    Content-Type application/http-message-signatures-directory+json, body
+    {"keys": [the JWK]} and nothing private, the file's Signature-Input and
+    Signature, a day's public cache and no cookie; /crawler answers its page,
+    with the crawler's exact User-Agent (ats.UA), how to opt out, the key
+    directory, the public issues page and no mail address. Both are in the
+    gate's OPEN set, and a board path signed out is still refused, so the
+    gate is running."""
+    errors = 0
+    if not shutil.which("node"):
+        note("node is not installed: the key directory and /crawler were not driven")
+        return 0
+    r = subprocess.run(["node", str(ROOT / "scripts" / "bot_auth_harness.mjs")],
+                       capture_output=True, text=True, timeout=120)
+    if r.returncode != 0:
+        return fail(f"bot_auth_harness.mjs failed: {r.stderr[-800:]}")
+    o = json.loads(r.stdout)
+    for p in ("/crawler", "/.well-known/http-message-signatures-directory"):
+        if p not in o.get("open", []):
+            errors += fail(f"{p} is not in functions/_gate.js's OPEN set: signed out it would be refused")
+    if o.get("gated") and (o.get("board_signed_out") or {}).get("status") != 403:
+        errors += fail("a board path signed out was not refused: the harness is not driving the gate")
+    d, f = o.get("directory") or {}, o.get("directory_file") or {}
+    h = d.get("headers") or {}
+    if d.get("status") != 200:
+        errors += fail(f"the key directory answered {d.get('status')} signed out")
+    if h.get("content-type") != "application/http-message-signatures-directory+json":
+        errors += fail(f"the key directory's Content-Type is {h.get('content-type')!r}")
+    try:
+        body = json.loads(d.get("body") or "")
+    except ValueError:
+        body = None
+    if body != {"keys": [f.get("jwk")]} or '"d"' in (d.get("body") or ""):
+        errors += fail(f"the key directory's body is {d.get('body')!r}, not {{\"keys\": [the JWK]}}")
+    if h.get("signature-input") != f.get("signature_input") or h.get("signature") != f.get("signature") \
+            or not str(h.get("signature-input") or "").startswith('sig1=("@authority";req)'):
+        errors += fail("the key directory's answer does not carry the directory's Signature-Input and Signature")
+    if "set-cookie" in h or "no-store" in str(h.get("cache-control")) or "max-age=86400" not in str(h.get("cache-control")):
+        errors += fail(f"the key directory's answer sets a cookie or is not cacheable: {h}")
+    hd = o.get("directory_head") or {}
+    if hd.get("status") != 200 or (hd.get("headers") or {}).get("signature") != f.get("signature"):
+        errors += fail("a HEAD of the key directory is not the GET's answer without a body")
+    if (o.get("directory_away") or {}).get("location") != \
+            "https://sledjobs.com/.well-known/http-message-signatures-directory":
+        errors += fail("the key directory on another host does not send the reader to sledjobs.com, whose "
+                       "authority its signature names")
+    c = o.get("crawler") or {}
+    page = c.get("body") or ""
+    if c.get("status") != 200 or "text/html" not in str((c.get("headers") or {}).get("content-type")):
+        errors += fail(f"/crawler answered {c.get('status')} signed out")
+    if o.get("crawler_ua") != ats.UA["User-Agent"] or html.escape(ats.UA["User-Agent"], quote=False) not in page:
+        errors += fail(f"/crawler names the User-Agent {o.get('crawler_ua')!r}, not the crawler's own "
+                       f"{ats.UA['User-Agent']!r}")
+    for need, why in (("User-agent: govtech-dock\nDisallow: /", "how to opt out in robots.txt"),
+                      ('href="/.well-known/http-message-signatures-directory"', "a link to the key directory"),
+                      ('href="https://github.com/westjw/govtech-dock/issues"', "the public issues page"),
+                      ("robots.txt", "that it obeys robots.txt"), ("challenge", "that it never solves a challenge"),
+                      ("Web Bot Auth", "that it signs its requests"), ("state and local", "who runs it")):
+        if need not in page:
+            errors += fail(f"/crawler does not say {why}")
+    if re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", page) or "<script" in page.lower():
+        errors += fail("/crawler carries a mail address or a script")
+    if not o.get("crawler_light"):
+        errors += fail("/crawler ignores the reader's light theme")
+    # the User-Agent: one string, robots.py's too, its product token kept, linking the page
+    if robots.UA != ats.UA or robots.TOKEN not in ats.UA["User-Agent"] \
+            or "+https://sledjobs.com/crawler" not in ats.UA["User-Agent"]:
+        errors += fail(f"the crawler's User-Agent is {ats.UA['User-Agent']!r} (robots.py {robots.UA}): one "
+                       f"string, with the product token and a link to /crawler")
+    return errors
+
+
+def check_the_web_bot_auth_key_never_reaches_the_repo_or_a_log() -> int:
+    """The private key is a secret: no tracked file holds a PEM private key,
+    and signing a request prints and logs nothing - a throwaway key's PEM, its
+    base64 body and its raw scalar never appear in anything written to
+    stdout, stderr or the logging system while requests are signed."""
+    import base64
+    import contextlib
+    import io
+    import logging
+    import requests
+    import bot_auth
+    from cryptography.hazmat.primitives import serialization
+    errors = 0
+    marker = "PRIVATE " + "KEY-----"
+    r = subprocess.run(["git", "-C", str(ROOT), "grep", "-l", "-I", "-F", marker, "--", "."],
+                       capture_output=True, text=True, timeout=120)
+    if r.returncode not in (0, 1):
+        errors += fail(f"git grep could not search the tracked files: {r.stderr[-300:]}")
+    elif r.stdout.strip():
+        errors += fail(f"a tracked file holds a PEM private key: {r.stdout.split()[:5]}")
+    k = _wba_key()
+    pem = _wba_pem(k)
+    raw = k.private_bytes(serialization.Encoding.Raw, serialization.PrivateFormat.Raw,
+                          serialization.NoEncryption())
+    secrets_ = [pem.strip(), "".join(pem.strip().splitlines()[1:-1]), base64.b64encode(raw).decode(),
+                bot_auth.b64url(raw), raw.hex()]
+    out, logs = io.StringIO(), io.StringIO()
+    handler = logging.StreamHandler(logs)
+    root = logging.getLogger()
+    keep_level = root.level
+    root.addHandler(handler)
+    root.setLevel(logging.DEBUG)
+    keep = bot_auth._KEY
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            with tempfile.TemporaryDirectory() as home:
+                bot_auth.use_key(bot_auth.load_key(environ={"WEB_BOT_AUTH_KEY": pem}, home=home))
+            for url in ("https://careers.example.com/", "http://127.0.0.1:9/x"):
+                req = requests.Request("GET", url, headers=dict(ats.UA)).prepare()
+                bot_auth.sign_prepared(req)
+                if any(s in str(dict(req.headers)) for s in secrets_):
+                    errors += fail("a signed request's headers carry the private key")
+            bot_auth.main(["--status"])
+    finally:
+        bot_auth.use_key(keep)
+        root.removeHandler(handler)
+        root.setLevel(keep_level)
+    said = out.getvalue() + logs.getvalue()
+    if any(s in said for s in secrets_):
+        errors += fail("signing printed or logged the private key")
+    if "signing ON" not in said:
+        errors += fail(f"bot_auth --status did not say signing is on with a key: {said[-200:]!r}")
+    return errors
+
+
+# Every step that crawls, by workflow, and the workflows that never do.
+_WBA_CRAWLING_STEPS = {
+    "add-company.yml": ("Review the company, then propose the entry", "Write it in, if nothing is blocking"),
+    "board-sweep.yml": ("Read each company's own site in a browser",),
+    "conference-scrub.yml": ("Look for the floors that are due (no model)", "Read what the scrub reads"),
+    "discovery.yml": ("Probe the companies that have come due",),
+    "links.yml": ("Check every link the board publishes",),
+    "news.yml": ("Re-read the newsrooms and the feeds",),
+    "page-read-trial.yml": ("Read the sampled pages",),
+    "refresh.yml": ("Refresh hiring data", "Find logos for hiring companies that have none", "Build the job board"),
+    "role-review.yml": ("Read the new roles",),
+    "write-profiles.yml": ("Write the write-ups",),
+}
+_WBA_NEVER = ("digest.yml", "digest-check.yml", "selftest.yml", "watchdog.yml")
+
+
+def check_every_crawling_step_is_handed_the_signing_key() -> int:
+    """Each GitHub workflow step that crawls is handed the repository secret
+    WEB_BOT_AUTH_KEY in its own env, as exactly
+    `WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}` (absent secret = empty
+    = signing off); no workflow or job hands it to every step, the steps that
+    only build or send mail never see it, and requirements.txt installs
+    cryptography so the runner can sign."""
+    errors = 0
+    want = "${{ secrets.WEB_BOT_AUTH_KEY }}"
+    wf_dir = ROOT / ".github" / "workflows"
+    for name, steps in _WBA_CRAWLING_STEPS.items():
+        text = (wf_dir / name).read_text()
+        wf = _mini_yaml(text)
+        if "WEB_BOT_AUTH_KEY" in (wf.get("env") or {}) or any(
+                "WEB_BOT_AUTH_KEY" in ((j or {}).get("env") or {}) for j in (wf.get("jobs") or {}).values()):
+            errors += fail(f"{name} hands WEB_BOT_AUTH_KEY to every step; only the crawling ones")
+        every = [st for j in (wf.get("jobs") or {}).values() for st in ((j or {}).get("steps") or [])]
+        for step in steps:
+            found = [st for st in every if st.get("name") == step]
+            if len(found) != 1 or (found[0].get("env") or {}).get("WEB_BOT_AUTH_KEY") != want:
+                errors += fail(f"{name}'s step {step!r} is not handed WEB_BOT_AUTH_KEY: {want}: its requests "
+                               f"go out unsigned")
+        keyed = [st.get("name") for st in every if "WEB_BOT_AUTH_KEY" in (st.get("env") or {})]
+        if sorted(keyed) != sorted(steps):
+            errors += fail(f"{name} hands WEB_BOT_AUTH_KEY to {keyed}, not just its crawling steps")
+        if len(re.findall(r"WEB_BOT_AUTH_KEY", text)) != 2 * len(steps):
+            errors += fail(f"{name} names WEB_BOT_AUTH_KEY somewhere other than its crawling steps' env")
+    for name in _WBA_NEVER:
+        if "WEB_BOT_AUTH_KEY" in (wf_dir / name).read_text():
+            errors += fail(f"{name} is handed WEB_BOT_AUTH_KEY: it never crawls")
+    if not re.search(r"^cryptography\b", (ROOT / "requirements.txt").read_text(), re.M):
+        errors += fail("requirements.txt does not install cryptography: the runner could not sign")
+    return errors
+
+
+
 def main() -> int:
     errors = 0
     # THE SUITE MUST NOT WRITE TO WHAT IT CHECKS. Two checks stub write_atomic
@@ -128659,6 +129200,14 @@ def main() -> int:
     errors += check_every_link_on_a_page_leads_where_it_says()
     errors += check_every_css_variable_is_defined()
     errors += check_the_crawler_honours_robots_txt()
+    errors += check_web_bot_auth_keyid_is_the_jwk_thumbprint()
+    errors += check_web_bot_auth_signs_a_request_as_cloudflare_reads_it()
+    errors += check_web_bot_auth_signs_every_crawler_request_and_nothing_else()
+    errors += check_web_bot_auth_is_off_without_a_key_or_cryptography()
+    errors += check_the_key_directory_is_signed_and_not_near_expiry()
+    errors += check_the_key_directory_and_crawler_page_are_served_open()
+    errors += check_the_web_bot_auth_key_never_reaches_the_repo_or_a_log()
+    errors += check_every_crawling_step_is_handed_the_signing_key()
     errors += check_a_floor_is_read_before_it_is_filed()
     errors += check_the_card_door_lands_only_what_it_saw()
     errors += check_a_date_read_is_confirmed_against_its_own_page()

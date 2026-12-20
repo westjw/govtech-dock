@@ -95,11 +95,17 @@ export const BOARDS_OPEN = false;
  * Access trades a code at /oidc/token server to server and reads /oidc/jwks
  * and the discovery document, none of it with a sign-in of ours, and Access
  * sends a person to /oidc/authorize BEFORE they have one, which it then asks
- * for itself (functions/oidc/). Each checks what it needs on its own. */
+ * for itself (functions/oidc/). Each checks what it needs on its own.
+ *
+ * THE CRAWLER'S TWO (Web Bot Auth, owner 2026-12-19): its page, /crawler,
+ * which its User-Agent links, and its key directory, which Cloudflare and
+ * any site read with no sign-in to check a signed request is ours
+ * (scripts/bot_auth.py). Both public by nature; neither names the board. */
 export const OPEN = new Set(["/admin/api/whoami", "/admin/api/login", "/api/whoami",
   "/signin", "/signin/email", "/signin/check", "/signin/code", "/signin/link", "/signin/out", "/signin/theme",
   "/signin/google", "/signin/google/callback",
-  "/oidc/authorize", "/oidc/token", "/oidc/jwks", "/.well-known/openid-configuration"]);
+  "/oidc/authorize", "/oidc/token", "/oidc/jwks", "/.well-known/openid-configuration",
+  "/crawler", "/.well-known/http-message-signatures-directory"]);
 
 /* "CONTINUE WITH GOOGLE" ON THE LANDING PAGE AND THE SIGN-IN PAGES (owner,
  * 2026-11-02: "Can I have the cloudflare sign in and future google sign in on

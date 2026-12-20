@@ -122,7 +122,18 @@ except ImportError:                       # pragma: no cover - see comment above
 # that is a deliberate refusal and it goes to the manual worklist rather than
 # getting a spoofed Chrome string.
 UA = {"User-Agent": "Mozilla/5.0 (compatible; govtech-dock/1.0; "
-                    "+https://github.com/westjw/govtech-dock)"}
+                    "+https://sledjobs.com/crawler)"}
+
+# WEB BOT AUTH (owner, 2026-12-19): every request carrying UA is SIGNED, so a
+# site behind Cloudflare that lets verified bots through can tell it is us.
+# One hook, installed here because every crawler fetch imports this module:
+# requests' HTTPAdapter.send, which requests.get, every Session and every
+# redirect hop pass through. No key (WEB_BOT_AUTH_KEY, or the owner's file)
+# or no cryptography package: nothing is signed and nothing else changes.
+# Identification only - no retry, pacing or refusal rule moves with it.
+# scripts/bot_auth.py has the whole of it.
+import bot_auth  # noqa: E402
+bot_auth.install()
 TIMEOUT = 20
 # THE WHOLE OF A STREAMED ANSWER MUST ARRIVE IN THIS MANY SECONDS - the amazon.jobs, IBM and Oracle
 # readers (review of 2026-11-29), and Trakstar's (2026-12-02). TIMEOUT is per socket read, so a host that drips a few bytes every

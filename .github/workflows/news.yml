@@ -75,6 +75,8 @@ jobs:
         run: python scripts/selftest.py
 
       - name: Re-read the newsrooms and the feeds
+        env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
         run: |
           # BOUNDED BY THE CLOCK, because that is what the job is bounded by.
           # --limit 600 alone bounded the wrong unit: 600 newsrooms took 76,

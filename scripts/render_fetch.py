@@ -87,7 +87,7 @@ NAV = re.compile(r"^(apply|apply now|learn more|read more|view (all|jobs|opening
 # It passed as plain Chrome until the owner's robots.txt ruling (2026-10-09).
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 "
-      "(compatible; govtech-dock/1.0; +https://github.com/westjw/govtech-dock)")
+      "(compatible; govtech-dock/1.0; +https://sledjobs.com/crawler)")
 
 # An anchor's innerText includes its children, so a card that renders the title
 # and the location as siblings arrives as one string: "Senior Revenue Accountant

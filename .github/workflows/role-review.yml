@@ -115,6 +115,7 @@ jobs:
         # after it still run and keep the spend line.
         timeout-minutes: 80
         env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ROLE_REVIEW_MAX_USD: ${{ inputs.max_usd }}
           ROLE_REVIEW_DRY_RUN: ${{ inputs.dry_run }}

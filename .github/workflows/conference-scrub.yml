@@ -171,6 +171,7 @@ jobs:
         # (whole-scrub review: a reach press read the defaults, not his boxes).
         timeout-minutes: 25
         env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
           SCRUB_DRY_RUN: ${{ inputs.dry_run }}
           SCRUB_REACH_ONLY: ${{ inputs.reach_only }}
           SCRUB_STAGES: ${{ inputs.stages }}
@@ -196,6 +197,7 @@ jobs:
         if: ${{ inputs.reach_only != true }}
         timeout-minutes: 100
         env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SCRUB_MAX_USD: ${{ inputs.max_usd }}
           SCRUB_DRY_RUN: ${{ inputs.dry_run }}

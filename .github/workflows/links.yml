@@ -43,6 +43,8 @@ jobs:
         run: python scripts/selftest.py
 
       - name: Check every link the board publishes
+        env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
         run: python scripts/link_check.py --write --workers 8
 
       - name: Commit what changed

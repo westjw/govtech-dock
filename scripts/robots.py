@@ -57,7 +57,7 @@ from typing import NamedTuple
 # module loads before (and without) the fetcher it serves.
 TOKEN = "govtech-dock"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; govtech-dock/1.0; "
-                    "+https://github.com/westjw/govtech-dock)"}
+                    "+https://sledjobs.com/crawler)"}
 TIMEOUT = 15
 MAX_BYTES = 500 * 1024        # RFC 9309 2.5: parse at least the first 500 KiB
 

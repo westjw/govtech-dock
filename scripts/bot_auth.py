@@ -1,0 +1,373 @@
+#!/usr/bin/env python3
+"""WEB BOT AUTH: every crawler request says, with a signature, that it is us
+(owner, 2026-12-19: "set up the Cloudflare verified bot for Gusto").
+
+Some sites answer our crawler with Cloudflare's challenge (Gusto's boards, a
+403 with cf-mitigated: challenge). Cloudflare lets a site wave through bots it
+has VERIFIED, and its way of verifying one is Web Bot Auth: the bot signs each
+request (RFC 9421 HTTP Message Signatures) with an Ed25519 key whose public half
+it publishes at a fixed address on its own site, and registers that address
+with Cloudflare once. A site that allows verified bots can then tell the
+request is SLED JOBS's crawler and not something wearing its name.
+
+THIS IS IDENTIFICATION, NEVER A WAY AROUND A REFUSAL. Signing changes no retry,
+no pacing, no robots.txt rule and no challenge handling: a site that still
+refuses us is still refused, and the User-Agent stays the crawler's own
+(product token govtech-dock, which robots.txt rules match).
+
+THE THREE HEADERS (Cloudflare's form, checked 2026-12-19, followed where the
+newer IETF drafts differ):
+    Signature-Agent: "https://sledjobs.com"         (a bare quoted string)
+    Signature-Input: sig1=("@authority" "signature-agent");created=..;expires=..;
+                     keyid="<JWK thumbprint>";alg="ed25519";nonce="..";tag="web-bot-auth"
+    Signature:       sig1=:<base64 Ed25519 signature>:
+over the base
+    "@authority": <host[:port when not the scheme's own]>
+    "signature-agent": "https://sledjobs.com"
+    "@signature-params": <Signature-Input after "sig1=">
+
+WHERE THE KEY LIVES. The environment's WEB_BOT_AUTH_KEY (PEM text: the GitHub
+repository secret of that name, handed to each crawling step), else the
+owner's file ~/.config/sledjobs/web_bot_auth_ed25519.pem. Neither there, or the
+cryptography package missing: signing is off and every crawl is exactly what
+it was. The key is read only to sign; nothing here prints, logs or writes it.
+
+ONE HOOK (install, called when ats.py is imported): requests' HTTPAdapter.send,
+which every requests call in the crawler passes through - requests.get, a
+Session, and each redirect hop, which is signed again for its own host. Only a
+request carrying the crawler's User-Agent is signed, and never one to an API
+(the model's, the mail provider's, GitHub's, Cloudflare's). The headless
+browser (Playwright: render_fetch, render_floor, discover_js) is not signed.
+
+THE KEY DIRECTORY, https://sledjobs.com/.well-known/http-message-signatures-
+directory, is a Pages Function serving functions/_bot_directory.js, which
+`python3 scripts/bot_auth.py --sign-directory` writes (run on the owner's Mac,
+with the key) - a signature valid for a year; selftest fails 45 days before it
+runs out.
+"""
+from __future__ import annotations
+
+import base64
+import datetime as dt
+import hashlib
+import json
+import os
+import pathlib
+import sys
+import threading
+import time
+import urllib.parse
+
+SIGNATURE_AGENT = "https://sledjobs.com"
+DIRECTORY_AUTHORITY = "sledjobs.com"
+DIRECTORY_PATH = "/.well-known/http-message-signatures-directory"
+TOKEN = "govtech-dock"                   # the product token in ats.UA
+KEY_ENV = "WEB_BOT_AUTH_KEY"
+KEY_FILE = pathlib.Path(".config") / "sledjobs" / "web_bot_auth_ed25519.pem"   # under HOME
+EXPIRES_IN = 300                         # a request's signature: five minutes
+DIRECTORY_DAYS = 365                     # the directory's own signature: a year
+DIRECTORY_WARN_DAYS = 45
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DIRECTORY_FILE = ROOT / "functions" / "_bot_directory.js"
+HEADERS = ("Signature", "Signature-Input", "Signature-Agent")
+REQUEST_TAG = "web-bot-auth"
+DIRECTORY_TAG = "http-message-signatures-directory"
+
+# Never signed, whatever the User-Agent says: hosts we call as an API, not
+# pages we crawl. A host matches itself and anything under it.
+NEVER_SIGN = ("anthropic.com", "resend.com", "github.com", "githubusercontent.com",
+              "api.cloudflare.com", "cloudflareaccess.com")
+
+_LOCK = threading.Lock()
+_UNSET = object()
+_KEY = _UNSET                            # the loaded key, None (off), or _UNSET (not looked yet)
+
+
+def b64url(raw: bytes) -> str:
+    return base64.urlsafe_b64encode(raw).rstrip(b"=").decode("ascii")
+
+
+def thumbprint(jwk: dict) -> str:
+    """RFC 7638 JWK thumbprint (SHA-256, base64url, no padding) of an OKP key
+    (RFC 8037): the required members crv, kty, x, in that order, no spaces."""
+    canon = json.dumps({"crv": jwk["crv"], "kty": jwk["kty"], "x": jwk["x"]},
+                       separators=(",", ":"), sort_keys=True)
+    return b64url(hashlib.sha256(canon.encode("utf-8")).digest())
+
+
+def _crypto():
+    """The cryptography pieces, or None when the package is not installed."""
+    try:
+        from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    except ImportError:
+        return None
+    return serialization, Ed25519PrivateKey
+
+
+def load_key(environ=None, home=None):
+    """The Ed25519 private key, or None (signing off). Never raises, never
+    prints the key: a key that will not load says so in one fixed line."""
+    c = _crypto()
+    if c is None:
+        return None
+    serialization, ed = c
+    environ = os.environ if environ is None else environ
+    pem = (environ.get(KEY_ENV) or "").strip()
+    if not pem:
+        try:
+            path = pathlib.Path(home if home is not None else pathlib.Path.home()) / KEY_FILE
+            pem = path.read_text().strip() if path.is_file() else ""
+        except OSError:
+            pem = ""
+    if not pem:
+        return None
+    if "\\n" in pem and "\n" not in pem:          # a secret pasted with its newlines escaped
+        pem = pem.replace("\\n", "\n")
+    try:
+        key = serialization.load_pem_private_key(pem.encode("ascii"), password=None)
+    except Exception:                              # noqa: BLE001 - no detail: it could quote the key
+        key = None
+    if not isinstance(key, ed):
+        print("bot_auth: the Web Bot Auth key is not an Ed25519 private key in PEM; "
+              "requests go unsigned", file=sys.stderr)
+        return None
+    return key
+
+
+def key():
+    """The process's key, loaded once."""
+    global _KEY
+    if _KEY is _UNSET:
+        with _LOCK:
+            if _KEY is _UNSET:
+                _KEY = load_key()
+    return _KEY
+
+
+def use_key(k) -> None:
+    """Set the key outright (None = signing off). For a test, and for the
+    self-test, which never signs with the owner's key."""
+    global _KEY
+    _KEY = k
+
+
+def public_jwk(k) -> dict:
+    from cryptography.hazmat.primitives import serialization
+    raw = k.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    return {"crv": "Ed25519", "kty": "OKP", "x": b64url(raw)}
+
+
+def keyid(k) -> str:
+    return thumbprint(public_jwk(k))
+
+
+def authority(url: str) -> str:
+    """RFC 9421 @authority: the host, lowercase, with the port only when it is
+    not the scheme's own."""
+    parts = urllib.parse.urlsplit(url)
+    host = (parts.hostname or "").lower()
+    if ":" in host:
+        host = f"[{host}]"
+    port = parts.port
+    if port is not None and port != {"http": 80, "https": 443}.get(parts.scheme.lower()):
+        host = f"{host}:{port}"
+    return host
+
+
+def _nonce() -> str:
+    return base64.b64encode(os.urandom(64)).decode("ascii")
+
+
+def request_params(kid: str, created: int, nonce: str) -> str:
+    return (f'("@authority" "signature-agent");created={created};expires={created + EXPIRES_IN};'
+            f'keyid="{kid}";alg="ed25519";nonce="{nonce}";tag="{REQUEST_TAG}"')
+
+
+def request_base(auth: str, params: str) -> str:
+    return "\n".join([f'"@authority": {auth}',
+                      f'"signature-agent": "{SIGNATURE_AGENT}"',
+                      f'"@signature-params": {params}'])
+
+
+def sign_request_headers(url: str, *, k=_UNSET, now: int | None = None, nonce: str | None = None) -> dict:
+    """The three headers for one request to `url`, or {} when signing is off."""
+    k = key() if k is _UNSET else k
+    if k is None:
+        return {}
+    created = int(time.time()) if now is None else int(now)
+    params = request_params(keyid(k), created, nonce or _nonce())
+    sig = k.sign(request_base(authority(url), params).encode("utf-8"))
+    return {"Signature-Agent": f'"{SIGNATURE_AGENT}"',
+            "Signature-Input": f"sig1={params}",
+            "Signature": f"sig1=:{base64.b64encode(sig).decode('ascii')}:"}
+
+
+def _never(host: str) -> bool:
+    host = (host or "").lower().rstrip(".")
+    return any(host == h or host.endswith("." + h) for h in NEVER_SIGN)
+
+
+def should_sign(url: str, user_agent) -> bool:
+    """Only the crawler's own requests: its User-Agent, an http(s) address, and
+    not an API we call."""
+    if isinstance(user_agent, bytes):
+        user_agent = user_agent.decode("latin-1", "replace")
+    if TOKEN not in str(user_agent or ""):
+        return False
+    parts = urllib.parse.urlsplit(url or "")
+    if parts.scheme.lower() not in ("http", "https") or not parts.hostname:
+        return False
+    return not _never(parts.hostname)
+
+
+def sign_prepared(request) -> None:
+    """Sign one prepared request in place, for its OWN authority. A redirect
+    hop arrives carrying the headers of the hop before it (requests copies
+    them): those are dropped first, and the hop signed again or left bare."""
+    h = request.headers
+    if f'tag="{REQUEST_TAG}"' in str(h.get("Signature-Input") or ""):
+        for name in HEADERS:
+            h.pop(name, None)
+    if not should_sign(request.url, h.get("User-Agent")):
+        return
+    h.update(sign_request_headers(request.url))
+
+
+def install() -> None:
+    """Wrap requests' HTTPAdapter.send once, so every request the crawler sends
+    (requests.get, a Session, every redirect hop) passes through sign_prepared."""
+    try:
+        import requests.adapters as ra
+    except ImportError:                                   # pragma: no cover
+        return
+    with _LOCK:
+        if getattr(ra.HTTPAdapter.send, "_bot_auth", False):
+            return
+        original = ra.HTTPAdapter.send
+
+        def send(self, request, *args, **kwargs):
+            try:
+                sign_prepared(request)
+            except Exception:                             # noqa: BLE001 - a signature never costs a request
+                for name in HEADERS:
+                    request.headers.pop(name, None)
+            return original(self, request, *args, **kwargs)
+
+        send._bot_auth = True
+        send._original = original
+        ra.HTTPAdapter.send = send
+
+
+# ---- the key directory --------------------------------------------------------
+
+def directory_params(kid: str, created: int, expires: int, nonce: str) -> str:
+    return (f'("@authority";req);alg="ed25519";keyid="{kid}";nonce="{nonce}";'
+            f'tag="{DIRECTORY_TAG}";created={created};expires={expires}')
+
+
+def directory_base(auth: str, params: str) -> str:
+    return "\n".join([f'"@authority";req: {auth}', f'"@signature-params": {params}'])
+
+
+def sign_directory(k, *, now: int | None = None, nonce: str | None = None) -> dict:
+    created = int(time.time()) if now is None else int(now)
+    expires = created + DIRECTORY_DAYS * 86400
+    jwk = public_jwk(k)
+    kid = thumbprint(jwk)
+    params = directory_params(kid, created, expires, nonce or _nonce())
+    sig = k.sign(directory_base(DIRECTORY_AUTHORITY, params).encode("utf-8"))
+    return {"jwk": jwk, "keyid": kid, "authority": DIRECTORY_AUTHORITY,
+            "signature_input": f"sig1={params}",
+            "signature": f"sig1=:{base64.b64encode(sig).decode('ascii')}:",
+            "created": created, "expires": expires}
+
+
+def directory_js(d: dict) -> str:
+    when = lambda t: dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime("%Y-%m-%d")  # noqa: E731
+    return ("/* THE KEY DIRECTORY'S CONTENTS AND ITS SIGNATURE, served by\n"
+            " * functions/.well-known/http-message-signatures-directory.js.\n"
+            " * Written by `python3 scripts/bot_auth.py --sign-directory` (on the owner's Mac,\n"
+            " * with the key); do not edit. Public material only: the public key, its\n"
+            f" * thumbprint and a signature. Signed {when(d['created'])}, good until {when(d['expires'])}:\n"
+            " * re-run the command before then (selftest fails 45 days ahead). */\n"
+            f"export const DIRECTORY = {json.dumps(d, indent=1, sort_keys=True)};\n")
+
+
+def read_directory(path: pathlib.Path = DIRECTORY_FILE) -> dict | None:
+    import re
+    try:
+        m = re.search(r"export const DIRECTORY = (\{.*?\});\n", path.read_text(), re.S)
+        return json.loads(m.group(1)) if m else None
+    except (OSError, ValueError):
+        return None
+
+
+def verify_directory(d: dict, *, now: int | None = None) -> list:
+    """What is wrong with a directory record ([] = nothing): its JWK, thumbprint,
+    Signature-Input and a signature that verifies for sledjobs.com."""
+    import re
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    problems = []
+    jwk = d.get("jwk") or {}
+    if set(jwk) != {"crv", "kty", "x"} or jwk.get("crv") != "Ed25519" or jwk.get("kty") != "OKP":
+        problems.append(f"the JWK is not a bare Ed25519 public key: members {sorted(jwk)}")
+        return problems
+    kid = thumbprint(jwk)
+    if d.get("keyid") != kid:
+        problems.append("keyid is not the JWK's thumbprint")
+    si = str(d.get("signature_input") or "")
+    m = re.fullmatch(r'sig1=\("@authority";req\);alg="ed25519";keyid="([^"]+)";nonce="([A-Za-z0-9+/=]+)";'
+                     r'tag="http-message-signatures-directory";created=(\d+);expires=(\d+)', si)
+    if not m or m.group(1) != kid:
+        problems.append(f"Signature-Input is not the directory form for this key: {si[:80]!r}")
+        return problems
+    created, expires = int(m.group(3)), int(m.group(4))
+    if created != d.get("created") or expires != d.get("expires"):
+        problems.append("created/expires disagree with the Signature-Input")
+    now = int(time.time()) if now is None else now
+    if created > now + 60:
+        problems.append("created is in the future")
+    sm = re.fullmatch(r"sig1=:([A-Za-z0-9+/=]+):", str(d.get("signature") or ""))
+    if not sm:
+        problems.append("Signature is not sig1=:<base64>:")
+        return problems
+    pub = Ed25519PublicKey.from_public_bytes(base64.urlsafe_b64decode(jwk["x"] + "=="))
+    try:
+        pub.verify(base64.b64decode(sm.group(1)),
+                   directory_base(DIRECTORY_AUTHORITY, si[len("sig1="):]).encode("utf-8"))
+    except Exception:                                      # noqa: BLE001
+        problems.append("the signature does not verify for @authority sledjobs.com")
+    return problems
+
+
+def main(argv=None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--sign-directory", action="store_true",
+                    help=f"sign the key directory for a year and write {DIRECTORY_FILE.relative_to(ROOT)}")
+    ap.add_argument("--status", action="store_true", help="say whether signing is on, and the key's id")
+    a = ap.parse_args(argv)
+    if _crypto() is None:
+        print("the cryptography package is not installed (pip install -r requirements.txt)", file=sys.stderr)
+        return 2
+    k = key()
+    if a.sign_directory:
+        if k is None:
+            print(f"no key: set {KEY_ENV} or put it at ~/{KEY_FILE}", file=sys.stderr)
+            return 2
+        d = sign_directory(k)
+        bad = verify_directory(d)
+        if bad:
+            print("refused: " + "; ".join(bad), file=sys.stderr)
+            return 1
+        DIRECTORY_FILE.write_text(directory_js(d))
+        print(f"wrote {DIRECTORY_FILE.relative_to(ROOT)}: keyid {d['keyid']}, good until "
+              f"{dt.datetime.fromtimestamp(d['expires'], dt.timezone.utc):%Y-%m-%d}")
+        return 0
+    print(f"signing {'ON, keyid ' + keyid(k) if k is not None else 'off (no key)'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

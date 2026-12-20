@@ -182,7 +182,7 @@ async def probe_one(browser, comp, sem):
             # names itself, as render_fetch.UA does (owner's ruling, 2026-10-09)
             user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
                        "(KHTML, like Gecko) Chrome/124.0 Safari/537.36 "
-                       "(compatible; govtech-dock/1.0; +https://github.com/westjw/govtech-dock)",
+                       "(compatible; govtech-dock/1.0; +https://sledjobs.com/crawler)",
             viewport={"width": 1280, "height": 900})
         seen, best_text, err = [], 0, None
         try:

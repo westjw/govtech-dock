@@ -160,6 +160,7 @@ jobs:
         # the runner's temp directory (never committed) and the build step
         # below takes it instead of asking again (ats.UNIFY_NIGHT).
         env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
           GOVTECH_DOCK_UNIFY_NIGHT: ${{ runner.temp }}/unify_night.json
         run: python scripts/refresh.py --ci --force --render-budget 600
 
@@ -200,6 +201,8 @@ jobs:
         # continue-on-error because a logo is never worth a day's crawl.
         continue-on-error: true
         timeout-minutes: 20
+        env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
         run: python scripts/fetch_logos.py --limit 80
 
       - name: Build the job board
@@ -244,6 +247,7 @@ jobs:
         # llm.MAX_CALLS (400 a process). Open-problems row reader-backlog-cap
         # says when.
         env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
           GOVTECH_DOCK_UNIFY_NIGHT: ${{ runner.temp }}/unify_night.json
           PAGE_READER: "1"
           PAGE_READER_MAX_CALLS: "350"

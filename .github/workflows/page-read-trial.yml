@@ -67,6 +67,7 @@ jobs:
 
       - name: Read the sampled pages
         env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           # the two inputs arrive as environment, never pasted into the
           # command line: what somebody types in a box is data

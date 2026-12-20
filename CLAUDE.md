@@ -11916,6 +11916,53 @@ fail every workflow's self-test from then until the next nightly, the
 nightly's own included. `check_an_ats_change_waits_for_the_crawl` holds every
 wait above, the takeover and the companies left off, across two redraws.
 
+## Web Bot Auth: the crawler signs its requests (owner, 2026-12-19)
+
+"set up the Cloudflare verified bot for Gusto". Gusto's boards (and, until it
+moved to its API, Rippling's) answer our crawler with Cloudflare's challenge
+(403, `cf-mitigated: challenge`). Cloudflare lets a site wave through bots it
+has VERIFIED, and Web Bot Auth is how a bot is verified: every request is
+signed (RFC 9421) with an Ed25519 key whose public half we publish.
+**Identification, never a way around a refusal**: no retry, pacing, robots.txt
+or challenge rule moves with it, and the User-Agent keeps its product token
+`govtech-dock` (it now links https://sledjobs.com/crawler).
+
+- **`scripts/bot_auth.py`.** `install()` wraps requests' `HTTPAdapter.send`
+  once (ats.py calls it on import), so `requests.get`, every Session and every
+  redirect hop - each signed again for its own host - carry
+  `Signature-Agent: "https://sledjobs.com"` (a bare quoted string: Cloudflare
+  rejects the dictionary form), `Signature-Input` (`"@authority"
+  "signature-agent"`, created, expires +300 s, keyid = the JWK thumbprint,
+  alg, a 64-byte nonce, `tag="web-bot-auth"`) and `Signature`. Only requests
+  with the crawler's User-Agent; never an API (`NEVER_SIGN`: the model, mail,
+  GitHub, Cloudflare). The headless browser (render_fetch, render_floor,
+  discover_js) is NOT signed. Logo checks for claimants (logos.py, its own
+  `sledjobs-logo` agent) are not either.
+- **The key.** `WEB_BOT_AUTH_KEY` (PEM text; the GitHub secret, handed to each
+  crawling step's env and no other), else
+  `~/.config/sledjobs/web_bot_auth_ed25519.pem` on the owner's Mac. Neither, or
+  no `cryptography` package: signing is off and the crawl is unchanged. Never
+  print, copy or commit it; code loads it only to sign. selftest forces it off
+  (`bot_auth.use_key(None)`) and its checks use throwaway keys. Public JWK x
+  `ZXTwPJWzaPqlf1DC_S6wC8bAvzFLG080bEFMOllpDHI`, keyid
+  `LYmt3xTMNmKFFKHReX24SjhkN8qjsSfoam8yKNlo9nY`.
+- **The key directory**, https://sledjobs.com/.well-known/http-message-signatures-directory
+  (functions/.well-known/, OPEN in _gate.js): `{"keys":[JWK]}`,
+  `application/http-message-signatures-directory+json`, and its own signature
+  for `@authority` sledjobs.com from **functions/_bot_directory.js**, which
+  **`python3 scripts/bot_auth.py --sign-directory`** writes (on the owner's Mac,
+  with the key) good for a year. selftest fails 45 days before it expires:
+  re-run it and commit the file. A NEW key must be registered with Cloudflare
+  again.
+- **The owner's two steps.** (1) Add the repository secret `WEB_BOT_AUTH_KEY`
+  (the PEM file's text; GitHub -> Settings -> Secrets -> Actions). (2) Once the
+  directory is deployed, submit Cloudflare's verified-bot form (the
+  dashboard's Bot Submission Form, verification method "Request Signature")
+  with the directory URL, the User-Agent and /crawler.
+  Until Cloudflare registers it, https://crawltest.com/cdn-cgi/web-bot-auth
+  answers a signed request 401 "unknown public key" (2026-12-19: exactly that).
+  Whether Gusto then lets us through is Gusto's setting, not ours.
+
 ## Common tasks
 
 - **Refresh everything:** `python3 scripts/refresh.py` (add `--dry-run` to
