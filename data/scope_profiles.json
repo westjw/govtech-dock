@@ -29309,5 +29309,206 @@
   ],
   "read_on": "2026-12-17",
   "by": "agent:role-review-ci-2026-12-17"
+ },
+ "hotb-software-solutions": {
+  "does": "Cloud SaaS platforms and operational services for grant management, loan reservation/down payment assistance, and LIHEAP energy assistance programs, plus compliance software for healthcare operations; customers include state housing finance agencies and state/local government programs as well as healthcare facilities.",
+  "buyers_why": "Case studies show state and local government agencies (Washington Housing Finance Commission, Georgia Department of Community Affairs, Nevada Homeowner Assistance Fund) using grant management for HAF/ERA programs, which is a core, prominent line of business. However, the pages equally emphasize healthcare organizations (surgery centers, health plans) as customers of a compliance product (CoreCompli), making healthcare a real, separate commercial line rather than incidental.",
+  "generic_title_rule": "A generic title like Account Executive is not tied to a buyer segment by itself; at HOTB it could sit on either the government/housing-program side (grant management, LIHEAP, loan reservation/DPA for state and local agencies) or the healthcare compliance side (CoreCompli for surgery centers, health plans), so buyer orientation must be inferred from product or team context in the ad.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Software for Government and Healthcare",
+   "Full Cycle Program Management: End-to-end support for complex government, housin"
+  ],
+  "gov_markers": [
+   "grant management",
+   "HAF",
+   "ERA",
+   "LIHEAP",
+   "Housing Finance Commission",
+   "Department of Community Affairs",
+   "Homeowner Assistance Fund",
+   "state",
+   "government programs"
+  ],
+  "non_gov_markers": [
+   "CoreCompli",
+   "surgery center",
+   "health plans",
+   "healthcare operations",
+   "facility"
+  ],
+  "federal_markers": [
+   "Treasury guidelines",
+   "ARPA",
+   "federal programs",
+   "financial crisis supporting mortgage relief programs"
+  ],
+  "sources": [
+   {
+    "url": "https://hotbsoftware.com/about-us/",
+    "quote": "HOTB\u2019s system was critical to our ability to distribute HAF funds efficiently while ensuring compliance with Treasury guidelines."
+   },
+   {
+    "url": "https://hotbsoftware.com/about-us/",
+    "quote": "HOTB delivered a fully functional, compliant, and user-friendly grant management system that streamlined our HAF and ERA program operations."
+   },
+   {
+    "url": "https://hotbsoftware.com/about-us/",
+    "quote": "The HOTB team provided outstanding support in configuring our grant management system to handle Nevada\u2019s HAF programs"
+   },
+   {
+    "url": "https://hotbsoftware.com/products/",
+    "quote": "Purpose-built solutions designed to support complex government and healthcare programs with speed, compliance, and confidence."
+   }
+  ],
+  "read_on": "2026-12-20",
+  "by": "agent:role-review-ci-2026-12-20"
+ },
+ "overstory": {
+  "does": "Sells satellite-based vegetation and wildfire risk intelligence software to electric utilities, helping them manage vegetation near power lines, prepare for storms, and prevent wildfires.",
+  "buyers_why": "Customers named are electric utilities (Hydro Ottawa, Holy Cross Energy, Sho-Me, PG&E, Oklahoma Gas & Electric). Some are publicly-owned/municipal utilities (Hydro Ottawa) while others like PG&E and OG&E are investor-owned, so the buyer base spans public and private utilities rather than being overwhelmingly government.",
+  "generic_title_rule": "A generic title like Account Executive most likely sells to utility companies broadly (a mix of investor-owned, cooperative, and municipal/public utilities) rather than to a clearly defined state/local government or education buyer segment.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "utilities",
+   "PG&E",
+   "investor-owned utility",
+   "grid"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.overstory.com/",
+    "quote": "Trusted by 6 of the 10 largest utilities in North America"
+   },
+   {
+    "url": "https://www.overstory.com/case-study/hydro-ottawa",
+    "quote": "Facing growing threats of vegetation-related outages, Hydro Ottawa partnered with Overstory to enhance grid reliability and optimize operational efficiency."
+   }
+  ],
+  "read_on": "2026-12-20",
+  "by": "agent:role-review-ci-2026-12-20"
+ },
+ "proofpoint-inc": {
+  "does": "Sells enterprise cybersecurity software covering email security, data loss prevention, insider risk, AI/agent security, and digital communications governance, marketed broadly to large enterprises and organizations of all sectors.",
+  "buyers_why": "All three pages describe enterprise cybersecurity, data security and AI governance products referencing Fortune 100 companies, CISOs, and general enterprise use cases with no mention of state/local government, education, or public sector buyers on the pages provided, despite the company's description noting SLED conference attendance.",
+  "generic_title_rule": "A generic title like Account Executive most likely refers to a commercial enterprise sales role covering private-sector accounts; no SLED-specific or public-sector segmentation appears on these pages.",
+  "buyers": "business-first",
+  "confidence": "low",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "Enterprise",
+   "Fortune 100",
+   "CISO",
+   "Global Vice President of Security"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.proofpoint.com/us",
+    "quote": "of the Fortune 100 use Proofpoint"
+   },
+   {
+    "url": "https://www.proofpoint.com/us/solutions/shadow-ai-security",
+    "quote": "of global CISOs believe GenAI poses a risk to their organization"
+   },
+   {
+    "url": "https://www.proofpoint.com/us/solutions/claude-compliance-api-integration",
+    "quote": "Organizations can govern Claude activity through the same architecture they use for data security, insider risk, digital communications governance, eDiscovery, and investigations."
+   }
+  ],
+  "read_on": "2026-12-20",
+  "by": "agent:role-review-ci-2026-12-20"
+ },
+ "pulse-for-good": {
+  "does": "Sells anonymous feedback kiosks, QR/phone/AI-interview channels, and a reporting dashboard to human-service organizations (shelters, behavioral health providers, FQHCs, veteran services, domestic violence programs, food banks and similar nonprofits) so they can hear from the vulnerable people they serve",
+  "buyers_why": "Customers named are overwhelmingly nonprofit and provider organizations (shelters, behavioral health clinics, FQHCs, veteran services nonprofits) rather than government agencies per se, though one listed sector is 'Government & county agencies' and some customers (FQHCs, CoCs) are government-funded or government-adjacent. No clear evidence that state/local government buyers dominate; mix of nonprofit, healthcare, and occasional government/public-sector entities.",
+  "generic_title_rule": "A generic title like Account Executive at this company most likely targets nonprofit and healthcare human-service providers (shelters, behavioral health, FQHCs, veteran services) rather than core state/local government agencies, unless the ad explicitly names a government or county-agency focus.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Government & county agencies"
+  ],
+  "gov_markers": [
+   "county agencies",
+   "government",
+   "FQHC",
+   "HRSA reporting",
+   "VA reporting",
+   "Continuums of Care"
+  ],
+  "non_gov_markers": [
+   "shelters",
+   "behavioral health",
+   "domestic violence",
+   "nonprofits",
+   "veteran services organizations",
+   "food banks"
+  ],
+  "federal_markers": [
+   "VA",
+   "HRSA"
+  ],
+  "sources": [
+   {
+    "url": "https://www.pulseforgood.com/",
+    "quote": "Homeless services & shelters Behavioral health Domestic violence & family services FQHCs & community health Veteran services Refugee resettlement Government & county agencies"
+   },
+   {
+    "url": "https://www.pulseforgood.com/who-we-serve/",
+    "quote": "Pulse For Good was designed for organizations where power dynamics make feedback difficult, trust is fragile, and the stakes are human lives."
+   },
+   {
+    "url": "https://www.pulseforgood.com/case-studies",
+    "quote": "Pulse For Good helps nonprofits and care providers capture honest, anonymous feedback at the moment of service\u2014without adding work for staff."
+   }
+  ],
+  "read_on": "2026-12-20",
+  "by": "agent:role-review-ci-2026-12-20"
+ },
+ "vocal-technologies-inc": {
+  "does": "Designs and licenses voice, video, fax, and data communications software/hardware (DSP technologies, VoIP, modem-over-IP, lawful interception, secure phone gateways) for integration by manufacturers and system builders across telecom, defense/aerospace, industrial, automotive, and law enforcement sectors.",
+  "buyers_why": "Pages describe licensing engineering/technology to commercial clients building products (telecom equipment makers, defense/aerospace contractors, industrial/automotive firms) rather than selling directly to state and local government or education entities. Mentions of 'government' are mostly in the context of defense/federal infrastructure (military radios, secure government communications devices, NASA award) rather than state/local/education buyers.",
+  "generic_title_rule": "A generic title like 'Account Executive' here would most likely denote a sales engineer or business-development role selling licensed DSP/communications technology to OEMs, defense contractors, and telecom/industrial manufacturers, not a seat focused on state/local government or education accounts.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "commercial products",
+   "clients have shipped millions of ports",
+   "industrial & automotive",
+   "telecom - IP, PSTN & mobile",
+   "Law Enforcement & Enterprise"
+  ],
+  "federal_markers": [
+   "military radios",
+   "secure government communications devices",
+   "defense and aerospace communications",
+   "NASA Award",
+   "UAVs",
+   "aerospace"
+  ],
+  "sources": [
+   {
+    "url": "https://vocal.com/",
+    "quote": "VOCAL\u2019s SPRAG may be used by public, private, and governmental agencies to facilitate secure phone communications over public telephone networks."
+   },
+   {
+    "url": "https://vocal.com/",
+    "quote": "Our innovative designs have been incorporated into UAVs, video surveillance, voice and data RF devices, military radios, secure government communications devices, lawful interception systems, and radio over IP (RoIP) systems in government and military infrastructure."
+   },
+   {
+    "url": "https://vocal.com/about-us/",
+    "quote": "Many single- and multi-channel solutions for the voice and modem networking markets have been implemented under contract for our clients."
+   }
+  ],
+  "read_on": "2026-12-20",
+  "by": "agent:role-review-ci-2026-12-20"
  }
 }

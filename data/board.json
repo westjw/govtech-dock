@@ -4412,8 +4412,8 @@
    "state": null,
    "approx_count": null,
    "companies": 53,
-   "hiring": 5,
-   "open_roles": 11
+   "hiring": 4,
+   "open_roles": 10
   },
   {
    "tag": "Broadband Communities Summit 2026",
@@ -5064,7 +5064,7 @@
    "approx_count": null,
    "companies": 72,
    "hiring": 26,
-   "open_roles": 257
+   "open_roles": 225
   },
   {
    "tag": "NACo Legislative 2026",
@@ -6327,7 +6327,7 @@
    "approx_count": null,
    "companies": 146,
    "hiring": 37,
-   "open_roles": 216
+   "open_roles": 184
   },
   {
    "tag": "GMIS International 2026",
@@ -8081,8 +8081,8 @@
    "state": null,
    "approx_count": null,
    "companies": 74,
-   "hiring": 19,
-   "open_roles": 46
+   "hiring": 18,
+   "open_roles": 45
   },
   {
    "tag": "PWX 2026",
@@ -9719,15 +9719,15 @@
  "manual_postings": 113,
  "manual_already_fetched": 5,
  "totals": {
-  "postings": 3293,
-  "quota_carrying_postings": 818,
-  "openings": 2868,
-  "quota_carrying": 684,
-  "us": 1802,
-  "non_us": 444,
+  "postings": 3256,
+  "quota_carrying_postings": 781,
+  "openings": 2834,
+  "quota_carrying": 650,
+  "us": 1788,
+  "non_us": 427,
   "families": {
    "engineering": 521,
-   "gtm": 1032,
+   "gtm": 998,
    "ops": 68,
    "field": 254,
    "ga": 159,
@@ -9739,17 +9739,17 @@
    "exec": 48
   },
   "sectors": {
-   "Public Safety": 493,
+   "Public Safety": 492,
    "Public Works": 194,
    "Transit & Parking": 345,
-   "General Gov": 769,
+   "General Gov": 737,
    "Housing & Community Dev": 37,
    "Courts & Justice": 29,
    "Parks & Rec": 37,
    "K-12 Schools": 301,
    "Utilities & Energy": 33,
    "Airports & Aviation": 70,
-   "Health & Human Services": 418,
+   "Health & Human Services": 417,
    "Higher Education": 179
   },
   "pay_stated": 843,
@@ -9758,8 +9758,8 @@
    "ats": 431,
    "text": 538
   },
-  "jd_read_postings": 1651,
-  "jd_unread_postings": 1642
+  "jd_read_postings": 1650,
+  "jd_unread_postings": 1606
  },
  "claim_at": null,
  "hq_post_at": "https://hq.sledjobs.com/recruit",
@@ -63476,7 +63476,7 @@
    "researched": null,
    "claimed": null,
    "read_since": "2026-10-25",
-   "unread_waiting": 41,
+   "unread_waiting": 40,
    "unlisted": {
     "abroad": 28
    }
@@ -63632,7 +63632,7 @@
    "researched": null,
    "claimed": null,
    "read_since": "2026-08-31",
-   "unread_waiting": 89,
+   "unread_waiting": 88,
    "unlisted": {
     "abroad": 64
    }
@@ -64520,18 +64520,18 @@
     "EDUCAUSE 2026"
    ],
    "conference": "NACo 2026",
-   "open_roles": 40,
-   "open_postings": 43,
-   "quota_roles": 40,
-   "quota_postings": 43,
+   "open_roles": 8,
+   "open_postings": 8,
+   "quota_roles": 8,
+   "quota_postings": 8,
    "families": {
-    "gtm": 40
+    "gtm": 8
    },
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 92,
+   "offtopic_dropped": 127,
    "federal_dropped": 1,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -64545,7 +64545,11 @@
    "source": "NACo 2026; EDUCAUSE 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 81
+   "unread_waiting": 113,
+   "unlisted": {
+    "b2b": 81,
+    "abroad": 16
+   }
   },
   {
    "id": "pulse-transit-software",
@@ -67398,6 +67402,9 @@
     "on": "2026-12-20"
    },
    "unread_waiting": 7,
+   "unlisted": {
+    "b2b": 7
+   },
    "phase_unlisted": 7
   },
   {
@@ -110148,18 +110155,16 @@
     "DISTRIBUTECH 2027"
    ],
    "conference": "DISTRIBUTECH 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "building: hiring mostly engineers and product",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 9,
+   "offtopic_dropped": 10,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -110173,9 +110178,11 @@
    "source": "competitor sweep; DISTRIBUTECH 2026; DISTRIBUTECH 2027",
    "researched": null,
    "claimed": null,
-   "read_since": "2026-08-19",
-   "unread_waiting": 9,
-   "phase_unlisted": 9
+   "unread_waiting": 10,
+   "unlisted": {
+    "abroad": 2
+   },
+   "phase_unlisted": 10
   },
   {
    "id": "alchera-x",
@@ -135686,18 +135693,16 @@
     "NatCon 2026"
    ],
    "conference": "NatCon 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "selling: a go-to-market push",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 8,
+   "offtopic_dropped": 9,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -135715,8 +135720,8 @@
     "kind": "listings",
     "on": "2026-12-20"
    },
-   "unread_waiting": 8,
-   "phase_unlisted": 8
+   "unread_waiting": 9,
+   "phase_unlisted": 9
   },
   {
    "id": "prg-insight",
@@ -164785,7 +164790,7 @@
    "source": "conference sweep: NASWA 2025",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 159,
+   "unread_waiting": 158,
    "unlisted": {
     "abroad": 64
    }
@@ -254460,916 +254465,6 @@
    "opening_locations": 0
   },
   {
-   "id": "proofpoint-inc::Corporate Sales Account Executive::b36a97e3",
-   "opening_id": "proofpoint-inc::Corporate Sales Account Executive",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Corporate Sales Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Pittsburgh",
-    "state": "PA"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Pittsburgh, PA",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Pittsburgh-PA/Corporate-Sales-Account-Executive_R14890",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 2
-  },
-  {
-   "id": "proofpoint-inc::Corporate Sales Account Executive::f1455dce",
-   "opening_id": "proofpoint-inc::Corporate Sales Account Executive",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Corporate Sales Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Sunnyvale",
-    "state": "CA"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Sunnyvale, CA",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Sunnyvale-CA/Corporate-Sales-Account-Executive_R14988",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 2
-  },
-  {
-   "id": "proofpoint-inc::Middle Enterprise Account Executive::f128f573",
-   "opening_id": "proofpoint-inc::Middle Enterprise Account Executive",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Middle Enterprise Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Draper",
-    "state": "UT"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Draper, UT",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Draper-UT/Middle-Enterprise-Account-Executive_R15142",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-16",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Middle Enterprise Account Executive - LATAM::d0c7d0b1",
-   "opening_id": "proofpoint-inc::Middle Enterprise Account Executive - LATAM",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Middle Enterprise Account Executive - LATAM",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": null,
-    "state": "FL"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Florida",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Florida/Middle-Enterprise-Account-Executive---LATAM_R14739",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Account Manager::b00a47aa",
-   "opening_id": "proofpoint-inc::Account Manager",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Pittsburgh",
-    "state": "PA"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Pittsburgh, PA",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Pittsburgh-PA/Account-Manager_R14953",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Channel Account Manager::698de5f8",
-   "opening_id": "proofpoint-inc::Channel Account Manager",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Channel Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Madrid, Spain",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Madrid-Spain/Channel-Account-Manager_R14973",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-11",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Renewal Account Manager::cb9d6ca1",
-   "opening_id": "proofpoint-inc::Renewal Account Manager",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Renewal Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "3 Locations",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Sunnyvale-CA/Renewal-Account-Manager_R15027",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Strategic Account Manager, France::f751e854",
-   "opening_id": "proofpoint-inc::Strategic Account Manager, France",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Strategic Account Manager, France",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Paris, France",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Paris-France/Strategic-Account-Manager--France_R15087",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-12",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Enterprise Account Manager, UKI::a9236e8e",
-   "opening_id": "proofpoint-inc::Enterprise Account Manager, UKI",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Enterprise Account Manager, UKI",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "2 Locations",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Reading-England/Enterprise-Account-Manager--UKI_R14879",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Account Manager - Sunnyvale, CA::bbda660c",
-   "opening_id": "proofpoint-inc::Account Manager - Sunnyvale, CA",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Account Manager - Sunnyvale, CA",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [
-     "CA"
-    ],
-    "region": "West",
-    "stated": true
-   },
-   "office": {
-    "city": "Sunnyvale",
-    "state": "CA"
-   },
-   "states": [
-    "CA"
-   ],
-   "region": "West",
-   "work_mode": "not stated",
-   "location": "Sunnyvale, CA",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Sunnyvale-CA/Account-Manager---Sunnyvale--CA_R15031",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Account Manager - Sunnyvale, CA::bc466ff4",
-   "opening_id": "proofpoint-inc::Account Manager - Sunnyvale, CA",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Account Manager - Sunnyvale, CA",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [
-     "CA"
-    ],
-    "region": "West",
-    "stated": true
-   },
-   "office": {
-    "city": "Sunnyvale",
-    "state": "CA"
-   },
-   "states": [
-    "CA"
-   ],
-   "region": "West",
-   "work_mode": "not stated",
-   "location": "Sunnyvale, CA",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Sunnyvale-CA/Account-Manager---Sunnyvale--CA_R15102",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-11",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Named Account Manager-Houston::4f254b59",
-   "opening_id": "proofpoint-inc::Named Account Manager-Houston",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Named Account Manager-Houston",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": null,
-    "state": "TX"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Texas",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Texas/Named-Account-Manager-Houston_R15008",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Sr. Named Account Manager::5bac2a39",
-   "opening_id": "proofpoint-inc::Sr. Named Account Manager",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Sr. Named Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "India",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/India/Sr-Named-Account-Manager_R13137-1",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Sr. Named Account Manager::31c86bea",
-   "opening_id": "proofpoint-inc::Sr. Named Account Manager",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Sr. Named Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "India",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/India/Sr-Named-Account-Manager_R14429-1",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Senior Named Account Manager::b8b6fabf",
-   "opening_id": "proofpoint-inc::Senior Named Account Manager",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Senior Named Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "New Delhi, India - Remote",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/New-Delhi-India---Remote/Senior-Named-Account-Manager_R13635",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Sr Named Account Manager, Norway::6578342e",
-   "opening_id": "proofpoint-inc::Sr Named Account Manager, Norway",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Sr Named Account Manager, Norway",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "2 Locations",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Oslo-Norway/Sr-Named-Account-Manager--Norway_R15081",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-11",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Account Manager, Commercial Sales, Benelux::1454c65d",
-   "opening_id": "proofpoint-inc::Account Manager, Commercial Sales, Benelux",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Account Manager, Commercial Sales, Benelux",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Belgium",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Belgium/Account-Manager--Commercial-Sales--Benelux_R15036",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-09",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Senior Named Account Manager, Tokyo::d948d1d4",
-   "opening_id": "proofpoint-inc::Senior Named Account Manager, Tokyo",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Senior Named Account Manager, Tokyo",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Tokyo, Japan",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Tokyo-Japan/Senior-Named-Account-Manager--Tokyo_R14854",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Sr. Named Account Manager, Netherlands::f8a93a04",
-   "opening_id": "proofpoint-inc::Sr. Named Account Manager, Netherlands",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Sr. Named Account Manager, Netherlands",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Utrecht, Netherlands",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Utrecht-Netherlands/Sr-Named-Account-Manager--Netherlands_R14999",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-08",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Sr. Named Account Manager, Belgium::9b8fff53",
-   "opening_id": "proofpoint-inc::Sr. Named Account Manager, Belgium",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Sr. Named Account Manager, Belgium",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Belgium",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Belgium/Sr-Named-Account-Manager--Belgium_R15032",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Named Account Manager- Cleveland,OH::2c6281a0",
-   "opening_id": "proofpoint-inc::Named Account Manager- Cleveland,OH",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Named Account Manager- Cleveland,OH",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [
-     "OH"
-    ],
-    "region": "Midwest",
-    "stated": true
-   },
-   "office": {
-    "city": null,
-    "state": "OH"
-   },
-   "states": [
-    "OH"
-   ],
-   "region": "Midwest",
-   "work_mode": "not stated",
-   "location": "Ohio",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Ohio/Named-Account-Manager--Cleveland-OH_R15061",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-08",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Named Account Manager- Pittsburgh, PA::5784bfa2",
-   "opening_id": "proofpoint-inc::Named Account Manager- Pittsburgh, PA",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Named Account Manager- Pittsburgh, PA",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [
-     "PA"
-    ],
-    "region": "Northeast",
-    "stated": true
-   },
-   "office": {
-    "city": null,
-    "state": "PA"
-   },
-   "states": [
-    "PA"
-   ],
-   "region": "Northeast",
-   "work_mode": "not stated",
-   "location": "Pennsylvania",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Pennsylvania/Named-Account-Manager-PA_R14850-1",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Named Account Manager-Healthcare-MI::88abad12",
-   "opening_id": "proofpoint-inc::Named Account Manager-Healthcare-MI",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Named Account Manager-Healthcare-MI",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [
-     "MI"
-    ],
-    "region": "Midwest",
-    "stated": true
-   },
-   "office": {
-    "city": null,
-    "state": "MI"
-   },
-   "states": [
-    "MI"
-   ],
-   "region": "Midwest",
-   "work_mode": "not stated",
-   "location": "Michigan",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Michigan/Named-Account-Manager-Healthcare-MI_R14989",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Named Account Manager-Healthcare-IL::1cf599e3",
-   "opening_id": "proofpoint-inc::Named Account Manager-Healthcare-IL",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Named Account Manager-Healthcare-IL",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [
-     "IL"
-    ],
-    "region": "Midwest",
-    "stated": true
-   },
-   "office": {
-    "city": null,
-    "state": "IL"
-   },
-   "states": [
-    "IL"
-   ],
-   "region": "Midwest",
-   "work_mode": "not stated",
-   "location": "Illinois",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Illinois/Named-Account-Manager-Healthcare-IL_R15011-1",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Named Account Manager- Healthcare-Houston::85a4c51d",
-   "opening_id": "proofpoint-inc::Named Account Manager- Healthcare-Houston",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Named Account Manager- Healthcare-Houston",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": null,
-    "state": "TX"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Texas",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Texas/Named-Account-Manager--Healthcare-Houston_R15029",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Named Account Manager-Healthcare-TN::c158be85",
-   "opening_id": "proofpoint-inc::Named Account Manager-Healthcare-TN",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Named Account Manager-Healthcare-TN",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [
-     "TN"
-    ],
-    "region": "Southeast",
-    "stated": true
-   },
-   "office": {
-    "city": null,
-    "state": "TN"
-   },
-   "states": [
-    "TN"
-   ],
-   "region": "Southeast",
-   "work_mode": "not stated",
-   "location": "Tennessee",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Tennessee/Named-Account-Manager-Healthcare-TN_R15101",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-16",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Named Account Manager- Healthcare-Dallas::1ecc105e",
-   "opening_id": "proofpoint-inc::Named Account Manager- Healthcare-Dallas",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Named Account Manager- Healthcare-Dallas",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": null,
-    "state": "TX"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Texas",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Texas/Named-Account-Manager--Healthcare-Dallas_R15028",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "proofpoint-inc::Named Account Manager-SLED-MA::3032d463",
    "opening_id": "proofpoint-inc::Named Account Manager-SLED-MA",
    "company": "Proofpoint Inc",
@@ -255446,37 +254541,6 @@
    "opening_locations": 1
   },
   {
-   "id": "proofpoint-inc::Enterprise Account Manager, South East France::1efa35e0",
-   "opening_id": "proofpoint-inc::Enterprise Account Manager, South East France",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Enterprise Account Manager, South East France",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "2 Locations",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Lyon-France---Remote/Enterprise-Account-Manager--South-East-France_R15105-1",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-12",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "proofpoint-inc::Named Account Manager - SLED Mid Market - TOLA::eb2c6aa3",
    "opening_id": "proofpoint-inc::Named Account Manager - SLED Mid Market - TOLA",
    "company": "Proofpoint Inc",
@@ -255534,44 +254598,6 @@
    "category": "Suppliers & Services",
    "also": null,
    "first_seen": "2026-12-09",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Named Account Manager-Mid Market-WI::3ae6ee26",
-   "opening_id": "proofpoint-inc::Named Account Manager-Mid Market-WI",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Named Account Manager-Mid Market-WI",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [
-     "WI"
-    ],
-    "region": "Midwest",
-    "stated": true
-   },
-   "office": {
-    "city": null,
-    "state": "WI"
-   },
-   "states": [
-    "WI"
-   ],
-   "region": "Midwest",
-   "work_mode": "not stated",
-   "location": "Wisconsin",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Wisconsin/Named-Account-Manager-Mid-Market-WI_R15020",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
@@ -255689,168 +254715,6 @@
    "opening_locations": 1
   },
   {
-   "id": "proofpoint-inc::Sr. Named Account Manager - India West (Mumbai)::410085d5",
-   "opening_id": "proofpoint-inc::Sr. Named Account Manager - India West (Mumbai)",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Sr. Named Account Manager - India West (Mumbai)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "India",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/India/Sr-Named-Account-Manager---India-West--Mumbai-_R14427",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Senior Named Account Manager - Brazil (Sao Paulo)::5156951e",
-   "opening_id": "proofpoint-inc::Senior Named Account Manager - Brazil (Sao Paulo)",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Senior Named Account Manager - Brazil (Sao Paulo)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Brazil",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Brazil/Senior-Named-Account-Manager---Brazil--Sao-Paulo-_R14876",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::SME Account Manager, Italy - UK Based::e6017e9e",
-   "opening_id": "proofpoint-inc::SME Account Manager, Italy - UK Based",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "SME Account Manager, Italy - UK Based",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "3 Locations",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/England/SME-Account-Manager--Italy_R14967",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Sr Named Account Manager-Healthcare-Southeast::fb1386ee",
-   "opening_id": "proofpoint-inc::Sr Named Account Manager-Healthcare-Southeast",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Sr Named Account Manager-Healthcare-Southeast",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": "Southeast",
-    "stated": true
-   },
-   "office": null,
-   "states": [],
-   "region": "Southeast",
-   "work_mode": "not stated",
-   "location": "4 Locations",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Georgia/Sr-Named-Account-Manager-Healthcare-Southeast_R14882",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Sr Named Account Manager-Healthcare-VA::44150060",
-   "opening_id": "proofpoint-inc::Sr Named Account Manager-Healthcare-VA",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Sr Named Account Manager-Healthcare-VA",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [
-     "VA"
-    ],
-    "region": "Southeast",
-    "stated": true
-   },
-   "office": {
-    "city": null,
-    "state": "VA"
-   },
-   "states": [
-    "VA"
-   ],
-   "region": "Southeast",
-   "work_mode": "not stated",
-   "location": "Virginia",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Virginia/Sr-Named-Account-Manager-Healthcare-VA_R15141",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-16",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "proofpoint-inc::Public Sector Account Manager -Hybrid, Draper, UT::d2d4284e",
    "opening_id": "proofpoint-inc::Public Sector Account Manager -Hybrid, Draper, UT",
    "company": "Proofpoint Inc",
@@ -255884,37 +254748,6 @@
    "category": "Suppliers & Services",
    "also": null,
    "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "proofpoint-inc::Senior Channel Account Manager (Sao Paulo, Brazil)::01c2e5c0",
-   "opening_id": "proofpoint-inc::Senior Channel Account Manager (Sao Paulo, Brazil)",
-   "company": "Proofpoint Inc",
-   "company_id": "proofpoint-inc",
-   "title": "Senior Channel Account Manager (Sao Paulo, Brazil)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Brazil",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Brazil/Senior-Channel-Account-Manager--Sao-Paulo--Brazil-_R15060",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-09",
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
@@ -279896,38 +278729,6 @@
    "opening_locations": 0
   },
   {
-   "id": "overstory::Enterprise Account Executive, Canada::af7c69ae",
-   "opening_id": "overstory::Enterprise Account Executive, Canada",
-   "company": "Overstory",
-   "company_id": "overstory",
-   "title": "Enterprise Account Executive, Canada",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Canada",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-12-14",
-   "url": "https://jobs.ashbyhq.com/overstory/82d2ad09-950d-481a-b337-610652069562",
-   "sector": "Public Safety",
-   "category": "Fire",
-   "also": null,
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "eleven-x::Senior Full Stack Engineer::148e34cd",
    "opening_id": "eleven-x::Senior Full Stack Engineer",
    "company": "eleven-x",
@@ -286972,38 +285773,6 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
-  },
-  {
-   "id": "pulse-for-good::AI Solutions Sales Representative \u2014 Part Time::d6601c0b",
-   "opening_id": "pulse-for-good::AI Solutions Sales Representative \u2014 Part Time",
-   "company": "Pulse For Good",
-   "company_id": "pulse-for-good",
-   "title": "AI Solutions Sales Representative \u2014 Part Time",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://www.pulseforgood.com/careers",
-   "sector": "Health & Human Services",
-   "category": "Behavioral Health",
-   "also": null,
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 0
   },
   {
    "id": "schoolyear::Senior Information Security Officer::c8bf7037",
@@ -317484,5 +316253,9 @@
   "page read": 196,
   "blocked": 185,
   "unchecked": 122
+ },
+ "redrawn": {
+  "at": "2026-12-20T12:52:44Z",
+  "inputs": "bbbe1c85e6c107a42fb49a7ca300783d2b9d59d2f4940835bc4c254e7ed7cd06"
  }
 }

@@ -11518,5 +11518,41 @@
    "company": "Oracle",
    "description": "Tens of thousands of customers all over the world trust NetSuite to give their businesses the visibility, agility, and control needed to make data-informed decisions quickly."
   }
+ },
+ "oracle::NA Sales Representative, Data Platform Financial Services & Insurance": {
+  "in_scope": false,
+  "on": "2026-12-20",
+  "at": "2026-12-20T07:52:33-05:00",
+  "by": "agent:role-review-ci-2026-12-20",
+  "why": "B2B: The role is explicitly scoped to Financial Services and Insurance accounts like Banking, Capital Markets, FinTech and Brokerage, with no public-sector buyers named.",
+  "saw": {
+   "title": "NA Sales Representative, Data Platform Financial Services & Insurance",
+   "company": "Oracle",
+   "description": "strategic enterprise accounts across Banking, Capital Markets, Wealth & Asset Management, Payments, FinTech, Property & Casualty Insurance, Life & Annuities, Reinsurance, and Brokerage organizations"
+  }
+ },
+ "palo-alto-networks::Regional Sales Manager - DHS": {
+  "in_scope": false,
+  "on": "2026-12-20",
+  "at": "2026-12-20T07:52:33-05:00",
+  "by": "agent:role-review-ci-2026-12-20",
+  "why": "out of scope (federal or another country's government): The title names DHS, the US Department of Homeland Security, a federal agency, so this role sells to federal government and is out of scope.",
+  "saw": {
+   "title": "Regional Sales Manager - DHS",
+   "company": "Palo Alto Networks",
+   "description": "Regional Sales Manager - DHS"
+  }
+ },
+ "fiserv::Outside Sales Representative-DFW": {
+  "in_scope": false,
+  "on": "2026-12-20",
+  "at": "2026-12-20T07:52:33-05:00",
+  "by": "agent:role-review-ci-2026-12-20",
+  "why": "B2B: The ad is explicit that this is a Clover merchant-sales role on the Restaurant Depot field team, selling point-of-sale systems to business owners and restauranteurs, with no government buyers named.",
+  "saw": {
+   "title": "Outside Sales Representative-DFW",
+   "company": "Fiserv",
+   "description": "Proactively engage with business owners & restauranteurs within Restaurant Depot, initiating face-to-face conversations to identify their needs"
+  }
  }
 }
