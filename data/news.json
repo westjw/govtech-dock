@@ -10151,8 +10151,17 @@
   "checked_on": "2026-12-20",
   "items": [
    {
+    "date": "2026-12-20",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-20",
+    "headline": "Google Green Light AI Reaches 100+ Cities With Fewer Stops",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.ambientai.com/blog/green-light-ai-traffic-signals-100-cities/"
+   },
+   {
     "date": "2026-12-15",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Microsoft AI Law Push Targets Dangerous Models by Mid-2027",
     "kind": "press",
@@ -10161,7 +10170,7 @@
    },
    {
     "date": "2026-12-13",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Frontier AI Cybersecurity Lags as Only 10% Use It Live",
     "kind": "press",
@@ -10170,7 +10179,7 @@
    },
    {
     "date": "2026-12-09",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "AI Winners and Losers Emerge as Borrowing Costs Climb",
     "kind": "press",
@@ -10179,7 +10188,7 @@
    },
    {
     "date": "2026-12-06",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Is Post-Quantum Encryption Still Safe? What Anthropic Found",
     "kind": "press",
@@ -10188,7 +10197,7 @@
    },
    {
     "date": "2026-12-04",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Anthropic Pauses Frontier AI Model Release to Boost Safety",
     "kind": "press",
@@ -10197,7 +10206,7 @@
    },
    {
     "date": "2026-12-02",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Artists Quit Instagram and Facebook Fearing AI Will Steal Their Work",
     "kind": "press",
@@ -10206,7 +10215,7 @@
    },
    {
     "date": "2026-11-29",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "OpenAI Countersuit Accuses Apple of Trade Secret Theft",
     "kind": "press",
@@ -10215,7 +10224,7 @@
    },
    {
     "date": "2026-11-26",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "US Chip Curbs Are Slowing Chinese AI Model Development",
     "kind": "press",
@@ -10224,7 +10233,7 @@
    },
    {
     "date": "2026-11-23",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Elastic AlertZero Uses AI Workers to Triage Security Alerts",
     "kind": "press",
@@ -15798,7 +15807,7 @@
     "url": "https://atom-ai.com/alaska-railroad-selects-atom-for-locomotive-inspections-rolling-stock-management-and-regulatory-compliance/"
    }
   ],
-  "state": "none_found"
+  "state": "unread"
  },
  "atomic-jolt": {
   "checked_on": "2026-12-20",
@@ -16897,7 +16906,7 @@
   "state": "unread"
  },
  "autositu": {
-  "checked_on": "2026-12-19",
+  "checked_on": "2026-12-20",
   "items": [
    {
     "date": "2026-11-02",
@@ -16963,7 +16972,7 @@
     "url": "https://autositu.com/blog/tax-base-you-are-losing-to-the-next-city-over"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "autura": {
   "checked_on": "2026-12-20",
@@ -16979,7 +16988,7 @@
    },
    {
     "date": "2026-12-07",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-08",
     "headline": "What Unclaimed Vehicles Say About a Community",
     "kind": "press",
@@ -17015,7 +17024,7 @@
    },
    {
     "date": "2026-11-03",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-11-03",
     "headline": "Towing Business Owners: What Did Paperwork Cost You Last Month?",
     "kind": "press",
@@ -17024,7 +17033,7 @@
    },
    {
     "date": "2026-11-02",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-11-03",
     "headline": "Autura Statement on Recent Las Vegas Towing Coverage",
     "kind": "press",
@@ -17051,7 +17060,7 @@
    },
    {
     "date": "2026-09-17",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-28",
     "headline": "What Public Safety Agencies Are Prioritizing for Next Fiscal Year\u2019s Budget",
     "kind": "press",
@@ -17096,7 +17105,7 @@
    },
    {
     "date": "2026-08-11",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "From Tow to Title: How Connected Municipal Impound Lots Are More Efficient and Profitable",
     "kind": "press",
@@ -17105,7 +17114,7 @@
    },
    {
     "date": "2026-08-04",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Impound Lots: The Nation's Billion-Dollar Graveyards",
     "kind": "press",
@@ -17114,7 +17123,7 @@
    },
    {
     "date": "2026-07-31",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Takeaways Gathered by Directly Asking Tow Operators and Agencies What They Really Need",
     "kind": "press",
@@ -17132,7 +17141,7 @@
    },
    {
     "date": "2026-07-14",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Autura Rebuilds the Marketplace That Moves 77,000 Unclaimed Vehicles a Year",
     "kind": "press",
@@ -17150,7 +17159,7 @@
    },
    {
     "date": "2026-06-15",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Autura Marketplace Joins URG as a New Associate Vendor",
     "kind": "press",
@@ -20939,7 +20948,7 @@
   "state": "none_found"
  },
  "bem-systems": {
-  "checked_on": "2026-12-19",
+  "checked_on": "2026-12-20",
   "items": [
    {
     "date": "2026-07-14",
@@ -21023,7 +21032,7 @@
     "url": "https://bemsys.com/bem-promotes-senior-leaders/"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "benchmark-analytics": {
   "checked_on": "2026-12-20",
@@ -24169,7 +24178,7 @@
     "url": "https://blitzpermits.ai/news/city-of-manvel-texas-building-planning-reviews-ai.html"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "blitzz-inc": {
   "checked_on": "2026-12-20",
@@ -36433,7 +36442,7 @@
  "citibot": {
   "checked_on": "2026-12-20",
   "items": [],
-  "state": "none_found"
+  "state": "unread"
  },
  "citiri": {
   "checked_on": "2026-12-20",
@@ -41154,7 +41163,7 @@
   "state": "items"
  },
  "codecomply-ai": {
-  "checked_on": "2026-12-19",
+  "checked_on": "2026-12-20",
   "items": [
    {
     "date": "2026-12-16",
@@ -44208,7 +44217,7 @@
   "items": [
    {
     "date": "2026-10-05",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-10-08",
     "headline": "GDRTA Selects ConnXAI to Deliver Unified Customer Communications Platform Powered by ConnXAI Maestro\u2122",
     "kind": "contract",
@@ -44315,6 +44324,15 @@
     "url": "https://connxai.com/news/connx-and-nectar-partner-to-bring-next-level-quality-of-experience-assurance-to-enterprises-with-extreme-intelligence-at-the-edge"
    },
    {
+    "date": "2022-09-13",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-20",
+    "headline": "Why AIOps Will Drive the Future of SD-WAN and the Evolution of SASE Networking",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://connxai.com/news/why-aiops-will-drive-the-future-of-sd-wan-and-the-evolution-of-sase-networking"
+   },
+   {
     "date": "2022-08-02",
     "date_source": "json-ld",
     "first_seen": "2026-12-16",
@@ -44388,7 +44406,7 @@
    },
    {
     "date": "2022-03-21",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "ConnX Demonstrates Partnered Solutions with Kandy at Enterprise Connect 2022",
     "kind": "press",
@@ -45740,7 +45758,7 @@
     "url": "https://copstrainingportal.org/2026/05/news-posts/"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "core-business-technologies": {
   "checked_on": "2026-12-20",
@@ -47848,6 +47866,33 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://crimewatch.net/us/fl/volusia/deland-pd/42614/post/road-closed-intersection-garfield-ave-and-hwy-92-will-be-closed-next-several-hours-due-0"
+   },
+   {
+    "date": "2026-12-20",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-20",
+    "headline": "The Grinch Is In Custody!",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://crimewatch.net/us/pa/delaware/nether-providence-pd/16127/post/grinch-custody-0"
+   },
+   {
+    "date": "2026-12-20",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-20",
+    "headline": "POLICE ACTIVITY DECEMBER 19, 2026!!!",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://crimewatch.net/us/pa/berks/wyomissing-pd/119038/post/police-activity-december-19-2026"
+   },
+   {
+    "date": "2026-12-20",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-20",
+    "headline": "Roadwork TODAY-Castle Shannon Boulevard",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://crimewatch.net/us/pa/allegheny/castle-shannon-pd/24171/post/roadwork-today-castle-shannon-boulevard"
    },
    {
     "date": "2026-12-19",
@@ -58325,8 +58370,17 @@
   "checked_on": "2026-12-20",
   "items": [
    {
+    "date": "2026-12-20",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-20",
+    "headline": "DroneShield Accelerates Counter-Drone Operational Readiness with Launch of RfUpdate Kit",
+    "kind": "product",
+    "kind_rule": "Launch",
+    "url": "https://www.droneshield.com/media/press-releases/droneshield-accelerates-counter-drone-operational-readiness-with-rfupdate-kit"
+   },
+   {
     "date": "2026-12-14",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-14",
     "headline": "DroneShield Delivers Counter-UAS Capability to U.S. Air Forces Central",
     "kind": "press",
@@ -58344,7 +58398,7 @@
    },
    {
     "date": "2026-12-08",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-14",
     "headline": "DroneShield Appoints Non-Executive Director",
     "kind": "leadership",
@@ -58353,7 +58407,7 @@
    },
    {
     "date": "2026-12-07",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-12-07",
     "headline": "DroneShield Expands RfRecon for Dismounted, Vehicle and Expeditionary Operations",
     "kind": "press",
@@ -58539,15 +58593,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.droneshield.com/media/press-releases/droneshield-completes-installation-acceptance-dronesentryx-mk2-us-jiatf-401-program"
-   },
-   {
-    "date": "2026-09-14",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-28",
-    "headline": "DroneShield and AIM Defence Collaborate on Directed Energy in Counter-Drone Architecture",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.droneshield.com/media/press-releases/droneshield-aim-defence-collaborate-on-directed-energy-in-counter-drone-architecture"
    }
   ],
   "state": "items"
@@ -60945,7 +60990,7 @@
    },
    {
     "date": "2026-07-22",
-    "date_source": "byline",
+    "date_source": "near-h1",
     "first_seen": "2026-09-05",
     "headline": "Echodyne Announces ATAK Integration for MESA\u00ae Radar Platform",
     "kind": "press",
@@ -60954,7 +60999,7 @@
    },
    {
     "date": "2026-07-17",
-    "date_source": "byline",
+    "date_source": "near-h1",
     "first_seen": "2026-09-05",
     "headline": "Flytrap 5.0: Echodyne Proves Radar Effectiveness in Squadron-Scale Testing",
     "kind": "press",
@@ -60963,7 +61008,7 @@
    },
    {
     "date": "2026-07-09",
-    "date_source": "byline",
+    "date_source": "near-h1",
     "first_seen": "2026-09-05",
     "headline": "Echodyne Opens New Manufacturing Facility to Meet Surging Global Demand for Advanced MESA\u00ae Radar",
     "kind": "press",
@@ -60972,7 +61017,7 @@
    },
    {
     "date": "2026-05-27",
-    "date_source": "byline",
+    "date_source": "near-h1",
     "first_seen": "2026-09-05",
     "headline": "Echodyne Expands Public Safety Radar Applications Through Partnership with Axon",
     "kind": "press",
@@ -60981,7 +61026,7 @@
    },
    {
     "date": "2026-05-19",
-    "date_source": "byline",
+    "date_source": "near-h1",
     "first_seen": "2026-09-05",
     "headline": "Echodyne and Moog Successfully Demonstrate Reconfigurable Integrated-weapon Platform (RIwP\u00ae) at U.S. Army Exercise",
     "kind": "press",
@@ -61619,7 +61664,7 @@
     "url": "https://www.eco-counter.com/blog/14-years-of-data-collection-and-analysis-demonstrating-success-and-impact-on-londonderrys-peace-bridge"
    }
   ],
-  "state": "none_found"
+  "state": "items"
  },
  "ecolane": {
   "checked_on": "2026-12-20",
@@ -63367,7 +63412,7 @@
   "state": "items"
  },
  "eduphoria": {
-  "checked_on": "2026-12-19",
+  "checked_on": "2026-12-20",
   "items": [
    {
     "date": "2026-10-30",
@@ -63479,9 +63524,9 @@
    },
    {
     "date": "2026-02-27",
-    "date_source": "near-h1",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
-    "headline": "Unlock the Power of Assessments in Aware",
+    "headline": "Back to basics: Unlock the power of assessments in Aware",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.eduphoria.com/resources/unlock-the-power-of-assessments-in-aware"
@@ -63542,7 +63587,7 @@
    },
    {
     "date": "2025-07-31",
-    "date_source": "near-h1",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "The 7 Steps of Assessment Program Analysis",
     "kind": "press",
@@ -82671,7 +82716,7 @@
   "items": [
    {
     "date": "2026-12-16",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-16",
     "headline": "EV range drops in the cold. How do models with heat pumps compare?",
     "kind": "press",
@@ -82680,7 +82725,7 @@
    },
    {
     "date": "2026-12-10",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-10",
     "headline": "Geotab's response to .NET Framework vulnerability (CVE-2026-142748)",
     "kind": "press",
@@ -82689,7 +82734,7 @@
    },
    {
     "date": "2026-12-10",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-10",
     "headline": "The electrification answers already in your fleet data",
     "kind": "press",
@@ -82698,7 +82743,7 @@
    },
    {
     "date": "2026-12-09",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-09",
     "headline": "AI agent security: three risks and three controls for governing AI agents",
     "kind": "press",
@@ -82716,7 +82761,7 @@
    },
    {
     "date": "2026-11-20",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-21",
     "headline": "Fleet fuel monitoring: How it works and what to track",
     "kind": "press",
@@ -82725,7 +82770,7 @@
    },
    {
     "date": "2026-11-16",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-16",
     "headline": "Fleet software comparison: How to choose the right solution for your business",
     "kind": "press",
@@ -82734,7 +82779,7 @@
    },
    {
     "date": "2026-11-12",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-12",
     "headline": "GPS vs. Bluetooth asset tracking: How to choose the right one for your fleet",
     "kind": "press",
@@ -82743,7 +82788,7 @@
    },
    {
     "date": "2026-11-12",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-12",
     "headline": "Top fleet accident prevention software for safer fleets",
     "kind": "press",
@@ -82761,7 +82806,7 @@
    },
    {
     "date": "2026-11-10",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-10",
     "headline": "How can self-hosted AI give organizations more control over data?",
     "kind": "press",
@@ -82770,7 +82815,7 @@
    },
    {
     "date": "2026-11-02",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-03",
     "headline": "CDL pre-trip inspection test: What to study and how to pass",
     "kind": "press",
@@ -82797,7 +82842,7 @@
    },
    {
     "date": "2026-10-29",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-29",
     "headline": "OTR trucking: How to improve driver safety and fleet efficiency",
     "kind": "press",
@@ -82806,7 +82851,7 @@
    },
    {
     "date": "2026-10-28",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-28",
     "headline": "How to start a trucking business: Step-by-step guide for owner operators",
     "kind": "press",
@@ -82815,7 +82860,7 @@
    },
    {
     "date": "2026-10-28",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-28",
     "headline": "Geotab's Response to PHP Vulnerabilities (CVE-2026-109618, CVE-2026-109619)",
     "kind": "press",
@@ -82824,7 +82869,7 @@
    },
    {
     "date": "2026-10-28",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-28",
     "headline": "Garbage truck safety: Three questions for your video review process",
     "kind": "press",
@@ -82833,7 +82878,7 @@
    },
    {
     "date": "2026-10-28",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-29",
     "headline": "Why you need AI in your fleet operations",
     "kind": "press",
@@ -82842,7 +82887,7 @@
    },
    {
     "date": "2026-10-27",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-27",
     "headline": "How fleet data gets you from what happened to what to do next",
     "kind": "press",
@@ -85456,11 +85501,11 @@
   "state": "items"
  },
  "govguard": {
-  "checked_on": "2026-12-19",
+  "checked_on": "2026-12-20",
   "items": [
    {
     "date": "2026-12-14",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-19",
     "headline": "Texas Public Information Act: Deadlines, Exceptions, and Charges",
     "kind": "press",
@@ -85469,7 +85514,7 @@
    },
    {
     "date": "2026-12-14",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-19",
     "headline": "Florida Public Records Law: Response Times, Exemptions, and Fees",
     "kind": "press",
@@ -85478,7 +85523,7 @@
    },
    {
     "date": "2026-12-14",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-19",
     "headline": "California Public Records Act: Deadlines, Exemptions, and Fees",
     "kind": "press",
@@ -85487,7 +85532,7 @@
    },
    {
     "date": "2026-12-14",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-19",
     "headline": "FOIA Software for Government Agencies",
     "kind": "press",
@@ -85496,7 +85541,7 @@
    },
    {
     "date": "2026-12-14",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-19",
     "headline": "Police Records Redaction Software",
     "kind": "press",
@@ -85505,7 +85550,7 @@
    },
    {
     "date": "2026-09-23",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-19",
     "headline": "The Real Cost of FOIA Is Staff Time: Where the Hours Actually Go",
     "kind": "press",
@@ -85514,7 +85559,7 @@
    },
    {
     "date": "2026-09-23",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-19",
     "headline": "Legacy FOIA Software Tracks Requests. It Doesn't Do the Work.",
     "kind": "press",
@@ -85523,7 +85568,7 @@
    },
    {
     "date": "2026-09-23",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-19",
     "headline": "How GovGuard Cuts FOIA Review Time",
     "kind": "press",
@@ -85532,7 +85577,7 @@
    },
    {
     "date": "2026-09-21",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-19",
     "headline": "FOIA Response Deadlines by State: All 50 States and Federal FOIA",
     "kind": "press",
@@ -85541,7 +85586,7 @@
    },
    {
     "date": "2026-09-21",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-19",
     "headline": "Illinois FOIA Exemptions Explained: What Section 7 Lets You Redact",
     "kind": "press",
@@ -85550,7 +85595,7 @@
    },
    {
     "date": "2026-09-21",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-19",
     "headline": "How to Redact Body Camera Footage for Records Requests",
     "kind": "press",
@@ -105524,7 +105569,7 @@
     "url": "https://www.anythingweather.com/2019/10/21/late-season-tornado-rips-through-dallas/"
    }
   ],
-  "state": "none_found"
+  "state": "unread"
  },
  "iteris": {
   "checked_on": "2026-12-20",
@@ -106959,7 +107004,7 @@
     "url": "https://www.jaggaer.com/blog/procurement-orchestration-definition-examples"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "jailcore": {
   "checked_on": "2026-12-20",
@@ -120265,7 +120310,7 @@
   "state": "none_found"
  },
  "linkit": {
-  "checked_on": "2026-12-19",
+  "checked_on": "2026-12-20",
   "items": [],
   "state": "none_found"
  },
@@ -142984,11 +143029,11 @@
   "state": "none_found"
  },
  "opencivic": {
-  "checked_on": "2026-12-19",
+  "checked_on": "2026-12-20",
   "items": [
    {
     "date": "2026-07-22",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "What Is the ROAD to Housing Act? The New Federal Housing Law, Explained",
     "kind": "press",
@@ -142997,7 +143042,7 @@
    },
    {
     "date": "2026-07-22",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "Can I Build an ADU in California? The State Rules That Override Local Zoning",
     "kind": "press",
@@ -143006,7 +143051,7 @@
    },
    {
     "date": "2026-07-22",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "What Is SB 9? California's Duplex and Lot-Split Law, Explained",
     "kind": "press",
@@ -143015,7 +143060,7 @@
    },
    {
     "date": "2026-07-22",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "The Housing Accountability Act: When a City Can't Say No to Housing",
     "kind": "press",
@@ -143649,7 +143694,7 @@
   "state": "none_found"
  },
  "ordinal": {
-  "checked_on": "2026-12-19",
+  "checked_on": "2026-12-20",
   "items": [
    {
     "date": "2026-12-15",
@@ -143706,7 +143751,7 @@
     "url": "https://www.ordinalforgov.com/blog-post/growing-smart-how-fast-growing-small-and-rural-cities-can-build-an-interconnected-transportation-future"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "orijin": {
   "checked_on": "2026-12-20",
@@ -144927,7 +144972,7 @@
     "url": "https://www.outsight.ai/insights/dallas-fort-worth-airport-selects-outsight/"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "outsystems": {
   "checked_on": "2026-12-20",
@@ -148776,7 +148821,7 @@
     "url": "https://www.withpavilion.com/about/resources/safeware-generates-new-public-sector-revenue-with-pavilion"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "pawlytics": {
   "checked_on": "2026-12-20",
@@ -154649,7 +154694,7 @@
     "url": "https://www1.powerschool.com/blog/hidden-impact-absenteeism-enrollment-school-funding/"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "praesidium": {
   "checked_on": "2026-12-20",
@@ -156118,11 +156163,11 @@
   "state": "none_found"
  },
  "project-lead-the-way": {
-  "checked_on": "2026-12-19",
+  "checked_on": "2026-12-20",
   "items": [
    {
     "date": "2026-12-17",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "If AI Can Write Code, Why Should Students Still Learn Computer Science?",
     "kind": "press",
@@ -156131,7 +156176,7 @@
    },
    {
     "date": "2026-12-01",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "Project Lead The Way and MBA Research & Curriculum Center Launch PLTW Business to Grow Career-Connected Learning Opportunities",
     "kind": "product",
@@ -156140,7 +156185,7 @@
    },
    {
     "date": "2026-11-04",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "PLTW Curriculum Updates & Planning Guide",
     "kind": "product",
@@ -156149,7 +156194,7 @@
    },
    {
     "date": "2026-10-22",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "CEI partners with Project Lead The Way to expand STEM pipelines in Eastern Idaho",
     "kind": "press",
@@ -156158,7 +156203,7 @@
    },
    {
     "date": "2026-10-15",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "Project Lead The Way Announces 2026-27 National Award Recipients Celebrating Excellence in Education",
     "kind": "press",
@@ -156167,7 +156212,7 @@
    },
    {
     "date": "2026-10-01",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "Why Career Exploration for Middle Schoolers Matters in CTE Pathways",
     "kind": "press",
@@ -156176,7 +156221,7 @@
    },
    {
     "date": "2026-09-28",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "Engineering Their Futures: PLTW Alumni Put Learning to Work at Ardagh",
     "kind": "press",
@@ -156185,7 +156230,7 @@
    },
    {
     "date": "2026-09-08",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "PLTW Announces 2026\u201327 Grant Offerings to Help Schools Expand STEM and Career-Connected Learning",
     "kind": "press",
@@ -156194,7 +156239,7 @@
    },
    {
     "date": "2026-09-03",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "Project Lead The Way Wins Two 'Educators Pick Best of STEM\u00ae 2026' Awards",
     "kind": "press",
@@ -156203,7 +156248,7 @@
    },
    {
     "date": "2026-08-19",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "Cultivating Higher-Order Skills Through Authentic Cybersecurity Experiences",
     "kind": "press",
@@ -156212,7 +156257,7 @@
    },
    {
     "date": "2026-08-15",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "Behind Every Great Race: PLTW Students Discover Careers That Power Motorsports",
     "kind": "press",
@@ -156221,7 +156266,7 @@
    },
    {
     "date": "2026-08-03",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "How School Counselors Can Support Career Exploration with Confidence",
     "kind": "press",
@@ -156230,7 +156275,7 @@
    },
    {
     "date": "2026-07-02",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "Celebrating the 2025-26 PLTW Community Impact Award Winners",
     "kind": "press",
@@ -156239,7 +156284,7 @@
    },
    {
     "date": "2026-06-23",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "Project Lead The Way and Caterpillar Foundation Extend Collaboration to Advance STEM Education and Workforce Readiness",
     "kind": "press",
@@ -156248,7 +156293,7 @@
    },
    {
     "date": "2026-05-18",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "YouScience and Project Lead The Way Partner to Transform How Students Are Prepared for Work",
     "kind": "press",
@@ -156257,7 +156302,7 @@
    },
    {
     "date": "2026-05-14",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "Project Lead The Way Partners with Indiana to Launch Landmark Cybersecurity Education Initiative",
     "kind": "product",
@@ -159342,7 +159387,7 @@
  "quarterhill": {
   "checked_on": "2026-12-20",
   "items": [],
-  "state": "none_found"
+  "state": "unread"
  },
  "quester-tangent": {
   "checked_on": "2026-12-20",
@@ -182615,7 +182660,7 @@
  "stackbench": {
   "checked_on": "2026-12-20",
   "items": [],
-  "state": "none_found"
+  "state": "unread"
  },
  "stackmap": {
   "checked_on": "2026-12-20",
@@ -192422,7 +192467,7 @@
   "state": "none_found"
  },
  "torsh": {
-  "checked_on": "2026-12-19",
+  "checked_on": "2026-12-20",
   "items": [
    {
     "date": "2026-11-24",
@@ -197445,7 +197490,7 @@
     "url": "https://www.ubicquia.com/newsroom/fau-engineering-receives-15m-gift-launch-ubicquia-innovation-center-intelligent-infrastructure"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "ubiik-inc": {
   "checked_on": "2026-12-20",
@@ -197566,7 +197611,7 @@
    },
    {
     "date": "2025-09-10",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Air Force Invests in Biometric-Driven Technology for Air Traffic Control Training",
     "kind": "press",
@@ -197742,7 +197787,7 @@
     "url": "https://www.ukg.com/company/newsroom/ukg-and-omnia-partners-expand-access-ukgs-workforce-operating-platform-35000-private-sector-members"
    }
   ],
-  "state": "none_found"
+  "state": "unread"
  },
  "unimarket": {
   "checked_on": "2026-12-20",
@@ -203467,7 +203512,7 @@
     "url": "https://www.virtra.com/virtra-accepted-for-inclusion-in-u-s-army-marketplace-for-three-mission-critical-capability-areas/"
    }
   ],
-  "state": "none_found"
+  "state": "unread"
  },
  "virtual-peaker": {
   "checked_on": "2026-12-20",
@@ -209449,7 +209494,7 @@
  "xylem": {
   "checked_on": "2026-12-20",
   "items": [],
-  "state": "none_found"
+  "state": "unread"
  },
  "yellowdig": {
   "checked_on": "2026-12-20",
