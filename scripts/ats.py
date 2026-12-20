@@ -121,8 +121,9 @@ except ImportError:                       # pragma: no cover - see comment above
 # turning Pavilion into a 405. Where a site blocks this too (Daxko returns 429),
 # that is a deliberate refusal and it goes to the manual worklist rather than
 # getting a spoofed Chrome string.
+import brand  # noqa: E402  the domain lives in data/brand.json
 UA = {"User-Agent": "Mozilla/5.0 (compatible; govtech-dock/1.0; "
-                    "+https://sledjobs.com/crawler)"}
+                    f"+{brand.SITE}/crawler)"}
 
 # WEB BOT AUTH (owner, 2026-12-19): every request carrying UA is SIGNED, so a
 # site behind Cloudflare that lets verified bots through can tell it is us.

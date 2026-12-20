@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import os
 import re
+import pathlib
 import sys
 import urllib.parse
 
@@ -85,9 +86,11 @@ NAV = re.compile(r"^(apply|apply now|learn more|read more|view (all|jobs|opening
 # A browser's string, because the page needs a browser to draw, AND our name
 # and where to read about us, the way Google's own renderer says who it is.
 # It passed as plain Chrome until the owner's robots.txt ruling (2026-10-09).
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import brand  # noqa: E402  the domain lives in data/brand.json
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 "
-      "(compatible; govtech-dock/1.0; +https://sledjobs.com/crawler)")
+      f"(compatible; govtech-dock/1.0; +{brand.SITE}/crawler)")
 
 # An anchor's innerText includes its children, so a card that renders the title
 # and the location as siblings arrives as one string: "Senior Revenue Accountant

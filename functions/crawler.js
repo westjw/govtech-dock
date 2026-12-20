@@ -9,10 +9,10 @@
  *
  * UA below must be scripts/ats.py's UA exactly (selftest checks).
  */
-import { NAME } from "./_brand.js";
+import { NAME, SITE, DOMAIN } from "./_brand.js";
 import { THEME_CSS, esc, themeOf } from "./_card.js";
 
-export const UA = "Mozilla/5.0 (compatible; govtech-dock/1.0; +https://sledjobs.com/crawler)";
+export const UA = `Mozilla/5.0 (compatible; govtech-dock/1.0; +${SITE}/crawler)`;
 export const TOKEN = "govtech-dock";
 export const DIRECTORY = "/.well-known/http-message-signatures-directory";
 export const ISSUES = "https://github.com/westjw/govtech-dock/issues";
@@ -58,7 +58,7 @@ ${CSS}
 <div><p class="kick">${esc(NAME)}</p><h1>Our crawler</h1></div></div>
 
 <h2>Who runs it</h2>
-<p>${esc(NAME)} (<a href="/">sledjobs.com</a>) is a job board for the companies that sell to state and local
+<p>${esc(NAME)} (<a href="/">${esc(DOMAIN)}</a>) is a job board for the companies that sell to state and local
 government and education. Its crawler, <code>${TOKEN}</code>, collects the roles those companies post
 so people can find them in one place.</p>
 
@@ -83,7 +83,7 @@ says no is left alone.</li>
 <p>Its User-Agent is exactly:</p>
 <pre>${esc(UA)}</pre>
 <p>Its plain HTTP requests are signed with <a href="https://datatracker.ietf.org/doc/draft-meunier-web-bot-auth-architecture/">Web Bot Auth</a>
-(HTTP Message Signatures, RFC 9421): each carries <code>Signature-Agent: "https://sledjobs.com"</code>,
+(HTTP Message Signatures, RFC 9421): each carries <code>Signature-Agent: "${esc(SITE)}"</code>,
 <code>Signature-Input</code> and <code>Signature</code> headers made with an Ed25519 key whose public half is
 published in our <a href="${DIRECTORY}">key directory</a>.</p>
 <p>Some pages only show their jobs once their JavaScript runs, and the crawler reads those in a
@@ -99,7 +99,7 @@ Disallow: /</pre>
 <p>Open an issue on the project's public repository:
 <a href="${ISSUES}">github.com/westjw/govtech-dock/issues</a>.</p>
 
-<p class="foot">${esc(NAME)} &middot; <a href="/">sledjobs.com</a></p>
+<p class="foot">${esc(NAME)} &middot; <a href="/">${esc(DOMAIN)}</a></p>
 </div></main></body></html>
 `;
 }

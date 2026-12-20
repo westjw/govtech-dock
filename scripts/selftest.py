@@ -128050,7 +128050,8 @@ def check_the_key_directory_and_crawler_page_are_served_open() -> int:
     for p in ("/crawler", "/.well-known/http-message-signatures-directory"):
         if p not in o.get("open", []):
             errors += fail(f"{p} is not in functions/_gate.js's OPEN set: signed out it would be refused")
-    if o.get("gated") and (o.get("board_signed_out") or {}).get("status") != 403:
+    boards_open = "export const BOARDS_OPEN = true;" in (ROOT / "functions" / "_gate.js").read_text()
+    if o.get("gated") and not boards_open and (o.get("board_signed_out") or {}).get("status") != 403:
         errors += fail("a board path signed out was not refused: the harness is not driving the gate")
     d, f = o.get("directory") or {}, o.get("directory_file") or {}
     h = d.get("headers") or {}

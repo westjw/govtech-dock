@@ -64,8 +64,11 @@ import threading
 import time
 import urllib.parse
 
-SIGNATURE_AGENT = "https://sledjobs.com"
-DIRECTORY_AUTHORITY = "sledjobs.com"
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import brand  # noqa: E402  the domain lives in data/brand.json
+
+SIGNATURE_AGENT = brand.SITE
+DIRECTORY_AUTHORITY = brand.DOMAIN
 DIRECTORY_PATH = "/.well-known/http-message-signatures-directory"
 TOKEN = "govtech-dock"                   # the product token in ats.UA
 KEY_ENV = "WEB_BOT_AUTH_KEY"
@@ -296,7 +299,7 @@ def sign_directory(k, *, now: int | None = None, nonce: str | None = None) -> di
     kid = thumbprint(jwk)
     params = directory_params(kid, created, expires, nonce or _nonce())
     sig = k.sign(directory_base(DIRECTORY_AUTHORITY, params).encode("utf-8"))
-    return {"jwk": jwk, "keyid": kid, "authority": DIRECTORY_AUTHORITY,
+    return {"jwk": jwk, "keyid": kid,
             "signature_input": f"sig1={params}",
             "signature": f"sig1=:{base64.b64encode(sig).decode('ascii')}:",
             "created": created, "expires": expires}
@@ -358,7 +361,7 @@ def verify_directory(d: dict, *, now: int | None = None) -> list:
         pub.verify(base64.b64decode(sm.group(1)),
                    directory_base(DIRECTORY_AUTHORITY, si[len("sig1="):]).encode("utf-8"))
     except Exception:                                      # noqa: BLE001
-        problems.append("the signature does not verify for @authority sledjobs.com")
+        problems.append(f"the signature does not verify for @authority {DIRECTORY_AUTHORITY}")
     return problems
 
 

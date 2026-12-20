@@ -5,7 +5,6 @@
  * thumbprint and a signature. Signed 2026-12-20, good until 2027-12-20:
  * re-run the command before then (the watchdog raises it 45 days ahead). */
 export const DIRECTORY = {
- "authority": "sledjobs.com",
  "created": 1797735349,
  "expires": 1829271349,
  "jwk": {

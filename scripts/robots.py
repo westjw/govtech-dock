@@ -56,8 +56,9 @@ from typing import NamedTuple
 # The product token in ats.UA. Kept in step by selftest, not imported, so this
 # module loads before (and without) the fetcher it serves.
 TOKEN = "govtech-dock"
+import brand  # noqa: E402  the domain lives in data/brand.json
 UA = {"User-Agent": "Mozilla/5.0 (compatible; govtech-dock/1.0; "
-                    "+https://sledjobs.com/crawler)"}
+                    f"+{brand.SITE}/crawler)"}
 TIMEOUT = 15
 MAX_BYTES = 500 * 1024        # RFC 9309 2.5: parse at least the first 500 KiB
 
