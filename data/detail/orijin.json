@@ -1,4 +1,105 @@
 {
+ "news": [
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Harley Blakeman's Story and a New Chapter for Second Chances at Work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://orijin.works/resources/harley-blakemans-story-and-a-new-chapter-for-second-chances-at-work"
+  },
+  {
+   "date": "2026-10-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "When Hope Becomes a Plan: Dustin\u2019s Full-Circle Journey",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://orijin.works/resources/when-hope-becomes-a-plan-dustins-full-circle-journey"
+  },
+  {
+   "date": "2026-10-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "See how Dustin used Orijin skilled trades training during incarceration to launch a career as a union carpenter foreman and build a lasting life after jail.",
+   "kind": "product",
+   "kind_rule": "launch",
+   "url": "https://orijin.works/resources/dustins-story"
+  },
+  {
+   "date": "2026-10-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "2nd Chances @ Work: Dustin\u2019s Story",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://orijin.works/resources/2nd-chances-work-dustins-story"
+  },
+  {
+   "date": "2026-07-02",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Introducing Orijin Path to Employment",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://orijin.works/resources/introducing-orijin-path-to-employment"
+  },
+  {
+   "date": "2026-07-02",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Driving Reentry Success: CDL Training for Sustainable Careers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://orijin.works/resources/driving-reentry-success-cdl-training"
+  },
+  {
+   "date": "2026-07-02",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Demystifying Opioid Abatement Settlement Funds",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://orijin.works/resources/demystifying-opioid-abatement-settlement-funds"
+  },
+  {
+   "date": "2026-07-02",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Unlocking the Benefits of Virtual Skilled Trades Training",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://orijin.works/resources/unlocking-benefits-virtual-skilled-trades-training"
+  },
+  {
+   "date": "2026-06-15",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Bridging the Education Gap in Kansas County Jails",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://orijin.works/resources/bridging-the-education-gap-in-kansas-county-jails"
+  },
+  {
+   "date": "2026-05-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Virtual Skilled Trades Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://orijin.works/resources/virtual-skilled-trades-guide"
+  },
+  {
+   "date": "2026-02-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Lessons from the Field: Manufacturing Certification in Corrections",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://orijin.works/resources/lessons-from-the-field-manufacturing-certification-in-corrections"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Orijin provides a secure, tablet- and laptop-compatible learning platform built for correctional facilities, combining education, reentry tools, and employer connections in one continuum. The platform also gives staff tools for managing programs, including role-based access, assignment and progress monitoring, secure messaging, and certificate and transcript management.",

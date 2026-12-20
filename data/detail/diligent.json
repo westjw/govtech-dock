@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "2026 wrapped: A year of Diligent innovations for compliance leaders",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.diligent.com/resources/blog/ai-innovations-2026-compliance-highlights"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "IN-DEPTH: Parting ways with 'say on pay'",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.diligent.com/resources/blog/in-depth-parting-ways-with-say-on-pay"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.diligent.com/resources/blog/ai-innovations-accessible-video"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-04",
-   "headline": "Three Questions With Shai Ganu",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/three-questions-with-shai-ganu"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "How Lancaster ISD brought board governance into public view with Diligent Community",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/lancaster-isd-case-study"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Affordability Series, Part 3: New Data on Food, Vehicle, Health Insurance and Tax Costs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://www.policymap.com/blog/new-data-on-food-vehicle-health-insurance-and-tax-costs"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "http://www.policymap.com/blog/where-is-it-happening-here"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "California State Libraries PolicyMap Webinar",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "http://www.policymap.com/blog/california-state-libraries-policymap-webinar"
   }
  ],
  "profile": {

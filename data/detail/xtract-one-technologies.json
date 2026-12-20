@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-16",
    "headline": "Martyn\u2019s Law Explained: What Each Tier Asks\u2026",
    "kind": "press",

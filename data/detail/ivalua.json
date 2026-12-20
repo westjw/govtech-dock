@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Ivalua Partners with Dauch Corporation to Support Launch of Unified Global Procurement Operating Model",
+   "kind": "product",
+   "kind_rule": "Launch",
+   "url": "https://www.ivalua.com/press-releases/ivalua-partners-with-dauch-corporation-to-support-launch-of-unified-global-procurement-operating-model/"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-26",
    "headline": "Ivalua and Altares Dun & Bradstreet Bring Trusted Supplier Intelligence into AI-Powered Procurement",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Ivalua Named Solution Provider of the Year at the Procurement Leaders APAC Awards for the Second Time in Three Years",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Ivalua opens new Milan office to support accelerating growth in Italy",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ivalua.com/blog/procurement-system/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "How to Choose the Right Procurement Software \u2013 Do\u2019s & Don\u2019ts",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ivalua.com/blog/how-to-choose-the-right-procurement-software/"
   }
  ],
  "profile": {

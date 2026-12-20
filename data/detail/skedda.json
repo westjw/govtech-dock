@@ -1,28 +1,73 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "From \"Conference Room\" to Curie: 6 Meeting Room Name Trends That Will Be Everywhere in 2027",
+   "kind": "leadership",
+   "kind_rule": "Name",
+   "url": "https://www.skedda.com/blog/meeting-room-names"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Workplace Models & Policy Dec 16, 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.skedda.com/blog/meeting-room-challenges"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Occupancy Tracking That Does the Work: Why Presence Should Power Your Office",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.skedda.com/blog/workplace-presence-tracking"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Workplace Analytics & Utilization Dec 11, 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.skedda.com/blog/occupancy-tracking-myths"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Is Your Badge System Telling the Whole Story? The Trouble with Access Control Occupancy Tracking",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.skedda.com/blog/badge-data-occupancy-tracking"
+  },
+  {
    "date": "2026-12-08",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-09",
-   "headline": "Space Planning Winning at Workplace Tetris: Shifting the Space You Have To Fit Your 2027 Plan",
+   "headline": "Space Planning & Layout Dec 8, 2026",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.skedda.com/blog/2027-office-space-planning"
   },
   {
    "date": "2026-12-03",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-07",
-   "headline": "Space Planning How Long Until You Run Out of Desks? Free Office Space Calculator for Fast-Hiring Teams",
+   "headline": "How Long Until You Run Out of Desks? Free Office Space Calculator for Fast-Hiring Teams",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.skedda.com/blog/office-space-calculator-run-out-of-desks"
   },
   {
-   "date": "2026-12-03",
-   "date_source": "time",
+   "date": "2026-12-02",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
-   "headline": "Features & Updates November 2026 Release Roundup",
+   "headline": "Features & Updates Dec 2, 2026",
    "kind": "product",
    "kind_rule": "Updates",
    "url": "https://www.skedda.com/blog/november-2026-release-roundup"
@@ -38,16 +83,16 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-21",
-   "headline": "Space Planning Nov 19, 2026",
+   "headline": "Space Planning & Layout Nov 19, 2026",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.skedda.com/blog/desk-booking-spreadsheet"
   },
   {
-   "date": "2026-11-19",
-   "date_source": "time",
+   "date": "2026-11-13",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Workplace Analytics & Utilization Nov 13, 2026",
    "kind": "press",
@@ -62,51 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.skedda.com/blog/desk-sharing"
-  },
-  {
-   "date": "2026-11-13",
-   "date_source": "time",
-   "first_seen": "2026-11-05",
-   "headline": "Features & Updates Nov 4, 2026",
-   "kind": "product",
-   "kind_rule": "Updates",
-   "url": "https://www.skedda.com/blog/october-2026-release-roundup"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "time",
-   "first_seen": "2026-11-05",
-   "headline": "Features & Updates Nov 3, 2026",
-   "kind": "product",
-   "kind_rule": "Updates",
-   "url": "https://www.skedda.com/blog/skedda-data-residency-regions"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "time",
-   "first_seen": "2026-10-30",
-   "headline": "Space Planning Oct 27, 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.skedda.com/blog/office-space-per-person"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "time",
-   "first_seen": "2026-10-22",
-   "headline": "Space Planning Oct 21, 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.skedda.com/blog/space-management-spreadsheet-hidden-costs"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "time",
-   "first_seen": "2026-10-16",
-   "headline": "Space Planning Oct 15, 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.skedda.com/blog/signs-youve-outgrown-office-space"
   }
  ],
  "profile": {

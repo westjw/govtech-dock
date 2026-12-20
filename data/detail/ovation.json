@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2025-08-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Ovation 2.5 Now Available!",
+   "kind": "product",
+   "kind_rule": "Now Available",
+   "url": "https://blog.ovationvr.com/ovation-2-5-is-here/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Ovation sells an AI-powered speaking simulator for practicing presentations, interviews, roleplay, and difficult conversations. The same application is offered two ways, on a computer without specialized hardware and in VR. Practice takes place in venues that recreate rooms such as a classroom, a lecture hall, a courtroom and a press room.",

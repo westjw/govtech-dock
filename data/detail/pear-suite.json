@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Developing Trust: 8 Takeaways CHWs Can Use With Clients Today",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pearsuite.com/post/developing-trust-8-takeaways-chws-can-use-with-clients-today/"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pearsuite.com/post/california-community-health-workers-and-doulas-can-spend-more-time-helping-medi-cal-members-thanks-to-health-nets-900000-grant-to-pear-suite/"
-  },
-  {
-   "date": "2026-02-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Pear Suite Named a Winner in HLTH Foundation\u2019s 2026 Techquity for Health Awards",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.pearsuite.com/post/pear-suite-named-a-winner-in-hlth-foundations-2026-techquity-for-health-awards/"
   }
  ],
  "profile": {

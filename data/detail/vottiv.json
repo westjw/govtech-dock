@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-08",
    "headline": "Do Yard Signs Win Elections? What a Randomized Study Found",
    "kind": "press",
@@ -11,43 +11,43 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-08",
-   "headline": "Can a Campaign Change Minds? What the Research Says",
+   "headline": "Does Campaign Persuasion Work? Evidence From 49 Experiments",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vottiv.com/blog/does-campaign-persuasion-work"
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-08",
-   "headline": "Get Out the Vote: Which Tactics Actually Work, Ranked by Evidence",
+   "headline": "Get Out the Vote Tactics Ranked by Evidence",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vottiv.com/blog/get-out-the-vote-tactics-that-work"
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-08",
-   "headline": "How to Win a Local Election: A Playbook Built on Field Experiments",
+   "headline": "How to Win a Local Election Using Field Research",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vottiv.com/blog/how-to-win-a-local-election"
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-08",
-   "headline": "The Psychology of Voting: Small Script Changes That Raise Turnout",
+   "headline": "The Psychology of Voting and Voter Turnout",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vottiv.com/blog/psychology-of-voter-turnout"
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-08",
    "headline": "Why Vottiv Is Free for Local Campaigns",
    "kind": "press",
@@ -94,16 +94,16 @@
    "date": "2024-12-25",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "Free Political Campaign Software: What You Need to Know in 2027",
+   "headline": "Free Political Campaign Software for Local Candidates",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vottiv.com/blog/free-political-campaign-software"
   },
   {
    "date": "2024-12-24",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-09-05",
-   "headline": "Reliable Voter Outreach Tools for Local Races: A Complete Guide",
+   "headline": "Voter Outreach Tools for Local Campaigns",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vottiv.com/blog/voter-outreach-tools-local-races"

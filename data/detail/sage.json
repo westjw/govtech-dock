@@ -1,8 +1,35 @@
 {
  "news": [
   {
-   "date": "2026-12-15",
+   "date": "2026-12-18",
    "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Payer profitability: which contracts lose money in primary care",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sage.com/en-us/blog/payer-profitability-primary-care-contracts/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Is your SaaS business ready for ASC 606 revenue recognition and AI token-based pricing?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sage.com/en-us/blog/saas-asc-606-revenue-recognition/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Dental practice overhead by location for staffing decisions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sage.com/en-us/blog/dental-practice-overhead-by-location-staffing-decisions/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "card-date",
    "first_seen": "2026-12-16",
    "headline": "Are your controls prepared to stop AI-assisted financial fraud?",
    "kind": "press",
@@ -11,7 +38,7 @@
   },
   {
    "date": "2026-12-11",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-12",
    "headline": "Comparing healthcare finance system quotes like for like",
    "kind": "press",
@@ -20,7 +47,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-10",
    "headline": "EHR to general ledger reconciliation for behavioral health",
    "kind": "press",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sage.com/en-us/blog/single-audit-readiness-community-health-center-grant-audit-trail-checklist/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "card-date",
-   "first_seen": "2026-12-01",
-   "headline": "Revenue leakage in professional services: Where complex billing creates gaps",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sage.com/en-us/blog/revenue-leakage-professional-services/"
-  },
-  {
-   "date": "2026-11-27",
-   "date_source": "card-date",
-   "first_seen": "2026-11-27",
-   "headline": "Labor cost per visit: how home care finance teams control overtime by branch",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sage.com/en-us/blog/labor-cost-per-visit-home-care-weekly-numbers/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "card-date",
-   "first_seen": "2026-11-25",
-   "headline": "Financial management software for multi-site behavioral health: what to ask",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sage.com/en-us/blog/choosing-financial-management-software-behavioral-health-evaluation-questions/"
   }
  ]
 }

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-14",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-14",
    "headline": "Houston METRO Deploys the Luminator Software Suite Across Up to 1,300 Buses to Centralize Passenger Information",
    "kind": "contract",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-08",
    "headline": "Luminator Joins The Bus Coalition to Champion a Broader Focus on Bus Transit",
    "kind": "leadership",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-02",
    "headline": "Luminator Extends Service Partnership with WMATA",
    "kind": "press",

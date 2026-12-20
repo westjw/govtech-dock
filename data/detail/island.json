@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Take enterprise apps off the internet before AI exploits them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.island.io/blog/island-zero-exposure-take-enterprise-apps-off-the-internet-before-ai-exploits-them"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Exposure management in the AI era: why the goal is zero exposure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.island.io/blog/exposure-management-in-the-ai-era-why-the-goal-is-zero-exposure"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "How Island and Dell ThinOS Secure the Clinical Workspace",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.island.io/blog/how-island-and-dell-thinos-bring-secure-direct-application-access-to-the-clinical-workspace"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Open-Source Tools and Websites Ask AI Agents to Report on Your Work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.island.io/blog/shadowfeedback-open-source-tools-and-websites-ask-ai-agents-to-report-on-your-work"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "card-date",
    "first_seen": "2026-12-16",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.island.io/blog/island-mcp-gateway-control-agent-access"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "card-date",
-   "first_seen": "2026-11-19",
-   "headline": "Island Named 2026 Global Zero Trust Browser Security Company of the Year by Frost & Sullivan",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.island.io/press/island-named-2026-global-zero-trust-browser-security-company-of-the-year-by-frost-and-sullivan"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "card-date",
-   "first_seen": "2026-11-18",
-   "headline": "Agentic attack frameworks go after the apps nobody is watching",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.island.io/blog/agentic-attack-frameworks-go-after-the-apps-nobody-is-watching"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "card-date",
-   "first_seen": "2026-11-16",
-   "headline": "Governing Unified Claude: Securing the Chat & Cowork Merge",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.island.io/blog/governing-unified-claude-securing-the-chat-cowork-merge"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "card-date",
-   "first_seen": "2026-11-16",
-   "headline": "Island Achieves Awardable Status on Department of War Tradewinds Solutions Marketplace",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.island.io/press/island-achieves-awardable-status-on-department-of-war-tradewinds-solutions-marketplace"
   }
  ],
  "profile": {

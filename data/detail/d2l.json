@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why trust is a shared value",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.d2l.com/blog/why-trust-is-a-shared-value/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-14",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "D2L named a Leader in 40 G2 Winter 2027 Reports",
    "kind": "press",
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Talisis selects D2L Brightspace to transform learning across its higher education institutions",
    "kind": "contract",
    "kind_rule": "selects",
    "url": "https://www.d2l.com/newsroom/talisis-selects-d2l-brightspace-to-transform-learning-across-its-higher-education-institutions/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "index-text",
-   "first_seen": "2026-11-25",
-   "headline": "D2L named to 2027 GSV 150 as a Transformational Growth Company in Workforce Learning",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.d2l.com/newsroom/d2l-named-to-2027-gsv-150-as-a-transformational-growth-company-in-workforce-learning/"
   }
  ],
  "profile": {

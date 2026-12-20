@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Association Membership Software: What Members Should See in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cuseum.com/blog/association-membership-software"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Your First 8 Weeks With Wallet Membership Cards: A Museum Launch Plan",
+   "kind": "product",
+   "kind_rule": "Launch",
+   "url": "https://cuseum.com/blog/launch-digital-membership-cards"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://cuseum.com/blog/win-back-lapsed-museum-members"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "QR Code on Membership Cards: How Museums Get Them Right in 2027",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cuseum.com/blog/qr-code-membership-card-museums"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "What We Heard at AMMC 2026: Three Membership Lessons to Plan Around in 2027",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cuseum.com/blog/ammc-2026-recap-museum-membership-lessons"
   }
  ],
  "profile": {

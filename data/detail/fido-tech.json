@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "FIDO Tech and AqVerium Strategic Partnership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fido.tech/articles/news/fido-tech-and-aqverium-strategic-partnership/"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -11,16 +20,16 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
-   "headline": "FIDO Tech recognised as an Oxford Gold Standard Internship Host for 2026",
+   "headline": "FIDO Tech recognised as an Oxford Gold Standard Internship Host for 2026 Author Dec 7, 2026 Read 1 min",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fido.tech/news/fido-tech-recognised-as-an-oxford-gold-standard-internship-host-for-2026/"
   },
   {
    "date": "2026-11-26",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "Tom Norman joins FIDO Tech as Business Development Manager for the UK and APAC Diane Fagan Nov 26, 2026 Read 2 min",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-10-12",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "FIDO Tech wins joint EMMA award for AI-powered water leak reduction project",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-10-12",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "What's new in the FIDO app version 3.5.0",
    "kind": "product",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-10-07",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-08",
    "headline": "FIDO Tech appoints Jamie Stapleton as Chief Technology Officer",
    "kind": "leadership",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-09-08",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-09-10",
    "headline": "David Archard takes key FIDO US business development role",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://fido.tech/news/david-archard-joins-fido-tech-as-us-business-development-consultant/"
-  },
-  {
-   "date": "2026-07-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Mobilize your non-leak staff and unlock hidden field resource",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://fido.tech/news/mobilize-non-leak-staff-and-unlock-hidden-field-resource/"
   }
  ],
  "profile": {

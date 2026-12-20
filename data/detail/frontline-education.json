@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Payroll Runs on a Schedule. Funding Changes Don\u2019t.",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-15",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-16",
    "headline": "School SLPs Spend Over 5 Hours a Week on Paperwork. Here\u2019s Where AI Can Help.",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-14",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-14",
    "headline": "The Real Cost of Slow IEP Translation",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-04",
    "headline": "How Rockwall ISD Raised Its Substitute Fill Rate Without Adding Budget",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-12",
    "headline": "Early Warning Indicators Can Flag At-Risk Students Quickly. Why Does Support Take Weeks?",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-03",
    "headline": "5 Substitute Staffing Tips from Gwinnett County Public Schools for Stronger Fill Rates",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-10-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-27",
    "headline": "Student Engagement and Chronic Absenteeism: What School Clinic Data Reveals",
    "kind": "press",

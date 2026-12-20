@@ -1,4 +1,105 @@
 {
+ "news": [
+  {
+   "date": "2026-08-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "GFOA Conference Recap and Key Takeaways for Public Finance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://aclarian.com/resources/blog/gfoa-conference-recap/"
+  },
+  {
+   "date": "2026-08-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Year End Close Checklist for Local Government Finance Teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://aclarian.com/resources/blog/year-end-close-checklist/"
+  },
+  {
+   "date": "2026-08-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Budget Workshop Season: How to Walk In Prepared",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://aclarian.com/resources/blog/budget-workshop-season/"
+  },
+  {
+   "date": "2026-08-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "What to Expect During an Aclarian Implementation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://aclarian.com/resources/blog/what-to-expect-during-implementation/"
+  },
+  {
+   "date": "2026-08-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Lessons From a Local Government Finance Modernization Project",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://aclarian.com/resources/blog/lessons-from-modernization-project/"
+  },
+  {
+   "date": "2026-08-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Two Different Organizations, One Common Goal: Modernizing Public Sector Finance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://aclarian.com/resources/blog/case-study-implementations/"
+  },
+  {
+   "date": "2026-08-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Preparing Your Finance Office for the Next Budget Cycle",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://aclarian.com/resources/blog/preparing-for-next-budget-cycle/"
+  },
+  {
+   "date": "2026-08-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "What Financial Visibility Actually Means for Elected Officials and Department Heads",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://aclarian.com/resources/blog/financial-visibility-for-leadership/"
+  },
+  {
+   "date": "2026-08-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Exception Based Review: A Smarter Way to Approach Financial Oversight",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://aclarian.com/resources/blog/exception-based-review/"
+  },
+  {
+   "date": "2026-08-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How AI Is Starting to Show Up in Government Finance (Practically, Not Hype)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://aclarian.com/resources/blog/ai-in-government-finance/"
+  },
+  {
+   "date": "2026-06-26",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "Before you choose your next ERP system, know what to look for",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://aclarian.com/resources/buyers-guides"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Aclarian is a cloud-native financial ERP built specifically for local government, including cities, counties, clerks, tax collectors, special districts, and regional authorities. The platform brings together general ledger, payments and accounts payable, purchasing and procurement, budgeting, billing and accounts receivable, treasury management, capital assets, and projects and grants into one connected system. The general ledger module supports a multi-fund chart of accounts, interfund transfers, and GASB-compliant journal entries built strictly for public administration.",

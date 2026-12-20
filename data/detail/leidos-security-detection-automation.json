@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Leidos names Bain\u2019s Michael Sion chief strategy and development officer",
+   "kind": "leadership",
+   "kind_rule": "names",
+   "url": "https://leidos.com/insights/leidos-names-bains-michael-sion-chief-strategy-and-development-officer"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Leidos missile sensor advances U.S. Army precision strike capabilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://leidos.com/insights/leidos-missile-sensor-advances-us-army-precision-strike-capabilities"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -26,6 +44,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://leidos.com/insights/how-leidos-volunteers-gave-back-2026"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Powering Connection at the Ameren Illinois Business Symposium",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://leidos.com/insights/powering-connection-ameren-illinois-business-symposium"
   },
   {
    "date": "2026-12-10",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://leidos.com/insights/missionhawk-puts-autonomous-flight-smartphone"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Leidos building low-signature air defense for Marines",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://leidos.com/insights/leidos-building-low-signature-air-defense-marines"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Leidos celebrates three years of RMIT aviation scholarships with $450,000 investment in future talent",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://leidos.com/insights/leidos-celebrates-three-years-rmit-aviation-scholarships-450000-investment-future-talent"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Leidos continuing support for NASA flight hardware, logistics",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://leidos.com/insights/leidos-continuing-support-nasa-flight-hardware-logistics"
   }
  ]
 }

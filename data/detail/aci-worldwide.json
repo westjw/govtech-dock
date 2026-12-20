@@ -10,6 +10,15 @@
    "url": "https://www.aciworldwide.com/resources/psp-ecommerce-plugins"
   },
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Agentic Commerce Needs a Human in the Loop: Theodora Lau on AI, Payments, and Trust",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aciworldwide.com/blog/theodora-lau-ai-agentic-commerce"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aciworldwide.com/blog/connected-payments-omnichannel-revenue-opportunity"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-16",
-   "headline": "When AI starts shopping, merchants need to stay in control",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.aciworldwide.com/blog/agentic-commerce-merchants-stay-in-control"
   }
  ],
  "profile": {

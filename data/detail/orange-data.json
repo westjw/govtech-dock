@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2024-05-07",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "The Future of Work: Adapting HR Practices for Remote Teams",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2024-05-07",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Unlocking Potential: Strategies for Effective Employee Development",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2024-05-07",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Navigating Diversity: Best Practices for Inclusive Hiring",
    "kind": "press",

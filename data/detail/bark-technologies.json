@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Group Chats in Elementary School: What Parents Should Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bark.us/blog/group-chats-elementary-school/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bark.us/blog/youtube-kids-isnt-foolproof/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "How to Start Talking to Your Preschooler About Online Safety",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bark.us/blog/online-safety-for-preschoolers/"
   }
  ],
  "profile": {

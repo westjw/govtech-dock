@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Trace Sanitary Sewer Cross Connections in Storm Drains",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/trace-sanitary-sewer-cross-connections-in-storm-drains/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Map Your Stormwater Network and Outfalls",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/how-to-map-your-stormwater-network-and-outfalls/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Follow Outfall Dry Weather Screening Protocols",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/how-to-follow-outfall-dry-weather-screening-protocols/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Illicit Discharge Detection and Elimination Workflow",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/illicit-discharge-detection-and-elimination-workflow/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/stormwater-bmp-performance-tracking-measures-and-methods/"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-07",
-   "headline": "Water Stewardship Data Platforms for Clearer Reporting",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/water-stewardship-data-platforms-for-clearer-reporting/"
-  },
-  {
-   "date": "2026-12-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-06",
-   "headline": "Water Stewardship: Measuring ESG Progress and Managing Water Risk",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/water-stewardship-measuring-esg-progress-and-managing-water-risk/"
-  },
-  {
-   "date": "2026-12-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-05",
-   "headline": "Track water stewardship goals using consistent local data",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/track-water-stewardship-goals-using-consistent-local-data/"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-04",
-   "headline": "BMP diagnostics software reference for RTT and USB probes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/bmp-diagnostics-software-reference-for-rtt-and-usb-probes/"
   }
  ],
  "profile": {

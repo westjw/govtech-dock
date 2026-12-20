@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to implement a prescriptive maintenance plan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eptura.com/discover-more/blog/how-to-implement-a-prescriptive-maintenance-plan/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to make AI agents part of everyday workplace workflows",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eptura.com/discover-more/blog/making-ai-agents-part-of-workplace-workflows/"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://eptura.com/discover-more/blog/eam-and-erp-integration-buyers-guide/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-25",
-   "headline": "How to choose capital planning software for federal facilities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/choosing-capital-planning-software-for-federal-facilities/"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "This month in FM trends: What connects all these events",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/fm-trends-november-2026/"
   }
  ],
  "profile": {

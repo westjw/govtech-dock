@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Bank of Ceylon goes Live with open finance API gateway to power secure, governed banking connectivity",
    "kind": "contract",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-16",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Aurionpro Partners with Digital Trade Expert Merisa Lee Gimpel to Accelerate Global Trade Finance Innovation",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-14",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Aurionpro Secures US$7 Million Order from a Leading Southeast Asian Bank to Transform its Corporate Banking Platform",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Aurionpro Bags Landmark \u20b9150 Crore Nagpur Metro Order, Further Cementing its Leadership in India\u2019s Metro AFC Solutions Market",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Aurionpro Named Best Transaction Banking Platform at The Digital Banker\u2019s Global Transaction Banking Innovation Awards 2026",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-11-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Aurionpro Named Among Forbes Asia\u2019s Best Under A Billion Companies for 2026",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-10-14",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Matkahuolto selects Aurionpro to advance seamless, sustainable public transport payments across Finland",
    "kind": "contract",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-10-05",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Aurionpro Strengthens Data Centre Growth Momentum with \u20b9150 Crore Follow-on Order from Global Hyperscaler",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-07-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Fenixys \u2013 an Aurionpro company signs agreement with Ajman Bank to advance Islamic treasury systems validation",
    "kind": "contract",

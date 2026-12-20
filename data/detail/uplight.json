@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Better Together: Uplight\u2019s 2026 Unwrapped",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://uplight.com/blog/better-together-uplights-2026-unwrapped/"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-09-22",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Uplight On the Fast Company\u2019s Best Workplace for Innovators List for the Fifth Year in a Row",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-07-14",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "July\u2019s Heat Dome Put DR on the Front Lines with One of Our Biggest Event Weeks to Date",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://uplight.com/blog/one-million-dr-enrollments-activating-customers-at-scale-for-a-smarter-grid/"
-  },
-  {
-   "date": "2026-06-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Showing Up for Our Communities: Uplighters Give Back Through TeamUP!",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://uplight.com/blog/showing-up-for-our-communities-uplighters-give-back-through-teamup/"
   }
  ],
  "profile": {

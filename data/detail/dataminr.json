@@ -10,8 +10,8 @@
    "url": "https://www.dataminr.com/resources/polish-critical-infrastructure-incidents/"
   },
   {
-   "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date": "2026-12-07",
+   "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "Leveraging AI to Support NGOs Operating in Remote Areas",
    "kind": "press",

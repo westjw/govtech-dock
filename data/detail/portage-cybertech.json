@@ -1,17 +1,8 @@
 {
  "news": [
   {
-   "date": "2026-12-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "If You\u2019re Not Ahead, You\u2019re Behind: 5 Signs Your Government Website Identity Model Is Already Outdated",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.portagecybertech.com/en/blog/building-canadas-skilled-trades-workforce-starts-with-strong-digital-foundations/"
-  },
-  {
    "date": "2026-12-15",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "Addressing AI-Enabled Cybersecurity Threats",
    "kind": "press",
@@ -20,7 +11,7 @@
   },
   {
    "date": "2026-12-15",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "Addressing AI-Enabled Cybersecurity Threats",
    "kind": "press",
@@ -29,7 +20,16 @@
   },
   {
    "date": "2026-10-23",
-   "date_source": "json-ld",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "If You\u2019re Not Ahead, You\u2019re Behind: 5 Signs Your Government Website Identity Model Is Already Outdated",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.portagecybertech.com/en/blog/building-canadas-skilled-trades-workforce-starts-with-strong-digital-foundations/"
+  },
+  {
+   "date": "2026-10-23",
+   "date_source": "index-text",
    "first_seen": "2026-10-26",
    "headline": "If You\u2019re Not Ahead, You\u2019re Behind: 5 Signs Your Government Website Identity Model Is Already Outdated",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-09-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-28",
    "headline": "The Digital Front Door Is Open, Most Residents Still Can\u2019t Find It",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-06-01",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Portage CyberTech and Vertosoft Partner to Expand Access to Trusted Digital Solutions for the Public Sector",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2025-06-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Protecting Citizen Data: How CIAM Helps Prevent Breaches",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2025-05-01",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Unlocking Trust and Access: 100 Critical Questions for Choosing the Right Public Sector CIAM",
    "kind": "press",

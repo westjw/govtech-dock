@@ -10,6 +10,15 @@
    "url": "https://www.10-8systems.com/insights/dispatcher-workload-more-technology"
   },
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Fiscal Court awards 911 dispatch contract to 10-8 Systems",
+   "kind": "contract",
+   "kind_rule": "awards 911 dispatch contract",
+   "url": "https://www.10-8systems.com/insights/harrison-county-kentucky-selects-10-8-systems-for-911-dispatch"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.10-8systems.com/insights/a-short-evolutionary-history-of-cad"
-  },
-  {
-   "date": "2026-07-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "AI in Public Safety Is Only as Good as the Architecture Under It",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.10-8systems.com/insights/ai-public-safety-architecture"
   }
  ],
  "profile": {

@@ -1,24 +1,6 @@
 {
  "news": [
   {
-   "date": "2026-12-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "GameChanger Holiday Gift Guide 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gc.com/post/gamechanger-holiday-gift-guide-2026"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Portable Camera Live Streaming in Real Life",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gc.com/post/portable-camera-live-streaming-setups"
-  },
-  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -28,13 +10,13 @@
    "url": "https://gc.com/post/athlete-profiles-on-gamechanger"
   },
   {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date": "2026-11-10",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
-   "headline": "Introducing GameChanger Premium Gift Subscriptions",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://gc.com/post/introducing-gamechanger-premium-gift-subscriptions"
+   "headline": "GameChanger Holiday Gift Guide 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gc.com/post/gamechanger-holiday-gift-guide-2026"
   },
   {
    "date": "2026-11-09",
@@ -49,28 +31,10 @@
    "date": "2026-11-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
-   "headline": "10+ GameChanger Basketball Features to Explore This Fall",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gc.com/post/10-gamechanger-basketball-features-to-explore-this-fall"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
    "headline": "Lineup Sharing Now Available Pre-Game",
    "kind": "product",
    "kind_rule": "Now Available",
    "url": "https://gc.com/post/softball-baseball-lineup-sharing"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "New Messaging Controls for GameChanger Team Chat",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gc.com/post/gamechanger-team-chat-messaging-controls"
   },
   {
    "date": "2026-11-09",
@@ -91,13 +55,31 @@
    "url": "https://gc.com/post/making-film-study-work-a-youth-basketball-coachs-guide-to-success"
   },
   {
-   "date": "2026-09-15",
-   "date_source": "json-ld",
+   "date": "2026-11-04",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
-   "headline": "What can families do with a GameChanger Career Profile?",
+   "headline": "Introducing GameChanger Premium Gift Subscriptions",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://gc.com/post/introducing-gamechanger-premium-gift-subscriptions"
+  },
+  {
+   "date": "2026-09-28",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "10+ GameChanger Basketball Features to Explore This Fall",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://gc.com/post/gamechanger-athlete-profile"
+   "url": "https://gc.com/post/10-gamechanger-basketball-features-to-explore-this-fall"
+  },
+  {
+   "date": "2026-08-03",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Portable Camera Live Streaming in Real Life",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gc.com/post/portable-camera-live-streaming-setups"
   },
   {
    "date": "2026-07-14",
@@ -107,6 +89,24 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://gc.com/post/team-announcements-gamechanger"
+  },
+  {
+   "date": "2026-07-02",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Team, Org, and League Live Streams Now Support Sponsor Logos (BETA)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gc.com/post/sponsor-logos-live-stream"
+  },
+  {
+   "date": "2026-06-11",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "2026 Father\u2019s Day Gift Guide by GameChanger",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gc.com/post/2026-fathers-day-gift-ideas"
   }
  ],
  "profile": {

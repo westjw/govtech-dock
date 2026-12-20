@@ -1,85 +1,112 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Here\u2019s What\u2019s New in QuickLaunch",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://quicklaunch.io/resources/release-notes/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Identity Management for Small Colleges That Actually Fits Campus Life",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://quicklaunch.io/blog/identity-management-for-small-colleges/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "IDaaS for Colleges That Handle MFA and Provisioning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://quicklaunch.io/blog/idaas-for-colleges-mfa-and-provisioning"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "IDaaS Over Microsoft Entra for Higher Ed",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://quicklaunch.io/blog/idaas-over-microsoft-entra-for-higher-ed/"
+  },
+  {
    "date": "2026-11-11",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-12",
-   "headline": "QuickLaunch and Carahsoft Partner to Expand AI-Powered Identity and Integration Solutions Across Higher Education and the Public Sector",
+   "headline": "Quicklaunch and Carahsoft Partner to Expand AI-Powered Identity and Integration Solutions Across Higher Education and the Public Sector",
    "kind": "press",
    "kind_rule": null,
    "url": "https://quicklaunch.io/newsroom/quicklaunch-and-carahsoft-partner-to-expand-ai-powered-identity-and-integration-solutions-across-higher-education-and-the-public-sector/"
   },
   {
-   "date": "2026-10-21",
+   "date": "2026-11-11",
    "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Quicklaunch Armor Brings Coordinated Identity Protection to Higher Ed",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://quicklaunch.io/newsroom/quicklaunch-armor-brings-coordinated-identity-protection-to-highere-ed/"
+  },
+  {
+   "date": "2026-10-22",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "IAM Security Checklist for Colleges and Universities: 9 Essential Best Practices",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://quicklaunch.io/blog/iam-security-checklist-higher-education/"
+  },
+  {
+   "date": "2026-10-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Self-Healing Agents Don't Decide When Humans Step In. You Do.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://quicklaunch.io/blog/self-healing-agents-human-in-the-loop/"
+  },
+  {
+   "date": "2026-10-21",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
-   "headline": "Kilgore College Goes Live on QuickLaunch Student Provisioning",
+   "headline": "Kilgore College Goes Live on Quicklaunch Student Provisioning",
    "kind": "contract",
    "kind_rule": "Goes Live on",
    "url": "https://quicklaunch.io/newsroom/kilgore-college-goes-live-on-quicklaunch-student-provisioning/"
   },
   {
+   "date": "2026-10-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Your Sync Already Stopped. Here's What Breaks Next",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://quicklaunch.io/blog/entra-connect-deadline-moved/"
+  },
+  {
    "date": "2026-10-13",
-   "date_source": "near-h1",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
-   "headline": "The College of Science, Technology and Applied Arts of Trinidad and Tobago Goes Live on QuickLaunch IntegrationX",
+   "headline": "The College of Science, Technology and Applied Arts of Trinidad and Tobago Goes Live on Quicklaunch IntegrationX",
    "kind": "contract",
    "kind_rule": "Goes Live on",
    "url": "https://quicklaunch.io/newsroom/the-college-of-science-technology-and-applied-arts-of-trinidad-and-tobago-goes-live-on-quicklaunch-integrationx"
   },
   {
-   "date": "2026-10-01",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-22",
-   "headline": "QuickLaunch Debuts New Analytic Agent and Insights for visibility for all users",
+   "date": "2026-10-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Your First AI Agent Audit Is Closer Than You Think",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://quicklaunch.io/newsroom/quicklaunch-debuts-new-analytic-agent-and-insights-for-visibility-for-all-users"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "time",
-   "first_seen": "2026-11-22",
-   "headline": "QuickLaunch and Unifyed Partner to Bring New Retention Analytics",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://quicklaunch.io/newsroom/quicklaunch-and-unifyed-partner-to-bring-new-retention-analytics"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "time",
-   "first_seen": "2026-11-22",
-   "headline": "QuickLaunch Reveals Agent Governance and Integration for Agentic Design Studio",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://quicklaunch.io/newsroom/quicklaunch-reveals-agent-governance-and-integration-for-agentic-design-studio"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "time",
-   "first_seen": "2026-11-22",
-   "headline": "QuickLaunch Adds Verified Identity to Account Claim Process to Streamline Financial Aid",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://quicklaunch.io/newsroom/quicklaunch-adds-verified-identity-to-account-claim-process-to-streamline-financial-aid"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "time",
-   "first_seen": "2026-11-22",
-   "headline": "QuickLaunch Expands Partner Network to Accelerate Reach Across Higher Education",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://quicklaunch.io/newsroom/quicklaunch-expands-partner-network-to-accelerate-reach-across-higher-education"
-  },
-  {
-   "date": "2026-09-17",
-   "date_source": "time",
-   "first_seen": "2026-11-22",
-   "headline": "Amberton University Automates Google Workspace Provisioning with QuickLaunch",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://quicklaunch.io/newsroom/amberton-university-automates-google-workspace-provisioning-with-quickLaunch"
+   "url": "https://quicklaunch.io/blog/ai-agent-audit-closer-than-you-think/"
   }
  ],
  "profile": {

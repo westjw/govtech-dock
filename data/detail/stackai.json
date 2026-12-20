@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Build Better Together With Your Teammates",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.stackai.com/blog/build-better-together-with-your-teammates"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "time",
    "first_seen": "2026-12-07",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.stackai.com/blog/personal-ai-agents-vs-enterprise-agentic-workflows"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "MCP for Regulated Enterprises: Governed AI Agents",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.stackai.com/blog/mcp-for-regulated-enterprises"
   }
  ],
  "profile": {

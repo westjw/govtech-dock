@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Protected: Technology Students Pick Up and Put Down",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/capture-connect-close-out-video/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Protected: Leadership Spotlight: Lake Washington School District",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/lake-washington-leadership-spotlight/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Abdul Chohan joins Seesaw as Vice President of Global Education",
+   "kind": "leadership",
+   "kind_rule": "as Vice President",
+   "url": "https://seesaw.com/blog/abdul-chohan-joins-seesaw/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Protected: Learning worth talking about: how Learners\u2019 Trust uses Seesaw across 21 schools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/learners-trust/"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How International Schools Group Helps Students Use Arabic with Confidence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/international-schools-group-arabic/"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Capturing Hands-On Learning with Seesaw",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/capture-hands-on-learning/"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Learning Today, Skills for Tomorrow",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/learning-today-skills-for-tomorrow/"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Beyond the Device: Keeping the Focus on Learning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/beyond-the-device/"
+  },
+  {
+   "date": "2026-08-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Learning Together in Iceland: Bringing Seesaw Training to K\u00f3pavogur",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/learning-together-in-iceland/"
+  },
+  {
+   "date": "2026-08-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "DfE Inclusion Strategy 2026: what school leaders need to know this September",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/dfe-inclusion-strategy-2026/"
+  },
+  {
+   "date": "2026-07-23",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How Life Skills Hub supports every learner in its specialist school with Seesaw",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/life-skills-hub/"
+  },
+  {
+   "date": "2026-07-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How Jennett\u2019s Park CE Primary School transformed teaching and learning with Seesaw",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/jennets-park/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Seesaw is a platform that captures student learning as it happens and gives families a real-time window into the classroom. It combines assignments and portfolios built for K-6, along with literacy activities, English language development tools, and support for differentiated instruction and IEPs. It also includes premium instructional tools with standards-based reporting and AI-enhanced features intended to save teacher time.",

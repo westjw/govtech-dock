@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-18",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Node.js CVE-2026-143945: How a JSON.parse Flaw Can Lead to Remote Code Execution, and How Tanium Helps",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "og:published",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Tanium Cloud Is Now Available on the Claude Marketplace",
    "kind": "product",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Smoke Detectors Don't Put Out Fires. Sprinklers Do: Closing the Gap Between Finding Risk and Fixing It",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-11",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-11",
    "headline": "Stop Racing the Patch. Start Managing Exposure.",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-11",
    "headline": "Fighting AI with AI: What ARTEX Taught Us About Machine-Speed Attacks",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-11",
    "headline": "Real time, at real scale.",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-10",
    "headline": "NemesIIS (CVE-2026-142748): How It Works, What to Look For, and How Tanium Helps",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-08",
    "headline": "Gartner IOCS 2026: The New IT Operations Playbook for the Agentic Era",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-03",
    "headline": "The post-quantum clock just sped up. Start with what you have.",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "og:published",
+   "date_source": "card-date",
    "first_seen": "2026-11-25",
    "headline": "Tanium Converge 2026 Defined a New Era for IT and Security: Real-time Visibility. Agentic Defense.",
    "kind": "press",

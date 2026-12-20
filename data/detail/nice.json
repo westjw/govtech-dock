@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "ColCap Financial Group Wanted It Working in the Room, Not on a Roadmap",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nice.com/resources/colcap-financial-group-wanted-it-working-in-the-room-not-on-a-roadmap"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nice.com/resources/public-storage-one-stack-one-vendor-zero-disruption"
-  },
-  {
-   "date": "2026-10-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Testimonials Reed Wellbeing: From a 30-Day Wait to 5",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.nice.com/resources/reed-wellbeing-from-a-30-day-wait-to-5"
   }
  ],
  "profile": {

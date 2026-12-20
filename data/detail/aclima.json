@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2022-09-13",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "A historic stride for climate action",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://aclima.earth/blog/ira-historic-climate-action"
+  },
+  {
+   "date": "2022-07-06",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "New York state selects Aclima for first-ever statewide mobile air measurement initiative",
+   "kind": "contract",
+   "kind_rule": "selects",
+   "url": "https://aclima.earth/blog/new-york-aclima-statewide-air-quality-measurement-initiative"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Aclima operates a network of roving and stationary sensors that measures air pollution and greenhouse gases at block-by-block resolution. The platform tracks multiple pollutants, greenhouse gases, and toxics simultaneously and includes end-to-end management of the sensor network, from calibration to device integration. Customers access this data through a software subscription, and the company separately offers a free app that maps address-level air and climate insights for communities.",

@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "San Jacinto College Chooses YuJa Panorama to Strengthen Accessibility of Course Content December 18, 2026 | < 1 min read",
+   "kind": "contract",
+   "kind_rule": "Chooses",
+   "url": "https://www.yuja.com/blog/news/san-jacinto-college-yuja-panorama/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Rosalind Franklin University Adopts YuJa Panorama to Advance LMS Accessibility December 16, 2026 | < 1 min read",
+   "kind": "contract",
+   "kind_rule": "Adopts",
+   "url": "https://www.yuja.com/blog/news/rosalind-franklin-university-yuja-panorama/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "og:published",
    "first_seen": "2026-12-16",
@@ -8,6 +26,33 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.yuja.com/blog/5-effective-strategies-to-prevent-academic-misconduct-in-online-assessments/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "og:published",
+   "first_seen": "2026-12-15",
+   "headline": "YuJa Panorama v26.9.0 Release \u2013 LaTeX Remediation and Reporting, Google Drive and OneDrive Scanning, and More\u2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.yuja.com/blog/yuja-panorama-v26-9-0-release-latex-remediation-and-reporting-google-drive-and-onedrive-scanning-and-more/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "og:published",
+   "first_seen": "2026-12-15",
+   "headline": "YuJa Structural Remediation v26.9.0 Release \u2013 A new PDF Table Editor, and Heading Tagging in Word and PowerPoint files",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.yuja.com/blog/yuja-structural-remediation-v26-9-0-release-a-new-pdf-table-editor-and-heading-tagging-in-word-and-powerpoint-files/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "og:published",
+   "first_seen": "2026-12-15",
+   "headline": "YuJa Panorama AutoPilot v26.9.0 Release \u2013 Custom Templates, an Image Library, and Expanded Support",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.yuja.com/blog/yuja-panorama-autopilot-v26-9-0-release-custom-templates-an-image-library-and-expanded-support/"
   },
   {
    "date": "2026-12-14",
@@ -26,33 +71,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.yuja.com/blog/yuja-verity-v26-9-0-release-build-assessments-faster-find-any-proctored-session-and-more/"
-  },
-  {
-   "date": "2026-12-14",
-   "date_source": "og:published",
-   "first_seen": "2026-12-15",
-   "headline": "YuJa Panorama v26.9.0 Release \u2013 LaTeX Remediation and Reporting, Google Drive and OneDrive Scanning, and More\u2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.yuja.com/blog/yuja-panorama-v26-9-0-release-latex-remediation-and-reporting-google-drive-and-onedrive-scanning-and-more/"
-  },
-  {
-   "date": "2026-12-14",
-   "date_source": "og:published",
-   "first_seen": "2026-12-15",
-   "headline": "YuJa Structural Remediation v26.9.0 Release \u2013 A new PDF Table Editor, and Heading Tagging in Word and PowerPoint files",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.yuja.com/blog/yuja-structural-remediation-v26-9-0-release-a-new-pdf-table-editor-and-heading-tagging-in-word-and-powerpoint-files/"
-  },
-  {
-   "date": "2026-12-14",
-   "date_source": "og:published",
-   "first_seen": "2026-12-15",
-   "headline": "YuJa Panorama AutoPilot v26.9.0 Release \u2013 Custom Templates, an Image Library, and Expanded Support",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.yuja.com/blog/yuja-panorama-autopilot-v26-9-0-release-custom-templates-an-image-library-and-expanded-support/"
   },
   {
    "date": "2026-12-11",
@@ -89,24 +107,6 @@
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.yuja.com/blog/news/teluq-university-yuja-lumina/"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "Meredith College Adopts YuJa EqualGround to Enhance Web Content Accessibility December 2, 2026 | < 1 min read",
-   "kind": "contract",
-   "kind_rule": "Adopts",
-   "url": "https://www.yuja.com/blog/news/meredith-college-yuja-equalground/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "index-text",
-   "first_seen": "2026-12-02",
-   "headline": "Northern Wyoming Community College District Selects YuJa Panorama to Support Accessible Digital Content Creation December 1, 2026 | < 1 min read",
-   "kind": "contract",
-   "kind_rule": "Selects",
-   "url": "https://www.yuja.com/blog/news/northern-wyoming-community-college-district-yuja-panorama/"
   }
  ],
  "profile": {

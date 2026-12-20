@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "2026 Product Year in Review: What Limble Shipped",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://limblecmms.com/blog/product-year-in-review-2026"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://limblecmms.com/blog/what-preventive-maintenance-really-looks-like"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "Announcing the 2026 Maintenance Hero Award Winners",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://limblecmms.com/blog/2026-maintenance-hero-award-winners"
   }
  ],
  "profile": {

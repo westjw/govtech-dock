@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Introducing the Poll Everywhere API and MCP Server",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://blog.polleverywhere.com/introducing-the-poll-everywhere-api-and-mcp-server"
+  },
+  {
+   "date": "2025-08-04",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Introducing Poll Everywhere 2.0: The Future of Audience Engagement Starts Now",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://blog.polleverywhere.com/introducing-poll-everywhere-2.0-the-future-of-audience-engagement-starts-now"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Poll Everywhere lets presenters embed live, interactive polls directly into slide tools and documents rather than a single proprietary format. The platform offers multiple poll types, from single-click answer options to open-ended word clouds and Q&A queues with upvoting. It also supports attendance check-in during live sessions, with a code or scan option for participants.",

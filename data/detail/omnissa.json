@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "AI agents and holiday work: survey reveals trust gaps",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.omnissa.com/newsroom/blog/ai-agents-and-holiday-work-survey-reveals-trust-gaps/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Horizon Cloud updates: lower cost, tighter control",
+   "kind": "product",
+   "kind_rule": "updates",
+   "url": "https://www.omnissa.com/newsroom/blog/horizon-cloud-updates-lower-cost-tighter-control/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -28,8 +46,17 @@
    "url": "https://www.omnissa.com/newsroom/blog/intelligence-uem-modern-integration-data-you-can-trust/"
   },
   {
+   "date": "2026-12-14",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Want to say yes to AI? Start by seeing your endpoints",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.omnissa.com/newsroom/blog/want-say-yes-ai-start-seeing-your-endpoints/"
+  },
+  {
    "date": "2026-12-11",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-11",
    "headline": "DISA publishes an official STIG for Omnissa Horizon",
    "kind": "press",
@@ -37,8 +64,8 @@
    "url": "https://www.omnissa.com/newsroom/blog/disa-publishes-official-stig-omnissa-horizon/"
   },
   {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
+   "date": "2026-12-10",
+   "date_source": "card-date",
    "first_seen": "2026-12-10",
    "headline": "Workspace ONE Assist Session Summaries capture every fix",
    "kind": "press",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.omnissa.com/newsroom/blog/introducing-horizon-agent-macos/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "card-date",
-   "first_seen": "2026-12-01",
-   "headline": "What is an agentic endpoint? A guide for IT leaders",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/what-agentic-endpoint-guide-it-leaders/"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "card-date",
-   "first_seen": "2026-11-24",
-   "headline": "Why cost cutting falls short in financial services IT",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/why-cost-cutting-falls-short-financial-services-it/"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "card-date",
-   "first_seen": "2026-11-23",
-   "headline": "What major IT outages reveal about digital resilience",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/IT-outages-and-digital-resilience/"
   }
  ],
  "profile": {

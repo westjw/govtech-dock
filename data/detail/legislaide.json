@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "AB 1622: Electrified security fences \u2014 California Local Government Guide",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "AB 2383: Electricity: data centers \u2014 California Local Government Guide",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-11-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "SB 799: Joint powers authorities: South Bay Regional Housing Trust \u2014 California Local Government Guide",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "AB 1621: Planning and Zoning Law: postentitlement phase permits: Housing Accountability Act \u2014 California Local Government Guide",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-11-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "AB 1751: Missing Middle Townhome Ownership Act \u2014 California Local Government Guide",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-11-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "AB 2433: Housing development: density bonus \u2014 California Local Government Guide",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-11-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "SB 122: Taxation \u2014 California Local Government Guide",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-11-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "SB 577: Public entities \u2014 California Local Government Guide",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-11-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "SB 1116: Planning and zoning: housing development projects: subdivisions \u2014 California Local Government Guide",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-11-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "SB 1164: Elections \u2014 California Local Government Guide",
    "kind": "press",

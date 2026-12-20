@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-03-09",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Why a Government Chatbot is Not Enough",
    "kind": "press",

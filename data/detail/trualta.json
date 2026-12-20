@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "Chair Exercises For Seniors: A Caregiver\u2019s Guide",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "What Is the Rancho Los Amigos Scale?",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "Fall Risk Assessment: When And Why To Schedule One",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "How To Find Elder Care Services Near Me",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "Top 10 Activities For Seniors With Dementia",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "Bed Rails For Seniors: When They Help And When They Are Dangerous",
    "kind": "press",

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "PLT Energia Signs Financing for 240 MW Texas Battery Project",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ascendanalytics.com/blog/plt-energia-signs-financing-for-240-mw-texas-battery-project"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "index-text",
    "first_seen": "2026-12-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ascendanalytics.com/blog/will-new-yorks-1gw-storage-contracts-finally-break-the-states-big-battery-impasse"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "Brent Nelson Discusses the Forces Reshaping Power Markets",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ascendanalytics.com/blog/brent-nelson-discusses-the-forces-reshaping-power-markets"
   }
  ],
  "profile": {

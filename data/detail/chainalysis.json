@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "EU 22nd Russia Sanctions Package Targets KuCoin, Kyrgyzstan-Based Crypto Providers",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Crypto Theft Tops $10 Billion Amid Rising Nation-State and AI Threats",
    "kind": "press",
@@ -19,8 +19,8 @@
    "url": "https://www.chainalysis.com/blog/2027-crypto-crime-report-stolen-funds/"
   },
   {
-   "date": "2026-12-14",
-   "date_source": "json-ld",
+   "date": "2026-12-17",
+   "date_source": "index-text",
    "first_seen": "2026-12-14",
    "headline": "The Chainalysis 2026 Geography of Crypto Report (Part 2 of 2): Podcast Ep. 178",
    "kind": "press",
@@ -28,8 +28,17 @@
    "url": "https://www.chainalysis.com/blog/2026-geography-of-crypto-report-part-2-ep-178/"
   },
   {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Understanding the FATF\u2019s DeFi Report: A Functional Approach to Decentralized Finance Regulation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.chainalysis.com/blog/understanding-fatf-defi-report-july-2026/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "index-text",
    "first_seen": "2026-12-11",
    "headline": "$30 Billion in Quantum-Vulnerable Bitcoin Moved to Safer Addresses Since AI Warning",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-10",
    "headline": "Chainalysis Targets Scam Centers in Thai Police\u2019s \u2018Operation Disruption Week\u2019",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-10",
    "headline": "Spain Builds Public-Sector Capacity to Investigate Crypto Crime",
    "kind": "press",
@@ -64,8 +73,8 @@
    "url": "https://www.chainalysis.com/blog/spain-public-sector-crypto-crime-investigation-training/"
   },
   {
-   "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date": "2026-12-09",
+   "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "Earning Trust in the New Era of Cyberthreats",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "The Chainalysis 2026 Geography of Crypto Report (Part 1 of 2): Podcast Ep. 177",
    "kind": "press",
@@ -82,8 +91,8 @@
    "url": "https://www.chainalysis.com/blog/2026-geography-of-crypto-report-part-1-ep-177/"
   },
   {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
+   "date": "2026-12-03",
+   "date_source": "index-text",
    "first_seen": "2026-11-25",
    "headline": "Chainalysis Nodes London 2026: Chain, Our AI Workspace \u2018Tips the Scales\u2019 for Defenders",
    "kind": "press",
@@ -91,22 +100,13 @@
    "url": "https://www.chainalysis.com/blog/nodes-london-2026-chain-ai-workspace/"
   },
   {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
+   "date": "2026-11-25",
+   "date_source": "index-text",
    "first_seen": "2026-11-19",
    "headline": "How Chain, Our AI Workspace, Helps Investigators Fight Crime",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chainalysis.com/blog/how-chain-our-ai-workspace-helps-investigators-fight-crime/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Refugees, ATMs, and Tax Shifts: What\u2019s Driving Crypto in Eastern Europe",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.chainalysis.com/blog/eastern-europe-crypto-adoption-2026/"
   }
  ],
  "profile": {

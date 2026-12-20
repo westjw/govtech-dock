@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Why does a single delay affect 10 other flights?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.airportlabs.com/post/why-does-a-single-delay-affect-10-other-flights"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "index-text",
    "first_seen": "2026-12-07",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airportlabs.com/post/when-the-screens-lose-power-reaching-passengers-without-a-display"
-  },
-  {
-   "date": "2026-08-20",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "FIDS Offline Mode: What Happens When the Flight Data Stops",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.airportlabs.com/post/fids-offline-mode-what-happens-when-the-flight-data-stops"
   }
  ],
  "profile": {

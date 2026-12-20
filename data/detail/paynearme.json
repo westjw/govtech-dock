@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "PayNearMe Named Highly Commended for Best Consumer Payments Solution at 2026 PayTech Awards USA",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://home.paynearme.com/blog/payments-paytech-awards-2026/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://home.paynearme.com/blog/what-ai-looks-like-in-payments-in-2026/"
-  },
-  {
-   "date": "2026-09-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-10",
-   "headline": "How a Top 20 Bank Transformed Payments Into a Strategic Advantage",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://home.paynearme.com/blog/how-a-top-20-bank-transformed-payments-into-a-strategic-advantage/"
   }
  ],
  "profile": {

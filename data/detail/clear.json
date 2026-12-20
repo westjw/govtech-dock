@@ -1,7 +1,25 @@
 {
  "news": [
   {
-   "date": "2026-12-15",
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "2027 Host Cities Beyond the Headline Events",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/2027-host-cities-beyond-the-headline-events"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Destinations That Defined 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/the-destinations-that-defined-2026"
+  },
+  {
+   "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Christmas Eve vs. Christmas Day: Which Is Better for Flying?",
@@ -10,89 +28,8 @@
    "url": "https://clearme.com/blog/flying-on-christmas-eve-vs-christmas-day"
   },
   {
-   "date": "2026-12-14",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-12-15",
-   "headline": "CLEAR and Calm Team Up to Create Your Perfect Travel Day Soundtrack",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/clear-and-calm-team-up-to-create-your-perfect-travel-day-soundtrack"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-12",
-   "headline": "CLEAR Travel Tips: How to Make a Tight Flight Connection",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/how-to-make-a-tight-flight-connection"
-  },
-  {
-   "date": "2026-12-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "CLEAR Travel Tips: Holiday Travel Tips From CLEAR and Expedia",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/holiday-travel-tips"
-  },
-  {
-   "date": "2026-12-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-09",
-   "headline": "CLEAR Travel Tips: Holiday Travel Checklist",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/holiday-travel-checklist"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-09",
-   "headline": "CLEAR Travel Tips: Should You Wrap a Christmas Gift Before You Fly?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/should-you-wrap-a-christmas-gift-before-you-fly"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-09",
-   "headline": "CLEAR Travel Tips: Flying with Family",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/flying-with-family"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "card-date",
-   "first_seen": "2026-12-04",
-   "headline": "CLEAR Destination Guide: What Are Christmas Markets?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/what-are-christmas-markets"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "CLEAR Travel Tips: Flying with a Dog",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/how-to-travel-with-a-dog"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-04",
-   "headline": "CLEAR Travel Tips: How Early Should You Get to the Airport?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.clearme.com/blog/how-early-should-i-get-to-the-airport"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "card-date",
    "first_seen": "2026-12-02",
    "headline": "CLEAR Travel Tips: What Is Travel Tuesday? How To Score a Deal This Season",
    "kind": "press",
@@ -100,13 +37,76 @@
    "url": "https://clearme.com/blog/what-is-travel-tuesday"
   },
   {
-   "date": "2026-11-27",
-   "date_source": "card-date",
-   "first_seen": "2026-11-27",
-   "headline": "CLEAR Travel Tips: What Thanksgiving Leftovers Can You Bring on a Plane?",
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "CLEAR Airport Guide: Boston Logan International Airport",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://clearme.com/blog/flying-with-thanksgiving-leftovers"
+   "url": "https://clearme.com/blog/airport-guide-bos"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Get Through Airport Security Faster",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/how-to-get-through-airport-security-faster"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "CLEAR vs. TSA PreCheck\u00ae: What Are the Differences?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/clear-vs-tsa-precheck"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "International Travelers Can Now Enroll in CLEAR+",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/is-clear-international"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Avoid PDX Security Wait Times with CLEAR+",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/pdx-security-wait-times"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Get the Most Out of Your CLEAR+ Membership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/how-to-get-the-most-out-of-your-clear-plus-membership"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "The Best Places to Travel in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/the-best-places-to-travel-in-2026"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Flying With Older Adults: A Guide to Multigenerational Travel",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/flying-with-older-adults"
   }
  ],
  "profile": {

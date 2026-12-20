@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "New Year, New You: Set Your Sites Up for Success in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pantheon.io/blog/upgrade-next-generation-global-cdn"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://pantheon.io/blog/your-web-portfolio-needs-operating-model"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "time",
-   "first_seen": "2026-11-06",
-   "headline": "Pantheon Achieves ISO 27001 Certification, Giving Enterprise Web Teams a Clearer Path Through Security Review",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://pantheon.io/press-releases/pantheon-achieves-iso-27001-certification-giving-enterprise-web-teams-clearer-path"
   }
  ],
  "profile": {

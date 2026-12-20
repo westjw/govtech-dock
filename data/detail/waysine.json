@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Informed Riders = Reduced Complaints",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Elevating the Transit Experience with Infotainment",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-06-18",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "RTPI Digital Signage is Changing the Rider Experience.",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-05-14",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Santa Clarita helps riders stay informed with Way Sine E-paper Real-Time Information Signs",
    "kind": "press",

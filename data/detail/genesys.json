@@ -19,6 +19,15 @@
    "url": "https://www.genesys.com/blog/post/100-experience-innovators-worth-watching"
   },
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Secure third-party apps before peak demand hits",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.genesys.com/blog/post/secure-third-party-apps-before-peak-demand-hits"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.genesys.com/blog/post/your-next-customer-may-be-an-ai-agent"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Maribeth Lagman: 2026 Genesys Orchestrators Innovation Award",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.genesys.com/blog/post/delivering-exceptional-customer-experiences-one-interaction-at-a-time"
   }
  ],
  "profile": {

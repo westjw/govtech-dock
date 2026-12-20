@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-09-01",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "AI reshaping industry: Using artificial intelligence to help students understand a human-centered profession",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simcare.ai/stories/uwstout"
+  },
+  {
+   "date": "2026-08-27",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Closing the Gap Between Knowing and Doing: AI Avatars in MFT Training",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simcare.ai/stories/aamft"
+  },
+  {
    "date": "2026-07-29",
-   "date_source": "index-text",
+   "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "Comprehensive Guide to Mental Health Counselor Training and Certification",
    "kind": "press",
@@ -10,8 +28,8 @@
    "url": "https://simcare.ai/blog/mental-health-counselor-training-counseling-students"
   },
   {
-   "date": "2026-07-27",
-   "date_source": "index-text",
+   "date": "2026-07-29",
+   "date_source": "og:published",
    "first_seen": "2026-09-09",
    "headline": "Comprehensive Guide to Crisis Counselor Training: Skills, Certification, and Career Pathways",
    "kind": "press",
@@ -19,8 +37,35 @@
    "url": "https://simcare.ai/blog/crisis-counselor-training-counseling-students"
   },
   {
+   "date": "2026-07-29",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "What Is Counseling Training and How Can You Get Started?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simcare.ai/blog/counseling-training-counseling-students"
+  },
+  {
+   "date": "2026-07-29",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "What Is a Virtual Patient and How Does It Enhance Counseling Training?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simcare.ai/blog/virtual-patient-counseling-students"
+  },
+  {
+   "date": "2026-07-29",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "How to Become a Substance Abuse Counselor: A Complete Training and Career Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simcare.ai/blog/how-to-become-a-substance-abuse-counselor-counseling-students"
+  },
+  {
    "date": "2026-03-23",
-   "date_source": "index-text",
+   "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "ACES Partners with FieldX",
    "kind": "press",
@@ -29,7 +74,7 @@
   },
   {
    "date": "2026-02-18",
-   "date_source": "index-text",
+   "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "FieldX is free. Here\u2019s why.",
    "kind": "press",

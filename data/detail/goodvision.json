@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2026-12-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "STRAFFIC Signs MOU to Bring GoodVision AI Video Analytics Into Its ITS and Tolling Projects",
+   "kind": "contract",
+   "kind_rule": "Signs MOU",
+   "url": "https://blog.goodvisionlive.com/straffic-signs-mou-to-bring-goodvision-ai-video-analytics-into-its-its-and-tolling-projects"
+  },
+  {
+   "date": "2026-08-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "GoodVision Secured a Growth Investment From Round2 Capital",
+   "kind": "funding",
+   "kind_rule": "Secured a Growth Investment From",
+   "url": "https://blog.goodvisionlive.com/round2-capital-invests-in-goodvision"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "GoodVision sells traffic analysis software to transportation professionals, who use it to collect, analyze and act on traffic data taken from video footage or live camera streams. Its main platform, Video Insights, extracts data from videos in place of manual collection and uses AI to analyze traffic and automate model calibration.",

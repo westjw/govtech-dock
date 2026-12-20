@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-18",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Direct Deposit Errors: Bank Changes, Pre-Notes and Funding Limits",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-18",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "PTO Pay Rate Rules for Commission, Tipped and Reclassified Employees",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-18",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Punch Approval Before Payroll: Stopping Missed, Edited and Off-Site Punches",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Benefits Deductions Payroll Sync: Keeping Your Carrier, Broker and Payroll Aligned",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "5 Best CTR Payroll Alternatives for Pennsylvania Businesses in 2026",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Netchex vs. CTR Payroll: Which HR and Payroll Platform Is Right for Your Business in 2026?",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-12-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-16",
    "headline": "5 Best Complete Payroll Alternatives for New York Businesses in 2026",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-12-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-16",
    "headline": "Restaurant POS Payroll Integration: Getting Hours, Tips and Pay Rates Out of the Spreadsheet",
    "kind": "press",

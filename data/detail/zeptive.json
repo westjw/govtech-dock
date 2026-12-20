@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why School Safety Requires More Than Technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zeptive.com/post/school-safety-technology"
+  },
+  {
    "date": "2026-12-05",
    "date_source": "json-ld",
    "first_seen": "2026-12-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zeptive.com/post/signs-of-vaping"
-  },
-  {
-   "date": "2026-07-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Common Vape Detector Workarounds, and Why They Don\u2019t Work",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.zeptive.com/post/common-vape-detector-workarounds-and-why-they-don-t-work"
   }
  ],
  "profile": {

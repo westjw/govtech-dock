@@ -1,6 +1,78 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Connecticut Medicaid Rules for SUD IOP and PHP Programs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/connecticut-medicaid-sud-iop-php-rules"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Indiana Medicaid IOT and PHP Rules: Hours, PA and Claims",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/indiana-medicaid-iot-php-rules"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Kentucky AODE Change of Ownership, New Sites and Moves",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/kentucky-aode-license-change-of-ownership"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Missouri DBH Approval to Add a Level of Care or New Site",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/missouri-add-level-of-care-new-site"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Nevada Medicaid PHP and IOP Rules: Hours and Authorization",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/nevada-medicaid-php-iop-requirements"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "West Virginia SUD Facility Sale or Move: License and Notices",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/west-virginia-sud-facility-sale-relocation-license"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Wisconsin Medicaid Residential SUD Billing: H0018 Per Diem",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/wisconsin-medicaid-residential-sud-billing"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "South Carolina Second Site or Facility Purchase: DPH Rules",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/south-carolina-new-site-change-of-ownership"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -35,78 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://easehealth.com/blog/michigan-medicaid-work-requirements-sud-exemption"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "Alabama Partial Hospitalization Program Rules: MH vs SUD",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/alabama-partial-hospitalization-program-rules"
-  },
-  {
-   "date": "2026-12-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "North Carolina Medicaid Residential SUD Billing: H0012/H0013",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/north-carolina-medicaid-residential-sud-billing"
-  },
-  {
-   "date": "2026-12-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "Pennsylvania Medicaid ASAM Rate Floors for SUD Care",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/pennsylvania-medicaid-asam-rate-floors"
-  },
-  {
-   "date": "2026-12-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "Ohio Medicaid Managed Care Claims: Filing and Dispute Rules",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/ohio-medicaid-managed-care-claims-filing-disputes"
-  },
-  {
-   "date": "2026-12-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "Texas Medicaid Residential SUD and Detox Billing Rules",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/texas-medicaid-residential-sud-billing"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-11",
-   "headline": "Enterprise EHR Consolidation Planner",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/resources/enterprise-ehr-consolidation-planner"
-  },
-  {
-   "date": "2026-11-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-29",
-   "headline": "Behavioral Health EHR API Integration Checklist",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/behavioral-health-ehr-api-integration-checklist"
-  },
-  {
-   "date": "2026-11-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-29",
-   "headline": "Behavioral Health Billing: Software vs Service",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/behavioral-health-billing-software-vs-billing-service"
   }
  ],
  "profile": {

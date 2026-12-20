@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Read the issue HEat Index, Issue 132 \u2013 CTA Passes Senate",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.evisions.com/blog/heat-index-issue-132-cta-passes-senate/"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-12",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.evisions.com/blog/stop-rebuilding-history-every-reporting-season/"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "Read Client Spotlight: Empowering Self-Service Reporting at Washburn University",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.evisions.com/blog/client-spotlight-washburn-university/"
   }
  ],
  "profile": {

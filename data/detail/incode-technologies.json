@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Who Is Liable When an AI Agent Goes Rogue?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://incode.com/press/who-is-liable-when-an-ai-agent-goes-rogue/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Introducing Incode Agent Detection. Detect AI agents in real time and interact with them confidently",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://incode.com/newsroom/introducing-incode-agent-detection/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -29,7 +47,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Incode Joins Anti-Scam Alliance Chapters in Mexico and Brazil",
    "kind": "press",
@@ -56,7 +74,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Incode and Vyanams Strategies Publish Age Assurance Procurement Guide",
    "kind": "press",
@@ -74,7 +92,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Incode and Purdue Lab to Build Deepfake Detection Benchmark",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://incode.com/blog/how-incode-know-your-agent-ties-every-ai-agent-to-a-verified-person/"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "What NFC chip verification adds to identity checks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://incode.com/blog/what-nfc-chip-verification-adds-to-identity-checks/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-01",
-   "headline": "How Incode identity verification for Jira Service Management eliminates help desk fraud",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://incode.com/blog/incode-identity-verification-jira-service-management-help-desk-fraud/"
   }
  ],
  "profile": {

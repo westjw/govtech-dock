@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "5 Flexible School Revenue Streams That Families Love to Support",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.linq.com/blog/5-flexible-school-revenue-streams-that-can-save-your-budget/"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.linq.com/blog/your-bottom-line-is-more-than-just-a-number-the-2026-asbo-international-annual-conference-expo/"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "Site-Level School Nutrition Profit and Loss: Running School Cafeterias Like a Business",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.linq.com/blog/site-level-school-nutrition-profit-and-loss-running-school-cafeterias-like-a-business/"
   }
  ],
  "profile": {

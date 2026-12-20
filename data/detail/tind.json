@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Belmont University selects TIND Digital Archive",
+   "kind": "contract",
+   "kind_rule": "selects",
+   "url": "https://blog.tind.io/press/belmont-university-selects-tind-da"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "index-text",
    "first_seen": "2026-12-12",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "University implements",
    "url": "https://blog.tind.io/press/elon-implements-da-ir-rdm"
-  },
-  {
-   "date": "2026-06-05",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Walla Walla University selects TIND Digital Archive and TIND Institutional Repository",
-   "kind": "contract",
-   "kind_rule": "selects",
-   "url": "https://blog.tind.io/press/walla-walla-selects-tind-ir-and-da"
   }
  ],
  "profile": {

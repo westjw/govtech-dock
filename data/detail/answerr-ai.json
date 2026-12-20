@@ -1,6 +1,69 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Technical Skills Assessment: Types, Examples and How to Run One",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/technical-skills-assessment"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Adverse Impact in Hiring: Definition, Four-Fifths Rule and Example",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/adverse-impact-in-hiring"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Answerr vs Vervoe (2026): AI skills assessment compared",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/answerr-vs-vervoe-ai-skills-assessment"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Answerr vs Canditech (2026): AI skills assessment compared",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/answerr-vs-canditech-ai-skills-assessment"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Answerr vs Workera (2026): AI skills assessment compared",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/answerr-vs-workera-ai-skills-assessment"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Answerr vs HackerRank (2026): AI skills assessment compared",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/answerr-vs-hackerrank-ai-skills-assessment"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Answerr vs CodeSignal (2026): AI skills assessment compared",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/answerr-vs-codesignal-ai-skills-assessment"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "index-text",
    "first_seen": "2026-12-15",
@@ -44,69 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://answerr.ai/blog/ai-skills-matrix-template"
-  },
-  {
-   "date": "2026-12-13",
-   "date_source": "index-text",
-   "first_seen": "2026-12-15",
-   "headline": "AI Skills Test: What It Measures and Which One to Use",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-skills-test"
-  },
-  {
-   "date": "2026-12-13",
-   "date_source": "index-text",
-   "first_seen": "2026-12-15",
-   "headline": "Candidate Assessment Tools: 5 Types and How to Choose",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/candidate-assessment-tools"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "index-text",
-   "first_seen": "2026-12-11",
-   "headline": "AI Skills Test for Data Analysts: Scenarios and Scoring",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-skills-test-for-data-analysts"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "index-text",
-   "first_seen": "2026-12-11",
-   "headline": "AI Skills Test for Software Engineers: Scenarios and Scoring",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-skills-test-for-software-engineers"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "index-text",
-   "first_seen": "2026-12-11",
-   "headline": "What Is a Skills Assessment? Types, Examples and How to Run One",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/what-is-a-skills-assessment"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "index-text",
-   "first_seen": "2026-12-11",
-   "headline": "Construct Validity in Hiring Assessments, Explained Simply",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/construct-validity-in-hiring-assessments"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "index-text",
-   "first_seen": "2026-12-11",
-   "headline": "AI Skills Assessment for Students: What to Measure and How",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-skills-assessment-for-students"
   }
  ],
  "profile": {

@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Comparing Case Management Software for Child and Family Services",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/9-child-and-family-services-software-platforms-compared/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Role of a Correctional Social Worker",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/the-role-of-a-correctional-social-worker/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Is Targeted Case Management?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/what-is-targeted-case-management/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Interdisciplinary Collaboration: Coordinating Human Service Delivery as a Team",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/interdisciplinary-collaboration-coordinating-human-service-delivery-as-a-team/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.casebook.net/blog/7-ways-collaborative-case-management-improves-social-service-outcomes/"
-  },
-  {
-   "date": "2026-12-10",
-   "date_source": "index-text",
-   "first_seen": "2026-12-11",
-   "headline": "How to Solve Gaps in Service With Human Services Data",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/how-to-solve-gaps-in-service-with-human-services-data/"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "10 Homeless Case Management Best Practices To Implement",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/10-homeless-case-management-best-practices-to-implement/"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "Social Work Assessment: A Guide for Case Managers on How to Conduct One Effectively",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/assessments-a-guide-for-case-managers-on-how-to-conduct-them-effectively/"
-  },
-  {
-   "date": "2026-12-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "The Role of Culturally Responsive Case Management in Tribal TANF",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/the-role-of-culturally-responsive-case-management-in-tribal-tanf/"
   }
  ],
  "profile": {

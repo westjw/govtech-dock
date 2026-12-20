@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-10",
    "headline": "Q4 2026 Release Now Available",
    "kind": "product",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-10-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-22",
    "headline": "Q3 2026 Release Now Available",
    "kind": "product",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-10-21",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Traces for Deleted photo/video Under Apple Photos app",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-06-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Q2 2026 Major Release is now available",
    "kind": "product",

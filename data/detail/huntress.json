@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Rapid Response Rewind: 2026 Incident Recap | Huntress",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/2026-rapid-response-rewind"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "macOS 27.3 Adds Granular Privacy Controls | Huntress",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/macos-tcc-privacy-controls"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "A Different Type of Pest Control: Squashing Everyday Cybercrime",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/tragic-quadrant-everyday-pests"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-08",
-   "headline": "QuickBooks Tech Support Scam Hides an Account in QBO",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/quickbooks-tech-support-scam"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-08",
-   "headline": "The MSP Playbook for the Huntress Tragic Quadrant",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/msp-tragic-quadrant-playbook"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-07",
-   "headline": "ARTEX Intrusions: Noisy Signs Defenders Can Spot | Huntress",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/detecting-artex-intrusions"
   }
  ],
  "profile": {

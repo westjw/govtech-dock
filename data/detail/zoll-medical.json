@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "ZOLL Receives Innovative Technology Designation from Vizient for Zenix\u00ae Defibrillator/Monitor",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/12/09/zoll-receives-innovative-technology-designation-from-vizient-for-zenix-defibrillator-monitor"
+  },
+  {
+   "date": "2026-11-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "New PolySense\u2122 Accessories for WatchPAT\u00ae 400 Receive FDA Clearance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/11/02/new-polysense-accessories-for-watchpat-400-receive-fda-clearance"
+  },
+  {
+   "date": "2026-09-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "ZOLL\u00ae Launches Anything Can Happen. Anyone Can Help.\u2122 in the UK to Encourage Bystanders to Help in Cardiac Emergencies",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/09/29/zoll-launches-anything-can-happen-anyone-can-help-in-the-uk-to-encourage-bystanders-to-help-in-cardi"
+  },
+  {
+   "date": "2026-05-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "ZOLL\u00ae Expands \u201cAnything Can Happen. Anyone Can Help.\u201d\u2122 to Strengthen Cardiac Emergency Readiness Across Youth Sports Nationwide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/05/28/zoll-expands-anything-can-happen-anyone-can-help-to-strengthen-cardiac-emergency-readiness-across-yo"
+  },
+  {
+   "date": "2026-05-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "New Data: LifeVest\u00ae Wearable Defibrillator is Useful Tool for Quicker Beta-Blocker Optimization in Women",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/05/12/lifevest-wearable-defibrillator-useful-tool"
+  },
+  {
+   "date": "2026-03-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Sudden Cardiac Death Risk and Heart Failure Management at ACC.26 \u2013 How ZOLL Innovations Redefine Protection",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/03/23/sudden-cardiac-death-risk-and-heart-failure-management-at-acc26-how-zoll-innovations-redefine-protec"
+  },
+  {
+   "date": "2026-02-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "New ZOLL Zenix Monitor/Defibrillator Receives MDR Approval",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/02/10/new-zoll-zenix-monitor-defibrillator-receives-mdr-approval"
+  },
+  {
+   "date": "2026-02-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "ZOLL Medical Appoints Eric Knudsen as New CEO",
+   "kind": "leadership",
+   "kind_rule": "as New CEO",
+   "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/02/04/zoll-medical-appoints-eric-knudsen-as-new-ceo"
+  },
+  {
+   "date": "2026-02-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "This Heart Month, ZOLL LifeVest\u00ae Goes Red to Spotlight Women\u2019s Cardiac Health",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/02/02/this-heart-month-zoll-lifevest-goes-red-to-spotlight-womens-cardiac-health"
+  },
+  {
+   "date": "2026-01-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "ZOLL LifeVest\u00ae WCD saved 143 lives over the holiday season",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2026/01/12/zoll-lifevest-wcd-saved-143-lives-over-the-holiday-season"
+  },
+  {
+   "date": "2025-12-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "ZOLL Launches Fifth-Generation LifeVest\u00ae WCD",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2025/12/19/zoll-launches-fifth-generation-lifevest-wcd"
+  },
+  {
+   "date": "2025-12-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "PulsePoint and ZOLL Accelerate Growth of National Emergency AED Registry, Helping More Communities Locate and Use Devices When Seconds Count",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoll.com/en-us/about/news-and-events/press-releases/press-release/2025/12/04/pulsepoint-and-zoll-accelerate-growth-of-national-emergency-aed-registry-helping-more-communities"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "ZOLL makes medical devices, software and related services for patients with serious cardiopulmonary and respiratory conditions. Its buyers include hospitals and other healthcare organizations, emergency medical services and militaries.",

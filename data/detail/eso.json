@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "ESO Names New Operations and Revenue Leaders, Deepening Its EMS and Healthcare Expertise",
    "kind": "leadership",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-10",
    "headline": "ESO Launches Pre-Bill Assist to Streamline and Scale EMS Billing",
    "kind": "product",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-05",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-05",
    "headline": "ESO Appoints Three Associate Chief Medical Officers Across EMS, Education and Trauma",
    "kind": "leadership",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-10-14",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-14",
    "headline": "ESO Data Collaborative Powers 12 Abstracts at EMS World Expo and ACEP26 Scientific Assembly",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-10-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-07",
    "headline": "University Hospitals Expands ESO Service Arrangement to Deliver Prehospital Intelligence Across Northern Ohio",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-07-14",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "ESO Launches Logis Billing Intelligent Lockbox Assistant, the First AI-Powered Lockbox Solution for EMS Billing",
    "kind": "product",

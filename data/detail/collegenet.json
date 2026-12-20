@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why Now Is the Time to Rethink Scheduling",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://collegenet.com/blog/why-now-is-the-time-to-rethink-scheduling"
+  },
+  {
    "date": "2026-10-29",
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://collegenet.com/blog/technology-update-insights-for-community-colleges-"
-  },
-  {
-   "date": "2025-09-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Why Are All These Schools Switching to Series25\u00ae Scheduling?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://collegenet.com/blog/why-are-all-these-schools-switching-to-series25-scheduling"
   }
  ],
  "profile": {

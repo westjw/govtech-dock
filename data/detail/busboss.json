@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Best Bus Tracking Apps for Private Schools in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/best-bus-tracking-apps-for-private-schools-in-2026"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Best Student Transportation Software for District Safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/best-student-transportation-software-for-district-safety"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Best Field Trip Transportation Software for Schools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/best-field-trip-transportation-software-for-schools"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/best-student-transportation-platforms-for-district-it"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-04",
-   "headline": "A Guide to Unified School Transportation Platforms",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/a-guide-to-unified-school-transportation-platforms"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "Everything to Know About School Transportation Data Sync",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/everything-to-know-about-school-transportation-data-sync"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "Best Parent Communication Apps for School Transportation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/best-parent-communication-apps-for-school-transportation"
   }
  ],
  "profile": {

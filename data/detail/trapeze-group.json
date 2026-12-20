@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-10-14",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "Trapeze MPS Debuts Connected Platform to Reimagine Fixed Route Scheduling at APTA TRANSform & EXPO 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trapezegroup.com/news/trapeze-mps-debuts-connected-platform-to-reimagine-fixed-route-scheduling-at-apta-transform-expo-2026/"
+  },
+  {
    "date": "2026-02-10",
    "date_source": "og:published",
    "first_seen": "2026-09-09",
@@ -26,6 +35,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://trapezegroup.com/news/trapeze-group-mps-wins-silver-steviea-award-in-2024-stevie-awards-for-sales-and-customer-service/"
+  },
+  {
+   "date": "2024-04-08",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "Preteckt and Trapeze Group EAM announce collaboration to help transit agencies save time, money, and resources with predective maintenance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trapezegroup.com/news/preteckt-and-trapeze-group-eam-announce-collaboration-to-help-transit-agencies-save-time-money-and-resources-with-predective-maintenance/"
   }
  ],
  "profile": {

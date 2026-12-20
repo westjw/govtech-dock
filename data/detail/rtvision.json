@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-10-27",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Beyond Digital: Why Connected Construction Is the Next Evolution in Project Delivery",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-09-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Mesa County, Colorado Selects OneOffice for Connected Infrastructure Management",
    "kind": "contract",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-08-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Bringing Historical Project Data Forward: Ways to Simplify Platform Migration",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-06-25",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Otter Tail Water Management District Modernizes Septic System Management with OneOffice",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-06-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "City of Springfield, Missouri Selects RTVision\u2019s OneOffice Platform Following Competitive Procurement Process",
    "kind": "contract",

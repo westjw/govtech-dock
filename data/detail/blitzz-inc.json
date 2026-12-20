@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Gift Setup Day: Guiding Customers Through New Electronics on Video",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/gift-setup-day-guiding-customers-through-new-electronics-on-video"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -8,6 +17,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/remote-video-inspections-for-roofers-dry-in-and-final-inspection-checklist"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Frozen Pipes and Roof Collapse: What Policyholders Should Capture on Video Before Repairs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/frozen-pipes-and-roof-collapse-what-policyholders-should-capture-on-video-before-repairs"
   },
   {
    "date": "2026-12-15",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/integrate-blitzz-with-procore-bring-remote-video-inspections-into-your-project-workflow"
-  },
-  {
-   "date": "2026-12-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-09",
-   "headline": "Peak Season Staffing: Training Seasonal Agents Faster With AI-Guided Video Support",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/peak-season-staffing-training-seasonal-agents-faster-with-ai-guided-video-support"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-08",
-   "headline": "Mobile Safety Inspection Apps for Drilling Contractors",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/mobile-safety-inspection-apps-for-drilling-contractors-2026"
   }
  ],
  "profile": {

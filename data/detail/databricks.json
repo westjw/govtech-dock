@@ -1,6 +1,96 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Using Lakebase to make Lakebase more reliable",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Accelerating Full-Text Search in the Lakehouse with Search Optimization",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Databricks Decisions API is now generally available: 28x faster and 10x cheaper than frontier LLMs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How we swap the Paxos quorum behind every Lakebase Postgres commit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Beyond retrieval: Improving document reasoning with Databricks and NVIDIA",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Context is an enterprise-wide project, not a departmental one",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/context-enterprise-wide-project-not-departmental-one"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How we upgraded thousands of databases to MySQL 8.4 at Databricks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/how-we-upgraded-thousands-databases-mysql-84-databricks"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "AI for investment research, built on your own data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/ai-investment-research-built-your-own-data"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "The Most Underestimated Dataset In Your Data Estate",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/most-underestimated-dataset-your-data-estate"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How Databricks runs 700+ software factories on Omnigent",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -10,103 +100,13 @@
    "url": "https://www.databricks.com/blog/building-databricks-cross-cloud-billing-and-rating-engine"
   },
   {
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "date_source": "json-ld",
-   "first_seen": "2026-12-15",
-   "headline": "Ask don\u2019t wait: four ways organizations are putting Databricks Genie to work",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/ask-dont-wait-four-ways-organizations-are-putting-databricks-genie-work"
-  },
-  {
-   "date": "2026-12-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-15",
-   "headline": "Building self-improving agents with Issue Detection powered by MLflow",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow"
-  },
-  {
-   "date": "2026-12-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-16",
-   "headline": "How EOS built an AI agent for field service",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/how-eos-built-ai-agent-field-service"
-  },
-  {
-   "date": "2026-12-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-15",
-   "headline": "How to implement data retention policies with Auto-TTL",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/how-implement-data-retention-policies-auto-ttl"
-  },
-  {
-   "date": "2026-12-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-15",
-   "headline": "The guide to real-time data processing tools in 2027",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/guide-real-time-data-processing-tools-2027"
-  },
-  {
-   "date": "2026-12-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-15",
-   "headline": "Real-time speed, real-world results: What\u2019s new in Lakehouse//RT",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/real-time-speed-real-world-results-whats-new-lakehousert"
-  },
-  {
-   "date": "2026-12-14",
-   "date_source": "index-text",
-   "first_seen": "2026-12-15",
-   "headline": "Breaking the Telco AI Glass Ceilings: How AT&T Built Open Telco (OTel) 2.5 on Databricks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/breaking-telco-ai-glass-ceilings-how-att-built-open-telco-25-databricks"
-  },
-  {
-   "date": "2026-12-12",
-   "date_source": "index-text",
-   "first_seen": "2026-12-15",
-   "headline": "Placer.ai goes real-time with Databricks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/placerai-goes-real-time-databricks"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "index-text",
-   "first_seen": "2026-12-12",
-   "headline": "How Traackr built AI-native creator marketing on Databricks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/how-traackr-built-ai-native-creator-marketing-databricks"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "index-text",
-   "first_seen": "2026-12-12",
-   "headline": "Bosch and Databricks: Shaping the intelligent manufacturing value chain",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/bosch-and-databricks-shaping-intelligent-manufacturing-value-chain"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "index-text",
-   "first_seen": "2026-12-12",
-   "headline": "Instructed-Retriever-2: frontier-quality search across enterprise data",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data"
+   "first_seen": "2026-12-19",
+   "headline": "Introducing Unity Ontology: the open, governed context layer for enterprise AI",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai"
   }
  ],
  "profile": {

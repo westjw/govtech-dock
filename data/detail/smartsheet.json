@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "dateline",
+   "first_seen": "2026-12-19",
+   "headline": "Smartsheet Launches Plugins That Bring the Full Marketing Lifecycle and Approved Assets into ChatGPT for Marketing",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.smartsheet.com/content-center/news/smartsheet-launches-plugins-bring-full-marketing-lifecycle-and-approved-assets"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "dateline",
    "first_seen": "2026-12-10",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "dateline",
+   "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "Smartsheet Launches Plugin for Google Cloud\u2019s Gemini Agent",
    "kind": "product",
@@ -98,15 +107,6 @@
    "kind": "leadership",
    "kind_rule": "Names",
    "url": "https://www.smartsheet.com/content-center/news/smartsheet-names-new-leaders-across-apac-and-japan-demand-surges-technology"
-  },
-  {
-   "date": "2026-06-11",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Smartsheet Adds ChatGPT, Microsoft Copilot and Google Cloud Gemini Enterprise Connections for its MCP Server",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.smartsheet.com/content-center/news/smartsheet-adds-chatgpt-microsoft-copilot-and-google-cloud-gemini-enterprise"
   }
  ],
  "profile": {

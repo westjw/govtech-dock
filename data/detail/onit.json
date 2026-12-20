@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Year-End Legal Reporting: Connecting Spend, Performance and Business Impact",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.onit.com/blog/year-end-legal-reporting/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "og:published",
    "first_seen": "2026-12-09",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "og:published",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "The January Pile-Up: Why the Best Time to Run Your Outside Counsel RFPs Is Before the Year Ends",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "og:published",
    "first_seen": "2026-12-02",
    "headline": "Onit ELM Earns Nine G2 Winter 2027 Badges",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "json-ld",
+   "date_source": "og:published",
    "first_seen": "2026-11-16",
    "headline": "Why a Lower Hourly Rate Doesn\u2019t Always Mean Lower Legal Spend",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "json-ld",
+   "date_source": "og:published",
    "first_seen": "2026-11-10",
    "headline": "Three Things Legal Ops Won\u2019t Stop Talking About This Year",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-11-09",
-   "date_source": "og:published",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Why Legal Ops Teams Are Asking Questions Instead of Running Reports",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.onit.com/blog/6-tips-for-secure-contract-document-repository-in-2026/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "og:published",
-   "first_seen": "2026-10-21",
-   "headline": "Board-Ready Legal Reporting: Why University Legal Teams Still Build Reports by Hand",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.onit.com/blog/board-ready-legal-reporting/"
   }
  ],
  "profile": {

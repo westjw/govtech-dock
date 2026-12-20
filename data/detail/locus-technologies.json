@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Blog // December 16, 2026 Top EHS & ESG Software Platforms for 2027: How to Choose by Compliance Priority",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.locustec.com/blog/top-ehs-esg-software/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Blog // December 16, 2026 EHS Software Pricing in 2027: Pricing Models, Hidden Costs, and How to Calculate Total Cost of Ownership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.locustec.com/blog/ehs-software-pricing/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -13,7 +31,7 @@
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
-   "headline": "Blog // December 1, 2026 CSR vs. ESG: How Sustainability Reporting Shifted from Storytelling to Auditable Data",
+   "headline": "ESG // December 1, 2026 CSR vs. ESG: How Sustainability Reporting Shifted from Storytelling to Auditable Data",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.locustec.com/blog/csr-vs-esg/"
@@ -29,7 +47,7 @@
   },
   {
    "date": "2026-11-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-11",
    "headline": "Blog // November 11, 2026 PFAS and Evolving Drinking Water Rules: Building a Data Foundation for What Comes Next",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "product",
    "kind_rule": "updates",
    "url": "https://www.locustec.com/resources/webinars/"
-  },
-  {
-   "date": "2026-09-10",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Blog // September 10, 2026 What Does Scalability Mean for Complex Environmental Data?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.locustec.com/blog/scalability-for-complex-environmental-data/"
-  },
-  {
-   "date": "2026-09-08",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Blog // September 8, 2026 How Global Companies Can Manage EU and US Refrigerant Compliance on One Platform",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.locustec.com/blog/eu-us-refrigerant-compliance-software/"
   }
  ],
  "profile": {

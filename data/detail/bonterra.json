@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "5 signs you\u2019re applying for grants you can\u2019t win and what to do instead",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bonterratech.com/blog/5-signs-youre-applying-for-grants-you-cant-win"
+  },
+  {
    "date": "2026-12-14",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "CRM data migration: What nonprofits need to know before switching systems",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-11",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-12",
    "headline": "Reduce your regulatory risk with medical grants software",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-11",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-12",
    "headline": "4 ways to streamline the medical affairs grantmaking process",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "What\u2019s next in social good?",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Social work case notes format: Examples, key elements, and best practices",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bonterratech.com/blog/how-to-start-a-nonprofit"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "New donor onboarding kit",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bonterratech.com/blog/new-donor-onboarding-kit"
   }
  ],
  "profile": {

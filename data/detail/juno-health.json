@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Hospital Leaders Want From an EHR Partner",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.junohealth.com/blog/what-rural-hospital-leaders-want-from-an-ehr-partner"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.junohealth.com/blog/juno-health-debuting-latest-version-of-juno-ehr-at-himss26"
-  },
-  {
-   "date": "2025-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Building EHR Training Programs That Work: Lessons from the Field",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.junohealth.com/blog/ehr-training-programs-that-work"
   }
  ],
  "profile": {

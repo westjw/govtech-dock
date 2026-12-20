@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Metrc Announces Contract with Commonwealth of The Bahamas to Support Regulated Medical Cannabis Program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.metrc.com/news/metrc-announces-contract-with-commonwealth-of-the-bahamas-to-support-regulated-medical-cannabis-program/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Metrc Announces New Track-And-Trace Government Agreement With The State Of Connecticut",
+   "kind": "product",
+   "kind_rule": "Announces New",
+   "url": "https://www.metrc.com/news/metrc-announces-new-track-and-trace-government-agreement-with-the-state-of-connecticut/"
+  },
+  {
    "date": "2026-09-29",
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
@@ -89,24 +107,6 @@
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.metrc.com/news/metrc-launches-new-sustainability-commitment-with-redesigned-eco-friendly-tags-reduced-plastic-shipping-and-tree-donation-initiative/"
-  },
-  {
-   "date": "2025-04-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Metrc Announces In-Person Events in Illinois to Prepare Licensees for Track-and-Trace Transition",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.metrc.com/news/metrc-announces-in-person-events-in-illinois-to-prepare-licensees-for-track-and-trace-transition/"
-  },
-  {
-   "date": "2025-02-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Metrc Extends Track-and-Trace Partnership Through New Contract with Commonwealth of Massachusetts",
-   "kind": "contract",
-   "kind_rule": "New Contract with",
-   "url": "https://www.metrc.com/news/metrc-extends-track-and-trace-partnership-through-new-contract-with-commonwealth-of-massachusetts/"
   }
  ],
  "profile": {

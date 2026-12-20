@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-10-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-22",
    "headline": "Saltus Technologies and SmartForce Technologies, Inc. Partner to Connect eCitation, Contact Reporting, and Command Analytics",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2019-09-10",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Wythe County Sheriff and Wytheville Police Department See Efficiency Gains with Shared digiTICKET eCitation System",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2018-02-15",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Westlake Police Department Upgrades to digiTICKET eCitation to Improve Efficiency and Traffic Safety",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2018-01-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "City of New Orleans Deploys digiTICKET Electronic Ticketing Solution to Improve Traffic and Municipal Ticketing Processes",
    "kind": "contract",

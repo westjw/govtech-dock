@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2023-05-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Join Us for the 2023 HCTC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.systeminnovators.com/resources/join-us-for-the-2023-hctc"
+  },
+  {
+   "date": "2023-05-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "INovah 2.70 Launches with PCI-SSF Validation",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.systeminnovators.com/resources/inovah-2.70-launches-with-pci-ssf-validation"
+  },
+  {
+   "date": "2022-03-31",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Cook County Expands iNovah Impact with New Departmental Expansion",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.systeminnovators.com/resources/cook-county-expands-inovah-impact-with-new-departmental-expansion"
+  },
+  {
+   "date": "2022-03-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Make the Shift to the Cloud",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.systeminnovators.com/resources/make-the-shift-to-the-cloud"
+  },
+  {
+   "date": "2022-03-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Top Reasons to Get Excited for iNovah SecureCloud",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.systeminnovators.com/resources/top-reasons-to-get-excited-for-inovah-securecloud"
+  },
+  {
+   "date": "2022-01-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "City of Kent Updates Payment Options with iNovah",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://www.systeminnovators.com/resources/city-of-kent-updates-payment-options-with-inovah"
+  },
+  {
+   "date": "2021-04-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Governments Must Do to Reduce Reconciliation Efforts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.systeminnovators.com/resources/what-governments-must-do-to-reduce-reconciliation-efforts"
+  },
+  {
+   "date": "2020-02-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Fort Worth Introduces New iNovah Integration",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://www.systeminnovators.com/resources/city-of-fort-worth-introduces-new-inovah-integration"
+  },
+  {
+   "date": "2019-05-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Secure Payments for GovTech with iNovah",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.systeminnovators.com/resources/secure-payments-for-govtech-with-inovah"
+  },
+  {
+   "date": "2019-04-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Ft. Worth Integrates iNovah with Accela",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.systeminnovators.com/resources/ft.-worth-integrates-inovah-with-accela"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "System Innovators sells inovah, revenue management and cashiering software that consolidates payment channels and revenue streams across a government enterprise. The homepage presents the product as a central place to manage payments and receivable systems, and as a hub for revenue activity that reduces reconciliation hours and manual general ledger updates. Integration options on the homepage run from real-time interfaces to file imports and main-frame integration.",

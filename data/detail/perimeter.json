@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-03",
    "headline": "Perimeter and Everbridge Partnership Streamlines Evacuation Notifications for Emergency Managers",
    "kind": "press",
@@ -29,12 +29,21 @@
   },
   {
    "date": "2025-06-09",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Walton County, Florida launches Perimeter Map for hurricane season and emergency response",
    "kind": "contract",
    "kind_rule": "County, Florida launches",
    "url": "https://perimeterplatform.com/newsroom/walton-co-hurricane-season"
+  },
+  {
+   "date": "2025-06-09",
+   "date_source": "index-text",
+   "first_seen": "2026-09-05",
+   "headline": "Perimeter featured for Incline Village evacuation drill on KOLO-TV news",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://perimeterplatform.com/newsroom/perimeter-featured-for-incline-village-evacuation-drill-on-kolo-tv-news"
   },
   {
    "date": "2025-04-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://perimeterplatform.com/blog/emergency-mapping-software"
-  },
-  {
-   "date": "2024-03-12",
-   "date_source": "near-h1",
-   "first_seen": "2026-12-05",
-   "headline": "Emergency Evacuation Software: 2024 Buyer\u2019s Guide for Public Safety Organizations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://perimeterplatform.com/blog/emergency-evacuation-software"
   }
  ],
  "profile": {

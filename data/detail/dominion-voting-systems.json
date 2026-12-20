@@ -1,4 +1,42 @@
 {
+ "news": [
+  {
+   "date": "2026-10-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Introducing Poll Workers Are U.S.",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://libertyvote.com/introducing-poll-workers-are-u-s/"
+  },
+  {
+   "date": "2026-02-04",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Liberty Vote Founder Scott Leiendecker Joins Arch City Report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://libertyvote.com/liberty-vote-founder-scott-leiendecker-joins-arch-city-report/"
+  },
+  {
+   "date": "2025-10-23",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "KMOX: \u2018I\u2019ve been in their shoes\u2019: St. Louisan who bought Dominion hopes to rebuild trust in America\u2019s elections",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://libertyvote.com/kmox-ive-been-in-their-shoes-st-louisan-who-bought-dominion-hopes-to-rebuild-trust-in-americas-elections/"
+  },
+  {
+   "date": "2025-10-23",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Op-Ed: Liberty Vote \u2013 A New Chapter in American Election Technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://libertyvote.com/op-ed-liberty-vote-a-new-chapter-in-american-election-technology/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "The company sells election technology, and states its aim as delivering systems that are transparent, secure, accessible and reliable. Its site says the business was formed through the acquisition of Dominion Voting Systems and now trades as Liberty Vote. It describes itself as an American-owned nonpartisan election technology company.",

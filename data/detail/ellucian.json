@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Artificial Intelligence, Migration and Modernization, Student Information Systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ellucian.com/blog/what-student-information-system-higher-ed"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Heroes of Higher Ed",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ellucian.com/blog/heroes-higher-ed-tom-kruse-loras-college"
+  },
+  {
    "date": "2026-12-14",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Institutional Success Through a Central Workspace",
    "kind": "press",
@@ -11,7 +29,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Student Success and Retention, Thought Leadership",
    "kind": "press",
@@ -19,22 +37,22 @@
    "url": "https://www.ellucian.com/blog/student-retention-institutional-transformation"
   },
   {
-   "date": "2026-12-09",
-   "date_source": "index-text",
-   "first_seen": "2026-12-04",
-   "headline": "Artificial Intelligence, Thought Leadership",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ellucian.com/blog/before-you-buy-ai-for-higher-education-12-questions-every-institution-should-ask"
-  },
-  {
    "date": "2026-12-08",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "How Institutions Use Engagement Scoring to Strengthen Alumni Connections",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ellucian.com/blog/universities-strengthen-alumni-connections-engagement-scoring"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Artificial Intelligence, Thought Leadership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ellucian.com/blog/before-you-buy-ai-for-higher-education-12-questions-every-institution-should-ask"
   },
   {
    "date": "2026-12-01",
@@ -55,8 +73,8 @@
    "url": "https://www.ellucian.com/blog/ellucian-marketplace-pre-built-integrations-higher-ed"
   },
   {
-   "date": "2026-11-12",
-   "date_source": "index-text",
+   "date": "2026-11-09",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "By Dr. Warren Hilton",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ellucian.com/blog/fighting-every-student-dr-darla-keel"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "index-text",
-   "first_seen": "2026-10-26",
-   "headline": "Artificial Intelligence, Data Security and Privacy",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ellucian.com/blog/cybersecurity-awareness-month-key-insights-universities"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Shifting Mindsets: Turning Internal Roadblocks Into Academic Success",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ellucian.com/blog/overcoming-barriers-academic-success"
   }
  ],
  "profile": {

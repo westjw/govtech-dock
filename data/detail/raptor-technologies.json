@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "6 Common School Visitor Challenges and How to Handle Them",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-16",
    "headline": "Raptor Report: Student Behavior Is the Top Reason School Staff Use Team Assist",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-10",
    "headline": "Key Strategies for K-12 Parent-Student Reunification",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-10",
    "headline": "Raptor Alert Integrates with Brivo to Help Secure Schools by Linking Emergency Response and Door Control",
    "kind": "product",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "Raptor Launches Three Platform Tiers to Help Schools Keep Their Safety Goals on Track as Budgets Tighten",
    "kind": "product",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Rethinking How Schools Manage Student Movement",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-19",
    "headline": "K-12 Accident and Injury Trend Data for Better Incident Prevention",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-11-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-11",
    "headline": "K-12 Safety Drill Guidance for Autistic Students",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-03",
    "headline": "How Schools Can Address Online Grooming and Radicalization",
    "kind": "press",

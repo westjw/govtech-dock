@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Meet the ChatGPT College Planner, a new player in student recruitment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.terminalfour.com/blog/posts/meet-the-chatgpt-college-planner-a-new-player-in-student-recruitment.html"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.terminalfour.com/blog/posts/the-hidden-cost-of-outdated-content-on-university-websites.html"
-  },
-  {
-   "date": "2026-09-11",
-   "date_source": "time",
-   "first_seen": "2026-09-11",
-   "headline": "AI Recommendations: The trust gap your website can't fill alone",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.terminalfour.com/blog/posts/ai-recommendations-the-trust-gap-your-website-cant-fill-alone.html"
   }
  ],
  "profile": {

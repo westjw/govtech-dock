@@ -1,4 +1,51 @@
 {
+ "news": [
+  {
+   "date": "2026-11-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Visit CUES At WWETT 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cuesinc.com/news/visit-cues-at-wwett-2027-news-post"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "I&I: Types of Rehab Products and What They\u2019re Used For",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cuesinc.com/news/i-i-types-of-rehab-products-and-what-they-re-used-for"
+  },
+  {
+   "date": "2026-09-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Buyer\u2019s Guide to Sewer Inspection Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cuesinc.com/news/the-buyer-s-guide-to-sewer-inspection-software"
+  },
+  {
+   "date": "2026-09-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Are Consent Decrees? How to Respond to Municipal Pipeline & Water",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cuesinc.com/news/what-are-consent-decrees-how-to-respond-to-municipal-pipeline-water-treatment-issues"
+  },
+  {
+   "date": "2026-06-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "CUES is Now an Approved Supplier Through Canoe Procurement Canada",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cuesinc.com/news/cues-is-now-an-approved-supplier-through-canoe-procurement-canada"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "CUES sells equipment and software for inspecting and rehabilitating sewer pipes. Alongside cameras, cutters and transporters, the company keeps pre-built, demo and trade-in vehicles on hand for quick delivery.",

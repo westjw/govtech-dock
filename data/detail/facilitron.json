@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Benefits of Digital Project Registration for Developers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.facilitron.com/resources/news/benefits-of-digital-project-registration"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Calculate School Impact Fees?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.facilitron.com/resources/news/how-to-calculate-school-impact-fees"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Level 1, Level 2, and Level 3 Developer Fees Explained",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.facilitron.com/resources/news/level-1-2-3-developer-fees"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The School Developer Fee Process: From Project Planning to Payment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.facilitron.com/resources/news/school-developer-fee-process"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Is a School Impact Fee?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.facilitron.com/resources/news/what-is-a-school-impact-fee"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -62,51 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.facilitron.com/resources/news/back-to-school-checklist-2026"
-  },
-  {
-   "date": "2026-08-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "California School Developer Fee Rate Changes: 2026 Update and What to Expect in 2028",
-   "kind": "product",
-   "kind_rule": "Update",
-   "url": "https://www.facilitron.com/resources/news/california-school-developer-fee-rate-changes"
-  },
-  {
-   "date": "2026-08-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Developer Fee Inflation Adjustment Explained",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.facilitron.com/resources/news/developer-fee-inflation-adjustment-explained"
-  },
-  {
-   "date": "2026-08-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Common Mistakes That Delay School Project Registration",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.facilitron.com/resources/news/common-mistakes-that-delay-school-project-registration"
-  },
-  {
-   "date": "2026-07-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Types of Maintenance Strategies: Comparison Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.facilitron.com/resources/news/types-of-maintenance-strategies-comparison-guide"
-  },
-  {
-   "date": "2026-07-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Facilitron University 6 to Convene National Leaders on School Facility Stewardship",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.facilitron.com/resources/news/a-turning-point-for-public-school-facilities"
   }
  ],
  "profile": {

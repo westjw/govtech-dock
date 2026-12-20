@@ -1,66 +1,430 @@
 {
-  "date": "2026-12-19",
-  "previous": "2026-12-18",
+  "date": "2026-12-20",
+  "previous": "2026-12-19",
   "changes": [
     {
-      "company": "PeerConnect",
-      "id": "peerconnect",
+      "company": "Routeware",
+      "id": "routeware",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive - Municipalities"
+    },
+    {
+      "company": "Recycle Track Systems (RTS)",
+      "id": "recycle-track-systems",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Strategic Partnership Manager (Key only"
+    },
+    {
+      "company": "Urban SDK",
+      "id": "urban-sdk",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive"
+    },
+    {
+      "company": "Klir",
+      "id": "klir",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Manager, Business Development only"
+    },
+    {
+      "company": "GovInvest (TrueComp)",
+      "id": "govinvest",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive"
+    },
+    {
+      "company": "Holly",
+      "id": "holly",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "RecDesk",
+      "id": "recdesk",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive (New Business) -"
+    },
+    {
+      "company": "Vermont Systems",
+      "id": "vermont-systems",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive (New Business) -"
+    },
+    {
+      "company": "TeamSideline",
+      "id": "teamsideline",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Edulog",
+      "id": "edulog",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "ParentSquare",
+      "id": "parentsquare",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Manager, Customer Success (A+) only"
+    },
+    {
+      "company": "Eventeny",
+      "id": "eventeny",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Sales & Business Development Manag"
+    },
+    {
+      "company": "Eproval",
+      "id": "eproval",
       "from": "Yes",
       "to": "Unknown",
-      "note": "network error: robots.txt on firstrespon"
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "Alltus",
+      "id": "just-appraised",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive"
+    },
+    {
+      "company": "SDL (Spatial Data Logic)",
+      "id": "sdl",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive, New Business (S"
+    },
+    {
+      "company": "RollKall",
+      "id": "rollkall",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Regional Sales Director"
+    },
+    {
+      "company": "three+one",
+      "id": "three-one",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Senior Business Development Office only"
+    },
+    {
+      "company": "GovPilot",
+      "id": "govpilot",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive, New Business (S"
+    },
+    {
+      "company": "Bamboo Health",
+      "id": "bamboo-health",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Bamboo Bridge Strategic Account Ma"
+    },
+    {
+      "company": "Citylogix",
+      "id": "citylogix",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Responsable de la r\u00e9ussite client  only"
+    },
+    {
+      "company": "MSAB",
+      "id": "msab",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "EPIC iO",
+      "id": "epic-io",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Business Development Supervisor only"
+    },
+    {
+      "company": "HomeWAV",
+      "id": "homewav",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "InVita Healthcare Technologies",
+      "id": "invita-healthcare-technologies",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Sentrycs",
+      "id": "sentrycs",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "PSTrax",
+      "id": "pstrax",
+      "from": "Yes",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Connixt",
+      "id": "connixt",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "Blue Voice",
+      "id": "blue-voice",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "Longeye",
+      "id": "longeye",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Enterprise Account Executive"
+    },
+    {
+      "company": "MCM Technology LLC",
+      "id": "mcm-technology-llc",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Regional Sales Manager - Midwest"
+    },
+    {
+      "company": "Evluma",
+      "id": "evluma",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
     },
     {
       "company": "Landis+Gyr",
       "id": "landis-gyr",
-      "from": "Yes",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Area Sales Manager (United States (Rem)"
+    },
+    {
+      "company": "AccessE11",
+      "id": "accesse11",
+      "from": "None found",
       "to": "Unknown",
-      "note": "network error: robots.txt on careers.lan"
+      "note": "page too small - likely JS-rendered"
     },
     {
-      "company": "Springbrook Software",
-      "id": "springbrook-software",
-      "from": "Yes",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Gainwell Technologies",
-      "id": "gainwell-technologies",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "PBM Clinical Account Manager (CT, US)"
-    },
-    {
-      "company": "Alertus Technologies",
-      "id": "alertus-technologies",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Account Manager (Baltimore, MD)"
-    },
-    {
-      "company": "NEC Software Solutions",
-      "id": "nec-software-solutions",
+      "company": "JustFOIA",
+      "id": "justfoia",
       "from": "Unknown",
       "to": "Sales (non-AE)",
-      "note": "sales roles, none AE"
+      "note": "Sales Development Representative only"
     },
     {
-      "company": "Playon",
-      "id": "playon",
+      "company": "Journal Technologies",
+      "id": "journal-technologies",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Director of Solutions Architecture only"
+    },
+    {
+      "company": "Campspot",
+      "id": "campspot",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Director, Customer Success only"
+    },
+    {
+      "company": "Embross",
+      "id": "embross",
       "from": "Yes",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "EnergyCAP",
+      "id": "energycap",
+      "from": "Unknown",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "Goalbook",
-      "id": "goalbook",
+      "company": "OpusXenta",
+      "id": "opusxenta",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "network error: robots.txt on byond.cloud"
+    },
+    {
+      "company": "Labrie Group",
+      "id": "labrie-group",
       "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "Open Point",
+      "id": "open-point",
+      "from": "Unknown",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "Tango Tango Inc",
-      "id": "tango-tango-inc",
+      "company": "Aquanuity, Inc.",
+      "id": "aquanuity-inc",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "SwiftComply",
+      "id": "swiftcomply",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Modern Campus",
+      "id": "modern-campus",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Business Development Representativ only"
+    },
+    {
+      "company": "Onflo",
+      "id": "onflo",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive, Mid-Market"
+    },
+    {
+      "company": "GIS WebTech",
+      "id": "gis-webtech",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "network error: robots.txt on giswebtech."
+    },
+    {
+      "company": "SchoolAI",
+      "id": "schoolai",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Altumint, Inc.",
+      "id": "altumint-inc",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "network error: robots.txt on altumint.co"
+    },
+    {
+      "company": "Argyle",
+      "id": "argyle",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "smarty",
+      "id": "smarty",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive (SMB)"
+    },
+    {
+      "company": "Orchestry",
+      "id": "orchestry",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Senior Account Executive - US"
+    },
+    {
+      "company": "LawVu",
+      "id": "lawvu",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Pear Suite",
+      "id": "pear-suite",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Givebacks",
+      "id": "givebacks",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "District Account Executive"
+    },
+    {
+      "company": "Divot Assets",
+      "id": "divot-assets",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "Tecore",
+      "id": "tecore",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "Noteworthy AI",
+      "id": "noteworthy-ai",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Electrical Grid Monitoring",
+      "id": "electrical-grid-monitoring",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "Abre",
+      "id": "abre",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "CodeHS",
+      "id": "codehs",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive"
+    },
+    {
+      "company": "Closure",
+      "id": "closure",
       "from": "Unknown",
       "to": "Yes",
       "note": "AE-type role (page scan) [page scan - verify]"

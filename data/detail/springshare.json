@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Gear Up for 2027 with Springshare",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.springshare.com/2026/12/gear-up-for-2027-with-springshare"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "New Year, New LibCal",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.springshare.com/2026/12/new-year-new-libcal"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Code Release: New Features Coming Your Way!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.springshare.com/2026/12/code-release-new-features-coming-your-way"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Did You Put Bootstrap 5 on the Back Burner?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.springshare.com/2026/12/did-you-put-bootstrap-5-on-the-back-burner"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Springshare Training 2026: The Year in Learning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.springshare.com/2026/12/springshare-training-2026-the-year-in-learning"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "SpringyCamp for All Libraries Recap",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.springshare.com/2026/12/springycamp-for-all-libraries-recap"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Tales From the Co-Op: November Exchanges",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.springshare.com/2026/11/tales-from-the-co-op-november-exchanges"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Library Notices That Your Patrons Can Respond To",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.springshare.com/2026/11/library-notices-your-patrons-can-respond-to"
+  },
+  {
+   "date": "2026-11-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Support Job Seekers This Season with Careershift",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.springshare.com/2026/11/support-job-seekers-this-season-with-careershift"
+  },
+  {
+   "date": "2026-11-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "End of Year Prep + Springshare Holiday Schedule",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.springshare.com/2026/11/end-of-year-prep-springshare-holiday-schedule"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Springshare sells cloud software built for libraries, spanning subject guides, websites, calendars, room booking, virtual reference, forms and data analysis. The product list on the homepage includes LibGuides for content management, LibCal for event calendars and room reservations, LibAnswers for chat and FAQs, LibStaffer for staff scheduling and LibInsight for data collection.",

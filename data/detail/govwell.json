@@ -46,15 +46,6 @@
    "url": "https://www.govwell.com/resources/perinton-new-york"
   },
   {
-   "date": "2026-12-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "What Is a Certificate of Occupancy?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.govwell.com/resources/what-is-a-certificate-of-occupancy"
-  },
-  {
    "date": "2026-10-26",
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
@@ -82,31 +73,40 @@
    "url": "https://www.govwell.com/resources/what-is-community-development-software"
   },
   {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Four Things Municipal Permitting Software Gets Wrong About Special Districts",
+   "date": "2026-09-22",
+   "date_source": "index-text",
+   "first_seen": "2026-09-28",
+   "headline": "What Is a Certificate of Occupancy?",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.govwell.com/resources/special-district-software"
+   "url": "https://www.govwell.com/resources/what-is-a-certificate-of-occupancy"
   },
   {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Government Software Request for Proposal (RFP) Guide for Community Development Departments",
+   "date": "2026-09-09",
+   "date_source": "index-text",
+   "first_seen": "2026-09-09",
+   "headline": "Twinsburg, Ohio Issues Building Permits in 2 Days",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.govwell.com/resources/the-government-software-request-for-proposal-rfp-guide"
+   "url": "https://www.govwell.com/resources/twinsburg-ohio-issues-building-permits-in-2-days"
   },
   {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How Florida HB 803 Changes Building Permits",
+   "date": "2026-09-09",
+   "date_source": "index-text",
+   "first_seen": "2026-09-09",
+   "headline": "Perinton, New York is Setting a New Standard for Permitting",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.govwell.com/resources/how-florida-hb-803-changes-building-permits"
+   "url": "https://www.govwell.com/resources/perinton-new-york-is-setting-a-new-standard-for-permitting"
+  },
+  {
+   "date": "2026-09-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Hands-on support cut planning turnaround by 33%",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govwell.com/resources/case-study-deployment"
   }
  ],
  "profile": {

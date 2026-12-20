@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-05-29",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Preparing EMS Agencies for Large-Scale International Events: Lessons from the FIFA World Cup, Qatar 2022",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2025-09-19",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "A Year of Success with Protocol 41: How Four Centers Are Using It to Promote Compassion, Connection, and Change",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2025-09-12",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Answering the Call: How Protocol 41 Is Transforming Suicide Prevention in Emergency Dispatch",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2025-08-06",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "AI SkillLab: How It Works and How to Make it Work for Your Agency",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2025-02-14",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "5 Emergency Call Center Best Practices",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2025-02-14",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "What is a PSAP? (Public Safety Answering Point)",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2025-01-09",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "4 Fire Dispatch Updates in FPDS v8.0 You Won\u2019t Want To Miss",
    "kind": "product",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2024-12-04",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Fire Department Calltaking Systems: Full Guide",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2024-11-06",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "911 Software Your Communications Center Needs",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2024-10-03",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "How to Support Our Heroes (And Their Hounds)",
    "kind": "press",

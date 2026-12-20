@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Routeware 2026 in Review, How 100 Customer Visits Shaped Our Year",
    "kind": "press",

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Navigating Perpetual Change: Higher Education IT Outlook for 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.appsanywhere.com/blog/navigating-perpetual-change-higher-education-it-outlook-for-2027"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "index-text",
    "first_seen": "2026-12-07",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.appsanywhere.com/blog/appsanywhere-3-6-bringing-software-access-closer-to-learning"
-  },
-  {
-   "date": "2026-05-21",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "AppsAnywhere Selected by The Ohio State University College of Engineering to Power BYOD Initiative and Expand Flexible, Student-First Software Access",
-   "kind": "contract",
-   "kind_rule": "Selected by",
-   "url": "https://www.appsanywhere.com/blog/appsanywhere-selected-by-the-ohio-state-university-college-of-engineering-to-power-byod-initiative-and-expand-flexible-student-first-software-access"
   }
  ],
  "profile": {

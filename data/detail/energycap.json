@@ -1,10 +1,19 @@
 {
  "news": [
   {
-   "date": "2026-12-14",
+   "date": "2026-12-18",
    "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Consumption vs. demand: what\u2019s the difference between kWh and kW?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.energycap.com/blog/consumption-vs-demand-whats-the-difference/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "card-date",
    "first_seen": "2026-12-15",
-   "headline": "The CAP in EnergyCAP: why cost avoidance is in our name",
+   "headline": "The CAP in EnergyCAP",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.energycap.com/blog/cap-in-energycap-cost-avoidance/"
@@ -31,7 +40,7 @@
    "date": "2026-11-16",
    "date_source": "index-text",
    "first_seen": "2026-11-16",
-   "headline": "Data centers and your electric bill: who really pays?",
+   "headline": "Data centers and your electric bill",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.energycap.com/blog/data-centers-electric-bill/"
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.energycap.com/blog/time-savings-for-facilities-teams/"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Catalyst Converge 2026 recap: our 20th Catalyst and the Insights launch",
-   "kind": "product",
-   "kind_rule": "launch",
-   "url": "https://www.energycap.com/blog/catalyst-converge-2026-recap/"
   }
  ],
  "profile": {

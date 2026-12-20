@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Happens When SUD Providers Rethink the Rules of Engagement?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cantatahealth.com/resource/blog/what-happens-when-sud-providers-rethink-the-rules-of-engagement/"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://cantatahealth.com/resource/blog/the-99-problem-and-rethinking-behavioral-health-consumer-engagement/"
-  },
-  {
-   "date": "2026-04-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Cantata Health Solutions Breaks Barriers in Behavioral Health at NatCon26",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cantatahealth.com/resource/news/cantata-health-solutions-breaks-barriers-in-behavioral-health-at-natcon26/"
   }
  ],
  "profile": {

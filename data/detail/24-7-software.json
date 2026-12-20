@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Maximizing the Off-Season: A Strategic Approach to College Athletics Maintenance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.247software.com/blog/the-off-season-isnt-downtime-preparing-college-athletics-facilities-for-whats-next"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "near-h1",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.247software.com/blog/why-data-driven-kpis-are-transforming-venue-operations"
-  },
-  {
-   "date": "2026-05-12",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "UC 2026: Elevating Operational Excellence Through Peer Learning and Innovation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.247software.com/blog/uc-2026-elevating-operational-excellence-through-peer-learning-and-innovation"
   }
  ],
  "profile": {

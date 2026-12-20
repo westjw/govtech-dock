@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Heathrow selects Boldyn Networks for major 5G connectivity transformation across all terminals",
+   "kind": "contract",
+   "kind_rule": "selects",
+   "url": "https://www.boldyn.com/news/heathrow-selects-boldyn-networks-for-major-5g-connectivity-transformation-across-all-terminals"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Fort Riley and University of Alaska Fairbanks honored with 2026 Army Community Partnership Award for innovative barracks Wi-Fi program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boldyn.com/news/2026-army-community-partnership-award"
+  },
+  {
    "date": "2026-12-14",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Boldyn Networks becomes official digital infrastructure sponsor of Pallacanestro Cant\u00f9",
    "kind": "press",
@@ -38,7 +56,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Verizon and Boldyn Networks expand 5G connectivity across critical New York City Subway tunnels",
    "kind": "press",
@@ -56,7 +74,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Charlotte Hornets scale cellular 5G connectivity across Spectrum Center and new Novant Health Performance Center with Boldyn Networks",
    "kind": "press",
@@ -65,7 +83,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "Viterbo chooses Boldyn Networks to monitor the environment and plan the city of the future",
    "kind": "contract",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.boldyn.com/blog/your-students-will-never-thank-you-for-the-wi-fi-but-theyll-notice-when-it-fails"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "index-text",
-   "first_seen": "2026-11-05",
-   "headline": "86% of students face campus connectivity issues, but just one in five report problems to IT",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.boldyn.com/news/2026-student-connectivity-experience-report-released"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-11-04",
-   "headline": "Smart City Roma appoints Brendan O\u2019Reilly as Chairman of the Board",
-   "kind": "leadership",
-   "kind_rule": "appoints",
-   "url": "https://www.boldyn.com/news/smart-city-roma-appoints-brendan-oreilly-as-chairman-of-the-board"
   }
  ],
  "profile": {

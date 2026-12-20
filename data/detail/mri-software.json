@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What is gross rent multiplier? GRM formula, examples, and what a good GRM looks like",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mrisoftware.com/blog/what-is-gross-rent-multiplier-grm-formula-examples/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Facilities management: What if maintenance started without something breaking?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mrisoftware.com/blog/facilities-management-what-if-maintenance-started-without-something-breaking/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Black Friday boosts US mall traffic as downtowns sustain November growth",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mrisoftware.com/blog/black-friday-boosts-us-mall-traffic-as-downtowns-sustain-november-growth/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What is effective rent? Meaning, formula, and how to calculate net effective rent",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mrisoftware.com/blog/what-is-effective-rent-calculation/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mrisoftware.com/blog/black-friday-brings-the-crowds-heres-how-us-retailers-can-make-the-most-of-them/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "1,200 properties validated in four weeks: How a nationwide automotive retailer strengthened audit readiness at scale",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.mrisoftware.com/resources/1200-properties-validated-in-four-weeks-how-a-nationwide-automotive-retailer-strengthened-audit-readiness-at-scale/"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "ASC 842 lease modification guide: Accounting, examples, and amendment workflows",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.mrisoftware.com/blog/key-factors-consider-lease-modification-accounting/"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "time",
-   "first_seen": "2026-11-19",
-   "headline": "What is a triple net lease (NNN)? Meaning, examples, and how it works",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.mrisoftware.com/blog/what-is-a-triple-net-lease-nnn/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "How to choose a property management company: Criteria, questions, and red flags",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.mrisoftware.com/blog/how-to-find-a-property-manager/"
   }
  ],
  "profile": {

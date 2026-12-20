@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Global Traffic Management with DNS GSLB: Improving App Availability and Resilience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://efficientip.com/blog/global-traffic-management-dns-gslb/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://efficientip.com/blog/dns-resolver-logs-ai-governance/"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-05",
-   "headline": "DNS TTL Strategy: Caching, Failover and Change",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://efficientip.com/blog/dns-ttl-strategy/"
   }
  ],
  "profile": {

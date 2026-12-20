@@ -1,8 +1,35 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How does doxy.me make money?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://doxy.me/media/how-doxy-me-makes-money"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The hidden costs of free telehealth, and when free is enough",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://doxy.me/media/hidden-costs-of-free-telehealth"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What does setting up doxy.me actually involve?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://doxy.me/media/doxy-me-implementation"
+  },
+  {
    "date": "2026-12-10",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "How much of the integration lands on your IT team?",
    "kind": "press",
@@ -11,7 +38,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Interstate licensure compacts: PSYPACT, Counseling, Social Work, and IMLC",
    "kind": "press",
@@ -20,7 +47,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Doxy.me Free vs. Premium: Which plan do you need?",
    "kind": "press",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "http://doxy.me/media/reduce-telehealth-no-shows"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "card-date",
-   "first_seen": "2026-11-10",
-   "headline": "Best telehealth platforms for therapists in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "http://doxy.me/media/best-telehealth-platforms-for-therapists"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "card-date",
-   "first_seen": "2026-11-05",
-   "headline": "Best free telehealth platforms: What\u2019s included and where free ends",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "http://doxy.me/media/best-free-telehealth-platforms"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "card-date",
-   "first_seen": "2026-11-03",
-   "headline": "Browser-based vs. app-based telehealth",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "http://doxy.me/media/browser-based-vs-app-based-telehealth"
   }
  ],
  "profile": {

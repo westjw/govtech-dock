@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "The Gamified Passes That Have Been a Game Changer for Downtown Delray Beach: How Their Team Generated More Than 17,000 Sign-Ups in Two Years",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bandwango.com/resources/the-gamified-passes-that-have-been-a-game-changer-for-downtown-delray-beach-how-their-team-generated-more-than-17-000-sign-ups-in-two-years"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How to Strengthen College Town Business Partnerships",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bandwango.com/resources/how-to-strengthen-college-town-business-partnerships"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "index-text",
    "first_seen": "2026-12-11",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bandwango.com/resources/the-great-gilbert-gourd-hunt-is-an-award-winning-initiative-thats-driving-traffic-to-downtown-businesses-every-fall"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "index-text",
-   "first_seen": "2026-10-24",
-   "headline": "Visit Abingdon\u2019s Wolf Hunt Proves Small DMOs Can Get Big Results With Digital Passes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bandwango.com/resources/visit-abingdons-wolf-hunt-proves-small-dmos-can-get-big-results-with-digital-passes"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-16",
-   "headline": "More Ways to Make Your Next Campaign Count: New Bandwango Features and Ideas to Try",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bandwango.com/resources/more-ways-to-make-your-next-campaign-count-new-bandwango-features-and-ideas-to-try"
   }
  ],
  "profile": {

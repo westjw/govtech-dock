@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2023-06-07",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Another important achievement for our company",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2019-10-14",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Aesys is ready for Brussels: Busworld 2019 is just around the corner.",
    "kind": "press",

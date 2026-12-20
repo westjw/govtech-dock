@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-10-13",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Govinity Tenure: Boards and Commissions Management, Live in Communities Across the Nation",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-10-13",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Alachua County Goes Live County-Wide with Govinity",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-07-20",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Alachua County, Florida Goes Live with Govinity Tenure, Marking First Major Milestone in County-Wide Legislative Management Modernization",
    "kind": "contract",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-06-22",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "City of Salina, Kansas Goes Live with Govinity AgendaCycle and Tenure",
    "kind": "contract",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-06-15",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "AI where it matters: our approach to AI in government",
    "kind": "press",

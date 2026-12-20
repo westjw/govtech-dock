@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-10-12",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "TIBA Parking Systems North America Appoints Jordan Schware",
    "kind": "leadership",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-10-12",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "TIBA Parking Systems North America Appoints Jordan Schware",
    "kind": "leadership",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-10-12",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "A Milestone Achievement at Houston Airport System",
    "kind": "press",

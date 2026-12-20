@@ -1,7 +1,7 @@
 {
  "news": [
   {
-   "date": "2026-12-03",
+   "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "5 steps to a successful Lotus Notes migration",
@@ -10,7 +10,7 @@
    "url": "https://www.outsystems.com/blog/posts/lotus-notes-migration"
   },
   {
-   "date": "2026-12-03",
+   "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Introducing the OutSystems EU Sovereign Cloud",
@@ -19,7 +19,7 @@
    "url": "https://www.outsystems.com/blog/posts/eu-sovereign-cloud"
   },
   {
-   "date": "2026-12-03",
+   "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "EdgeIQ and OutSystems: Accelerating Industry 4.0 outcomes",
@@ -28,13 +28,76 @@
    "url": "https://www.outsystems.com/blog/posts/edgeiq-outsystems-alliance"
   },
   {
-   "date": "2026-12-03",
+   "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "What\u2019s next for agentic AI? Our execs have 2027 AI predictions",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.outsystems.com/blog/posts/ai-predictions"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-18",
+   "headline": "AI sovereignty for your agents: Where should they live?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.outsystems.com/blog/posts/ai-sovereignty-self-hosted-runtime"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-28",
+   "headline": "The future of enterprise AI is Agentic Systems Engineering",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.outsystems.com/blog/posts/enterprise-ai-future"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-28",
+   "headline": "A new generation of mobile development: Capacitor on ODC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.outsystems.com/blog/posts/mobile-app-development-capacitor-odc"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "ODC Gmail integration: APIs save the day",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.outsystems.com/blog/posts/gmail-apis-odc"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-28",
+   "headline": "Beyond accuracy: Architecting performant, cost-efficient agentic AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.outsystems.com/blog/posts/cost-efficient-agentic-ai-architecture"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-28",
+   "headline": "How OutSystems is evolving to give enterprises leverage and digital sovereignty in the AI era",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.outsystems.com/blog/posts/outsystems-enterprise-agentic-ai-governance"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-28",
+   "headline": "How to build an agentic AI enterprise: Strategies that work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.outsystems.com/blog/posts/agentic-ai-strategies-that-work"
   },
   {
    "date": "2026-12-03",
@@ -44,69 +107,6 @@
    "kind": "product",
    "kind_rule": "unveils",
    "url": "https://www.outsystems.com/blog/posts/agentic-legacy-modernization"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "AI sovereignty for your agents: Where should they live?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.outsystems.com/blog/posts/ai-sovereignty-self-hosted-runtime"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "The future of enterprise AI is Agentic Systems Engineering",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.outsystems.com/blog/posts/enterprise-ai-future"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "A new generation of mobile development: Capacitor on ODC",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.outsystems.com/blog/posts/mobile-app-development-capacitor-odc"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-05",
-   "headline": "Using custom AI models with Ollama and OutSystems",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.outsystems.com/blog/posts/custom-ai-model-ollama/"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-01",
-   "headline": "ODC Gmail integration: APIs save the day",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.outsystems.com/blog/posts/gmail-apis-odc"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Operationalizing agentic AI in manufacturing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.outsystems.com/blog/posts/operationalizing-agentic-ai-manufacturing"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Industry Solutions: Introducing Agentic First Notice of Loss",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://www.outsystems.com/blog/posts/introducing-outsystems-agentic-first-notice-of-loss"
   }
  ],
  "profile": {

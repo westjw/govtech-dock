@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "QR codes that open training videos at the machine",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.panopto.com/blog/qr-codes-that-open-training-videos-at-the-machine/"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.panopto.com/news/partners-with-te-hiku-media-te-reo-maori-captioning-aotearoa/"
-  },
-  {
-   "date": "2026-09-23",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Panopto launches new ways to find, study, and use knowledge captured in video",
-   "kind": "product",
-   "kind_rule": "launches",
-   "url": "https://www.panopto.com/news/panopto-launches-new-ways-to-find-study-and-use-knowledge-captured-in-video/"
   }
  ],
  "profile": {

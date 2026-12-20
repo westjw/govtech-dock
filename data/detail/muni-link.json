@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Utility Billing System Go-Live Checklist: 7 Controls That Protect Billing Accuracy at Cutover",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://muni-link.com/blog/utility-billing-system-go-live-checklist/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Makes a Utility Billing Implementation Easy: 5 Factors That Reduce Adoption Risk for Municipalities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://muni-link.com/blog/easy-utility-billing-implementation/"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-28",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://muni-link.com/blog/utility-customer-engagement-muni-link-communication-tools-mobile-apps/"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Proven Support Strategies That Deliver Superior Customer Success in Utility Billing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://muni-link.com/blog/best-utility-billing-software-customer-support/"
-  },
-  {
-   "date": "2026-10-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Strengthening Municipal Utility Collections with Muni-Link\u2019s Billing Efficiency",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://muni-link.com/blog/utility-billing-software-collections-payments/"
   }
  ],
  "profile": {

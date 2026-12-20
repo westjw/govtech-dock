@@ -1,6 +1,78 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What our EAB heard about scaling agents without losing trust",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://about.gitlab.com/blog/executive-advisory-board-scaling-agents-trust/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The NSPM-19 clock is running on your agency's code",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://about.gitlab.com/blog/nspm-19-clock-running-agency-code/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "GitLab.com now supports post-quantum SSH keys",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Amazon Ergo is now on GitLab Duo Agent Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://about.gitlab.com/blog/amazon-ergo-on-duo-agent-platform/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Cap daily AI spend so no one day or person maxes out your budget",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://about.gitlab.com/blog/gitlab-credits-cost-controls/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Go beyond the diff to catch breaking changes before they merge",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://about.gitlab.com/blog/code-review-lite-and-standard/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "GitLab Secret Scanning: Redesigned for speed, accuracy, and coverage",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://about.gitlab.com/blog/gitlab-secret-scanning/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Find and remove risky agent skills with Skill Analyzer",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://about.gitlab.com/blog/agent-skill-scanning/"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -35,78 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://about.gitlab.com/blog/gitlab-forrester-devops-wave-2026/"
-  },
-  {
-   "date": "2026-11-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-30",
-   "headline": "How to verify your GitLab Duo Agent Platform sandbox rules",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/verify-duo-agent-platform-sandbox-rules/"
-  },
-  {
-   "date": "2026-11-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-16",
-   "headline": "Como escalar o Git para a f\u00e1brica de software ag\u00eantica",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://about.gitlab.com/pt-br/blog/scaling-git-for-the-agentic-software-factory/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-25",
-   "headline": "Take on complex coding changes with Gemini 4 Neon on GitLab",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/gemini-4-neon-on-gitlab/"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "GitLab Dedicated: A go-live guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/gitlab-dedicated-a-go-live-guide/"
-  },
-  {
-   "date": "2026-11-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "Java4Shell: GitLab helps find and remediate a critical Java flaw",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/java4shell-critical-java-flaw-how-gitlab-helps/"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "The best way to use your coding agents with GitLab",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/coding-agents-with-gitlab/"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Rotate a leaked GitLab token and let GitLab Duo fix the code",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/secret-detection-token-rotate-and-fix/"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Turn Slack conversations into trusted software, faster",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/gitlab-slack-integration-for-software-factory/"
   }
  ],
  "profile": {

@@ -1,4 +1,42 @@
 {
+ "news": [
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Beatles Groundbreaking Catalogue Available Now to Stream on Hoopla Digital For the First Time",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://newsroom.hoopladigital.com/press-releases/the-beatles-groundbreaking-catalogue-available-now-to-stream-on-hoopla-digital-for-the-first-time/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Hoopla Digital Reveals How Pop Culture Shaped Library Borrowing in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://newsroom.hoopladigital.com/press-releases/hoopla-digital-reveals-how-pop-culture-shaped-library-borrowing-in-2026/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Hoopla Digital Named to Fast Company\u2019s Annual Brands That Matter List",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://newsroom.hoopladigital.com/press-releases/hoopla-digital-named-to-fast-companys-annual-brands-that-matter-list/"
+  },
+  {
+   "date": "2026-11-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Hoopla Digital Honored as Winner of 2026 Anthem Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://newsroom.hoopladigital.com/press-releases/hoopla-digital-honored-as-winner-of-2026-anthem-awards/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Hoopla lets public library patrons borrow audiobooks, eBooks, comics, movies, TV, magazines, and music through a screen of their choice using a library card. The service is the digital arm of Midwest Tape, which has long supplied entertainment media products to public libraries across North America. Hoopla also works with content providers, inviting them to add titles to its digital collection to reach library cardholders worldwide.",

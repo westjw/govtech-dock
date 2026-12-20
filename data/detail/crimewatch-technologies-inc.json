@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "ROAD CLOSED: the intersection of Garfield Ave. and Hwy 92 will be closed for the next several hours due to a motor vehicle accident",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/fl/volusia/deland-pd/42614/post/road-closed-intersection-garfield-ave-and-hwy-92-will-be-closed-next-several-hours-due-0"
+  },
+  {
    "date": "2026-12-19",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -17,6 +26,51 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://crimewatch.net/us/pa/franklin/chambersburg-pd/21193/post/thank-you-keystone-ford-and-keystone-rural-health-center"
+  },
+  {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "POLICE ACTIVITY DECEMBER 18, 2026!!!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/berks/wyomissing-pd/119038/post/police-activity-december-18-2026"
+  },
+  {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Woman back in custody after fleeing DeLand Police, VSO while handcuffed",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/fl/volusia/deland-pd/42614/post/woman-back-custody-after-fleeing-deland-police-vso-while-handcuffed"
+  },
+  {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Message from Chief Ruegg-December 19, 2026 - Parking Tickets Issued in Error",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/montgomery/hatboro-pd/260650/post/message-chief-ruegg-december-19-2026-parking-tickets-issued-error"
+  },
+  {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Burglary Suspect Apprehended in Luzerne County Following Failure to Appear in Court",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/lancaster/lancaster-twp-pd/299349/post/burglary-suspect-apprehended-luzerne-county-following-failure-appear-court"
+  },
+  {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "Lancaster Township Police Apprehend Suspect Wanted for Aggravated Assault and Strangulation Following Domestic Violence Investigation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/lancaster/lancaster-twp-pd/299349/post/lancaster-township-police-apprehend-suspect-wanted-aggravated-assault-and-strangulation"
   },
   {
    "date": "2026-12-18",
@@ -53,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://crimewatch.net/us/pa/berks/south-heidelberg-twp-pd/53263/post/shpd-participates-crime-alert-berks-countys-annual-shop-cop-event"
-  },
-  {
-   "date": "2026-12-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Run, run, as fast as you can!",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/chester/kennett-square-pd/14864/post/run-run-fast-you-can"
   }
  ],
  "profile": {

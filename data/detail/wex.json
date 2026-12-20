@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "The foundation behind a better benefits experience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wexinc.com/resources/blog/better-benefits-experience/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Which AP jargon should your team retire in 2027?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wexinc.com/resources/blog/which-ap-jargon-should-your-team-retire-in-2027/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "index-text",
    "first_seen": "2026-12-16",
@@ -8,6 +26,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wexinc.com/resources/blog/fleet-economic-outlook-2026-fuel-trends-and-2027-projections/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How do you switch AP payments to virtual cards? 5 steps",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wexinc.com/resources/blog/how-to-transition-to-virtual-cards-in-five-simple-steps/"
   },
   {
    "date": "2026-12-11",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wexinc.com/resources/blog/5-tips-help-your-employees-with-fsa-spend-down/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "index-text",
-   "first_seen": "2026-12-04",
-   "headline": "How do fuel cards work?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wexinc.com/resources/blog/how-do-company-gas-cards-work/"
-  },
-  {
-   "date": "2026-11-30",
-   "date_source": "index-text",
-   "first_seen": "2026-12-01",
-   "headline": "How to prepare your AP team for payment fraud",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wexinc.com/resources/blog/6-tips-for-protecting-your-business-from-cyber-attacks/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "index-text",
-   "first_seen": "2026-11-25",
-   "headline": "HDHP vs. PPO: Choose the health plan that's right for you",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wexinc.com/resources/blog/hdhp-vs-traditional-health-plan-ppo/"
   }
  ],
  "profile": {

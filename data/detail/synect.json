@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Warm Hugs and Holiday Wishes from Our Team to Yours",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.synectmedia.com/post/warm-hugs-and-holiday-wishes-from-our-team-to-yours"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",

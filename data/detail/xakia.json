@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-11-04",
+   "headline": "Best Legal Intake Software for In-House Teams (2027)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.xakiatech.com/blog/best-legal-intake-software"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-11-04",
+   "headline": "Best Legal Workflow Automation Software for In-House Teams (2027)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.xakiatech.com/blog/best-legal-workflow-software"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-11-04",
+   "headline": "Best Enterprise Legal Management Software (2027)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.xakiatech.com/blog/best-enterprise-legal-management-software"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "near-h1",
    "first_seen": "2026-11-25",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.xakiatech.com/blog/legal-dashboards-for-in-house-teams"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-04",
-   "headline": "Legal Spend Management: Stop Guessing Where the Budget Goes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.xakiatech.com/blog/legal-spend-management-visibility-and-control"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-04",
-   "headline": "Best Legal Intake Software for In-House Teams (2026)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.xakiatech.com/blog/best-legal-intake-software"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-04",
-   "headline": "Free Contract Management Software for In-House Legal Teams: What Xakia Does Differently",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.xakiatech.com/blog/free-contract-management-software"
   }
  ],
  "profile": {

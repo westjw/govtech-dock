@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Spot the Early Signs of Off-Track Transportation Project Controls",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kahua.com/articles/transportation-project-controls-program-risk/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://kahua.com/articles/mitigating-construction-risk-with-data-analytics-by-solving-problems-before-they-happen/"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Kahua vs. PMWeb: Which is Right for Your Needs?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://kahua.com/articles/kahua-vs-pmweb/"
   }
  ],
  "profile": {

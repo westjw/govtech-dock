@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Edmunds GovTech Launches Ethos Insights, Bringing AI-Powered Answers Local Governments Can Trust",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.edmundsgovtech.com/news/ethos-insights-ai-local-government-finance/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edmundsgovtech.com/news/edmunds-govtech-to-attend-the-2025-gfoa-annual-conference/"
-  },
-  {
-   "date": "2025-04-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Edmunds GovTech, Inc. Acquires RosTech, Inc.",
-   "kind": "funding",
-   "kind_rule": "Acquires",
-   "url": "https://www.edmundsgovtech.com/news/edmunds-govtech-inc-acquires-rostech-inc/"
   }
  ],
  "profile": {

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2025-12-11",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "CarpoolCO is Now Available for Boulderites to Find Carpool Partners and Mobility Choices",
    "kind": "product",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2022-01-12",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Achieving Equity in Transportation",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2021-02-23",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "RideShark Corporation Partners with County of Renfrew and Ontario to Develop World\u2019s First Winterized On-Demand Community Transit Network",
    "kind": "contract",

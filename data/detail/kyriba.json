@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Building the treasury AI harness",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kyriba.com/blog/treasury-ai-operating-model/"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kyriba.com/news/kyriba-named-worlds-best-treasury-management-system/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-05",
-   "headline": "What SIBOS 2026 means for banks in 2027",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kyriba.com/blog/sibos-2026-banks-2027/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Tech Insider December 2026 | Warm Wishes for the Holiday Season",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/tech-insider-december-2026-warm-wishes-for-the-holiday-season"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -71,6 +80,33 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tributetech.com/blog/tribute-technology-s-trend-recon-2026-gives-funeral-directors-a-place-to-connect-learn-and-grow-together-in-nashville"
+  },
+  {
+   "date": "2025-12-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Heritage Family Expands Television-Based Death Notices Nationwide Through Partnership with Chptr and Tribute Technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/heritagepartnership-withchptr-tributetechnology"
+  },
+  {
+   "date": "2025-10-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "ObituaryShare Partners with Tribute Technology to Help Funeral Homes Reach More Families",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/obituaryshare-partners-with-tribute-technology-to-help-funeral-homes-reach-more-families"
+  },
+  {
+   "date": "2025-10-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Anthem Partners Announces Partnership with Chptr to Expand Digital Memorial Offerings",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/anthem-partners-announces-partnership-with-chptr-to-expand-digital-memorial-offerings"
   }
  ],
  "profile": {

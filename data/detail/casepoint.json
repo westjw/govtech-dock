@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Beyond AI Adoption: 3 Predictions for 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casepoint.com/blog/beyond-ai-adoption-3-predictions-for-2027/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Casepoint Launches Congressional Response Solution To Help Federal Agencies Manage Oversight Requests",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.casepoint.com/press/casepoint-launches-congressional-response-solution/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Rethinking Document Review as Litigation Costs Rise in Canada",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casepoint.com/blog/rethinking-document-review-as-litigation-costs-rise-in-canada/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.casepoint.com/blog/key-takeaways-from-casepoint-connect/"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "Casepoint Launches AI Investigator Agent to Take Investigations from Allegation to Findings, Faster",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://www.casepoint.com/press/casepoint-launches-ai-investigator-agent/"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-19",
-   "headline": "Casepoint Launches Casepoint Public Records for State, Local, and Education Organizations",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://www.casepoint.com/press/casepoint-launches-casepoint-public-records-for-state-local-education-organizations/"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "index-text",
-   "first_seen": "2026-10-15",
-   "headline": "Demystifying Security Claims: Military-Grade Security for Corporate Legal Teams",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casepoint.com/blog/demystifying-security-claims-military-grade-security-corporate-legal-teams/"
   }
  ],
  "profile": {

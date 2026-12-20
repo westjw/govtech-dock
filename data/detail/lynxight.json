@@ -1,7 +1,16 @@
 {
  "news": [
   {
-   "date": "2026-12-10",
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What ISO 20288 means for pool operators: a plain-English guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lynxight.com/blog/what-iso-20288-means-for-pool-operators"
+  },
+  {
+   "date": "2026-12-13",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The AI Backbone for Aquatic Operations: Lynxight\u2019s Breakthrough Platform",
@@ -10,7 +19,7 @@
    "url": "https://www.lynxight.com/blog/the-ai-backbone-for-aquatic-operations-lynxights-breakthrough-platform"
   },
   {
-   "date": "2026-12-10",
+   "date": "2026-12-13",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "How a pool entry alert helped save a four-year-old at Solabadet",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lynxight.com/blog/what-a-day-at-freeflow-taught-me-about-where-uk-swimming-is-heading"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Silent Drowning: Why It's So Easy to Miss",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lynxight.com/blog/silent-drowning-why-its-so-easy-to-miss"
   }
  ],
  "profile": {
