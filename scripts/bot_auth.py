@@ -37,13 +37,19 @@ which every requests call in the crawler passes through - requests.get, a
 Session, and each redirect hop, which is signed again for its own host. Only a
 request carrying the crawler's User-Agent is signed, and never one to an API
 (the model's, the mail provider's, GitHub's, Cloudflare's). The headless
-browser (Playwright: render_fetch, render_floor, discover_js) is not signed.
+browser (Playwright: render_fetch, render_floor, discover_js, find_site_boards,
+page_reader) is not signed, and /crawler says so. A signature that fails to
+sign goes out bare: the request is sent unsigned, and one fixed line (the
+error's type, never its text) says so once a process.
 
 THE KEY DIRECTORY, https://sledjobs.com/.well-known/http-message-signatures-
 directory, is a Pages Function serving functions/_bot_directory.js, which
 `python3 scripts/bot_auth.py --sign-directory` writes (run on the owner's Mac,
-with the key) - a signature valid for a year; selftest fails 45 days before it
-runs out.
+with the key) - a signature valid for a year. 45 days before it runs out the
+watchdog raises it every night (an issue assigned to the owner) and a self-test
+run by a person or by selftest.yml fails; a crawling workflow's pre-flight
+self-test only notes it, so a deadline weeks away never stops a crawl. A
+directory that has expired, or does not verify, fails every self-test.
 """
 from __future__ import annotations
 
@@ -81,6 +87,7 @@ NEVER_SIGN = ("anthropic.com", "resend.com", "github.com", "githubusercontent.co
 _LOCK = threading.Lock()
 _UNSET = object()
 _KEY = _UNSET                            # the loaded key, None (off), or _UNSET (not looked yet)
+_SAID_FAILED = False                     # the signing-failed line, said once a process
 
 
 def b64url(raw: bytes) -> str:
@@ -234,6 +241,17 @@ def sign_prepared(request) -> None:
     h.update(sign_request_headers(request.url))
 
 
+def _say_failed(exc: BaseException) -> None:
+    """One fixed line, once a process: signing failed and requests go out
+    unsigned. The error's TYPE only - its text could quote the key."""
+    global _SAID_FAILED
+    if _SAID_FAILED:
+        return
+    _SAID_FAILED = True
+    print(f"bot_auth: signing a request failed ({type(exc).__name__}); requests go unsigned",
+          file=sys.stderr)
+
+
 def install() -> None:
     """Wrap requests' HTTPAdapter.send once, so every request the crawler sends
     (requests.get, a Session, every redirect hop) passes through sign_prepared."""
@@ -249,9 +267,10 @@ def install() -> None:
         def send(self, request, *args, **kwargs):
             try:
                 sign_prepared(request)
-            except Exception:                             # noqa: BLE001 - a signature never costs a request
+            except Exception as exc:                      # noqa: BLE001 - a signature never costs a request
                 for name in HEADERS:
                     request.headers.pop(name, None)
+                _say_failed(exc)
             return original(self, request, *args, **kwargs)
 
         send._bot_auth = True
@@ -290,7 +309,7 @@ def directory_js(d: dict) -> str:
             " * Written by `python3 scripts/bot_auth.py --sign-directory` (on the owner's Mac,\n"
             " * with the key); do not edit. Public material only: the public key, its\n"
             f" * thumbprint and a signature. Signed {when(d['created'])}, good until {when(d['expires'])}:\n"
-            " * re-run the command before then (selftest fails 45 days ahead). */\n"
+            " * re-run the command before then (the watchdog raises it 45 days ahead). */\n"
             f"export const DIRECTORY = {json.dumps(d, indent=1, sort_keys=True)};\n")
 
 
@@ -328,6 +347,8 @@ def verify_directory(d: dict, *, now: int | None = None) -> list:
     now = int(time.time()) if now is None else now
     if created > now + 60:
         problems.append("created is in the future")
+    if expires <= now:
+        problems.append("the signature has expired: Cloudflare refuses the directory")
     sm = re.fullmatch(r"sig1=:([A-Za-z0-9+/=]+):", str(d.get("signature") or ""))
     if not sm:
         problems.append("Signature is not sig1=:<base64>:")
@@ -339,6 +360,20 @@ def verify_directory(d: dict, *, now: int | None = None) -> list:
     except Exception:                                      # noqa: BLE001
         problems.append("the signature does not verify for @authority sledjobs.com")
     return problems
+
+
+def days_left(d: dict, *, now: float | None = None) -> float:
+    """Days until a directory record's signature runs out (negative: it has)."""
+    now = time.time() if now is None else now
+    try:
+        return (int(d.get("expires") or 0) - now) / 86400
+    except (TypeError, ValueError):
+        return float("-inf")
+
+
+def expires_soon(d: dict, *, now: float | None = None) -> bool:
+    """Inside the DIRECTORY_WARN_DAYS before the signature runs out."""
+    return days_left(d, now=now) < DIRECTORY_WARN_DAYS
 
 
 def main(argv=None) -> int:

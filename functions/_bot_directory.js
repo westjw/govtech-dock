@@ -3,7 +3,7 @@
  * Written by `python3 scripts/bot_auth.py --sign-directory` (on the owner's Mac,
  * with the key); do not edit. Public material only: the public key, its
  * thumbprint and a signature. Signed 2026-12-20, good until 2027-12-20:
- * re-run the command before then (selftest fails 45 days ahead). */
+ * re-run the command before then (the watchdog raises it 45 days ahead). */
 export const DIRECTORY = {
  "authority": "sledjobs.com",
  "created": 1797735349,

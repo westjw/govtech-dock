@@ -82,11 +82,13 @@ says no is left alone.</li>
 <h2>How to recognise it</h2>
 <p>Its User-Agent is exactly:</p>
 <pre>${esc(UA)}</pre>
-<p>Its requests are signed with <a href="https://datatracker.ietf.org/doc/draft-meunier-web-bot-auth-architecture/">Web Bot Auth</a>
+<p>Its plain HTTP requests are signed with <a href="https://datatracker.ietf.org/doc/draft-meunier-web-bot-auth-architecture/">Web Bot Auth</a>
 (HTTP Message Signatures, RFC 9421): each carries <code>Signature-Agent: "https://sledjobs.com"</code>,
 <code>Signature-Input</code> and <code>Signature</code> headers made with an Ed25519 key whose public half is
-published in our <a href="${DIRECTORY}">key directory</a>. A request that claims to be
-<code>${TOKEN}</code> without a valid signature from that key may not be ours.</p>
+published in our <a href="${DIRECTORY}">key directory</a>.</p>
+<p>Some pages only show their jobs once their JavaScript runs, and the crawler reads those in a
+headless browser. Those browser requests carry the same <code>${TOKEN}</code> User-Agent but
+are not signed yet, so an unsigned request with this User-Agent can still be ours.</p>
 
 <h2>How to opt out</h2>
 <p>Add this to your site's <code>robots.txt</code> and the crawler will stop reading it:</p>

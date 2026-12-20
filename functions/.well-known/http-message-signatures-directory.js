@@ -2,7 +2,7 @@
  * Cloudflare verified bot for Gusto"):
  * GET /.well-known/http-message-signatures-directory.
  *
- * The public half of the key our crawler signs every request with
+ * The public half of the key our crawler signs its HTTP requests with
  * (scripts/bot_auth.py), as a JWK set, so Cloudflare - and any site - can
  * check that a request signed with keyid=<thumbprint> is ours. Cloudflare
  * reads it when the bot is registered and asks that the answer be signed

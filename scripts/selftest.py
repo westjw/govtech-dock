@@ -127881,11 +127881,23 @@ def check_web_bot_auth_signs_every_crawler_request_and_nothing_else() -> int:
         # an API is never signed, whatever User-Agent it is sent with
         for url in ("https://api.anthropic.com/v1/messages", "https://api.resend.com/emails",
                     "https://api.github.com/repos/x/y/issues", "https://api.cloudflare.com/client/v4/zones",
-                    "https://raw.githubusercontent.com/x/y/main/z"):
+                    "https://raw.githubusercontent.com/x/y/main/z",
+                    "https://team.cloudflareaccess.com/cdn-cgi/access/login", "https://github.com/x/y",
+                    "https://API.Anthropic.com./v1/messages"):
             req = requests.Request("POST", url, headers=dict(ats.UA)).prepare()
             bot_auth.sign_prepared(req)
             if any(n.lower().startswith("signature") for n in req.headers):
                 errors += fail(f"a request to {url} was signed: an API is not a page we crawl")
+        # NEVER_SIGN matches a whole host or a whole label under it, never a
+        # crawl target whose name merely ends in the same letters
+        for url in ("https://notgithub.com/careers", "https://myresend.com/jobs",
+                    "https://notanthropic.com/", "https://mycloudflareaccess.com/jobs",
+                    "https://github.com.example.org/jobs"):
+            req = requests.Request("GET", url, headers=dict(ats.UA)).prepare()
+            bot_auth.sign_prepared(req)
+            why = _wba_verify(k, dict(req.headers), bot_auth.authority(url))
+            if why:
+                errors += fail(f"a crawl of {url} was not signed (NEVER_SIGN matched a host it does not name): {why}")
         # a redirect hop to one drops the signature the hop before it carried
         req = requests.Request("GET", "https://careers.example.com/", headers=dict(ats.UA)).prepare()
         bot_auth.sign_prepared(req)
@@ -127976,8 +127988,11 @@ def check_the_key_directory_is_signed_and_not_near_expiry() -> int:
     --sign-directory` writes on the owner's Mac: the published key (no private
     member), its thumbprint, and a Signature-Input in the directory's form
     whose signature verifies with that key for @authority sledjobs.com.
-    Cloudflare refuses a directory whose signature has expired, so this fails
-    45 days before it does."""
+    Cloudflare refuses a directory whose signature has expired: an expired one
+    fails every run. Inside the 45 days before that it fails a person's run
+    and selftest.yml, and only notes it in a crawling workflow's pre-flight
+    self-test (_wba_window_fails), which must not stop a crawl weeks early;
+    the watchdog raises it nightly."""
     import bot_auth
     errors = 0
     d = bot_auth.read_directory()
@@ -127991,11 +128006,14 @@ def check_the_key_directory_is_signed_and_not_near_expiry() -> int:
                        f"a new key must be registered again (CLAUDE.md, Web Bot Auth)")
     if '"d"' in bot_auth.DIRECTORY_FILE.read_text():
         errors += fail("functions/_bot_directory.js holds a private member (\"d\")")
-    left = (int(d.get("expires") or 0) - time.time()) / 86400
-    if left < bot_auth.DIRECTORY_WARN_DAYS:
-        errors += fail(f"the key directory's signature runs out in {left:.0f} days: re-run "
-                       f"`python3 scripts/bot_auth.py --sign-directory` on the owner's Mac and commit "
-                       f"functions/_bot_directory.js")
+    if bot_auth.expires_soon(d):
+        said = (f"the key directory's signature runs out in {bot_auth.days_left(d):.0f} days: re-run "
+                f"`python3 scripts/bot_auth.py --sign-directory` on the owner's Mac and commit "
+                f"functions/_bot_directory.js")
+        if _wba_window_fails(os.environ):
+            errors += fail(said)
+        else:
+            note(said + " (the watchdog raises it nightly; a crawl is not stopped for it)")
     # and the check itself: a directory signed for another host, or tampered, is refused
     k = _wba_key()
     good = bot_auth.sign_directory(k)
@@ -128136,6 +128154,290 @@ def check_the_web_bot_auth_key_never_reaches_the_repo_or_a_log() -> int:
         errors += fail("signing printed or logged the private key")
     if "signing ON" not in said:
         errors += fail(f"bot_auth --status did not say signing is on with a key: {said[-200:]!r}")
+    return errors
+
+
+def _wba_window_fails(environ) -> bool:
+    """Whether a key directory inside its last DIRECTORY_WARN_DAYS fails this
+    run: a person's run (not on GitHub Actions) or selftest.yml (a person's
+    push). Every crawling workflow runs this self-test before it crawls, and a
+    soft deadline weeks off must not stop the board being built (review,
+    2026-12-19); the watchdog says it every night instead."""
+    return environ.get("GITHUB_ACTIONS") != "true" or environ.get("GITHUB_WORKFLOW") == "selftest"
+
+
+def check_a_key_directory_near_expiry_is_raised_without_stopping_a_crawl() -> int:
+    """45 days before the directory's signature runs out: the watchdog's
+    bot_directory_faults is a hard fault (it opens an issue assigned to the
+    owner), a person's run and selftest.yml fail, and the pre-flight self-test
+    in every crawling workflow only notes it. An EXPIRED directory, or one
+    created in the future, fails verify_directory, so it fails every run."""
+    import bot_auth
+    import watchdog
+    errors = 0
+    k = _wba_key()
+    day = 86400
+    fresh = bot_auth.sign_directory(k)
+    near = bot_auth.sign_directory(k, now=int(time.time()) - (bot_auth.DIRECTORY_DAYS - 30) * day)
+    edge = bot_auth.sign_directory(k, now=int(time.time()) - (bot_auth.DIRECTORY_DAYS - 46) * day)
+    gone = bot_auth.sign_directory(k, now=int(time.time()) - (bot_auth.DIRECTORY_DAYS + 1) * day)
+    ahead = bot_auth.sign_directory(k, now=int(time.time()) + 3600)
+    if bot_auth.DIRECTORY_WARN_DAYS != 45:
+        errors += fail(f"DIRECTORY_WARN_DAYS is {bot_auth.DIRECTORY_WARN_DAYS}, not 45: the owner needs weeks to re-sign")
+    if bot_auth.expires_soon(fresh) or bot_auth.expires_soon(edge):
+        errors += fail("a directory with a year, or 46 days, left was flagged as running out")
+    if not bot_auth.expires_soon(near) or not bot_auth.expires_soon(gone):
+        errors += fail("a directory 30 days from expiry, or past it, was not flagged as running out")
+    if bot_auth.verify_directory(near):
+        errors += fail(f"a directory with 30 days left does not verify: {bot_auth.verify_directory(near)}")
+    if not any("expired" in p for p in bot_auth.verify_directory(gone)):
+        errors += fail(f"verify_directory passed an expired directory: {bot_auth.verify_directory(gone)}")
+    if not any("in the future" in p for p in bot_auth.verify_directory(ahead)):
+        errors += fail(f"verify_directory passed a directory created an hour from now: "
+                       f"{bot_auth.verify_directory(ahead)}")
+    if bot_auth.verify_directory(bot_auth.sign_directory(k, now=int(time.time()) + 30)):
+        errors += fail("verify_directory refused a directory whose created is 30 s ahead (clock skew)")
+    # who fails on the window
+    for env, want in (({}, True), ({"GITHUB_ACTIONS": "true", "GITHUB_WORKFLOW": "selftest"}, True),
+                      ({"GITHUB_ACTIONS": "true", "GITHUB_WORKFLOW": "refresh"}, False),
+                      ({"GITHUB_ACTIONS": "true", "GITHUB_WORKFLOW": "news"}, False),
+                      ({"GITHUB_ACTIONS": "true", "GITHUB_WORKFLOW": "Discovery"}, False)):
+        if _wba_window_fails(env) != want:
+            errors += fail(f"with {env} the 45-day window {'does not fail' if want else 'fails'} the self-test")
+    m = re.search(r"^name:\s*(\S+)\s*$", (ROOT / ".github" / "workflows" / "selftest.yml").read_text(), re.M)
+    if not m or m.group(1) != "selftest":
+        errors += fail("selftest.yml's name is not 'selftest', which _wba_window_fails names")
+    # the watchdog: nightly, hard, from the file alone
+    with tempfile.TemporaryDirectory() as tmp:
+        f = pathlib.Path(tmp) / "_bot_directory.js"
+        for d, hard_want, label in ((fresh, False, "a fresh directory"), (edge, False, "46 days left"),
+                                    (near, True, "30 days left"), (gone, True, "an expired directory")):
+            f.write_text(bot_auth.directory_js(d))
+            got = watchdog.bot_directory_faults(path=f)
+            if bool(got) != hard_want or any(not h for _, _, h in got):
+                errors += fail(f"watchdog.bot_directory_faults on {label}: {got}")
+        f.write_text("export const NOTHING = 1;\n")
+        got = watchdog.bot_directory_faults(path=f)
+        if len(got) != 1 or not got[0][2]:
+            errors += fail(f"watchdog.bot_directory_faults on a file with no directory: {got}")
+        if watchdog.bot_directory_faults(path=f, now=0) != got:
+            errors += fail("watchdog.bot_directory_faults read a missing directory differently by time")
+    if watchdog.bot_directory_faults():
+        errors += fail(f"the watchdog faults the committed directory: {watchdog.bot_directory_faults()}")
+    src = inspect.getsource(watchdog.check)
+    if "bot_directory_faults()" not in src:
+        errors += fail("watchdog.check() does not ask bot_directory_faults: the nightly alert never runs")
+    # the watchdog installs nothing (check_watchdog_is_independent): it reads
+    # the directory with cryptography missing
+    r = subprocess.run([sys.executable, "-c",
+                        "import sys; sys.modules['cryptography'] = None; sys.path.insert(0, sys.argv[1]); "
+                        "import watchdog; print(len(watchdog.bot_directory_faults()))", str(ROOT / "scripts")],
+                       capture_output=True, text=True, timeout=60)
+    if r.returncode != 0 or r.stdout.strip() != "0":
+        errors += fail(f"the watchdog cannot read the key directory without cryptography: {r.stderr[-300:]}")
+    return errors
+
+
+def check_verify_directory_refuses_each_tamper_on_its_own() -> int:
+    """Each guard in verify_directory catches a tamper the others do not: a
+    signature with one byte flipped, and one made for another authority, with
+    the JWK, keyid, created and expires all still right, reach the Ed25519
+    verify and only it refuses them; created/expires that disagree with an
+    untouched, correctly signed Signature-Input are refused by that
+    comparison alone."""
+    import base64
+    import bot_auth
+    errors = 0
+    k = _wba_key()
+    good = bot_auth.sign_directory(k)
+    if bot_auth.verify_directory(good):
+        return fail(f"a fresh directory does not verify: {bot_auth.verify_directory(good)}")
+    raw = bytearray(base64.b64decode(good["signature"][len("sig1=:"):-1]))
+    raw[10] ^= 0x01
+    flipped = dict(good, signature=f"sig1=:{base64.b64encode(bytes(raw)).decode()}:")
+    why = bot_auth.verify_directory(flipped)
+    if not any("does not verify" in p for p in why):
+        errors += fail(f"a signature with one byte flipped was not refused by the signature check: {why}")
+    params = good["signature_input"][len("sig1="):]
+    elsewhere = k.sign(bot_auth.directory_base("example.com", params).encode())
+    spliced = dict(good, signature=f"sig1=:{base64.b64encode(elsewhere).decode()}:")
+    why = bot_auth.verify_directory(spliced)
+    if not any("does not verify" in p for p in why):
+        errors += fail(f"a signature made for @authority example.com was not refused: {why}")
+    for field in ("created", "expires"):
+        why = bot_auth.verify_directory(dict(good, **{field: good[field] + 1}))
+        if why != ["created/expires disagree with the Signature-Input"]:
+            errors += fail(f"a record whose {field} disagrees with its signed Signature-Input: {why}")
+    return errors
+
+
+def check_a_signing_failure_costs_no_request_and_leaks_nothing() -> int:
+    """A signature never costs a request: when signing raises (a key that
+    cannot sign, cryptography failing at run time), the hook sends the
+    request bare - no Signature headers reach the server - and says one fixed
+    line, once, naming the error's type and never its text, which here
+    carries the key's secret forms. A PEM that is RSA or EC, not Ed25519,
+    loads as no key, with the fixed line and no key material."""
+    import base64
+    import contextlib
+    import http.server
+    import io
+    import logging
+    import requests
+    import bot_auth
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import ec, rsa
+    errors = 0
+    k = _wba_key()
+    pem = _wba_pem(k)
+    raw = k.private_bytes(serialization.Encoding.Raw, serialization.PrivateFormat.Raw,
+                          serialization.NoEncryption())
+    secrets_ = [pem.strip(), "".join(pem.strip().splitlines()[1:-1]), base64.b64encode(raw).decode(),
+                bot_auth.b64url(raw), raw.hex()]
+
+    class Broken:
+        """Signs nothing: its error message quotes the key, as a careless one could."""
+        def public_key(self):
+            return k.public_key()
+
+        def sign(self, data):
+            raise RuntimeError(f"cannot sign with {raw.hex()} {pem}")
+
+    seen = []
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            seen.append(dict(self.headers))
+            self.send_response(200)
+            self.send_header("Content-Length", "2")
+            self.end_headers()
+            self.wfile.write(b"ok")
+
+        def log_message(self, *a):
+            pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, args=(0.01,), daemon=True).start()
+    out, logs = io.StringIO(), io.StringIO()
+    handler = logging.StreamHandler(logs)
+    root = logging.getLogger()
+    keep_level, keep, keep_said = root.level, bot_auth._KEY, bot_auth._SAID_FAILED
+    root.addHandler(handler)
+    root.setLevel(logging.DEBUG)
+    bot_auth.use_key(Broken())
+    bot_auth._SAID_FAILED = False
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            for i in range(2):
+                try:
+                    r = requests.get(f"http://127.0.0.1:{srv.server_address[1]}/p{i}", headers=ats.UA, timeout=10)
+                    if r.status_code != 200 or r.text != "ok":
+                        errors += fail(f"a request whose signing failed came back {r.status_code}")
+                except Exception as exc:                  # noqa: BLE001
+                    errors += fail(f"a signing failure cost the request: {type(exc).__name__}")
+            # and a hop that arrives carrying an earlier signature drops it when signing fails
+            req = requests.Request("GET", f"http://127.0.0.1:{srv.server_address[1]}/hop",
+                                   headers=dict(ats.UA, **{"Signature-Input": 'sig1=();tag="web-bot-auth"',
+                                                           "Signature": "sig1=:AA==:",
+                                                           "Signature-Agent": '"https://sledjobs.com"'})).prepare()
+            try:
+                with requests.Session() as s:
+                    s.send(req, timeout=10)
+            except Exception as exc:                      # noqa: BLE001
+                errors += fail(f"a signing failure cost a redirect hop's request: {type(exc).__name__}")
+        with tempfile.TemporaryDirectory() as home:
+            err = io.StringIO()
+            for other in (rsa.generate_private_key(public_exponent=65537, key_size=2048),
+                          ec.generate_private_key(ec.SECP256R1())):
+                other_pem = other.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                                                serialization.NoEncryption()).decode()
+                with contextlib.redirect_stderr(err), contextlib.redirect_stdout(err):
+                    got = bot_auth.load_key(environ={"WEB_BOT_AUTH_KEY": other_pem}, home=home)
+                if got is not None:
+                    errors += fail(f"a {type(other).__name__} PEM loaded as the Web Bot Auth key")
+                body = "".join(other_pem.strip().splitlines()[1:-1])
+                if body[:40] in err.getvalue() or "BEGIN" in err.getvalue():
+                    errors += fail("loading a non-Ed25519 key printed key material")
+            if err.getvalue().count("not an Ed25519 private key") != 2:
+                errors += fail(f"a non-Ed25519 key did not say so in the fixed line: {err.getvalue()!r}")
+    finally:
+        bot_auth.use_key(keep)
+        bot_auth._SAID_FAILED = keep_said
+        root.removeHandler(handler)
+        root.setLevel(keep_level)
+        srv.shutdown()
+        srv.server_close()
+    if len(seen) != 3 or any(n.lower().startswith("signature") for h in seen for n in h):
+        errors += fail(f"a request whose signing failed reached the server signed, or not at all: "
+                       f"{[sorted(h) for h in seen]}")
+    said = out.getvalue() + logs.getvalue()
+    if any(x in said for x in secrets_) or "cannot sign" in said:
+        errors += fail("a signing failure printed or logged its error's text, which quoted the private key")
+    if said.count("bot_auth: signing a request failed (RuntimeError); requests go unsigned") != 1:
+        errors += fail(f"a signing failure was not said exactly once, in the fixed line: {said[-300:]!r}")
+    return errors
+
+
+def check_the_self_test_never_signs_with_a_key_on_disk() -> int:
+    """The suite runs with signing OFF (bot_auth.use_key(None) at import),
+    and that holds even where a key file sits under HOME, as it does on the
+    owner's Mac: with a throwaway key written to
+    $HOME/.config/sledjobs/web_bot_auth_ed25519.pem and no WEB_BOT_AUTH_KEY,
+    bot_auth.key() is None and a crawler request through the hook goes out
+    bare. Without the off switch the suite would sign with whatever key it
+    found."""
+    import requests
+    import bot_auth
+    errors = 0
+    keep_key = bot_auth._KEY
+    keep_env = {n: os.environ.get(n) for n in ("HOME", "WEB_BOT_AUTH_KEY")}
+    with tempfile.TemporaryDirectory() as home:
+        path = pathlib.Path(home) / bot_auth.KEY_FILE
+        path.parent.mkdir(parents=True)
+        path.write_text(_wba_pem(_wba_key()))
+        try:
+            os.environ["HOME"] = home
+            os.environ.pop("WEB_BOT_AUTH_KEY", None)
+            if bot_auth.load_key() is None:
+                errors += fail("the throwaway key file under HOME did not load: this check proves nothing")
+            if bot_auth.key() is not None:
+                errors += fail("the self-test's signing is not off: bot_auth.key() found a key on disk "
+                               "(scripts/selftest.py must call bot_auth.use_key(None) at import)")
+            req = requests.Request("GET", "https://careers.example.com/", headers=dict(ats.UA)).prepare()
+            bot_auth.sign_prepared(req)
+            if any(n.lower().startswith("signature") for n in req.headers):
+                errors += fail("a crawler request in the self-test was signed with a key found on disk")
+        finally:
+            bot_auth._KEY = keep_key
+            for n, v in keep_env.items():
+                if v is None:
+                    os.environ.pop(n, None)
+                else:
+                    os.environ[n] = v
+    return errors
+
+
+def check_the_crawler_page_says_which_requests_are_signed() -> int:
+    """/crawler tells a site operator the truth: the crawler's plain HTTP
+    requests are signed, the headless browser's are not (render_fetch,
+    render_floor, discover_js, find_site_boards and page_reader send the same
+    govtech-dock User-Agent from Playwright, which bot_auth's hook never sees).
+    So it never tells an operator that an unsigned govtech-dock request may
+    not be ours: one who believed it would block our own browser reads."""
+    errors = 0
+    page = (ROOT / "functions" / "crawler.js").read_text()
+    flat = re.sub(r"\s+", " ", page)
+    if re.search(r"may not be ours|is not ours|not from us|an impostor", flat, re.I):
+        errors += fail("/crawler says an unsigned govtech-dock request may not be ours, but the headless "
+                       "browser's requests are unsigned and ours")
+    if "plain HTTP requests are signed" not in flat:
+        errors += fail("/crawler does not say it is the plain HTTP requests that are signed")
+    if "headless browser" not in flat or "are not signed yet" not in flat or "can still be ours" not in flat:
+        errors += fail("/crawler does not say the headless browser's requests are not signed and are still ours")
+    # and the browser really is unsigned, with our User-Agent: if that changes, so must the page
+    for name in ("render_fetch.py", "render_floor.py", "discover_js.py"):
+        src = (ROOT / "scripts" / name).read_text()
+        if "govtech-dock" not in src or "Signature-Input" in src or "bot_auth" in src:
+            errors += fail(f"scripts/{name} changed how its browser identifies itself: re-word /crawler to match")
     return errors
 
 
@@ -129208,6 +129510,11 @@ def main() -> int:
     errors += check_the_key_directory_and_crawler_page_are_served_open()
     errors += check_the_web_bot_auth_key_never_reaches_the_repo_or_a_log()
     errors += check_every_crawling_step_is_handed_the_signing_key()
+    errors += check_a_key_directory_near_expiry_is_raised_without_stopping_a_crawl()
+    errors += check_verify_directory_refuses_each_tamper_on_its_own()
+    errors += check_a_signing_failure_costs_no_request_and_leaks_nothing()
+    errors += check_the_self_test_never_signs_with_a_key_on_disk()
+    errors += check_the_crawler_page_says_which_requests_are_signed()
     errors += check_a_floor_is_read_before_it_is_filed()
     errors += check_the_card_door_lands_only_what_it_saw()
     errors += check_a_date_read_is_confirmed_against_its_own_page()

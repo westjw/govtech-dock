@@ -11936,7 +11936,9 @@ or challenge rule moves with it, and the User-Agent keeps its product token
   alg, a 64-byte nonce, `tag="web-bot-auth"`) and `Signature`. Only requests
   with the crawler's User-Agent; never an API (`NEVER_SIGN`: the model, mail,
   GitHub, Cloudflare). The headless browser (render_fetch, render_floor,
-  discover_js) is NOT signed. Logo checks for claimants (logos.py, its own
+  discover_js, find_site_boards, page_reader) is NOT signed, and /crawler says
+  so (never claim an unsigned govtech-dock request is not ours). A signing
+  error sends the request bare and prints one fixed line (its type only). Logo checks for claimants (logos.py, its own
   `sledjobs-logo` agent) are not either.
 - **The key.** `WEB_BOT_AUTH_KEY` (PEM text; the GitHub secret, handed to each
   crawling step's env and no other), else
@@ -11951,9 +11953,12 @@ or challenge rule moves with it, and the User-Agent keeps its product token
   `application/http-message-signatures-directory+json`, and its own signature
   for `@authority` sledjobs.com from **functions/_bot_directory.js**, which
   **`python3 scripts/bot_auth.py --sign-directory`** writes (on the owner's Mac,
-  with the key) good for a year. selftest fails 45 days before it expires:
-  re-run it and commit the file. A NEW key must be registered with Cloudflare
-  again.
+  with the key) good for a year. From 45 days before it expires the watchdog
+  raises it nightly (`watchdog.bot_directory_faults`, an issue assigned to the
+  owner) and a self-test run by a person or selftest.yml fails; a crawling
+  workflow's pre-flight self-test only notes it (a deadline weeks off never
+  stops a crawl). Expired or unverifiable fails every self-test. Re-run it and
+  commit the file. A NEW key must be registered with Cloudflare again.
 - **The owner's two steps.** (1) Add the repository secret `WEB_BOT_AUTH_KEY`
   (the PEM file's text; GitHub -> Settings -> Secrets -> Actions). (2) Once the
   directory is deployed, submit Cloudflare's verified-bot form (the

@@ -40,6 +40,10 @@ WHAT IT CHECKS, and each one is a way this has actually gone wrong or could:
   - the weekly conference scrub still reaches main, once it runs on its own.
     Written and asleep until its workflow has an automatic trigger: a button
     nobody presses is not a scrub that stopped. See scrub_faults().
+  - the crawler's key directory is not about to expire (Web Bot Auth). Its
+    signature is good for a year; from 45 days out this says so every night,
+    so the owner re-signs it long before Cloudflare stops trusting it. See
+    bot_directory_faults().
 
 It asserts nothing about whether the numbers are GOOD. A quiet week is a quiet
 week. It only reports the shapes that mean the machinery stopped.
@@ -491,7 +495,37 @@ def check() -> list[dict]:
         bad(what, why, hard)
     for what, why, hard in scrub_faults():
         bad(what, why, hard)
+    for what, why, hard in bot_directory_faults():
+        bad(what, why, hard)
     return out
+
+
+def bot_directory_faults(path: pathlib.Path | None = None, now: float | None = None
+                         ) -> list[tuple[str, str, bool]]:
+    """The key directory's signature is close to running out (Web Bot Auth,
+    owner 2026-12-19). functions/_bot_directory.js is signed for a year on the
+    owner's Mac; nothing on GitHub can re-sign it, and a crawling workflow's
+    self-test only notes the deadline (it must not stop a crawl weeks early),
+    so the nightly alert is here. A hard fault from DIRECTORY_WARN_DAYS out:
+    the issue it opens is assigned to the owner. Reads the file only (no
+    cryptography: the self-test verifies the signature itself)."""
+    import bot_auth
+    path = bot_auth.DIRECTORY_FILE if path is None else path
+    d = bot_auth.read_directory(path)
+    fix = ("run `python3 scripts/bot_auth.py --sign-directory` on the owner's Mac and commit "
+           "functions/_bot_directory.js (CLAUDE.md, Web Bot Auth)")
+    if not d or not d.get("expires"):
+        return [("the crawler's key directory is missing or unreadable",
+                 f"{path.name} holds no signed directory, so sites cannot check the crawler's "
+                 f"signatures: {fix}", True)]
+    left = bot_auth.days_left(d, now=now)
+    if left <= 0:
+        return [("the crawler's key directory signature has expired",
+                 f"Cloudflare no longer trusts the crawler's signatures: {fix}", True)]
+    if bot_auth.expires_soon(d, now=now):
+        return [(f"the crawler's key directory signature runs out in {left:.0f} days",
+                 f"after that Cloudflare stops trusting the crawler's signatures: {fix}", True)]
+    return []
 
 
 WORKDAY_SNAPSHOT_STALE_HOURS = 20
