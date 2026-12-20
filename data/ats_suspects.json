@@ -790,5 +790,13 @@
   },
   "note": "workday:modaxo reads (0 posting(s)), but does not match 'Tadera'; likely a parent or another company",
   "on": "2026-11-29"
+ },
+ "aidfinder": {
+  "ats": {
+   "type": "greenhouse",
+   "ref": "irgventuresllc"
+  },
+  "note": "greenhouse:irgventuresllc reads (3 posting(s)), but does not match 'AidFinder'; likely a parent or another company",
+  "on": "2026-12-20"
  }
 }
