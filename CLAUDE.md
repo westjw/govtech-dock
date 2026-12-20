@@ -6131,9 +6131,13 @@ round.
   re-key every Rippling role (the owner's call); the 2026-12-17 ids of
   codehs, parentsquare, urban-sdk, journal-technologies, routeware and
   modern-campus were reproduced from the API (one modern-campus role had
-  closed). A 404 from the API falls back to the page; a challenge or a 403
-  from either is unreadable, and the page is never asked after the API
-  refused. `selftest.check_rippling_*` hold each of these. `board_says`
+  closed). A 404 from the API falls back to the page once; if the page does
+  not serve it either, the record is the API's 404 (gone: an unknown slug
+  answers it), the page's answer after it. A challenge (any cf-mitigated),
+  a 401/403 or a 429 from either is unreadable, the page is never asked
+  after the API refused, and a refused posting record stops the rest of the
+  night's records. The API's reads never leave api.rippling.com
+  (same_host). `selftest.check_rippling_*` hold each of these. `board_says`
   still reads the hosted page, so proving a NEW Rippling board's owner meets
   the challenge.
 - **A plan is read before it is written, and a reader's doubt holds the

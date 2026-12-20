@@ -37162,7 +37162,7 @@ def check_the_crawler_honours_robots_txt() -> int:
 
     # the page readers go through _page; a raw _get in one reads past robots.txt
     for name in ("_schema_posting", "fetch_paylocity", "_page_text", "fetch_rippling",
-                 "_rippling_detail", "fetch_jazzhr", "fetch_icims", "fetch_html_titles",
+                 "_rippling_page", "_rippling_detail", "fetch_jazzhr", "fetch_icims", "fetch_html_titles",
                  "fetch_gusto", "_trinet_read", "_cc_hosted", "_cc_api",
                  "eightfold_careers", "eightfold_page_of", "_ef_ad"):
         src = inspect.getsource(getattr(ats, name))
@@ -127451,6 +127451,21 @@ def check_rippling_reads_the_board_api_one_row_a_posting() -> int:
     if any(r["url"] != _RIP_BOARD or r["location"] != "" for r in rows):
         errors += fail(f"rippling: a row carries another url or a place: "
                        f"{[(r['url'], r['location']) for r in rows]}")
+    # an answer that is not the list (a paged shape, say) is unreadable, never zero
+    # openings (blind review, 2026-12-19)
+    for shape in ({"items": [], "page": 0}, {"items": _RIP_LIST}, "null"):
+        rows, exc, _ = _rip_run({_RIP_API: (200, shape, {})})
+        if rows is not None or "not the board's list" not in str(exc):
+            errors += fail(f"rippling: the API answering {str(shape)[:40]} read as a board "
+                           f"({rows}), not unreadable: {exc}")
+    # an id that is not a uuid builds no record address: the row stays, nothing is asked
+    bad = [dict(_rip_item(_RIP_U1, "Account Executive", "Chicago, IL"), uuid="abc?x=1"),
+           dict(_rip_item(_RIP_U2, "Sales Engineer", "Chicago, IL"), uuid=f"../{_RIP_U2}")]
+    rows, exc, asked = _rip_run({_RIP_API: (200, bad, {})}, details=True)
+    if exc or [r["title"] for r in rows or []] != ["Account Executive", "Sales Engineer"] \
+            or asked != [_RIP_API]:
+        errors += fail(f"rippling: an id that is not a uuid was asked for as a record, or its "
+                       f"row lost: {exc} {rows} {asked}")
     return errors
 
 
@@ -127522,6 +127537,40 @@ def check_rippling_detail_is_the_api_record() -> int:
         errors += fail(f"rippling: ranges in two currencies were read as one: {pm.get('comp')}")
     if pm2.get("jd") or pm2.get("comp") is not None:
         errors += fail(f"rippling: another posting's record was read as this one's: {pm2.get('comp')}")
+    # one currency, two periods: a year's range and an hour's are not one span
+    # (blind review, 2026-12-19: '$40 - $100,000 a year' was one key away)
+    hourly = one + [{"location": "New York", "currency": "USD", "frequency": "HOUR",
+                     "rangeStart": 40.0, "rangeEnd": 55.0, "isRemote": False}]
+    if ats._rippling_comp(hourly) is not None:
+        errors += fail(f"rippling: a yearly and an hourly range were spanned as one: "
+                       f"{ats._rippling_comp(hourly)}")
+    return errors
+
+
+def check_rippling_a_refused_record_stops_the_rest() -> int:
+    """A challenge, a 403 or a 429 on one posting's record ends the asking: nothing
+    more is sent to the host that refused (blind review, 2026-12-19: every remaining
+    posting was asked anyway). A record that is merely missing (404) does not."""
+    errors = 0
+    rec = {u: f"{_RIP_API}/{u}" for u in (_RIP_U1, _RIP_U2, _RIP_U3, _RIP_U4)}
+    for status, headers in ((403, {"cf-mitigated": "challenge"}), (200, {"cf-mitigated": "challenge"}),
+                            (403, {}), (429, {})):
+        routes = {_RIP_API: (200, _RIP_LIST, {}),
+                  rec[_RIP_U1]: (status, "<title>Just a moment...</title>", headers)}
+        routes.update({rec[u]: (200, _rip_detail(u, []), {}) for u in (_RIP_U2, _RIP_U3, _RIP_U4)})
+        rows, exc, asked = _rip_run(routes, details=True)
+        if exc or not rows or len(rows) != 4:
+            errors += fail(f"rippling: a refused record took the list down: {exc} {rows}")
+        if asked != [_RIP_API, rec[_RIP_U1]]:
+            errors += fail(f"rippling: a {status} {headers} on one record did not stop the rest: {asked}")
+        if any(r.get("jd") for r in rows or []):
+            errors += fail("rippling: a row after the refusal carries an ad")
+    # a record that is not there is no refusal: the rest are still read
+    routes = {_RIP_API: (200, _RIP_LIST, {}), rec[_RIP_U1]: (404, "no", {})}
+    routes.update({rec[u]: (200, _rip_detail(u, []), {}) for u in (_RIP_U2, _RIP_U3, _RIP_U4)})
+    rows, exc, asked = _rip_run(routes, details=True)
+    if asked != [_RIP_API] + list(rec.values()) or not (rows and rows[1].get("jd")):
+        errors += fail(f"rippling: one missing record stopped the others: {asked}")
     return errors
 
 
@@ -127537,6 +127586,45 @@ def check_rippling_api_404_falls_back_and_a_challenge_is_unreadable() -> int:
     if rows is not None or "HTTP 403" not in str(exc) or asked != [_RIP_API, _RIP_BOARD]:
         errors += fail(f"rippling: the API's 404 did not fall back to the page, once, read "
                        f"unreadable at its challenge: {rows} {exc} {asked}")
+    # ...and the night's record is the API's 404 (a dead slug reads as gone, not as one more
+    # refused board: blind review, 2026-12-19), the page's answer after it
+    import verify_boards
+    if not str(exc).startswith(f"HTTP 404 for {_RIP_API}") \
+            or verify_boards._failure(exc)[0] != "gone":
+        errors += fail(f"rippling: a board the API does not know and the page refuses is not "
+                       f"recorded as the API's 404: {exc}")
+    # the fallback's records are the API's, never the hosted page's posting urls
+    routes = {_RIP_API: (404, "Not Found", {}), _RIP_BOARD: (200, _RIP_PAGE, {})}
+    routes.update({f"{_RIP_API}/{u}": (200, _rip_detail(u, []), {})
+                   for u in (_RIP_U1, _RIP_U2, _RIP_U3, _RIP_U4)})
+    rows, exc, asked = _rip_run(routes, details=True)
+    if exc or not rows or asked[:2] != [_RIP_API, _RIP_BOARD] or len(asked) < 3 \
+            or any(not u.startswith(_RIP_API + "/") for u in asked[2:]):
+        errors += fail(f"rippling: the page fallback's records were not asked of the board API: "
+                       f"{exc} {asked}")
+    # THE API'S READS NEVER LEAVE api.rippling.com: a redirect to the challenged page, or
+    # anywhere else, is refused before that host is asked (same_host)
+    rows, exc, asked = _rip_run({_RIP_API: (302, "", {"Location": _RIP_BOARD}),
+                                 _RIP_BOARD: (200, _RIP_PAGE, {})})
+    if rows is not None or "leads off to" not in str(exc) or asked != [_RIP_API]:
+        errors += fail(f"rippling: the API's list followed a redirect off its host: {rows} {exc} {asked}")
+    away = "https://elsewhere.example/codehs/jobs"
+    rows, exc, asked = _rip_run({
+        _RIP_API: (200, _RIP_LIST, {}),
+        f"{_RIP_API}/{_RIP_U1}": (302, "", {"Location": away}),
+        away: (200, _rip_detail(_RIP_U1, []), {})}, details=True)
+    if exc or away in asked or (rows and rows[0].get("jd")):
+        errors += fail(f"rippling: a record's redirect off api.rippling.com was followed: {exc} {asked}")
+    # only the list's OWN 404 falls back: a redirect on the API to a 404 elsewhere on it does not
+    other = "https://api.rippling.com/platform/api/ats/v1/board/codehs-old/jobs"
+    rows, exc, asked = _rip_run({_RIP_API: (302, "", {"Location": other}), other: (404, "no", {}),
+                                 _RIP_BOARD: (200, _RIP_PAGE, {})})
+    if rows is not None or _RIP_BOARD in asked or f"HTTP 404 for {other}" not in str(exc):
+        errors += fail(f"rippling: a 404 at a redirect's end fell back to the page: {rows} {exc} {asked}")
+    # any cf-mitigated value is a refusal, not only 'challenge'
+    rows, exc, asked = _rip_run({_RIP_API: (200, _RIP_LIST, {"cf-mitigated": "block"})})
+    if rows is not None or "cf-mitigated: block" not in str(exc):
+        errors += fail(f"rippling: a 200 with cf-mitigated: block was read: {rows} {exc}")
     # the API's own challenge: unreadable, the page never asked
     rows, exc, asked = _rip_run({_RIP_API: (403, challenge[0], challenge[1]),
                                  _RIP_BOARD: (200, _RIP_PAGE, {})})
@@ -128259,6 +128347,7 @@ def main() -> int:
     errors += check_rippling_reads_the_board_api_one_row_a_posting()
     errors += check_rippling_api_rows_keep_the_old_pages_ids()
     errors += check_rippling_detail_is_the_api_record()
+    errors += check_rippling_a_refused_record_stops_the_rest()
     errors += check_rippling_api_404_falls_back_and_a_challenge_is_unreadable()
     errors += check_the_crawler_paces_itself()
     errors += check_embedded_wiring()

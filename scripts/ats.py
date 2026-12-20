@@ -2761,7 +2761,11 @@ def fetch_rippling(slug: str) -> list[dict]:
     is read there. A challenge or a 403 from the API is a refusal like the
     page's: the board is unreadable tonight, and nothing here tries around it.
     A 404 from the API (a board it does not expose) falls back to the page,
-    which meets its challenge and is recorded unreadable as before.
+    once. If the page does not serve the board either - since 2026-12-18 it
+    meets the challenge - the night's record is the API's 404, the page's
+    answer after it: an unknown slug answers that 404 (measured 2026-12-19),
+    so a dead or renamed board reads as gone, not hidden among the refused
+    (blind review, 2026-12-19).
 
     THE ROW'S IDENTITY IS THE OLD PATH'S, ON PURPOSE. Posting ids are hashed
     from url + location (build_board.posting_id), and every Rippling row has
@@ -2783,7 +2787,11 @@ def fetch_rippling(slug: str) -> list[dict]:
     except AtsError as exc:
         if str(exc) != f"HTTP 404 for {api}":
             raise                    # a refusal, a 429, a network error: as it is
-        return _rippling_page(slug)
+        try:
+            return _rippling_page(slug)
+        except AtsError as page:
+            raise AtsError(f"HTTP 404 for {api} (the board API does not know the board; "
+                           f"its hosted page then answered: {str(page)[:160]})") from page
     _rippling_not_challenged(resp, api)
     items = _json(resp)
     if not isinstance(items, list):
@@ -2803,9 +2811,41 @@ def fetch_rippling(slug: str) -> list[dict]:
         out.append({"title": name, "location": "", "url": board,
                     "_detail_url": _rippling_detail_api(slug, uuid)})
     if FETCH_DETAILS:
-        _details([r for r in out if r["_detail_url"]],
-                 lambda r: _rippling_detail(r["_detail_url"]))
+        _rippling_details(out)
     return out
+
+
+def _rippling_refused(exc: BaseException) -> bool:
+    """Did a request to Rippling answer a refusal: a challenge, robots.txt,
+    a 401/403, or a 429 (slow down)? Any of those ends the night's asking."""
+    return isinstance(exc, RobotsRefused) or (
+        isinstance(exc, AtsError) and (
+            bool(re.match(r"HTTP (?:401|403|429)\b", str(exc)))
+            or "Cloudflare challenge" in str(exc)))
+
+
+def _rippling_details(rows: list[dict]) -> None:
+    """Each posting's record, through _details, ONE AT A TIME so a refusal
+    stops the rest: after a challenge, a 403 or a 429 on one record nothing
+    more is sent to the host that refused (blind review, 2026-12-19: every
+    remaining posting was asked anyway). The rows already read keep what
+    they got; the rest keep their title and no ad, as any detail that would
+    not load."""
+    refused: list = []
+
+    def read(r):
+        try:
+            return _rippling_detail(r["_detail_url"])
+        except Exception as exc:          # noqa: BLE001 - _details swallows it
+            if _rippling_refused(exc):
+                refused.append(exc)
+            raise
+    for i, row in enumerate([r for r in rows if r["_detail_url"]]):
+        if i:
+            time.sleep(DETAIL_PAUSE)
+        _details([row], read)
+        if refused:
+            break
 
 
 _RIPPLING_UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.I)
@@ -2819,8 +2859,10 @@ def _rippling_detail_api(slug: str, uuid) -> str:
 
 
 def _rippling_not_challenged(resp, url: str) -> None:
-    """A Cloudflare challenge is a refusal, whatever status it came with: the
-    board is unreadable, and nothing is asked again to get past it."""
+    """A Cloudflare challenge is a refusal, whatever status it came with
+    (any cf-mitigated value, not only 'challenge'): the board is unreadable,
+    and nothing is asked again to get past it (_rippling_details stops at
+    the first refused record)."""
     said = ((getattr(resp, "headers", None) or {}).get("cf-mitigated") or "").strip()
     if said:
         raise AtsError(f"{url} answered with a Cloudflare challenge (cf-mitigated: {said[:40]}): "
@@ -2847,8 +2889,7 @@ def _rippling_page(slug: str) -> list[dict]:
                 slug, detail.get(plain(t), "").rstrip("/").rsplit("/", 1)[-1])}
            for t in titles]
     if FETCH_DETAILS:
-        _details([r for r in out if r["_detail_url"]],
-                 lambda r: _rippling_detail(r["_detail_url"]))
+        _rippling_details(out)
     return out
 
 
