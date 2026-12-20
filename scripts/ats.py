@@ -50,7 +50,8 @@ Where the description lives, per board (measured, 2026-08-23):
     breezy       the posting page      -> schema.org JobPosting
     jazzhr       the posting page      -> schema.org JobPosting
     icims        the posting page      -> schema.org JobPosting
-    rippling     the posting page      -> __NEXT_DATA__ apiData.jobPost
+    rippling     the board API's record, .../board/<slug>/jobs/<uuid> -> description
+                 parts + payRangeDetails (the hosted page challenges us since 2026-12-18)
     successfactors  the posting page   -> its itemprop="description" element
                     (a Unify site's costs nothing more: its row is read from that page)
     phenom       the posting page      -> ddo.jobDetail.data.job.description, where the
@@ -2743,24 +2744,108 @@ def _page_text(url: str) -> str:
 _NEXT_DATA = re.compile(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', re.S)
 
 
+RIPPLING_API = "https://api.rippling.com/platform/api/ats/v1/board/{slug}/jobs"
+RIPPLING_BOARD = "https://ats.rippling.com/{slug}/jobs"
+
+
 def fetch_rippling(slug: str) -> list[dict]:
-    # Rippling boards are server-rendered; job titles appear in page text and in
-    # embedded JSON. Try embedded JSON first, fall back to text scan.
-    url = f"https://ats.rippling.com/{slug}/jobs"
+    """A Rippling board, read from the JSON its own board page reads.
+
+    THE PAGE REFUSES US, THE API DOES NOT (2026-12-19). From the 2026-12-18
+    refresh on, ats.rippling.com/<slug>/jobs answers this crawler - named
+    honestly, robots.txt asked - with a Cloudflare challenge (HTTP 403,
+    cf-mitigated: challenge) on 40 of 42 boards, from GitHub and from a Mac
+    alike: a bot check, not a rate limit. The list that page renders is
+    api.rippling.com/platform/api/ats/v1/board/<slug>/jobs, which answers the
+    same crawler with its JSON (and has no robots.txt: no rules). So the list
+    is read there. A challenge or a 403 from the API is a refusal like the
+    page's: the board is unreadable tonight, and nothing here tries around it.
+    A 404 from the API (a board it does not expose) falls back to the page,
+    which meets its challenge and is recorded unreadable as before.
+
+    THE ROW'S IDENTITY IS THE OLD PATH'S, ON PURPOSE. Posting ids are hashed
+    from url + location (build_board.posting_id), and every Rippling row has
+    always carried the BOARD's url with no location. Promoting the posting's
+    own url, or the place the API now states, would re-key every Rippling role
+    and break every saved role and shared link pointing at one. Changing that
+    is the owner's call, not a side effect of changing where the list is read.
+    So the row is {title, "", board url}; the posting's own record rides as a
+    private key, for the description (FETCH_DETAILS).
+
+    ONE ROW A POSTING. The API lists a posting once per place it is offered
+    in, under one uuid; those are one requisition, kept once (its rows would
+    have shared an id anyway, url and location being the board's).
+    """
+    board = RIPPLING_BOARD.format(slug=slug)
+    api = RIPPLING_API.format(slug=slug)
+    try:
+        resp = _page(api, same_host=True)
+    except AtsError as exc:
+        if str(exc) != f"HTTP 404 for {api}":
+            raise                    # a refusal, a 429, a network error: as it is
+        return _rippling_page(slug)
+    _rippling_not_challenged(resp, api)
+    items = _json(resp)
+    if not isinstance(items, list):
+        raise AtsError(f"{api} answered {type(items).__name__}, not the board's list")
+    out: list[dict] = []
+    seen: set = set()
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        name, uuid = item.get("name"), item.get("uuid")
+        if not isinstance(name, str) or not name.strip():
+            continue
+        if isinstance(uuid, str) and uuid:
+            if uuid in seen:
+                continue             # the same posting in another place
+            seen.add(uuid)
+        out.append({"title": name, "location": "", "url": board,
+                    "_detail_url": _rippling_detail_api(slug, uuid)})
+    if FETCH_DETAILS:
+        _details([r for r in out if r["_detail_url"]],
+                 lambda r: _rippling_detail(r["_detail_url"]))
+    return out
+
+
+_RIPPLING_UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.I)
+
+
+def _rippling_detail_api(slug: str, uuid) -> str:
+    """The API's record of one posting, or "" for an id that is not one."""
+    if not isinstance(uuid, str) or not _RIPPLING_UUID.fullmatch(uuid):
+        return ""
+    return f"{RIPPLING_API.format(slug=slug)}/{uuid}"
+
+
+def _rippling_not_challenged(resp, url: str) -> None:
+    """A Cloudflare challenge is a refusal, whatever status it came with: the
+    board is unreadable, and nothing is asked again to get past it."""
+    said = ((getattr(resp, "headers", None) or {}).get("cf-mitigated") or "").strip()
+    if said:
+        raise AtsError(f"{url} answered with a Cloudflare challenge (cf-mitigated: {said[:40]}): "
+                       f"refused, read as unreadable")
+
+
+def _rippling_page(slug: str) -> list[dict]:
+    """The board's hosted page, read as it was before the API: only where the
+    API does not expose the board (a 404). The page has answered a challenge
+    since 2026-12-18, which _get raises as the HTTP 403 it is."""
+    url = RIPPLING_BOARD.format(slug=slug)
     resp = _page(url)
+    _rippling_not_challenged(resp, url)
     titles = re.findall(r'"name"\s*:\s*"([^"]{4,90})"\s*,\s*"[^"]*url', resp.text)
     if not titles:
         return [{"title": "", "location": "", "url": url, "_pagetext": _strip(resp.text)}]
     # The same __NEXT_DATA__ block those titles were cut out of also holds each
-    # posting's own url, which is the only place a Rippling description lives.
-    # It is attached as a private key rather than as the row's url on purpose:
-    # posting ids are hashed from url + location, so promoting the per-posting
-    # url would re-key every Rippling row on the board and break every saved
-    # role and shared link pointing at one. Changing that is the owner's call,
-    # not a side effect of adding descriptions.
+    # posting's own url, whose last part is the posting's uuid: its record in
+    # the API is where a description is read (the row's url stays the board's,
+    # see fetch_rippling).
     detail = _rippling_urls(resp.text)
     out = [{"title": t, "location": "", "url": url,
-            "_detail_url": detail.get(plain(t), "")} for t in titles]
+            "_detail_url": _rippling_detail_api(
+                slug, detail.get(plain(t), "").rstrip("/").rsplit("/", 1)[-1])}
+           for t in titles]
     if FETCH_DETAILS:
         _details([r for r in out if r["_detail_url"]],
                  lambda r: _rippling_detail(r["_detail_url"]))
@@ -2787,42 +2872,57 @@ def _rippling_urls(raw: str) -> dict[str, str]:
 
 
 def _rippling_detail(url: str) -> tuple[str, dict | None]:
-    m = _NEXT_DATA.search(_page(url).text)
-    if not m:
+    """One posting's record in the board API (.../jobs/<uuid>): the ad, in
+    named HTML parts ({"company": ..., "role": ...}, seen 2026-12-19), and
+    payRangeDetails. A record that is not the posting asked for reads as
+    nothing."""
+    resp = _page(url, same_host=True)
+    _rippling_not_challenged(resp, url)
+    post = _json(resp)
+    if not isinstance(post, dict) or post.get("uuid") != url.rsplit("/", 1)[-1]:
         return "", None
-    api = (((json.loads(m.group(1)).get("props") or {}).get("pageProps") or {})
-           .get("apiData") or {})
-    post = api.get("jobPost") or {}
     body = post.get("description")
     if isinstance(body, dict):
-        # rippling keeps the ad in named sections (company, role, requirements)
         jd = "\n\n".join(plain_html(v) for v in body.values() if isinstance(v, str))
     else:
         jd = plain_html(body if isinstance(body, str) else "")
-    return jd.strip(), _rippling_comp(post.get("payRangeDetails")
-                                      or api.get("payRangeDetails"))
+    return jd.strip(), _rippling_comp(post.get("payRangeDetails"))
 
 
 def _rippling_comp(ranges) -> dict | None:
-    """payRangeDetails, whose filled-in shape is UNVERIFIED.
+    """payRangeDetails: one range a place the posting is offered in.
 
-    Every Rippling posting probed so far returns []. Rather than guess at key
-    names, this reads only the ones that are unambiguous and returns None for
-    anything else - in which case the description text parser still gets its
-    turn. Neither path can invent a figure; the worst case is a range we had
-    and did not use, which shows up as "not stated" and not as a wrong number.
+    THE FILLED-IN SHAPE, as seen 2026-12-19 on a Routeware posting:
+    {"location": "California Office", "currency": "USD", "frequency": "YEAR",
+    "rangeStart": 90000.0, "rangeEnd": 100000.0, "isRemote": false}. Most
+    postings return []. min/max and minValue/maxValue are still read, as
+    before. A posting with ranges for several places is given the span of
+    them where all state one currency and one period, and nothing where they
+    disagree - in which case, as with no range, the description text parser
+    gets its turn. No path can invent a figure; the worst case is a range we
+    had and did not use, which shows up as "not stated" and not as a wrong
+    number.
     """
+    got = []
     for r in ranges or []:
         if not isinstance(r, dict):
             continue
-        got = _comp(r.get("min") if "min" in r else r.get("minValue"),
-                    r.get("max") if "max" in r else r.get("maxValue"),
-                    r.get("currency") or r.get("currencyCode"),
-                    _period(r.get("interval") or r.get("period")
-                            or r.get("frequency")))
-        if got:
-            return got
-    return None
+        low = next((r[k] for k in ("rangeStart", "min", "minValue") if k in r), None)
+        high = next((r[k] for k in ("rangeEnd", "max", "maxValue") if k in r), None)
+        one = _comp(low, high, r.get("currency") or r.get("currencyCode"),
+                    _period(r.get("interval") or r.get("period") or r.get("frequency")))
+        if one:
+            got.append(one)
+    if not got:
+        return None
+    if len(got) == 1:
+        return got[0]
+    if len({(g["currency"], g["period"]) for g in got}) != 1:
+        return None
+    lows = [g["min"] for g in got if g["min"] is not None]
+    highs = [g["max"] for g in got if g["max"] is not None]
+    return _comp(min(lows) if lows else None, max(highs) if highs else None,
+                 got[0]["currency"], got[0]["period"])
 
 
 def fetch_jazzhr(slug: str) -> list[dict]:

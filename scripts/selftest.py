@@ -127350,6 +127350,218 @@ def check_the_wider_probe_holds_its_request_cap() -> int:
     return errors
 
 
+# ------------------------------------------------- Rippling: the board API
+
+_RIP_SLUG = "codehs"
+_RIP_BOARD = "https://ats.rippling.com/codehs/jobs"
+_RIP_API = "https://api.rippling.com/platform/api/ats/v1/board/codehs/jobs"
+_RIP_U1 = "bee50ed9-6c7d-40f3-9875-2ffbad17b502"
+_RIP_U2 = "f4fa9cca-19c5-4ae6-8a69-b7f477e8c5d4"
+_RIP_U3 = "d31c9be6-f5c5-4133-9b05-0154d16ce47e"
+_RIP_U4 = "29d175e6-0000-4000-8000-000000000004"
+
+
+def _rip_item(uuid, name, place):
+    return {"uuid": uuid, "name": name, "department": {"id": "Revenue", "label": "Revenue"},
+            "url": f"{_RIP_BOARD}/{uuid}", "workLocation": {"label": place, "id": place}}
+
+
+# The API's list as it answered 2026-12-19 (codehs, routeware-careers, moderncampus): one
+# entry a place, a posting offered in two places listed twice under one uuid; a name with
+# a trailing space; two requisitions under one title (moderncampus's two Implementation
+# Consultants); an ampersand, which the page's embedded JSON escaped as \u0026
+_RIP_LIST = [
+    _rip_item(_RIP_U1, "Account Executive", "Chicago, IL"),
+    _rip_item(_RIP_U1, "Account Executive", "Remote (United States)"),
+    _rip_item(_RIP_U2, "Curriculum Developer, High School", "Chicago, IL"),
+    _rip_item(_RIP_U3, "Product Manager \u0026 Education ", "Remote (Canada)"),
+    _rip_item(_RIP_U4, "Product Manager & Education", "Remote (United States)"),
+]
+
+# The hosted page those same postings were read from until 2026-12-18 (its __NEXT_DATA__,
+# the shape selftest's _ID_RIPPLING holds), with the logo row the old regex also took
+_RIP_PAGE = (
+    '<script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"apiData":'
+    '{"jobBoard":{"slug":"codehs","logo":{"name":"logo_name_small.png","url":"https://x.example/l"}}},'
+    '"dehydratedState":{"queries":[{"state":{"data":{"items":['
+    + ",".join('{"id":"%s","name":"%s","url":"%s/%s","department":{"name":"Revenue"}}'
+               % (u, n, _RIP_BOARD, u) for u, n in (
+                   (_RIP_U1, "Account Executive"), (_RIP_U2, "Curriculum Developer, High School"),
+                   (_RIP_U3, "Product Manager \\u0026 Education "),
+                   (_RIP_U4, "Product Manager \\u0026amp; Education")))
+    + '],"page":0,"pageSize":20}}}]}}}}</script>')
+
+
+def _rip_detail(uuid, ranges, role="<p>You will sell to <b>districts</b> and states.</p>"):
+    return {"uuid": uuid, "name": "Account Executive",
+            "description": {"company": "<h2>About CodeHS</h2><p>We teach code.</p>", "role": role},
+            "workLocations": ["Chicago, IL"], "createdOn": "2026-06-26T14:26:16.886000-07:00",
+            "url": f"{_RIP_BOARD}/{uuid}", "payRangeDetails": ranges}
+
+
+def _rip_answer(url, status=200, body=None, headers=None):
+    import requests as rq
+    r = rq.models.Response()
+    r.status_code, r.url = status, url
+    r.headers = rq.structures.CaseInsensitiveDict(headers or {})
+    r._content = (body if isinstance(body, str) else json.dumps(body)).encode() \
+        if body is not None else b""
+    r.encoding = "utf-8"
+    return r
+
+
+def _rip_run(routes, *, details=False):
+    """ats.fetch on the rippling board `codehs`, every request answered from `routes`
+    (url -> (status, body, headers)) through the real _page/_get; returns
+    (rows, error, urls asked in order). Nothing leaves the machine, nothing is cached."""
+    asked: list = []
+
+    def get(url, **kw):
+        asked.append(url)
+        status, body, headers = routes.get(url, (404, "not here", {}))
+        return _rip_answer(url, status, body, headers)
+    held = (ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE,
+            ats.FETCH_DETAILS, ats.DETAIL_PAUSE)
+    try:
+        ats.requests.get, ats.ask_robots, ats._host_gate = get, lambda u: None, lambda u: None
+        ats.HTTP_CACHE, ats.FETCH_DETAILS, ats.DETAIL_PAUSE = None, details, 0
+        try:
+            return ats.fetch({"type": "rippling", "ref": _RIP_SLUG}), None, asked
+        except ats.AtsError as exc:
+            return None, exc, asked
+    finally:
+        (ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE,
+         ats.FETCH_DETAILS, ats.DETAIL_PAUSE) = held
+
+
+def check_rippling_reads_the_board_api_one_row_a_posting() -> int:
+    """fetch_rippling reads api.rippling.com's board list (2026-12-19: the hosted page
+    answers our crawler with a Cloudflare challenge), one row a uuid, not one a place."""
+    errors = 0
+    rows, exc, asked = _rip_run({_RIP_API: (200, _RIP_LIST, {})})
+    if exc or rows is None:
+        return fail(f"rippling: the board API's list did not read: {exc}")
+    if asked != [_RIP_API]:
+        errors += fail(f"rippling: the list was not one request to the board API: {asked}")
+    titles = [r["title"] for r in rows]
+    if titles != ["Account Executive", "Curriculum Developer, High School",
+                  "Product Manager & Education", "Product Manager & Education"]:
+        errors += fail(f"rippling: the API's list did not read as one row a posting (uuid), "
+                       f"the two requisitions under one title kept: {titles}")
+    if any(r["url"] != _RIP_BOARD or r["location"] != "" for r in rows):
+        errors += fail(f"rippling: a row carries another url or a place: "
+                       f"{[(r['url'], r['location']) for r in rows]}")
+    return errors
+
+
+def check_rippling_api_rows_keep_the_old_pages_ids() -> int:
+    """The same posting keeps the same id (build_board.posting_id: company::title, then
+    url + location hashed) read from the API as it had read from the hosted page, so no
+    saved role or shared link moves. Pinned to ids the board published on 2026-12-17."""
+    import build_board as bb
+    import roles
+    errors = 0
+
+    def ids(rows):
+        return sorted(bb.posting_id("codehs", r["title"].strip(), r["url"], r["location"])
+                      for r in rows if not roles.not_a_listing(r["title"].strip(), "CodeHS"))
+    api, exc_a, _ = _rip_run({_RIP_API: (200, _RIP_LIST, {})})
+    page, exc_p, asked = _rip_run({_RIP_API: (404, "Not Found", {}), _RIP_BOARD: (200, _RIP_PAGE, {})})
+    if exc_a or exc_p or api is None or page is None:
+        return fail(f"rippling: a read failed: api {exc_a}, page {exc_p}")
+    if asked != [_RIP_API, _RIP_BOARD]:
+        errors += fail(f"rippling: the page path was not the API's 404 and then the page: {asked}")
+    if sorted(set(ids(api))) != sorted(set(ids(page))) or not ids(api):
+        errors += fail(f"rippling: the API's rows do not carry the hosted page's ids: "
+                       f"{sorted(set(ids(api)) ^ set(ids(page)))}")
+    # the ids on the public board on 2026-12-17 (data/history/2026-12-17.json)
+    for title, want in (("Account Executive", "codehs::Account Executive::39d83ddc"),
+                        ("Curriculum Developer, High School",
+                         "codehs::Curriculum Developer, High School::39d83ddc")):
+        if want not in ids(api):
+            errors += fail(f"rippling: {title!r} read from the API is not the id it was "
+                           f"published under, {want}: {ids(api)}")
+    return errors
+
+
+def check_rippling_detail_is_the_api_record() -> int:
+    """With FETCH_DETAILS a posting's ad and pay come from the API's record of it,
+    .../jobs/<uuid>: the description's named parts, payRangeDetails as seen 2026-12-19
+    (rangeStart, rangeEnd, currency, frequency), several places' ranges spanned where
+    they agree and left to the text parser where they do not."""
+    errors = 0
+    one = [{"location": "California Office", "currency": "USD", "frequency": "YEAR",
+            "rangeStart": 90000.0, "rangeEnd": 100000.0, "isRemote": False}]
+    two = one + [{"location": "New York", "currency": "USD", "frequency": "YEAR",
+                  "rangeStart": 105000.0, "rangeEnd": 125000.0, "isRemote": False}]
+    odd = one + [{"location": "Toronto", "currency": "CAD", "frequency": "YEAR",
+                  "rangeStart": 110000.0, "rangeEnd": 130000.0, "isRemote": False}]
+    routes = {_RIP_API: (200, _RIP_LIST, {}),
+              f"{_RIP_API}/{_RIP_U1}": (200, _rip_detail(_RIP_U1, one), {}),
+              f"{_RIP_API}/{_RIP_U2}": (200, _rip_detail(_RIP_U2, two), {}),
+              f"{_RIP_API}/{_RIP_U3}": (200, _rip_detail(_RIP_U3, odd), {}),
+              # another posting's record answered for this one: read as nothing
+              f"{_RIP_API}/{_RIP_U4}": (200, _rip_detail(_RIP_U1, one), {})}
+    rows, exc, asked = _rip_run(routes, details=True)
+    if exc or not rows or len(rows) != 4:
+        return fail(f"rippling: the read with details failed: {exc} {rows}")
+    if asked != [_RIP_API] + [f"{_RIP_API}/{u}" for u in (_RIP_U1, _RIP_U2, _RIP_U3, _RIP_U4)]:
+        errors += fail(f"rippling: the details were not one API record a posting: {asked}")
+    ae, cur, pm, pm2 = rows
+    if "We teach code." not in ae["jd"] or "You will sell to districts and states." not in ae["jd"] \
+            or "<" in ae["jd"]:
+        errors += fail(f"rippling: the record's description parts did not become the ad: {ae['jd']!r}")
+    c = ae.get("comp") or {}
+    if (c.get("min"), c.get("max"), c.get("currency"), c.get("period"), c.get("source")) != \
+            (90000, 100000, "USD", "year", "ats"):
+        errors += fail(f"rippling: payRangeDetails (rangeStart/rangeEnd) was not the pay: {c}")
+    c = cur.get("comp") or {}
+    if (c.get("min"), c.get("max"), c.get("currency"), c.get("period")) != (90000, 125000, "USD", "year"):
+        errors += fail(f"rippling: two places' ranges in one currency were not spanned: {c}")
+    if pm.get("comp") is not None:
+        errors += fail(f"rippling: ranges in two currencies were read as one: {pm.get('comp')}")
+    if pm2.get("jd") or pm2.get("comp") is not None:
+        errors += fail(f"rippling: another posting's record was read as this one's: {pm2.get('comp')}")
+    return errors
+
+
+def check_rippling_api_404_falls_back_and_a_challenge_is_unreadable() -> int:
+    """A board the API does not expose (404) is read from its hosted page, as before; a
+    challenge or a 403 from either is a refusal: the board is unreadable, and nothing is
+    asked again to get around it."""
+    errors = 0
+    challenge = ("<title>Just a moment...</title>", {"cf-mitigated": "challenge"})
+    # the API's 404, and the page's challenge (as it answers since 2026-12-18)
+    rows, exc, asked = _rip_run({_RIP_API: (404, "Not Found", {}),
+                                 _RIP_BOARD: (403, challenge[0], challenge[1])})
+    if rows is not None or "HTTP 403" not in str(exc) or asked != [_RIP_API, _RIP_BOARD]:
+        errors += fail(f"rippling: the API's 404 did not fall back to the page, once, read "
+                       f"unreadable at its challenge: {rows} {exc} {asked}")
+    # the API's own challenge: unreadable, the page never asked
+    rows, exc, asked = _rip_run({_RIP_API: (403, challenge[0], challenge[1]),
+                                 _RIP_BOARD: (200, _RIP_PAGE, {})})
+    if rows is not None or exc is None or asked != [_RIP_API]:
+        errors += fail(f"rippling: the API's 403 challenge was gone around (asked {asked}) "
+                       f"or not read as unreadable: {rows} {exc}")
+    # a challenge served with a 200 is a challenge too
+    rows, exc, asked = _rip_run({_RIP_API: (200, challenge[0], challenge[1]),
+                                 _RIP_BOARD: (200, _RIP_PAGE, {})})
+    if rows is not None or "challenge" not in str(exc) or asked != [_RIP_API]:
+        errors += fail(f"rippling: a 200 carrying cf-mitigated was not a refusal: {rows} {exc} {asked}")
+    # a page's 200 challenge on the fallback path
+    rows, exc, asked = _rip_run({_RIP_API: (404, "Not Found", {}),
+                                 _RIP_BOARD: (200, _RIP_PAGE, challenge[1])})
+    if rows is not None or "challenge" not in str(exc):
+        errors += fail(f"rippling: the page's 200 challenge was read as a board: {rows} {exc}")
+    # a 403 with no challenge header, and a 500: unreadable, no fallback
+    for status in (403, 500):
+        rows, exc, asked = _rip_run({_RIP_API: (status, "no", {}), _RIP_BOARD: (200, _RIP_PAGE, {})})
+        if rows is not None or f"HTTP {status}" not in str(exc) or asked != [_RIP_API]:
+            errors += fail(f"rippling: the API's {status} fell back or read: {rows} {exc} {asked}")
+    return errors
+
+
+
 def main() -> int:
     errors = 0
     # THE SUITE MUST NOT WRITE TO WHAT IT CHECKS. Two checks stub write_atomic
@@ -128044,6 +128256,10 @@ def main() -> int:
     errors += check_workday_pages_to_the_end()
     errors += check_mail_shell()
     errors += check_fetchers_page_and_do_not_fake_zeros()
+    errors += check_rippling_reads_the_board_api_one_row_a_posting()
+    errors += check_rippling_api_rows_keep_the_old_pages_ids()
+    errors += check_rippling_detail_is_the_api_record()
+    errors += check_rippling_api_404_falls_back_and_a_challenge_is_unreadable()
     errors += check_the_crawler_paces_itself()
     errors += check_embedded_wiring()
     errors += check_no_door_wires_a_company_the_owner_holds()

@@ -6108,13 +6108,34 @@ round.
   another account's, with each one's Apply link and without: HOLD, both
   boards and both postings named).
 - **A board is sized by its openings, not its rows.** `fetch_rippling`
-  returns the logo's file name as a row on every board, and a talent pool or
+  returned the logo's file name as a row on every board while it read the
+  hosted page (its API list, read since 2026-12-19, has no such row; the
+  page fallback still does), and a talent pool or
   an unfilled template is a row too. The door counts what
   `roles.not_a_listing` lets through - the question every path onto the
   public board asks - so an empty Rippling board does not read as one
   posting and walk past the hold for a board nobody is hiring through. In
   `apply` a WIRE row's count is held to its titles: the first eight of its
   openings, each one an opening, or the row is left alone (`evidence`).
+- **Rippling is read from its board API, not its page (2026-12-19).** From
+  the 2026-12-18 refresh, ats.rippling.com/<slug>/jobs answered our crawler
+  with a Cloudflare challenge (HTTP 403, `cf-mitigated: challenge`) on 40 of
+  42 boards: a bot check, not a rate limit, and never got around. The list
+  that page renders, api.rippling.com/platform/api/ats/v1/board/<slug>/jobs,
+  answers the same honest crawler (no robots.txt there), one entry a place
+  under one uuid; `fetch_rippling` keeps one row a uuid, and the posting's
+  record .../jobs/<uuid> gives the ad (description parts) and
+  payRangeDetails (rangeStart/rangeEnd/currency/frequency) behind
+  FETCH_DETAILS. **The row's identity is the old path's**: title, the BOARD
+  url, no location - promoting the posting url or the stated place would
+  re-key every Rippling role (the owner's call); the 2026-12-17 ids of
+  codehs, parentsquare, urban-sdk, journal-technologies, routeware and
+  modern-campus were reproduced from the API (one modern-campus role had
+  closed). A 404 from the API falls back to the page; a challenge or a 403
+  from either is unreadable, and the page is never asked after the API
+  refused. `selftest.check_rippling_*` hold each of these. `board_says`
+  still reads the hosted page, so proving a NEW Rippling board's owner meets
+  the challenge.
 - **A plan is read before it is written, and a reader's doubt holds the
   board.** Independent readers try to show each WIRE row is somebody else's
   board (two lenses: whose board is it, and does their own site point to
